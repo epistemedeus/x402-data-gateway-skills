@@ -1,0 +1,14 @@
+{
+  "name": "blockchainiq-vercel-event-risk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": "./event-risk.mjs",
+  "scripts": { "test": "node --test --test-concurrency=1 event-risk.test.mjs" },
+  "dependencies": {
+    "@x402/core": "2.33.0",
+    "ai": "7.0.187",
+    "zod": "4.6.7"
+  }
+}
