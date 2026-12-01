@@ -15,7 +15,7 @@ const client = new x402HTTPClient(new x402Client());
 export const eventRiskInput = z.strictObject({
   days: z.number().int().min(1).max(90).describe("Calendar window in days"),
   minImportance: z.union([z.literal(1), z.literal(2), z.literal(3)])
-    .describe("Minimum event importance on the provider's 1–3 scale"),
+    .describe("Minimum event importance on the provider's 1 to 3 scale"),
 });
 
 const safeUrl = z.url().refine(value => {

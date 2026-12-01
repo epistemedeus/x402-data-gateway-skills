@@ -1,6 +1,6 @@
 # BlockchainIQ Event Risk for Vercel AI SDK
 
-Use this server-side tool to look up scheduled economic releases, rate decisions, auctions, and crypto or regulatory events before a scheduled action. The tool takes `days` (integer 1–90) and `minImportance` (1, 2, or 3). A received calendar includes dated events, Eastern times where known, importance, and source links.
+Use this server-side tool to look up scheduled economic releases, rate decisions, auctions, and crypto or regulatory events before a scheduled action. The tool takes `days` (integer 1 to 90) and `minImportance` (1, 2, or 3). A received calendar includes dated events, Eastern times where known, importance, and source links.
 
 Node.js 22 or later. From this directory, run `npm ci --ignore-scripts` and `npm test`. To invoke the same tool without a model, run:
 
