@@ -1,0 +1,75 @@
+{
+  "ranked_at_utc": "2026-12-02T20:34:06Z",
+  "scope": "Paid endpoints in the 50-endpoint cohort whose unpaid GET reproduced a header or schema defect on a second GET. decodePaymentRequiredHeader at x402 commit c0b465d57feaa53422ab92b835f8e50b32be836d does not run PaymentRequiredV2Schema. These rows are the strict-schema failures and the one browser expose failure. They are not a claim that the HTTP decoder refused to pay.",
+  "fixes": [
+    {
+      "rank": 1,
+      "n": 40,
+      "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "kind": "x402",
+      "defect": "browser-expose-headers",
+      "draft_unit": "draft_m37_coingecko_expose_hides_payment_required",
+      "refetch": "pass1 2026-12-02T20:24:01Z and pass2 2026-12-02T20:29:11Z, both HTTP 402, same expose list",
+      "fix": [
+        "On the 402, set Access-Control-Expose-Headers to link, per-page, total, PAYMENT-REQUIRED, PAYMENT-RESPONSE.",
+        "Keep Access-Control-Allow-Origin: *. A browser fetch cannot read the price while the expose list names only link, per-page, and total."
+      ]
+    },
+    {
+      "rank": 2,
+      "n": 49,
+      "url": "https://websearch.use.x402atlas.com/search",
+      "kind": "x402",
+      "defect": "resource-tags-over-max",
+      "tag_count": 15,
+      "draft_unit": "draft_m37_resource_tags_over_max",
+      "refetch": "pass1 2026-12-02T20:24:02Z and pass2 2026-12-02T20:29:12Z, both HTTP 402, same resource.tags",
+      "fix": [
+        "Cut resource.tags from 15 entries to at most 5. Each kept tag must be printable ASCII and at most 32 characters.",
+        "Leave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are. PaymentRequiredV2Schema rejects the whole 402 when the array is longer."
+      ]
+    },
+    {
+      "rank": 3,
+      "n": 44,
+      "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "kind": "x402",
+      "defect": "resource-tags-over-max",
+      "tag_count": 9,
+      "draft_unit": "draft_m37_resource_tags_over_max",
+      "refetch": "pass1 2026-12-02T20:24:01Z and pass2 2026-12-02T20:29:12Z, both HTTP 402, same resource.tags",
+      "fix": [
+        "Cut resource.tags from 9 entries to at most 5. Each kept tag must be printable ASCII and at most 32 characters.",
+        "Leave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are. PaymentRequiredV2Schema rejects the whole 402 when the array is longer."
+      ]
+    },
+    {
+      "rank": 4,
+      "n": 39,
+      "url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "kind": "x402",
+      "defect": "resource-tags-over-max",
+      "tag_count": 8,
+      "draft_unit": "draft_m37_resource_tags_over_max",
+      "refetch": "pass1 2026-12-02T20:24:01Z and pass2 2026-12-02T20:29:11Z, both HTTP 402, same resource.tags",
+      "fix": [
+        "Cut resource.tags from 8 entries to at most 5. Each kept tag must be printable ASCII and at most 32 characters.",
+        "Leave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are. PaymentRequiredV2Schema rejects the whole 402 when the array is longer."
+      ]
+    },
+    {
+      "rank": 5,
+      "n": 41,
+      "url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "kind": "x402",
+      "defect": "resource-tags-over-max",
+      "tag_count": 6,
+      "draft_unit": "draft_m37_resource_tags_over_max",
+      "refetch": "pass1 2026-12-02T20:24:01Z and pass2 2026-12-02T20:29:11Z, both HTTP 402, same resource.tags",
+      "fix": [
+        "Cut resource.tags from 6 entries to at most 5. Each kept tag must be printable ASCII and at most 32 characters.",
+        "Leave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are. PaymentRequiredV2Schema rejects the whole 402 when the array is longer."
+      ]
+    }
+  ]
+}
