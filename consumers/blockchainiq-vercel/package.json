@@ -5,10 +5,13 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "exports": "./event-risk.mjs",
-  "scripts": { "test": "node --test --test-concurrency=1 event-risk.test.mjs" },
+  "scripts": { "test": "node --test --test-concurrency=1 event-risk.test.mjs run-x402.test.mjs" },
   "dependencies": {
     "@x402/core": "2.33.0",
+    "@x402/evm": "2.33.0",
+    "@x402/fetch": "2.33.0",
     "ai": "7.0.187",
+    "viem": "2.58.8",
     "zod": "4.6.7"
   }
 }

@@ -1,8 +1,58 @@
-# BlockchainIQ Event Risk for Vercel AI SDK
+# BlockchainIQ x402 consumer for Vercel AI SDK
+
+## Run a paid API call
+
+Use Node.js 22 or later. Market Brief costs 10,000 atomic Base USDC units ($0.01). Event Risk costs 50,000 atomic units ($0.05). Your funded Base USDC wallet is enough to use either endpoint. [BlockchainIQ catalog](https://www.blockchainiq.co/api/x402/v1)
+
+```sh
+git clone https://github.com/epistemedeus/x402-data-gateway-skills.git
+cd x402-data-gateway-skills/consumers/blockchainiq-vercel
+npm ci --ignore-scripts
+npm test
+
+node run-x402.mjs --url 'https://www.blockchainiq.co/api/x402/v1/brief'
+node run-x402.mjs --url 'https://www.blockchainiq.co/api/x402/v1/event-risk?days=7&minImportance=2'
+```
+
+The last two commands read and validate unsigned quotes. For a purchase, supply your authorized signer via `EVM_PRIVATE_KEY` in the process environment and run one command below. Keep the attempt file in an existing directory you control on a local filesystem. Reuse its path for the same purchase.
+
+```sh
+node run-x402.mjs --execute \
+  --url 'https://www.blockchainiq.co/api/x402/v1/brief' \
+  --origin 'https://www.blockchainiq.co' --network 'eip155:8453' \
+  --asset '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' \
+  --recipient '0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e' --max-atomic 10000 \
+  --attempt-file "$HOME/.blockchainiq-brief-attempt.json"
+
+node run-x402.mjs --execute \
+  --url 'https://www.blockchainiq.co/api/x402/v1/event-risk?days=7&minImportance=2' \
+  --origin 'https://www.blockchainiq.co' --network 'eip155:8453' \
+  --asset '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' \
+  --recipient '0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e' --max-atomic 50000 \
+  --attempt-file "$HOME/.blockchainiq-event-risk-attempt.json"
+```
+
+Event Risk also accepts the bare endpoint (defaults to 7 days and minimum importance 1) or both query fields in the shown order. An existing listing partner can optionally supply `BIQ_PARTNER_LISTING_KEY` in the environment. The `X-BIQ-Partner` header goes only to the exact requested BlockchainIQ URL.
+
+`settlement_reported` includes the server's `PAYMENT-RESPONSE`, transaction hash, validated endpoint data, and SHA-256 of the response bytes. Check the Base transaction independently to confirm settlement. The attempt file retains the receipt and body together. Both `payment_unknown` and `paid_output_invalid` exit with code 3 and hold the original attempt. An HTTP 200 alone leaves payment unknown.
+
+Read the original attempt without a network request or signer. Use the same URL and file for Event Risk as well.
+
+```sh
+node run-x402.mjs --reconcile \
+  --url 'https://www.blockchainiq.co/api/x402/v1/brief' \
+  --attempt-file "$HOME/.blockchainiq-brief-attempt.json"
+```
+
+For an unknown outcome, use the stored payer, authorization nonce when available, and exact payment terms to reconcile with the merchant or Base transaction evidence. Preserve that file while reconciling. Re-running the purchase command reads the same attempt and sends no payment.
+
+The runner uses `@x402/fetch`, `@x402/core`, and `@x402/evm` 2.33.0. [Official x402 fetch example at the matching release](https://github.com/x402-foundation/x402/blob/60d769393d3814b1f588325dcd8d3422411de9ff/examples/typescript/clients/fetch/index.ts)
+
+## Vercel AI SDK Event Risk tool
 
 Use this server-side tool to look up scheduled economic releases, rate decisions, auctions, and crypto or regulatory events before a scheduled action. The tool takes `days` (integer 1 to 90) and `minImportance` (1, 2, or 3). A received calendar includes dated events, Eastern times where known, importance, and source links.
 
-Node.js 22 or later. From this directory, run `npm ci --ignore-scripts` and `npm test`. To invoke the same tool without a model, run:
+To invoke the tool without a model, use this from the consumer directory.
 
 ```js
 import { createEventRiskTool } from "./event-risk.mjs";
