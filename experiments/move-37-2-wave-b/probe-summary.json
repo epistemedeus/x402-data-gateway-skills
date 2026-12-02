@@ -1,0 +1,82 @@
+{
+  "recheck_window_utc": [
+    "2026-12-02T21:22:39Z",
+    "2026-12-02T21:22:41Z"
+  ],
+  "recheck": {
+    "selected": 50,
+    "http": {
+      "mcp_200": 18,
+      "x402_402": 32
+    },
+    "shortfall": 0,
+    "overlap_with_run2_host_and_path": 0,
+    "max_urls_per_host": 2,
+    "protocol_versions_in_the_18": {
+      "2025-03-26": 16,
+      "2025-06-18": 1,
+      "2024-11-05": 1
+    },
+    "broken_ranked": 22,
+    "clean_402": 10,
+    "no_payment_header": true,
+    "redirects_followed": false,
+    "timeout_seconds": 12,
+    "user_agent": "X-Signal-Scout-research",
+    "origin": "https://example.com"
+  },
+  "header_block_count": "Sum of UTF-8 lengths of field name, colon, space, field value, and CRLF for every header field, plus 2 bytes for the blank line. The status line is not included.",
+  "limits_compared": {
+    "aiohttp_single_line_bytes": 8190,
+    "node_header_budget_bytes": 16384,
+    "source": "x402-foundation/x402#3803 issue body, read this session. The issue says aiohttp fails above 8190 bytes on one line and Node fetch fails above 16384 bytes of headers."
+  },
+  "first_pass": {
+    "candidates": 300,
+    "collector": {
+      "mcp_registry_pages": 4,
+      "mcp_candidates": 140,
+      "cdp_discovery_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "cdp_pagination_total": 93088,
+      "cdp_candidates_kept": 90,
+      "payai_discovery_url": "https://facilitator.payai.network/discovery/resources",
+      "payai_pagination_total": 19113,
+      "payai_candidates_kept": 70
+    },
+    "http_codes": {
+      "401": 53,
+      "301": 1,
+      "403": 32,
+      "200": 44,
+      "502": 11,
+      "None": 2,
+      "404": 16,
+      "503": 2,
+      "410": 1,
+      "402": 125,
+      "405": 12,
+      "400": 1
+    },
+    "probe_flag_live_mcp": 43,
+    "reparse_live_mcp": 44,
+    "reparse_note": "The probe flag counted 43 live MCP responses. One HTTP 200, https://env.agentlookups.ai/mcp, was missed because the word data: inside the JSON instructions was treated as SSE. A JSON parse of that body has protocolVersion 2025-03-26, serverInfo, and capabilities. All 44 HTTP 200 MCP bodies in the saved set parse that way. The 18 MCP endpoints in the published 50 were checked again and each returned protocolVersion.",
+    "live_x402_http_402": 125,
+    "dns_failures": [
+      "https://69ai.ai/mcp URLError: no address associated with hostname",
+      "https://mcp.aarna.ai/mcp URLError: name or service not known"
+    ],
+    "timeout_seconds": 10,
+    "missing_acao_on_402_not_ranked": 85,
+    "missing_acao_note": "The v2 HTTP transport says a browser-intended server should send Access-Control-Allow-Origin on the 402, and it also says a server may refuse browser origins. Those 85 responses were not ranked."
+  },
+  "registry_spot_check": {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=2",
+    "http": 200,
+    "date_header": "Wed, 02 Dec 2026 21:17:23 GMT",
+    "first_server": "ac.compare/air-conditioners",
+    "schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "not_a_full_scan": true
+  },
+  "run2_not_repeated": "The 50 URLs in the Run 2 corpus, including https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools, were excluded by host and path. None of them is in this 50.",
+  "selection": "22 broken GET 402 URLs, then 10 clean GET 402 URLs, then 18 live MCP initialize URLs. Clean means HTTP 402, a decodable x402Version 2 PAYMENT-REQUIRED header, required accept fields present, resource.url on the same host and path, header line at or under 8190 bytes, header block under 16384 bytes, and no body x402Version other than 2. At most two URLs per host. Hosts and paths from the Run 2 list were skipped. Filler hosts were spread evenly across the sorted host list."
+}

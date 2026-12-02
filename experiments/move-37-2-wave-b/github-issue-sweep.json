@@ -1,0 +1,812 @@
+{
+  "fetched_at_utc": "2026-12-02T21:14:51Z",
+  "fetch_note": "Issue objects were read with gh api GET /repos/{owner}/{repo}/issues/{number} at 2026-12-02T21:14:27Z, except modelcontextprotocol/servers#5176, modelcontextprotocol/servers#5636, and a2aproject/a2a-go#564, which were read the same way a few minutes later in this session. Search counts were read from GitHub search/issues at 2026-12-02T21:14:51Z. incomplete_results was false on every search query below. This is a targeted sweep of wire and protocol issues, not a reading of every open issue.",
+  "bug_label_and_open_searches": [
+    {
+      "q": "repo:solana-foundation/pay is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-samples is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/A2A is:issue is:open label:bug",
+      "total_count": 1,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/go-sdk is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-python is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/servers is:issue is:open label:bug",
+      "total_count": 2,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/ext-skills is:issue is:open",
+      "total_count": 13,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:stripe/mpp-rb is:issue is:open",
+      "total_count": 2,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:stripe/mpp-java is:issue is:open",
+      "total_count": 2,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-inspector is:issue is:open",
+      "total_count": 4,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/inspector is:issue is:open label:bug",
+      "total_count": 1,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-go is:issue is:open label:bug",
+      "total_count": 1,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/python-sdk is:issue is:open label:bug",
+      "total_count": 203,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:x402-foundation/x402 is:issue is:open label:bug",
+      "total_count": 21,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/ext-skills is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:github/github-mcp-server is:issue is:open label:bug",
+      "total_count": 65,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-cli is:issue is:open label:bug",
+      "total_count": 2,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-dotnet is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-java is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:a2aproject/a2a-js is:issue is:open label:bug",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/typescript-sdk is:issue is:open label:bug",
+      "total_count": 100,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/rust-sdk is:issue is:open label:bug",
+      "total_count": 21,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/java-sdk is:issue is:open label:bug",
+      "total_count": 25,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/csharp-sdk is:issue is:open label:bug",
+      "total_count": 36,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/registry is:issue is:open label:bug",
+      "total_count": 7,
+      "incomplete_results": false
+    },
+    {
+      "q": "repo:modelcontextprotocol/modelcontextprotocol is:issue is:open label:bug",
+      "total_count": 14,
+      "incomplete_results": false
+    }
+  ],
+  "coverage": [
+    {
+      "owner_repo": "modelcontextprotocol/servers",
+      "note": "Bug-label search total_count 2, incomplete_results false. #5176 is included. #5636 is a script error path and is not ranked as protocol."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/python-sdk",
+      "note": "Bug-label search total_count 203, incomplete_results false. #3894 and #2655 are included from their titles. The other 201 were not read."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/typescript-sdk",
+      "note": "Bug-label search total_count 100, incomplete_results false. #3261 and #3263 are included from their titles."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/inspector",
+      "note": "Bug-label search total_count 1, incomplete_results false. That issue is #3098."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/modelcontextprotocol",
+      "note": "Bug-label search total_count 14, incomplete_results false. #3370 is included from its title. #3604 and #2721 were fetched and are open; they are title-only and not expanded here."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/registry",
+      "note": "Bug-label search total_count 7, incomplete_results false. #783 was read. #1885 is an empty template. The registry was not fully scanned."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/go-sdk",
+      "note": "Bug-label search total_count 0, incomplete_results false. #1391 and #1209 are open without that label and are included from their titles. #1563 and #1534 were fetched and are also open."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/csharp-sdk",
+      "note": "Bug-label search total_count 36, incomplete_results false. #1966 and #1915 are included from their titles."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/rust-sdk",
+      "note": "Bug-label search total_count 21, incomplete_results false. #1486 and #1548 are included from their titles. #1509 was fetched and is open."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/java-sdk",
+      "note": "Bug-label search total_count 25, incomplete_results false. #955 and #1124 are included from their titles. #1270 and #1328 were fetched and are open."
+    },
+    {
+      "owner_repo": "github/github-mcp-server",
+      "note": "Bug-label search total_count 65, incomplete_results false. #3899 is included from its title. The other bug-labeled issues were not read."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/ext-skills",
+      "note": "Open-issue search total_count 13 and bug-label search total_count 0, both incomplete_results false. The 13 titles are SDK follow-ups, documentation tasks, and design questions. None was treated as a wire defect."
+    },
+    {
+      "owner_repo": "x402-foundation/x402",
+      "note": "Bug-label search total_count 21, incomplete_results false. #3803 was read and the header-size class was measured on eight new hosts. #3866, #4253, #3924, and #4554 are open and were not reproduced because no payment was sent."
+    },
+    {
+      "owner_repo": "solana-foundation/pay",
+      "note": "Bug-label search total_count 0, incomplete_results false. #541 was read and was not re-probed on the gateway it names. #542 and #455 are open and were not reproduced. #545 is a publish request."
+    },
+    {
+      "owner_repo": "a2aproject/A2A",
+      "note": "Bug-label search total_count 1, incomplete_results false. That issue, #1357, is about patch-release contents, not a wire defect."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-python",
+      "note": "Bug-label search total_count 0, incomplete_results false. #1507 and #1545 are open, their bodies were read, and they were not re-executed. #1567 was fetched and is open."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-js",
+      "note": "Bug-label search total_count 0, incomplete_results false. #809 and #856 are open, their bodies were read, and they were not re-executed."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-go",
+      "note": "Bug-label search total_count 1, incomplete_results false. That labeled issue is #564. #643 is open without the bug label; its body was read and the cited files were not."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-java",
+      "note": "Bug-label search total_count 0, incomplete_results false. #1298 is included from its title. #1366, #1370, and #1325 were fetched and are open."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-dotnet",
+      "note": "Bug-label search total_count 0, incomplete_results false. #463 was read. #592 was read and was not ranked as a .NET wire bug."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-samples",
+      "note": "Bug-label search total_count 0, incomplete_results false. No bug-labeled issue was returned."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-inspector",
+      "note": "Open-issue search total_count 4, incomplete_results false. #247 is a UI label that says JSONRPC 1.0. The wire protocol is not what that label claims, and the issue was not re-executed. It is a display bug, so it is not in the wire ranking."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-cli",
+      "note": "Bug-label search total_count 2, incomplete_results false. #136 is included from its title. #158 is open without the bug label; its title says JSON-RPC errors drop the 401 and 503 body. #175 is open and says a zero poll interval floods the agent. Neither #158 nor #175 was re-executed."
+    },
+    {
+      "owner_repo": "stripe/mpp-rb",
+      "note": "Open-issue search total_count 2, incomplete_results false. Both were checked against main. #39 is present in the source. #34's receipt claim is not present in the current middleware."
+    },
+    {
+      "owner_repo": "stripe/mpp-java",
+      "note": "Open-issue search total_count 2, incomplete_results false. #25 is included from its title and the code was not re-read. #35 is not a wire defect."
+    }
+  ],
+  "wire_issues": [
+    {
+      "owner_repo": "x402-foundation/x402",
+      "number": 3803,
+      "state": "open",
+      "title_verbatim": "[Bug]: PAYMENT-REQUIRED has no size budget; Bazaar examples push live 402s past Node's 16 KB and aiohttp's 8 KB header limits",
+      "html_url": "https://github.com/x402-foundation/x402/issues/3803",
+      "updated_at": "2026-12-02T20:35:00Z",
+      "comments": 136,
+      "labels": [],
+      "verification": "issue_body_read_and_live_header_measured",
+      "note": "Open. The issue body says aiohttp fails when one header line exceeds 8190 bytes, and Node fetch fails when response headers exceed 16384 bytes. This probe measured PAYMENT-REQUIRED lines over 8190 on eight hosts that were not in the Run 2 set. On those same responses the header field block stayed under 16384. This probe's urllib client received the headers. The Node failure was not reproduced here."
+    },
+    {
+      "owner_repo": "stripe/mpp-rb",
+      "number": 39,
+      "state": "open",
+      "title_verbatim": "Bug: FeePayerPolicy.for_chain_id maps mainnet to TESTNET policy",
+      "html_url": "https://github.com/stripe/mpp-rb/issues/39",
+      "updated_at": "2026-08-10T05:35:48Z",
+      "comments": 0,
+      "labels": [],
+      "verification": "source_on_default_branch",
+      "note": "Open. On default branch main, lib/mpp/methods/tempo/fee_payer_policy.rb for_chain_id returns TESTNET when the chain id is Defaults::CHAIN_ID or Defaults::TESTNET_CHAIN_ID. defaults.rb sets CHAIN_ID to 4217 and TESTNET_CHAIN_ID to 42431. TESTNET max_priority_fee_per_gas is 50000000000. DEFAULT is 10000000000. File blob d99815907e42a53fc35a3154bf458b4a3e11f55b and defaults blob 9e58a0d3ab8e457df892e2acbc06551f51cdd068. Not executed against a Tempo node."
+    },
+    {
+      "owner_repo": "stripe/mpp-rb",
+      "number": 34,
+      "state": "open",
+      "title_verbatim": "mpp-rb can emit Payment-Receipt on failed downstream responses and documents replay-prone defaults",
+      "html_url": "https://github.com/stripe/mpp-rb/issues/34",
+      "updated_at": "2026-08-22T17:49:56Z",
+      "comments": 1,
+      "labels": [],
+      "verification": "source_checked_receipt_claim_not_current",
+      "note": "Open. The receipt-on-failure claim is not the current main code. middleware.rb attaches Payment-Receipt only inside success_status?, and success_status? is true for integer codes from 200 through 299. Blob 0137aba49dcd1d2d062881959d5677a21ac214fe. The replay-store half of the issue was not re-checked."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-python",
+      "number": 1507,
+      "state": "open",
+      "title_verbatim": "[Bug]: JSON-RPC and REST client transports don't send `A2A-Version`, so a v1.0 server rejects them as 0.3",
+      "html_url": "https://github.com/a2aproject/a2a-python/issues/1507",
+      "updated_at": "2026-11-21T00:09:01Z",
+      "comments": 1,
+      "labels": [
+        "status:awaiting response",
+        "component: client"
+      ],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says JSON-RPC and REST transports do not themselves send A2A-Version, while the spec text it quotes requires the header and treats an empty value as 0.3. The cited SDK lines were not re-read here."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-python",
+      "number": 1545,
+      "state": "open",
+      "title_verbatim": "[Bug]: Push notifications are sent with Content-Type application/json instead of application/a2a+json",
+      "html_url": "https://github.com/a2aproject/a2a-python/issues/1545",
+      "updated_at": "2026-12-02T03:04:57Z",
+      "comments": 1,
+      "labels": [
+        "component: server",
+        "maintainers-only"
+      ],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says push notifications go out as application/json because the sender uses the httpx json argument, while the spec section it quotes requires application/a2a+json. Not re-executed."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-js",
+      "number": 809,
+      "state": "open",
+      "title_verbatim": "[Bug]: Express JSON-RPC handler replaces a request id of 0 with null in error responses",
+      "html_url": "https://github.com/a2aproject/a2a-js/issues/809",
+      "updated_at": "2026-11-06T07:23:52Z",
+      "comments": 1,
+      "labels": [],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says the Express JSON-RPC error path uses a logical or against req.body.id, so a request id of 0 is returned as null. JSON-RPC 2.0 allows 0 as an id. Not re-executed."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-js",
+      "number": 856,
+      "state": "open",
+      "title_verbatim": "[Bug]: agentCardHandler serves securitySchemes in the internal `$case` shape",
+      "html_url": "https://github.com/a2aproject/a2a-js/issues/856",
+      "updated_at": "2026-12-02T11:11:54Z",
+      "comments": 0,
+      "labels": [],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says agentCardHandler JSON.stringifies securitySchemes in an internal $case and value shape, which is not A2A 1.0 JSON. Not re-executed."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-go",
+      "number": 643,
+      "state": "open",
+      "title_verbatim": "[Bug]: activated A2A extensions are not exposed in responses",
+      "html_url": "https://github.com/a2aproject/a2a-go/issues/643",
+      "updated_at": "2026-11-27T12:15:39Z",
+      "comments": 0,
+      "labels": [],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says a successful JSON-RPC response omits the A2A-Extensions header after Extensions.Activate, and it points at extensions.go and jsonrpc.go at commit cac6958547cde518f84c982da71baded5af9d6e2. Those files were not re-read here. The bug label is not set."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-go",
+      "number": 564,
+      "state": "open",
+      "title_verbatim": "a2asrv and a2aacp: input validation and error details seen through a2a-serve",
+      "html_url": "https://github.com/a2aproject/a2a-go/issues/564",
+      "updated_at": "2026-11-07T13:36:43Z",
+      "comments": 0,
+      "labels": [
+        "bug"
+      ],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open, and it is the only open issue in this repo with the bug label (search total_count 1, incomplete_results false). The issue says SendMessage accepts a client role other than ROLE_USER, and that malformed JSON-RPC errors include Go unmarshal text. The reporter says it was reproduced. This session did not re-execute it."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/python-sdk",
+      "number": 3894,
+      "state": "open",
+      "title_verbatim": "stdio server sends no reply to a request line that fails JSON validation (e.g. a lone surrogate escape \"\\ud83d\"), so the call hangs",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3894",
+      "updated_at": "2026-11-28T04:45:13Z",
+      "comments": 5,
+      "labels": [
+        "bug",
+        "v2",
+        "v1"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: the stdio server sends no reply when a request line fails JSON validation. Not re-executed. The bug-label search for this repo returned total_count 203, incomplete_results false. That count is not a claim that every one of those issues was read."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/python-sdk",
+      "number": 2655,
+      "state": "open",
+      "title_verbatim": "Streamable HTTP server silently drops in-flight request when client reuses a JSON-RPC id",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/2655",
+      "updated_at": "2026-11-30T06:43:25Z",
+      "comments": 6,
+      "labels": [
+        "bug",
+        "ready for work",
+        "P2",
+        "fix proposed"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: the Streamable HTTP server drops an in-flight request when the client reuses a JSON-RPC id. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/typescript-sdk",
+      "number": 3261,
+      "state": "open",
+      "title_verbatim": "[v1] tools/list fails as a whole when outputSchema.properties contains a boolean subschema (accepted in v2)",
+      "html_url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/3261",
+      "updated_at": "2026-12-02T08:09:00Z",
+      "comments": 1,
+      "labels": [
+        "v1"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: tools/list fails as a whole when outputSchema.properties contains a boolean subschema. Not re-executed. The bug-label search returned total_count 100, incomplete_results false."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/typescript-sdk",
+      "number": 3263,
+      "state": "open",
+      "title_verbatim": "client_secret_basic: applyBasicAuth base64-encodes raw credentials instead of form-encoding each half (RFC 6749 §2.3.1)",
+      "html_url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/3263",
+      "updated_at": "2026-12-02T08:09:04Z",
+      "comments": 0,
+      "labels": [
+        "v2",
+        "v1"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: client_secret_basic base64-encodes raw credentials instead of the form-encoded form required by the OAuth basic method. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/java-sdk",
+      "number": 955,
+      "state": "open",
+      "title_verbatim": "Servlet transports serialize McpError exceptions instead of JSON-RPC error envelopes",
+      "html_url": "https://github.com/modelcontextprotocol/java-sdk/issues/955",
+      "updated_at": "2026-11-06T18:12:59Z",
+      "comments": 5,
+      "labels": [
+        "bug",
+        "ready for work",
+        "P2"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: servlet transports serialize McpError exceptions instead of JSON-RPC error envelopes. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/csharp-sdk",
+      "number": 1966,
+      "state": "open",
+      "title_verbatim": "POST /mcp with a missing or unparseable Content-Type returns HTTP 500 instead of a 4xx",
+      "html_url": "https://github.com/modelcontextprotocol/csharp-sdk/issues/1966",
+      "updated_at": "2026-11-17T16:26:16Z",
+      "comments": 5,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: POST /mcp with a missing or unparseable Content-Type returns HTTP 500 instead of a 4xx. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/rust-sdk",
+      "number": 1486,
+      "state": "open",
+      "title_verbatim": "OAuth discovery GET sends Accept: */* and gets 406 from Streamable HTTP servers",
+      "html_url": "https://github.com/modelcontextprotocol/rust-sdk/issues/1486",
+      "updated_at": "2026-12-01T13:37:17Z",
+      "comments": 3,
+      "labels": [
+        "T-security",
+        "T-transport",
+        "bug",
+        "ready for work",
+        "P3"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: OAuth discovery GET sends Accept */* and gets 406 from Streamable HTTP servers. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/go-sdk",
+      "number": 1391,
+      "state": "open",
+      "title_verbatim": "mcp: rejected request IDs receive no JSON-RPC error envelope",
+      "html_url": "https://github.com/modelcontextprotocol/go-sdk/issues/1391",
+      "updated_at": "2026-11-22T08:16:35Z",
+      "comments": 1,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: rejected request IDs receive no JSON-RPC error envelope. The bug-label search for this repo returned total_count 0, incomplete_results false. This issue is open without that label. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/modelcontextprotocol",
+      "number": 3370,
+      "state": "open",
+      "title_verbatim": "Origin validation rejects browser-based MCP clients on authenticated remote servers",
+      "html_url": "https://github.com/modelcontextprotocol/modelcontextprotocol/issues/3370",
+      "updated_at": "2026-11-06T18:28:50Z",
+      "comments": 11,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: origin validation rejects browser-based MCP clients on authenticated remote servers. Not re-executed. The bug-label search returned total_count 14, incomplete_results false."
+    },
+    {
+      "owner_repo": "solana-foundation/pay",
+      "number": 541,
+      "state": "open",
+      "title_verbatim": "x402 payment-required: resource.url is the paywall name, not the request URL",
+      "html_url": "https://github.com/solana-foundation/pay/issues/541",
+      "updated_at": "2026-11-01T20:09:46Z",
+      "comments": 0,
+      "labels": [],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says a pay.sh gateway set resource.url to the paywall name digital-energy-rpc instead of the request URL. That gateway was not probed here. The live resource.url mismatch in this wave is pool.linkrra.com, a different host. The bug-label search for this repo returned total_count 0, incomplete_results false."
+    },
+    {
+      "owner_repo": "solana-foundation/pay",
+      "number": 542,
+      "state": "open",
+      "title_verbatim": "HTML paywall rounds sub-cent prices to the nearest cent",
+      "html_url": "https://github.com/solana-foundation/pay/issues/542",
+      "updated_at": "2026-11-09T01:45:22Z",
+      "comments": 3,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: the HTML paywall rounds sub-cent prices to the nearest cent. Accept text/html was not sent. Not reproduced."
+    },
+    {
+      "owner_repo": "solana-foundation/pay",
+      "number": 455,
+      "state": "open",
+      "title_verbatim": "x402 batch-settlement: replayed voucher returns settlement JSON, not the purchased resource",
+      "html_url": "https://github.com/solana-foundation/pay/issues/455",
+      "updated_at": "2026-10-25T20:47:49Z",
+      "comments": 2,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: a replayed x402 batch voucher returns settlement JSON rather than the purchased resource. No voucher was replayed."
+    },
+    {
+      "owner_repo": "x402-foundation/x402",
+      "number": 3866,
+      "state": "open",
+      "title_verbatim": "[Bug]: @x402/fetch client signs and submits a payment for ANY amount the server declares in the 402 requirements — ×10 overcharge captured, spend limit is the only guard",
+      "html_url": "https://github.com/x402-foundation/x402/issues/3866",
+      "updated_at": "2026-12-02T07:05:29Z",
+      "comments": 57,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: the fetch client signs a payment for any amount the server declares. Not reproduced. No payment was sent."
+    },
+    {
+      "owner_repo": "x402-foundation/x402",
+      "number": 4253,
+      "state": "open",
+      "title_verbatim": "[Spec]: facilitator unavailability semantics undefined; sequential settle retries can double-pay",
+      "html_url": "https://github.com/x402-foundation/x402/issues/4253",
+      "updated_at": "2026-12-02T16:09:36Z",
+      "comments": 18,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: facilitator unavailability can lead to a second settle. Not reproduced. No payment was sent."
+    },
+    {
+      "owner_repo": "x402-foundation/x402",
+      "number": 3924,
+      "state": "open",
+      "title_verbatim": "[Bug]: Python MCP payment wrapper verifies and settles every payment against accepts[0], so multi-network accepts cannot work",
+      "html_url": "https://github.com/x402-foundation/x402/issues/3924",
+      "updated_at": "2026-10-30T20:42:53Z",
+      "comments": 4,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: the Python MCP payment wrapper settles against accepts[0] only. Not reproduced. No payment was sent."
+    },
+    {
+      "owner_repo": "x402-foundation/x402",
+      "number": 4554,
+      "state": "open",
+      "title_verbatim": "[Bug]: auth-capture custom operator on Arc: settle fails after a successful collect because the facilitator's USDC balance drops by the gas",
+      "html_url": "https://github.com/x402-foundation/x402/issues/4554",
+      "updated_at": "2026-12-01T23:48:24Z",
+      "comments": 1,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: an auth-capture settle fails after a successful collect. Not reproduced. No payment was sent. The bug-label search for this repo returned total_count 21, incomplete_results false."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/registry",
+      "number": 783,
+      "state": "open",
+      "title_verbatim": "Wrong server schema breaks clients",
+      "html_url": "https://github.com/modelcontextprotocol/registry/issues/783",
+      "updated_at": "2026-06-03T16:34:31Z",
+      "comments": 1,
+      "labels": [
+        "bug"
+      ],
+      "verification": "issue_body_read_not_a_full_scan",
+      "note": "Open, bug label set. The issue's example server object uses the 2025-09-16 server schema. A two-item registry page fetched at 2026-12-02T21:17:23Z started at ac.compare/air-conditioners and advertised https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json. This was not a scan of the registry, so the issue is not closed by that page."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/servers",
+      "number": 5176,
+      "state": "open",
+      "title_verbatim": "git: the string \"null\" for base_branch, contains or not_contains arrives as None (python-sdk#3055)",
+      "html_url": "https://github.com/modelcontextprotocol/servers/issues/5176",
+      "updated_at": "2026-11-30T05:32:20Z",
+      "comments": 2,
+      "labels": [
+        "bug",
+        "server-git",
+        "waiting-on-sdk",
+        "v2",
+        "blocked"
+      ],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open, bug label set. The issue says the git server turns the string null into None for str-or-None arguments, so a branch named null is not used. It points at python-sdk#3055. That SDK issue was not fetched in this session, and the git server was not run."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/inspector",
+      "number": 3098,
+      "state": "open",
+      "title_verbatim": "EMA leg 2 strips the trailing slash from the authorization server URL, so audience no longer equals the issuer",
+      "html_url": "https://github.com/modelcontextprotocol/inspector/issues/3098",
+      "updated_at": "2026-12-01T09:43:05Z",
+      "comments": 0,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open, and it is the only open bug-labeled issue in the search (total_count 1, incomplete_results false). Title: EMA leg 2 strips a trailing slash from the authorization server URL, so audience and issuer diverge. Not re-executed."
+    },
+    {
+      "owner_repo": "github/github-mcp-server",
+      "number": 3899,
+      "state": "open",
+      "title_verbatim": "search_issues fails on GHES 3.21: Field 'fullDatabaseId' doesn't exist on type 'IssueFieldDate'",
+      "html_url": "https://github.com/github/github-mcp-server/issues/3899",
+      "updated_at": "2026-11-19T16:53:25Z",
+      "comments": 0,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open, bug label set. Title: search_issues fails on GHES 3.21 because the field fullDatabaseId is not on IssueFieldDate. Not re-executed against GHES. The bug-label search returned total_count 65, incomplete_results false."
+    },
+    {
+      "owner_repo": "stripe/mpp-java",
+      "number": 25,
+      "state": "open",
+      "title_verbatim": "MemoryStore should evict claims once their challenge expires",
+      "html_url": "https://github.com/stripe/mpp-java/issues/25",
+      "updated_at": "2026-08-17T21:10:42Z",
+      "comments": 0,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: MemoryStore should evict claims once their challenge expires. The default-branch code was not re-read."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-dotnet",
+      "number": 463,
+      "state": "open",
+      "title_verbatim": "Task live coordination is process-local across server instances",
+      "html_url": "https://github.com/a2aproject/a2a-dotnet/issues/463",
+      "updated_at": "2026-10-21T12:53:56Z",
+      "comments": 1,
+      "labels": [],
+      "verification": "issue_body_read_not_reexecuted",
+      "note": "Open. The issue says SubscribeToTask and CancelTask coordination is process-local while task persistence can be shared. Not re-executed. The bug-label search for this repo returned total_count 0, incomplete_results false."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-cli",
+      "number": 136,
+      "state": "open",
+      "title_verbatim": "bug: a2a send exits 0 when the task fails or needs input, and a timeout hides the task ID",
+      "html_url": "https://github.com/a2aproject/a2a-cli/issues/136",
+      "updated_at": "2026-11-19T16:16:29Z",
+      "comments": 2,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open, bug label set. Title: a2a send exits 0 when the task fails or needs input. Not re-executed."
+    },
+    {
+      "owner_repo": "a2aproject/a2a-java",
+      "number": 1298,
+      "state": "open",
+      "title_verbatim": "HTTP+JSON CancelTask returns 409 Conflict instead of 400 Bad Request for TaskNotCancelableError",
+      "html_url": "https://github.com/a2aproject/a2a-java/issues/1298",
+      "updated_at": "2026-11-09T19:19:25Z",
+      "comments": 5,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: HTTP+JSON CancelTask returns 409 instead of 400 for TaskNotCancelableError. Not re-executed. The bug-label search returned total_count 0, incomplete_results false."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/rust-sdk",
+      "number": 1548,
+      "state": "open",
+      "title_verbatim": "Progress for a cancelled request is still written after notifications/cancelled",
+      "html_url": "https://github.com/modelcontextprotocol/rust-sdk/issues/1548",
+      "updated_at": "2026-12-02T18:17:38Z",
+      "comments": 2,
+      "labels": [
+        "T-service",
+        "T-transport",
+        "bug",
+        "ready for work",
+        "P1"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: progress for a cancelled request is still written after notifications/cancelled. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/go-sdk",
+      "number": 1209,
+      "state": "open",
+      "title_verbatim": "mcp: a malformed JSON frame terminates the stdio session",
+      "html_url": "https://github.com/modelcontextprotocol/go-sdk/issues/1209",
+      "updated_at": "2026-11-16T21:11:22Z",
+      "comments": 3,
+      "labels": [],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: a malformed JSON frame terminates the stdio session. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/java-sdk",
+      "number": 1124,
+      "state": "open",
+      "title_verbatim": "Client request handlers that complete empty send no JSON-RPC response",
+      "html_url": "https://github.com/modelcontextprotocol/java-sdk/issues/1124",
+      "updated_at": "2026-10-31T06:43:24Z",
+      "comments": 5,
+      "labels": [
+        "bug",
+        "area/client",
+        "P2"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: client request handlers that complete empty send no JSON-RPC response. Not re-executed."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/csharp-sdk",
+      "number": 1915,
+      "state": "open",
+      "title_verbatim": "`UseStructuredContent`: with the default serializer options, `structuredContent` omits a null property that `outputSchema` requires",
+      "html_url": "https://github.com/modelcontextprotocol/csharp-sdk/issues/1915",
+      "updated_at": "2026-12-01T21:22:05Z",
+      "comments": 2,
+      "labels": [
+        "bug"
+      ],
+      "verification": "title_and_open_state_only",
+      "note": "Open. Title: structuredContent omits a null property that the output schema requires, under the default serializer. Not re-executed."
+    }
+  ],
+  "checked_and_not_ranked": [
+    {
+      "owner_repo": "a2aproject/a2a-dotnet",
+      "number": 592,
+      "state": "open",
+      "html_url": "https://github.com/a2aproject/a2a-dotnet/issues/592",
+      "updated_at": "2026-11-11T20:30:14Z",
+      "note": "Open. The issue's own tracking note says the failure looks like an a2a-itk fixture, not a .NET transport defect. Not ranked as a .NET wire bug."
+    },
+    {
+      "owner_repo": "a2aproject/A2A",
+      "number": 1357,
+      "state": "open",
+      "html_url": "https://github.com/a2aproject/A2A/issues/1357",
+      "updated_at": "2026-06-26T14:45:58Z",
+      "note": "Open, and it is the only open bug-labeled issue in this spec repo (search total_count 1, incomplete_results false). It is about which changes belong in a patch release, not a wire defect."
+    },
+    {
+      "owner_repo": "solana-foundation/pay",
+      "number": 545,
+      "state": "open",
+      "html_url": "https://github.com/solana-foundation/pay/issues/545",
+      "updated_at": "2026-11-29T02:41:55Z",
+      "note": "Open. It asks to publish an npm package. Not a wire defect."
+    },
+    {
+      "owner_repo": "stripe/mpp-java",
+      "number": 35,
+      "state": "open",
+      "html_url": "https://github.com/stripe/mpp-java/issues/35",
+      "updated_at": "2026-09-26T06:35:25Z",
+      "note": "Open. It is a discussion of an identity check, not a wire defect. The title is not copied here because the sweep note does not need it."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/registry",
+      "number": 1885,
+      "state": "open",
+      "html_url": "https://github.com/modelcontextprotocol/registry/issues/1885",
+      "updated_at": "2026-11-21T08:55:42Z",
+      "note": "Open, bug label set. The title is the empty bug-report template. Not treated as a reproduced defect."
+    },
+    {
+      "owner_repo": "modelcontextprotocol/servers",
+      "number": 5636,
+      "state": "open",
+      "html_url": "https://github.com/modelcontextprotocol/servers/issues/5636",
+      "updated_at": "2026-12-02T08:59:42Z",
+      "note": "Open, bug label set. It is a local script swallowing a git error in interface-diff.mjs, not an MCP JSON-RPC defect. Not ranked as a protocol bug."
+    }
+  ],
+  "spec_reads": [
+    {
+      "url": "https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md",
+      "blob_sha": "fc720582dc2e7697997e8129680260081ba494fe",
+      "used_for": "PAYMENT-REQUIRED is the canonical location. Bodies are an implementation concern. A browser-intended server should send Access-Control-Allow-Origin on the 402 and name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A server may refuse browser origins. Missing Access-Control-Allow-Origin was therefore not ranked."
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md",
+      "blob_sha": "7f324a6d9af1a2403387dc64e65ad9555d2dd1fc",
+      "used_for": "PaymentRequired requires x402Version 2, resource, and accepts. Each accept requires scheme, network as CAIP-2, amount as a string, asset, payTo, and maxTimeoutSeconds. ResourceInfo.url is the URL of the protected resource."
+    }
+  ]
+}
