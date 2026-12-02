@@ -4,10 +4,14 @@ import { lstatSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { z } from "zod";
 
-const endpoint = "https://www.blockchainiq.co/api/x402/v1/event-risk";
-const network = "eip155:8453";
-const asset = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const recipient = "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e";
+export const blockchainIqPaymentTerms = Object.freeze({
+  origin: "https://www.blockchainiq.co",
+  network: "eip155:8453",
+  asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  recipient: "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+});
+const { origin, network, asset, recipient } = blockchainIqPaymentTerms;
+const endpoint = `${origin}/api/x402/v1/event-risk`;
 const priceCeiling = 50_000;
 const bodyLimit = 256 * 1024;
 const client = new x402HTTPClient(new x402Client());
@@ -170,6 +174,12 @@ async function probe(fetchImpl, url, maxAtomic, signal) {
   }
 }
 
+export function matchesEventRiskInput(calendar, input) {
+  return calendar.data.days === input.days && calendar.count === calendar.data.events.length &&
+    calendar.data.highImportance <= calendar.count &&
+    calendar.data.events.every(row => row.importance >= input.minImportance);
+}
+
 function receiveCalendar(received, original, input, maxAtomic) {
   const ref = attempt.parse(original);
   if (received.phase === "failed_reconciled") return { status: "payment_failed_reconciled", attempt: ref };
@@ -189,8 +199,7 @@ function receiveCalendar(received, original, input, maxAtomic) {
       // The existing attempt still owns the payment when delivery cannot be used.
     }
   }
-  if (!data || data.data.days !== input.days || data.count !== data.data.events.length ||
-      data.data.highImportance > data.count || data.data.events.some(row => row.importance < input.minImportance)) {
+  if (!data || !matchesEventRiskInput(data, input)) {
     return { status: "paid_output_invalid", attempt: ref };
   }
   return { status: "ok", receiptId: settlement.receiptId, calendar: data };
