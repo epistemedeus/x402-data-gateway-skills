@@ -34,7 +34,7 @@ export async function publishedExactPriceHelp(fetchImpl) {
     if (unit?.id !== unitId || extensions?.["neomorphic:signature"]?.key !== signature ||
         !["fixed", "verified"].includes(extensions["neomorphic:status"]) ||
         typeof summary !== "string") return null;
-    const fix = summary.slice(0, 300).replace(/[\p{C}\s]+/gu, " ").trim();
+    const fix = summary.slice(0, 300).replace(/[\p{Other}\p{White_Space}]+/gu, " ").trim();
     return fix ? { fix, url: `${unitUrl}/` } : null;
   } catch {
     return null;

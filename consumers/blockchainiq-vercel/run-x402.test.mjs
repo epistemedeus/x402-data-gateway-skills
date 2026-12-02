@@ -406,10 +406,33 @@ test("SDK quote refusal keeps its error when published help is missing or unavai
   assert.deepEqual(await cliPriceRefusal(t, forbidden, { selectedAsset: payer }), { helpRequests: 0, stderr: [priceError] });
 });
 
+test("SDK quote refusal formats a Unicode fix on one line and restores it after missing help", async t => {
+  const summary = " \tCompare prices\u0007before signing.\nKeep USDC\u2028for Café\u00a0東京 🚀\u200bready. \r\n";
+  const unit = {
+    id: commonsUnit,
+    extensions: {
+      "neomorphic:signature": { key: "x402/x402-fetch/overcharge-under-spend-cap" },
+      "neomorphic:status": "fixed",
+      "neomorphic:fix": { summary },
+    },
+  };
+  const positive = {
+    helpRequests: 1,
+    stderr: [priceError, "fix: Compare prices before signing. Keep USDC for Café 東京 🚀 ready.", `see: ${commonsUrl}/`],
+  };
+  const published = () => Response.json(unit);
+  assert.deepEqual(await cliPriceRefusal(t, published), positive);
+  assert.deepEqual(await cliPriceRefusal(t, () => new Response(null, { status: 404 })), {
+    helpRequests: 1,
+    stderr: [priceError],
+  });
+  assert.deepEqual(await cliPriceRefusal(t, published), positive);
+});
+
 test("SDK quote refusal shows help from the pinned native Commons unit", { skip: !commonsSource }, async t => {
   const units = readFileSync(join(commonsSource, "units.json"));
   const problem = join(commonsSource, "problem.mjs");
-  assert.equal(checkSha256(units), "43f47dc007d55539d24153ddfdb18422b5a9b71cb91e68321f81c2393fd1dbc4");
+  assert.equal(checkSha256(units), "5ea946e709eb8eb662747ea64ddcebea1749194fc5dbccf9950ee9724a3b177a");
   assert.equal(checkSha256(readFileSync(problem)), "060291f93a8ba8beb002e31e9177b321b6517977836b1b3f13df4603bc31b908");
   const unit = JSON.parse(units).find(row => row.id === commonsUnit);
   const { helpFor } = await import(pathToFileURL(problem).href);
