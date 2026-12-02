@@ -1,0 +1,24 @@
+name: x402 cors and tags
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-cors-and-tags-check@<ref>
+        with:
+          urls: https://example.com/your-402
+          specs: openapi.json
+
+# Replace <ref> with a commit or tag that contains this action.
+# This file is an example. It is not a workflow in .github/workflows, and it
+# does not publish a status badge. Badge instructions:
+# https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+#
+# Template only. OWNER and REPO are placeholders, not a live badge:
+# [![x402 CORS and tags check, Commons unit ku_e31c883cc12e7fd084197e86774fed0e](https://github.com/OWNER/REPO/actions/workflows/x402-cors-and-tags.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/x402-cors-and-tags.yml)

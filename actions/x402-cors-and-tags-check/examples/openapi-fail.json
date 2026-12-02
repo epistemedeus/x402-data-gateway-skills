@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Example paid API", "version": "1" },
+  "paths": {
+    "/price": {
+      "get": {
+        "responses": {
+          "402": {
+            "description": "Payment required.",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": { "type": "string" },
+                "example": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9wcmljZSIsInRhZ3MiOlsiYWxwaGEiLCJiZXRhIiwiZ2FtbWEiLCJkZWx0YSIsImVwc2lsb24iLCJ6ZXRhIl19fQ=="
+              },
+              "Access-Control-Expose-Headers": {
+                "schema": { "type": "string" },
+                "example": "link, per-page, total"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
