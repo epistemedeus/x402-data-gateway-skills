@@ -1,0 +1,17 @@
+name: x402 wire watch
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@${{ vars.WIRE_WATCH_REF }}
+        with:
+          urls: ${{ vars.WIRE_WATCH_URL }}
