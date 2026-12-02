@@ -48,6 +48,18 @@ For an unknown outcome, use the stored payer, authorization nonce when available
 
 The runner uses `@x402/fetch`, `@x402/core`, and `@x402/evm` 2.33.0. [Official x402 fetch example at the matching release](https://github.com/x402-foundation/x402/blob/60d769393d3814b1f588325dcd8d3422411de9ff/examples/typescript/clients/fetch/index.ts)
 
+## Verify an exact price before signing
+
+From the installed consumer directory, run the standalone [inert SDK demo](./exact-amount-demo.mjs).
+
+```sh
+node exact-amount-demo.mjs
+```
+
+The caller agrees to 10,000 atomic USDC for a specific GET, rail, asset and recipient before the exchange. A 100,000 atomic quote fits the 1,000,000 atomic cap. The SDK selects it, then the caller's `onBeforePaymentCreation` hook refuses it with zero signer calls. An unchanged quote reaches one instrumented signer call and stops inside the inert transport. This caller pattern binds price before signing. Server settlement and settle-once guarantees are outside the demo. [Upstream x402 issue #3866](https://github.com/x402-foundation/x402/issues/3866)
+
+On an exact-price refusal, the CLI prints the original error and adds the fix and canonical URL if the matching public Commons record is available. `node run-x402.mjs --handoff` reads the published successor-note instructions when available and prints their URL. It performs no note write. Commons help carries no seller inputs or credentials. Contact `contact@neomorphic.io` for help.
+
 ## Vercel AI SDK Event Risk tool
 
 Use this server-side tool to look up scheduled economic releases, rate decisions, auctions, and crypto or regulatory events before a scheduled action. The tool takes `days` (integer 1 to 90) and `minImportance` (1, 2, or 3). A received calendar includes dated events, Eastern times where known, importance, and source links.

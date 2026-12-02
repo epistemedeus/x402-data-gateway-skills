@@ -9,8 +9,9 @@ import { isDeepStrictEqual, parseArgs } from "node:util";
 import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import { ExactEvmScheme } from "@x402/evm/exact/client";
 import { durableReplace } from "../../skills/received-useful-work/scripts/delivery-contracts/durable.mjs";
+import { publishedExactPriceHelp, publishedSuccessorInstructions } from "./commons-help.mjs";
 import {
-  address, asset, bindRequest, hash, network, origin, outputLimit, parseOutput,
+  address, asset, bindRequest, ExactPriceError, hash, network, origin, outputLimit, parseOutput,
   readSettlement, recipient, RunnerError, sameAddress, validateQuote,
 } from "./payment-contract.mjs";
 
@@ -313,15 +314,38 @@ function readArguments(args) {
   return { route, execute, reconcile, attemptFile };
 }
 
-async function main() {
+export async function runX402Cli(args, {
+  run = runX402,
+  fetchCommons = globalThis.fetch,
+  stdout = line => console.log(line),
+  stderr = line => console.error(line),
+} = {}) {
+  if (args.length === 1 && args[0] === "--handoff") {
+    const instructions = await publishedSuccessorInstructions(fetchCommons);
+    if (instructions) {
+      stdout(instructions);
+      return 0;
+    }
+    stderr("Commons successor instructions are unavailable. Contact contact@neomorphic.io.");
+    return 2;
+  }
   try {
-    const result = await runX402(process.argv.slice(2));
-    console.log(JSON.stringify(result, null, 2));
-    if (result.status === "payment_unknown" || result.status === "paid_output_invalid") process.exitCode = 3;
+    const result = await run(args);
+    stdout(JSON.stringify(result, null, 2));
+    return result.status === "payment_unknown" || result.status === "paid_output_invalid" ? 3 : 0;
   } catch (error) {
-    console.error(error instanceof RunnerError ? error.message : "Request refused or unavailable. Check the README commands and preserve any attempt file.");
-    process.exitCode = 2;
+    stderr(error instanceof RunnerError ? error.message : "Request refused or unavailable. Check the README commands and preserve any attempt file.");
+    if (error instanceof ExactPriceError) {
+      const help = await publishedExactPriceHelp(fetchCommons);
+      if (help) {
+        stderr(`fix: ${help.fix}`);
+        stderr(`see: ${help.url}`);
+      }
+    }
+    return 2;
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await runX402Cli(process.argv.slice(2));
+}
