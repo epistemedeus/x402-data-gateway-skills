@@ -14,7 +14,7 @@ import {
   readSettlement, recipient, RunnerError, sameAddress, validateQuote,
 } from "./payment-contract.mjs";
 
-const partnerHeader = "x-biq-partner";
+const partnerHeader = "x-biq-partner-key";
 const journalVersion = "blockchainiq.x402-attempt.v1";
 const fileLimit = 512 * 1024;
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");

@@ -32,7 +32,7 @@ node run-x402.mjs --execute \
   --attempt-file "$HOME/.blockchainiq-event-risk-attempt.json"
 ```
 
-Event Risk also accepts the bare endpoint (defaults to 7 days and minimum importance 1) or both query fields in the shown order. An existing listing partner can optionally supply `BIQ_PARTNER_LISTING_KEY` in the environment. The `X-BIQ-Partner` header goes only to the exact requested BlockchainIQ URL.
+Event Risk also accepts the bare endpoint (defaults to 7 days and minimum importance 1) or both query fields in the shown order. An existing listing partner can optionally supply `BIQ_PARTNER_LISTING_KEY` in the environment. The `x-biq-partner-key` header goes only to the exact requested BlockchainIQ URL.
 
 `settlement_reported` includes the server's `PAYMENT-RESPONSE`, transaction hash, validated endpoint data, and SHA-256 of the response bytes. Check the Base transaction independently to confirm settlement. The attempt file retains the receipt and body together. Both `payment_unknown` and `paid_output_invalid` exit with code 3 and hold the original attempt. An HTTP 200 alone leaves payment unknown.
 

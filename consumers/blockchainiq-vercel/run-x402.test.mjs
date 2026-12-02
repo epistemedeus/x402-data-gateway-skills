@@ -121,7 +121,8 @@ function sdkFixture(path, { offer = quote(), reply = () => output(brief), partne
       assert.equal(request.method, "GET");
       assert.equal(request.redirect, "error");
       assert.equal(request.credentials, "omit");
-      assert.equal(request.headers.get("x-biq-partner"), partnerKey ?? null);
+      assert.ok(request.headers.get("x-biq-partner-key") === (partnerKey ?? null), "Unexpected partner header");
+      assert.equal(request.headers.has("x-biq-partner"), false);
       assert.equal(request.headers.get("x-payment"), null);
       const payment = request.headers.get("payment-signature");
       if (requests.length === 1) {
@@ -170,7 +171,9 @@ for (const [url, amount, body] of [[briefUrl, "10000", brief], [eventUrl, "50000
     const wire = wireReceipt({ amount });
     const fixture = sdkFixture(path, { offer: quote(url, amount, body), reply: () => output(body, wire), partnerKey: partnerFixture });
     const args = executeArgs(path, url, amount);
-    const result = await runX402(args, fixture);
+    process.env.BIQ_PARTNER_LISTING_KEY = partnerFixture;
+    t.after(() => { delete process.env.BIQ_PARTNER_LISTING_KEY; });
+    const result = await runX402(args, { ...fixture, getPartnerKey: undefined });
     assert.equal(fixture.requests.length, 2);
     assert.equal(fixture.typedData.length, 1);
     const [{ domain, primaryType, message }] = fixture.typedData;
@@ -281,6 +284,7 @@ test("partner header only reaches the exact resource and both unsigned and signe
   const path = file(t);
   const args = executeArgs(path);
   const unsafeDestination = "https://example.invalid/collect";
+  await assert.rejects(runX402(executeArgs(path, unsafeDestination), offline), /outside the two BlockchainIQ resources/);
   const redirect = () => Response.redirect(unsafeDestination, 307);
   const fakeFollowed = challenge(quote());
   Object.defineProperties(fakeFollowed, { redirected: { value: true }, url: { value: unsafeDestination } });
@@ -295,7 +299,8 @@ test("partner header only reaches the exact resource and both unsigned and signe
       fetchImpl: async request => {
         visited.push(request.url);
         assert.equal(request.redirect, "error");
-        assert.equal(request.headers.get("x-biq-partner"), partnerFixture);
+        assert.ok(request.headers.get("x-biq-partner-key") === partnerFixture, "Missing partner header");
+        assert.equal(request.headers.has("x-biq-partner"), false);
         return response;
       },
     }), /redirect|response URL/);
