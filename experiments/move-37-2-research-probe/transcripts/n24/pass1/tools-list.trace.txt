@@ -1,0 +1,506 @@
+== Info: Host mrk.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 216.150.1.1, 216.150.1.65
+== Info:   Trying 216.150.1.1:443...
+== Info: Connected to mrk.ae (216.150.1.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......+K;A...S...<.....#U.....`%\f...P eh......F~.-.....js.;..R.
+0040: z.V[#.P.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mrk.ae......................................
+00c0: ...http/1.1.........1.....*.(...................................
+0100: ......+........-.....3.&.$... 'z.+..b./.. .Q."QUSzGmu.F...z.._..
+0140: ................................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..#.......*.4....K.........<#.c... eh......F~.-.....js.;..R.
+0040: z.V[#.P......+.....3.$... .?7...H.:-...../.E`...,....?..r.
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .............http/1.1....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 4068 bytes (0xfe4)
+0000: ...........0...0...........(]~....../D2/._..0...*.H........031.0
+0040: ...U....US1.0...U....Let's Encrypt1.0...U....YR20...261020215724
+0080: Z..270118215723Z0.1.0...U....*.mrk.ae0.."0...*.H.............0..
+00c0: .......'g.......1.6..v.a.v..."..>p.Q,.Z.ak.kQ[.V....VEE..'...%.H
+0100: .,'..<.S..-.u.D.*...#.3*g..1.......Qnt..1...p......,..%....q~.T.
+0140: <...xX.......Br..u.....R..pU..../.pr....=..]b?..dh^T[.J\.. :...;
+0180: .~..._....Hi....,g3M.4...F. "!4.VIj,......W...<..`P....j...A....
+01c0: ..O.0].........0...0...U...........0...U.%..0...+.......0...U...
+0200: ....0.0...U.......|......W..J))[!...W0...U.#..0...@.-&y.2 ...r..
+0240: 2.....03..+........'0%0#..+.....0...http://yr2.i.lencr.org/0...U
+0280: ....0...*.mrk.ae..mrk.ae0...U. ..0.0...g.....0-..U...&0$0". ....
+02c0: http://yr2.c.lencr.org/5.crl0.....+.....y............w.......S.j
+0300: J..WI.....,....d...........[.E......H0F.!.._~4......T.BO...;..].
+0340: .}..*......!...d...@.4..0z.X....)..t...$...w.......k......I...U.
+0380: ..O.0.q.x...........[.K\.......[.....H0F.!.....BbR.q.....-.T.Q+.
+03c0: l......b....!..........\.......vZ..'kb.....5$.0...*.H...........
+0400: ..B..#.DT..Dds)[w.n..(.....Y.<..].$..zC......#..*..-O.....J..<..
+0440: ....H.5M.B.....bk...'.Ku.$.GU.e ..[.+>.&,..Z.F.....I;f...\......
+0480: ..."....mq.q.w.gr.*..oL...8.b.6S?..p...>....{..r..s.......=.t...
+04c0: ...WE....6v...()....V".C.;.....WM.9.w.K.s..O.s...r..B..K....$j,.
+0500: &......0...0..........N.$.~$...-../...0...*.H........0.1.0...U..
+0540: ..US1.0...U....ISRG1.0...U....Root YR0...250903000000Z..28090223
+0580: 5959Z031.0...U....US1.0...U....Let's Encrypt1.0...U....YR20.."0.
+05c0: ..*.H.............0...........p..j..%...._.x..]..-./...X.[.....!
+0600: ....P'...NG....:.o.p..N..h...n...r.*....o|......................
+0640: .....L.\.G.......j..<Z.8e @......o;..i...P.+..Q.....*i..z+..}..2
+0680: M.......u..n[.DMq/..k\.E[R.........8...8..._...(.O..6..7....6sWM
+06c0: .C..<^W......h....h.N.&Q=o.........0..0...U...........0...U.%..0
+0700: ...+.......0...U.......0.......0...U......@.-&y.2 ...r..2.....0.
+0740: ..U.#..0.....[`."m@(}?.....R.Q.02..+........&0$0"..+.....0...htt
+0780: p://yr.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http:
+07c0: //yr.c.lencr.org/0...*.H.............teD.g.......>%..2pt.K..o...
+0800: *^.7.....ef.Sx2....x.........O.....S.K...../M..c....h....'z..w..
+0840: ..-.q?..0..I._2.%..|..Jf5bTF..:....L.+#1'*`.N...a.....L..RHz.k..
+0880: Mx..Ik...^[.Wg?W..PZ....g....WM...p..^t.@.X...l..?.|Wu...}.r....
+08c0: ..w..!........Z...y.s..1.i.._..+....*..\l....@bT((.J.^j....8....
+0900: "&.*...!....!'...WQ...n6e..s..1R..../..M....q.C...U^..?....s....
+0940: ..y..3..m.z........5...4..%.x.5.A%|..1.:....9.k.[.......A..F. .`
+0980: ^.W..K....ZfwYa......M.7{...<..c.YS.O.J....o..&q`W...|r-.`..)...
+09c0: .1.1.Q..>Bzt.......3...+..3.........|.....0...0............Km...
+0a00: .|......i.0...*.H........0O1.0...U....US1)0'..U... Internet Secu
+0a40: rity Research Group1.0...U....ISRG Root X10...260513000000Z..320
+0a80: 902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YR0.."0.
+0ac0: ..*.H.............0..........&s{.$.ub......yN.A&....Q^.[....cb.@
+0b00: C......@"H3\D.p......,.@X...?...]0.........a....s#...!.NW...../.
+0b40: .{+........`.........$:..PM$.>8...U/`...?...e.... H...B*..kVS..S
+0b80: ..Xq..4....f..4..\...&.Y7.$........n<..7...T...D;.; .A....83..+.
+0bc0: !...'^Y.. p.X...Y......h....n. e..8Ou...u...&nV.[F.%/......9.\(.
+0c00: C... ....6.T....7a|.D.V+....s..4.......wA!3W.,x.-......?...Y....
+0c40: ..5p.P@...sa.~.4...C...9........)!.GCR........g..y..B.urIZT.}j..
+0c80: ..3..G.y.S2&.#..<.....j[$C[...>x<...8~..M..!hG..J.u.$B-../..[c.i
+0cc0: ....Pz<Q....G+l.z..~vDX............0..0...U...........0...U.%..0
+0d00: ...+.......0...U.......0....0...U........[`."m@(}?.....R.Q.0...U
+0d40: .#..0...y.Y.{....s.....X...n02..+........&0$0"..+.....0...http:/
+0d80: /x1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://x
+0dc0: 1.c.lencr.org/0...*.H.............<......~}..c&...%#.-...owr(...
+0e00: ..._....R..-....9.0.g..96..#.$.....!R(.V.u....].U.....Auc.Uq..Y.
+0e40: ........O..A..&.-I.4.s...F...D.q.hH.....p.%#.a..$.0......Uf.....
+0e80: ...>{..;2...v{..G&.....!.B..\e...D&.42ygU.ho...`Y.y.....7.Zv.>/.
+0ec0: .$...z.6.....?G.&...KC........,%9..e.....r....$..B..oj.6...J...B
+0f00: ...xnL.&.v.....I..,...1.....w.....S..y.v.|..:3~.Y...|<7^5..e....
+0f40: .uO....b1...dR..d.~./.O?n.Dc..i.KxE".S|.k.F}G4..A.+......)m.....
+0f80: C ..c.fW(.3.C2/....H.B.C0..2/..........V...L...*..<;.+..R..1q...
+0fc0: ...S...j..F....1.}7.......\.K....`..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........H.0.]emB..P....O..|...6lX...R....!..b.5.Z..1..3....R.QU|
+0040: .U... .....[t{....%w..c...q{zP%t.B.>..p....SM..f................
+0080: *.T.M..o.3.t..^midZ...;..6AY..^.B?..a.8.'LNK..A..H\."..#.#.;...}
+00c0: .n.......M.l1y%..C..!..6.v...-....:..\(.8-.67....O.........{...O
+0100: ..:P.\..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ...2d.+.^....o...-....n...>..r..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... .P....N......#zhk.A.?z..Gb|Th...
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=*.mrk.ae
+== Info:  start date: Oct 20 21:57:24 2026 GMT
+== Info:  expire date: Jan 18 21:57:23 2027 GMT
+== Info:  subjectAltName: host "mrk.ae" matched cert's "mrk.ae"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YR2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....Q
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 262 bytes (0x106)
+0000: POST /api/mcp HTTP/1.1
+0018: Host: mrk.ae
+0026: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0066: ic.io)
+006e: Connection: close
+0081: Content-Type: application/json
+00a1: Accept: application/json, text/event-stream
+00ce: MCP-Protocol-Version: 2025-03-26
+00f0: Content-Length: 58
+0104: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:.r.....i.2K...^..h....i.)m...l.....T.H....2.|*~oTh.....(B
+0040: ~]...F.=..J<v.d.vn.p.Ma......$).....w..=....{"oP.mH....!..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 120 bytes (0x78)
+0000: Access-Control-Allow-Headers: Content-Type, Accept, Authorizatio
+0040: n, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID
+<= Recv header, 50 bytes (0x32)
+0000: Access-Control-Allow-Methods: GET, POST, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 69 bytes (0x45)
+0000: Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Vers
+0040: ion
+<= Recv header, 31 bytes (0x1f)
+0000: Access-Control-Max-Age: 86400
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:00 GMT
+<= Recv header, 34 bytes (0x22)
+0000: Mcp-Protocol-Version: 2025-06-18
+<= Recv header, 16 bytes (0x10)
+0000: Server: Vercel
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=63072000
+<= Recv header, 26 bytes (0x1a)
+0000: X-Matched-Path: /api/mcp
+<= Recv header, 22 bytes (0x16)
+0000: X-Vercel-Cache: MISS
+<= Recv header, 59 bytes (0x3b)
+0000: X-Vercel-Id: cle1::iad1::ctm2q-1796243039998-fb52f9650bc0
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2366 bytes (0x93e)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"ask","title"
+0040: :"Natural-language property search","description":"Answer a free
+0080: -text Dubai property question (e.g. '2 bed off-plan in Dubai Hil
+00c0: ls under 3M handover 2027'). Parses community, developer, bedroo
+0100: ms, price, stage, handover year and type, then returns schema.or
+0140: g-typed results with mrk.ae URLs.","inputSchema":{"type":"object
+0180: ","properties":{"q":{"type":"string","description":"The question
+01c0:  in plain language"},"limit":{"type":"integer","description":"Ma
+0200: x results (1-25)","minimum":1,"maximum":25,"default":10}},"requi
+0240: red":["q"],"additionalProperties":false},"annotations":{"title":
+0280: "Natural-language property search","readOnlyHint":true,"openWorl
+02c0: dHint":false,"idempotentHint":true}},{"name":"search_projects","
+0300: title":"Search Dubai projects","description":"Search thousands o
+0340: f Dubai residential projects (DLD-registered plus MRK-researched
+0380:  new launches). Filter by community, developer, stage, handover 
+03c0: year, starting-price range, bedrooms and type. Returns compact s
+0400: ummaries with canonical URLs.","inputSchema":{"type":"object","p
+0440: roperties":{"query":{"type":"string","description":"Free text ma
+0480: tched against name, developer, community and summary"},"communit
+04c0: y":{"type":"string","description":"Community name or slug, e.g. 
+0500: 'Dubai Hills Estate' or 'business-bay'"},"developer":{"type":"st
+0540: ring","description":"Developer name or slug, e.g. 'Emaar' or 'so
+0580: bha-realty'"},"status":{"type":"string","description":"Construct
+05c0: ion stage","enum":["off-plan","ready"]},"handoverYear":{"type":"
+0600: integer","description":"Handover / completion year, e.g. 2027","
+0640: minimum":1990,"maximum":2040},"minPriceAed":{"type":"number","de
+0680: scription":"Minimum developer starting price in AED (projects wi
+06c0: thout a price are excluded when set)","minimum":0},"maxPriceAed"
+0700: :{"type":"number","description":"Maximum developer starting pric
+0740: e in AED","minimum":0},"bedrooms":{"type":"integer","description
+0780: ":"Bedroom count offered (0 = studio)","minimum":0,"maximum":10}
+07c0: ,"type":{"type":"string","description":"Property type","enum":["
+0800: apartment","villa","townhouse","penthouse"]},"sort":{"type":"str
+0840: ing","description":"Sort order","enum":["relevance","price_asc",
+0880: "price_desc","handover_asc","handover_desc","name"],"default":"r
+08c0: elevance"},"limit":{"type":"integer","description":"Max results 
+0900: (1-50)","minimum":1,"maximum":50,"default":10}},"additionalPro
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1724 bytes (0x6bc)
+0000: perties":false},"annotations":{"title":"Search Dubai projects","
+0040: readOnlyHint":true,"openWorldHint":false,"idempotentHint":true}}
+0080: ,{"name":"get_project","title":"Get project","description":"Full
+00c0:  facts for one project by slug or exact name: developer, communi
+0100: ty, status, handover, starting prices by unit type, payment plan
+0140: , highlights, considerations and cited sources.","inputSchema":{
+0180: "type":"object","properties":{"slug":{"type":"string","descripti
+01c0: on":"Project slug (from search_projects) or exact project name"}
+0200: },"required":["slug"],"additionalProperties":false},"annotations
+0240: ":{"title":"Get project","readOnlyHint":true,"openWorldHint":fal
+0280: se,"idempotentHint":true}},{"name":"compare_projects","title":"C
+02c0: ompare projects","description":"Side-by-side comparison of 2 to 
+0300: 5 projects by slug: developer, community, stage, handover, start
+0340: ing price, unit types, payment plan.","inputSchema":{"type":"obj
+0380: ect","properties":{"slugs":{"type":"array","items":{"type":"stri
+03c0: ng"},"minItems":2,"maxItems":5,"description":"Project slugs"}},"
+0400: required":["slugs"],"additionalProperties":false},"annotations":
+0440: {"title":"Compare projects","readOnlyHint":true,"openWorldHint":
+0480: false,"idempotentHint":true}},{"name":"list_developers","title":
+04c0: "List developers","description":"List Dubai developers with proj
+0500: ect counts (off-plan vs ready), optionally filtered by name text
+0540: . Sorted by project count.","inputSchema":{"type":"object","prop
+0580: erties":{"query":{"type":"string","description":"Optional name f
+05c0: ilter"},"limit":{"type":"integer","description":"Max results (1-
+0600: 200)","minimum":1,"maximum":200,"default":25}},"additionalProper
+0640: ties":false},"annotations":{"title":"List developers","readOnlyH
+0680: int":true,"openWorldHint":false,"idempotentHint":true}},{"na
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 4744 bytes (0x1288)
+0000: me":"get_developer","title":"Get developer","description":"Devel
+0040: oper profile: project count, off-plan/ready split, communities, 
+0080: starting-price statistics and its top projects.","inputSchema":{
+00c0: "type":"object","properties":{"developer":{"type":"string","desc
+0100: ription":"Developer name or slug"},"projectLimit":{"type":"integ
+0140: er","description":"Projects to include (0-50)","minimum":0,"maxi
+0180: mum":50,"default":15}},"required":["developer"],"additionalPrope
+01c0: rties":false},"annotations":{"title":"Get developer","readOnlyHi
+0200: nt":true,"openWorldHint":false,"idempotentHint":true}},{"name":"
+0240: list_communities","title":"List communities","description":"List
+0280:  Dubai communities with project counts and lowest starting price
+02c0: , optionally filtered by name text. Sorted by project count.","i
+0300: nputSchema":{"type":"object","properties":{"query":{"type":"stri
+0340: ng","description":"Optional name filter"},"limit":{"type":"integ
+0380: er","description":"Max results (1-300)","minimum":1,"maximum":30
+03c0: 0,"default":25}},"additionalProperties":false},"annotations":{"t
+0400: itle":"List communities","readOnlyHint":true,"openWorldHint":fal
+0440: se,"idempotentHint":true}},{"name":"get_community","title":"Get 
+0480: community","description":"Community stats: project count, off-pl
+04c0: an/ready split, developers, starting-price bands (lowest/median/
+0500: highest) and top projects.","inputSchema":{"type":"object","prop
+0540: erties":{"community":{"type":"string","description":"Community n
+0580: ame or slug"},"projectLimit":{"type":"integer","description":"Pr
+05c0: ojects to include (0-50)","minimum":0,"maximum":50,"default":15}
+0600: },"required":["community"],"additionalProperties":false},"annota
+0640: tions":{"title":"Get community","readOnlyHint":true,"openWorldHi
+0680: nt":false,"idempotentHint":true}},{"name":"search_listings","tit
+06c0: le":"Search live sale listings","description":"Search MRK Real E
+0700: state's live sale listings (from the MRK CRM, refreshed every 5 
+0740: minutes). Filter by text, location, type, price and bedrooms.","
+0780: inputSchema":{"type":"object","properties":{"query":{"type":"str
+07c0: ing","description":"Free text matched against title, location, t
+0800: ype and features"},"location":{"type":"string","description":"Lo
+0840: cality text, e.g. 'Palm Jumeirah'"},"type":{"type":"string","des
+0880: cription":"Property type text, e.g. 'Villa', 'Apartment'"},"minP
+08c0: riceAed":{"type":"number","description":"Minimum price in AED","
+0900: minimum":0},"maxPriceAed":{"type":"number","description":"Maximu
+0940: m price in AED","minimum":0},"bedrooms":{"type":"integer","descr
+0980: iption":"Exact bedrooms","minimum":0,"maximum":20},"limit":{"typ
+09c0: e":"integer","description":"Max results (1-50)","minimum":1,"max
+0a00: imum":50,"default":10}},"additionalProperties":false},"annotatio
+0a40: ns":{"title":"Search live sale listings","readOnlyHint":true,"op
+0a80: enWorldHint":true}},{"name":"get_listing","title":"Get listing",
+0ac0: "description":"Full details of one live MRK sale listing by web 
+0b00: slug or reference.","inputSchema":{"type":"object","properties":
+0b40: {"slug":{"type":"string","description":"Listing web slug or refe
+0b80: rence"}},"required":["slug"],"additionalProperties":false},"anno
+0bc0: tations":{"title":"Get listing","readOnlyHint":true,"openWorldHi
+0c00: nt":true}},{"name":"calculate_purchase_costs","title":"Dubai pur
+0c40: chase costs","description":"Itemised one-off costs of buying in 
+0c80: Dubai using MRK's verified fee schedule: DLD 4% transfer fee, DL
+0cc0: D admin fee, title deed, registration trustee fee (+VAT), mortga
+0d00: ge registration, agency commission (+VAT) and developer NOC rang
+0d40: e.","inputSchema":{"type":"object","properties":{"priceAed":{"ty
+0d80: pe":"number","description":"Purchase price in AED","exclusiveMin
+0dc0: imum":0},"offPlan":{"type":"boolean","description":"True for an 
+0e00: off-plan (Oqood) purchase from the developer: no trustee fee, ad
+0e40: min charge set by developer, no agency fee by default"},"loanAed
+0e80: ":{"type":"number","description":"Mortgage amount in AED, if fin
+0ec0: anced","minimum":0},"includeAgencyFee":{"type":"boolean","descri
+0f00: ption":"Include 2% agency commission + VAT (default true for rea
+0f40: dy/resale, false for off-plan)"}},"required":["priceAed"],"addit
+0f80: ionalProperties":false},"annotations":{"title":"Dubai purchase c
+0fc0: osts","readOnlyHint":true,"openWorldHint":false,"idempotentHint"
+1000: :true}},{"name":"calculate_mortgage","title":"Mortgage repayment
+1040: ","description":"Monthly repayment, total interest and loan-to-v
+1080: alue for a repayment mortgage. Pure arithmetic on the rate you s
+10c0: upply; UAE Central Bank base rate is returned for context only, 
+1100: not as a quote.","inputSchema":{"type":"object","properties":{"p
+1140: riceAed":{"type":"number","description":"Property price in AED",
+1180: "exclusiveMinimum":0},"downPaymentPct":{"type":"number","descrip
+11c0: tion":"Down payment as % of price (default 20)","minimum":0,"max
+1200: imum":100,"default":20},"annualRatePct":{"type":"number","descri
+1240: ption":"Annual interest rate in % (e.g. 4.25)","minimum":0,"maxi
+1280: mum":30}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....;
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 5930 bytes (0x172a)
+0000: ,"years":{"type":"integer","description":"Term in years (default
+0040:  25, UAE max 25)","minimum":1,"maximum":30,"default":25}},"requi
+0080: red":["priceAed","annualRatePct"],"additionalProperties":false},
+00c0: "annotations":{"title":"Mortgage repayment","readOnlyHint":true,
+0100: "openWorldHint":false,"idempotentHint":true}},{"name":"rental_yi
+0140: eld_estimate","title":"Rental yield estimate","description":"EST
+0180: IMATE of gross and net rental yield from a price and an annual r
+01c0: ent you supply (plus optional service charge and other annual co
+0200: sts). MRK does not supply the rent figure; result is labelled as
+0240:  an estimate.","inputSchema":{"type":"object","properties":{"pri
+0280: ceAed":{"type":"number","description":"Purchase price in AED","e
+02c0: xclusiveMinimum":0},"annualRentAed":{"type":"number","descriptio
+0300: n":"Expected annual rent in AED","exclusiveMinimum":0},"serviceC
+0340: hargeAed":{"type":"number","description":"Annual service charge 
+0380: in AED","minimum":0},"otherAnnualCostsAed":{"type":"number","des
+03c0: cription":"Other annual costs (management, maintenance, insuranc
+0400: e) in AED","minimum":0},"includePurchaseCosts":{"type":"boolean"
+0440: ,"description":"Add DLD 4% + admin + trustee to the cost base (d
+0480: efault true)"}},"required":["priceAed","annualRentAed"],"additio
+04c0: nalProperties":false},"annotations":{"title":"Rental yield estim
+0500: ate","readOnlyHint":true,"openWorldHint":false,"idempotentHint":
+0540: true}},{"name":"golden_visa_eligibility","title":"Golden Visa el
+0580: igibility","description":"Indicative check against the UAE 10-ye
+05c0: ar Golden Visa real-estate route (property value of at least AED
+0600:  2 million). Returns shortfall and conditions to confirm with IC
+0640: P / GDRFA Dubai.","inputSchema":{"type":"object","properties":{"
+0680: propertyValueAed":{"type":"number","description":"Total value of
+06c0:  the property (or properties combined) in AED","minimum":0},"mor
+0700: tgaged":{"type":"boolean","description":"Is the property finance
+0740: d with a mortgage?"},"offPlan":{"type":"boolean","description":"
+0780: Is the property off-plan?"}},"required":["propertyValueAed"],"ad
+07c0: ditionalProperties":false},"annotations":{"title":"Golden Visa e
+0800: ligibility","readOnlyHint":true,"openWorldHint":false,"idempoten
+0840: tHint":true}},{"name":"search_insights","title":"Search market i
+0880: nsights","description":"Search MRK's sourced Dubai market insigh
+08c0: ts (original commentary with linked sources). Filter by text and
+0900:  category.","inputSchema":{"type":"object","properties":{"query"
+0940: :{"type":"string","description":"Free text"},"category":{"type":
+0980: "string","description":"Category","enum":["Market data","Supply"
+09c0: ,"Demand","Rents","Luxury","Regulation","Investors"]},"limit":{"
+0a00: type":"integer","description":"Max results (1-30)","minimum":1,"
+0a40: maximum":30,"default":8}},"additionalProperties":false},"annotat
+0a80: ions":{"title":"Search market insights","readOnlyHint":true,"ope
+0ac0: nWorldHint":false,"idempotentHint":true}},{"name":"get_insight",
+0b00: "title":"Get insight","description":"Full insight article by slu
+0b40: g: summary, key numbers with sources, body sections, FAQs and so
+0b80: urce list.","inputSchema":{"type":"object","properties":{"slug":
+0bc0: {"type":"string","description":"Insight slug"}},"required":["slu
+0c00: g"],"additionalProperties":false},"annotations":{"title":"Get in
+0c40: sight","readOnlyHint":true,"openWorldHint":false,"idempotentHint
+0c80: ":true}},{"name":"submit_enquiry","title":"Send enquiry to MRK",
+0cc0: "description":"Sends a buyer or seller enquiry to MRK Real Estat
+0d00: e's advisory team on the user's behalf, with the name and contac
+0d40: t details the user provides. Requires name plus email or phone. 
+0d80: Rate limited.","inputSchema":{"type":"object","properties":{"nam
+0dc0: e":{"type":"string","description":"Full name","minLength":2,"max
+0e00: Length":200},"email":{"type":"string","description":"Email addre
+0e40: ss","format":"email"},"phone":{"type":"string","description":"Ph
+0e80: one with country code, e.g. +44 7700 900000"},"message":{"type":
+0ec0: "string","description":"What the user is looking for","maxLength
+0f00: ":5000},"projectSlug":{"type":"string","description":"Related pr
+0f40: oject slug, if any"},"listingSlug":{"type":"string","description
+0f80: ":"Related listing slug, if any"},"language":{"type":"string","d
+0fc0: escription":"Preferred language code, e.g. 'en', 'ar'"}},"requir
+1000: ed":["name"],"additionalProperties":false},"annotations":{"title
+1040: ":"Send enquiry to MRK","readOnlyHint":false,"openWorldHint":tru
+1080: e,"destructiveHint":false,"idempotentHint":false}},{"name":"sear
+10c0: ch_glossary","description":"Search the MRK Dubai real estate glo
+1100: ssary for a term definition. Returns matching terms with definit
+1140: ions.","inputSchema":{"type":"object","properties":{"query":{"ty
+1180: pe":"string","description":"Term to search for (e.g., 'Ejari', '
+11c0: Golden Visa', 'DLD')"}},"required":["query"]},"title":"Search th
+1200: e Dubai property glossary","annotations":{"title":"Search the Du
+1240: bai property glossary","readOnlyHint":true,"openWorldHint":false
+1280: ,"idempotentHint":true}},{"name":"get_dubai_community_facts","de
+12c0: scription":"Get key facts about a Dubai community including pric
+1300: e per sqft, rental yield and Golden Visa qualifying status.","in
+1340: putSchema":{"type":"object","properties":{"community":{"type":"s
+1380: tring","description":"Community slug, e.g., 'dubai-marina', 'pal
+13c0: m-jumeirah'"}},"required":["community"]},"title":"Dubai communit
+1400: y key facts","annotations":{"title":"Dubai community key facts",
+1440: "readOnlyHint":true,"openWorldHint":false,"idempotentHint":true}
+1480: },{"name":"calculate_dld_buying_costs","description":"Calculate 
+14c0: Dubai Land Department transfer fees and total buying costs for a
+1500:  Dubai property purchase.","inputSchema":{"type":"object","prope
+1540: rties":{"priceAed":{"type":"number","description":"Property pric
+1580: e in AED"},"withMortgage":{"type":"boolean","description":"Wheth
+15c0: er the purchase uses a mortgage"}},"required":["priceAed"]},"tit
+1600: le":"Dubai buying costs and DLD fees","annotations":{"title":"Du
+1640: bai buying costs and DLD fees","readOnlyHint":true,"openWorldHin
+1680: t":false,"idempotentHint":true}},{"name":"check_golden_visa_elig
+16c0: ibility","description":"Check if a Dubai property investment qua
+1700: lifies for UAE Golden Visa (10-year reside
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....)
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1048 bytes (0x418)
+0000: ncy). Minimum threshold is AED 2 million.","inputSchema":{"type"
+0040: :"object","properties":{"propertyValueAed":{"type":"number","des
+0080: cription":"Property price in AED"},"financed":{"type":"boolean",
+00c0: "description":"Whether purchase is financed/mortgaged"}},"requir
+0100: ed":["propertyValueAed"]},"title":"Golden Visa eligibility check
+0140: ","annotations":{"title":"Golden Visa eligibility check","readOn
+0180: lyHint":true,"openWorldHint":false,"idempotentHint":true}},{"nam
+01c0: e":"get_rent_cap_increase","description":"Calculate the maximum 
+0200: legal rent increase in Dubai per RERA Decree 43/2013 rent cap ti
+0240: ers based on how far current rent is below market average.","inp
+0280: utSchema":{"type":"object","properties":{"currentRentAed":{"type
+02c0: ":"number","description":"Current annual rent in AED"},"marketAv
+0300: erageAed":{"type":"number","description":"Market average annual 
+0340: rent in AED"}},"required":["currentRentAed","marketAverageAed"]}
+0380: ,"title":"Dubai rent increase cap","annotations":{"title":"Dubai
+03c0:  rent increase cap","readOnlyHint":true,"openWorldHint":false,"i
+0400: dempotentHint":true}}]}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

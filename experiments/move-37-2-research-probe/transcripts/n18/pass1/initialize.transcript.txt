@@ -1,0 +1,45 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 438
+# curl_exit: 0
+# curl_writeout: 200 1107
+# url: https://mcp.datadubai.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: mcp.datadubai.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Content-Type: application/json
+Content-Length: 1107
+Connection: close
+Strict-Transport-Security: max-age=31536000
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"datadubai","version":"1.2.0","websiteUrl":"https://datadubai.ae"},"instructions":"Read-only statistics on the Dubai property market, computed from registered Dubai Land Department (DLD) transactions and rebuilt daily by datadubai.ae: prices, price per square foot, sales volumes, rents, gross yields, off-plan share, project registry and monthly reports, for projects, communities, developers and DLD areas. Start with `search` to find a place, then `get_entity` or `fetch` for its full record; `get_monthly_report` gives citable monthly figures. Every response has a `url` on datadubai.ae and a `data_through` date. Descriptive statistics only — not investment advice or a valuation. Data: registered sales transactions from Dubai Land Department (DLD) open data, updated daily, licensed CC BY 4.0. Each response includes the url of the source page on datadubai.ae."}}
+
+##### BODY_SHA256
+04abb3352ed7a44c9d716d90c63913bcf46c0841d5403a3f9390ca0c820156e5
+##### BODY_BYTES
+1107
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

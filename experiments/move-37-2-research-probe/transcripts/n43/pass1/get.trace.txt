@@ -1,0 +1,273 @@
+== Info: Host api.kadec0.xyz:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 216.24.57.16, 216.24.57.18
+== Info:   Trying 216.24.57.16:443...
+== Info: Connected to api.kadec0.xyz (216.24.57.16) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......@..9..2...e..k..0.v.g.....h.... sK.ahV....9..........w..s
+0040: ....W...>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........api.kadec0.xyz..............................
+00c0: ...........http/1.1.........1.....*.(...........................
+0100: ..............+........-.....3.&.$... "._3N....>k..C0.....?...Z'
+0140: :Y...X..........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...._'6...../..}.P......H..)....g. sK.ahV....9..........w..s
+0040: ....W........3.$... H........S....5.0.H..-PQ\...-..u.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....e
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2487 bytes (0x9b7)
+0000: ...........0..{0.. ..........J..Z.........]0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26101718
+0080: 5131Z..270115195129Z0.1.0...U....api.kadec0.xyz0Y0...*.H.=....*.
+00c0: H.=....B.._.x..jK....L.Q.....D[..h...9.,.H....H..ZO....P......P.
+0100: .pG.R.y..2...%0..!0...U...........0...U.%..0...+.......0...U....
+0140: ...0.0...U..............)e...#E..7*.0...U.#..0....w.5g......{..y
+0180: {...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0...
+01c0: U....0...api.kadec0.xyz0...U. ..0.0...g.....06..U.../0-0+.).'.%h
+0200: ttp://c.pki.goog/we1/dq1UuAAnbro.crl0.....+.....y............u..
+0240: .h,...EiP.......2..L.....RJ..Y.....Kkfz.....F0D. &<.g..,.n5\.4).
+0280: ..t..@.y...C..C... .....l....RW....Jw........Ro|.">.~...G...j...
+02c0: ..z..F.....>%..N..H.......Kkhs......&.uE...G0E.!..-q.....w..9i..
+0300: ........<i;,%.GZ". ..0..).b...s.]U..4bG..X.,.:.XXd.0...*.H.=....
+0340: I.0F.!.....<.....D..u....../.kr.,....&L.!..).A.."..(...$.......D
+0380: .......!;......0...0..%..........w.,"Jv.].....0...*.H.=...0G1.0.
+03c0: ..U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root
+0400:  R40...231213090000Z..290220140000Z0;1.0...U....US1.0...U....Goo
+0440: gle Trust Services1.0...U....WE10Y0...*.H.=....*.H.=....B..o.:.g
+0480: WGL!..@.G].XG.@.\....7..|..K.................Y.,&...&%....V...0.
+04c0: .0...U...........0...U.%..0...+.........+.......0...U.......0...
+0500: ....0...U.......w.5g......{..y{...80...U.#..0....L..t.I6.....>.j
+0540: ....04..+........(0&0$..+.....0...http://i.pki.goog/r4.crt0+..U.
+0580: ..$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0...g.....0...
+05c0: *.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>dy....,.nU.
+0600: .0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V....~0..z0..b.
+0640: ........0.3.C.....I=..0...*.H........0W1.0...U....BE1.0...U....G
+0680: lobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0.
+06c0: ..231115034321Z..280128000042Z0G1.0...U....US1"0 ..U....Google T
+0700: rust Services LLC1.0...U....GTS Root R40v0...*.H.=....+...".b...
+0740: ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...js..r9.
+0780: )...._^X.e...e......s..j/.........0..0...U...........0...U.%..0.
+07c0: ..+.........+.......0...U.......0....0...U.......L..t.I6.....>.j
+0800: ....0...U.#..0...`{f.E....P/}..4....K06..+........*0(0&..+.....0
+0840: ...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http://c.pki.goo
+0880: g/r/gsr1.crl0...U. ..0.0...g.....0...*.H..............B........?
+08c0: c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B..q...-.k..n
+0900: .}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G...c~....k.
+0940: ......gX......I.P[?:.%....\.yW.6...&.........>..n..<..8.A..^S.>.
+0980:  W...?H......j#....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..X,.~D.n=~gx<..s..x...f.~..0.....!......u....@.!..V
+0040: >.(.=.u..p...Pz5
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.7L.w4.?.y....7a&..?....t."sO[..../...v..<.W...\
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0g......rK.|.o..7.U..:.7..^m....^.^.=....>..P....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=api.kadec0.xyz
+== Info:  start date: Oct 17 18:51:31 2026 GMT
+== Info:  expire date: Jan 15 19:51:29 2027 GMT
+== Info:  subjectAltName: host "api.kadec0.xyz" matched cert's "api.kadec0.xyz"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 171 bytes (0xab)
+0000: GET /v1/token-price HTTP/1.1
+001e: Host: api.kadec0.xyz
+0034: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0074: ic.io)
+007c: Connection: close
+008f: Accept: application/json
+00a9: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..S.......Y.[....S+....k..!!as....H.g...6.....1U.[....V.
+0040: .Z`.......*x...u....}.(..{....-z.8T.*LH..YV.b.!..B.:. B....q.R..
+0080: .Q....K......VT..6...qu.......K.?y..]1.sq..h.i......I...|..B..G.
+00c0: \5.h.*.@W..Y...4.mc..9.xz..[..........
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... _.E.......Y.[....S+....kn.?...;.Ag.....Dd.o....%..w5L...
+0040: ;!......].q...dD..x.......[.J..yd48.R..iu..=.h....0.......@...( 
+0080: ?.s.....?).Vv..........;l.b.#BR$,.vq...T.;E.f=.4]^...X.....&..z.
+00c0: .7|..<.Jt....1..!6.h..02..|.w&.\......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 2604 bytes (0xa2c)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkua2FkZWMwLn
+0080: h5ei92MS90b2tlbi1wcmljZSIsImRlc2NyaXB0aW9uIjoiQ3J5cHRvIHRva2VuIH
+00c0: ByaWNlIGFuZCBtYXJrZXQgZGF0YS4gUmV0dXJucyB0aGUgbGl2ZSBwcmljZSBvZi
+0100: BvbmUgb3IgbWFueSB0b2tlbnMgYnkgY29pbiBpZCBvciB0aWNrZXIgc3ltYm9sLC
+0140: BpbiBVU0QsIHdpdGggbWFya2V0IGNhcCwgMjQtaG91ciB2b2x1bWUsIGFuZCAyNC
+0180: 1ob3VyIHByaWNlIGNoYW5nZTsgd2l0aCBubyBpZHMgaXQgcmV0dXJucyB0aGUgdG
+01c0: 9wIDEwIGNvaW5zIGJ5IG1hcmtldCBjYXAuIEZvciBjcnlwdG8gcHJpY2UgbG9va3
+0200: VwcywgcG9ydGZvbGlvIHZhbHVhdGlvbiwgYW5kIG1hcmtldCBkYXRhIGZlZWRzLi
+0240: BLZXlsZXNzLCB2aWEgQ29pblBhcHJpa2EuIiwibWltZVR5cGUiOiJhcHBsaWNhdG
+0280: lvbi9qc29uIiwic2VydmljZU5hbWUiOiJDcnlwdG8gVG9rZW4gUHJpY2UgRGF0YS
+02c0: IsInRhZ3MiOlsicHJpY2UiLCJjcnlwdG8iLCJ0b2tlbi1wcmljZSIsIm1hcmtldC
+0300: 1kYXRhIiwiY29pbnBhcHJpa2EiXX0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YW
+0340: N0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYXNzZXQiOiIweDgzMzU4OWZDRD
+0380: ZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJhbW91bnQiOiIyMDAwMC
+03c0: IsInBheVRvIjoiMHg0ZGY2NkI2YzE0MDc3OGZlMDcxNzg4MEE3YzZkREU1RWE1M0
+0400: FjRGVBIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6Il
+0440: VTRCBDb2luIiwidmVyc2lvbiI6IjIifX1dLCJleHRlbnNpb25zIjp7ImJhemFhci
+0480: I6eyJpbmZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOn
+04c0: siaWRzIjoiYml0Y29pbixldGhlcmV1bSIsInZzIjoidXNkIn0sIm1ldGhvZCI6Ik
+0500: dFVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImNvdW50Ij
+0540: oxLCJpdGVtcyI6W3sidHlwZSI6InRva2VuX3ByaWNlIiwiaWQiOiJiaXRjb2luIi
+0580: wic3ltYm9sIjoiQlRDIiwibmFtZSI6IkJpdGNvaW4iLCJwcmljZSI6NjM1MzMsIm
+05c0: 1hcmtldENhcCI6MTI3NjQ5NzMzNTE0MiwibWFya2V0Q2FwUmFuayI6MSwidm9sdW
+0600: 1lMjRoIjoxNjI2Njc5OTk2OSwiY2hhbmdlMjRoIjotMC44MiwiY2hhbmdlN2QiOi
+0640: 0wLjcxLCJhdGgiOjEyNjA4MH1dfX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dH
+0680: BzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZS
+06c0: I6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdC
+0700: IsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOi
+0740: JodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiLC
+0780: JIRUFEIiwiREVMRVRFIl19LCJxdWVyeVBhcmFtcyI6eyJ0eXBlIjoib2JqZWN0Ii
+07c0: wicHJvcGVydGllcyI6eyJpZHMiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW
+0800: 9uIjoiY29tbWEgbGlzdCBvZiBjb2luIGlkcyBvciBzeW1ib2xzIChlLmcuIGJpdG
+0840: NvaW4sZXRoZXJldW0gb3IgYnRjLGV0aCk7IG9taXQgZm9yIHRoZSB0b3AgMTAgY2
+0880: 9pbnMgYnkgbWFya2V0IGNhcCJ9LCJ2cyI6eyJ0eXBlIjoic3RyaW5nIiwiZGVmYX
+08c0: VsdCI6InVzZCIsImRlc2NyaXB0aW9uIjoicXVvdGUgY3VycmVuY3kgKHVzZCBvbm
+0900: x5KSJ9fSwicmVxdWlyZWQiOltdfX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2
+0940: QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cG
+0980: UiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZy
+09c0: J9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cG
+0a00: UiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==
+<= Recv header, 29 bytes (0x1d)
+0000: rndr-id: ce5335ae-f07f-489b
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 23 bytes (0x17)
+0000: vary: Accept-Encoding
+<= Recv header, 33 bytes (0x21)
+0000: x-render-origin-server: uvicorn
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d83a9b4c465-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 1143 bytes (0x477)
+0000: {"x402Version":2,"error":"Payment required","resource":{"url":"h
+0040: ttps://api.kadec0.xyz/v1/token-price","description":"Crypto toke
+0080: n price and market data. Returns the live price of one or many t
+00c0: okens by coin id or ticker symbol, in USD, with market cap, 24-h
+0100: our volume, and 24-hour price change; with no ids it returns the
+0140:  top 10 coins by market cap. For crypto price lookups, portfolio
+0180:  valuation, and market data feeds. Keyless, via CoinPaprika.","m
+01c0: imeType":"application/json","serviceName":"Crypto Token Price Da
+0200: ta","tags":["price","crypto","token-price","market-data","coinpa
+0240: prika"]},"accepts":[{"scheme":"exact","network":"eip155:8453","a
+0280: sset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","amount":"200
+02c0: 00","payTo":"0x4df66B6c140778fe0717880A7c6dDE5Ea53AcDeA","maxTim
+0300: eoutSeconds":300,"extra":{"name":"USD Coin","version":"2"}}],"ex
+0340: tensions":{"bazaar":{"info":{"input":{"type":"http","queryParams
+0380: ":{"ids":"bitcoin,ethereum","vs":"usd"},"method":"GET"},"output"
+03c0: :{"type":"json","example":{"count":1,"items":[{"type":"token_pri
+0400: ce","id":"bitcoin","symbol":"BTC","name":"Bitcoin","price":63533
+0440: ,"marketCap":1276497335142,"marketCapRank":1,"volume24h
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....,
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 793 bytes (0x319)
+0000: ":16266799969,"change24h":-0.82,"change7d":-0.71,"ath":126080}]}
+0040: }},"schema":{"$schema":"https://json-schema.org/draft/2020-12/sc
+0080: hema","type":"object","properties":{"input":{"type":"object","pr
+00c0: operties":{"type":{"type":"string","const":"http"},"method":{"ty
+0100: pe":"string","enum":["GET","HEAD","DELETE"]},"queryParams":{"typ
+0140: e":"object","properties":{"ids":{"type":"string","description":"
+0180: comma list of coin ids or symbols (e.g. bitcoin,ethereum or btc,
+01c0: eth); omit for the top 10 coins by market cap"},"vs":{"type":"st
+0200: ring","default":"usd","description":"quote currency (usd only)"}
+0240: },"required":[]}},"required":["type","method"],"additionalProper
+0280: ties":false},"output":{"type":"object","properties":{"type":{"ty
+02c0: pe":"string"},"example":{"type":"object"}},"required":["type"]}}
+0300: ,"required":["input"]}}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

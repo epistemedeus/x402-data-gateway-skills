@@ -1,0 +1,282 @@
+== Info: Host edgar.apitoll.cloud:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 72.61.88.71
+== Info:   Trying 72.61.88.71:443...
+== Info: Connected to edgar.apitoll.cloud (72.61.88.71) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......2dl.;*.u...T....s......`..AHs>X ...\..........%h..m..%..S
+0040: ...... .>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........edgar.apitoll.cloud.........................
+00c0: ................http/1.1.........1.....*.(......................
+0100: ...................+........-.....3.&.$... .1.-+.C....U.....:(..
+0140: ....(.B}`.G.....................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..x..F.,W.....6...c]..x....S.i..e. ...\..........%h..m..%..S
+0040: ...... ......+.....3.$... .(H.H:. ..k.2.IGn...Y.....Q...e_
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....i
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3416 bytes (0xd58)
+0000: ...T...P...0...0...........8.2.Yk...n.......0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE20...261127222903Z..
+0080: 270225222902Z0.1.0...U....edgar.apitoll.cloud0Y0...*.H.=....*.H.
+00c0: =....B..$.....g..\..H...0}.......g.....y.1.x.\..el...I#.f.......
+0100: .5.*.0......0...0...U...........0...U.%..0...+.......0...U......
+0140: .0.0...U...........GL"X....4..@{h.0...U.#..0....Y..."...7H.v....
+0180: .U.03..+........'0%0#..+.....0...http://ye2.i.lencr.org/0...U...
+01c0: .0...edgar.apitoll.cloud0...U. ..0.0...g.....0...U...'0%0#.!....
+0200: http://ye2.c.lencr.org/70.crl0.....+.....y............u.F.9g...F
+0240: ..o=...v.... .W.U......F.....U.......F0D. y...o1....V...5.......
+0280: .lRn....@.. TR...5:8.V.....f..@..r..F.j......u...h,...EiP.......
+02c0: 2..L.....RJ..Y......U.......F0D. ./....K..O......*.\.0..w.5.B\u*
+0300: J. .....|..vw.r .Y1.[x.Cj.'R......00...*.H.=....h.0e.1..6...l...
+0340: ..f.e..\..}=..FW...9.%...*x.p...u._'%...0.u.........vh..........
+0380: ..|uHM....Y.F.......D..{/.....0...0..........M..]..xLP|.{X...0..
+03c0: .*.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...250
+0400: 903000000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt
+0440: 1.0...U....YE20v0...*.H.=....+...".b..q..3.......{wt.-..8..dt4..
+0480: .S>.6.....&.E..U..yo.......[.!..........4..v...]...U.....b..W...
+04c0: =>.......0..0...U...........0...U.%..0...+.......0...U.......0..
+0500: .....0...U.......Y..."...7H.v.....U.0...U.#..0.....&Z..L.5c..#.:
+0540: .V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U. 
+0580: ..0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H.=
+05c0: ....i.0f.1..r|9u.K7...u..B..+R$L.$....3z.h..{.......sg.8}.'.1..3
+0600: ........a.mT.....oa...i:.:.{mA.U.x"..e.'?..p.(.....0...0..+.....
+0640: ....!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Interne
+0680: t Security Research Group1.0...U....ISRG Root X20...260513000000
+06c0: Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YE
+0700: 0v0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D.1
+0740: ..N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..0.
+0780: ..U...........0...U.%..0...+.......0...U.......0....0...U.......
+07c0: .&Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+.......
+0800: .&0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0'.
+0840: .U... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`..
+0880: .M.....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H.....$
+08c0: .L_.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:...
+0900: .0...*.H........0O1.0...U....US1)0'..U... Internet Security Rese
+0940: arch Group1.0...U....ISRG Root X10...260513000000Z..320902235959
+0980: Z0O1.0...U....US1)0'..U... Internet Security Research Group1.0..
+09c0: .U....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g..
+0a00: ......Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w...A
+0a40: .9.u.h.......0..0...U...........0...U.%..0...+.........+.......0
+0a80: ...U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.Y.
+0ac0: {....s.....X...n02..+........&0$0"..+.....0...http://x1.i.lencr.
+0b00: org/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.or
+0b40: g/0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a.u
+0b80: M^....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4.%
+0bc0: .L...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.t.
+0c00: .....F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...n.
+0c40: R..Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^......
+0c80: .K.....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U..
+0cc0: ...0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.H.
+0d00: .YpF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"i.
+0d40: .\...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...._
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 78 bytes (0x4e)
+0000: ...J...F0D. ...........0.3C{M.@x.....P/N..... ....hcB.....~`,...
+0040: .C...5...uw.E.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.AN..<.........D....t.W.....J..h..\...s.;.)..(..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0_.......SB...6.y.)M.G.....&:.....'...D....D.O;..
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=edgar.apitoll.cloud
+== Info:  start date: Nov 27 22:29:03 2026 GMT
+== Info:  expire date: Feb 25 22:29:02 2027 GMT
+== Info:  subjectAltName: host "edgar.apitoll.cloud" matched cert's "edgar.apitoll.cloud"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 178 bytes (0xb2)
+0000: GET /v1/edgar/filings HTTP/1.1
+0020: Host: edgar.apitoll.cloud
+003b: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+007b: ic.io)
+0083: Connection: close
+0096: Accept: application/json
+00b0: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q.%.IR.......... ..@..0 ...3.4..nkm.LP.`;J...cl.b..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q.'..4.......... ...#........|.$\m.?...nH..........
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....$
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 31 bytes (0x1f)
+0000: Server: nginx/1.24.0 (Ubuntu)
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:02 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 217
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 4948 bytes (0x1354)
+0000: PAYMENT-REQUIRED: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9lZGdhci5hcGl0b2
+0080: xsLmNsb3VkL3YxL2VkZ2FyL2ZpbGluZ3MiLCJkZXNjcmlwdGlvbiI6IkxhdGVzdC
+00c0: BTRUMgRURHQVIgZmlsaW5ncyBmb3IgYW55IFVTLWxpc3RlZCBjb21wYW55IGJ5IH
+0100: N0b2NrIHRpY2tlciBvciBDSUs6IDEwLUsgYW5udWFsIHJlcG9ydHMsIDEwLVEgcX
+0140: VhcnRlcmx5IHJlcG9ydHMsIGFuZCA4LUsgbWF0ZXJpYWwgZXZlbnRzLiBSZXNvbH
+0180: ZlcyB0aWNrZXIgdG8gQ0lLIHZpYSBTRUMncyBvZmZpY2lhbCBpbmRleCBhbmQgcm
+01c0: V0dXJucyB0aGUgcGFyc2VkIGZpbGluZyAoY29tcGFueSwgZm9ybSB0eXBlLCBkYX
+0200: RlZCBpdGVtcykuIFNvdXJjZWQgbGl2ZSBmcm9tIGRhdGEuc2VjLmdvdi4iLCJtaW
+0240: 1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6IkFwaVRvbG
+0280: wgU0VDIEZpbGluZ3MiLCJ0YWdzIjpbInNlYyIsImVkZ2FyIiwiZmlsaW5ncyIsIj
+02c0: EwLUsiLCIxMC1RIiwiOC1LIiwiYW5udWFsLXJlcG9ydCIsImZpbmFuY2UiLCJhcG
+0300: l0b2xsIl19LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOi
+0340: JlaXAxNTU6ODQ1MyIsImFtb3VudCI6IjMwMDAiLCJhc3NldCI6IjB4ODMzNTg5Zk
+0380: NENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsInBheVRvIjoiMHg1OE
+03c0: JkQUQ1ZTY1NDY5MWFDNWVENDYzMTc1OGYzZDhEQTAwNjY2QjZjIiwibWF4VGltZW
+0400: 91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2
+0440: lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJzb2xhbmE6NW
+0480: V5a3Q0VXNGdjhQOE5KZFRSRXBZMXZ6cUtxWkt2ZHAiLCJhbW91bnQiOiIzMDAwIi
+04c0: wiYXNzZXQiOiJFUGpGV2RkNUF1ZnFTU3FlTTJxTjF4enliYXBDOEc0d0VHR2tad3
+0500: lURHQxdiIsInBheVRvIjoiN2tQV2lFYkRYdTMzRm9tS0c2bUdhN1I4SEdTZlVHRn
+0540: NBb0tGWmVCRVJKYUgiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6ey
+0580: JmZWVQYXllciI6IkhjM3NkRUFzQ0dRY3BnZml2eXdvZzl1d3RrOGdVQlVaZ3N4ZE
+05c0: 1FMUVKeTg4In19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbn
+0600: B1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7InRpY2tlciI6IkFBUE
+0640: wiLCJmb3JtIjoiMTAtSyIsImxpbWl0Ijo1fSwibWV0aG9kIjoiR0VUIn0sIm91dH
+0680: B1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsicmVzb2x2ZWQiOnsiY2lrIj
+06c0: oiMDAwMDMyMDE5MyIsImNpa0ludCI6MzIwMTkzLCJ0aWNrZXIiOiJBQVBMIiwiY2
+0700: 9tcGFueU5hbWUiOiJBcHBsZSBJbmMuIiwiZW50aXR5VHlwZSI6Im9wZXJhdGluZy
+0740: IsInNpYyI6IjM1NzEiLCJ0aWNrZXJTbmFwc2hvdERhdGUiOiIyMDI2LTA1LTMwIi
+0780: wibWFwcGluZ0FnZVNlY29uZHMiOjE4NDJ9LCJmb3JtIjoiMTAtSyIsImFwcGxpZW
+07c0: RTaW5jZSI6bnVsbCwiY291bnQiOjEsIml0ZW1zIjpbeyJjaWsiOiIwMDAwMzIwMT
+0800: kzIiwiYWNjZXNzaW9uTnVtYmVyIjoiMDAwMDMyMDE5My0yNC0wMDAxMjMiLCJmb3
+0840: JtIjoiMTAtSyIsImZpbGluZ0RhdGUiOiIyMDI0LTExLTAxIiwicmVwb3J0RGF0ZS
+0880: I6IjIwMjQtMDktMjgiLCJwcmltYXJ5RG9jdW1lbnQiOiJhYXBsLTIwMjQwOTI4Lm
+08c0: h0bSIsImZpbGluZ1VybCI6Imh0dHBzOi8vd3d3LnNlYy5nb3YvQXJjaGl2ZXMvZW
+0900: RnYXIvZGF0YS8zMjAxOTMvMDAwMDMyMDE5MzI0MDAwMTIzL2FhcGwtMjAyNDA5Mj
+0940: guaHRtIiwiaW1tdXRhYmxlIjp0cnVlfV0sInRydW5jYXRpb24iOm51bGwsInNvdX
+0980: JjZSI6eyJuYW1lIjoiZGF0YS5zZWMuZ292IiwiZmV0Y2hlZEF0IjoiMjAyNi0wNS
+09c0: 0zMFQxNDoyMjowMVoiLCJzZXJ2ZWRGcm9tQ2FjaGUiOnRydWUsInNvdXJjZUxhc3
+0a00: RGZXRjaGVkQXQiOiIyMDI2LTA1LTMwVDE0OjExOjQzWiJ9LCJtZXRhIjp7InJlbG
+0a40: F0ZWRFbmRwb2ludHMiOltdfX19fSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwcz
+0a80: ovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOi
+0ac0: JvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLC
+0b00: Jwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiaH
+0b40: R0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsiR0VUIl19LC
+0b80: JxdWVyeVBhcmFtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJjaW
+0bc0: siOnsidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOiJeXFxkezEsMTB9JCIsImRlc2
+0c00: NyaXB0aW9uIjoiU0VDIENJSyAoMS0xMCBkaWdpdHMpLiBYT1Igd2l0aCB0aWNrZX
+0c40: IuIn0sInRpY2tlciI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bQS1aYS
+0c80: 16LlxcLV17MSwxMH0kIiwiZGVzY3JpcHRpb24iOiJTdG9jayB0aWNrZXIsIGNhc2
+0cc0: UtaW5zZW5zaXRpdmUuIFhPUiB3aXRoIGNpay4ifSwiZm9ybSI6eyJ0eXBlIjoic3
+0d00: RyaW5nIiwiZW51bSI6WyIxMC1LIiwiMTAtUSIsIjgtSyJdLCJkZXNjcmlwdGlvbi
+0d40: I6IlNFQyBmb3JtIGZvciAvZmlsaW5nczogMTAtSywgMTAtUSwgOC1LLiBBbGlhc2
+0d80: VzIGFjY2VwdGVkICgxMGssIDEwLXEsIDhrLCBhbm51YWwsIHF1YXJ0ZXJseSwgY3
+0dc0: VycmVudC1yZXBvcnQsIG1hdGVyaWFsLWV2ZW50KS4gRm9ybSA0IGFuZCAxM0YtSF
+0e00: IgaGF2ZSB0aGVpciBvd24gcm91dGVzIOKAlCBHRVQgL3YxL2VkZ2FyL2luc2lkZX
+0e40: IgYW5kIEdFVCAvdjEvZWRnYXIvaG9sZGluZ3MuIn0sInNpbmNlIjp7InR5cGUiOi
+0e80: JzdHJpbmciLCJwYXR0ZXJuIjoiXlxcZHs0fS1cXGR7Mn0tXFxkezJ9JCIsImRlc2
+0ec0: NyaXB0aW9uIjoiSW5jbHVzaXZlIGxvd2VyIGJvdW5kIG9uIGZpbGluZ0RhdGUgKF
+0f00: lZWVktTU0tREQpLCB3aXRoaW4gdGhlIGxhc3QgNSB5ZWFycy4ifSwibGltaXQiOn
+0f40: sidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjo1MCwiZGVzY3
+0f80: JpcHRpb24iOiJQZXItZm9ybSBjZWlsaW5nOiAxMC1LLzEwLVEvOC1LPTUwLiJ9LC
+0fc0: JpbmNsdWRlQW1lbmRtZW50cyI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW
+1000: 9uIjoiV2hlbiB0cnVlIChkZWZhdWx0KSwgYW1lbmRtZW50IHN1ZmZpeGVzICgxMC
+1040: 1LL0EpIHN1cmZhY2UgYWxvbmdzaWRlIHRoZSBiYXNlIGZvcm0uIn19LCJyZXF1aX
+1080: JlZCI6WyJmb3JtIl19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZG
+10c0: RpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iam
+1100: VjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW
+1140: 1wbGUiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicmVzb2x2ZWQiOn
+1180: sidHlwZSI6Im9iamVjdCJ9LCJmb3JtIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIj
+11c0: pbIjEwLUsiLCIxMC1RIiwiOC1LIl19LCJhcHBsaWVkU2luY2UiOnsidHlwZSI6Wy
+1200: JzdHJpbmciLCJudWxsIl0sImZvcm1hdCI6ImRhdGUifSwiY291bnQiOnsidHlwZS
+1240: I6ImludGVnZXIifSwiaXRlbXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidH
+1280: lwZSI6Im9iamVjdCJ9fSwidHJ1bmNhdGlvbiI6eyJ0eXBlIjpbIm9iamVjdCIsIm
+12c0: 51bGwiXX0sInNvdXJjZSI6eyJ0eXBlIjoib2JqZWN0In0sIm1ldGEiOnsidHlwZS
+1300: I6Im9iamVjdCJ9fX19LCJyZXF1aXJlZCI6WyJ0eXBlIl19fSwicmVxdWlyZWQiOl
+1340: siaW5wdXQiXX19fX0=
+<= Recv header, 42 bytes (0x2a)
+0000: ETag: W/"d9-rFTA50/6j01h4/YJP+dF5DhDR7A"
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 217 bytes (0xd9)
+0000: {"error":"payment_required","message":"This endpoint requires an
+0040:  x402 micropayment (USDC on Base or Solana). $0.003 per call.","
+0080: pricing":{"4":"$0.003","10-K":"$0.003","10-Q":"$0.003","8-K":"$0
+00c0: .003","13F-HR":"$0.003"}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

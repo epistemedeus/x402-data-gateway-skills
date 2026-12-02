@@ -1,0 +1,203 @@
+== Info: Host mcp.grovisor.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 34.8.232.84
+== Info:   Trying 34.8.232.84:443...
+== Info: Connected to mcp.grovisor.ae (34.8.232.84) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......`...'....F.<..g=..#..4C..J..... .......~D....o....k...8..
+0040: ....'@..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mcp.grovisor.ae.............................
+00c0: ............http/1.1.........1.....*.(..........................
+0100: ...............+........-.....3.&.$... RZ..9....U...q".......V.Y
+0140: ..<zJ.V.........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v......W<...L.....+.c.f....'T...\4w .......~D....o....k...8..
+0040: ....'@.......3.$... ...n.....ON...f.o..K.0J.j........+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3994 bytes (0xf9a)
+0000: ...........0...0................5.......3s.0...*.H........0;1.0.
+0040: ..U....US1.0...U....Google Trust Services1.0...U....WR30...26112
+0080: 6024928Z..270224034301Z0.1.0...U....mcp.grovisor.ae0.."0...*.H..
+00c0: ...........0.........v.b..Q.\..R.U...g.m.%....y..+,.g....t)..4t.
+0100: ....._+V.?......:.=...B..).....I.....,..*.XO.F.;.9..d...~P..,...
+0140: ..._b..o":.... Q.&..V..l......t7=[..:'..r.....$.w?V.V..U..g>k..g
+0180: .h.2...+.`..;.[.%...b..4C..^6S...h.D..UP.{[.xl.....5..F..>...3..
+01c0: .....8`..*.T..O.............(0..$0...U...........0...U.%..0...+.
+0200: ......0...U.......0.0...U......A.%....`,....0...t.C0...U.#..0...
+0240: ........<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pki.g
+0280: oog/wr3.crt0...U....0...mcp.grovisor.ae0...U. ..0.0...g.....06..
+02c0: U.../0-0+.).'.%http://c.pki.goog/wr3/aQfP_me05uM.crl0.....+.....
+0300: y............w.Lc..........=....D.7{_.........&.............H0F.
+0340: !........k...#.)G.m2.xyK..G'.....!.!....v.}.."9]....P.].4H.....o
+0380: ..Rk..~.....sN.n.G..@...Tf..c.CPqn..N..........;......S..e...G0E
+03c0: . C......x..Z.....'=.......70.L....!..iD.|.......zr{C.K....B..9.
+0400: .P..(0...*.H.............q\;...._.c.,o.?kp w E.A.P...&.V..1d,..#
+0440: .......&0S.=.....|.e....l0... .C.....>.P.k..w.J|.B....<z.9.U..)7
+0480: ............BQ....D..E......d$...z..+H..6S.........Yi......5^...
+04c0: 2...`"'g...w.m7lN...u^..c.>.c )../......%~..v....,.8..r:xG..WS.<
+0500: ./.K:..U.G.t.$...:^....%......0...0...............h.:."....KZ0..
+0540: .*.H........0G1.0...U....US1"0 ..U....Google Trust Services LLC1
+0580: .0...U....GTS Root R10...231213090000Z..290220140000Z0;1.0...U..
+05c0: ..US1.0...U....Google Trust Services1.0...U....WR30.."0...*.H...
+0600: ..........0.........4u...r.....o.....5......4l..z.......|.T..y..
+0640: ...|...8..^.3.F.oF..7c.....N2.{.#...{IC...W.Sx....T.|...TE....Y.
+0680: ......OF+b^.:.*.#......^.q.}..#}.R.4......LY_..O.u...0F.......g.
+06c0: ?T.'e...J,./e_..\...A[.L?...}..<S*....w.CJ...H...c.%k.r..Eo.i...
+0700: xL1.....s.....r............0..0...U...........0...U.%..0...+....
+0740: .....+.......0...U.......0.......0...U..............<Mc.P1$..#.#
+0780: 0...U.#..0.....+&q.+H'./Rf,....q>04..+........(0&0$..+.....0...h
+07c0: ttp://i.pki.goog/r1.crt0+..U...$0"0 ......http://c.pki.goog/r/r1
+0800: .crl0...U. ..0.0...g.....0...*.H...............C..3H..o%......(.
+0840: ...3*.......U...v...o.,8.<.S.j\):..=.y......U...=.....7..d...,.`
+0880: I..6.>.Z.j..^..'&hv.o|k.....85....a.=...?.Lf...o..z._bah...^../.
+08c0: ...p.*3SE+.8...DX.....~.I.[H.O..n..kS.n~.jF..C...@2.:2..._2SZ.F.
+0900: U`.@=.......m.........:2...J...f..s.g/..1M.\.m....,R...r.......<
+0940: ...ZZ.....2Ty.\.......O.......a2.S..&.....-..Uk[KR\..2.u...0.g..
+0980: .kvl.J....72....Ag5p...v.a......b.C..r.PH.5.p...y...p......6.hq.
+09c0: g..Ph:.9..?6z.....2..5.n1..yK...9....^L..........._)Y.........Vp
+0a00: Zk."..g..n....U3~..Nm'.o.%..Kc*...6...xe.........f0..b0..J......
+0a40: .w..l.6...!...X..0...*.H........0W1.0...U....BE1.0...U....Global
+0a80: Sign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...200
+0ac0: 619000042Z..280128000042Z0G1.0...U....US1"0 ..U....Google Trust 
+0b00: Services LLC1.0...U....GTS Root R10.."0...*.H.............0.....
+0b40: ..........w.;...>...@<....}2..q........j.....K.+................
+0b80: ...^..R..#'....c...~..^.h...ZG.M.3.N.....lK......d)%#....=.`....
+0bc0: ...H.M..z.....Y........1.......ml....~&.E.=.y..(...&......<h.S..
+0c00: :.+.....z..u....Vd..Oh.=......@..\....5l..P...L... .3.R..2.).%*.
+0c40: H.r..d...........8f..c...x.{\w.v......y.W..&..............U.....
+0c80: K)...2%N*.eD.....I...|..@{.C..l..}...L......K.....E.v..@+.S....;
+0cc0: ......1..w.o{>...".....2..c.Qr.]....)h3.:f...&...Wex'.^I.......!
+0d00: ............lH<@.~.Z.V<.....K.9K..?.U.n$..q..........A...=:..z.7
+0d40: ...........80..40...U...........0...U.......0....0...U........+&
+0d80: q.+H'./Rf,....q>0...U.#..0...`{f.E....P/}..4....K0`..+........T0
+0dc0: R0%..+.....0...http://ocsp.pki.goog/gsr10)..+.....0...http://pki
+0e00: .goog/gsr1/gsr1.crt02..U...+0)0'.%.#.!http://crl.pki.goog/gsr1/g
+0e40: sr1.crl0;..U. .4020...g.....0...g.....0...+.....y....0...+.....y
+0e80: ....0...*.H.............4...(...v..1z!..R>..t.A..=5......\_...|.
+0ec0: .....W.&o[..Fh.7okz...7.%Q..h...I.Z...#...+.....Ij.u.......XHW.5
+0f00: .....o..o.......*..Ni..-.h..+s....".7..f.I..U.g.2..&.p.=.gm=|.4.
+0f40: .2..n.jo.....K.;..7..D.~.l..F.....!.f...Ul.)...f[.wIH(....3rS..5
+0f80: .b..$...9..~*A.R.......?..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........H.+..R...H..c..P...Cd.....4H ]I..jg0>z.{_r....A($.....|.
+0040: .9...n3h..v;x..."........`{....$.+yEY.v2...&.....)..s..K.."+...j
+0080: ....G...A.j....(Q~.....I...k...IQ..s2n.1.w......4.{...}+..k.=.OJ
+00c0: !.....y.C..R......."..-.JH9p.wj.reR .....?.......Z.(.....LcP...G
+0100: .......5
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0....V..j^.A.8...l[5..=}..P;...JZV..d...~...D~...
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.....)V......rO...v..2.|6....9...~....8hJ.>.H.C.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=mcp.grovisor.ae
+== Info:  start date: Nov 26 02:49:28 2026 GMT
+== Info:  expire date: Feb 24 03:43:01 2027 GMT
+== Info:  subjectAltName: host "mcp.grovisor.ae" matched cert's "mcp.grovisor.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....O
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 264 bytes (0x108)
+0000: POST / HTTP/1.1
+0011: Host: mcp.grovisor.ae
+0028: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0068: ic.io)
+0070: Connection: close
+0083: Content-Type: application/json
+00a3: Accept: application/json, text/event-stream
+00d0: MCP-Protocol-Version: 2025-03-26
+00f2: Content-Length: 54
+0106: 
+=> Send data, 54 bytes (0x36)
+0000: {"jsonrpc":"2.0","method":"notifications/initialized"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 290 bytes (0x122)
+0000: ..................6.@..H...kk....<>O...[...........:...O..?.....
+0040: I.....\...1...kg;.&).....E..$....x.M..'.2al......uy]$...hH*].^..
+0080: -.P4...e]u.|. Z...`..ui..?.xp..W...'z..7....W..+..;.........]j.g
+00c0: I...c..'*..DR.c7..x...u....A`........_C...V..4gDr.........5.j...
+0100: ../..Wq.Mt.....9TCMH.9........::..
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 290 bytes (0x122)
+0000: ..........I.......6.@..H...kk....<>O...[...........:...O..?.....
+0040: I.....\...1...kg;.&).....E..$.....4....W..|.e....|._...5~Emf..wE
+0080: .....@I.g,.g.=.2P....l}.|...v.&k........[...&B.N+..#.VE|nF.o.S.C
+00c0: E....G..|l..K'i..P..:....Vc..><.Q..+.Jk....vU..';A.E....S.9Iw..H
+0100: .....G...A...:.Q.CMH.}.....&..::..
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 23 bytes (0x17)
+0000: HTTP/1.1 202 Accepted
+<= Recv header, 57 bytes (0x39)
+0000: x-cloud-trace-context: 95eb7be9ac36fd1648f71e978e3f8a49
+<= Recv header, 37 bytes (0x25)
+0000: date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 25 bytes (0x19)
+0000: content-type: text/html
+<= Recv header, 25 bytes (0x19)
+0000: server: Google Frontend
+<= Recv header, 19 bytes (0x13)
+0000: Content-Length: 0
+<= Recv header, 17 bytes (0x11)
+0000: via: 1.1 google
+<= Recv header, 32 bytes (0x20)
+0000: Alt-Svc: h3=":443"; ma=2592000
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

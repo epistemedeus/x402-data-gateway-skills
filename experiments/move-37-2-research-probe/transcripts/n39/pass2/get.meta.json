@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://crypto.apitoll.cloud/v1/crypto/price",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:29:11Z",
+  "elapsed_ms": 362,
+  "curl_exit": 0,
+  "curl_writeout": "402 127",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 4025,
+  "body_bytes": 127,
+  "body_sha256": "f05a0a1895d252179d49613e286798b0960f7fa39ef59522020e48bd15a29b60",
+  "content_type": "application/json; charset=utf-8"
+}

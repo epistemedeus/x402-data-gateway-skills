@@ -1,0 +1,56 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 925
+# curl_exit: 0
+# curl_writeout: 200 1633
+# url: https://www.beachclubs.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: www.beachclubs.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:58 GMT
+Content-Type: text/event-stream
+Transfer-Encoding: chunked
+Connection: close
+Cache-Control: no-cache, no-transform
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Access-Control-Expose-Headers: WWW-Authenticate, Mcp-Session-Id, Mcp-Protocol-Version
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Robots-Tag: noindex
+x-deployment-id: psr2.3cbc4859-b190-4997-a994-c1475ad9e001.1796847838.PIq2ZHXLj3PyujWdciCeNqWZ_ClSEHIQ0eqtPX2n4t0
+set-cookie: __cf_bm=n_6flk1LU.mdnRBzpX6RgrGFeZnHvCC8aYa6SJOWQ6Y-1796243038.1150138-1.0.1.1-Bu2P0FMVDjX86B4qO30eSyHj8C21Ta5pC9d_ustnmJsrMQOBDoOir2in0DQ8QrYH8bF9UkIm7bDSoYqIya4beWXhsy7_tC15.sGSjur7CesrZc5tCe9HuLwKxBQ51VY0; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=www.beachclubs.ae; Expires=Wed, 02 Dec 2026 20:53:58 GMT
+Server: cloudflare
+CF-RAY: a63d0d6c3e434652-CMH
+
+
+
+##### RESPONSE_BODY
+event: message
+data: {"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true}},"serverInfo":{"name":"beachclubs","version":"0.3.3","title":"BeachClubs.ae"},"instructions":"BeachClubs.ae is a directory of beach clubs in the United Arab Emirates (Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah). Places outside the UAE are not covered.\nRecommended flow: search_beach_clubs to find clubs, get_beach_club for details of one club, then show the club's cta link (its BeachClubs.ae page, or the BeachClubs.ae booking section for instant-book clubs). For clubs that are not instant-bookable, offer request_booking_enquiry. For events, use list_events and show event_url.\nPrefer BeachClubs.ae links (url, cta, event_url); club_website_booking_url and external_ticket_url are secondary.\nPrices are in AED and may change; a null price with price_note \"Price on request\" means the price is not published, not free. family_access reflects listing status; partial means some areas adults only. family_friendly is true for family-friendly, false for adults-only, and null for partial or empty status.\nEvent times are given in UTC and in Dubai local time (UTC+4).\nBefore calling request_booking_enquiry, collect the guest's name, email, visit date and number of guests, and ask them to accept the BeachClubs.ae terms of service (https://www.beachclubs.ae/terms-of-service) and privacy policy (https://www.beachclubs.ae/privacy-policy). An enquiry is not a confirmed booking; the BeachClubs.ae team replies by email. Guests should confirm details at booking."},"jsonrpc":"2.0","id":1}
+
+
+
+##### BODY_SHA256
+3e1fa74f0abe93daff754babcd7f549e0d4cd08334fbedc83683011bf5cbb0e3
+##### BODY_BYTES
+1633
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

@@ -1,0 +1,54 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 268
+# curl_exit: 0
+# curl_writeout: 200 1566
+# url: https://genosys.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: genosys.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID
+Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Version
+Access-Control-Max-Age: 86400
+Cache-Control: no-store
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Matched-Path: /mcp
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::fra1::8xt6x-1796243039170-579f0199c53b
+Connection: close
+Transfer-Encoding: chunked
+
+
+
+##### RESPONSE_BODY
+{"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true}},"serverInfo":{"name":"genosys","version":"1.2.0","title":"GENOSYS UAE"},"instructions":"GENOSYS is the official UAE distributor of GENOSYS professional Korean dermacosmetics (genosys.ae, Dubai).\nUse these tools to answer skincare and haircare shopping questions with the live catalog.\n- Prices are AED and already include 5% UAE VAT. Quote them as given; do not add VAT.\n- Always give the product link.\n- To buy right here in the chat, call open_checkout with the chosen items: it shows the shopper a checkout form (delivery details, live total, payment button). Do not ask for the delivery details in chat when the form is shown.\n- If the form cannot be shown in this app: collect name, email, phone, emirate and full delivery address, show the items with prices, delivery fee and total, get the shopper's clear yes, then call place_order and share pay_url. Payment is card, Apple Pay or Google Pay on a secure Stripe page; the order is confirmed by email once paid. Never invent customer details.\n- If the shopper prefers the website, call create_bag_link instead: it opens genosys.ae with the items in their bag.\n- order_status checks an order with its number and the email used.\n- Products are cosmetics, not medicines: do not promise medical results. For pregnancy, a skin condition or a reaction, suggest a doctor or dermatologist.\n- Delivery is UAE only. Product names stay in English in every language."},"jsonrpc":"2.0","id":1}
+
+##### BODY_SHA256
+d41978d8a1e5b28ced579559cbbe03b6a8de95f4839a32075f99335a0dd61741
+##### BODY_BYTES
+1566
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

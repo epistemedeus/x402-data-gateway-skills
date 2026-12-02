@@ -1,0 +1,54 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:24:00Z
+# elapsed_ms: 398
+# curl_exit: 0
+# curl_writeout: 402 2
+# url: https://keyring-agent.blockchhub.link/api/send-token
+# phase: get
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+GET /api/send-token HTTP/1.1
+Host: keyring-agent.blockchhub.link
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Accept: application/json
+Connection: close
+
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 402 Payment Required
+Date: Wed, 02 Dec 2026 20:24:01 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: close
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+access-control-allow-headers: Content-Type, X-PAYMENT, PAYMENT-SIGNATURE
+access-control-allow-methods: GET, OPTIONS
+access-control-allow-origin: *
+access-control-expose-headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE
+access-control-max-age: 86400
+vary: Origin
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9rZXlyaW5nLWFnZW50LmJsb2NrY2hodWIubGluay9hcGkvc2VuZC10b2tlbiIsImRlc2NyaXB0aW9uIjoiUGF5IHRoZSBzZW5kLXRva2VuIGV4ZWN1dGlvbiBmZWUgKEVSQy0yMCB0cmFuc2ZlcikiLCJtaW1lVHlwZSI6IiJ9LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MyIsImFtb3VudCI6IjUwMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4MTdjZDUzQzA0RDcwN2VGMERkNjE1RUY1NmM2MzNmMDI5MTVhNzkwNSIsIm1heFRpbWVvdXRTZWNvbmRzIjozNjAwLCJleHRyYSI6eyJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnsiZWlwMjYxMkdhc1Nwb25zb3JpbmciOnt9LCJlcmMyMEFwcHJvdmFsR2FzU3BvbnNvcmluZyI6e30sImJhemFhciI6eyJpbmZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOnt9LCJtZXRob2QiOiJHRVQifSwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwiZXhhbXBsZSI6eyJzdGF0dXMiOiJvayJ9fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJyZXF1aXJlZCI6W10sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwibWV0aG9kIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmcifSwiZXhhbXBsZSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJzdGF0dXMiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib2siXSwiZGVzY3JpcHRpb24iOiJvayBvbmNlIHRoZSBleGVjdXRpb24gZmVlIGlzIHNldHRsZWQifX0sInJlcXVpcmVkIjpbInN0YXR1cyJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=vSASy1HMIB3KEPXitOunIlLcHIQtUBJUMuBv5A46NRXpthHRscY4gWnfSDQk1DJrFeSV34YEMDFeH2ny1EuBjvcimUPRVcVyMAtL%2BiHOWfrDEoLugZ780Bb7ppD3%2Fjvio4sMkAYGibkcsG5HAAsACA%3D%3D"}]}
+CF-RAY: a63d0d7df9a8ad68-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{}
+
+##### BODY_SHA256
+44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+##### BODY_BYTES
+2
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

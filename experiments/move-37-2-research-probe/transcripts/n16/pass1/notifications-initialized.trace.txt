@@ -1,0 +1,289 @@
+== Info: Host 48.brainy.ae:443 was resolved.
+== Info: IPv6: 2620:0:890::100
+== Info: IPv4: 199.36.158.100
+== Info:   Trying 199.36.158.100:443...
+== Info: Connected to 48.brainy.ae (199.36.158.100) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......$i...q...Q....Wo.4..2.g.E.....J ...C.1...@$C.<..U.....C$.
+0040: e..e....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........48.brainy.ae................................
+00c0: .........http/1.1.........1.....*.(.............................
+0100: ............+........-.....3.&.$... ...\.v-..6(....?8..x.A..K.hU
+0140: D3mY............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v....V6.B..6...E.1R..&&...t'.!K...n ...C.1...@$C.<..U.....C$.
+0040: e..e.........+.....3.$... .e.........H..n.i......e......./
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 6836 bytes (0x1ab4)
+0000: ...........0...0.............L..1^....Cm.(0...*.H........0;1.0..
+0040: .U....US1.0...U....Google Trust Services1.0...U....WR30...261123
+0080: 103157Z..270221113032Z0.1.0...U....arev-association.ch0.."0...*.
+00c0: H.............0......... 8...Z.,r0.z+0z.?.O....(...........Y. ..
+0100: ..D....9..b...9..8i.............>0.....8*..Xr..?c-..ih........\.
+0140: .,H..e..=.....{_v7..k...C.QO....|s.....[vMN..Y..'.R.....U0..N...
+0180: ...v...%..e...D-...S.e}....%5..x.!.d?6.z....P..G....\.......<.>v
+01c0: %....F...JE..9...Wesw...........0...0...U...........0...U.%..0..
+0200: .+.......0...U.......0.0...U...........=P.............0...U.#..0
+0240: ...........<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pk
+0280: i.goog/wr3.crt0.....U......0.....arev-association.ch..cartola.li
+02c0: mas-app.com.br..zzzenapps.com..www.arev-association.ch..aryaaret
+0300: e.ca..skahantverk.nu..auth.pricekhujo.com..www.cochenourcabin.co
+0340: m..agenda.educacion360.com.ar..wd.orgqed.com..craicofcolour.mana
+0380: gezy.eu..www.haditransbali.my.id..admin.pockly.xyz..tsugime.auto
+03c0: articles.net..orvo.jazzgames.net..vbpl.lamrau.com..cochenourcabi
+0400: n.com..auth.geomingo.com..nasa.menaorg.com..demo.udeppro.com..xn
+0440: ovai.agency..www.conectaipet.com.br..www.taetae.xyz..www.famoust
+0480: ech.app..ceygrow.online..spinecare.laserspine.in..www.ma-cadel.c
+04c0: om..mdalla.nyasasystems.com..www.suntechenergy.co.in..trueburn.a
+0500: i..www.sizzleandslice.uk..48.brainy.ae..parent.jessyenglish.co.k
+0540: r..www.aryaarete.ca..valtrix.ly..artpoure.in..venture78452.shop.
+0580: .raeda.eboracumuk.com..www.fensso.in..trail.trackpilot.fit..rapt
+05c0: biomedicals.com..aryaarete.com..aryaamatya.ca..www.aryaarete.com
+0600: ..www.fensso.us..ads.skyfect.com..www.aryaamatya.ca..haditransba
+0640: li.my.id..perspektivemorgen.de..www.perspektivemorgen.de..3dbode
+0680: n.no..quizometre.fr..www.quizometre.fr..www.xzacto.store..shop.n
+06c0: exlane.in..www.tujaitda.co.kr..caremigo.jp..riboshi.presens-hold
+0700: ings.com..cms.orgqed.com..www.leafrouparia.com.br..uat-crm.unizr
+0740: .com..dachaexchange.qd.je..tujaitda.co.kr..rundown.nges.gg..www.
+0780: byrabea.com..2026.birthday.ajgreenough.com..teamwork.axera.sk..w
+07c0: ww.tangent-labs.co.za..restaurants.cave.technology..getzephir.ap
+0800: p..auth.alquranbersama.web.id..hlasovanie.oks.sk..movifyfleet.co
+0840: m..pravasipaisa.com..jageopban-dev.hitdxsolution.biz..jageopban.
+0880: hitdxsolution.biz..www.dragonballdle.com..llavero.almazanstudio.
+08c0: es..arunix.net..smada88madiun.or.id..www.arunix.net..discoverpro
+0900: perty.in..hq.ebynovec.com..costcleaningservices.com..tradeviser-
+0940: lite.saadixl.com..tujaitda.com..www.tujaitda.com..kelepir.fun..c
+0980: atillate.co.uk..inselligent.in..miraclemyndz.com..guides.okati.c
+09c0: o.uk..eupnea.es..involio.co.tz..www.movifyfleet.com..ittheorys.p
+0a00: t..learn.tranductai.work..colectu.com..anutextiles.com..allkal.m
+0a40: y.id0...U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/wr
+0a80: 3/EHVLGGRafuE.crl0.....+.....y............v.F.9g...F..o=...v....
+0ac0:  .W.U......F.....-U......G0E.!......g....o/'...;.l..kK......$lc.
+0b00:  ;?r......L.$ ~......S:Ev...Oh.,..~...G...j.....z..F.....>%..N..
+0b40: H........-WL......S......G0E.!..H.[.uY.9...O.%|+Q.I...}G../j....
+0b80:  a....I....h.......6h9.Y.gB.T....0...*.H.............E.I..6!z...
+0bc0: M...[o..R.^.O>d..C...?......./..X...d."H...H..Cf..h7h..E:.Z.g"..
+0c00: ..c.M]...G7b.>..}... ...r..y.%...;'.f`F.&!.....i;.^ .......`...;
+0c40: .....N.....4......V......V.k6...8.m.*b5e....l:[...[..BC.u.0}.!..
+0c80: .l.a..,{CI.V..XU......Q.!+!-..Q(......!.P..=....R.Va......0...0.
+0cc0: ..............h.:."....KZ0...*.H........0G1.0...U....US1"0 ..U..
+0d00: ..Google Trust Services LLC1.0...U....GTS Root R10...23121309000
+0d40: 0Z..290220140000Z0;1.0...U....US1.0...U....Google Trust Services
+0d80: 1.0...U....WR30.."0...*.H.............0.........4u...r.....o....
+0dc0: .5......4l..z.......|.T..y.....|...8..^.3.F.oF..7c.....N2.{.#...
+0e00: {IC...W.Sx....T.|...TE....Y.......OF+b^.:.*.#......^.q.}..#}.R.4
+0e40: ......LY_..O.u...0F.......g.?T.'e...J,./e_..\...A[.L?...}..<S*..
+0e80: ..w.CJ...H...c.%k.r..Eo.i...xL1.....s.....r............0..0...U.
+0ec0: ..........0...U.%..0...+.........+.......0...U.......0.......0..
+0f00: .U..............<Mc.P1$..#.#0...U.#..0.....+&q.+H'./Rf,....q>04.
+0f40: .+........(0&0$..+.....0...http://i.pki.goog/r1.crt0+..U...$0"0 
+0f80: ......http://c.pki.goog/r/r1.crl0...U. ..0.0...g.....0...*.H....
+0fc0: ...........C..3H..o%......(....3*.......U...v...o.,8.<.S.j\):..=
+1000: .y......U...=.....7..d...,.`I..6.>.Z.j..^..'&hv.o|k.....85....a.
+1040: =...?.Lf...o..z._bah...^../....p.*3SE+.8...DX.....~.I.[H.O..n..k
+1080: S.n~.jF..C...@2.:2..._2SZ.F.U`.@=.......m.........:2...J...f..s.
+10c0: g/..1M.\.m....,R...r.......<...ZZ.....2Ty.\.......O.......a2.S..
+1100: &.....-..Uk[KR\..2.u...0.g...kvl.J....72....Ag5p...v.a......b.C.
+1140: .r.PH.5.p...y...p......6.hq.g..Ph:.9..?6z.....2..5.n1..yK...9...
+1180: .^L..........._)Y.........VpZk."..g..n....U3~..Nm'.o.%..Kc*...6.
+11c0: ..xe.........f0..b0..J.......w..l.6...!...X..0...*.H........0W1.
+1200: 0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0...U.
+1240: ...GlobalSign Root CA0...200619000042Z..280128000042Z0G1.0...U..
+1280: ..US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root R10.
+12c0: ."0...*.H.............0...............w.;...>...@<....}2..q.....
+1300: ...j.....K.+...................^..R..#'....c...~..^.h...ZG.M.3.N
+1340: .....lK......d)%#....=.`.......H.M..z.....Y........1.......ml...
+1380: .~&.E.=.y..(...&......<h.S..:.+.....z..u....Vd..Oh.=......@..\..
+13c0: ..5l..P...L... .3.R..2.).%*.H.r..d...........8f..c...x.{\w.v....
+1400: ..y.W..&..............U.....K)...2%N*.eD.....I...|..@{.C..l..}..
+1440: .L......K.....E.v..@+.S....;......1..w.o{>...".....2..c.Qr.]....
+1480: )h3.:f...&...Wex'.^I.......!............lH<@.~.Z.V<.....K.9K..?.
+14c0: U.n$..q..........A...=:..z.7...........80..40...U...........0...
+1500: U.......0....0...U........+&q.+H'./Rf,....q>0...U.#..0...`{f.E..
+1540: ..P/}..4....K0`..+........T0R0%..+.....0...http://ocsp.pki.goog/
+1580: gsr10)..+.....0...http://pki.goog/gsr1/gsr1.crt02..U...+0)0'.%.#
+15c0: .!http://crl.pki.goog/gsr1/gsr1.crl0;..U. .4020...g.....0...g...
+1600: ..0...+.....y....0...+.....y....0...*.H.............4...(...v..1
+1640: z!..R>..t.A..=5......\_...|......W.&o[..Fh.7okz...7.%Q..h...I.Z.
+1680: ..#...+.....Ij.u.......XHW.5.....o..o.......*..Ni..-.h..+s....".
+16c0: 7..f.I..U.g.2..&.p.=.gm=|.4..2..n.jo.....K.;..7..D.~.l..F.....!.
+1700: f...Ul.)...f[.wIH(....3rS..5.b..$...9..~*A.R.......?....y0..u0..
+1740: ]..............KZ..0...*.H........0W1.0...U....BE1.0...U....Glob
+1780: alSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...9
+17c0: 80901120000Z..280128120000Z0W1.0...U....BE1.0...U....GlobalSign 
+1800: nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0.."0...*.H.
+1840: ............0................O.~....%k.H..*.......c..gf.....H+..
+1880: ....).e...-....Lp..=.0...O....P...P......R..}.m.50.^Cs.A..j...:V
+18c0: 98o.<.i[*M..T.l....<......<.x...tn.Da...F.u......ml.x......8..$.
+1900: OsT...:...4.....w.... ...Sn..{7t.pG."Qc.y...A&...+.F.H.d*..4.,*.
+1940: l.CJ....|.!h...R...........B0@0...U...........0...U.......0....0
+1980: ...U......`{f.E....P/}..4....K0...*.H..............s.|Ov.......4
+19c0: .(2.|.l.,+...S.k^..H......=aM.F..>...cU.....9.C.8../.&;..PV....8
+1a00: ...pQ......_.....A..]ud...U0......,.cF.....i...Hd......)........
+1a40: .i,i$x....qb......]...G.n*.V1..g..+.l.]F......Q.p..V=a.j.\...=.A
+1a80: ...cR.SS.+......_..A..........o. .......fU..H.)&i...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........<......D...M1.a....]-..8.`1...,.R......me.[.....Ae.@.V\.
+0040: l.a.^.{qj..........F..................3......sc..e....E.x..I....
+0080: .v.J.....c.Y.e.....]&8*vV...kI........NJ..<.0...L..1......lf.B..
+00c0: ...W..#R...Ng0.b..k....B.......//.H..yn..../3n...n.........'....
+0100: ..\K.d..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... .....z..NkP}.."..@x.P.._......."
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... ....[1.g.....6..@.A0.......eo...
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=arev-association.ch
+== Info:  start date: Nov 23 10:31:57 2026 GMT
+== Info:  expire date: Feb 21 11:30:32 2027 GMT
+== Info:  subjectAltName: host "48.brainy.ae" matched cert's "48.brainy.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....O
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 264 bytes (0x108)
+0000: POST /mcp HTTP/1.1
+0014: Host: 48.brainy.ae
+0028: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0068: ic.io)
+0070: Connection: close
+0083: Content-Type: application/json
+00a3: Accept: application/json, text/event-stream
+00d0: MCP-Protocol-Version: 2025-03-26
+00f2: Content-Length: 54
+0106: 
+=> Send data, 54 bytes (0x36)
+0000: {"jsonrpc":"2.0","method":"notifications/initialized"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 193 bytes (0xc1)
+0000: ......Q..2......p.7...^....xH..~<.Qd.6h.f..!~...p..^...p..P.:...
+0040: .b...c...R..T.c.O...^B..9..oq.....;T.$..r......>....'...."P ..B7
+0080: ....E%W.V.c.J..}.....jU.Z\.0....g....H..S..})pE..z.am/.$w.L.$...
+00c0: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 23 bytes (0x17)
+0000: HTTP/1.1 202 Accepted
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 19 bytes (0x13)
+0000: Content-Length: 0
+<= Recv header, 105 bytes (0x69)
+0000: Access-Control-Allow-Headers: Content-Type, Accept, Authorizatio
+0040: n, Mcp-Session-Id, MCP-Protocol-Version
+<= Recv header, 45 bytes (0x2d)
+0000: Access-Control-Allow-Methods: POST, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 25 bytes (0x19)
+0000: Content-Type: text/html
+<= Recv header, 34 bytes (0x22)
+0000: Mcp-Protocol-Version: 2025-03-26
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 25 bytes (0x19)
+0000: Server: Google Frontend
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=31556926
+<= Recv header, 57 bytes (0x39)
+0000: X-Cloud-Trace-Context: 6004196bd6765572ac3c1b777275668a
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 20 bytes (0x14)
+0000: X-Country-Code: US
+<= Recv header, 29 bytes (0x1d)
+0000: X-Frame-Options: SAMEORIGIN
+<= Recv header, 22 bytes (0x16)
+0000: Accept-Ranges: bytes
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 35 bytes (0x23)
+0000: X-Served-By: cache-cmh1290070-CMH
+<= Recv header, 15 bytes (0xf)
+0000: X-Cache: MISS
+<= Recv header, 17 bytes (0x11)
+0000: X-Cache-Hits: 0
+<= Recv header, 38 bytes (0x26)
+0000: X-Timer: S1796243039.871683,VS0,VE78
+<= Recv header, 66 bytes (0x42)
+0000: Vary: cookie,authorization, x-fh-requested-host, accept-encoding
+<= Recv header, 73 bytes (0x49)
+0000: alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";m
+0040: a=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

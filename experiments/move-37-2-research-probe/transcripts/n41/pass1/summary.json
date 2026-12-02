@@ -1,0 +1,202 @@
+{
+  "n": 41,
+  "url": "https://api.bitrefill.com/x402/gift-cards/search",
+  "kind": "x402",
+  "name": "Search 10,000+ gift card & voucher brands across 180+ countries by name and coun",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://api.bitrefill.com/x402/gift-cards/search",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 391,
+    "curl_exit": 0,
+    "curl_writeout": "402 4447",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 6426,
+    "body_bytes": 4447,
+    "body_sha256": "51060a113014c392989377874bd510e691195e8ea803de62d7c4f6963803b2ee",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 5932,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "2000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "2000",
+          "asset": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD\u20ae0",
+          "version": "1",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "2000",
+          "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "2000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "2000",
+          "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "lnbtc:000000000019d6689c085ae165831e93",
+          "amount": "4000",
+          "asset": "BTC",
+          "payTo": "03c913d061dfe0adbfd87c0e98e66033be0dbbb2413de26bd363c63970480a9a80",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": "bolt11"
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "2000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "2000",
+          "asset": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD\u20ae0",
+          "version": "1",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "2000",
+          "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "payTo": "0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "2000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "2000",
+          "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "payTo": "5yASLjtNssGXDv6bR9e71WXKxRymDiUzbgkGPqkQNgRn",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "lnbtc:000000000019d6689c085ae165831e93",
+          "amount": "4000",
+          "asset": "BTC",
+          "payTo": "03c913d061dfe0adbfd87c0e98e66033be0dbbb2413de26bd363c63970480a9a80",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": "bolt11"
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

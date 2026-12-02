@@ -1,0 +1,60 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 481
+# curl_exit: 0
+# curl_writeout: 200 953
+# url: https://mcp.discond.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: mcp.discond.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Content-Type: application/json
+Content-Length: 953
+Connection: close
+Server: cloudflare
+x-request-id: 03093512-0a3c-4872-bf25-39b5286509b9
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+x-frame-options: DENY
+Cache-Control: no-store
+access-control-allow-origin: *
+access-control-allow-methods: GET, POST, OPTIONS
+access-control-allow-headers: Authorization, Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID, X-Discond-Locale
+access-control-expose-headers: WWW-Authenticate, Mcp-Session-Id, Retry-After, X-Request-Id
+access-control-max-age: 86400
+strict-transport-security: max-age=31536000; includeSubDomains
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=M2pjrv%2BAUkXi3k%2FT3Azo%2FJBGT7tiTdub4iXNTD7N%2FVq5VISGZcQJwnvjQr9pmMJtAJCBNnhl57PUhXI%2FqNUP9Rv4%2F%2FfeGnXX9ihgsWSVmvOYvnAYroHjBUvs%2BInROW3JVw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a63d0d71ebaa8305-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{"listChanged":true}},"serverInfo":{"name":"discond","version":"1.1.3","title":"Discond","websiteUrl":"https://www.discond.ae/en-us/developers","icons":[{"src":"https://www.discond.ae/icon-512-maskable.png","mimeType":"image/png","sizes":["512x512"]},{"src":"https://www.discond.ae/favicon.svg","mimeType":"image/svg+xml","sizes":["any"]}]},"instructions":"Discond lists live discounts at UAE merchants across providers such as Fazaa, The Entertainer and Talabat. discond_find_discounts covers most discount searches; discond_find_venues picks restaurants and other venues near an area or landmark by cuisine, budget per person and must-haves such as alcohol or kids. Offer details and redeem links need the user to be signed in to Discond. Each result has a www.discond.ae link the user can open."},"jsonrpc":"2.0","id":1}
+
+##### BODY_SHA256
+f04e214167ca7959495fc451b3383841b31765f7e6732d0e5c85c89ada04d954
+##### BODY_BYTES
+953
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

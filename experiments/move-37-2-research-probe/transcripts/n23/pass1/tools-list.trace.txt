@@ -1,0 +1,536 @@
+== Info: Host mcp.grovisor.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 34.8.232.84
+== Info:   Trying 34.8.232.84:443...
+== Info: Connected to mcp.grovisor.ae (34.8.232.84) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......Z|UK.....lG..h9.....Id.IQL..T.a .. G..$....FR.gs...h9W..-
+0040: t..Z0L..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mcp.grovisor.ae.............................
+00c0: ............http/1.1.........1.....*.(..........................
+0100: ...............+........-.....3.&.$... ..lY...6..S..p.@..o....hD
+0140: }2...Mb.........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v....^...Ge.,....k>..9'O.`.U4..^... .. G..$....FR.gs...h9W..-
+0040: t..Z0L.......3.$... ...E.S\..z.X.3....M.;.'..3BK-....+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3994 bytes (0xf9a)
+0000: ...........0...0................5.......3s.0...*.H........0;1.0.
+0040: ..U....US1.0...U....Google Trust Services1.0...U....WR30...26112
+0080: 6024928Z..270224034301Z0.1.0...U....mcp.grovisor.ae0.."0...*.H..
+00c0: ...........0.........v.b..Q.\..R.U...g.m.%....y..+,.g....t)..4t.
+0100: ....._+V.?......:.=...B..).....I.....,..*.XO.F.;.9..d...~P..,...
+0140: ..._b..o":.... Q.&..V..l......t7=[..:'..r.....$.w?V.V..U..g>k..g
+0180: .h.2...+.`..;.[.%...b..4C..^6S...h.D..UP.{[.xl.....5..F..>...3..
+01c0: .....8`..*.T..O.............(0..$0...U...........0...U.%..0...+.
+0200: ......0...U.......0.0...U......A.%....`,....0...t.C0...U.#..0...
+0240: ........<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pki.g
+0280: oog/wr3.crt0...U....0...mcp.grovisor.ae0...U. ..0.0...g.....06..
+02c0: U.../0-0+.).'.%http://c.pki.goog/wr3/aQfP_me05uM.crl0.....+.....
+0300: y............w.Lc..........=....D.7{_.........&.............H0F.
+0340: !........k...#.)G.m2.xyK..G'.....!.!....v.}.."9]....P.].4H.....o
+0380: ..Rk..~.....sN.n.G..@...Tf..c.CPqn..N..........;......S..e...G0E
+03c0: . C......x..Z.....'=.......70.L....!..iD.|.......zr{C.K....B..9.
+0400: .P..(0...*.H.............q\;...._.c.,o.?kp w E.A.P...&.V..1d,..#
+0440: .......&0S.=.....|.e....l0... .C.....>.P.k..w.J|.B....<z.9.U..)7
+0480: ............BQ....D..E......d$...z..+H..6S.........Yi......5^...
+04c0: 2...`"'g...w.m7lN...u^..c.>.c )../......%~..v....,.8..r:xG..WS.<
+0500: ./.K:..U.G.t.$...:^....%......0...0...............h.:."....KZ0..
+0540: .*.H........0G1.0...U....US1"0 ..U....Google Trust Services LLC1
+0580: .0...U....GTS Root R10...231213090000Z..290220140000Z0;1.0...U..
+05c0: ..US1.0...U....Google Trust Services1.0...U....WR30.."0...*.H...
+0600: ..........0.........4u...r.....o.....5......4l..z.......|.T..y..
+0640: ...|...8..^.3.F.oF..7c.....N2.{.#...{IC...W.Sx....T.|...TE....Y.
+0680: ......OF+b^.:.*.#......^.q.}..#}.R.4......LY_..O.u...0F.......g.
+06c0: ?T.'e...J,./e_..\...A[.L?...}..<S*....w.CJ...H...c.%k.r..Eo.i...
+0700: xL1.....s.....r............0..0...U...........0...U.%..0...+....
+0740: .....+.......0...U.......0.......0...U..............<Mc.P1$..#.#
+0780: 0...U.#..0.....+&q.+H'./Rf,....q>04..+........(0&0$..+.....0...h
+07c0: ttp://i.pki.goog/r1.crt0+..U...$0"0 ......http://c.pki.goog/r/r1
+0800: .crl0...U. ..0.0...g.....0...*.H...............C..3H..o%......(.
+0840: ...3*.......U...v...o.,8.<.S.j\):..=.y......U...=.....7..d...,.`
+0880: I..6.>.Z.j..^..'&hv.o|k.....85....a.=...?.Lf...o..z._bah...^../.
+08c0: ...p.*3SE+.8...DX.....~.I.[H.O..n..kS.n~.jF..C...@2.:2..._2SZ.F.
+0900: U`.@=.......m.........:2...J...f..s.g/..1M.\.m....,R...r.......<
+0940: ...ZZ.....2Ty.\.......O.......a2.S..&.....-..Uk[KR\..2.u...0.g..
+0980: .kvl.J....72....Ag5p...v.a......b.C..r.PH.5.p...y...p......6.hq.
+09c0: g..Ph:.9..?6z.....2..5.n1..yK...9....^L..........._)Y.........Vp
+0a00: Zk."..g..n....U3~..Nm'.o.%..Kc*...6...xe.........f0..b0..J......
+0a40: .w..l.6...!...X..0...*.H........0W1.0...U....BE1.0...U....Global
+0a80: Sign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...200
+0ac0: 619000042Z..280128000042Z0G1.0...U....US1"0 ..U....Google Trust 
+0b00: Services LLC1.0...U....GTS Root R10.."0...*.H.............0.....
+0b40: ..........w.;...>...@<....}2..q........j.....K.+................
+0b80: ...^..R..#'....c...~..^.h...ZG.M.3.N.....lK......d)%#....=.`....
+0bc0: ...H.M..z.....Y........1.......ml....~&.E.=.y..(...&......<h.S..
+0c00: :.+.....z..u....Vd..Oh.=......@..\....5l..P...L... .3.R..2.).%*.
+0c40: H.r..d...........8f..c...x.{\w.v......y.W..&..............U.....
+0c80: K)...2%N*.eD.....I...|..@{.C..l..}...L......K.....E.v..@+.S....;
+0cc0: ......1..w.o{>...".....2..c.Qr.]....)h3.:f...&...Wex'.^I.......!
+0d00: ............lH<@.~.Z.V<.....K.9K..?.U.n$..q..........A...=:..z.7
+0d40: ...........80..40...U...........0...U.......0....0...U........+&
+0d80: q.+H'./Rf,....q>0...U.#..0...`{f.E....P/}..4....K0`..+........T0
+0dc0: R0%..+.....0...http://ocsp.pki.goog/gsr10)..+.....0...http://pki
+0e00: .goog/gsr1/gsr1.crt02..U...+0)0'.%.#.!http://crl.pki.goog/gsr1/g
+0e40: sr1.crl0;..U. .4020...g.....0...g.....0...+.....y....0...+.....y
+0e80: ....0...*.H.............4...(...v..1z!..R>..t.A..=5......\_...|.
+0ec0: .....W.&o[..Fh.7okz...7.%Q..h...I.Z...#...+.....Ij.u.......XHW.5
+0f00: .....o..o.......*..Ni..-.h..+s....".7..f.I..U.g.2..&.p.=.gm=|.4.
+0f40: .2..n.jo.....K.;..7..D.~.l..F.....!.f...Ul.)...f[.wIH(....3rS..5
+0f80: .b..$...9..~*A.R.......?..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........./Xd.&.....K...8.8F..q7..Ve4E.Z...*.6...E...T.vN#.......
+0040: +Ly...J!.L#.....G.C=.....<..0.>.T_...Y...7..@$.*.TJ.U.)|)...ff.5
+0080: %Z..}B.8A.t...V@.{neto....f._Dm..6.....o.$.y'3..v/...._1...Yb.d.
+00c0: ....7.D.....B.......U:....?...Q.+~...W'..E.f....#...V%.f) ......
+0100: ........
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..L. ...Sr>H..`-[..Q2g..d......H$ ..eu.Ssgg...V.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0...|.......).!...K.n..k.~.O..q-_..<..F.....6.;..
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=mcp.grovisor.ae
+== Info:  start date: Nov 26 02:49:28 2026 GMT
+== Info:  expire date: Feb 24 03:43:01 2027 GMT
+== Info:  subjectAltName: host "mcp.grovisor.ae" matched cert's "mcp.grovisor.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....S
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 264 bytes (0x108)
+0000: POST / HTTP/1.1
+0011: Host: mcp.grovisor.ae
+0028: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0068: ic.io)
+0070: Connection: close
+0083: Content-Type: application/json
+00a3: Accept: application/json, text/event-stream
+00d0: MCP-Protocol-Version: 2025-03-26
+00f2: Content-Length: 58
+0106: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 290 bytes (0x122)
+0000: ..................6.@..H...kk...............V.x....Qj....Ux..~..
+0040: pE.Y....n....v}..t...j7PQ..o~..v.!.........9vL..K.%z..B....A.i..
+0080: ..%..>w.......|..~...-$P..1.)Y...]..Y..!.STP...\..5.k}.>........
+00c0: ......F.D.../.SM....xpj.3..qFe..q....W...k...~._k$:.c0...OsA..U.
+0100: ...R..|.^..Yg.O.SCMH...p......ZZ..
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 290 bytes (0x122)
+0000: ...........S......6.@..H...kk...............V.x....Qj....Ux..~..
+0040: pE.Y....n....v}..t...j7PQ..o~..v'..)..tT.L....2..A.{C...$.Kk..O#
+0080: V..q....-X".....44u.......-2...}....8..o..>.XM...z..\.p..{.4E..2
+00c0: Ch..|aD.*P..3#.e.Yo....0.&c.?.$.A..Z...W.iB..m..;B......m.P..%..
+0100: .K.ey.H.{....{..FCMH.(...R....ZZ..
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 32 bytes (0x20)
+0000: content-type: application/json
+<= Recv header, 57 bytes (0x39)
+0000: x-cloud-trace-context: 0020dac42e6a3abcabe0c4cad134e5d0
+<= Recv header, 37 bytes (0x25)
+0000: date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 25 bytes (0x19)
+0000: server: Google Frontend
+<= Recv header, 23 bytes (0x17)
+0000: Content-Length: 16993
+<= Recv header, 17 bytes (0x11)
+0000: via: 1.1 google
+<= Recv header, 32 bytes (0x20)
+0000: Alt-Svc: h3=":443"; ma=2592000
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 1117 bytes (0x45d)
+0000: {"result":{"tools":[{"name":"grotax_compute_ct","title":"groTAX:
+0040:  compute UAE Corporate Tax","description":"Estimate UAE Corporat
+0080: e Tax using the Grovisor computation (rows A...K): AED 375,000 0
+00c0: % band then 9%, 50% entertainment add-back, interest cap (higher
+0100:  of AED 12m or 30% of adjusted EBITDA), 75% loss relief, Small B
+0140: usiness Relief, simplified QFZP and WHT/FTC credits. Only accoun
+0180: tingProfit is required; pass revenue to test SBR. Returns a mark
+01c0: down table plus structured rows. Indicative, not tax advice.","i
+0200: nputSchema":{"$schema":"http://json-schema.org/draft-07/schema#"
+0240: ,"type":"object","properties":{"accountingProfit":{"type":"numbe
+0280: r","description":"Net profit (or loss, negative) per the financi
+02c0: al statements, AED"},"revenue":{"description":"Revenue for the t
+0300: ax period, AED (drives Small Business Relief and audit checks)",
+0340: "type":"number"},"periodEnd":{"description":"Tax period end date
+0380: , YYYY-MM-DD (default 2025-12-31)","type":"string","pattern":"^\
+03c0: \d{4}-\\d{2}-\\d{2}$"},"lossesBF":{"description":"Tax losses bro
+0400: ught forward, AED","type":"number"},"entertainment":{"descriptio
+0440: n":"Total client entertainmen
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: t expense, AED (50% is added back)","type":"number"},"fines":{"d
+0040: escription":"Fines and penalties (non-compensatory), AED","type"
+0080: :"number"},"donations":{"description":"Donations to non-qualifyi
+00c0: ng bodies, AED","type":"number"},"exemptIncomeExpenses":{"descri
+0100: ption":"Expenses relating to exempt income, AED","type":"number"
+0140: },"connectedExcess":{"description":"Payments to connected person
+0180: s above market value, AED","type":"number"},"otherAddBacks":{"de
+01c0: scription":"Other non-deductible expenses, AED","type":"number"}
+0200: ,"exemptDividends":{"description":"Exempt dividends from UAE/fre
+0240: e zone companies, AED","type":"number"},"participationIncome":{"
+0280: description":"Participation exemption income, AED","type":"numbe
+02c0: r"},"otherDeductions":{"description":"Other allowable deductions
+0300: , AED","type":"number"},"netInterest":{"description":"Net intere
+0340: st expense, AED","type":"number"},"ebitda":{"description":"Tax-E
+0380: BITDA, AED, for the 30% interest cap. Leave out to have it calcu
+03c0: lated from taxable income + net interest + depreciation","type":
+0400: "number"},"depreciation":{"description":"Depreciation and amorti
+0440: sation, AED (used to calculate tax-EBITDA when ebitda is not giv
+0480: en)","type":"number"},"interestBF":{"description":"Net interest 
+04c0: disallowed in earlier periods and carried forward, AED (deducted
+0500:  within this period's cap)","type":"number"},"dividendsExpensed"
+0540: :{"description":"Dividends or prof
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: it distributions booked as expenses, AED (always added back)","t
+0040: ype":"number"},"foreignTaxExpensed":{"description":"Foreign and 
+0080: withholding taxes booked as expenses, AED (added back)","type":"
+00c0: number"},"ownerDrawings":{"description":"Owner's drawings or sal
+0100: ary booked as expenses, AED (added back only when naturalPerson 
+0140: is true)","type":"number"},"naturalPerson":{"description":"The b
+0180: usiness is owned by an individual (sole establishment or civil c
+01c0: ompany of a natural person)","type":"boolean"},"unrealisedGains"
+0200: :{"description":"Net unrealised gain (+) or loss (-) in the acco
+0240: unts, AED (adjusted only when realisationElect is true)","type":
+0280: "number"},"realisationElect":{"description":"Elected to tax gain
+02c0: s and losses on realisation rather than as booked","type":"boole
+0300: an"},"associateShare":{"description":"Equity-accounted share of 
+0340: profit (+) or loss (-) of associates and joint ventures, AED (ta
+0380: ken out)","type":"number"},"connectedPayments":{"description":"T
+03c0: otal paid to connected persons in the period, AED (raises the tr
+0400: ansfer pricing disclosure warning above AED 500,000)","type":"nu
+0440: mber"},"wht":{"description":"Withholding tax credit, AED","type"
+0480: :"number"},"ftc":{"description":"Foreign tax credit, AED","type"
+04c0: :"number"},"sbrElect":{"description":"Elect Small Business Relie
+0500: f if eligible","type":"boolean"},"revenueExceededBefore":{"descr
+0540: iption":"Revenue exceeded AED 3m i
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: n an earlier CT period (blocks SBR permanently)","type":"boolean
+0040: "},"qfzp":{"description":"Treat as a Qualifying Free Zone Person
+0080:  (simplified: 0% on qualifying income)","type":"boolean"},"quali
+00c0: fyingIncome":{"description":"QFZP qualifying income taxed at 0%,
+0100:  AED","type":"number"},"mne":{"description":"Member of a multina
+0140: tional group (blocks SBR)","type":"boolean"}},"required":["accou
+0180: ntingProfit"]},"annotations":{"readOnlyHint":true,"destructiveHi
+01c0: nt":false,"idempotentHint":true,"openWorldHint":false},"executio
+0200: n":{"taskSupport":"forbidden"}},{"name":"grotax_health_check","t
+0240: itle":"groTAX: CT compliance health-check","description":"Run th
+0280: e Grovisor CT reviewer red-flag checklist (SBR, free zone/QFZP, 
+02c0: TP disclosure and Local/Master File, connected-person pay, relat
+0300: ed-party loans, entertainment, fines, interest cap, loss continu
+0340: ity, audit threshold, exempt income). Pass the answers you know;
+0380:  call grotax_list_health_questions first for the keys and allowe
+03c0: d values. Returns findings ranked High ... Low.","inputSchema":{
+0400: "$schema":"http://json-schema.org/draft-07/schema#","type":"obje
+0440: ct","properties":{"answers":{"type":"object","properties":{"reve
+0480: nueBand":{"description":"What was your annual revenue?","type":"
+04c0: string","enum":["lt3m","3to50m","50to200m","gt200m"]},"sbrElecte
+0500: d":{"description":"Have you elected Small Business Relief in you
+0540: r CT return?","type":"string","enu
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: m":["yes","no","unsure"]},"freeZone":{"description":"Is the comp
+0040: any registered in a UAE free zone?","type":"string","enum":["yes
+0080: ","no"]},"qualifyingAnalysis":{"description":"Have you analysed 
+00c0: which income is \"qualifying income\" for the 0% free zone rate?
+0100: ","type":"string","enum":["yes","no","unsure"]},"auditedFS":{"de
+0140: scription":"Are your financial statements audited?","type":"stri
+0180: ng","enum":["yes","no"]},"mneGroup":{"description":"Is the compa
+01c0: ny part of a multinational group?","type":"string","enum":["yes"
+0200: ,"no"]},"rptLarge":{"description":"Do transactions with related 
+0240: companies exceed AED 40m in total?","type":"string","enum":["yes
+0280: ","no","none"]},"cpPayments":{"description":"Do you pay owners, 
+02c0: directors or their relatives (salary, fees, rent) more than AED 
+0300: 500,000 a year?","type":"string","enum":["yes","no"]},"tpDisclos
+0340: ure":{"description":"Have you prepared the Transfer Pricing Disc
+0380: losure Form?","type":"string","enum":["yes","no","unsure"]},"own
+03c0: erPayBenchmarked":{"description":"Have payments to owners and di
+0400: rectors been checked against market rates?","type":"string","enu
+0440: m":["yes","no"]},"rpLoansNoInterest":{"description":"Are there l
+0480: oans to or from related parties or owners without interest?","ty
+04c0: pe":"string","enum":["yes","no"]},"entertainment":{"description"
+0500: :"Do you have client entertainment expenses?","type":"string","e
+0540: num":["yes","no"]},"entertainmentS
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: plit":{"description":"Are they adjusted at exactly 50% in your t
+0040: ax computation?","type":"string","enum":["yes","no","unsure"]},"
+0080: fines":{"description":"Did you pay any government fines or penal
+00c0: ties?","type":"string","enum":["yes","no"]},"netInterest":{"desc
+0100: ription":"Is your net interest expense above AED 12m?","type":"s
+0140: tring","enum":["yes","no"]},"taxLosses":{"description":"Do you h
+0180: ave tax losses to carry forward?","type":"string","enum":["yes",
+01c0: "no"]},"ownershipChanged":{"description":"Has ownership changed 
+0200: by more than 50% since the losses arose?","type":"string","enum"
+0240: :["yes","no"]},"dividends":{"description":"Do you receive divide
+0280: nds or gains from shareholdings?","type":"string","enum":["yes",
+02c0: "no"]}},"description":"Answers keyed by question id: revenueBand
+0300: , sbrElected, freeZone, qualifyingAnalysis, auditedFS, mneGroup,
+0340:  rptLarge, cpPayments, tpDisclosure, ownerPayBenchmarked, rpLoan
+0380: sNoInterest, entertainment, entertainmentSplit, fines, netIntere
+03c0: st, taxLosses, ownershipChanged, dividends"}},"required":["answe
+0400: rs"]},"annotations":{"readOnlyHint":true,"destructiveHint":false
+0440: ,"idempotentHint":true,"openWorldHint":false},"execution":{"task
+0480: Support":"forbidden"}},{"name":"grotax_list_health_questions","t
+04c0: itle":"groTAX: list health-check questions","description":"List 
+0500: the groTAX health-check questions with their answer keys and all
+0540: owed values, including which quest
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ions only apply after others (dependsOn). Use before grotax_heal
+0040: th_check.","inputSchema":{"$schema":"http://json-schema.org/draf
+0080: t-07/schema#","type":"object","properties":{}},"annotations":{"r
+00c0: eadOnlyHint":true,"destructiveHint":false,"idempotentHint":true,
+0100: "openWorldHint":false},"execution":{"taskSupport":"forbidden"}},
+0140: {"name":"grotax_tp_thresholds","title":"groTAX: transfer pricing
+0180:  documentation check","description":"Check which UAE transfer pr
+01c0: icing documents apply: TP Disclosure Form (related-party transac
+0200: tions > AED 40m with a category > AED 4m, or connected-person pa
+0240: yments > AED 0.5m), Local File + Master File (revenue > AED 200m
+0280:  or MNE group).","inputSchema":{"$schema":"http://json-schema.or
+02c0: g/draft-07/schema#","type":"object","properties":{"revenue":{"de
+0300: scription":"Standalone revenue, AED","type":"number"},"relatedPa
+0340: rtyTotal":{"description":"Aggregate related-party transactions i
+0380: n the period, AED","type":"number"},"relatedPartyLargestCategory
+03c0: ":{"description":"Largest single transaction category with relat
+0400: ed parties, AED (omit if unknown)","type":"number"},"connectedPe
+0440: rsonPayments":{"description":"Total payments/benefits to connect
+0480: ed persons (owners, directors, relatives), AED","type":"number"}
+04c0: ,"mneGroup":{"description":"Constituent entity of a multinationa
+0500: l group","type":"boolean"}}},"annotations":{"readOnlyHint":true,
+0540: "destructiveHint":false,"idempoten
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: tHint":true,"openWorldHint":false},"execution":{"taskSupport":"f
+0040: orbidden"}},{"name":"grotax_compare_sbr","title":"groTAX: Small 
+0080: Business Relief, elected vs not","description":"Compute the same
+00c0:  facts with and without Small Business Relief (revenue ... AED 3
+0100: m, periods ending by 31 Dec 2029). Shows tax payable and what ca
+0140: rries forward each way: in an SBR year a tax loss and disallowed
+0180:  interest are forfeited. Takes the same inputs as grotax_compute
+01c0: _ct (sbrElect is ignored).","inputSchema":{"$schema":"http://jso
+0200: n-schema.org/draft-07/schema#","type":"object","properties":{"ac
+0240: countingProfit":{"type":"number","description":"Net profit (or l
+0280: oss, negative) per the financial statements, AED"},"revenue":{"d
+02c0: escription":"Revenue for the tax period, AED (drives Small Busin
+0300: ess Relief and audit checks)","type":"number"},"periodEnd":{"des
+0340: cription":"Tax period end date, YYYY-MM-DD (default 2025-12-31)"
+0380: ,"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},"lossesBF":
+03c0: {"description":"Tax losses brought forward, AED","type":"number"
+0400: },"entertainment":{"description":"Total client entertainment exp
+0440: ense, AED (50% is added back)","type":"number"},"fines":{"descri
+0480: ption":"Fines and penalties (non-compensatory), AED","type":"num
+04c0: ber"},"donations":{"description":"Donations to non-qualifying bo
+0500: dies, AED","type":"number"},"exemptIncomeExpenses":{"description
+0540: ":"Expenses relating to exempt inc
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ome, AED","type":"number"},"connectedExcess":{"description":"Pay
+0040: ments to connected persons above market value, AED","type":"numb
+0080: er"},"otherAddBacks":{"description":"Other non-deductible expens
+00c0: es, AED","type":"number"},"exemptDividends":{"description":"Exem
+0100: pt dividends from UAE/free zone companies, AED","type":"number"}
+0140: ,"participationIncome":{"description":"Participation exemption i
+0180: ncome, AED","type":"number"},"otherDeductions":{"description":"O
+01c0: ther allowable deductions, AED","type":"number"},"netInterest":{
+0200: "description":"Net interest expense, AED","type":"number"},"ebit
+0240: da":{"description":"Tax-EBITDA, AED, for the 30% interest cap. L
+0280: eave out to have it calculated from taxable income + net interes
+02c0: t + depreciation","type":"number"},"depreciation":{"description"
+0300: :"Depreciation and amortisation, AED (used to calculate tax-EBIT
+0340: DA when ebitda is not given)","type":"number"},"interestBF":{"de
+0380: scription":"Net interest disallowed in earlier periods and carri
+03c0: ed forward, AED (deducted within this period's cap)","type":"num
+0400: ber"},"dividendsExpensed":{"description":"Dividends or profit di
+0440: stributions booked as expenses, AED (always added back)","type":
+0480: "number"},"foreignTaxExpensed":{"description":"Foreign and withh
+04c0: olding taxes booked as expenses, AED (added back)","type":"numbe
+0500: r"},"ownerDrawings":{"description":"Owner's drawings or salary b
+0540: ooked as expenses, AED (added back
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000:  only when naturalPerson is true)","type":"number"},"naturalPers
+0040: on":{"description":"The business is owned by an individual (sole
+0080:  establishment or civil company of a natural person)","type":"bo
+00c0: olean"},"unrealisedGains":{"description":"Net unrealised gain (+
+0100: ) or loss (-) in the accounts, AED (adjusted only when realisati
+0140: onElect is true)","type":"number"},"realisationElect":{"descript
+0180: ion":"Elected to tax gains and losses on realisation rather than
+01c0:  as booked","type":"boolean"},"associateShare":{"description":"E
+0200: quity-accounted share of profit (+) or loss (-) of associates an
+0240: d joint ventures, AED (taken out)","type":"number"},"connectedPa
+0280: yments":{"description":"Total paid to connected persons in the p
+02c0: eriod, AED (raises the transfer pricing disclosure warning above
+0300:  AED 500,000)","type":"number"},"wht":{"description":"Withholdin
+0340: g tax credit, AED","type":"number"},"ftc":{"description":"Foreig
+0380: n tax credit, AED","type":"number"},"sbrElect":{"description":"E
+03c0: lect Small Business Relief if eligible","type":"boolean"},"reven
+0400: ueExceededBefore":{"description":"Revenue exceeded AED 3m in an 
+0440: earlier CT period (blocks SBR permanently)","type":"boolean"},"q
+0480: fzp":{"description":"Treat as a Qualifying Free Zone Person (sim
+04c0: plified: 0% on qualifying income)","type":"boolean"},"qualifying
+0500: Income":{"description":"QFZP qualifying income taxed at 0%, AED"
+0540: ,"type":"number"},"mne":{"descript
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ion":"Member of a multinational group (blocks SBR)","type":"bool
+0040: ean"}},"required":["accountingProfit"]},"annotations":{"readOnly
+0080: Hint":true,"destructiveHint":false,"idempotentHint":true,"openWo
+00c0: rldHint":false},"execution":{"taskSupport":"forbidden"}},{"name"
+0100: :"grotax_penalties","title":"groTAX: CT deadlines and late penal
+0140: ties","description":"Return and payment due date (9 months after
+0180:  period end) and estimated penalties: late filing AED 500 a mont
+01c0: h for 12 months then AED 1,000, late payment 14% a year charged 
+0200: monthly (from 14 Apr 2026), AED 10,000 late registration, waived
+0240:  if the first return is filed within 7 months of the end of the 
+0280: first tax period. Blank filing date = today; blank payment date 
+02c0: = filing date.","inputSchema":{"$schema":"http://json-schema.org
+0300: /draft-07/schema#","type":"object","properties":{"periodEnd":{"t
+0340: ype":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","description":"
+0380: Tax period end date, YYYY-MM-DD"},"taxDue":{"description":"Corpo
+03c0: rate Tax payable for the period, AED (for the late payment penal
+0400: ty)","type":"number"},"filingDate":{"description":"Date the retu
+0440: rn was or will be filed, YYYY-MM-DD (default today)","type":"str
+0480: ing","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},"paymentDate":{"descrip
+04c0: tion":"Date the tax was or will be paid, YYYY-MM-DD (default = f
+0500: ilingDate)","type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},
+0540: "lateRegistration":{"description":
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: "Registered for Corporate Tax after the deadline","type":"boolea
+0040: n"},"firstPeriod":{"description":"This period is the first tax p
+0080: eriod (used for the registration waiver)","type":"boolean"},"fir
+00c0: stPeriodEnd":{"description":"End of the first tax period, if thi
+0100: s is not the first period","type":"string","pattern":"^\\d{4}-\\
+0140: d{2}-\\d{2}$"},"firstReturnFiled":{"description":"Date the first
+0180:  return was filed, if this is not the first period","type":"stri
+01c0: ng","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},"today":{"description":"
+0200: Override today's date (testing / what-if)","type":"string","patt
+0240: ern":"^\\d{4}-\\d{2}-\\d{2}$"}},"required":["periodEnd"]},"annot
+0280: ations":{"readOnlyHint":true,"destructiveHint":false,"idempotent
+02c0: Hint":true,"openWorldHint":false},"execution":{"taskSupport":"fo
+0300: rbidden"}},{"name":"grotax_qfzp_de_minimis","title":"groTAX: fre
+0340: e zone (QFZP) de minimis test","description":"Test whether a fre
+0380: e zone company's non-qualifying revenue stays within the de mini
+03c0: mis limit: the lower of 5% of total revenue or AED 5m (MD 229 of
+0400:  2025). Failing it ends Qualifying Free Zone Person status for t
+0440: hat period and the next 4.","inputSchema":{"$schema":"http://jso
+0480: n-schema.org/draft-07/schema#","type":"object","properties":{"to
+04c0: talRevenue":{"type":"number","description":"Total revenue of the
+0500:  free zone company, AED"},"nonQualifyingRevenue":{"type":"number
+0540: ","description":"Non-qualifying re
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 718 bytes (0x2ce)
+0000: venue (excluding disregarded revenue), AED"}},"required":["total
+0040: Revenue","nonQualifyingRevenue"]},"annotations":{"readOnlyHint":
+0080: true,"destructiveHint":false,"idempotentHint":true,"openWorldHin
+00c0: t":false},"execution":{"taskSupport":"forbidden"}},{"name":"grot
+0100: ax_get_rules","title":"groTAX: thresholds and sources","descript
+0140: ion":"List every rate and threshold groTAX uses, with its legal 
+0180: source and whether it still needs verification (verify: true).",
+01c0: "inputSchema":{"$schema":"http://json-schema.org/draft-07/schema
+0200: #","type":"object","properties":{}},"annotations":{"readOnlyHint
+0240: ":true,"destructiveHint":false,"idempotentHint":true,"openWorldH
+0280: int":false},"execution":{"taskSupport":"forbidden"}}]},"jsonrpc"
+02c0: :"2.0","id":2}
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

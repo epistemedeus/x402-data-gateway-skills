@@ -1,0 +1,52 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:24:00Z
+# elapsed_ms: 443
+# curl_exit: 0
+# curl_writeout: 200 620
+# url: https://fenlight.waggle.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: fenlight.waggle.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Content-Length: 620
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 20:24:00 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Fenlight-Latency-Ms: 1.14
+X-Fenlight-Node: fenlight-node-01
+X-Frame-Options: DENY
+X-Ratelimit-Limit: 60
+X-Ratelimit-Remaining: 59
+Connection: close
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"fenlight","title":"Fenlight","version":"0.3.0"},"instructions":"Fenlight returns Google search results, forum discussions, local and shopping data, keyword ideas, brand footprints and what AI assistants answer about a brand, with the engine named on every result. initialize and tools/list are open; tools/call needs a Vera API key sent as 'Authorization: Bearer <key>', and each call is charged in credits for what it returned. New accounts get 3,000 free credits at vera.waggle.ae."}}
+
+##### BODY_SHA256
+cc40871eb7df1851c0fba6bea0b90fbc405f46d777b40f6b4a2735b668e6b596
+##### BODY_BYTES
+620
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

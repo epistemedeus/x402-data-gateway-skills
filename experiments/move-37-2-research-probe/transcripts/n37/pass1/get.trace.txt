@@ -1,0 +1,304 @@
+== Info: Host www.blockchainiq.co:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 216.150.1.1, 216.150.16.1
+== Info:   Trying 216.150.1.1:443...
+== Info: Connected to www.blockchainiq.co (216.150.1.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......*I..u0...`$...0.J.7...i...77HH.. P7......... ^.+.y..8.H...
+0040: ..-.. ..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........www.blockchainiq.co.........................
+00c0: ................http/1.1.........1.....*.(......................
+0100: ...................+........-.....3.&.$... d.&..9 .t:..^q.>3...Z
+0140: ......../.*.....................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..\H.].V...9r.q&.. lb....H...R...g P7......... ^.+.y..8.H...
+0040: ..-.. .......+.....3.$... 3...J..7..E...VA....|.5.^...9~S}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .............http/1.1....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 4084 bytes (0xff4)
+0000: ...........0...0...............?..hk[9..v..g0...*.H........031.0
+0040: ...U....US1.0...U....Let's Encrypt1.0...U....YR10...261106140944
+0080: Z..270204140943Z0.1.0...U....www.blockchainiq.co0.."0...*.H.....
+00c0: ........0...............;^u...@.Z.#69..;..;.L.....=.z.....0...}J
+0100: ......Ux....].....l....}...w.Q.H..qZ......Fc\.....v...IUR .....\
+0140: ...... ...6s...3"Z_pQ.94g.....b....i.v...c.3f_...."ux'd.o.{&L5}.
+0180: .Rq..20..<b7.E:...8.....T<...R..+.sI..M9..........^...w..`..o...
+01c0: ..#........"L.E..........#0...0...U...........0...U.%..0...+....
+0200: ...0...U.......0.0...U........I"O^=|h......w>...0...U.#..0..../5
+0240: .F...@..y,Ux...h.03..+........'0%0#..+.....0...http://yr1.i.lenc
+0280: r.org/0...U....0...www.blockchainiq.co0...U. ..0.0...g.....0/..U
+02c0: ...(0&0$.". ..http://yr1.c.lencr.org/104.crl0.....+.....y.......
+0300: .....v.......S.jJ..WI.....,....d............g8......G0E. .....Q.
+0340: ....`.F..HGNU...*...%.3I..!..T.5(.A.N..>.7.fK.?Qz@.R?.%V...8....
+0380: ...sN.n.G..@...Tf..c.CPqn..N........g:.......9.B....H0F.!......6
+03c0: .i...%.d.'..OM........[.{..!....\4.....O.f..<R:.+....x..7....0..
+0400: .*.H............._.I...M^...fK.....*....D...h...../..A.h.$..r...
+0440: .CO...[Un..n.B..]..1.G.]F.7VT.._..a.&...[.........Z..LS..}....~>
+0480: ..M..Bo..F+....d.........}r7...\."..&Y..;....g...-.....\1.qg....
+04c0: M~.........;...A...&...h.A.z3.......3......."LX.....TD......%.9.
+0500: .M.;......|..j.PI.....0...0.............S._&..]......N0...*.H...
+0540: .....0.1.0...U....US1.0...U....ISRG1.0...U....Root YR0...2509030
+0580: 00000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt1.0.
+05c0: ..U....YR10.."0...*.H.............0.........X._lBb....M<...]wP.&
+0600: <.A..B,...y..[.d.R.]tW$.?>...j...s..6]@u....'k6..='>.......=..C!
+0640: ..t....Al.6.!.E A0.......qv....9.../..HM..0.k..7.....!....bL..e.
+0680: ...W.....}..V..[.........cM....T...<...._I.D......jU.*^.3.......
+06c0: .....eNe.cMy'..z\......6.*._oW$..2C..Z.tnn3........0..0...U.....
+0700: ......0...U.%..0...+.......0...U.......0.......0...U......./5.F.
+0740: ..@..y,Ux...h.0...U.#..0.....[`."m@(}?.....R.Q.02..+........&0$0
+0780: "..+.....0...http://yr.i.lencr.org/0...U. ..0.0...g.....0'..U...
+07c0:  0.0.......http://yr.c.lencr.org/0...*.H................2...(5u.
+0800: ..o......i_.8n..0.jm_."...0.7y.k...+...].)#..!..P-..:..p..tc.../
+0840: u..HP*.a..Y.3{...z...J........3....7x...>..[..D4*....K..(B..!.9.
+0880: ......M.=........ .R.......yq...@U<..N..p...icQ.=n.S.#.X....c.f.
+08c0: .B@H.d.&.E..\..?..+...k.......e.V{.k..w8L.#....6.......f"....k.w
+0900: r..Y..t.P..]rUc......'...B.@.,.....p..D.1..#.......?U........H-.
+0940: ..... ...-.kf)i..C...R'..9%@.5....E7...R.J.0.I..{\.y9]P.6..G%.E8
+0980: d..{..J..*..!.5.......r9XU....7....@...*...W....]9....t.....D...
+09c0: ..+..?A.v.^KMp.[....C.....<.)@....._..A.?.......g.m?......0...0.
+0a00: ...........Km....|......i.0...*.H........0O1.0...U....US1)0'..U.
+0a40: .. Internet Security Research Group1.0...U....ISRG Root X10...26
+0a80: 0513000000Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U.
+0ac0: ...Root YR0.."0...*.H.............0..........&s{.$.ub......yN.A&
+0b00: ....Q^.[....cb.@C......@"H3\D.p......,.@X...?...]0.........a....
+0b40: s#...!.NW...../..{+........`.........$:..PM$.>8...U/`...?...e...
+0b80: . H...B*..kVS..S..Xq..4....f..4..\...&.Y7.$........n<..7...T...D
+0bc0: ;.; .A....83..+.!...'^Y.. p.X...Y......h....n. e..8Ou...u...&nV.
+0c00: [F.%/......9.\(.C... ....6.T....7a|.D.V+....s..4.......wA!3W.,x.
+0c40: -......?...Y......5p.P@...sa.~.4...C...9........)!.GCR........g.
+0c80: .y..B.urIZT.}j....3..G.y.S2&.#..<.....j[$C[...>x<...8~..M..!hG..
+0cc0: J.u.$B-../..[c.i....Pz<Q....G+l.z..~vDX............0..0...U.....
+0d00: ......0...U.%..0...+.......0...U.......0....0...U........[`."m@(
+0d40: }?.....R.Q.0...U.#..0...y.Y.{....s.....X...n02..+........&0$0"..
+0d80: +.....0...http://x1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.
+0dc0: 0.......http://x1.c.lencr.org/0...*.H.............<......~}..c&.
+0e00: ..%#.-...owr(......_....R..-....9.0.g..96..#.$.....!R(.V.u....].
+0e40: U.....Auc.Uq..Y.........O..A..&.-I.4.s...F...D.q.hH.....p.%#.a..
+0e80: $.0......Uf........>{..;2...v{..G&.....!.B..\e...D&.42ygU.ho...`
+0ec0: Y.y.....7.Zv.>/..$...z.6.....?G.&...KC........,%9..e.....r....$.
+0f00: .B..oj.6...J...B...xnL.&.v.....I..,...1.....w.....S..y.v.|..:3~.
+0f40: Y...|<7^5..e.....uO....b1...dR..d.~./.O?n.Dc..i.KxE".S|.k.F}G4..
+0f80: A.+......)m.....C ..c.fW(.3.C2/....H.B.C0..2/..........V...L...*
+0fc0: ..<;.+..R..1q......S...j..F....1.}7.......\.K....`..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........T...... 4..)(r.7T....J.7..r.K&RvRjO~...../.;_pe.]...b...
+0040: ....X..........jH..<.......d?..~....Y...,A?.Rs...`w.[.~nk.2a.d.V
+0080: f......v..5XS+.:T-..Y+...........:..t.$.....4e. ......d..?.....G
+00c0: ..*-..8.zA..A..<z..w8...tc....... ......w.......v..?D,N....ghu..
+0100: /..A....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... .m-..Ue".#...._.I.....C.....!..:
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... Ik.-.....X`.C...b..... &....X.Q.
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=www.blockchainiq.co
+== Info:  start date: Nov  6 14:09:44 2026 GMT
+== Info:  expire date: Feb  4 14:09:43 2027 GMT
+== Info:  subjectAltName: host "www.blockchainiq.co" matched cert's "www.blockchainiq.co"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YR1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 179 bytes (0xb3)
+0000: GET /api/x402/v1/brief HTTP/1.1
+0021: Host: www.blockchainiq.co
+003c: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+007c: ic.io)
+0084: Connection: close
+0097: Accept: application/json
+00b1: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:....c..i......&F.Y.9_."K[f...Rj...a...up..3.B..:U........
+0040: .2.{l..9*".L...u,...j...>9.q...|~..}m....n....J.m.deW..y..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 89 bytes (0x59)
+0000: Access-Control-Allow-Headers: Content-Type, PAYMENT-SIGNATURE, X
+0040: -PAYMENT, X-BIQ-Partner
+<= Recv header, 50 bytes (0x32)
+0000: Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 100 bytes (0x64)
+0000: Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONS
+0040: E, X-PAYMENT-RESPONSE, Retry-After
+<= Recv header, 31 bytes (0x1f)
+0000: Access-Control-Max-Age: 86400
+<= Recv header, 8 bytes (0x8)
+0000: Age: 0
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 148 bytes (0x94)
+0000: Content-Security-Policy: base-uri 'self'; object-src 'none'; fra
+0040: me-ancestors 'self' https://*.zoho.com https://pagesense.io http
+0080: s://*.pagesense.io
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....+
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 3440 bytes (0xd70)
+0000: Payment-Required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly93d3cuYmxvY2tjaG
+0080: FpbmlxLmNvL2FwaS94NDAyL3YxL2JyaWVmIiwiZGVzY3JpcHRpb24iOiJNYXJrZX
+00c0: QgYnJpZWYgaW4gb25lIHBhcmFtZXRlci1mcmVlIGNhbGw6IEJUQywgRVRILCBTT0
+0100: wgYW5kIFhSUCBvbiBCbG9ja2NoYWluIElRJ3Mgb3duIG9uLWNoYWluIEJJUSBQcm
+0140: ljZSwgd2l0aCAyNGgsIDdkIGFuZCAzMGQgbW92ZXMgYW5kIHJhbmssIHNjaGVkdW
+0180: xlZCBtYWNybyBhbmQgY3J5cHRvIGV2ZW50cyBpbiB0aGUgbmV4dCA0OCBob3Vycy
+01c0: wgYW5kIHNob3J0IHJpc2sgZmxhZ3MuIFVzZSBhcyB0aGUgb3BlbmluZyBjYWxsIG
+0200: 9mIGEgdHJhZGluZywgcG9ydGZvbGlvIG9yIHJlc2VhcmNoIGFnZW50IGxvb3AuIF
+0240: JlZnJlc2hlZCBldmVyeSBtaW51dGUuIEpTT04sIG5vIEFQSSBrZXkuICQwLjAxIH
+0280: BlciBjYWxsLiBCbG9ja2NoYWluIElRLiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb2
+02c0: 4vanNvbiIsInNlcnZpY2VOYW1lIjoiQ3J5cHRvIE1hcmtldCBCcmllZiBmb3IgQW
+0300: dlbnRzIiwidGFncyI6WyJjcnlwdG8iLCJtYXJrZXQtYnJpZWYiLCJldmVudC1yaX
+0340: NrIiwibWFjcm8iLCJ0cmFkaW5nIl19LCJhY2NlcHRzIjpbeyJzY2hlbWUiOiJleG
+0380: FjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MyIsImFtb3VudCI6IjEwMDAwIiwiYX
+03c0: NzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MT
+0400: MiLCJwYXlUbyI6IjB4NjE3ZEE5MzgzZmJBNjdlODYxMzdCQzQ5MjRiOGI3RTQwMG
+0440: ZCN0M5ZSIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOi
+0480: JVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZX
+04c0: R3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIi
+0500: wiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IkVQakZXZGQ1QXVmcVNTcWVNMnFOMX
+0540: h6eWJhcEM4RzR3RUdHa1p3eVREdDF2IiwicGF5VG8iOiJISkY4cVFXYmd3SE0zeX
+0580: pWU25zR0R1cFRhWjJtZnBqd3d5elVmZ3F3dlpVdSIsIm1heFRpbWVvdXRTZWNvbm
+05c0: RzIjozMDAsImV4dHJhIjp7ImZlZVBheWVyIjoiQkVOckxvVWJuZHhvTk1VUzVKWE
+0600: FwR010TnlrTGpGWFhpeE10cER3RFI5U1AifX0seyJzY2hlbWUiOiJleGFjdCIsIm
+0640: 5ldHdvcmsiOiJlaXAxNTU6MTM3IiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6Ij
+0680: B4M2M0OTljNTQyY0VGNUUzODExZTExOTJjZTcwZDhjQzAzZDVjMzM1OSIsInBheV
+06c0: RvIjoiMHg2MTdkQTkzODNmYkE2N2U4NjEzN0JDNDkyNGI4YjdFNDAwZkI3QzllIi
+0700: wibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2
+0740: luIiwidmVyc2lvbiI6IjIifX1dLCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbm
+0780: ZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOnt9LCJtZX
+07c0: Rob2QiOiJHRVQifSwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwiZXhhbXBsZSI6ey
+0800: Jzb3VyY2UiOiJCbG9ja2NoYWluIElRIiwiZGlzY2xhaW1lciI6Ik1hcmtldCBkYX
+0840: RhIGFuZCBhbmFseXNpcywgbm90IGludmVzdG1lbnQgYWR2aWNlLiIsInRlcm1zIj
+0880: oiaHR0cHM6Ly93d3cuYmxvY2tjaGFpbmlxLmNvL3Rlcm1zIiwiZmxhZ0NvdW50Ij
+08c0: oxLCJldmVudENvdW50IjoxLCJkYXRhIjp7ImFzT2YiOiIyMDI2LTEwLTEwVDA3Oj
+0900: EwOjI0LjAwMFoiLCJjb2lucyI6W3siY29pbklkIjoiYml0Y29pbiIsInN5bWJvbC
+0940: I6ImJ0YyIsInByaWNlIjo4MjY1NSwiY2hhbmdlMjRoIjowLjIxLCJjaGFuZ2U3ZC
+0980: I6LTQuMSwiY2hhbmdlMzBkIjotOC43LCJtYXJrZXRDYXBSYW5rIjoxLCJwcmljZV
+09c0: NvdXJjZSI6ImJpcSJ9XSwiZXZlbnRzIjpbeyJkYXRlIjoiMjAyNi0xMC0xMCIsIn
+0a00: RpbWUiOiIwODozMCIsInRpdGxlIjoiUHJvZHVjZXIgUHJpY2UgSW5kZXggKFBQSS
+0a40: kiLCJjYXRlZ29yeSI6Ik1hY3JvIiwiaW1wb3J0YW5jZSI6M31dLCJmbGFncyI6Wy
+0a80: IxIGhpZ2gtaW1wb3J0YW5jZSBldmVudCBpbiB0aGUgbmV4dCA0OGg6IFByb2R1Y2
+0ac0: VyIFByaWNlIEluZGV4IChQUEkpICgyMDI2LTEwLTEwIDA4OjMwIEVUKSJdfX19fS
+0b00: wic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcm
+0b40: FmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIj
+0b80: p7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOn
+0bc0: sidHlwZSI6InN0cmluZyIsImNvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZS
+0c00: I6InN0cmluZyIsImVudW0iOlsiR0VUIl19LCJxdWVyeVBhcmFtcyI6eyJ0eXBlIj
+0c40: oib2JqZWN0IiwicHJvcGVydGllcyI6e319fSwicmVxdWlyZWQiOlsidHlwZSIsIm
+0c80: 1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOn
+0cc0: sidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3
+0d00: RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOl
+0d40: sidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fX19
+<= Recv header, 16 bytes (0x10)
+0000: Server: Vercel
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=63072000
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 36 bytes (0x24)
+0000: X-Matched-Path: /api/x402/v1/brief
+<= Recv header, 22 bytes (0x16)
+0000: X-Vercel-Cache: MISS
+<= Recv header, 59 bytes (0x3b)
+0000: X-Vercel-Id: cle1::iad1::nhl42-1796243041687-e05e56ffd528
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 160 bytes (0xa0)
+0000: {"error":"Payment required. Pay the PAYMENT-REQUIRED header with
+0040:  an x402 client and retry.","catalog":"https://www.blockchainiq.
+0080: co/api/x402/v1","price":"$0.01"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

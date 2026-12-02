@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://laso.finance/auth",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 138,
+  "curl_exit": 0,
+  "curl_writeout": "402 3011",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 6823,
+  "body_bytes": 3011,
+  "body_sha256": "99f99350fb11095f7c7e200983614e2f2032a689c98cd58e90643d749965f972",
+  "content_type": "application/json; charset=utf-8"
+}

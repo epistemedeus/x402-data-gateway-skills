@@ -1,0 +1,72 @@
+{
+  "n": 31,
+  "url": "https://x402.clashofcoins.com/shop/x402/buy",
+  "kind": "x402",
+  "name": "Agentic checkout for Clash of Coins",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://x402.clashofcoins.com/shop/x402/buy",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 303,
+    "curl_exit": 0,
+    "curl_writeout": "402 6128",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 3986,
+    "body_bytes": 6128,
+    "body_sha256": "ad4956404d6a2dbc8ce49da97cb41e5c5e16343215c16c0c8c7a1033f531cb10",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 2232,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [
+      "PAYMENT-REQUIRED, PAYMENT-RESPONSE, EXTENSION-RESPONSES, X-PAYMENT-RESPONSE, Payment-Receipt, WWW-Authenticate, X-FLOW-ID, Content-Type"
+    ],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:01Z",
+  "material": []
+}

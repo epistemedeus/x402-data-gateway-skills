@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://api.bitrefill.com/x402/gift-cards/search",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:29:11Z",
+  "elapsed_ms": 580,
+  "curl_exit": 0,
+  "curl_writeout": "402 4447",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 6426,
+  "body_bytes": 4447,
+  "body_sha256": "48d3d4dc21e35ca39bb8ea095261cc8da00b01330e1d10c051f83dabdbd64c7a",
+  "content_type": "application/json; charset=utf-8"
+}

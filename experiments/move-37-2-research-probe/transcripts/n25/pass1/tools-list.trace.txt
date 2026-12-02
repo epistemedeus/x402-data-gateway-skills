@@ -1,0 +1,603 @@
+== Info: Host plantguide.ae:443 was resolved.
+== Info: IPv6: 2606:4700:3031::6815:1ca1, 2606:4700:3035::ac43:aaed
+== Info: IPv4: 172.67.170.237, 104.21.28.161
+== Info:   Trying 172.67.170.237:443...
+== Info: Connected to plantguide.ae (172.67.170.237) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ..............8.f....ei|....eX..A..... Ap.-...f...3<.....':E. .L
+0040: .U....v.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........plantguide.ae...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... jo.....Po:(.J@.....6..dT..+
+0140: .:.44...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...w>...W;....v. ....r..&X.XeMH/.. Ap.-...f...3<.....':E. .L
+0040: .U....v......3.$... <lm..vW....S..?..O.f.a.y.....].0.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2525 bytes (0x9dd)
+0000: ...........0...0..G.........c.dsB.T.c....O70...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26112608
+0080: 1310Z..270224091306Z0.1.0...U....plantguide.ae0Y0...*.H.=....*.H
+00c0: .=....B..s...s.`.2.|...;..)...{...D.=,..$...@q.....T.....\.F...4
+0100: kUk..).D....M0..I0...U...........0...U.%..0...+.......0...U.....
+0140: ..0.0...U.........;.....;an.E.m....0...U.#..0....w.5g......{..y{
+0180: ...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0@..U
+01c0: ...907..plantguide.ae..www.plantguide.ae..*.www.plantguide.ae0..
+0200: .U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/uJ_qN
+0240: DVbVqs.crl0.....+.....y............v...]..-.u.HUx./q..n.9})|...{
+0280: ..........!W......G0E. O0..C...........0..J.c.H_...z.e+.!.....e.
+02c0: x7.V@.?.B5...Y}.......R.pA.~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y...
+0300: ..!W.......1Y1....G0E. @..r.Ul.D..F..q.|..Yd..._}D.xr...!...3i..
+0340: ....JWO....F<..Z.b;.;.Y..v0...*.H.=....H.0E.!..:Z./..b..Q.}..gr7
+0380: .......Kx....E. lw...$Y.vY....D..p...}...V.z6..v.....0...0..%...
+03c0: .......w.,"Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....Google
+0400:  Trust Services LLC1.0...U....GTS Root R40...231213090000Z..2902
+0440: 20140000Z0;1.0...U....US1.0...U....Google Trust Services1.0...U.
+0480: ...WE10Y0...*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|.
+04c0: .K.................Y.,&...&%....V...0..0...U...........0...U.%..
+0500: 0...+.........+.......0...U.......0.......0...U.......w.5g......
+0540: {..y{...80...U.#..0....L..t.I6.....>.j....04..+........(0&0$..+.
+0580: ....0...http://i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.
+05c0: goog/r/r4.crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u
+0600: ......@Az&....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b
+0640: 4...~:..P.....}s..RAM..V....~0..z0..b.........0.3.C.....I=..0...
+0680: *.H........0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....
+06c0: Root CA1.0...U....GlobalSign Root CA0...231115034321Z..280128000
+0700: 042Z0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U..
+0740: ..GTS Root R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k
+0780: .a.5.@.s...0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/.
+07c0: ........0..0...U...........0...U.%..0...+.........+.......0...U.
+0800: ......0....0...U.......L..t.I6.....>.j....0...U.#..0...`{f.E....
+0840: P/}..4....K06..+........*0(0&..+.....0...http://i.pki.goog/gsr1.
+0880: crt0-..U...&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0..
+08c0: .g.....0...*.H..............B........?c.....hH.9"s...N-.1......6
+0900: ...y.....j.{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U
+0940: .yu5,1[?e....B.....^.....-G...c~....k.......gX......I.P[?:.%....
+0980: \.yW.6...&.........>..n..<..8.A..^S.>. W...?H......j#....?/....n
+09c0: ..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!....O.P...,i......v.l[p..3....X.2.!....f.X...`..s...
+0040: ............R.(/
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.9..x..bFC ...FE..K......f..EM......#. ..(;..[..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0...'....4.3j..../....k...].N.....84..R.......3k.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=plantguide.ae
+== Info:  start date: Nov 26 08:13:10 2026 GMT
+== Info:  expire date: Feb 24 09:13:06 2027 GMT
+== Info:  subjectAltName: host "plantguide.ae" matched cert's "plantguide.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....T
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 265 bytes (0x109)
+0000: POST /mcp HTTP/1.1
+0014: Host: plantguide.ae
+0029: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0069: ic.io)
+0071: Connection: close
+0084: Content-Type: application/json
+00a4: Accept: application/json, text/event-stream
+00d1: MCP-Protocol-Version: 2025-03-26
+00f3: Content-Length: 58
+0107: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... PB........Y.[....S+....k....V..6..Bb....@-(]../6.#d..+R.
+0040: k.H..n.>0...r....t..<?.`..J./oj.6......-_......?.x>(@..<i.zp....
+0080: .SD$...o...G.......o.M.S;|.2...r..N..v.b{..7P.....C...*....|F_o.
+00c0: .......cb....c..w1..}...!w...j<.......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... c.}.......Y.[....S+....k..VP..$....=../P.@...e..Z......O
+0040: >...G.:... ..u...V..v:i.A.V...-p.x...swr&.Tp......v`...'.^\v.~..
+0080: )M.....^O.QqdF..W|...n.j..g....!.pC.W.w.Ct2..k.7..>E_.X......,..
+00c0: ....c..^.....Q....C?..a.......!.......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 87 bytes (0x57)
+0000: Vary: rsc, next-router-state-tree, next-router-prefetch, next-ro
+0040: uter-segment-prefetch
+<= Recv header, 142 bytes (0x8e)
+0000: access-control-allow-headers: Content-Type, Accept, Authorizatio
+0040: n, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID, Mcp-Meth
+0080: od, Mcp-Name
+<= Recv header, 58 bytes (0x3a)
+0000: access-control-allow-methods: GET, POST, DELETE, OPTIONS
+<= Recv header, 95 bytes (0x5f)
+0000: access-control-expose-headers: Mcp-Session-Id, MCP-Protocol-Vers
+0040: ion, Content-Type, Link, Vary
+<= Recv header, 31 bytes (0x1f)
+0000: access-control-max-age: 86400
+<= Recv header, 15 bytes (0xf)
+0000: x-opennext: 1
+<= Recv header, 252 bytes (0xfc)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=FnMx0linLKcCwMEa%2BY
+0080: raj4uxV5e6ofILujCgDgiSIZ1okUGmSfkRLC4ylxQjAjCzZIf%2FJvEUYVDQgmkb
+00c0: e3eFuZI8%2BbEC1ULDworyFrMd%2FxKGBn1O4h93%2FBIYMMrNXkew"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d7f5d60f3c9-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 327 bytes (0x147)
+0000: event: message.data: {"result":{"tools":[{"name":"what_to_plant"
+0040: ,"title":"What to plant in Dubai this month","description":"What
+0080:  to sow and plant in Dubai in a given month or season, plus what
+00c0:  is flowering, fruiting or ready to harvest, the month's verdict
+0100: , tips, watch-outs and the climate. Defaults to the current mont
+0140: h in Du
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: bai. Also returns that month's indoor-plants block (what to buy,
+0040:  pot up and care for indoors) unless you filter to another group
+0080: . Start here for any 'what should I plant now / in October / in 
+00c0: summer' question.","inputSchema":{"type":"object","$schema":"htt
+0100: ps://json-schema.org/draft/2020-12/schema","properties":{"month"
+0140: :{"description":"Month to plan for: 1...12 or a name like \"octo
+0180: ber\". Omit for the current month in Dubai. Not with season.","a
+01c0: nyOf":[{"type":"integer","minimum":1,"maximum":12},{"type":"stri
+0200: ng","minLength":1,"maxLength":20}]},"season":{"description":"A w
+0240: hole season instead of one month: winter (Dec...Feb), spring (Ma
+0280: r...May), summer (Jun...Sep) or autumn (Oct...Nov). Not with mon
+02c0: th.","type":"string","enum":["winter","spring","summer","autumn"
+0300: ]},"group":{"description":"Only this kind of plant: vegetables-h
+0340: erbs, flowers, trees-palms, shrubs-climbers, lawn-grasses, indoo
+0380: r (houseplants: the good months to buy and pot up) or water. Omi
+03c0: t it to get everything plus the month's indoor block; any group 
+0400: other than indoor leaves the indoor block out.","type":"string",
+0440: "enum":["flowers","trees-palms","shrubs-climbers","vegetables-he
+0480: rbs","lawn-grasses","indoor","water"]},"limit":{"default":20,"de
+04c0: scription":"Most plants to list per section, 1...50 (default 20)
+0500: . Long lists are sampled across groups; filter by group to see m
+0540: ore.","type":"integer","m
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: inimum":1,"maximum":50}},"additionalProperties":false},"annotati
+0040: ons":{"title":"What to plant in Dubai this month","readOnlyHint"
+0080: :true,"idempotentHint":true,"openWorldHint":false}},{"name":"sea
+00c0: rch_plants","title":"Search the Dubai plant library","descriptio
+0100: n":"Search and filter the library of plants rated for Dubai's he
+0140: at, salt, drought and shade: by name (English, botanical, Arabic
+0180:  or a local name such as Hindi or Tagalog), category, sun, water
+01c0:  need, minimum tolerance ratings, use, garden style or planting 
+0200: month. For houseplants and questions like \"low light, pet frien
+0240: dly plants for a Dubai apartment\", filter by light (low, medium
+0280: , bright-indirect, direct-sun), petSafe, room and size: those fo
+02c0: ur filters return only plants with an indoor profile (light, tol
+0300: erance of dry air and air conditioning, pet safety, size, rooms)
+0340: . Returns short profiles with links; call get_plant for the full
+0380:  one.","inputSchema":{"type":"object","$schema":"https://json-sc
+03c0: hema.org/draft/2020-12/schema","properties":{"query":{"descripti
+0400: on":"Words to look for in names (English, botanical, Arabic, and
+0440:  local names such as Hindi or Tagalog, in their own script or La
+0480: tin letters) and descriptions, e.g. \"date palm\", \"......\", \
+04c0: "gulmohar\", \"salt tolerant hedge\".","type":"string","maxLengt
+0500: h":100},"category":{"description":"Only these plant categories (
+0540: any of them): tree, palm,
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  shrub, climber, groundcover, flower, grass, succulent, herb, ed
+0040: ible, indoor, fruit-tree, vegetable, ornamental-grass, aquatic."
+0080: ,"maxItems":15,"type":"array","items":{"type":"string","enum":["
+00c0: tree","palm","shrub","climber","groundcover","flower","grass","s
+0100: ucculent","herb","edible","indoor","fruit-tree","vegetable","orn
+0140: amental-grass","aquatic"]}},"group":{"description":"Only this gr
+0180: oup: vegetables-herbs, flowers, trees-palms, shrubs-climbers, la
+01c0: wn-grasses, indoor or water.","type":"string","enum":["flowers",
+0200: "trees-palms","shrubs-climbers","vegetables-herbs","lawn-grasses
+0240: ","indoor","water"]},"sun":{"description":"The plant's light nee
+0280: d, exact match: full-sun, sun-part-shade, part-shade or shade.",
+02c0: "type":"string","enum":["full-sun","sun-part-shade","part-shade"
+0300: ,"shade"]},"water":{"description":"Highest water need you accept
+0340: : \"low\" keeps very-low and low.","type":"string","enum":["very
+0380: -low","low","moderate","high"]},"minHeat":{"description":"Minimu
+03c0: m heat tolerance in Dubai, 1...5 (5 = best).","type":"integer","
+0400: minimum":1,"maximum":5},"minSalt":{"description":"Minimum salt t
+0440: olerance, 1...5 (5 = best).","type":"integer","minimum":1,"maxim
+0480: um":5},"minDrought":{"description":"Minimum drought tolerance, 1
+04c0: ...5 (5 = best).","type":"integer","minimum":1,"maximum":5},"min
+0500: Shade":{"description":"Minimum shade tolerance, 1...5 (5 = best)
+0540: ; use for shady spots.","
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: type":"integer","minimum":1,"maximum":5},"minEase":{"description
+0040: ":"Minimum ease of care, 1...5 (5 = easiest).","type":"integer",
+0080: "minimum":1,"maximum":5},"origin":{"description":"native (UAE), 
+00c0: adapted or exotic.","type":"string","enum":["native","adapted","
+0100: exotic"]},"use":{"description":"What the plant is for: shade-tre
+0140: e, specimen, hedge, screen, windbreak, groundcover, lawn, contai
+0180: ner, climber, pool-side, fragrance, edible, bedding, indoor or n
+01c0: ative-habitat.","type":"string","enum":["shade-tree","specimen",
+0200: "hedge","screen","windbreak","groundcover","lawn","container","c
+0240: limber","pool-side","fragrance","edible","bedding","indoor","nat
+0280: ive-habitat"]},"style":{"description":"Garden style it suits: tr
+02c0: opical, manicured, luxury or desert-modern.","type":"string","en
+0300: um":["tropical","manicured","luxury","desert-modern"]},"planting
+0340: Month":{"description":"Only plants with a sowing or planting win
+0380: dow in this month (1...12 or a name). For houseplants this is th
+03c0: e good months to buy and pot up.","anyOf":[{"type":"integer","mi
+0400: nimum":1,"maximum":12},{"type":"string","minLength":1,"maxLength
+0440: ":20}]},"light":{"description":"Houseplants that grow well in th
+0480: is indoor light: low (a dim room or corner), medium (a bright ro
+04c0: om, no direct sun), bright-indirect (by a window, out of direct 
+0500: sun) or direct-sun (a sunny window). Using light, petSafe, room 
+0540: or size limits results to
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  plants with an indoor profile.","type":"string","enum":["low","
+0040: medium","bright-indirect","direct-sun"]},"petSafe":{"description
+0080: ":"true keeps only houseplants that are non-toxic to cats and do
+00c0: gs (ASPCA list); false means pets do not matter. Using light, pe
+0100: tSafe, room or size limits results to plants with an indoor prof
+0140: ile.","type":"boolean"},"room":{"description":"Houseplants that 
+0180: suit this room: living-room, bedroom, bathroom, kitchen, home-of
+01c0: fice, majlis, hallway or balcony. Using light, petSafe, room or 
+0200: size limits results to plants with an indoor profile.","type":"s
+0240: tring","enum":["living-room","bedroom","bathroom","kitchen","hom
+0280: e-office","majlis","hallway","balcony"]},"size":{"description":"
+02c0: The houseplant's usual indoor size: tabletop (on a table or shel
+0300: f), medium (a medium pot on a sideboard or the floor) or floor (
+0340: floor-standing). Using light, petSafe, room or size limits resul
+0380: ts to plants with an indoor profile.","type":"string","enum":["t
+03c0: abletop","medium","floor"]},"limit":{"default":20,"description":
+0400: "Results per page, 1...50 (default 20).","type":"integer","minim
+0440: um":1,"maximum":50},"offset":{"default":0,"description":"How man
+0480: y results to skip, for paging; use the nextOffset from the previ
+04c0: ous page.","type":"integer","minimum":0,"maximum":1000}},"additi
+0500: onalProperties":false},"annotations":{"title":"Search the Dubai 
+0540: plant library","readOnlyH
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: int":true,"idempotentHint":true,"openWorldHint":false}},{"name":
+0040: "get_plant","title":"Full plant profile","description":"Everythi
+0080: ng about one plant in Dubai: ratings, size, sun and water, seaso
+00c0: nal calendar, watering in summer and winter, soil, feeding, prun
+0100: ing, pests, common mistakes, varieties, design use, FAQ, photos 
+0140: with credits and sources. Houseplants also get an \"Indoors in D
+0180: ubai\" profile: light, tolerance of dry air and air conditioning
+01c0: , pet safety, size, suitable rooms and how easy the plant is to 
+0200: find. Accepts a slug or any name the plant goes by (common, trad
+0240: e, botanical including older names, Arabic, or a local name in i
+0280: ts own script or Latin letters); the result lists them all under
+02c0:  \"Also known as\".","inputSchema":{"type":"object","$schema":"h
+0300: ttps://json-schema.org/draft/2020-12/schema","properties":{"plan
+0340: t":{"type":"string","minLength":1,"maxLength":100,"description":
+0380: "The plant: its slug (\"ghaf\") or any name it goes by: common, 
+03c0: trade, botanical (including older names such as \"Sansevieria tr
+0400: ifasciata\"), Arabic, or a local name in its own script or Latin
+0440:  letters (\"Gulmohar\", \".....................\"). Typos are to
+0480: lerated."}},"required":["plant"],"additionalProperties":false},"
+04c0: annotations":{"title":"Full plant profile","readOnlyHint":true,"
+0500: idempotentHint":true,"openWorldHint":false}},{"name":"get_planti
+0540: ng_calendar","title":"Mon
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: th-by-month planting calendar","description":"Sow, plant, flower
+0040: , harvest, prune and feed months for a set of plants (by slug, c
+0080: ategory or group), as a 12-month grid. Use it to compare timings
+00c0:  across several plants.","inputSchema":{"type":"object","$schema
+0100: ":"https://json-schema.org/draft/2020-12/schema","properties":{"
+0140: slugs":{"description":"Up to 30 plants, by slug or name. Omit sl
+0180: ugs, category and group for the kitchen-garden vegetables and he
+01c0: rbs.","minItems":1,"maxItems":30,"type":"array","items":{"type":
+0200: "string","minLength":1,"maxLength":100}},"category":{"descriptio
+0240: n":"All plants of one category (shows the first 60).","type":"st
+0280: ring","enum":["tree","palm","shrub","climber","groundcover","flo
+02c0: wer","grass","succulent","herb","edible","indoor","fruit-tree","
+0300: vegetable","ornamental-grass","aquatic"]},"group":{"description"
+0340: :"All plants of one group (shows the first 60).","type":"string"
+0380: ,"enum":["flowers","trees-palms","shrubs-climbers","vegetables-h
+03c0: erbs","lawn-grasses","indoor","water"]}},"additionalProperties":
+0400: false},"annotations":{"title":"Month-by-month planting calendar"
+0440: ,"readOnlyHint":true,"idempotentHint":true,"openWorldHint":false
+0480: }},{"name":"get_dubai_climate","title":"Dubai climate and monthl
+04c0: y garden tasks","description":"Dubai's monthly average high and 
+0500: low temperatures and rainfall (WMO 1991...2020 normals), the pla
+0540: nting season and summer w
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ork-ban months, and the garden and pool tasks for each month.","
+0040: inputSchema":{"type":"object","$schema":"https://json-schema.org
+0080: /draft/2020-12/schema","properties":{},"additionalProperties":fa
+00c0: lse},"annotations":{"title":"Dubai climate and monthly garden ta
+0100: sks","readOnlyHint":true,"idempotentHint":true,"openWorldHint":f
+0140: alse}},{"name":"list_garden_styles","title":"Garden styles for D
+0180: ubai","description":"The garden styles we design in Dubai (tropi
+01c0: cal, manicured, luxury, desert modern) with mood, upkeep effort,
+0200:  water use, build cost per m.. and key plants.","inputSchema":{"
+0240: type":"object","$schema":"https://json-schema.org/draft/2020-12/
+0280: schema","properties":{},"additionalProperties":false},"annotatio
+02c0: ns":{"title":"Garden styles for Dubai","readOnlyHint":true,"idem
+0300: potentHint":true,"openWorldHint":false}},{"name":"get_garden_sty
+0340: le","title":"Garden style guide","description":"The full guide t
+0380: o one garden style: why choose it, the mood, its anatomy, upkeep
+03c0:  (weekly, monthly, seasonal), water, who it suits and doesn't, c
+0400: ommon beliefs vs reality, Dubai notes, variations and its plant 
+0440: palette.","inputSchema":{"type":"object","$schema":"https://json
+0480: -schema.org/draft/2020-12/schema","properties":{"style":{"type":
+04c0: "string","minLength":1,"maxLength":60,"description":"A style slu
+0500: g or name: tropical, manicured, luxury or desert-modern."}},"req
+0540: uired":["style"],"additio
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: nalProperties":false},"annotations":{"title":"Garden style guide
+0040: ","readOnlyHint":true,"idempotentHint":true,"openWorldHint":fals
+0080: e}},{"name":"search_guides","title":"Search Dubai gardening guid
+00c0: es","description":"Find our practical guides (planting calendar,
+0100:  summer watering, lawn grasses, indoor plants, costs, approvals 
+0140: and more) by keyword, topic or month. Topics (pillar): planting,
+0180:  indoor, costs-water, approvals, outdoor-living, maintenance.","
+01c0: inputSchema":{"type":"object","$schema":"https://json-schema.org
+0200: /draft/2020-12/schema","properties":{"query":{"description":"Wor
+0240: ds to look for in guide titles, summaries and tags, e.g. \"summe
+0280: r watering\", \"lawn\", \"approvals\".","type":"string","maxLeng
+02c0: th":100},"pillar":{"description":"Topic: planting, indoor (house
+0300: plants), costs-water, approvals, outdoor-living or maintenance."
+0340: ,"type":"string","enum":["planting","costs-water","approvals","o
+0380: utdoor-living","maintenance","indoor"]},"month":{"description":"
+03c0: Only guides for this time of year (1...12 or a name).","anyOf":[
+0400: {"type":"integer","minimum":1,"maximum":12},{"type":"string","mi
+0440: nLength":1,"maxLength":20}]}},"additionalProperties":false},"ann
+0480: otations":{"title":"Search Dubai gardening guides","readOnlyHint
+04c0: ":true,"idempotentHint":true,"openWorldHint":false}},{"name":"ge
+0500: t_guide","title":"Read a guide","description":"One guide in full
+0540: , as Markdown, with its F
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: AQ and sources.","inputSchema":{"type":"object","$schema":"https
+0040: ://json-schema.org/draft/2020-12/schema","properties":{"slug":{"
+0080: type":"string","minLength":1,"maxLength":120,"description":"The 
+00c0: guide's slug, e.g. \"watering-garden-dubai-summer\" (find slugs 
+0100: with search_guides)."}},"required":["slug"],"additionalPropertie
+0140: s":false},"annotations":{"title":"Read a guide","readOnlyHint":t
+0180: rue,"idempotentHint":true,"openWorldHint":false}},{"name":"get_k
+01c0: itchen_garden_guide","title":"Kitchen garden in Dubai","descript
+0200: ion":"How to grow vegetables, herbs and fruit at home in Dubai: 
+0240: the sowing and harvest calendar, raised beds vs pots vs a fruit-
+0280: tree corner, a step-by-step bed build, what to do in summer, com
+02c0: mon mistakes and FAQ.","inputSchema":{"type":"object","$schema":
+0300: "https://json-schema.org/draft/2020-12/schema","properties":{},"
+0340: additionalProperties":false},"annotations":{"title":"Kitchen gar
+0380: den in Dubai","readOnlyHint":true,"idempotentHint":true,"openWor
+03c0: ldHint":false}},{"name":"get_indoor_plant_guide","title":"Indoor
+0400:  plants in Dubai: the guide","description":"The starting point f
+0440: or anything about houseplants and indoor plants in Dubai: choosi
+0480: ng by light (low, medium, bright indirect, direct sun), by room 
+04c0: and for pets; what air conditioning, tinted glass and dry air ch
+0500: ange; where to buy and what it costs; how care changes through t
+0540: he year; common problems;
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  and our indoor styles, with every plant linked. Ask for one sec
+0040: tion (light, rooms, pets, dubai, year, buying, problems, styles,
+0080:  faq) or all of it, and add a month for what to buy and do that 
+00c0: month. Then shortlist with search_plants (light, petSafe, room, 
+0100: size) and read one plant with get_plant.","inputSchema":{"type":
+0140: "object","$schema":"https://json-schema.org/draft/2020-12/schema
+0180: ","properties":{"section":{"default":"all","description":"Which 
+01c0: part of the guide: light (by light level), rooms, pets (pet-safe
+0200:  plants), dubai (air conditioning, glass, dry air), year (care t
+0240: hrough the year), buying (where to buy), problems, styles (the i
+0280: ndoor styles) or faq. all (default) returns everything.","type":
+02c0: "string","enum":["light","rooms","pets","dubai","year","buying",
+0300: "problems","styles","faq","all"]},"month":{"description":"Also r
+0340: eturn what to buy and do indoors in this month: 1...12 or a name
+0380:  such as \"october\". Leave it out for the guide alone.","anyOf"
+03c0: :[{"type":"integer","minimum":1,"maximum":12},{"type":"string","
+0400: minLength":1,"maxLength":20}]}},"additionalProperties":false},"a
+0440: nnotations":{"title":"Indoor plants in Dubai: the guide","readOn
+0480: lyHint":true,"idempotentHint":true,"openWorldHint":false}},{"nam
+04c0: e":"get_indoor_style","title":"Indoor plant style guide","descri
+0500: ption":"The full guide to one indoor plant style for Dubai homes
+0540: : mood and palette, key p
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: lants with their light and pet safety, pots and materials, a sta
+0040: rter set with an AED budget, how to get the look step by step, D
+0080: ubai notes, pros and cons and FAQ. Take a slug from get_indoor_p
+00c0: lant_guide (section styles); a wrong slug returns the valid ones
+0100:  and the closest.","inputSchema":{"type":"object","$schema":"htt
+0140: ps://json-schema.org/draft/2020-12/schema","properties":{"slug":
+0180: {"type":"string","minLength":1,"maxLength":60,"description":"An 
+01c0: indoor style slug or name from get_indoor_plant_guide (section s
+0200: tyles), e.g. \"japandi-calm\"."}},"required":["slug"],"additiona
+0240: lProperties":false},"annotations":{"title":"Indoor plant style g
+0280: uide","readOnlyHint":true,"idempotentHint":true,"openWorldHint":
+02c0: false}},{"name":"estimate_garden_care_price","title":"Estimate m
+0300: onthly garden and pool care","description":"Monthly Garden Care 
+0340: price (AED, excluding 5% VAT) for a Dubai villa from garden area
+0380: , lawn type, pool size, complexity and number of trees, with vis
+03c0: it frequency and the breakdown.","inputSchema":{"type":"object",
+0400: "$schema":"https://json-schema.org/draft/2020-12/schema","proper
+0440: ties":{"areaM2":{"type":"number","minimum":0,"maximum":2000,"des
+0480: cription":"Garden area in m.., excluding the pool: 0...2000."},"
+04c0: lawn":{"type":"string","enum":["none","natural","artificial"],"d
+0500: escription":"Lawn type: none, natural or artificial."},"pool":{"
+0540: type":"string","enum":["n
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: one","small","medium","large"],"description":"Pool size: none, s
+0040: mall (to 25 m.. of water), medium (to 50 m..) or large (over 50 
+0080: m..)."},"complexity":{"type":"string","enum":["simple","moderate
+00c0: ","complex"],"description":"How demanding the garden is: simple,
+0100:  moderate or complex (mature, dense or intricate planting)."},"t
+0140: rees":{"type":"string","enum":["0-5","6-15","16+"],"description"
+0180: :"Number of trees and palms: \"0-5\", \"6-15\" or \"16+\"."}},"r
+01c0: equired":["areaM2","lawn","pool","complexity","trees"],"addition
+0200: alProperties":false},"annotations":{"title":"Estimate monthly ga
+0240: rden and pool care","readOnlyHint":true,"idempotentHint":true,"o
+0280: penWorldHint":false}},{"name":"build_designer_link","title":"Ope
+02c0: n the 3D garden planner with plants","description":"A link that 
+0300: opens our free 3D garden planner with the given plants already i
+0340: n the plant list, so the person can plan a layout or send the li
+0380: st to our designer.","inputSchema":{"type":"object","$schema":"h
+03c0: ttps://json-schema.org/draft/2020-12/schema","properties":{"plan
+0400: ts":{"minItems":1,"maxItems":20,"type":"array","items":{"type":"
+0440: string","minLength":1,"maxLength":100},"description":"1...20 pla
+0480: nts, by slug or name, to put in the 3D garden planner's plant li
+04c0: st."}},"required":["plants"],"additionalProperties":false},"anno
+0500: tations":{"title":"Open the 3D garden planner with plants","read
+0540: OnlyHint":true,"idempoten
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: tHint":true,"openWorldHint":false}},{"name":"get_contact_link","
+0040: title":"WhatsApp link to talk to us","description":"A WhatsApp c
+0080: lick-to-chat link with a pre-filled message (topic, plants, comm
+00c0: unity and notes) for when the person wants a quote, a visit or h
+0100: elp from our team. Nothing is sent until they press send in What
+0140: sApp.","inputSchema":{"type":"object","$schema":"https://json-sc
+0180: hema.org/draft/2020-12/schema","properties":{"topic":{"descripti
+01c0: on":"What the message is about: garden-care, build (a garden mak
+0200: eover), design (a plan from the 3D garden planner), plants, kitc
+0240: hen-garden, what-to-plant, styles or general. Defaults to plants
+0280:  when plants are given, else general.","type":"string","enum":["
+02c0: garden-care","build","design","plants","kitchen-garden","what-to
+0300: -plant","styles","general"]},"plants":{"description":"Up to 20 p
+0340: lants (slugs or names) the person is interested in; they are lis
+0380: ted in the message.","maxItems":20,"type":"array","items":{"type
+03c0: ":"string","minLength":1,"maxLength":100}},"community":{"descrip
+0400: tion":"The person's Dubai community, e.g. \"Arabian Ranches\".",
+0440: "type":"string","maxLength":80},"note":{"description":"Anything 
+0480: the person wants to say, in their words (up to 500 characters)."
+04c0: ,"type":"string","maxLength":500}},"additionalProperties":false}
+0500: ,"annotations":{"title":"WhatsApp link to talk to us","readOnlyH
+0540: int":true,"idempotentHint
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....M
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 58 bytes (0x3a)
+0000: ":true,"openWorldHint":false}}]},"jsonrpc":"2.0","id":2}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

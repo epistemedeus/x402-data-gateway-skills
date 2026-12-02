@@ -1,0 +1,652 @@
+== Info: Host vera.waggle.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 104.155.14.37
+== Info:   Trying 104.155.14.37:443...
+== Info: Connected to vera.waggle.ae (104.155.14.37) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......n.IJ.Aqr..5.9s..j..J....<...._.. -\...4..B. !.....~F......
+0040: ..Y5.o..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........vera.waggle.ae..............................
+00c0: ...........http/1.1.........1.....*.(...........................
+0100: ..............+........-.....3.&.$... S....Z........_l..~..l..yX
+0140: ...../..........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...+....:..2..!f.*...(...6.f...w.. -\...4..B. !.....~F......
+0040: ..Y5.o.......+.....3.$... ..._E......N4d..H.h...*.>]9ze[..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .............http/1.1....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....h
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3415 bytes (0xd57)
+0000: ...S...O...0...0............y.O...A1l.D...'.0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE10...261012233422Z..
+0080: 270110233421Z0.1.0...U....vera.waggle.ae0Y0...*.H.=....*.H.=....
+00c0: B...RO.C7.SsO.j.r...hf..fA.................w..Q.w./9m.~..Y.e.A#`
+0100: .s.....0...0...U...........0...U.%..0...+.......0...U.......0.0.
+0140: ..U............b...L=........0...U.#..0.... .G........*..7E...03
+0180: ..+........'0%0#..+.....0...http://ye1.i.lencr.org/0...U....0...
+01c0: vera.waggle.ae0...U. ..0.0...g.....0...U...'0%0#.!....http://ye1
+0200: .c.lencr.org/93.crl0.....+.....y............w.F.9g...F..o=...v..
+0240: .. .W.U......F....2.-......H0F.!..+.(53b....S4...........Z.*4.iR
+0280: ..!...B.....O..=dn.U..}#a...v..].....}....k......I...U...O.0.q.x
+02c0: ...........2.1K........P....F0D. x.U.......q........pA......k...
+0300: 5. /.2.........:K/E.)..P.vU.7.`.(.70...*.H.=....h.0e.0/Y.j.?.s..
+0340: .6.aS..E.....g.........;P...w"D..u...k.1..........4.x....<e.[k..
+0380: .2.-..5.1.V...}mti#!.7........0...0..........].p.1...\.jz....0..
+03c0: .*.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...250
+0400: 903000000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt
+0440: 1.0...U....YE10v0...*.H.=....+...".b...ePu.h....}+..T....h.W/?..
+0480: .6.)f.`..OBr...$"....bcHi%.?_t.|... .#.G......R....f.3..p6...q..
+04c0: &........0..0...U...........0...U.%..0...+.......0...U.......0..
+0500: .....0...U....... .G........*..7E...0...U.#..0.....&Z..L.5c..#.:
+0540: .V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U. 
+0580: ..0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H.=
+05c0: ....h.0e.1...A..T..p.jJ.=.K...g.-...8...{.._7x..r.x.)woBu6}.0.X.
+0600: D.o.....9..F..T......L.#.. .|....wf.Q...Y.jF......0...0..+......
+0640: ...!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Internet
+0680:  Security Research Group1.0...U....ISRG Root X20...260513000000Z
+06c0: ..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0
+0700: v0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D.1.
+0740: .N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..0..
+0780: .U...........0...U.%..0...+.......0...U.......0....0...U........
+07c0: &Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+........
+0800: &0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0'..
+0840: U... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`...
+0880: M.....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H.....$.
+08c0: L_.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:....
+0900: 0...*.H........0O1.0...U....US1)0'..U... Internet Security Resea
+0940: rch Group1.0...U....ISRG Root X10...260513000000Z..320902235959Z
+0980: 0O1.0...U....US1)0'..U... Internet Security Research Group1.0...
+09c0: U....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g...
+0a00: .....Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w...A.
+0a40: 9.u.h.......0..0...U...........0...U.%..0...+.........+.......0.
+0a80: ..U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.Y.{
+0ac0: ....s.....X...n02..+........&0$0"..+.....0...http://x1.i.lencr.o
+0b00: rg/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.org
+0b40: /0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a.uM
+0b80: ^....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4.%.
+0bc0: L...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.t..
+0c00: ....F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...n.R
+0c40: ..Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^.......
+0c80: K.....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U...
+0cc0: ..0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.H..
+0d00: YpF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"i..
+0d40: \...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....`
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E. JQ...5.........B...S....N.uI..v..!..>.W..0...Rk.....
+0040: ....U..P.X...9.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ..$_~2/6.v.W.j.....6..t{...S..Ra
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... 2qj....6.2.E.Tv_O.[..&<^..(..r#:
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=vera.waggle.ae
+== Info:  start date: Oct 12 23:34:22 2026 GMT
+== Info:  expire date: Jan 10 23:34:21 2027 GMT
+== Info:  subjectAltName: host "vera.waggle.ae" matched cert's "vera.waggle.ae"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....X
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 269 bytes (0x10d)
+0000: POST /v1/mcp HTTP/1.1
+0017: Host: vera.waggle.ae
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 58
+010b: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:.;.F...i!].Q9.......g ...N.....uE,..@.:c...8.'...<.Lx.r!:
+0040: ..:9.....#...r..\......I..ke....P...BcY..0[...yi.f.....v..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....Q
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 32 bytes (0x20)
+0000: Alt-Svc: h3=":443"; ma=2592000
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 62 bytes (0x3e)
+0000: Permissions-Policy: camera=(), microphone=(), geolocation=()
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=63072000; includeSubDomains; 
+0040: preload
+<= Recv header, 23 bytes (0x17)
+0000: Vary: Accept-Encoding
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: X-Frame-Options: DENY
+<= Recv header, 24 bytes (0x18)
+0000: X-Ratelimit-Limit: 600
+<= Recv header, 28 bytes (0x1c)
+0000: X-Ratelimit-Remaining: 600
+<= Recv header, 23 bytes (0x17)
+0000: X-Ratelimit-Reset: 59
+<= Recv header, 24 bytes (0x18)
+0000: X-Vera-Credits-Used: 0
+<= Recv header, 21 bytes (0x15)
+0000: X-Xss-Protection: 0
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2366 bytes (0x93e)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"scrape","tit
+0040: le":"Read a web page","description":"Read one public web page an
+0080: d return its content: the main text (as Markdown with response_f
+00c0: ormat=\"markdown\"), links, metadata and a quality score, plus t
+0100: he raw HTML if you ask (return_html). Set render=true for pages 
+0140: that build their content with JavaScript, or mode=\"auto\" to re
+0180: nder only when a plain fetch comes back empty. extract pulls nam
+01c0: ed fields out with CSS selectors. Costs 1 credit for a plain fet
+0200: ch and 5 credits when the page is rendered; with return_html a p
+0240: lain fetch costs 1 credit for each started 400 KB of HTML return
+0280: ed, at most 5. A failed call costs nothing. Pages that disallow 
+02c0: automated access or need a login cannot be read.","inputSchema":
+0300: {"type":"object","properties":{"url":{"maxLength":2048,"minLengt
+0340: h":8,"type":"string","description":"The full public http(s) addr
+0380: ess of the page."},"response_format":{"default":"all","enum":["t
+03c0: ext","markdown","all"],"type":"string","description":"Use \"mark
+0400: down\" to get the page's main content as Markdown in data.markdo
+0440: wn, the best form for reading or summarising. \"all\" (the defau
+0480: lt) and \"text\" return the standard fields: text, links, metada
+04c0: ta and a quality score."},"return_html":{"default":false,"descri
+0500: ption":"Also return the page's raw HTML in data.html (up to 2 MB
+0540: ). Costs 1 credit for each started 400 KB of HTML returned, at m
+0580: ost 5. Not with extract.","type":"boolean"},"render":{"default":
+05c0: false,"type":"boolean","description":"Run the page's JavaScript 
+0600: in a browser first, for pages that build their content in the br
+0640: owser. Costs more."},"wait_ms":{"default":500,"maximum":3000,"mi
+0680: nimum":0,"type":"integer","description":"Milliseconds to wait af
+06c0: ter the page loads. Needs render=true."},"wait_for":{"maxLength"
+0700: :200,"minLength":1,"type":"string","description":"A CSS selector
+0740:  to wait for before reading. Needs render=true."},"extract":{"ad
+0780: ditionalProperties":{"additionalProperties":false,"properties":{
+07c0: "selector":{"maxLength":200,"minLength":1,"type":"string"},"attr
+0800: ibute":{"pattern":"^[A-Za-z][A-Za-z0-9_-]{0,63}$","type":"string
+0840: "},"multiple":{"default":false,"type":"boolean"}},"required":["s
+0880: elector"],"type":"object"},"maxProperties":10,"type":"object","d
+08c0: escription":"Named fields to pull out with a CSS selector, for e
+0900: xample {\"heading\":{\"selector\":\"h1\"},\"links\":{\"selecto
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1724 bytes (0x6bc)
+0000: r\":\"a\",\"attribute\":\"href\", \"multiple\":true}}. One tag, 
+0040: class, ID or attribute selector each. Static pages only."},"mode
+0080: ":{"default":"manual","enum":["manual","auto"],"type":"string","
+00c0: description":"\"manual\" (the default) does what render says. \"
+0100: auto\" fetches the page plainly and renders it only when it look
+0140: s empty; it holds up to max_cost credits and charges what it use
+0180: d."},"max_cost":{"maximum":5,"minimum":1,"type":"integer","descr
+01c0: iption":"With mode=auto, the most to spend: 1 never renders, 5 m
+0200: ay render."},"min_quality_score":{"maximum":100,"minimum":0,"typ
+0240: e":"integer","description":"Refuse the page, at no charge, when 
+0280: its quality score is below this."},"country":{"pattern":"^[a-zA-
+02c0: Z]{2}$","type":"string","description":"Two-letter country code f
+0300: or the language headers of the request, for example ae or gb. It
+0340:  does not route the request through that country."},"idempotency
+0380: _key":{"type":"string","minLength":16,"maxLength":128,"pattern":
+03c0: "^[A-Za-z0-9_.:-]+$","description":"Optional. Send the same key 
+0400: (16 to 128 letters, digits, _ . : -) to retry this exact call sa
+0440: fely: a retry within 24 hours returns the first result and is no
+0480: t charged again."}},"required":["url"],"additionalProperties":fa
+04c0: lse},"annotations":{"title":"Read a web page","readOnlyHint":tru
+0500: e,"openWorldHint":true}},{"name":"search","title":"Search the we
+0540: b","description":"Search Google and return the results: titles, 
+0580: URLs and snippets, plus Google's own answer boxes, People Also A
+05c0: sk and related searches when it shows them. vertical picks web (
+0600: the default), news or videos. Returns up to 100 results per call
+0640:  (10 by default), with country and language. Costs 7 credits per
+0680:  call whatever the vertical or limit; a failed search costs 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 4744 bytes (0x1288)
+0000: nothing. Results are links and snippets: use scrape to read a pa
+0040: ge.","inputSchema":{"type":"object","properties":{"query":{"maxL
+0080: ength":500,"minLength":1,"type":"string","description":"What to 
+00c0: search for. Quoted phrases and site: operators are kept."},"vert
+0100: ical":{"type":"string","enum":["web","news","videos"],"default":
+0140: "web","description":"\"web\" (the default), \"news\" or \"videos
+0180: \"."},"country":{"default":"us","pattern":"^[a-z]{2}$","type":"s
+01c0: tring","description":"Two lowercase letters for the search marke
+0200: t, for example us, gb or ae (default \"us\")."},"language":{"def
+0240: ault":"en","pattern":"^[a-z]{2}$","type":"string","description":
+0280: "Two lowercase letters for the result language, for example en o
+02c0: r ar (default \"en\")."},"limit":{"default":10,"maximum":100,"mi
+0300: nimum":1,"type":"integer","description":"How many results to ret
+0340: urn (10 by default). The price is the same whatever the number."
+0380: },"idempotency_key":{"type":"string","minLength":16,"maxLength":
+03c0: 128,"pattern":"^[A-Za-z0-9_.:-]+$","description":"Optional. Send
+0400:  the same key (16 to 128 letters, digits, _ . : -) to retry this
+0440:  exact call safely: a retry within 24 hours returns the first re
+0480: sult and is not charged again."}},"required":["query"],"addition
+04c0: alProperties":false},"annotations":{"title":"Search the web","re
+0500: adOnlyHint":true,"openWorldHint":true}},{"name":"extract_contact
+0540: s","title":"Find contact details on a page","description":"Read 
+0580: one public page and return the contact details it publishes: ema
+05c0: il addresses, phone numbers, social profile links and links to c
+0600: ontact pages, each with where it was found. Published details ar
+0640: e not verified, and linked pages are not followed (call this too
+0680: l again for one). Costs 1 credit; a failed call costs nothing.",
+06c0: "inputSchema":{"type":"object","properties":{"url":{"maxLength":
+0700: 2048,"minLength":8,"type":"string","description":"The full publi
+0740: c http(s) address of the page."},"idempotency_key":{"type":"stri
+0780: ng","minLength":16,"maxLength":128,"pattern":"^[A-Za-z0-9_.:-]+$
+07c0: ","description":"Optional. Send the same key (16 to 128 letters,
+0800:  digits, _ . : -) to retry this exact call safely: a retry withi
+0840: n 24 hours returns the first result and is not charged again."}}
+0880: ,"required":["url"],"additionalProperties":false},"annotations":
+08c0: {"title":"Find contact details on a page","readOnlyHint":true,"o
+0900: penWorldHint":true}},{"name":"extract_products","title":"Read pr
+0940: oduct data from a page","description":"Read one public product p
+0980: age and return the product data it publishes in its structured m
+09c0: arkup: name, brand, SKU or GTIN, and offers with price, currency
+0a00:  and availability. Prices are what the page states, never guesse
+0a40: d. Set marketplace to amazon, walmart or shopee for those produc
+0a80: t pages; these parsers are best-effort and large marketplaces of
+0ac0: ten block automated requests. Costs 1 credit; a failed call cost
+0b00: s nothing.","inputSchema":{"type":"object","properties":{"url":{
+0b40: "maxLength":2048,"minLength":8,"type":"string","description":"Th
+0b80: e full public http(s) address of the product page."},"marketplac
+0bc0: e":{"enum":["amazon","walmart","shopee"],"type":"string","descri
+0c00: ption":"Set to \"amazon\", \"walmart\" or \"shopee\" for a produ
+0c40: ct page on that marketplace."},"idempotency_key":{"type":"string
+0c80: ","minLength":16,"maxLength":128,"pattern":"^[A-Za-z0-9_.:-]+$",
+0cc0: "description":"Optional. Send the same key (16 to 128 letters, d
+0d00: igits, _ . : -) to retry this exact call safely: a retry within 
+0d40: 24 hours returns the first result and is not charged again."}},"
+0d80: required":["url"],"additionalProperties":false},"annotations":{"
+0dc0: title":"Read product data from a page","readOnlyHint":true,"open
+0e00: WorldHint":true}},{"name":"youtube_transcript","title":"Transcri
+0e40: be a YouTube video","description":"Return the transcript of one 
+0e80: public YouTube video as text. Costs 6 credits per started minute
+0ec0:  of video (a 10-minute video costs 60), up to 45 minutes. A vide
+0f00: o that cannot be transcribed, or any failure, costs nothing.","i
+0f40: nputSchema":{"type":"object","properties":{"url":{"maxLength":20
+0f80: 48,"minLength":8,"type":"string","description":"The link of a pu
+0fc0: blic YouTube video, like https://www.youtube.com/watch?v=..."},"
+1000: idempotency_key":{"type":"string","minLength":16,"maxLength":128
+1040: ,"pattern":"^[A-Za-z0-9_.:-]+$","description":"Optional. Send th
+1080: e same key (16 to 128 letters, digits, _ . : -) to retry this ex
+10c0: act call safely: a retry within 24 hours returns the first resul
+1100: t and is not charged again."}},"required":["url"],"additionalPro
+1140: perties":false},"annotations":{"title":"Transcribe a YouTube vid
+1180: eo","readOnlyHint":true,"openWorldHint":true}},{"name":"company_
+11c0: profile","title":"Profile a company from its website","descripti
+1200: on":"Given a company's domain, read its homepage and up to 3 sta
+1240: ndard pages (about, contact, team) and return a profile: name, d
+1280: escripti
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....;
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 5930 bytes (0x172a)
+0000: on, logo, address, founding date, emails, phones and social link
+0040: s, as the company publishes them. Costs 1 credit for each page r
+0080: ead, at most 5 credits (that many are held while it runs and the
+00c0:  unused ones are given back); a failed call costs nothing.","inp
+0100: utSchema":{"type":"object","properties":{"domain":{"maxLength":2
+0140: 55,"minLength":3,"type":"string","description":"The company's do
+0180: main or website address, for example example.com."},"idempotency
+01c0: _key":{"type":"string","minLength":16,"maxLength":128,"pattern":
+0200: "^[A-Za-z0-9_.:-]+$","description":"Optional. Send the same key 
+0240: (16 to 128 letters, digits, _ . : -) to retry this exact call sa
+0280: fely: a retry within 24 hours returns the first result and is no
+02c0: t charged again."}},"required":["domain"],"additionalProperties"
+0300: :false},"annotations":{"title":"Profile a company from its websi
+0340: te","readOnlyHint":true,"openWorldHint":true}},{"name":"sitemap"
+0380: ,"title":"List a site's pages from its sitemap","description":"R
+03c0: ead a site's sitemap.xml (or a sitemap index) and return the pag
+0400: e addresses it lists, up to limit (100 by default), optionally o
+0440: nly those containing some text. Costs 1 credit; a failed call co
+0480: sts nothing.","inputSchema":{"type":"object","properties":{"url"
+04c0: :{"maxLength":2048,"minLength":8,"type":"string","description":"
+0500: The address of the sitemap.xml, or of a sitemap index."},"limit"
+0540: :{"default":100,"maximum":1000,"minimum":1,"type":"integer","des
+0580: cription":"How many page addresses to return (100 by default)."}
+05c0: ,"filter_pattern":{"maxLength":200,"type":"string","description"
+0600: :"Keep only addresses that contain this text."},"idempotency_key
+0640: ":{"type":"string","minLength":16,"maxLength":128,"pattern":"^[A
+0680: -Za-z0-9_.:-]+$","description":"Optional. Send the same key (16 
+06c0: to 128 letters, digits, _ . : -) to retry this exact call safely
+0700: : a retry within 24 hours returns the first result and is not ch
+0740: arged again."}},"required":["url"],"additionalProperties":false}
+0780: ,"annotations":{"title":"List a site's pages from its sitemap","
+07c0: readOnlyHint":true,"openWorldHint":true}},{"name":"seo_audit","t
+0800: itle":"Audit a page's SEO","description":"Audit one public page'
+0840: s technical SEO and how ready it is for AI search: title, descri
+0880: ption, canonical, robots and indexing directives, headings, link
+08c0: s, images, structured data and a score. Costs 1 credit, or 5 cre
+0900: dits with render=true (audited after its JavaScript runs); a fai
+0940: led call costs nothing.","inputSchema":{"type":"object","propert
+0980: ies":{"url":{"maxLength":2048,"minLength":8,"type":"string","des
+09c0: cription":"The full public http(s) address of the page."},"rende
+0a00: r":{"default":false,"type":"boolean","description":"Audit the pa
+0a40: ge after its JavaScript has run. Costs more."},"country":{"patte
+0a80: rn":"^[a-zA-Z]{2}$","type":"string","description":"Two-letter co
+0ac0: untry code for the language headers of the request, for example 
+0b00: ae or gb. It does not route the request through that country."},
+0b40: "idempotency_key":{"type":"string","minLength":16,"maxLength":12
+0b80: 8,"pattern":"^[A-Za-z0-9_.:-]+$","description":"Optional. Send t
+0bc0: he same key (16 to 128 letters, digits, _ . : -) to retry this e
+0c00: xact call safely: a retry within 24 hours returns the first resu
+0c40: lt and is not charged again."}},"required":["url"],"additionalPr
+0c80: operties":false},"annotations":{"title":"Audit a page's SEO","re
+0cc0: adOnlyHint":true,"openWorldHint":true}},{"name":"google_serp","t
+0d00: itle":"Google Search Results","description":"Execute a full Goog
+0d40: le SERP search query with strict Google provenance (depth 10 to 
+0d80: 100). Returns verified Google organic results with classificatio
+0dc0: n tagging (forums, video, ecommerce) and the results page's feat
+0e00: ures (AI Overview, PAA, Knowledge Graph). The local pack and sho
+0e40: pping are add-ons: set local_pack and/or shopping to true to inc
+0e80: lude them. A result searched in the last 24 hours is served from
+0ec0:  the cache at a lower price; set fresh to true to search live. T
+0f00: he most the call can cost is held first and you are charged for 
+0f40: what it returns; a call that fails costs nothing.","inputSchema"
+0f80: :{"properties":{"query":{"title":"Query","type":"string"},"locat
+0fc0: ion":{"anyOf":[{"type":"string"},{"type":"null"}],"default":null
+1000: ,"title":"Location"},"gl":{"default":"us","title":"Gl","type":"s
+1040: tring"},"hl":{"default":"en","title":"Hl","type":"string"},"dept
+1080: h":{"default":10,"title":"Depth","type":"integer"},"local_pack":
+10c0: {"default":false,"title":"Local Pack","type":"boolean"},"shoppin
+1100: g":{"default":false,"title":"Shopping","type":"boolean"},"fresh"
+1140: :{"default":false,"title":"Fresh","type":"boolean"},"idempotency
+1180: _key":{"type":"string","minLength":16,"maxLength":128,"pattern":
+11c0: "^[A-Za-z0-9_.:-]+$","description":"Optional. Send the same key 
+1200: (16 to 128 letters, digits, _ . : -) to retry this exact call sa
+1240: fely: a retry within 24 hours returns the first result and is no
+1280: t charged again."}},"required":["query"],"title":"google_serpArg
+12c0: uments","type":"object"},"annotations":{"title":"Google Search R
+1300: esults","readOnlyHint":true,"openWorldHint":true}},{"name":"find
+1340: _discussion_candidates","title":"Forum and Discussion Finder","d
+1380: escription":"Search Google and filter organic results (positions
+13c0:  1-100) specifically for community discussions and forum threads
+1400:  (Reddit, Quora, HackerNews, StackExchange, niche forums). Ideal
+1440:  for sentiment analysis, user discussions, and customer problem 
+1480: discovery. The most the call can cost is held first and you are 
+14c0: charged for what it returns; a call that fails costs nothing.","
+1500: inputSchema":{"properties":{"query":{"title":"Query","type":"str
+1540: ing"},"location":{"anyOf":[{"type":"string"},{"type":"null"}],"d
+1580: efault":null,"title":"Location"},"gl":{"default":"us","title":"G
+15c0: l","type":"string"},"hl":{"default":"en","title":"Hl","type":"st
+1600: ring"},"depth":{"default":30,"title":"Depth","type":"integer"},"
+1640: fresh":{"default":false,"title":"Fresh","type":"boolean"},"idemp
+1680: otency_key":{"type":"string","minLength":16,"maxLength":128,"pat
+16c0: tern":"^[A-Za-z0-9_.:-]+$","description":"Optional. Send the sam
+1700: e key (16 to 128 letters, digits, _ . : -)
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 7116 bytes (0x1bcc)
+0000:  to retry this exact call safely: a retry within 24 hours return
+0040: s the first result and is not charged again."}},"required":["que
+0080: ry"],"title":"find_discussion_candidatesArguments","type":"objec
+00c0: t"},"annotations":{"title":"Forum and Discussion Finder","readOn
+0100: lyHint":true,"openWorldHint":true}},{"name":"extract_local_place
+0140: s","title":"Google Local Places","description":"Extract Google L
+0180: ocal Pack (3-pack) and Google Places listings for local queries.
+01c0:  Returns place_id/cid, title, rating, review count, address, lat
+0200: itude/longitude, category, phone, and website. The most the call
+0240:  can cost is held first and you are charged for what it returns;
+0280:  a call that fails costs nothing.","inputSchema":{"properties":{
+02c0: "query":{"title":"Query","type":"string"},"location":{"anyOf":[{
+0300: "type":"string"},{"type":"null"}],"default":null,"title":"Locati
+0340: on"},"gl":{"default":"us","title":"Gl","type":"string"},"hl":{"d
+0380: efault":"en","title":"Hl","type":"string"},"fresh":{"default":fa
+03c0: lse,"title":"Fresh","type":"boolean"},"idempotency_key":{"type":
+0400: "string","minLength":16,"maxLength":128,"pattern":"^[A-Za-z0-9_.
+0440: :-]+$","description":"Optional. Send the same key (16 to 128 let
+0480: ters, digits, _ . : -) to retry this exact call safely: a retry 
+04c0: within 24 hours returns the first result and is not charged agai
+0500: n."}},"required":["query"],"title":"extract_local_placesArgument
+0540: s","type":"object"},"annotations":{"title":"Google Local Places"
+0580: ,"readOnlyHint":true,"openWorldHint":true}},{"name":"extract_sho
+05c0: pping_results","title":"Google Shopping Results","description":"
+0600: Extract Google Shopping carousel listings for e-commerce and pro
+0640: duct queries. Returns product title, price, currency, merchant, 
+0680: rating, reviews, image URL, link, and product ID. The most the c
+06c0: all can cost is held first and you are charged for what it retur
+0700: ns; a call that fails costs nothing.","inputSchema":{"properties
+0740: ":{"query":{"title":"Query","type":"string"},"location":{"anyOf"
+0780: :[{"type":"string"},{"type":"null"}],"default":null,"title":"Loc
+07c0: ation"},"gl":{"default":"us","title":"Gl","type":"string"},"hl":
+0800: {"default":"en","title":"Hl","type":"string"},"fresh":{"default"
+0840: :false,"title":"Fresh","type":"boolean"},"idempotency_key":{"typ
+0880: e":"string","minLength":16,"maxLength":128,"pattern":"^[A-Za-z0-
+08c0: 9_.:-]+$","description":"Optional. Send the same key (16 to 128 
+0900: letters, digits, _ . : -) to retry this exact call safely: a ret
+0940: ry within 24 hours returns the first result and is not charged a
+0980: gain."}},"required":["query"],"title":"extract_shopping_resultsA
+09c0: rguments","type":"object"},"annotations":{"title":"Google Shoppi
+0a00: ng Results","readOnlyHint":true,"openWorldHint":true}},{"name":"
+0a40: geo_citation_radar","title":"GEO Citation Radar","description":"
+0a80: Run GEO Citation & Injection Radar for a topic query and brand. 
+0ac0: Calculates citation probability score (0-100), identifies high-i
+0b00: mpact Reddit/Quora threads with injection playbooks, extracts li
+0b40: sticle PR outreach targets with Vera contacts payload, discovers
+0b80:  AEO question gaps from PAA, and produces an LLM-ready markdown 
+0bc0: injection brief. The most the call can cost is held first and yo
+0c00: u are charged for what it returns; a call that fails costs nothi
+0c40: ng.","inputSchema":{"properties":{"query":{"title":"Query","type
+0c80: ":"string"},"brand":{"anyOf":[{"type":"string"},{"type":"null"}]
+0cc0: ,"default":null,"title":"Brand"},"domain":{"anyOf":[{"type":"str
+0d00: ing"},{"type":"null"}],"default":null,"title":"Domain"},"locatio
+0d40: n":{"default":"Dubai","title":"Location","type":"string"},"gl":{
+0d80: "default":"ae","title":"Gl","type":"string"},"hl":{"default":"en
+0dc0: ","title":"Hl","type":"string"},"depth":{"default":30,"title":"D
+0e00: epth","type":"integer"},"engine":{"default":"google","title":"En
+0e40: gine","type":"string"},"fresh":{"default":false,"title":"Fresh",
+0e80: "type":"boolean"},"idempotency_key":{"type":"string","minLength"
+0ec0: :16,"maxLength":128,"pattern":"^[A-Za-z0-9_.:-]+$","description"
+0f00: :"Optional. Send the same key (16 to 128 letters, digits, _ . : 
+0f40: -) to retry this exact call safely: a retry within 24 hours retu
+0f80: rns the first result and is not charged again."}},"required":["q
+0fc0: uery"],"title":"geo_citation_radarArguments","type":"object"},"a
+1000: nnotations":{"title":"GEO Citation Radar","readOnlyHint":true,"o
+1040: penWorldHint":true}},{"name":"company_serp_footprint","title":"C
+1080: ompany Search Footprint","description":"Audit a company's SERP d
+10c0: igital footprint, brand reputation, owned domains, and entity pr
+1100: ofiles. Separates owned web properties, social/entity profiles (
+1140: Wikipedia, LinkedIn, Instagram, Crunchbase), Google Maps locatio
+1180: ns, third-party mentions, and customer brand questions (PAA). Th
+11c0: e most the call can cost is held first and you are charged for w
+1200: hat it returns; a call that fails costs nothing.","inputSchema":
+1240: {"properties":{"company":{"title":"Company","type":"string"},"do
+1280: main":{"anyOf":[{"type":"string"},{"type":"null"}],"default":nul
+12c0: l,"title":"Domain"},"location":{"default":"Dubai","title":"Locat
+1300: ion","type":"string"},"gl":{"default":"ae","title":"Gl","type":"
+1340: string"},"hl":{"default":"en","title":"Hl","type":"string"},"dep
+1380: th":{"default":20,"title":"Depth","type":"integer"},"fresh":{"de
+13c0: fault":false,"title":"Fresh","type":"boolean"},"idempotency_key"
+1400: :{"type":"string","minLength":16,"maxLength":128,"pattern":"^[A-
+1440: Za-z0-9_.:-]+$","description":"Optional. Send the same key (16 t
+1480: o 128 letters, digits, _ . : -) to retry this exact call safely:
+14c0:  a retry within 24 hours returns the first result and is not cha
+1500: rged again."}},"required":["company"],"title":"company_serp_foot
+1540: printArguments","type":"object"},"annotations":{"title":"Company
+1580:  Search Footprint","readOnlyHint":true,"openWorldHint":true}},{"
+15c0: name":"keyword_ideas","title":"Keyword Ideas","description":"Key
+1600: word ideas for a seed keyword from Google autocomplete (the seed
+1640:  plus question words or the alphabet), People Also Ask and relat
+1680: ed searches, cleaned and de-duplicated. Each idea carries its so
+16c0: urces and an intent label (question, comparison, commercial, loc
+1700: al, informational). Works in Arabic. Ideas only: no search volum
+1740: es. Charged for the results page (7 credits live, 1 from your ca
+1780: che) plus 7 credits for each autocomplete call that returns sugg
+17c0: estions, so at most 14 credits for expand 'none', 70 for 'questi
+1800: ons' (the default), 196 for 'alphabet' (210 for an Arabic seed) 
+1840: and 217 for 'all'; it stops early once `limit` ideas are found, 
+1880: which is 12. Set fresh to true to search the results page live; 
+18c0: autocomplete is always live. The most the call can cost is held 
+1900: first and you are charged for what it returns; a call that fails
+1940:  costs nothing.","inputSchema":{"properties":{"seed":{"title":"S
+1980: eed","type":"string"},"gl":{"anyOf":[{"type":"string"},{"type":"
+19c0: null"}],"default":null,"title":"Gl"},"hl":{"anyOf":[{"type":"str
+1a00: ing"},{"type":"null"}],"default":null,"title":"Hl"},"location":{
+1a40: "anyOf":[{"type":"string"},{"type":"null"}],"default":null,"titl
+1a80: e":"Location"},"location_code":{"anyOf":[{"type":"integer"},{"ty
+1ac0: pe":"null"}],"default":null,"title":"Location Code"},"limit":{"d
+1b00: efault":50,"title":"Limit","type":"integer"},"expand":{"anyOf":[
+1b40: {"type":"string"},{"type":"null"}],"default":null,"title":"Expan
+1b80: d"},"fresh":{"default":false,"title":"Fresh","type":"boolean"},"
+1bc0: idempotency_
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3213 bytes (0xc8d)
+0000: key":{"type":"string","minLength":16,"maxLength":128,"pattern":"
+0040: ^[A-Za-z0-9_.:-]+$","description":"Optional. Send the same key (
+0080: 16 to 128 letters, digits, _ . : -) to retry this exact call saf
+00c0: ely: a retry within 24 hours returns the first result and is not
+0100:  charged again."}},"required":["seed"],"title":"keyword_ideasArg
+0140: uments","type":"object"},"annotations":{"title":"Keyword Ideas",
+0180: "readOnlyHint":true,"openWorldHint":true}},{"name":"ai_answers",
+01c0: "title":"AI Answers and Brand Visibility","description":"Put a b
+0200: uyer's question to an AI assistant that searches the live web, a
+0240: nd see whether a brand and its competitors are named in the answ
+0280: er, in what rank, with the citations and cited domains behind it
+02c0: . The assistant is ChatGPT unless `engine` names claude, perplex
+0300: ity or gemini; an assistant the server has no key for answers no
+0340: t_configured and costs nothing. `samples` (1 to 5, default 1) as
+0380: ks the same question more than once, for a mention rate. Returns
+03c0:  metrics per assistant, not the raw answers. Charged per call to
+0400:  the assistant at the price list in credits (see llms.txt), the 
+0440: same as POST /v1/ai/answers: the worst case is held first, only 
+0480: the calls made are charged, and a call where the assistant faile
+04c0: d is charged nothing. Gemini, when it searches Google, is a base
+0500:  price plus a price for each distinct search query it runs (the 
+0540: model decides how many; up to 10 a call are held for, and a call
+0580:  is only made when that worst case fits in what is held): you ar
+05c0: e charged for the queries that ran. The most the call can cost i
+0600: s held first and you are charged for what it returns; a call tha
+0640: t fails costs nothing.","inputSchema":{"properties":{"prompt":{"
+0680: description":"The question to put to the assistant, as a buyer w
+06c0: ould ask it","title":"Prompt","type":"string"},"brand":{"descrip
+0700: tion":"Brand name to look for in the answer","title":"Brand","ty
+0740: pe":"string"},"brand_domain":{"anyOf":[{"type":"string"},{"type"
+0780: :"null"}],"default":null,"description":"The brand's domain, for 
+07c0: example roasters.ae","title":"Brand Domain"},"competitors":{"any
+0800: Of":[{"items":{"type":"string"},"type":"array"},{"type":"null"}]
+0840: ,"default":null,"description":"Competitor names or domains to tr
+0880: ack","title":"Competitors"},"country":{"default":"ae","descripti
+08c0: on":"Two-letter ISO country code of the market","title":"Country
+0900: ","type":"string"},"language":{"default":"en","description":"Lan
+0940: guage tag of the market, for example en or ar","title":"Language
+0980: ","type":"string"},"samples":{"default":1,"description":"Times t
+09c0: he question is asked of the assistant","maximum":5,"minimum":1,"
+0a00: title":"Samples","type":"integer"},"engine":{"default":"chatgpt"
+0a40: ,"description":"The assistant to ask","enum":["chatgpt","claude"
+0a80: ,"perplexity","gemini"],"title":"Engine","type":"string"},"idemp
+0ac0: otency_key":{"type":"string","minLength":16,"maxLength":128,"pat
+0b00: tern":"^[A-Za-z0-9_.:-]+$","description":"Optional. Send the sam
+0b40: e key (16 to 128 letters, digits, _ . : -) to retry this exact c
+0b80: all safely: a retry within 24 hours returns the first result and
+0bc0:  is not charged again."}},"required":["prompt","brand"],"title":
+0c00: "ai_answersArguments","type":"object"},"annotations":{"title":"A
+0c40: I Answers and Brand Visibility","readOnlyHint":true,"openWorldHi
+0c80: nt":true}}]}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Content-Type: application/json
+Content-Length: 953
+Connection: close
+Server: cloudflare
+x-request-id: 03093512-0a3c-4872-bf25-39b5286509b9
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+x-frame-options: DENY
+Cache-Control: no-store
+access-control-allow-origin: *
+access-control-allow-methods: GET, POST, OPTIONS
+access-control-allow-headers: Authorization, Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID, X-Discond-Locale
+access-control-expose-headers: WWW-Authenticate, Mcp-Session-Id, Retry-After, X-Request-Id
+access-control-max-age: 86400
+strict-transport-security: max-age=31536000; includeSubDomains
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=M2pjrv%2BAUkXi3k%2FT3Azo%2FJBGT7tiTdub4iXNTD7N%2FVq5VISGZcQJwnvjQr9pmMJtAJCBNnhl57PUhXI%2FqNUP9Rv4%2F%2FfeGnXX9ihgsWSVmvOYvnAYroHjBUvs%2BInROW3JVw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a63d0d71ebaa8305-CMH
+alt-svc: h3=":443"; ma=86400
+

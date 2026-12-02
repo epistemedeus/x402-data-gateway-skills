@@ -1,0 +1,407 @@
+== Info: Host employerofrecord.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 216.24.57.1
+== Info:   Trying 216.24.57.1:443...
+== Info: Connected to employerofrecord.ae (216.24.57.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ........ X.....T..V.If..b...........8. ..>...o..p>...WX..x......
+0040: >k)E....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........employerofrecord.ae.........................
+00c0: ................http/1.1.........1.....*.(......................
+0100: ...................+........-.....3.&.$... ...u....#...Ez..@o.,.
+0140: ..1....F.PU.....................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...#.KK.......n..... .}{g..].7|%J. ..>...o..p>...WX..x......
+0040: >k)E.........3.$... _....)u{. [o9.....0 p"v..|.....Z.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....n
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2498 bytes (0x9c2)
+0000: ...........0...0..+.............$....M9...V0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26110922
+0080: 3848Z..270207233846Z0.1.0...U....employerofrecord.ae0Y0...*.H.=.
+00c0: ...*.H.=....B...iZ.L....%M.'$.....;.W.........o)N........F.a..1.
+0100: .xEH....T(...|....+0..'0...U...........0...U.%..0...+.......0...
+0140: U.......0.0...U.......v-P8..........E..}.0...U.#..0....w.5g.....
+0180: .{..y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.cr
+01c0: t0...U....0...employerofrecord.ae0...U. ..0.0...g.....06..U.../0
+0200: -0+.).'.%http://c.pki.goog/we1/bAsETZNfueg.crl0.....+.....y.....
+0240: .......v.Lc..........=....D.7{_.........&.............G0E. #SOp.
+0280: .:.0........s.L..7........ .!...........$..P+..,..b].._!.'..4..~
+02c0: .D.".+.........d`'v..`.....#..?.......................G0E.!...kx
+0300: .d.C-%r.5.m.g....mS.o..o.v.K. g.P.8/r.Q......a....cYW.3.>....]0.
+0340: ..*.H.=....I.0F.!..r.L..MS...A....D.......[....4...!...^......V.
+0380: k.".Sw..o+.&\..c..v[......0...0..%..........w.,"Jv.].....0...*.H
+03c0: .=...0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U.
+0400: ...GTS Root R40...231213090000Z..290220140000Z0;1.0...U....US1.0
+0440: ...U....Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=.
+0480: ...B..o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...&
+04c0: %....V...0..0...U...........0...U.%..0...+.........+.......0...U
+0500: .......0.......0...U.......w.5g......{..y{...80...U.#..0....L..t
+0540: .I6.....>.j....04..+........(0&0$..+.....0...http://i.pki.goog/r
+0580: 4.crt0+..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0..
+05c0: .g.....0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>
+0600: dy....,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V...
+0640: .~0..z0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE1
+0680: .0...U....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSig
+06c0: n Root CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U.
+0700: ...Google Trust Services LLC1.0...U....GTS Root R40v0...*.H.=...
+0740: .+...".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.
+0780: *...js..r9.)...._^X.e...e......s..j/.........0..0...U...........
+07c0: 0...U.%..0...+.........+.......0...U.......0....0...U.......L..t
+0800: .I6.....>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0(
+0840: 0&..+.....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http:
+0880: //c.pki.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H.............
+08c0: .B........?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B.
+0900: .q...-.k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G
+0940: ...c~....k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<.
+0980: .8.A..^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[......
+09c0: ..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 78 bytes (0x4e)
+0000: ...J...F0D. !........~........?2~<j.....C..Z. +...0|fP|........&
+0040: .........<....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0,@. ..9..o.o.yJ.nS.......j{I.}&,.o^w.:....>..._.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..Rw".w...............>........._.w............S
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=employerofrecord.ae
+== Info:  start date: Nov  9 22:38:48 2026 GMT
+== Info:  expire date: Feb  7 23:38:46 2027 GMT
+== Info:  subjectAltName: host "employerofrecord.ae" matched cert's "employerofrecord.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....Z
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 271 bytes (0x10f)
+0000: POST /mcp HTTP/1.1
+0014: Host: employerofrecord.ae
+002f: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006f: ic.io)
+0077: Connection: close
+008a: Content-Type: application/json
+00aa: Accept: application/json, text/event-stream
+00d7: MCP-Protocol-Version: 2025-03-26
+00f9: Content-Length: 58
+010d: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..!.......Y.[....S+....ki..~6r..L.-\\S.....t~}B\....:..M
+0040: .ZB.....AZ6..t.B;....O}]Nh<.....3z+...v~N..C..i}...A.7-.cf....U+
+0080: DA[..U4..@....{....-8~}w...).g.}..A[..........P..o..X.~...~.>...
+00c0: ..EW..t{..q6...]1...fl....|v.-.y......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..q{......Y.[....S+....k....a.[."k.X..........>........w
+0040: .J..G..l.4........tt&......J. ,.g.....=.?.)..k....?......Sk.]..f
+0080: ...I.?.w...z....d@.z.z..>..R=...n]..."..-9ilKtInT..j.n1..jr}~.7.
+00c0: .N.......}?...W..+....K.h.B...;m......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:59 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 120 bytes (0x78)
+0000: access-control-allow-headers: content-type, authorization, accep
+0040: t, mcp-protocol-version, mcp-session-id, last-event-id
+<= Recv header, 58 bytes (0x3a)
+0000: access-control-allow-methods: GET, POST, DELETE, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: access-control-allow-origin: *
+<= Recv header, 65 bytes (0x41)
+0000: access-control-expose-headers: mcp-session-id, www-authenticate
+<= Recv header, 29 bytes (0x1d)
+0000: access-control-max-age: 600
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 313 bytes (0x139)
+0000: content-security-policy: default-src 'self'; script-src 'self' '
+0040: unsafe-inline' https://challenges.cloudflare.com; style-src 'sel
+0080: f' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; conne
+00c0: ct-src 'self'; frame-src https://challenges.cloudflare.com; fram
+0100: e-ancestors 'none'; base-uri 'self'; form-action 'self'
+<= Recv header, 82 bytes (0x52)
+0000: permissions-policy: camera=(), microphone=(), geolocation=(), in
+0040: terest-cohort=()
+<= Recv header, 50 bytes (0x32)
+0000: referrer-policy: strict-origin-when-cross-origin
+<= Recv header, 29 bytes (0x1d)
+0000: rndr-id: 21997c3e-adea-46b7
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 73 bytes (0x49)
+0000: strict-transport-security: max-age=31536000; includeSubDomains; 
+0040: preload
+<= Recv header, 23 bytes (0x17)
+0000: vary: Accept-Encoding
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: x-frame-options: DENY
+<= Recv header, 32 bytes (0x20)
+0000: x-render-origin-server: Render
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d754fb6983d-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 120 bytes (0x78)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"how_to_hire_
+0040: in_the_uae","title":"How to hire in the UAE without a lo
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: cal company","description":"How hiring in the UAE works through 
+0040: Moha, an Employer of Record, for a company with no UAE entity: w
+0080: hen it fits, the information needed about the hire and the compa
+00c0: ny, the employee's documents, the steps, the timeline and the pr
+0100: ices. No account needed.","inputSchema":{"type":"object","proper
+0140: ties":{},"required":[],"additionalProperties":false},"annotation
+0180: s":{"title":"How to hire in the UAE without a local company","re
+01c0: adOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"
+0200: openWorldHint":false}},{"name":"get_quote","title":"Price a hire
+0240:  in the UAE","description":"Monthly and upfront cost of employin
+0280: g one person in the UAE through Moha, an Employer of Record: sal
+02c0: ary split, employer costs, government fees, insurance, our fee a
+0300: nd VAT, plus how long the visa takes. No account needed.","input
+0340: Schema":{"type":"object","properties":{"monthly_salary_aed":{"ty
+0380: pe":"number","description":"Total monthly package in AED: basic 
+03c0: salary plus allowances. Example: 20000."},"nationality":{"type":
+0400: "string","description":"The employee...s nationality, as a count
+0440: ry name. Example: India."},"emirate":{"type":"string","enum":["D
+0480: ubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah",
+04c0: "Umm Al Quwain"],"description":"Where they will work. Defaults t
+0500: o Dubai."},"inside_uae":{"type":"boolean","description":"True if
+0540:  the person is already in
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  the UAE. Defaults to false (coming from abroad)."},"spouse":{"t
+0040: ype":"boolean","description":"True if a spouse will move with th
+0080: em on a family visa."},"children":{"type":"integer","minimum":0,
+00c0: "maximum":10,"description":"Children moving with them on family 
+0100: visas."},"insurance":{"type":"string","enum":["basic","standard"
+0140: ,"premium"],"description":"Health insurance plan. Defaults to st
+0180: andard."}},"required":["monthly_salary_aed","nationality"],"addi
+01c0: tionalProperties":false},"annotations":{"title":"Price a hire in
+0200:  the UAE","readOnlyHint":true,"destructiveHint":false,"idempoten
+0240: tHint":true,"openWorldHint":false}},{"name":"prepare_hire","titl
+0280: e":"Prepare a hire for the person to confirm","description":"Pre
+02c0: pares one hire in the UAE without an account. Returns the quote 
+0300: and a link: the person opens it, checks the details and creates 
+0340: their Moha account. Moha checks the company before the hire goes
+0380:  ahead. Nothing is charged or sent to the employee before that."
+03c0: ,"inputSchema":{"type":"object","properties":{"first_name":{"typ
+0400: e":"string","description":"The employee...s first name."},"last_
+0440: name":{"type":"string","description":"The employee...s last name
+0480: ."},"job_title":{"type":"string","description":"Their job title.
+04c0:  It goes on the work permit, so use the real one."},"employee_em
+0500: ail":{"type":"string","description":"The employee...s personal e
+0540: mail, if known."},"start_
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: date":{"type":"string","description":"Wanted start date, YYYY-MM
+0040: -DD. At least two weeks from today; earlier dates are moved to t
+0080: he earliest possible."},"monthly_salary_aed":{"type":"number","d
+00c0: escription":"Total monthly package in AED: basic salary plus all
+0100: owances. Example: 20000."},"nationality":{"type":"string","descr
+0140: iption":"The employee...s nationality, as a country name. Exampl
+0180: e: India."},"emirate":{"type":"string","enum":["Dubai","Abu Dhab
+01c0: i","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain"
+0200: ],"description":"Where they will work. Defaults to Dubai."},"ins
+0240: ide_uae":{"type":"boolean","description":"True if the person is 
+0280: already in the UAE. Defaults to false (coming from abroad)."},"s
+02c0: pouse":{"type":"boolean","description":"True if a spouse will mo
+0300: ve with them on a family visa."},"children":{"type":"integer","m
+0340: inimum":0,"maximum":10,"description":"Children moving with them 
+0380: on family visas."},"insurance":{"type":"string","enum":["basic",
+03c0: "standard","premium"],"description":"Health insurance plan. Defa
+0400: ults to standard."},"company_name":{"type":"string","description
+0440: ":"The hiring company...s name, to prefill the account."},"your_
+0480: name":{"type":"string","description":"The name of the person you
+04c0:  are helping, to prefill the account."},"your_email":{"type":"st
+0500: ring","description":"Their work email, on their company...s doma
+0540: in, to prefill the accoun
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: t. Personal, forwarding and throwaway addresses are refused."}},
+0040: "required":["first_name","last_name","job_title","monthly_salary
+0080: _aed","nationality"],"additionalProperties":false},"annotations"
+00c0: :{"title":"Prepare a hire for the person to confirm","readOnlyHi
+0100: nt":false,"destructiveHint":false,"idempotentHint":false,"openWo
+0140: rldHint":false}},{"name":"prepare_account","title":"Prepare a wh
+0180: ole account for the person to confirm","description":"Prepares a
+01c0:  Moha account without signing in: company profile, the person se
+0200: tting it up, one to ten hires and colleagues to invite. Returns 
+0240: the quotes and one link to confirm. Moha checks the company firs
+0280: t; hires go ahead and colleagues are invited only once approved.
+02c0: ","inputSchema":{"type":"object","properties":{"company":{"type"
+0300: :"object","description":"The hiring company.","properties":{"nam
+0340: e":{"type":"string","description":"The company...s legal or trad
+0380: ing name."},"website":{"type":"string","description":"The compan
+03c0: y...s website, for example https://example.com."},"industry":{"t
+0400: ype":"string","description":"What the company does, in a few wor
+0440: ds, for example software or logistics."},"headquarters_country":
+0480: {"type":"string","description":"The country of the company...s h
+04c0: ead office, for example Germany."},"billing_email":{"type":"stri
+0500: ng","description":"Gets the invoices."}},"required":["name"],"ad
+0540: ditionalProperties":false
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: },"you":{"type":"object","description":"The person setting up th
+0040: e account.","properties":{"name":{"type":"string","description":
+0080: "Full name of the person setting up the account."},"email":{"typ
+00c0: e":"string","description":"Their work email, on their company...
+0100: s domain. Personal, forwarding and throwaway addresses are refus
+0140: ed."},"job_title":{"type":"string","description":"Their job titl
+0180: e, for example Head of People."}},"additionalProperties":false},
+01c0: "hires":{"type":"array","minItems":1,"maxItems":10,"description"
+0200: :"The people to hire.","items":{"type":"object","properties":{"f
+0240: irst_name":{"type":"string","description":"The employee...s firs
+0280: t name."},"last_name":{"type":"string","description":"The employ
+02c0: ee...s last name."},"job_title":{"type":"string","description":"
+0300: Their job title. It goes on the work permit, so use the real one
+0340: ."},"employee_email":{"type":"string","description":"The employe
+0380: e...s personal email, if known."},"start_date":{"type":"string",
+03c0: "description":"Wanted start date, YYYY-MM-DD. At least two weeks
+0400:  from today; earlier dates are moved to the earliest possible."}
+0440: ,"monthly_salary_aed":{"type":"number","description":"Total mont
+0480: hly package in AED: basic salary plus allowances. Example: 20000
+04c0: ."},"nationality":{"type":"string","description":"The employee..
+0500: .s nationality, as a country name. Example: India."},"emirate":{
+0540: "type":"string","enum":["
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah"
+0040: ,"Umm Al Quwain"],"description":"Where they will work. Defaults 
+0080: to Dubai."},"inside_uae":{"type":"boolean","description":"True i
+00c0: f the person is already in the UAE. Defaults to false (coming fr
+0100: om abroad)."},"spouse":{"type":"boolean","description":"True if 
+0140: a spouse will move with them on a family visa."},"children":{"ty
+0180: pe":"integer","minimum":0,"maximum":10,"description":"Children m
+01c0: oving with them on family visas."},"insurance":{"type":"string",
+0200: "enum":["basic","standard","premium"],"description":"Health insu
+0240: rance plan. Defaults to standard."}},"required":["first_name","l
+0280: ast_name","job_title","monthly_salary_aed","nationality"],"addit
+02c0: ionalProperties":false}},"team":{"type":"array","maxItems":10,"d
+0300: escription":"Colleagues to invite when the account is created, e
+0340: ach with a role.","items":{"type":"object","properties":{"name":
+0380: {"type":"string","description":"The colleague...s full name."},"
+03c0: email":{"type":"string","description":"Their work email. The inv
+0400: itation goes there."},"role":{"type":"string","enum":["admin","h
+0440: r","finance","manager","viewer"],"description":"Their role: admi
+0480: n (runs the account day to day), hr (people, hiring, time off, c
+04c0: laims and documents), finance (validates payroll, pays invoices,
+0500:  decides claims), manager (approves leave and claims, no salarie
+0540: s) or viewer (follows alo
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....u
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 866 bytes (0x362)
+0000: ng, no salaries or personal documents)."}},"required":["name","e
+0040: mail","role"],"additionalProperties":false}}},"required":["compa
+0080: ny","hires"],"additionalProperties":false},"annotations":{"title
+00c0: ":"Prepare a whole account for the person to confirm","readOnlyH
+0100: int":false,"destructiveHint":false,"idempotentHint":false,"openW
+0140: orldHint":false}},{"name":"check_prepared_hire","title":"Check a
+0180:  prepared hire or account","description":"Whether the person ope
+01c0: ned the link from prepare_hire or prepare_account and created th
+0200: eir account yet.","inputSchema":{"type":"object","properties":{"
+0240: draft_id":{"type":"string","description":"The draft_id that prep
+0280: are_hire returned."}},"required":["draft_id"],"additionalPropert
+02c0: ies":false},"annotations":{"title":"Check a prepared hire or acc
+0300: ount","readOnlyHint":true,"destructiveHint":false,"idempotentHin
+0340: t":true,"openWorldHint":false}}]}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..
