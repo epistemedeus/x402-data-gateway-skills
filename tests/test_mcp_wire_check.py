@@ -11,6 +11,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTION = ROOT / "actions" / "mcp-wire-check"
@@ -466,6 +467,39 @@ class McpWireCheckTest(unittest.TestCase):
         with redirect_stderr(io.StringIO()):
             refused = MCP.main(["--url", "http://example.com/mcp", "--no-units"])
         self.assertEqual(refused, 2)
+
+    def test_units_file_cli_and_recovery(self):
+        def script(body, handler):
+            if body["method"] == "initialize":
+                return init_result(body, session=None)
+            if body["method"] == "notifications/initialized":
+                return 202, [], ""
+            return tools_result(body, [tool()])
+
+        httpd = serve(script)
+        self.addCleanup(stop, httpd)
+        with TemporaryDirectory() as workspace:
+            units = Path(workspace) / "units.json"
+            args = ["--url", httpd.base, "--json", "--units-file", str(units), "--timeout", "3"]
+            for count in (3, 6):
+                units.write_text("{", encoding="utf-8")
+                with redirect_stdout(io.StringIO()) as invalid_out, redirect_stderr(io.StringIO()) as invalid_err:
+                    self.assertEqual(MCP.main(args), 2)
+                self.assertEqual(invalid_out.getvalue(), "")
+                self.assertIn("units file:", invalid_err.getvalue())
+                self.assertEqual(len(httpd.calls), count - 3)
+
+                units.write_text('{"data":[]}', encoding="utf-8")
+                with redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as errors:
+                    self.assertEqual(MCP.main(args), 0)
+                result = json.loads(output.getvalue())
+                self.assertTrue(result["ok"])
+                self.assertEqual(result["toolCount"], 1)
+                self.assertFalse(result["toolsCallSent"])
+                self.assertFalse(result["paid"])
+                self.assertEqual(errors.getvalue(), "")
+                self.assertEqual([row["rpc"] for row in httpd.calls[count - 3:count]],
+                                 ["initialize", "notifications/initialized", "tools/list"])
 
     def test_strict_warning_and_public_copy(self):
         def script(body, handler):

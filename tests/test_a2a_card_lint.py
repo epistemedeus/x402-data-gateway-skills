@@ -12,6 +12,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTION = ROOT / "actions" / "a2a-card-lint"
@@ -281,6 +282,42 @@ class A2ACardLintTest(unittest.TestCase):
             finally:
                 stop(httpd)
             self.assertTrue(any(item["code"] == code for item in report["findings"]), code)
+
+    def test_units_file_cli_and_non_scalar_jws_payloads(self):
+        signature = {"protected": b64url({"alg": "EdDSA", "kid": "key-1"}), "signature": "abc"}
+        selected = {"payload": None}
+
+        def routes(path, handler):
+            if path.endswith("/agent-card.json"):
+                return json_response(200, card_v03(signatures=[{**signature, **selected}]))
+            return json_response(404, "no", "text/plain")
+
+        httpd = serve(routes)
+        self.addCleanup(stop, httpd)
+        with TemporaryDirectory() as workspace:
+            units = Path(workspace) / "units.json"
+            args = ["--url", httpd.base, "--json", "--units-file", str(units), "--timeout", "3"]
+            units.write_text("[", encoding="utf-8")
+            with redirect_stdout(io.StringIO()) as invalid_out, redirect_stderr(io.StringIO()) as invalid_err:
+                self.assertEqual(A2A.main(args), 2)
+            self.assertEqual(invalid_out.getvalue(), "")
+            self.assertIn("units file:", invalid_err.getvalue())
+            self.assertEqual(httpd.calls, [])
+
+            units.write_text('{"data":[]}', encoding="utf-8")
+            for value, expected_exit in ((None, 0), ({}, 1), ([], 1), ({"value": "fixture"}, 1), (["fixture"], 1), ("", 0)):
+                with self.subTest(value=value):
+                    selected["payload"] = value
+                    with redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as errors:
+                        self.assertEqual(A2A.main(args), expected_exit)
+                    result = json.loads(output.getvalue())
+                    self.assertEqual(result["ok"], expected_exit == 0)
+                    self.assertEqual(result["signatureVerification"], "structure-only")
+                    findings = {row["code"] for row in result["findings"]}
+                    self.assertEqual("signature_not_detached" in findings, expected_exit == 1)
+                    self.assertNotIn("units_unavailable", findings)
+                    self.assertEqual(errors.getvalue(), "")
+        self.assertEqual(httpd.posts, [])
 
     def test_header_budget_boundary_and_live_response(self):
         under = A2A.header_block_size(200, "OK", [("X", "a" * 8166)])

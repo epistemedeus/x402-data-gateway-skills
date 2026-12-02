@@ -371,7 +371,8 @@ def lint_signatures(report, signatures):
             add_finding(report, "error", "signature_protected", f"{where}.protected must be a non-empty base64url string.", [SPEC_CARD, SPEC_JWS], UNIT_SIGNATURE)
         if not isinstance(sig, str) or not sig or not B64URL.fullmatch(sig):
             add_finding(report, "error", "signature_value", f"{where}.signature must be a non-empty base64url string.", [SPEC_CARD, SPEC_JWS], UNIT_SIGNATURE)
-        if "payload" in signature and signature.get("payload") not in {"", None}:
+        payload = signature.get("payload")
+        if payload is not None and payload != "":
             add_finding(
                 report,
                 "error",

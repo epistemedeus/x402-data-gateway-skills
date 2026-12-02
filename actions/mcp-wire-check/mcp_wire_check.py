@@ -1137,6 +1137,7 @@ def main(argv=None):
         sys.stderr.write(f"Pass --url. Contact: {CONTACT}\n")
         return 2
     units = {}
+    units_error = ""
     if args.units_file:
         try:
             units = load_units(path=args.units_file)
@@ -1147,12 +1148,7 @@ def main(argv=None):
         try:
             units = load_units(url=args.units_url, timeout=min(args.timeout, 20))
         except (UsageError, json.JSONDecodeError, OSError) as exc:
-            units = {}
             units_error = str(exc)
-        else:
-            units_error = ""
-    else:
-        units_error = ""
     try:
         report = check_endpoint(
             args.url,
