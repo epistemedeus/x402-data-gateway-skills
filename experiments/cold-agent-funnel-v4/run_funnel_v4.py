@@ -665,6 +665,14 @@ def find_key_paths(value, key: str, prefix: str = "$", found: list | None = None
         found = []
     if len(found) >= cap:
         return found
+    if isinstance(value, str) and value == key:
+        found.append({
+            "path": prefix,
+            "type": "str",
+            "preview": preview_value(value),
+            "match": "value",
+        })
+        return found
     if isinstance(value, dict):
         for child_key, child in value.items():
             path = f"{prefix}.{child_key}"
@@ -673,10 +681,13 @@ def find_key_paths(value, key: str, prefix: str = "$", found: list | None = None
                     "path": path,
                     "type": json_type(child),
                     "preview": preview_value(child),
+                    "match": "key",
                 })
                 if len(found) >= cap:
                     return found
             find_key_paths(child, key, path, found, cap)
+            if len(found) >= cap:
+                return found
     elif isinstance(value, list):
         for index, child in enumerate(value[:40]):
             find_key_paths(child, key, f"{prefix}[{index}]", found, cap)
@@ -2114,7 +2125,7 @@ def persona_badge(client: Client) -> dict:
                 "telemetry_field_missing",
                 URL["telemetry"],
                 "read telemetry summary after",
-                f"the after summary does not contain {key}",
+                f"the after summary does not contain {key} as a key or as an exact string value",
             ))
     result.notes["telemetry_fields"] = fields
     if before_view is None and after_view is None:
@@ -2452,6 +2463,14 @@ def claim_checks(personas: list[dict]) -> dict:
         "skills": p9.get("counts"),
         "skill_list_source": p9.get("skill_list_source"),
         "telemetry_fields_present_after": {key: bool((fields.get(key) or {}).get("present_after")) for key in ("disk-daily-rollup", "continuousHistory")},
+        "telemetry_field_hits": {
+            key: [
+                {"path": item.get("path"), "match": item.get("match"), "type": item.get("type")}
+                for item in ((fields.get(key) or {}).get("after") or [])
+                if isinstance(item, dict)
+            ]
+            for key in ("disk-daily-rollup", "continuousHistory")
+        },
         "telemetry_counts": {
             "before": None if not isinstance(p10.get("telemetry"), dict) else (p10["telemetry"].get("before") or {}).get("qaExcludedCount") if isinstance(p10["telemetry"].get("before"), dict) else None,
             "after": None if not isinstance(p10.get("telemetry"), dict) else (p10["telemetry"].get("after") or {}).get("qaExcludedCount") if isinstance(p10["telemetry"].get("after"), dict) else None,
@@ -2734,12 +2753,35 @@ def render_markdown(report: dict) -> str:
         ),
         f"receipt-verifier URL: {cell(verifier.get('requested_url'))}.",
     ])
+    if (
+        verify.get("sha256")
+        and verify.get("sha256") == verifier.get("sha256")
+        and verify.get("requested_url")
+        and verify.get("requested_url") != verifier.get("requested_url")
+    ):
+        lines.append("The two receipt URLs were requested separately. Their response bodies have the same SHA-256.")
     fields = checks.get("telemetry_fields_present_after") or {}
+    hits = checks.get("telemetry_field_hits") or {}
     counts = checks.get("telemetry_counts") or {}
+
+    def first_hit(name: str) -> str:
+        rows = hits.get(name) or []
+        if not rows:
+            return "none"
+        first = rows[0]
+        kind = {"key": "key", "value": "exact string value"}.get(first.get("match"), cell(first.get("match")))
+        return f"{first.get('path')} ({kind})"
+
     lines.extend([
         "",
-        "telemetry disk-daily-rollup present on the after summary: {flag}.".format(flag=cell(fields.get("disk-daily-rollup"))),
-        "telemetry continuousHistory present on the after summary: {flag}.".format(flag=cell(fields.get("continuousHistory"))),
+        "telemetry disk-daily-rollup present on the after summary as a key or as an exact string value: {flag}. First hit: {hit}.".format(
+            flag=cell(fields.get("disk-daily-rollup")),
+            hit=first_hit("disk-daily-rollup"),
+        ),
+        "telemetry continuousHistory present on the after summary as a key or as an exact string value: {flag}. First hit: {hit}.".format(
+            flag=cell(fields.get("continuousHistory")),
+            hit=first_hit("continuousHistory"),
+        ),
         "qaExcludedCount before: {before}. after: {after}.".format(
             before=cell(counts.get("before")),
             after=cell(counts.get("after")),
