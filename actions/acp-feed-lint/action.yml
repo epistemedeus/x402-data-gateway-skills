@@ -1,0 +1,52 @@
+name: ACP feed lint
+description: Unpaid read-only lint of an OpenAI product feed file or URL.
+author: SameDayDesk
+branding:
+  icon: list
+  color: blue
+inputs:
+  file:
+    description: Local JSON, JSONL, TSV, or CSV feed. Pass file or url, not both.
+    required: false
+    default: ""
+  url:
+    description: HTTPS feed URL. The check sends one read-only GET.
+    required: false
+    default: ""
+  format:
+    description: json, jsonl, csv, or tsv. Empty detects the format.
+    required: false
+    default: ""
+  timeout_seconds:
+    description: Request timeout in seconds when url is set.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+outputs:
+  ok:
+    description: true when the report has no error findings.
+    value: ${{ steps.lint.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.lint.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.lint.outputs.warning_count }}
+  json:
+    description: JSON report.
+    value: ${{ steps.lint.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: lint
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: python3 "$GITHUB_ACTION_PATH/acp_feed_lint.py" --from-env

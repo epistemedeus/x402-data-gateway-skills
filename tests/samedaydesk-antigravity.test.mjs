@@ -56,7 +56,7 @@ test('adapter manifest is one Antigravity plugin and does not enroll root skills
   assert.equal(manifest.author.name, 'SameDayDesk');
   assert.equal(manifest.author.email, undefined);
   assert.deepEqual(readdirSync(join(pluginRoot, 'skills')), ['samedaydesk-remote-mcp']);
-  assert.equal(readdirSync(join(repoRoot, 'skills')).length, 25);
+  assert.equal(readdirSync(join(repoRoot, 'skills')).length, 27);
 });
 
 test('qualification record keeps the SDK probe separate from host execution', () => {
