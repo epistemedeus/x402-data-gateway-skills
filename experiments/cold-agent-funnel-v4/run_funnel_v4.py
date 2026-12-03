@@ -857,6 +857,23 @@ def main_skill_paths(root: Path, ref: str | None) -> tuple[list[str], str]:
     return sorted(paths), ref
 
 
+def ref_commit(root: Path, ref: str | None) -> str | None:
+    if not ref:
+        return None
+    try:
+        output = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", ref],
+            stderr=subprocess.DEVNULL,
+            timeout=30,
+        )
+    except (subprocess.CalledProcessError, OSError, subprocess.TimeoutExpired):
+        return None
+    commit = output.decode("utf-8", "replace").strip()
+    if len(commit) == 40 and all(char in "0123456789abcdef" for char in commit):
+        return commit
+    return None
+
+
 def read_skill_bytes(root: Path, ref: str | None, relpath: str) -> bytes:
     if ref is None:
         return (root / relpath).read_bytes()
@@ -2011,6 +2028,7 @@ def persona_skills(client: Client, skill_root: Path, skill_ref: str | None) -> d
     )
     paths, source = main_skill_paths(skill_root, skill_ref)
     result.notes["skill_list_source"] = source
+    result.notes["skill_list_commit"] = ref_commit(skill_root, skill_ref)
     result.notes["skill_paths"] = paths
     result.notes["npx_executed"] = False
     result.notes["payment_sent"] = False
@@ -2462,6 +2480,7 @@ def claim_checks(personas: list[dict]) -> dict:
         "initialize": p6.get("initialize"),
         "skills": p9.get("counts"),
         "skill_list_source": p9.get("skill_list_source"),
+        "skill_list_commit": p9.get("skill_list_commit"),
         "telemetry_fields_present_after": {key: bool((fields.get(key) or {}).get("present_after")) for key in ("disk-daily-rollup", "continuousHistory")},
         "telemetry_field_hits": {
             key: [
@@ -2575,6 +2594,8 @@ def assert_complete(report: dict, skill_ref: str | None) -> None:
         raise PartialReport("Allow POST flag is missing")
     if checks.get("skill_list_source") != (skill_ref or "fixture-tree"):
         raise PartialReport("skill list source does not match the requested ref")
+    if skill_ref and not checks.get("skill_list_commit"):
+        raise PartialReport("skill list commit was not recorded")
     counts = checks.get("skills") or {}
     if counts.get("directories") in (None, 0):
         raise PartialReport("no repo-scoped skills were checked")
@@ -2830,8 +2851,9 @@ def render_markdown(report: dict) -> str:
     skills = checks.get("skills") or {}
     lines.extend([
         "",
-        "skills.sh v1.4 download checks. Source: {source}. Directories: {count}. Exact names: {exact}. Download 200: {ok}. Download not 200: {miss}.".format(
+        "skills.sh v1.4 download checks. Source: {source}. Commit: {commit}. Directories: {count}. Exact names: {exact}. Download 200: {ok}. Download not 200: {miss}.".format(
             source=cell(checks.get("skill_list_source")),
+            commit=cell(checks.get("skill_list_commit")),
             count=cell(skills.get("directories")),
             exact=cell(skills.get("exact_name")),
             ok=cell(skills.get("download_200")),

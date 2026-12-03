@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import tempfile
 import threading
 import unittest
@@ -489,11 +490,24 @@ class FunnelV4Tests(unittest.TestCase):
     def test_main_skill_list_is_repo_scoped(self):
         paths, source = bench.main_skill_paths(bench.repo_root(), "origin/main")
         names = [path.split("/")[1] for path in paths]
+        listed = subprocess.check_output(
+            ["git", "-C", str(bench.repo_root()), "ls-tree", "-r", "--name-only", "origin/main"],
+            text=True,
+        )
+        expected = sorted(
+            line for line in listed.splitlines()
+            if line.count("/") == 2 and line.startswith("skills/") and line.endswith("/SKILL.md")
+        )
+        self.assertEqual(paths, expected)
         self.assertEqual(source, "origin/main")
         self.assertIn("x402-bazaar-check", names)
-        self.assertNotIn("webmcp-lint", names)
+        self.assertIn("webmcp-lint", names)
+        self.assertEqual(bench.ref_commit(bench.repo_root(), "origin/main"), subprocess.check_output(
+            ["git", "-C", str(bench.repo_root()), "rev-parse", "origin/main"],
+            text=True,
+        ).strip())
         self.assertTrue(all(path.count("/") == 2 for path in paths))
-        self.assertGreaterEqual(len(names), 30)
+        self.assertGreaterEqual(len(names), 31)
 
     def test_happy_path_copies_history_and_hides_prices(self):
         report = self.run_report()
