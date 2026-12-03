@@ -299,7 +299,7 @@
         },
         "marketplace_url": {"type": "string", "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
         "marketplace_tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
-        "check_command": {"type": "string", "pattern": "^- uses: epistemedeus/.+ # https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "check_command": {"type": "string", "pattern": "^- \\{uses: \"epistemedeus/[a-z0-9-]+@[^\"]+\", with: \\{(?:url|urls): .+\\}\\} # https://github.com/marketplace/actions/[a-z0-9-]+$"},
         "badge_url": {"type": "string", "pattern": "^https://api\\.neomorphic\\.io/api/lab/v1/conformance-index/badge\\.svg\\?host=[A-Za-z0-9.-]+$"},
         "body": {"type": "string", "minLength": 1}
       }

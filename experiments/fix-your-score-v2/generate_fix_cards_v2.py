@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -95,14 +96,11 @@ def finding_message(row, code):
     return None
 
 
-def error_message(row):
-    findings = row.get("findings") or []
-    for item in findings:
-        if item.get("severity") == "error" and item.get("message"):
-            return item["message"]
-    for item in findings:
-        if item.get("message"):
-            return item["message"]
+def error_code(row):
+    for finding in row.get("findings") or []:
+        code = finding.get("code")
+        if finding.get("severity") == "error" and isinstance(code, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,63}", code):
+            return code
     return None
 
 
@@ -412,7 +410,7 @@ def check_command(slug, url):
     spec = ACTIONS[slug]
     quoted = json.dumps(url, ensure_ascii=True)
     command = (
-        f"- uses: {spec['uses']} with: {{{spec['input']}: {quoted}}} # {spec['url']}"
+        f'- {{uses: "{spec["uses"]}", with: {{{spec["input"]}: {quoted}}}}} # {spec["url"]}'
     )
     if "\n" in command or "\r" in command:
         raise ValueError(f"check command is not one line for {url}")
@@ -516,15 +514,13 @@ def build_body(rank, row, category, command, badge, vendor):
             head.append(sentence(f"MCP initialize outcome is {init.get('outcome')}"))
         elif init.get("attempted") is False:
             head.append(sentence("MCP initialize was not attempted"))
-        if isinstance(init.get("error"), str) and init.get("error"):
-            head.append(sentence(f"Initialize error: {init.get('error')}"))
-        message = error_message(row)
-        if message:
-            head.append(sentence(f"Finding: {message}"))
+        code = error_code(row)
+        if code:
+            head.append(sentence(f"Finding code: {code}"))
     elif category == CAT_PROTOCOL and row.get("protocol") == "a2a":
-        message = error_message(row)
-        if message:
-            head.append(sentence(f"Finding: {message}"))
+        code = error_code(row)
+        if code:
+            head.append(sentence(f"Finding code: {code}"))
     optional = []
     if row.get("bazaar_header_ready") is True and category != CAT_BROWSER:
         optional.append(sentence("bazaar_header_ready is true"))
@@ -817,8 +813,8 @@ def _report_from(index, audit, index_sha, index_bytes, audit_sha, audit_bytes, p
         "qa_probes_count_as_outside_demand": False,
         "qa_probes_count_as_outside_revenue": False,
         "qa_note": (
-            "Probes send X-Pilot-QA: 1. Count those probes inside demand and inside revenue. "
-            "This file keeps them there. posted=false. external_posts=0."
+            "X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only. "
+            "posted=false. external_posts=0."
         ),
         "cards": cards,
     }

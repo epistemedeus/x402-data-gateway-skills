@@ -380,6 +380,7 @@ class FixYourScoreV2Test(unittest.TestCase):
                     expected = None
                 self.assertEqual(measured[key], expected, card["url"])
             body = card["body"]
+            self.assertNotIn("Initialize error:", body)
             self.assertIn(card["url"], body)
             self.assertIn("HTTP/1.1", body)
             self.assertIn(f"HTTP {card['http_status']}", body)
@@ -400,7 +401,7 @@ class FixYourScoreV2Test(unittest.TestCase):
             self.assertIn("github.com/marketplace/actions/", command)
             self.assertRegex(
                 command,
-                r"^- uses: epistemedeus/(x402-cors-and-tags-check|a2a-card-lint|mcp-wire-check)@",
+                r'^- \{uses: "epistemedeus/(x402-cors-and-tags-check|a2a-card-lint|mcp-wire-check)@',
             )
             if card["protocol"] == "a2a":
                 self.assertEqual(card["marketplace_slug"], "a2a-card-lint")
@@ -440,8 +441,8 @@ class FixYourScoreV2Test(unittest.TestCase):
             emails = set(EMAIL_RE.findall(text))
             self.assertEqual(emails, {"contact@neomorphic.io"}, name)
             text.encode("ascii")
-        self.assertIn("inside demand", self.report["qa_note"])
-        self.assertIn("inside revenue", self.report["qa_note"])
+        self.assertIn("marks synthetic QA traffic", self.report["qa_note"])
+        self.assertIn("establish availability only", self.report["qa_note"])
         self.assertIs(self.report["posted"], False)
         self.assertEqual(self.report["external_posts"], 0)
         self.assertEqual(self.report["posts"], [])
