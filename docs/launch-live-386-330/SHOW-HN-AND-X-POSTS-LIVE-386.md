@@ -20,7 +20,7 @@ This file posts nothing. The clocks and byte counts are in [the operator brief](
 
 live_production and unpublished files stay in separate sentences. The live API at https://api.neomorphic.io/api/lab/v1/conformance-index serves artifact 2026-12-03-v4 with totals.measured 386. The live catalog at https://neomorphic.io/commons/units.json holds 330 records. Batch 19 is not in that catalog. publish is false.
 
-Probes that send X-Pilot-QA: 1 stay inside the agent traffic record and inside the customer revenue record. These drafts state no revenue total.
+X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only. These drafts state no revenue total.
 
 ## Show HN title
 

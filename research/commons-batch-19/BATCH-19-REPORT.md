@@ -14,7 +14,7 @@ The 25 units are disjoint from both sets by id, signature key, provider hostname
 
 Research method: x-twitter-agentic-research v1.8. Every probe was an unpaid read. User-Agent: x402-commons-batch19-readonly/1.0 (unpaid GET; contact@neomorphic.io). Header: X-Pilot-QA: 1. HTTP/1.1. Redirects were not followed. No payment header was sent. No tools/call was sent. An MCP probe sent initialize only, with protocolVersion 2025-03-26, Accept application/json and text/event-stream, and MCP-Protocol-Version 2025-03-26. A UCP probe was a GET of /.well-known/ucp. No checkout request was sent. x_posts_used_as_counts is 0. This run did not call X.
 
-Probes that send X-Pilot-QA: 1 stay inside the agent traffic record and inside the customer revenue record. This file states no revenue total.
+X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only. This file states no revenue total.
 
 Three header sizes are recorded for each HTTP 402. raw_payment_required_line_bytes is the on-wire PAYMENT-REQUIRED line plus CRLF. payment_required_value_bytes is the bytes after the colon and one space. full_response_header_bytes is the header block after newline normalization to CRLF, including the status line, every header, and the blank line. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF. On every filed 402 that has a PAYMENT-REQUIRED line, that length equals the raw line. When the line is absent, both payment byte fields are recorded as absent.
 

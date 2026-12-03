@@ -18,7 +18,7 @@ x_thread_posted: false
 
 This file posts nothing. Every live figure below comes from an unpaid HTTP/1.1 GET in this run. User-Agent: x402-commons-batch19-readonly/1.0 (unpaid GET; contact@neomorphic.io). Header: X-Pilot-QA: 1. Redirects were not followed. No payment header was sent. No tools/call was sent.
 
-Probes that send X-Pilot-QA: 1 stay inside the agent traffic record and inside the customer revenue record. This file states no revenue total.
+X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only. This file states no revenue total.
 
 `live_production` is a response this run fetched from a public host. A file in this repository is not live until that same GET returns it. Batch 19 sets publish to false.
 
