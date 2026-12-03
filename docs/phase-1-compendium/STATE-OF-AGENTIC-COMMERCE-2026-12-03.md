@@ -237,13 +237,11 @@ The protocol document [mpp.dev/protocol/challenges](https://mpp.dev/protocol/cha
 
 ## Commons batches
 
-Live records: 330, as hashed above.
+The dated 330-record observation is pinned by the catalog hash above. The original compendium recorded 25 Batch 17 IDs and zero Batch 18 IDs in that response. The catalog body was unavailable for this correction to repeat the comparison.
 
-`research/commons-batch-17/batch-17-units.json` on `main` holds 25 units. All 25 ids are in the live 330.
+Batch 17 and Batch 18 each have 25 units in the pinned source. Batch 18 carries `publish: false` and projects 355 if its candidates are integrated. PR 79 proposes another 25 Batch 19 candidates. If both batches supply 25 new IDs to the 330-record baseline, the pipeline reaches 380. Full overlap against the 330-record catalog remains UNVERIFIED here.
 
-`research/commons-batch-18/batch-18-units.json` holds 25 units. `publish` is false. 0 of those 25 ids are in the live 330. The file was written when the catalog snapshot was 305 records, and its `pipeline_if_batch_17_published` object says from 330 to 355. Batch 17 is now inside the live 330. Adding the unpublished batch 18 ids to that live catalog is 330 plus 25, which is 355.
-
-The pinned baseline projects 355 if Batch 18 is integrated. PR 79 proposes 25 Batch 19 candidates and a conditional 380 total after both batches. The exact 330-body ID comparison is UNVERIFIED in this correction. PR 78 adds an MIT Action and a skill to the nine Actions and 31 skills at the baseline, giving 10 Actions and 32 skill directories in companion source.
+PR 78 adds an MIT Action and a skill to the nine Actions and 31 skills at the baseline, giving 10 Actions and 32 skill directories in companion source.
 
 ## Experiments this run can cite
 

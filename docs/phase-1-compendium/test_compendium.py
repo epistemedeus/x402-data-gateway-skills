@@ -133,8 +133,8 @@ class CompendiumTest(unittest.TestCase):
             parity["v5_sha256"],
             parity["live_commons_sha256"],
             parity["file_on_main_v4_sha256"],
-            "The pinned baseline projects 355",
-            "a conditional 380 total after both batches",
+            "projects 355 if its candidates are integrated",
+            "the pipeline reaches 380",
             "The measured directory count is 9.",
             "9 of 9",
             "31 skill directories",
@@ -213,6 +213,7 @@ class CompendiumTest(unittest.TestCase):
         self.assertEqual(pipeline["live_records"], 330)
         self.assertEqual(pipeline["batch_17_ids_in_live"], 25)
         self.assertEqual(pipeline["batch_18_ids_in_live"], 0)
+        self.assertIn("Archived catalog body unavailable", pipeline["batch_17_and_18_id_membership_evidence"])
         self.assertEqual(pipeline["pipeline_if_batch_18_published"], 355)
         self.assertEqual(pipeline["conditional_pipeline_if_batch_18_and_19_integrated"], 380)
         self.assertEqual(pipeline["full_330_seed_id_disjointness"], "UNVERIFIED")
