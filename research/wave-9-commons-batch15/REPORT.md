@@ -20,7 +20,7 @@ The public checker in `actions/x402-cors-and-tags-check` reconstructs the line a
 
 Open pull request 36, branch `cursor/move-37-2-wave-b-research-plan34-m37-2-wave-b-20261202t2054z-d789`, held 15 candidate drafts. Its klimalabs row stored `payment_required_line_bytes` 11578 and `header_block_bytes` 11873. The draft text treated 11873 as the high PAYMENT-REQUIRED size.
 
-Those are different fields. 11578 matches this probe's raw klimalabs line with the CRLF removed. The raw line including CRLF is 11580. The value is 11560. The reconstructed line is 11580. The fresh full header file is 11885 bytes. 11873 is the earlier header block with the status line removed, and it is the wrong number to compare with the 8190 byte line limit.
+Those are different fields. 11578 matches this probe's raw klimalabs line with the CRLF removed. The raw line including CRLF is 11580. The value is 11560. The reconstructed line is 11580. The fresh full header file is 11885 bytes. PR 36's 11873 is its stored header-block count. Its producer sums reconstructed field lengths and the terminating blank line, excluding the status line. Compare the payment line itself with the 8190 byte line budget. [PR 36 measurement definition](https://github.com/epistemedeus/x402-data-gateway-skills/blob/207041c2e01ef541774d36fa27a62268d5aa17e2/experiments/move-37-2-wave-b/probe-summary.json)
 
 For 18 of the 19 responses that carried a PAYMENT-REQUIRED header, the stored line equals the fresh line with the CRLF removed. The exception is `https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers`: the stored line is 3146, the fresh line without CRLF is 3222, and the fresh line including CRLF is 3224. That header grew between the two probes. The full comparison is in `measurements.json`.
 
@@ -47,9 +47,9 @@ For 18 of the 19 responses that carried a PAYMENT-REQUIRED header, the stored li
 | `https://mpp.hyreagent.fun/trenches/new-tokens` | 850 | 850 | 852 | 1479 | 1513 |
 | `https://sigcheckbase.pythonanywhere.com/review` | none | none | none | 192 | 228 |
 
-The fresh total header counts differ from the stored header-block counts by more than the status line. Date, request id, and cache headers move between probes. The payment line is the stable comparison, except for the massive tickers route above.
+The fresh total header counts and PR 36's stored counts use different accounting and come from different probes. The dated measurements preserve both. The payment line excluding CRLF matches on 18 of 19 re-probed challenges.
 
-`convert.guru` is the one oversized host whose value stays within 8190 (8584 bytes) while the raw line is over it (8604 bytes). `pool.linkrra.com` is within the line limit at 8160 bytes. Its defect is `resource.url`, which points at `https://synap402.com/api/billing/x402/chat/completions`.
+`convert.guru` exceeds 8190 bytes on both measurements: 8584 bytes for the value and 8604 bytes for the raw line including CRLF. `pool.linkrra.com` is within the line limit at 8160 bytes. Its defect is `resource.url`, which points at `https://synap402.com/api/billing/x402/chat/completions`.
 
 ## Dropped draft
 
@@ -149,7 +149,7 @@ The three download URLs returned HTTP 404 and the body `{"error":"not_found"}`:
 
 ### The schema the CLI reads
 
-`GET https://skills.sh/schemas/skills.sh.schema.json` redirects to `https://www.skills.sh/schemas/skills.sh.schema.json` and returns JSON Schema draft 2020-12, `additionalProperties: false`. A `skills.sh.json` file is valid with `groupings` or with `paths`. `paths` entries must match `^\./[^\\]+$`. `groupings[].skills` is an array of skill names. This repository has no `skills.sh.json`. The eight skills already listed were indexed without that file, so the missing file does not explain the three absent names.
+`GET https://skills.sh/schemas/skills.sh.schema.json` redirects to `https://www.skills.sh/schemas/skills.sh.schema.json` and returns JSON Schema draft 2020-12, `additionalProperties: false`. A `skills.sh.json` file is valid with `groupings` or with `paths`. `paths` entries must match `^\./[^\\]+$`. `groupings[].skills` is an array of skill names. This repository has no `skills.sh.json`. The cached page already linked nine skill slugs for this repository without that file. Local discovery can read the three new skill directories.
 
 Discovery in `src/skills/discovery.ts` requires `SKILL.md` frontmatter with a string `name` and a string `description`, both non-empty after sanitizing. `metadata.internal` set to true, `"true"`, or `"1"` hides a skill unless the installer named it or set `INSTALL_INTERNAL_SKILLS`. The CLI walks `skills/`, `skills/.curated`, `skills/.experimental`, `skills/.system`, and nested skill directories. A root `SKILL.md` shadows the directory scan.
 
@@ -161,19 +161,17 @@ On `origin/main` at `cb1ffc7c3968b52cce15b1a39a944f93e7d6a01a` the three files a
 
 Each has a string `name` equal to its directory, a string `description`, `license: MIT`, and `metadata.author: neomorphic`. `metadata.internal` is absent. There is no root `SKILL.md`. The files already match the discovery schema.
 
-### The event that creates a listing
+### The CLI install event and public search observations
 
-`src/utils/telemetry.ts` defines `track()`. It sends `GET https://www.skills.sh/tele/t` with the CLI version, a CI flag, the detected agent, and the event fields. Telemetry is skipped when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set to anything other than `0` or `false`.
+At CLI commit `e097e34892e30a76539f93a228a84a321321c2f7`, [`src/utils/telemetry.ts`](https://github.com/vercel-labs/skills/blob/e097e34892e30a76539f93a228a84a321321c2f7/src/utils/telemetry.ts) defines `track()`. It sends `GET https://www.skills.sh/tele/t` with the CLI version, a CI flag, the detected agent, and the event fields. Telemetry is skipped when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set to anything other than `0` or `false`.
 
-In `src/commands/add/add.ts`, an install calls `track()` only after the install succeeds, and only when the GitHub repository is confirmed public. The install event fields are `event=install`, `source` (`owner/repo`), `skills` (comma-separated names), `agents`, optional `global=1`, and `skillFiles` (a JSON map of skill name to the repo-relative `SKILL.md` path). The comment on `skillFiles` says that map is what install counts track. `--list` exits before `track()`, so a list command does not send the event. A well-known path that has `options.list` set also returns before install.
+In [`src/commands/add/add.ts`](https://github.com/vercel-labs/skills/blob/e097e34892e30a76539f93a228a84a321321c2f7/src/commands/add/add.ts), the GitHub install path can call `track()` after the install attempt when it confirms the repository is public. The install event fields are `event=install`, `source` (`owner/repo`), `skills` (comma-separated names), `agents`, optional `global=1`, and `skillFiles` (a JSON map of skill name to the repo-relative `SKILL.md` path). The comment on `skillFiles` says that map is what install counts track. `--list` exits before `track()`, so a list command does not send the event. A well-known path that has `options.list` set also returns before install.
 
-Public comments on `vercel-labs/skills` issues 880, 1315, and 2340 describe the same mechanism: the directory follows counted installs, and a public comment on issue 2340 says search membership tracks installs with an observed floor of one. This packet did not execute that server code. The search results above agree with that comment: each listed skill queried here has `installs: 1`, and each missing name has `count: 0`.
+The dated search results show `installs: 1` for each listed skill queried here and `count: 0` for each missing name. Public reports link counted installs and search visibility, including [issue 2340](https://github.com/vercel-labs/skills/issues/2340). The CLI source establishes the event it can send. Search eligibility, deduplication, and index timing are server behavior and remain unverified.
 
-A merge of pull requests 37 and 38 writes the files to `main`. It does not send `GET https://www.skills.sh/tele/t`. That is why the three skills are absent after the merge.
+The GitHub merge did not run the CLI install path. At the recorded post-merge times the search and download APIs still omitted the three new skills.
 
-### Deterministic next steps
+### Distribution follow-up
 
 1. Leave the three files on `main` at `skills/<name>/SKILL.md` with a string `name` and `description`. They are already there. Leave `metadata.internal` unset.
-2. A person, outside CI, with `DISABLE_TELEMETRY` and `DO_NOT_TRACK` unset, runs `npx skills add epistemedeus/x402-data-gateway-skills --skill neomorphic-lab-doctor --skill mcp-wire-check --skill a2a-card-lint --yes`. That is the command that sends the install telemetry. This packet did not run it. `npx skills add ... --list` exits before telemetry and will leave the directory unchanged.
-3. Re-fetch the three search URLs, the three download URLs, and `https://www.skills.sh/epistemedeus/x402-data-gateway-skills`. Expect the search count to stay 0 until an install is counted. The directory HTML can stay on the cached response from before the merge, so the search and download responses are the checks to trust.
-4. File no GitHub issue from this finding. The CLI source already states the trigger.
+2. Track the search and download results separately from the cached directory HTML. Any separately authorized owner install would validate distribution and qualify as owner QA. Record independent customer installs or reuse separately. This packet ran no install and sent no telemetry.
