@@ -182,7 +182,13 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         self.assertNotIn("\u2013", report["scorecard_markdown"])
         self.assertIn("web-extract", report["scorecard_markdown"])
         self.assertIn("contact@neomorphic.io", report["scorecard_markdown"])
-        self.assertNotIn("abuse@", report["scorecard_markdown"])
+        addresses = [
+            token.strip("()[]<>.,")
+            for token in report["scorecard_markdown"].split()
+            if "@" in token
+        ]
+        self.assertTrue(addresses)
+        self.assertTrue(all(token == "contact@neomorphic.io" for token in addresses))
         github_calls = [call for call in fetch.calls if "api.github.com" in call["url"]]
         self.assertNotIn("Authorization", github_calls[0]["headers"])
         skill_calls = [call for call in fetch.calls if "skills.sh" in call["url"]]
