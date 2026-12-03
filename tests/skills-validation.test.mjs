@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const root=new URL('../',import.meta.url);
 test('all installed skill files retain discoverable names and descriptions',()=>{
- const names=fs.readdirSync(new URL('skills/',root));assert.equal(names.length,29);
+ const names=fs.readdirSync(new URL('skills/',root));assert.equal(names.length,30);
  assert.ok(names.includes('samedaydesk-task-result'));
  assert.ok(names.includes('ein-llc-activation-continuation'));
  assert.ok(names.includes('lockfile-defect-report'));

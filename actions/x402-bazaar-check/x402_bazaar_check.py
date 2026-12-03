@@ -239,7 +239,12 @@ def display_url(url):
         netloc = f"{host}:{port}"
     else:
         netloc = host
-    return urllib.parse.urlunsplit((parsed.scheme, netloc, parsed.path, parsed.query, ""))
+    query = parsed.query
+    if parsed.username is not None or any(
+        key.lower() in CREDENTIAL_QUERY_KEYS for key, _ in urllib.parse.parse_qsl(query, keep_blank_values=True)
+    ):
+        query = ""
+    return urllib.parse.urlunsplit((parsed.scheme, netloc, parsed.path, query, ""))
 
 
 def resolve_pointer(document, pointer):
@@ -478,7 +483,7 @@ def lint_input(payload):
             messages.append(f"input.method is {method} and the object also has a body field")
         if method in BODY_METHODS:
             body_type = payload.get("bodyType")
-            if body_type not in BODY_TYPES or "body" not in payload:
+            if not isinstance(body_type, str) or body_type not in BODY_TYPES or "body" not in payload:
                 messages.append("body methods require bodyType json, form-data, or text, and body")
         if "queryParams" in payload and not isinstance(payload.get("queryParams"), dict):
             messages.append("input.queryParams must be an object when it is present")
@@ -499,7 +504,7 @@ def lint_input(payload):
         elif "type" in schema and schema.get("type") != "object":
             messages.append("MCP inputSchema.type must be object when it is present")
         transport = payload.get("transport")
-        if transport is not None and transport not in MCP_TRANSPORTS:
+        if transport is not None and (not isinstance(transport, str) or transport not in MCP_TRANSPORTS):
             messages.append("MCP input.transport must be streamable-http or sse when it is present")
         if "description" in payload and not isinstance(payload.get("description"), str):
             messages.append("MCP input.description must be a string when it is present")
@@ -516,7 +521,11 @@ def safe_url(value):
         parsed = checked_parts(value)
     except UsageError:
         return False
-    return parsed.scheme in {"https", "http"} and bool(parsed.hostname) and parsed.username is None and not parsed.fragment
+    return (parsed.scheme in {"https", "http"} and bool(parsed.hostname) and parsed.username is None
+            and not parsed.fragment and not any(
+                key.lower() in CREDENTIAL_QUERY_KEYS
+                for key, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            ))
 
 
 def same_url(left, right):
@@ -791,7 +800,7 @@ def document_summary(document):
         summary["routeTemplatePresent"] = "routeTemplate" in bazaar
         info = bazaar.get("info") if isinstance(bazaar.get("info"), dict) else {}
         payload = info.get("input") if isinstance(info.get("input"), dict) else {}
-        if payload.get("type") in {"http", "mcp"}:
+        if payload.get("type") in ("http", "mcp"):
             summary["inputType"] = payload.get("type")
         if isinstance(payload.get("method"), str):
             summary["inputMethod"] = payload.get("method")
@@ -839,7 +848,7 @@ def minimal_input(payload):
             "inputSchema": {"type": "object", "properties": {}},
         }
     method = "GET"
-    if isinstance(payload, dict) and payload.get("method") in HTTP_METHODS:
+    if isinstance(payload, dict) and isinstance(payload.get("method"), str) and payload["method"] in HTTP_METHODS:
         method = payload["method"]
     if method in BODY_METHODS:
         return {"type": "http", "method": method, "bodyType": "json", "body": {}}
@@ -1352,7 +1361,7 @@ def check_one(url, timeout, allow_loopback):
         findings = [finding("error", "probe_refused", refusal, [V2_SPEC])]
         snippet = build_fix_snippet({}, url)
         return {
-            "url": url if isinstance(url, str) else "",
+            "url": display_url(url) if isinstance(url, str) else "",
             "ok": False,
             "challengeReady": False,
             "probes": probes,
