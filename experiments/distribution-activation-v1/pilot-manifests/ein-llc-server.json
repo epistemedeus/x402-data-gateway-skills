@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ein.llc/agent",
+  "title": "EIN.LLC",
+  "description": "EIN.LLC public skill document and A2A agent card.",
+  "version": "2026-11-23",
+  "websiteUrl": "https://ein.llc/skill.md",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ein.llc/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "distribution-activation-v1",
+      "contact": "contact@neomorphic.io",
+      "submitted": false,
+      "network_write": false,
+      "checkedAt": "2026-12-03T02:42:16Z",
+      "links": {
+        "skillMd": "https://ein.llc/skill.md",
+        "agentCard": "https://ein.llc/.well-known/agent-card.json"
+      },
+      "note": "websiteUrl is the verified skill document. links.agentCard is the verified agent card. Unpaid GET and HEAD of the remote returned 405 with Allow POST. The skill document names that same URL. No replacement URL was used. Registry search for ein.llc returned count 0. This name is a local draft, not a published registry row. This file was not submitted.",
+      "verified": [
+        {
+          "url": "https://ein.llc/skill.md",
+          "role": "websiteUrl",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "text/markdown"
+        },
+        {
+          "url": "https://ein.llc/.well-known/agent-card.json",
+          "role": "agentCard",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://ein.llc/mcp",
+          "role": "remote",
+          "getStatus": 405,
+          "headStatus": 405,
+          "contentType": "application/json",
+          "allow": "POST"
+        }
+      ]
+    }
+  }
+}
