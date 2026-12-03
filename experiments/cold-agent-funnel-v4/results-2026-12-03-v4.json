@@ -17,13 +17,13 @@
     },
     "conformance_twin": {
       "api_body_bytes": 24639,
-      "api_fetched_at": "2026-12-03T08:16:58Z",
+      "api_fetched_at": "2026-12-03T08:20:01Z",
       "api_sha256": "6cf9dfb9b852dd7c8dfe2aed3fb9102a0592926a294fded2fcc801da43274570",
       "api_status": 200,
       "api_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
       "same_status": true,
       "static_body_bytes": 20870,
-      "static_fetched_at": "2026-12-03T08:16:58Z",
+      "static_fetched_at": "2026-12-03T08:20:01Z",
       "static_sha256": "363fdc5319770205e19af70c8a893cd9782a8f5054449710c654043c12346ad5",
       "static_status": 200,
       "static_url": "https://neomorphic.io/lab/conformance-index/",
@@ -38,7 +38,7 @@
         "tools"
       ],
       "content_type": "application/json",
-      "fetched_at": "2026-12-03T08:17:09Z",
+      "fetched_at": "2026-12-03T08:20:12Z",
       "jsonrpc_ok": true,
       "notifications_initialized_sent": false,
       "ok": true,
@@ -71,7 +71,7 @@
       "body_bytes": 697,
       "expected_status": 405,
       "expected_status_met": true,
-      "fetched_at": "2026-12-03T08:17:09Z",
+      "fetched_at": "2026-12-03T08:20:12Z",
       "sha256": "a8fe9e243be08ab530902a1792bc97a2150e75092dcf3cea3cb950de79ab547d",
       "status": 405,
       "url": "https://ein.llc/mcp"
@@ -80,7 +80,7 @@
     "receipt_verifier_api": {
       "body_bytes": 2805,
       "exact_status": 200,
-      "fetched_at": "2026-12-03T08:17:07Z",
+      "fetched_at": "2026-12-03T08:20:10Z",
       "final_status": 200,
       "final_url": "https://api.neomorphic.io/api/lab/v1/receipt-verifier",
       "redirected": false,
@@ -90,7 +90,7 @@
     "receipt_verify": {
       "body_bytes": 2805,
       "exact_status": 200,
-      "fetched_at": "2026-12-03T08:17:07Z",
+      "fetched_at": "2026-12-03T08:20:10Z",
       "final_status": 200,
       "final_url": "https://api.neomorphic.io/api/lab/v1/receipt/verify",
       "redirected": false,
@@ -106,7 +106,7 @@
       {
         "at_or_under_100000": true,
         "body_bytes": 96073,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:00Z",
         "protocol": "x402",
         "records": 83,
         "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
@@ -118,7 +118,7 @@
       {
         "at_or_under_100000": true,
         "body_bytes": 78126,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "protocol": "mcp",
         "records": 56,
         "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
@@ -130,7 +130,7 @@
       {
         "at_or_under_100000": true,
         "body_bytes": 62838,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "protocol": "a2a",
         "records": 46,
         "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
@@ -142,7 +142,7 @@
       {
         "at_or_under_100000": true,
         "body_bytes": 34493,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "protocol": "storefront",
         "records": 24,
         "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -152,16 +152,17 @@
         "valid_json_shard": true
       }
     ],
+    "skill_list_commit": "80b8821a9790ac630290249a012b4d0b8bc28296",
     "skill_list_source": "origin/main",
     "skills": {
-      "directories": 30,
+      "directories": 31,
       "download_200": 8,
-      "download_not_200": 22,
-      "exact_name": 30
+      "download_not_200": 23,
+      "exact_name": 31
     },
     "telemetry_counts": {
-      "after": 102,
-      "before": 100
+      "after": 114,
+      "before": 112
     },
     "telemetry_field_hits": {
       "continuousHistory": [
@@ -190,7 +191,7 @@
       "count_source": "data",
       "data_length": 305,
       "exact_status": 200,
-      "fetched_at": "2026-12-03T08:16:57Z",
+      "fetched_at": "2026-12-03T08:20:00Z",
       "final_status": 200,
       "measured_records": 305,
       "sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
@@ -201,8 +202,8 @@
   "claimed_unit_records": 305,
   "contact": "contact@neomorphic.io",
   "demand_counted": false,
-  "fetched_at": "2026-12-03T08:16:55Z",
-  "finished_at": "2026-12-03T08:17:25Z",
+  "fetched_at": "2026-12-03T08:19:58Z",
+  "finished_at": "2026-12-03T08:20:29Z",
   "historical_present": {
     "v1": true,
     "v2": true,
@@ -262,19 +263,19 @@
           "url": "https://neomorphic.io/commons/units.json"
         }
       ],
-      "fetched_bytes": 1631460,
+      "fetched_bytes": 1631518,
       "first_value": "verified doctor shim SHA-256",
       "friction_score": 8,
       "friction_uncapped": 8,
       "goal": "Read the doctor and the shim, count units.json, measure the four compact shards, and split the conformance index from its House API twin.",
-      "header_bytes": 13708,
+      "header_bytes": 13766,
       "hops": [
         {
           "body_bytes": 16958,
           "content_type": "text/html",
-          "elapsed_ms": 108,
-          "fetched_at": "2026-12-03T08:16:56Z",
-          "header_block_bytes": 1342,
+          "elapsed_ms": 111,
+          "fetched_at": "2026-12-03T08:19:59Z",
+          "header_block_bytes": 1341,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/doctor/",
           "sha256": "7d8177fd9c40e175ef891740ec5f387168549f7914a5b8d63f3adbaa5dd9a195",
@@ -286,8 +287,8 @@
         {
           "body_bytes": 1937,
           "content_type": "text/markdown",
-          "elapsed_ms": 89,
-          "fetched_at": "2026-12-03T08:16:56Z",
+          "elapsed_ms": 73,
+          "fetched_at": "2026-12-03T08:19:59Z",
           "header_block_bytes": 1316,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/doctor/index.md",
@@ -300,8 +301,8 @@
         {
           "body_bytes": 42859,
           "content_type": "text/plain",
-          "elapsed_ms": 127,
-          "fetched_at": "2026-12-03T08:16:56Z",
+          "elapsed_ms": 123,
+          "fetched_at": "2026-12-03T08:19:59Z",
           "header_block_bytes": 1239,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/shims/x402-doctor.py",
@@ -314,9 +315,9 @@
         {
           "body_bytes": 139282,
           "content_type": "application/json",
-          "elapsed_ms": 490,
-          "fetched_at": "2026-12-03T08:16:57Z",
-          "header_block_bytes": 681,
+          "elapsed_ms": 524,
+          "fetched_at": "2026-12-03T08:20:00Z",
+          "header_block_bytes": 680,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/v1/knowledge",
           "sha256": "4c6f560dab1fc8b894431e02804d485ce02781f8e192a3296352dce7df4f659c",
@@ -328,9 +329,9 @@
         {
           "body_bytes": 1096777,
           "content_type": "application/json",
-          "elapsed_ms": 240,
-          "fetched_at": "2026-12-03T08:16:57Z",
-          "header_block_bytes": 1316,
+          "elapsed_ms": 257,
+          "fetched_at": "2026-12-03T08:20:00Z",
+          "header_block_bytes": 1315,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units.json",
           "sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
@@ -342,9 +343,9 @@
         {
           "body_bytes": 96073,
           "content_type": "application/json",
-          "elapsed_ms": 131,
-          "fetched_at": "2026-12-03T08:16:57Z",
-          "header_block_bytes": 1293,
+          "elapsed_ms": 126,
+          "fetched_at": "2026-12-03T08:20:00Z",
+          "header_block_bytes": 1315,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-x402.json",
           "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
@@ -356,8 +357,8 @@
         {
           "body_bytes": 78126,
           "content_type": "application/json",
-          "elapsed_ms": 120,
-          "fetched_at": "2026-12-03T08:16:57Z",
+          "elapsed_ms": 153,
+          "fetched_at": "2026-12-03T08:20:01Z",
           "header_block_bytes": 1315,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-mcp.json",
@@ -370,9 +371,9 @@
         {
           "body_bytes": 62838,
           "content_type": "application/json",
-          "elapsed_ms": 137,
-          "fetched_at": "2026-12-03T08:16:58Z",
-          "header_block_bytes": 1293,
+          "elapsed_ms": 125,
+          "fetched_at": "2026-12-03T08:20:01Z",
+          "header_block_bytes": 1314,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-a2a.json",
           "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
@@ -384,9 +385,9 @@
         {
           "body_bytes": 34493,
           "content_type": "application/json",
-          "elapsed_ms": 109,
-          "fetched_at": "2026-12-03T08:16:58Z",
-          "header_block_bytes": 1294,
+          "elapsed_ms": 112,
+          "fetched_at": "2026-12-03T08:20:01Z",
+          "header_block_bytes": 1313,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-storefront.json",
           "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -399,7 +400,7 @@
           "body_bytes": 20870,
           "content_type": "text/html",
           "elapsed_ms": 111,
-          "fetched_at": "2026-12-03T08:16:58Z",
+          "fetched_at": "2026-12-03T08:20:01Z",
           "header_block_bytes": 1340,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/conformance-index/",
@@ -412,9 +413,9 @@
         {
           "body_bytes": 24639,
           "content_type": "application/json",
-          "elapsed_ms": 121,
-          "fetched_at": "2026-12-03T08:16:58Z",
-          "header_block_bytes": 474,
+          "elapsed_ms": 109,
+          "fetched_at": "2026-12-03T08:20:01Z",
+          "header_block_bytes": 473,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
           "sha256": "6cf9dfb9b852dd7c8dfe2aed3fb9102a0592926a294fded2fcc801da43274570",
@@ -426,8 +427,8 @@
         {
           "body_bytes": 2900,
           "content_type": "text/markdown",
-          "elapsed_ms": 281,
-          "fetched_at": "2026-12-03T08:16:59Z",
+          "elapsed_ms": 377,
+          "fetched_at": "2026-12-03T08:20:02Z",
           "header_block_bytes": 805,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/start.md",
@@ -442,13 +443,13 @@
       "notes": {
         "conformance_twin": {
           "api_body_bytes": 24639,
-          "api_fetched_at": "2026-12-03T08:16:58Z",
+          "api_fetched_at": "2026-12-03T08:20:01Z",
           "api_sha256": "6cf9dfb9b852dd7c8dfe2aed3fb9102a0592926a294fded2fcc801da43274570",
           "api_status": 200,
           "api_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
           "same_status": true,
           "static_body_bytes": 20870,
-          "static_fetched_at": "2026-12-03T08:16:58Z",
+          "static_fetched_at": "2026-12-03T08:20:01Z",
           "static_sha256": "363fdc5319770205e19af70c8a893cd9782a8f5054449710c654043c12346ad5",
           "static_status": 200,
           "static_url": "https://neomorphic.io/lab/conformance-index/",
@@ -465,7 +466,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 96073,
-            "fetched_at": "2026-12-03T08:16:57Z",
+            "fetched_at": "2026-12-03T08:20:00Z",
             "protocol": "x402",
             "records": 83,
             "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
@@ -477,7 +478,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 78126,
-            "fetched_at": "2026-12-03T08:16:57Z",
+            "fetched_at": "2026-12-03T08:20:01Z",
             "protocol": "mcp",
             "records": 56,
             "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
@@ -489,7 +490,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 62838,
-            "fetched_at": "2026-12-03T08:16:58Z",
+            "fetched_at": "2026-12-03T08:20:01Z",
             "protocol": "a2a",
             "records": 46,
             "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
@@ -501,7 +502,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 34493,
-            "fetched_at": "2026-12-03T08:16:58Z",
+            "fetched_at": "2026-12-03T08:20:01Z",
             "protocol": "storefront",
             "records": 24,
             "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -519,7 +520,7 @@
           "count_source": "data",
           "data_length": 305,
           "exact_status": 200,
-          "fetched_at": "2026-12-03T08:16:57Z",
+          "fetched_at": "2026-12-03T08:20:00Z",
           "final_status": 200,
           "measured_records": 305,
           "sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
@@ -541,7 +542,7 @@
         "follow escalation start.md"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 686,
+      "time_to_first_value_ms": 669,
       "title": "x402 API seller, 8190 byte and CORS",
       "token_estimate_body_div4": 404438,
       "under_15_target": true
@@ -558,19 +559,19 @@
           "url": "https://api.neomorphic.io/api/v1/knowledge"
         }
       ],
-      "fetched_bytes": 257381,
+      "fetched_bytes": 257375,
       "first_value": "compact shard https://neomorphic.io/commons/units-mcp.json is under 100000 bytes",
       "friction_score": 4,
       "friction_uncapped": 4,
       "goal": "Read the mcp-wire-check docs, the compact MCP shard, and knowledge page 1.",
-      "header_bytes": 20415,
+      "header_bytes": 20409,
       "hops": [
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 161,
-          "fetched_at": "2026-12-03T08:16:59Z",
-          "header_block_bytes": 4956,
+          "elapsed_ms": 163,
+          "fetched_at": "2026-12-03T08:20:02Z",
+          "header_block_bytes": 4954,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/README.md",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/README.md",
@@ -583,9 +584,9 @@
         {
           "body_bytes": 11280,
           "content_type": "text/plain",
-          "elapsed_ms": 18,
-          "fetched_at": "2026-12-03T08:16:59Z",
-          "header_block_bytes": 914,
+          "elapsed_ms": 72,
+          "fetched_at": "2026-12-03T08:20:02Z",
+          "header_block_bytes": 913,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/README.md",
           "sha256": "fde6b30ee190cc396707f05e514dab0861465cb5eb4bfdc9622c847c6108cf80",
@@ -597,8 +598,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 166,
-          "fetched_at": "2026-12-03T08:17:00Z",
+          "elapsed_ms": 157,
+          "fetched_at": "2026-12-03T08:20:03Z",
           "header_block_bytes": 4977,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/mcp-wire-check/README.md",
@@ -612,9 +613,9 @@
         {
           "body_bytes": 4229,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:00Z",
-          "header_block_bytes": 913,
+          "elapsed_ms": 71,
+          "fetched_at": "2026-12-03T08:20:03Z",
+          "header_block_bytes": 912,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-wire-check/README.md",
           "sha256": "d5dc62cd5fe829340172799b675a892eda90e39d7e4b20936a321af16639cf59",
@@ -626,8 +627,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 148,
-          "fetched_at": "2026-12-03T08:17:00Z",
+          "elapsed_ms": 160,
+          "fetched_at": "2026-12-03T08:20:03Z",
           "header_block_bytes": 4975,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/mcp-wire-check/SKILL.md",
@@ -641,9 +642,9 @@
         {
           "body_bytes": 3461,
           "content_type": "text/plain",
-          "elapsed_ms": 14,
-          "fetched_at": "2026-12-03T08:17:00Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 70,
+          "fetched_at": "2026-12-03T08:20:03Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-wire-check/SKILL.md",
           "sha256": "1e0c10964618b98c35974817203f4487fa27ee9424c362d4dbb449a5dafc7000",
@@ -655,8 +656,8 @@
         {
           "body_bytes": 78126,
           "content_type": "application/json",
-          "elapsed_ms": 131,
-          "fetched_at": "2026-12-03T08:17:00Z",
+          "elapsed_ms": 140,
+          "fetched_at": "2026-12-03T08:20:04Z",
           "header_block_bytes": 1294,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-mcp.json",
@@ -669,9 +670,9 @@
         {
           "body_bytes": 588,
           "content_type": "application/json",
-          "elapsed_ms": 287,
-          "fetched_at": "2026-12-03T08:17:01Z",
-          "header_block_bytes": 793,
+          "elapsed_ms": 116,
+          "fetched_at": "2026-12-03T08:20:04Z",
+          "header_block_bytes": 792,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
           "sha256": "003dd67df459d7a681fc8dd8735c6034e63e0620261ea273235bde96c8d59f90",
@@ -683,8 +684,8 @@
         {
           "body_bytes": 139282,
           "content_type": "application/json",
-          "elapsed_ms": 310,
-          "fetched_at": "2026-12-03T08:17:01Z",
+          "elapsed_ms": 297,
+          "fetched_at": "2026-12-03T08:20:04Z",
           "header_block_bytes": 681,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/v1/knowledge",
@@ -710,7 +711,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 78126,
-            "fetched_at": "2026-12-03T08:17:00Z",
+            "fetched_at": "2026-12-03T08:20:04Z",
             "protocol": "mcp",
             "records": 56,
             "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
@@ -733,7 +734,7 @@
         "knowledge page 1"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 1498,
+      "time_to_first_value_ms": 1680,
       "title": "MCP server builder",
       "token_estimate_body_div4": 59242,
       "under_15_target": true
@@ -742,18 +743,18 @@
       "aborted": false,
       "body_bytes": 108617,
       "defects": [],
-      "fetched_bytes": 115056,
+      "fetched_bytes": 115037,
       "first_value": "lab text names a2a-card-lint",
       "friction_score": 0,
       "friction_uncapped": 0,
       "goal": "Look for a2a-card-lint on the lab index, then read the A2A shard, the agent cards, and ein.llc mcp.json.",
-      "header_bytes": 6439,
+      "header_bytes": 6420,
       "hops": [
         {
           "body_bytes": 22401,
           "content_type": "text/html",
-          "elapsed_ms": 112,
-          "fetched_at": "2026-12-03T08:17:01Z",
+          "elapsed_ms": 95,
+          "fetched_at": "2026-12-03T08:20:05Z",
           "header_block_bytes": 1342,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/",
@@ -766,8 +767,8 @@
         {
           "body_bytes": 12138,
           "content_type": "text/markdown",
-          "elapsed_ms": 92,
-          "fetched_at": "2026-12-03T08:17:02Z",
+          "elapsed_ms": 86,
+          "fetched_at": "2026-12-03T08:20:05Z",
           "header_block_bytes": 1311,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/index.md",
@@ -780,9 +781,9 @@
         {
           "body_bytes": 62838,
           "content_type": "application/json",
-          "elapsed_ms": 123,
-          "fetched_at": "2026-12-03T08:17:02Z",
-          "header_block_bytes": 1314,
+          "elapsed_ms": 118,
+          "fetched_at": "2026-12-03T08:20:05Z",
+          "header_block_bytes": 1294,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-a2a.json",
           "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
@@ -794,8 +795,8 @@
         {
           "body_bytes": 4558,
           "content_type": "application/json",
-          "elapsed_ms": 94,
-          "fetched_at": "2026-12-03T08:17:02Z",
+          "elapsed_ms": 97,
+          "fetched_at": "2026-12-03T08:20:05Z",
           "header_block_bytes": 896,
           "method": "GET",
           "requested_url": "https://ein.llc/.well-known/agent-card.json",
@@ -808,9 +809,9 @@
         {
           "body_bytes": 5713,
           "content_type": "application/json",
-          "elapsed_ms": 292,
-          "fetched_at": "2026-12-03T08:17:03Z",
-          "header_block_bytes": 681,
+          "elapsed_ms": 286,
+          "fetched_at": "2026-12-03T08:20:06Z",
+          "header_block_bytes": 682,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/.well-known/agent-card.json",
           "sha256": "f81fa3aea27603f963f0b4321818e1aae7439cd86819b0d56d42e2b2ae19932e",
@@ -822,8 +823,8 @@
         {
           "body_bytes": 969,
           "content_type": "application/json",
-          "elapsed_ms": 89,
-          "fetched_at": "2026-12-03T08:17:03Z",
+          "elapsed_ms": 91,
+          "fetched_at": "2026-12-03T08:20:06Z",
           "header_block_bytes": 895,
           "method": "GET",
           "requested_url": "https://ein.llc/.well-known/mcp.json",
@@ -861,7 +862,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 62838,
-            "fetched_at": "2026-12-03T08:17:02Z",
+            "fetched_at": "2026-12-03T08:20:05Z",
             "protocol": "a2a",
             "records": 46,
             "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
@@ -881,7 +882,7 @@
         "fetch ein.llc mcp.json"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 445,
+      "time_to_first_value_ms": 421,
       "title": "A2A agent developer",
       "token_estimate_body_div4": 27155,
       "under_15_target": true
@@ -898,19 +899,19 @@
           "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md"
         }
       ],
-      "fetched_bytes": 127075,
+      "fetched_bytes": 127047,
       "first_value": "lab page https://neomorphic.io/lab/ucp-discovery/ returned 200",
       "friction_score": 8,
       "friction_uncapped": 8,
       "goal": "Read the lab builder pages, the compact storefront shard, and the storefront templates.",
-      "header_bytes": 21023,
+      "header_bytes": 20995,
       "hops": [
         {
           "body_bytes": 16747,
           "content_type": "text/html",
-          "elapsed_ms": 101,
-          "fetched_at": "2026-12-03T08:17:03Z",
-          "header_block_bytes": 1342,
+          "elapsed_ms": 104,
+          "fetched_at": "2026-12-03T08:20:06Z",
+          "header_block_bytes": 1341,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/ucp-discovery/",
           "sha256": "92e165129d523e08a41e7d89ddb073bb9b2e52cb62a9481ec149f59a1bda9e06",
@@ -922,9 +923,9 @@
         {
           "body_bytes": 16120,
           "content_type": "text/html",
-          "elapsed_ms": 105,
-          "fetched_at": "2026-12-03T08:17:03Z",
-          "header_block_bytes": 1342,
+          "elapsed_ms": 107,
+          "fetched_at": "2026-12-03T08:20:06Z",
+          "header_block_bytes": 1341,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/webmcp-tools/",
           "sha256": "2f427ab842fa3d79a61d1efc06fa583ca571260ea5a71c707835e976bcc8a3de",
@@ -936,9 +937,9 @@
         {
           "body_bytes": 17700,
           "content_type": "text/html",
-          "elapsed_ms": 106,
-          "fetched_at": "2026-12-03T08:17:03Z",
-          "header_block_bytes": 1341,
+          "elapsed_ms": 105,
+          "fetched_at": "2026-12-03T08:20:06Z",
+          "header_block_bytes": 1342,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/agent-hook-packs/",
           "sha256": "0f022e104a2a19a51405eaba029dff707993396e5ef3d839243090bdf4a97a42",
@@ -951,7 +952,7 @@
           "body_bytes": 15632,
           "content_type": "text/html",
           "elapsed_ms": 106,
-          "fetched_at": "2026-12-03T08:17:04Z",
+          "fetched_at": "2026-12-03T08:20:07Z",
           "header_block_bytes": 1342,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/402-spend-signal/",
@@ -964,9 +965,9 @@
         {
           "body_bytes": 34493,
           "content_type": "application/json",
-          "elapsed_ms": 117,
-          "fetched_at": "2026-12-03T08:17:04Z",
-          "header_block_bytes": 1314,
+          "elapsed_ms": 108,
+          "fetched_at": "2026-12-03T08:20:07Z",
+          "header_block_bytes": 1290,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-storefront.json",
           "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -979,7 +980,7 @@
           "body_bytes": 778,
           "content_type": "text/markdown",
           "elapsed_ms": 82,
-          "fetched_at": "2026-12-03T08:17:04Z",
+          "fetched_at": "2026-12-03T08:20:07Z",
           "header_block_bytes": 1278,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/AUTH.md",
@@ -992,9 +993,9 @@
         {
           "body_bytes": 762,
           "content_type": "text/markdown",
-          "elapsed_ms": 89,
-          "fetched_at": "2026-12-03T08:17:04Z",
-          "header_block_bytes": 1278,
+          "elapsed_ms": 78,
+          "fetched_at": "2026-12-03T08:20:07Z",
+          "header_block_bytes": 1277,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/BILLING.md",
           "sha256": "9bc26d12b73f38dcb70db839890ef1e4a3f364ab4d55f719c21c0dab93d22183",
@@ -1006,9 +1007,9 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 146,
-          "fetched_at": "2026-12-03T08:17:05Z",
-          "header_block_bytes": 4979,
+          "elapsed_ms": 169,
+          "fetched_at": "2026-12-03T08:20:08Z",
+          "header_block_bytes": 4977,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/AUTH.md",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md",
@@ -1021,9 +1022,9 @@
         {
           "body_bytes": 1772,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:05Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 78,
+          "fetched_at": "2026-12-03T08:20:08Z",
+          "header_block_bytes": 913,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md",
           "sha256": "4d96a7b83d6707a389e599d0bd39e353a4644b40221326935be7a4acc2a9bc30",
@@ -1035,8 +1036,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 171,
-          "fetched_at": "2026-12-03T08:17:05Z",
+          "elapsed_ms": 204,
+          "fetched_at": "2026-12-03T08:20:08Z",
           "header_block_bytes": 4982,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/BILLING.md",
@@ -1050,9 +1051,9 @@
         {
           "body_bytes": 2048,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:05Z",
-          "header_block_bytes": 913,
+          "elapsed_ms": 71,
+          "fetched_at": "2026-12-03T08:20:08Z",
+          "header_block_bytes": 912,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
           "sha256": "3db92cb6315ac2199cb437ed588adfd95bfc617ccca74ad2da4be5899161f496",
@@ -1068,7 +1069,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 34493,
-            "fetched_at": "2026-12-03T08:17:04Z",
+            "fetched_at": "2026-12-03T08:20:07Z",
             "protocol": "storefront",
             "records": 24,
             "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -1093,7 +1094,7 @@
         "fetch BILLING.md template redirect"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 221,
+      "time_to_first_value_ms": 224,
       "title": "Agentic storefront, WebMCP, and UCP builder",
       "token_estimate_body_div4": 26513,
       "under_15_target": true
@@ -1102,18 +1103,18 @@
       "aborted": false,
       "body_bytes": 204946,
       "defects": [],
-      "fetched_bytes": 223624,
+      "fetched_bytes": 223667,
       "first_value": "start.md returned 200",
       "friction_score": 0,
       "friction_uncapped": 0,
       "goal": "Read start.md, follow only the published seller-integrity-audit exampleUrl, and GET receipt/verify without copying another status onto it.",
-      "header_bytes": 18678,
+      "header_bytes": 18721,
       "hops": [
         {
           "body_bytes": 2900,
           "content_type": "text/markdown",
-          "elapsed_ms": 282,
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "elapsed_ms": 279,
+          "fetched_at": "2026-12-03T08:20:09Z",
           "header_block_bytes": 806,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/start.md",
@@ -1127,11 +1128,11 @@
           "body_bytes": 62866,
           "content_type": "application/json",
           "elapsed_ms": 114,
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "fetched_at": "2026-12-03T08:20:09Z",
           "header_block_bytes": 919,
           "method": "GET",
           "requested_url": "https://agents.samedaydesk.com/.well-known/x402",
-          "sha256": "88b2a12a748da0970d4307e742dbe435c4368ab0cc64c21c7874ad9e07fc3101",
+          "sha256": "960b8b6146864cbde939303fa5792eec44185e1c3b5087877044a762d36ba108",
           "status": 200,
           "step": "read x402 catalog",
           "truncated": false,
@@ -1140,12 +1141,12 @@
         {
           "body_bytes": 12704,
           "content_type": "application/json",
-          "elapsed_ms": 81,
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "elapsed_ms": 82,
+          "fetched_at": "2026-12-03T08:20:09Z",
           "header_block_bytes": 6416,
           "method": "GET",
           "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
-          "sha256": "38012c3e70e7d5d98d053bce9a5b1e666ed6e5afee94e8a149d8070b4d413147",
+          "sha256": "9898ae2c3e2e3e84bdeb19c684614c87c572729ff88512dac7fd7aae9dda90c5",
           "status": 402,
           "step": "unpaid seller-integrity-audit GET",
           "truncated": false,
@@ -1154,8 +1155,8 @@
         {
           "body_bytes": 0,
           "content_type": null,
-          "elapsed_ms": 74,
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "elapsed_ms": 72,
+          "fetched_at": "2026-12-03T08:20:09Z",
           "header_block_bytes": 642,
           "method": "OPTIONS",
           "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
@@ -1168,8 +1169,8 @@
         {
           "body_bytes": 0,
           "content_type": "application/json",
-          "elapsed_ms": 76,
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "elapsed_ms": 70,
+          "fetched_at": "2026-12-03T08:20:10Z",
           "header_block_bytes": 6291,
           "method": "HEAD",
           "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
@@ -1182,9 +1183,9 @@
         {
           "body_bytes": 96073,
           "content_type": "application/json",
-          "elapsed_ms": 149,
-          "fetched_at": "2026-12-03T08:17:07Z",
-          "header_block_bytes": 1293,
+          "elapsed_ms": 126,
+          "fetched_at": "2026-12-03T08:20:10Z",
+          "header_block_bytes": 1315,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-x402.json",
           "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
@@ -1196,8 +1197,8 @@
         {
           "body_bytes": 24793,
           "content_type": "text/html",
-          "elapsed_ms": 105,
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "elapsed_ms": 109,
+          "fetched_at": "2026-12-03T08:20:10Z",
           "header_block_bytes": 1342,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/receipt-verifier/",
@@ -1210,8 +1211,8 @@
         {
           "body_bytes": 2805,
           "content_type": "application/json",
-          "elapsed_ms": 81,
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "elapsed_ms": 84,
+          "fetched_at": "2026-12-03T08:20:10Z",
           "header_block_bytes": 495,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/receipt/verify",
@@ -1224,9 +1225,9 @@
         {
           "body_bytes": 2805,
           "content_type": "application/json",
-          "elapsed_ms": 83,
-          "fetched_at": "2026-12-03T08:17:07Z",
-          "header_block_bytes": 474,
+          "elapsed_ms": 87,
+          "fetched_at": "2026-12-03T08:20:10Z",
+          "header_block_bytes": 495,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/receipt-verifier",
           "sha256": "4372c849b3815b691047fbde6085cf16931ae8ae2f4e6958787e422796d88beb",
@@ -1268,7 +1269,7 @@
         "receipt_verifier_api": {
           "body_bytes": 2805,
           "exact_status": 200,
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "fetched_at": "2026-12-03T08:20:10Z",
           "final_status": 200,
           "final_url": "https://api.neomorphic.io/api/lab/v1/receipt-verifier",
           "redirected": false,
@@ -1278,7 +1279,7 @@
         "receipt_verify": {
           "body_bytes": 2805,
           "exact_status": 200,
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "fetched_at": "2026-12-03T08:20:10Z",
           "final_status": 200,
           "final_url": "https://api.neomorphic.io/api/lab/v1/receipt/verify",
           "redirected": false,
@@ -1289,7 +1290,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 96073,
-            "fetched_at": "2026-12-03T08:17:07Z",
+            "fetched_at": "2026-12-03T08:20:10Z",
             "protocol": "x402",
             "records": 83,
             "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
@@ -1312,7 +1313,7 @@
         "fetch house API receipt verifier"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 402,
+      "time_to_first_value_ms": 399,
       "title": "Autonomous buyer, paid seller audit",
       "token_estimate_body_div4": 51237,
       "under_15_target": true
@@ -1321,18 +1322,18 @@
       "aborted": false,
       "body_bytes": 127374,
       "defects": [],
-      "fetched_bytes": 135433,
+      "fetched_bytes": 135412,
       "first_value": "EIN agent card has a name and skills",
       "friction_score": 0,
       "friction_uncapped": 0,
       "goal": "Read the EIN documents, GET https://ein.llc/mcp, and send one read-only initialize POST.",
-      "header_bytes": 8059,
+      "header_bytes": 8038,
       "hops": [
         {
           "body_bytes": 6525,
           "content_type": "text/markdown",
-          "elapsed_ms": 94,
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "elapsed_ms": 89,
+          "fetched_at": "2026-12-03T08:20:11Z",
           "header_block_bytes": 853,
           "method": "GET",
           "requested_url": "https://ein.llc/skill.md",
@@ -1345,8 +1346,8 @@
         {
           "body_bytes": 2934,
           "content_type": "text/markdown",
-          "elapsed_ms": 95,
-          "fetched_at": "2026-12-03T08:17:08Z",
+          "elapsed_ms": 89,
+          "fetched_at": "2026-12-03T08:20:11Z",
           "header_block_bytes": 696,
           "method": "GET",
           "requested_url": "https://ein.llc/start.md",
@@ -1359,9 +1360,9 @@
         {
           "body_bytes": 20040,
           "content_type": "text/plain",
-          "elapsed_ms": 120,
-          "fetched_at": "2026-12-03T08:17:08Z",
-          "header_block_bytes": 907,
+          "elapsed_ms": 108,
+          "fetched_at": "2026-12-03T08:20:11Z",
+          "header_block_bytes": 906,
           "method": "GET",
           "requested_url": "https://ein.llc/llms.txt",
           "sha256": "2e6105ec4dc78fabafca207ddb0ce57c6b4b999ed557118ded7b7758dd9f486c",
@@ -1373,9 +1374,9 @@
         {
           "body_bytes": 4558,
           "content_type": "application/json",
-          "elapsed_ms": 93,
-          "fetched_at": "2026-12-03T08:17:08Z",
-          "header_block_bytes": 896,
+          "elapsed_ms": 86,
+          "fetched_at": "2026-12-03T08:20:11Z",
+          "header_block_bytes": 895,
           "method": "GET",
           "requested_url": "https://ein.llc/.well-known/agent-card.json",
           "sha256": "cfa0371cc39c7626d944008fe5b6b280c3edc1e8f7f5f3dd85224a8330fe2b81",
@@ -1387,9 +1388,9 @@
         {
           "body_bytes": 969,
           "content_type": "application/json",
-          "elapsed_ms": 86,
-          "fetched_at": "2026-12-03T08:17:08Z",
-          "header_block_bytes": 895,
+          "elapsed_ms": 82,
+          "fetched_at": "2026-12-03T08:20:12Z",
+          "header_block_bytes": 874,
           "method": "GET",
           "requested_url": "https://ein.llc/.well-known/mcp.json",
           "sha256": "84156ad50d343d870663f8681778bc3b52227350d25a5dbb2d51ad23a78e5b8c",
@@ -1401,9 +1402,9 @@
         {
           "body_bytes": 697,
           "content_type": "application/problem+json",
-          "elapsed_ms": 109,
-          "fetched_at": "2026-12-03T08:17:09Z",
-          "header_block_bytes": 1009,
+          "elapsed_ms": 85,
+          "fetched_at": "2026-12-03T08:20:12Z",
+          "header_block_bytes": 1010,
           "method": "GET",
           "requested_url": "https://ein.llc/mcp",
           "sha256": "a8fe9e243be08ab530902a1792bc97a2150e75092dcf3cea3cb950de79ab547d",
@@ -1415,8 +1416,8 @@
         {
           "body_bytes": 694,
           "content_type": "application/json",
-          "elapsed_ms": 86,
-          "fetched_at": "2026-12-03T08:17:09Z",
+          "elapsed_ms": 101,
+          "fetched_at": "2026-12-03T08:20:12Z",
           "header_block_bytes": 1062,
           "method": "POST",
           "requested_url": "https://ein.llc/mcp",
@@ -1429,9 +1430,9 @@
         {
           "body_bytes": 51486,
           "content_type": "application/json",
-          "elapsed_ms": 133,
-          "fetched_at": "2026-12-03T08:17:09Z",
-          "header_block_bytes": 848,
+          "elapsed_ms": 127,
+          "fetched_at": "2026-12-03T08:20:12Z",
+          "header_block_bytes": 849,
           "method": "GET",
           "requested_url": "https://ein.llc/api/v1/service-catalog",
           "sha256": "113fc1cf004a5d1fe8fa16ede3bbbe63bc430b64bae1e114c54b02a5acf56a02",
@@ -1443,8 +1444,8 @@
         {
           "body_bytes": 39471,
           "content_type": "application/json",
-          "elapsed_ms": 129,
-          "fetched_at": "2026-12-03T08:17:09Z",
+          "elapsed_ms": 123,
+          "fetched_at": "2026-12-03T08:20:12Z",
           "header_block_bytes": 893,
           "method": "GET",
           "requested_url": "https://ein.llc/api/agent/v1/openapi.json",
@@ -1465,7 +1466,7 @@
             "tools"
           ],
           "content_type": "application/json",
-          "fetched_at": "2026-12-03T08:17:09Z",
+          "fetched_at": "2026-12-03T08:20:12Z",
           "jsonrpc_ok": true,
           "notifications_initialized_sent": false,
           "ok": true,
@@ -1498,7 +1499,7 @@
           "body_bytes": 697,
           "expected_status": 405,
           "expected_status_met": true,
-          "fetched_at": "2026-12-03T08:17:09Z",
+          "fetched_at": "2026-12-03T08:20:12Z",
           "sha256": "a8fe9e243be08ab530902a1792bc97a2150e75092dcf3cea3cb950de79ab547d",
           "status": 405,
           "url": "https://ein.llc/mcp"
@@ -1526,7 +1527,7 @@
         "read linked openapi"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 884,
+      "time_to_first_value_ms": 855,
       "title": "International founder and agent",
       "token_estimate_body_div4": 31844,
       "under_15_target": true
@@ -1535,19 +1536,19 @@
       "aborted": false,
       "body_bytes": 45215,
       "defects": [],
-      "fetched_bytes": 65774,
+      "fetched_bytes": 65765,
       "first_value": "acp-feed-lint documents name the sample feed command",
       "friction_score": 0,
       "friction_uncapped": 0,
       "goal": "Read acp-feed-lint on public main and the storefront shard.",
-      "header_bytes": 20559,
+      "header_bytes": 20550,
       "hops": [
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 171,
-          "fetched_at": "2026-12-03T08:17:10Z",
-          "header_block_bytes": 4976,
+          "elapsed_ms": 190,
+          "fetched_at": "2026-12-03T08:20:13Z",
+          "header_block_bytes": 4974,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/acp-feed-lint/README.md",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/README.md",
@@ -1560,9 +1561,9 @@
         {
           "body_bytes": 2758,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:10Z",
-          "header_block_bytes": 914,
+          "elapsed_ms": 71,
+          "fetched_at": "2026-12-03T08:20:13Z",
+          "header_block_bytes": 913,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/README.md",
           "sha256": "33a1fb7668e59326b1530072e45f6c0311dff7516ec03e331d4e594bb7a50cbb",
@@ -1574,8 +1575,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 153,
-          "fetched_at": "2026-12-03T08:17:10Z",
+          "elapsed_ms": 147,
+          "fetched_at": "2026-12-03T08:20:13Z",
           "header_block_bytes": 4977,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/acp-feed-lint/action.yml",
@@ -1589,9 +1590,9 @@
         {
           "body_bytes": 1525,
           "content_type": "text/plain",
-          "elapsed_ms": 14,
-          "fetched_at": "2026-12-03T08:17:10Z",
-          "header_block_bytes": 913,
+          "elapsed_ms": 72,
+          "fetched_at": "2026-12-03T08:20:13Z",
+          "header_block_bytes": 912,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/action.yml",
           "sha256": "cb68899ab4103163951d886a68b0ee99ab4166e97c7daf1b025a9e29986eda00",
@@ -1603,8 +1604,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 171,
-          "fetched_at": "2026-12-03T08:17:10Z",
+          "elapsed_ms": 160,
+          "fetched_at": "2026-12-03T08:20:14Z",
           "header_block_bytes": 4974,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/acp-feed-lint/SKILL.md",
@@ -1618,9 +1619,9 @@
         {
           "body_bytes": 2951,
           "content_type": "text/plain",
-          "elapsed_ms": 14,
-          "fetched_at": "2026-12-03T08:17:11Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 67,
+          "fetched_at": "2026-12-03T08:20:14Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/acp-feed-lint/SKILL.md",
           "sha256": "f3a7340e9ac4f7d2c7dbae3ec1bc9f5529f5de0ac8bd19f87429678562fc776c",
@@ -1632,8 +1633,8 @@
         {
           "body_bytes": 2900,
           "content_type": "text/markdown",
-          "elapsed_ms": 276,
-          "fetched_at": "2026-12-03T08:17:11Z",
+          "elapsed_ms": 279,
+          "fetched_at": "2026-12-03T08:20:14Z",
           "header_block_bytes": 806,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/start.md",
@@ -1646,9 +1647,9 @@
         {
           "body_bytes": 34493,
           "content_type": "application/json",
-          "elapsed_ms": 107,
-          "fetched_at": "2026-12-03T08:17:11Z",
-          "header_block_bytes": 1294,
+          "elapsed_ms": 120,
+          "fetched_at": "2026-12-03T08:20:15Z",
+          "header_block_bytes": 1291,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-storefront.json",
           "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -1660,9 +1661,9 @@
         {
           "body_bytes": 588,
           "content_type": "application/json",
-          "elapsed_ms": 116,
-          "fetched_at": "2026-12-03T08:17:11Z",
-          "header_block_bytes": 793,
+          "elapsed_ms": 121,
+          "fetched_at": "2026-12-03T08:20:15Z",
+          "header_block_bytes": 792,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
           "sha256": "003dd67df459d7a681fc8dd8735c6034e63e0620261ea273235bde96c8d59f90",
@@ -1687,7 +1688,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 34493,
-            "fetched_at": "2026-12-03T08:17:11Z",
+            "fetched_at": "2026-12-03T08:20:15Z",
             "protocol": "storefront",
             "records": 24,
             "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
@@ -1710,7 +1711,7 @@
         "fetch samedaydesk mcp.json"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 1260,
+      "time_to_first_value_ms": 1431,
       "title": "Shopify and ChatGPT default-on merchant",
       "token_estimate_body_div4": 11304,
       "under_15_target": true
@@ -1727,18 +1728,18 @@
           "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/server.json"
         }
       ],
-      "fetched_bytes": 123098,
+      "fetched_bytes": 123112,
       "first_value": "mcp-registry-lint documents name the lint command",
       "friction_score": 8,
       "friction_uncapped": 8,
       "goal": "Read mcp-registry-lint and the templates, then measure the live mcp.json files without publishing them.",
-      "header_bytes": 32437,
+      "header_bytes": 32451,
       "hops": [
         {
           "body_bytes": 0,
           "content_type": "text/html",
           "elapsed_ms": 189,
-          "fetched_at": "2026-12-03T08:17:12Z",
+          "fetched_at": "2026-12-03T08:20:15Z",
           "header_block_bytes": 4980,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/mcp-registry-lint/README.md",
@@ -1752,9 +1753,9 @@
         {
           "body_bytes": 4236,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:12Z",
-          "header_block_bytes": 913,
+          "elapsed_ms": 84,
+          "fetched_at": "2026-12-03T08:20:15Z",
+          "header_block_bytes": 912,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/README.md",
           "sha256": "4c833f3db7774ade912818397a27ec7f43dac1a6340278ec609c8a6ed18df230",
@@ -1766,9 +1767,9 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 179,
-          "fetched_at": "2026-12-03T08:17:12Z",
-          "header_block_bytes": 4980,
+          "elapsed_ms": 190,
+          "fetched_at": "2026-12-03T08:20:16Z",
+          "header_block_bytes": 4981,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/mcp-registry-lint/action.yml",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/action.yml",
@@ -1781,9 +1782,9 @@
         {
           "body_bytes": 2796,
           "content_type": "text/plain",
-          "elapsed_ms": 12,
-          "fetched_at": "2026-12-03T08:17:12Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 61,
+          "fetched_at": "2026-12-03T08:20:16Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/action.yml",
           "sha256": "82bffe6eac3321eb537e518728766dad632301191dfaf784cf2d87f8b70d02b2",
@@ -1795,9 +1796,9 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 164,
-          "fetched_at": "2026-12-03T08:17:13Z",
-          "header_block_bytes": 4977,
+          "elapsed_ms": 148,
+          "fetched_at": "2026-12-03T08:20:16Z",
+          "header_block_bytes": 4976,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/mcp-registry-lint/SKILL.md",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-registry-lint/SKILL.md",
@@ -1810,9 +1811,9 @@
         {
           "body_bytes": 3208,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:13Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 71,
+          "fetched_at": "2026-12-03T08:20:16Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-registry-lint/SKILL.md",
           "sha256": "546ac3295a90233c09442a110d8399c57b44bd406d2f60e07c9e4b77b87603f5",
@@ -1824,8 +1825,8 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 162,
-          "fetched_at": "2026-12-03T08:17:13Z",
+          "elapsed_ms": 155,
+          "fetched_at": "2026-12-03T08:20:16Z",
           "header_block_bytes": 4979,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/mcp-registry/server.json",
@@ -1839,9 +1840,9 @@
         {
           "body_bytes": 635,
           "content_type": "text/plain",
-          "elapsed_ms": 15,
-          "fetched_at": "2026-12-03T08:17:13Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 68,
+          "fetched_at": "2026-12-03T08:20:17Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/server.json",
           "sha256": "555ab650d432e43bc65e9402382ab48d11111ccd06a361ea614e72e9ae2e0c59",
@@ -1853,9 +1854,9 @@
         {
           "body_bytes": 0,
           "content_type": "text/html",
-          "elapsed_ms": 158,
-          "fetched_at": "2026-12-03T08:17:13Z",
-          "header_block_bytes": 4978,
+          "elapsed_ms": 159,
+          "fetched_at": "2026-12-03T08:20:17Z",
+          "header_block_bytes": 4977,
           "method": "GET",
           "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/mcp-registry/glama.json",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/glama.json",
@@ -1868,9 +1869,9 @@
         {
           "body_bytes": 103,
           "content_type": "text/plain",
-          "elapsed_ms": 13,
-          "fetched_at": "2026-12-03T08:17:14Z",
-          "header_block_bytes": 912,
+          "elapsed_ms": 70,
+          "fetched_at": "2026-12-03T08:20:17Z",
+          "header_block_bytes": 911,
           "method": "GET",
           "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/glama.json",
           "sha256": "556621813fba3313eef7ad1825f538f86e2b6e8ba5b4b6fdd5df92f6280193d8",
@@ -1882,8 +1883,8 @@
         {
           "body_bytes": 588,
           "content_type": "application/json",
-          "elapsed_ms": 268,
-          "fetched_at": "2026-12-03T08:17:14Z",
+          "elapsed_ms": 287,
+          "fetched_at": "2026-12-03T08:20:18Z",
           "header_block_bytes": 793,
           "method": "GET",
           "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
@@ -1896,9 +1897,9 @@
         {
           "body_bytes": 969,
           "content_type": "application/json",
-          "elapsed_ms": 84,
-          "fetched_at": "2026-12-03T08:17:14Z",
-          "header_block_bytes": 894,
+          "elapsed_ms": 88,
+          "fetched_at": "2026-12-03T08:20:18Z",
+          "header_block_bytes": 895,
           "method": "GET",
           "requested_url": "https://ein.llc/.well-known/mcp.json",
           "sha256": "84156ad50d343d870663f8681778bc3b52227350d25a5dbb2d51ad23a78e5b8c",
@@ -1910,9 +1911,9 @@
         {
           "body_bytes": 78126,
           "content_type": "application/json",
-          "elapsed_ms": 120,
-          "fetched_at": "2026-12-03T08:17:14Z",
-          "header_block_bytes": 1295,
+          "elapsed_ms": 139,
+          "fetched_at": "2026-12-03T08:20:18Z",
+          "header_block_bytes": 1314,
           "method": "GET",
           "requested_url": "https://neomorphic.io/commons/units-mcp.json",
           "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
@@ -1944,7 +1945,7 @@
           {
             "at_or_under_100000": true,
             "body_bytes": 78126,
-            "fetched_at": "2026-12-03T08:17:14Z",
+            "fetched_at": "2026-12-03T08:20:18Z",
             "protocol": "mcp",
             "records": 56,
             "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
@@ -1971,14 +1972,14 @@
         "fetch units-mcp.json"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 1293,
+      "time_to_first_value_ms": 1467,
       "title": "Official MCP registry publisher",
       "token_estimate_body_div4": 22666,
       "under_15_target": true
     },
     {
       "aborted": false,
-      "body_bytes": 29435,
+      "body_bytes": 29456,
       "defects": [
         {
           "code": "skills_download_missing",
@@ -2115,6 +2116,13 @@
         },
         {
           "code": "skills_download_missing",
+          "detail": "GET returned 404. The repo-scoped skill webmcp-lint is not downloadable from skills.sh.",
+          "points": 0,
+          "step": "download webmcp-lint",
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint"
+        },
+        {
+          "code": "skills_download_missing",
           "detail": "GET returned 404. The repo-scoped skill x402-bazaar-check is not downloadable from skills.sh.",
           "points": 0,
           "step": "download x402-bazaar-check",
@@ -2135,18 +2143,18 @@
           "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch"
         }
       ],
-      "fetched_bytes": 61623,
-      "first_value": "recorded download status for 30 repo-scoped skills",
+      "fetched_bytes": 62742,
+      "first_value": "recorded download status for 31 repo-scoped skills",
       "friction_score": 14,
       "friction_uncapped": 14,
       "goal": "GET the skills.sh download URL for every skills/*/SKILL.md on origin/main.",
-      "header_bytes": 32188,
+      "header_bytes": 33286,
       "hops": [
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 164,
-          "fetched_at": "2026-12-03T08:17:15Z",
+          "elapsed_ms": 183,
+          "fetched_at": "2026-12-03T08:20:18Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/a2a-card-lint",
@@ -2159,8 +2167,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 95,
-          "fetched_at": "2026-12-03T08:17:15Z",
+          "elapsed_ms": 185,
+          "fetched_at": "2026-12-03T08:20:19Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/acp-feed-lint",
@@ -2173,8 +2181,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 89,
-          "fetched_at": "2026-12-03T08:17:15Z",
+          "elapsed_ms": 87,
+          "fetched_at": "2026-12-03T08:20:19Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-discoverability-audit",
@@ -2187,8 +2195,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 99,
-          "fetched_at": "2026-12-03T08:17:15Z",
+          "elapsed_ms": 1096,
+          "fetched_at": "2026-12-03T08:20:20Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-storefront-lint",
@@ -2201,9 +2209,9 @@
         {
           "body_bytes": 4469,
           "content_type": "application/json",
-          "elapsed_ms": 24,
-          "fetched_at": "2026-12-03T08:17:15Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 29,
+          "fetched_at": "2026-12-03T08:20:20Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-surface-budget-audit",
           "sha256": "5833df1dfc29814c7ca84b84371fe6229fd52d12885399f0caa23bde21cfc761",
@@ -2215,9 +2223,9 @@
         {
           "body_bytes": 4363,
           "content_type": "application/json",
-          "elapsed_ms": 28,
-          "fetched_at": "2026-12-03T08:17:16Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 25,
+          "fetched_at": "2026-12-03T08:20:20Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/company-enrich",
           "sha256": "b2427329b5f5c48e8f8aa856f35676a7295eb063279b90e0dd5f515b95763443",
@@ -2229,8 +2237,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 102,
-          "fetched_at": "2026-12-03T08:17:16Z",
+          "elapsed_ms": 99,
+          "fetched_at": "2026-12-03T08:20:21Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/contract-qualified-search",
@@ -2243,8 +2251,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 189,
-          "fetched_at": "2026-12-03T08:17:16Z",
+          "elapsed_ms": 80,
+          "fetched_at": "2026-12-03T08:20:21Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/deep-audit",
@@ -2257,8 +2265,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 440,
-          "fetched_at": "2026-12-03T08:17:17Z",
+          "elapsed_ms": 120,
+          "fetched_at": "2026-12-03T08:20:21Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/ein-llc-activation-continuation",
@@ -2271,8 +2279,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 465,
-          "fetched_at": "2026-12-03T08:17:17Z",
+          "elapsed_ms": 111,
+          "fetched_at": "2026-12-03T08:20:21Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/lockfile-defect-report",
@@ -2285,8 +2293,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 268,
-          "fetched_at": "2026-12-03T08:17:18Z",
+          "elapsed_ms": 179,
+          "fetched_at": "2026-12-03T08:20:22Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-registry-lint",
@@ -2299,8 +2307,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 88,
-          "fetched_at": "2026-12-03T08:17:18Z",
+          "elapsed_ms": 705,
+          "fetched_at": "2026-12-03T08:20:22Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-wire-check",
@@ -2313,8 +2321,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 98,
-          "fetched_at": "2026-12-03T08:17:18Z",
+          "elapsed_ms": 150,
+          "fetched_at": "2026-12-03T08:20:23Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/morpho-risk",
@@ -2327,8 +2335,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 555,
-          "fetched_at": "2026-12-03T08:17:19Z",
+          "elapsed_ms": 114,
+          "fetched_at": "2026-12-03T08:20:23Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/neomorphic-lab-doctor",
@@ -2341,8 +2349,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 194,
-          "fetched_at": "2026-12-03T08:17:19Z",
+          "elapsed_ms": 89,
+          "fetched_at": "2026-12-03T08:20:23Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/opportunity-preflight",
@@ -2355,8 +2363,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 92,
-          "fetched_at": "2026-12-03T08:17:19Z",
+          "elapsed_ms": 218,
+          "fetched_at": "2026-12-03T08:20:23Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/payment-offer-preflight",
@@ -2369,8 +2377,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 315,
-          "fetched_at": "2026-12-03T08:17:20Z",
+          "elapsed_ms": 89,
+          "fetched_at": "2026-12-03T08:20:24Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/public-careers-board",
@@ -2383,8 +2391,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 145,
-          "fetched_at": "2026-12-03T08:17:20Z",
+          "elapsed_ms": 91,
+          "fetched_at": "2026-12-03T08:20:24Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/received-useful-work",
@@ -2397,9 +2405,9 @@
         {
           "body_bytes": 2328,
           "content_type": "application/json",
-          "elapsed_ms": 41,
-          "fetched_at": "2026-12-03T08:17:20Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 28,
+          "fetched_at": "2026-12-03T08:20:24Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/repo-security-scan",
           "sha256": "5d32c9dc9764da85e9df17118247d573cc60a59a61817969c4caaeaad31cefe3",
@@ -2411,8 +2419,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 1141,
-          "fetched_at": "2026-12-03T08:17:21Z",
+          "elapsed_ms": 115,
+          "fetched_at": "2026-12-03T08:20:24Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-machine-commerce",
@@ -2425,8 +2433,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 164,
-          "fetched_at": "2026-12-03T08:17:22Z",
+          "elapsed_ms": 168,
+          "fetched_at": "2026-12-03T08:20:25Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-task-result",
@@ -2440,8 +2448,8 @@
           "body_bytes": 2460,
           "content_type": "application/json",
           "elapsed_ms": 28,
-          "fetched_at": "2026-12-03T08:17:22Z",
-          "header_block_bytes": 1048,
+          "fetched_at": "2026-12-03T08:20:25Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/schema-generate",
           "sha256": "e97c53e90720424f324e152c862c61dbafdf92af27c335b1195e6df6b0927bbf",
@@ -2453,8 +2461,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 86,
-          "fetched_at": "2026-12-03T08:17:22Z",
+          "elapsed_ms": 153,
+          "fetched_at": "2026-12-03T08:20:25Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/settlement-proof",
@@ -2467,9 +2475,9 @@
         {
           "body_bytes": 2627,
           "content_type": "application/json",
-          "elapsed_ms": 26,
-          "fetched_at": "2026-12-03T08:17:22Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 35,
+          "fetched_at": "2026-12-03T08:20:25Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/transaction-receipt",
           "sha256": "cf2ec5b6922d7c1ea3c7777854ebde856a95f1d3145740fc44ff9a0122eae00a",
@@ -2481,9 +2489,9 @@
         {
           "body_bytes": 4698,
           "content_type": "application/json",
-          "elapsed_ms": 44,
-          "fetched_at": "2026-12-03T08:17:22Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 27,
+          "fetched_at": "2026-12-03T08:20:25Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-enrich",
           "sha256": "da295d864ca5d0bff2b9a95b1141e34551217844bb8adb60cf0c4cc434440bd4",
@@ -2495,9 +2503,9 @@
         {
           "body_bytes": 5220,
           "content_type": "application/json",
-          "elapsed_ms": 33,
-          "fetched_at": "2026-12-03T08:17:23Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 35,
+          "fetched_at": "2026-12-03T08:20:25Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-policy-safety",
           "sha256": "a57a24cbcc5647afe6c4ee6732674875f18aed286359989a08d3e8dcacee5368",
@@ -2509,9 +2517,9 @@
         {
           "body_bytes": 2808,
           "content_type": "application/json",
-          "elapsed_ms": 33,
-          "fetched_at": "2026-12-03T08:17:23Z",
-          "header_block_bytes": 1048,
+          "elapsed_ms": 27,
+          "fetched_at": "2026-12-03T08:20:26Z",
+          "header_block_bytes": 1050,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/web-extract",
           "sha256": "03cdd485e7b192ca09c3d974e6d20d76a3066db072e1076150ae9c78cb9cbab1",
@@ -2523,8 +2531,22 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 110,
-          "fetched_at": "2026-12-03T08:17:23Z",
+          "elapsed_ms": 1392,
+          "fetched_at": "2026-12-03T08:20:27Z",
+          "header_block_bytes": 1082,
+          "method": "GET",
+          "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+          "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+          "status": 404,
+          "step": "download webmcp-lint",
+          "truncated": false,
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint"
+        },
+        {
+          "body_bytes": 21,
+          "content_type": "application/json",
+          "elapsed_ms": 217,
+          "fetched_at": "2026-12-03T08:20:27Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-bazaar-check",
@@ -2537,8 +2559,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 111,
-          "fetched_at": "2026-12-03T08:17:23Z",
+          "elapsed_ms": 194,
+          "fetched_at": "2026-12-03T08:20:28Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-cors-and-tags-check",
@@ -2551,8 +2573,8 @@
         {
           "body_bytes": 21,
           "content_type": "application/json",
-          "elapsed_ms": 143,
-          "fetched_at": "2026-12-03T08:17:23Z",
+          "elapsed_ms": 82,
+          "fetched_at": "2026-12-03T08:20:28Z",
           "header_block_bytes": 1082,
           "method": "GET",
           "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch",
@@ -2566,17 +2588,17 @@
       "id": "p9",
       "notes": {
         "counts": {
-          "directories": 30,
+          "directories": 31,
           "download_200": 8,
-          "download_not_200": 22,
-          "exact_name": 30
+          "download_not_200": 23,
+          "exact_name": 31
         },
         "downloads": [
           {
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/a2a-card-lint",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:15Z",
+            "fetched_at": "2026-12-03T08:20:18Z",
             "frontmatter_name": "a2a-card-lint",
             "read_error": null,
             "repo_path": "skills/a2a-card-lint/SKILL.md",
@@ -2589,7 +2611,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/acp-feed-lint",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:15Z",
+            "fetched_at": "2026-12-03T08:20:19Z",
             "frontmatter_name": "acp-feed-lint",
             "read_error": null,
             "repo_path": "skills/acp-feed-lint/SKILL.md",
@@ -2602,7 +2624,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-discoverability-audit",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:15Z",
+            "fetched_at": "2026-12-03T08:20:19Z",
             "frontmatter_name": "agent-discoverability-audit",
             "read_error": null,
             "repo_path": "skills/agent-discoverability-audit/SKILL.md",
@@ -2615,7 +2637,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-storefront-lint",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:15Z",
+            "fetched_at": "2026-12-03T08:20:20Z",
             "frontmatter_name": "agent-storefront-lint",
             "read_error": null,
             "repo_path": "skills/agent-storefront-lint/SKILL.md",
@@ -2628,7 +2650,7 @@
             "body_bytes": 4469,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-surface-budget-audit",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:15Z",
+            "fetched_at": "2026-12-03T08:20:20Z",
             "frontmatter_name": "agent-surface-budget-audit",
             "read_error": null,
             "repo_path": "skills/agent-surface-budget-audit/SKILL.md",
@@ -2641,7 +2663,7 @@
             "body_bytes": 4363,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/company-enrich",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:16Z",
+            "fetched_at": "2026-12-03T08:20:20Z",
             "frontmatter_name": "company-enrich",
             "read_error": null,
             "repo_path": "skills/company-enrich/SKILL.md",
@@ -2654,7 +2676,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/contract-qualified-search",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:16Z",
+            "fetched_at": "2026-12-03T08:20:21Z",
             "frontmatter_name": "contract-qualified-search",
             "read_error": null,
             "repo_path": "skills/contract-qualified-search/SKILL.md",
@@ -2667,7 +2689,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/deep-audit",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:16Z",
+            "fetched_at": "2026-12-03T08:20:21Z",
             "frontmatter_name": "deep-audit",
             "read_error": null,
             "repo_path": "skills/deep-audit/SKILL.md",
@@ -2680,7 +2702,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/ein-llc-activation-continuation",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:17Z",
+            "fetched_at": "2026-12-03T08:20:21Z",
             "frontmatter_name": "ein-llc-activation-continuation",
             "read_error": null,
             "repo_path": "skills/ein-llc-activation-continuation/SKILL.md",
@@ -2693,7 +2715,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/lockfile-defect-report",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:17Z",
+            "fetched_at": "2026-12-03T08:20:21Z",
             "frontmatter_name": "lockfile-defect-report",
             "read_error": null,
             "repo_path": "skills/lockfile-defect-report/SKILL.md",
@@ -2706,7 +2728,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-registry-lint",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:18Z",
+            "fetched_at": "2026-12-03T08:20:22Z",
             "frontmatter_name": "mcp-registry-lint",
             "read_error": null,
             "repo_path": "skills/mcp-registry-lint/SKILL.md",
@@ -2719,7 +2741,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-wire-check",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:18Z",
+            "fetched_at": "2026-12-03T08:20:22Z",
             "frontmatter_name": "mcp-wire-check",
             "read_error": null,
             "repo_path": "skills/mcp-wire-check/SKILL.md",
@@ -2732,7 +2754,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/morpho-risk",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:18Z",
+            "fetched_at": "2026-12-03T08:20:23Z",
             "frontmatter_name": "morpho-risk",
             "read_error": null,
             "repo_path": "skills/morpho-risk/SKILL.md",
@@ -2745,7 +2767,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/neomorphic-lab-doctor",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:19Z",
+            "fetched_at": "2026-12-03T08:20:23Z",
             "frontmatter_name": "neomorphic-lab-doctor",
             "read_error": null,
             "repo_path": "skills/neomorphic-lab-doctor/SKILL.md",
@@ -2758,7 +2780,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/opportunity-preflight",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:19Z",
+            "fetched_at": "2026-12-03T08:20:23Z",
             "frontmatter_name": "opportunity-preflight",
             "read_error": null,
             "repo_path": "skills/opportunity-preflight/SKILL.md",
@@ -2771,7 +2793,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/payment-offer-preflight",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:19Z",
+            "fetched_at": "2026-12-03T08:20:23Z",
             "frontmatter_name": "payment-offer-preflight",
             "read_error": null,
             "repo_path": "skills/payment-offer-preflight/SKILL.md",
@@ -2784,7 +2806,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/public-careers-board",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:20Z",
+            "fetched_at": "2026-12-03T08:20:24Z",
             "frontmatter_name": "public-careers-board",
             "read_error": null,
             "repo_path": "skills/public-careers-board/SKILL.md",
@@ -2797,7 +2819,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/received-useful-work",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:20Z",
+            "fetched_at": "2026-12-03T08:20:24Z",
             "frontmatter_name": "received-useful-work",
             "read_error": null,
             "repo_path": "skills/received-useful-work/SKILL.md",
@@ -2810,7 +2832,7 @@
             "body_bytes": 2328,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/repo-security-scan",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:20Z",
+            "fetched_at": "2026-12-03T08:20:24Z",
             "frontmatter_name": "repo-security-scan",
             "read_error": null,
             "repo_path": "skills/repo-security-scan/SKILL.md",
@@ -2823,7 +2845,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-machine-commerce",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:21Z",
+            "fetched_at": "2026-12-03T08:20:24Z",
             "frontmatter_name": "samedaydesk-machine-commerce",
             "read_error": null,
             "repo_path": "skills/samedaydesk-machine-commerce/SKILL.md",
@@ -2836,7 +2858,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-task-result",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:22Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "samedaydesk-task-result",
             "read_error": null,
             "repo_path": "skills/samedaydesk-task-result/SKILL.md",
@@ -2849,7 +2871,7 @@
             "body_bytes": 2460,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/schema-generate",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:22Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "schema-generate",
             "read_error": null,
             "repo_path": "skills/schema-generate/SKILL.md",
@@ -2862,7 +2884,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/settlement-proof",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:22Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "settlement-proof",
             "read_error": null,
             "repo_path": "skills/settlement-proof/SKILL.md",
@@ -2875,7 +2897,7 @@
             "body_bytes": 2627,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/transaction-receipt",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:22Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "transaction-receipt",
             "read_error": null,
             "repo_path": "skills/transaction-receipt/SKILL.md",
@@ -2888,7 +2910,7 @@
             "body_bytes": 4698,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-enrich",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:22Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "wallet-enrich",
             "read_error": null,
             "repo_path": "skills/wallet-enrich/SKILL.md",
@@ -2901,7 +2923,7 @@
             "body_bytes": 5220,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-policy-safety",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:23Z",
+            "fetched_at": "2026-12-03T08:20:25Z",
             "frontmatter_name": "wallet-policy-safety",
             "read_error": null,
             "repo_path": "skills/wallet-policy-safety/SKILL.md",
@@ -2914,7 +2936,7 @@
             "body_bytes": 2808,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/web-extract",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:23Z",
+            "fetched_at": "2026-12-03T08:20:26Z",
             "frontmatter_name": "web-extract",
             "read_error": null,
             "repo_path": "skills/web-extract/SKILL.md",
@@ -2925,9 +2947,22 @@
           },
           {
             "body_bytes": 21,
+            "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+            "exact_name": true,
+            "fetched_at": "2026-12-03T08:20:27Z",
+            "frontmatter_name": "webmcp-lint",
+            "read_error": null,
+            "repo_path": "skills/webmcp-lint/SKILL.md",
+            "repo_sha256": "4cd105488f6a6617fae9b5c4985ec5059792fc8b4934fd6e7b624c6b93a53cf8",
+            "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+            "skill": "webmcp-lint",
+            "status": 404
+          },
+          {
+            "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-bazaar-check",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:23Z",
+            "fetched_at": "2026-12-03T08:20:27Z",
             "frontmatter_name": "x402-bazaar-check",
             "read_error": null,
             "repo_path": "skills/x402-bazaar-check/SKILL.md",
@@ -2940,7 +2975,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-cors-and-tags-check",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:23Z",
+            "fetched_at": "2026-12-03T08:20:28Z",
             "frontmatter_name": "x402-cors-and-tags-check",
             "read_error": null,
             "repo_path": "skills/x402-cors-and-tags-check/SKILL.md",
@@ -2953,7 +2988,7 @@
             "body_bytes": 21,
             "download_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch",
             "exact_name": true,
-            "fetched_at": "2026-12-03T08:17:23Z",
+            "fetched_at": "2026-12-03T08:20:28Z",
             "frontmatter_name": "x402-wire-watch",
             "read_error": null,
             "repo_path": "skills/x402-wire-watch/SKILL.md",
@@ -2965,6 +3000,7 @@
         ],
         "npx_executed": false,
         "payment_sent": false,
+        "skill_list_commit": "80b8821a9790ac630290249a012b4d0b8bc28296",
         "skill_list_source": "origin/main",
         "skill_paths": [
           "skills/a2a-card-lint/SKILL.md",
@@ -2994,6 +3030,7 @@
           "skills/wallet-enrich/SKILL.md",
           "skills/wallet-policy-safety/SKILL.md",
           "skills/web-extract/SKILL.md",
+          "skills/webmcp-lint/SKILL.md",
           "skills/x402-bazaar-check/SKILL.md",
           "skills/x402-cors-and-tags-check/SKILL.md",
           "skills/x402-wire-watch/SKILL.md"
@@ -3027,36 +3064,37 @@
         "download wallet-enrich",
         "download wallet-policy-safety",
         "download web-extract",
+        "download webmcp-lint",
         "download x402-bazaar-check",
         "download x402-cors-and-tags-check",
         "download x402-wire-watch"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 9075,
+      "time_to_first_value_ms": 9944,
       "title": "External developer via skills.sh",
-      "token_estimate_body_div4": 7359,
+      "token_estimate_body_div4": 7364,
       "under_15_target": true
     },
     {
       "aborted": false,
-      "body_bytes": 53451,
+      "body_bytes": 53457,
       "defects": [],
-      "fetched_bytes": 56758,
+      "fetched_bytes": 56765,
       "first_value": "doctor badge returned an SVG",
       "friction_score": 0,
       "friction_uncapped": 0,
       "goal": "Read telemetry summary for disk-daily-rollup and continuousHistory, then the doctor badge and the conformance API.",
-      "header_bytes": 3307,
+      "header_bytes": 3308,
       "hops": [
         {
-          "body_bytes": 3737,
+          "body_bytes": 3740,
           "content_type": "application/json",
-          "elapsed_ms": 78,
-          "fetched_at": "2026-12-03T08:17:24Z",
-          "header_block_bytes": 492,
+          "elapsed_ms": 86,
+          "fetched_at": "2026-12-03T08:20:28Z",
+          "header_block_bytes": 493,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/telemetry/summary",
-          "sha256": "e25d5456d8f85b9d6310cf9e54f60df7650a48837597eddb10d51444233cc4be",
+          "sha256": "3642c6c01df83e41f1353cbb3538fa5e8a938ac89ec49826db984eb7e4066200",
           "status": 200,
           "step": "read telemetry summary before",
           "truncated": false,
@@ -3065,9 +3103,9 @@
         {
           "body_bytes": 468,
           "content_type": "image/svg+xml",
-          "elapsed_ms": 88,
-          "fetched_at": "2026-12-03T08:17:24Z",
-          "header_block_bytes": 489,
+          "elapsed_ms": 87,
+          "fetched_at": "2026-12-03T08:20:28Z",
+          "header_block_bytes": 488,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/badge.svg?experiment=doctor",
           "sha256": "9c859c692ddb6e34757fc7758c2b2d75a0e9609b318a56867372c05da270718e",
@@ -3077,14 +3115,14 @@
           "url": "https://api.neomorphic.io/api/lab/v1/badge.svg?experiment=doctor"
         },
         {
-          "body_bytes": 3737,
+          "body_bytes": 3740,
           "content_type": "application/json",
           "elapsed_ms": 87,
-          "fetched_at": "2026-12-03T08:17:24Z",
+          "fetched_at": "2026-12-03T08:20:29Z",
           "header_block_bytes": 493,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/telemetry/summary",
-          "sha256": "aeb87215bb582728627dc2e953d033fffb8a7eaf0cdd24fc1cc6fcd0977a1391",
+          "sha256": "f8fc2355b9707b6c19727c0bf1bd1b0dbe57bed5bfb57444df60f64c5c2bc825",
           "status": 200,
           "step": "read telemetry summary after",
           "truncated": false,
@@ -3093,8 +3131,8 @@
         {
           "body_bytes": 20870,
           "content_type": "text/html",
-          "elapsed_ms": 109,
-          "fetched_at": "2026-12-03T08:17:24Z",
+          "elapsed_ms": 112,
+          "fetched_at": "2026-12-03T08:20:29Z",
           "header_block_bytes": 1339,
           "method": "GET",
           "requested_url": "https://neomorphic.io/lab/conformance-index/",
@@ -3107,9 +3145,9 @@
         {
           "body_bytes": 24639,
           "content_type": "application/json",
-          "elapsed_ms": 122,
-          "fetched_at": "2026-12-03T08:17:25Z",
-          "header_block_bytes": 494,
+          "elapsed_ms": 111,
+          "fetched_at": "2026-12-03T08:20:29Z",
+          "header_block_bytes": 495,
           "method": "GET",
           "requested_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
           "sha256": "6cf9dfb9b852dd7c8dfe2aed3fb9102a0592926a294fded2fcc801da43274570",
@@ -3136,20 +3174,20 @@
         "telemetry": {
           "after": {
             "piiStored": false,
-            "qaExcludedCount": 102,
+            "qaExcludedCount": 114,
             "rawIpStored": false,
             "schema": "neomorphic.lab.demand-telemetry.summary.v1"
           },
-          "after_bytes": 3737,
-          "after_sha256": "aeb87215bb582728627dc2e953d033fffb8a7eaf0cdd24fc1cc6fcd0977a1391",
+          "after_bytes": 3740,
+          "after_sha256": "f8fc2355b9707b6c19727c0bf1bd1b0dbe57bed5bfb57444df60f64c5c2bc825",
           "before": {
             "piiStored": false,
-            "qaExcludedCount": 100,
+            "qaExcludedCount": 112,
             "rawIpStored": false,
             "schema": "neomorphic.lab.demand-telemetry.summary.v1"
           },
-          "before_bytes": 3737,
-          "before_sha256": "e25d5456d8f85b9d6310cf9e54f60df7650a48837597eddb10d51444233cc4be"
+          "before_bytes": 3740,
+          "before_sha256": "3642c6c01df83e41f1353cbb3538fa5e8a938ac89ec49826db984eb7e4066200"
         },
         "telemetry_fields": {
           "continuousHistory": {
@@ -3200,9 +3238,9 @@
         "fetch house API conformance index"
       ],
       "target_friction": 15,
-      "time_to_first_value_ms": 407,
+      "time_to_first_value_ms": 414,
       "title": "Live badge and telemetry consumer",
-      "token_estimate_body_div4": 13363,
+      "token_estimate_body_div4": 13365,
       "under_15_target": true
     }
   ],
@@ -3694,12 +3732,12 @@
           "title": "x402 API seller, 8190 byte and CORS"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:16:56Z",
+          "fetched_at": "2026-12-03T08:19:59Z",
           "friction_score": 8,
           "hops": [
             {
               "body_bytes": 16958,
-              "fetched_at": "2026-12-03T08:16:56Z",
+              "fetched_at": "2026-12-03T08:19:59Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/doctor/",
@@ -3712,7 +3750,7 @@
             },
             {
               "body_bytes": 1937,
-              "fetched_at": "2026-12-03T08:16:56Z",
+              "fetched_at": "2026-12-03T08:19:59Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/doctor/index.md",
@@ -3725,7 +3763,7 @@
             },
             {
               "body_bytes": 42859,
-              "fetched_at": "2026-12-03T08:16:56Z",
+              "fetched_at": "2026-12-03T08:19:59Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/shims/x402-doctor.py",
@@ -3738,7 +3776,7 @@
             },
             {
               "body_bytes": 139282,
-              "fetched_at": "2026-12-03T08:16:57Z",
+              "fetched_at": "2026-12-03T08:20:00Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/v1/knowledge",
@@ -3751,7 +3789,7 @@
             },
             {
               "body_bytes": 1096777,
-              "fetched_at": "2026-12-03T08:16:57Z",
+              "fetched_at": "2026-12-03T08:20:00Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units.json",
@@ -3764,7 +3802,7 @@
             },
             {
               "body_bytes": 96073,
-              "fetched_at": "2026-12-03T08:16:57Z",
+              "fetched_at": "2026-12-03T08:20:00Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-x402.json",
@@ -3777,7 +3815,7 @@
             },
             {
               "body_bytes": 78126,
-              "fetched_at": "2026-12-03T08:16:57Z",
+              "fetched_at": "2026-12-03T08:20:01Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-mcp.json",
@@ -3790,7 +3828,7 @@
             },
             {
               "body_bytes": 62838,
-              "fetched_at": "2026-12-03T08:16:58Z",
+              "fetched_at": "2026-12-03T08:20:01Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-a2a.json",
@@ -3803,7 +3841,7 @@
             },
             {
               "body_bytes": 34493,
-              "fetched_at": "2026-12-03T08:16:58Z",
+              "fetched_at": "2026-12-03T08:20:01Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-storefront.json",
@@ -3816,7 +3854,7 @@
             },
             {
               "body_bytes": 20870,
-              "fetched_at": "2026-12-03T08:16:58Z",
+              "fetched_at": "2026-12-03T08:20:01Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/conformance-index/",
@@ -3829,7 +3867,7 @@
             },
             {
               "body_bytes": 24639,
-              "fetched_at": "2026-12-03T08:16:58Z",
+              "fetched_at": "2026-12-03T08:20:01Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
@@ -3842,7 +3880,7 @@
             },
             {
               "body_bytes": 2900,
-              "fetched_at": "2026-12-03T08:16:59Z",
+              "fetched_at": "2026-12-03T08:20:02Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/start.md",
@@ -4419,12 +4457,12 @@
           "title": "MCP server builder"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:16:59Z",
+          "fetched_at": "2026-12-03T08:20:02Z",
           "friction_score": 4,
           "hops": [
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:16:59Z",
+              "fetched_at": "2026-12-03T08:20:02Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/README.md",
@@ -4437,7 +4475,7 @@
             },
             {
               "body_bytes": 11280,
-              "fetched_at": "2026-12-03T08:16:59Z",
+              "fetched_at": "2026-12-03T08:20:02Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/README.md",
@@ -4450,7 +4488,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:00Z",
+              "fetched_at": "2026-12-03T08:20:03Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-wire-check/README.md",
@@ -4463,7 +4501,7 @@
             },
             {
               "body_bytes": 4229,
-              "fetched_at": "2026-12-03T08:17:00Z",
+              "fetched_at": "2026-12-03T08:20:03Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-wire-check/README.md",
@@ -4476,7 +4514,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:00Z",
+              "fetched_at": "2026-12-03T08:20:03Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-wire-check/SKILL.md",
@@ -4489,7 +4527,7 @@
             },
             {
               "body_bytes": 3461,
-              "fetched_at": "2026-12-03T08:17:00Z",
+              "fetched_at": "2026-12-03T08:20:03Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-wire-check/SKILL.md",
@@ -4502,7 +4540,7 @@
             },
             {
               "body_bytes": 78126,
-              "fetched_at": "2026-12-03T08:17:00Z",
+              "fetched_at": "2026-12-03T08:20:04Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-mcp.json",
@@ -4515,7 +4553,7 @@
             },
             {
               "body_bytes": 588,
-              "fetched_at": "2026-12-03T08:17:01Z",
+              "fetched_at": "2026-12-03T08:20:04Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
@@ -4528,7 +4566,7 @@
             },
             {
               "body_bytes": 139282,
-              "fetched_at": "2026-12-03T08:17:01Z",
+              "fetched_at": "2026-12-03T08:20:04Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/v1/knowledge",
@@ -4780,12 +4818,12 @@
           "title": "A2A agent developer"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:01Z",
+          "fetched_at": "2026-12-03T08:20:05Z",
           "friction_score": 0,
           "hops": [
             {
               "body_bytes": 22401,
-              "fetched_at": "2026-12-03T08:17:01Z",
+              "fetched_at": "2026-12-03T08:20:05Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/",
@@ -4798,7 +4836,7 @@
             },
             {
               "body_bytes": 12138,
-              "fetched_at": "2026-12-03T08:17:02Z",
+              "fetched_at": "2026-12-03T08:20:05Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/index.md",
@@ -4811,7 +4849,7 @@
             },
             {
               "body_bytes": 62838,
-              "fetched_at": "2026-12-03T08:17:02Z",
+              "fetched_at": "2026-12-03T08:20:05Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-a2a.json",
@@ -4824,7 +4862,7 @@
             },
             {
               "body_bytes": 4558,
-              "fetched_at": "2026-12-03T08:17:02Z",
+              "fetched_at": "2026-12-03T08:20:05Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/.well-known/agent-card.json",
@@ -4837,7 +4875,7 @@
             },
             {
               "body_bytes": 5713,
-              "fetched_at": "2026-12-03T08:17:03Z",
+              "fetched_at": "2026-12-03T08:20:06Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/.well-known/agent-card.json",
@@ -4850,7 +4888,7 @@
             },
             {
               "body_bytes": 969,
-              "fetched_at": "2026-12-03T08:17:03Z",
+              "fetched_at": "2026-12-03T08:20:06Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/.well-known/mcp.json",
@@ -5934,12 +5972,12 @@
           "title": "Agentic storefront, WebMCP, and UCP builder"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:03Z",
+          "fetched_at": "2026-12-03T08:20:06Z",
           "friction_score": 8,
           "hops": [
             {
               "body_bytes": 16747,
-              "fetched_at": "2026-12-03T08:17:03Z",
+              "fetched_at": "2026-12-03T08:20:06Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/ucp-discovery/",
@@ -5952,7 +5990,7 @@
             },
             {
               "body_bytes": 16120,
-              "fetched_at": "2026-12-03T08:17:03Z",
+              "fetched_at": "2026-12-03T08:20:06Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/webmcp-tools/",
@@ -5965,7 +6003,7 @@
             },
             {
               "body_bytes": 17700,
-              "fetched_at": "2026-12-03T08:17:03Z",
+              "fetched_at": "2026-12-03T08:20:06Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/agent-hook-packs/",
@@ -5978,7 +6016,7 @@
             },
             {
               "body_bytes": 15632,
-              "fetched_at": "2026-12-03T08:17:04Z",
+              "fetched_at": "2026-12-03T08:20:07Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/402-spend-signal/",
@@ -5991,7 +6029,7 @@
             },
             {
               "body_bytes": 34493,
-              "fetched_at": "2026-12-03T08:17:04Z",
+              "fetched_at": "2026-12-03T08:20:07Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-storefront.json",
@@ -6004,7 +6042,7 @@
             },
             {
               "body_bytes": 778,
-              "fetched_at": "2026-12-03T08:17:04Z",
+              "fetched_at": "2026-12-03T08:20:07Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/AUTH.md",
@@ -6017,7 +6055,7 @@
             },
             {
               "body_bytes": 762,
-              "fetched_at": "2026-12-03T08:17:04Z",
+              "fetched_at": "2026-12-03T08:20:07Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/BILLING.md",
@@ -6030,7 +6068,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:05Z",
+              "fetched_at": "2026-12-03T08:20:08Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md",
@@ -6043,7 +6081,7 @@
             },
             {
               "body_bytes": 1772,
-              "fetched_at": "2026-12-03T08:17:05Z",
+              "fetched_at": "2026-12-03T08:20:08Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md",
@@ -6056,7 +6094,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:05Z",
+              "fetched_at": "2026-12-03T08:20:08Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
@@ -6069,7 +6107,7 @@
             },
             {
               "body_bytes": 2048,
-              "fetched_at": "2026-12-03T08:17:05Z",
+              "fetched_at": "2026-12-03T08:20:08Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
@@ -6386,12 +6424,12 @@
           "title": "Autonomous buyer, paid seller audit"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:06Z",
+          "fetched_at": "2026-12-03T08:20:09Z",
           "friction_score": 0,
           "hops": [
             {
               "body_bytes": 2900,
-              "fetched_at": "2026-12-03T08:17:06Z",
+              "fetched_at": "2026-12-03T08:20:09Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/start.md",
@@ -6404,11 +6442,11 @@
             },
             {
               "body_bytes": 62866,
-              "fetched_at": "2026-12-03T08:17:06Z",
+              "fetched_at": "2026-12-03T08:20:09Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://agents.samedaydesk.com/.well-known/x402",
-              "sha256": "88b2a12a748da0970d4307e742dbe435c4368ab0cc64c21c7874ad9e07fc3101",
+              "sha256": "960b8b6146864cbde939303fa5792eec44185e1c3b5087877044a762d36ba108",
               "sha256_missing": false,
               "sha256_null_in_baseline": false,
               "status": 200,
@@ -6417,11 +6455,11 @@
             },
             {
               "body_bytes": 12704,
-              "fetched_at": "2026-12-03T08:17:06Z",
+              "fetched_at": "2026-12-03T08:20:09Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
-              "sha256": "38012c3e70e7d5d98d053bce9a5b1e666ed6e5afee94e8a149d8070b4d413147",
+              "sha256": "9898ae2c3e2e3e84bdeb19c684614c87c572729ff88512dac7fd7aae9dda90c5",
               "sha256_missing": false,
               "sha256_null_in_baseline": false,
               "status": 402,
@@ -6430,7 +6468,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:06Z",
+              "fetched_at": "2026-12-03T08:20:09Z",
               "fetched_at_source": "hop",
               "method": "OPTIONS",
               "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
@@ -6443,7 +6481,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:06Z",
+              "fetched_at": "2026-12-03T08:20:10Z",
               "fetched_at_source": "hop",
               "method": "HEAD",
               "requested_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
@@ -6456,7 +6494,7 @@
             },
             {
               "body_bytes": 96073,
-              "fetched_at": "2026-12-03T08:17:07Z",
+              "fetched_at": "2026-12-03T08:20:10Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-x402.json",
@@ -6469,7 +6507,7 @@
             },
             {
               "body_bytes": 24793,
-              "fetched_at": "2026-12-03T08:17:07Z",
+              "fetched_at": "2026-12-03T08:20:10Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/receipt-verifier/",
@@ -6482,7 +6520,7 @@
             },
             {
               "body_bytes": 2805,
-              "fetched_at": "2026-12-03T08:17:07Z",
+              "fetched_at": "2026-12-03T08:20:10Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/receipt/verify",
@@ -6495,7 +6533,7 @@
             },
             {
               "body_bytes": 2805,
-              "fetched_at": "2026-12-03T08:17:07Z",
+              "fetched_at": "2026-12-03T08:20:10Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/receipt-verifier",
@@ -6955,12 +6993,12 @@
           "title": "International founder and agent"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:07Z",
+          "fetched_at": "2026-12-03T08:20:11Z",
           "friction_score": 0,
           "hops": [
             {
               "body_bytes": 6525,
-              "fetched_at": "2026-12-03T08:17:07Z",
+              "fetched_at": "2026-12-03T08:20:11Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/skill.md",
@@ -6973,7 +7011,7 @@
             },
             {
               "body_bytes": 2934,
-              "fetched_at": "2026-12-03T08:17:08Z",
+              "fetched_at": "2026-12-03T08:20:11Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/start.md",
@@ -6986,7 +7024,7 @@
             },
             {
               "body_bytes": 20040,
-              "fetched_at": "2026-12-03T08:17:08Z",
+              "fetched_at": "2026-12-03T08:20:11Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/llms.txt",
@@ -6999,7 +7037,7 @@
             },
             {
               "body_bytes": 4558,
-              "fetched_at": "2026-12-03T08:17:08Z",
+              "fetched_at": "2026-12-03T08:20:11Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/.well-known/agent-card.json",
@@ -7012,7 +7050,7 @@
             },
             {
               "body_bytes": 969,
-              "fetched_at": "2026-12-03T08:17:08Z",
+              "fetched_at": "2026-12-03T08:20:12Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/.well-known/mcp.json",
@@ -7025,7 +7063,7 @@
             },
             {
               "body_bytes": 697,
-              "fetched_at": "2026-12-03T08:17:09Z",
+              "fetched_at": "2026-12-03T08:20:12Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/mcp",
@@ -7038,7 +7076,7 @@
             },
             {
               "body_bytes": 694,
-              "fetched_at": "2026-12-03T08:17:09Z",
+              "fetched_at": "2026-12-03T08:20:12Z",
               "fetched_at_source": "hop",
               "method": "POST",
               "requested_url": "https://ein.llc/mcp",
@@ -7051,7 +7089,7 @@
             },
             {
               "body_bytes": 51486,
-              "fetched_at": "2026-12-03T08:17:09Z",
+              "fetched_at": "2026-12-03T08:20:12Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/api/v1/service-catalog",
@@ -7064,7 +7102,7 @@
             },
             {
               "body_bytes": 39471,
-              "fetched_at": "2026-12-03T08:17:09Z",
+              "fetched_at": "2026-12-03T08:20:12Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/api/agent/v1/openapi.json",
@@ -7340,12 +7378,12 @@
           "title": "Shopify and ChatGPT default-on merchant"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:10Z",
+          "fetched_at": "2026-12-03T08:20:13Z",
           "friction_score": 0,
           "hops": [
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:10Z",
+              "fetched_at": "2026-12-03T08:20:13Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/README.md",
@@ -7358,7 +7396,7 @@
             },
             {
               "body_bytes": 2758,
-              "fetched_at": "2026-12-03T08:17:10Z",
+              "fetched_at": "2026-12-03T08:20:13Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/README.md",
@@ -7371,7 +7409,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:10Z",
+              "fetched_at": "2026-12-03T08:20:13Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/action.yml",
@@ -7384,7 +7422,7 @@
             },
             {
               "body_bytes": 1525,
-              "fetched_at": "2026-12-03T08:17:10Z",
+              "fetched_at": "2026-12-03T08:20:13Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/acp-feed-lint/action.yml",
@@ -7397,7 +7435,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:10Z",
+              "fetched_at": "2026-12-03T08:20:14Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/acp-feed-lint/SKILL.md",
@@ -7410,7 +7448,7 @@
             },
             {
               "body_bytes": 2951,
-              "fetched_at": "2026-12-03T08:17:11Z",
+              "fetched_at": "2026-12-03T08:20:14Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/acp-feed-lint/SKILL.md",
@@ -7423,7 +7461,7 @@
             },
             {
               "body_bytes": 2900,
-              "fetched_at": "2026-12-03T08:17:11Z",
+              "fetched_at": "2026-12-03T08:20:14Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/start.md",
@@ -7436,7 +7474,7 @@
             },
             {
               "body_bytes": 34493,
-              "fetched_at": "2026-12-03T08:17:11Z",
+              "fetched_at": "2026-12-03T08:20:15Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-storefront.json",
@@ -7449,7 +7487,7 @@
             },
             {
               "body_bytes": 588,
-              "fetched_at": "2026-12-03T08:17:11Z",
+              "fetched_at": "2026-12-03T08:20:15Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
@@ -7816,12 +7854,12 @@
           "title": "Official MCP registry publisher"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:12Z",
+          "fetched_at": "2026-12-03T08:20:15Z",
           "friction_score": 8,
           "hops": [
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:12Z",
+              "fetched_at": "2026-12-03T08:20:15Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/README.md",
@@ -7834,7 +7872,7 @@
             },
             {
               "body_bytes": 4236,
-              "fetched_at": "2026-12-03T08:17:12Z",
+              "fetched_at": "2026-12-03T08:20:15Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/README.md",
@@ -7847,7 +7885,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:12Z",
+              "fetched_at": "2026-12-03T08:20:16Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/action.yml",
@@ -7860,7 +7898,7 @@
             },
             {
               "body_bytes": 2796,
-              "fetched_at": "2026-12-03T08:17:12Z",
+              "fetched_at": "2026-12-03T08:20:16Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-registry-lint/action.yml",
@@ -7873,7 +7911,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:13Z",
+              "fetched_at": "2026-12-03T08:20:16Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-registry-lint/SKILL.md",
@@ -7886,7 +7924,7 @@
             },
             {
               "body_bytes": 3208,
-              "fetched_at": "2026-12-03T08:17:13Z",
+              "fetched_at": "2026-12-03T08:20:16Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-registry-lint/SKILL.md",
@@ -7899,7 +7937,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:13Z",
+              "fetched_at": "2026-12-03T08:20:16Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/server.json",
@@ -7912,7 +7950,7 @@
             },
             {
               "body_bytes": 635,
-              "fetched_at": "2026-12-03T08:17:13Z",
+              "fetched_at": "2026-12-03T08:20:17Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/server.json",
@@ -7925,7 +7963,7 @@
             },
             {
               "body_bytes": 0,
-              "fetched_at": "2026-12-03T08:17:13Z",
+              "fetched_at": "2026-12-03T08:20:17Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/glama.json",
@@ -7938,7 +7976,7 @@
             },
             {
               "body_bytes": 103,
-              "fetched_at": "2026-12-03T08:17:14Z",
+              "fetched_at": "2026-12-03T08:20:17Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/mcp-registry/glama.json",
@@ -7951,7 +7989,7 @@
             },
             {
               "body_bytes": 588,
-              "fetched_at": "2026-12-03T08:17:14Z",
+              "fetched_at": "2026-12-03T08:20:18Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://samedaydesk.com/.well-known/mcp.json",
@@ -7964,7 +8002,7 @@
             },
             {
               "body_bytes": 969,
-              "fetched_at": "2026-12-03T08:17:14Z",
+              "fetched_at": "2026-12-03T08:20:18Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://ein.llc/.well-known/mcp.json",
@@ -7977,7 +8015,7 @@
             },
             {
               "body_bytes": 78126,
-              "fetched_at": "2026-12-03T08:17:14Z",
+              "fetched_at": "2026-12-03T08:20:18Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/commons/units-mcp.json",
@@ -8539,12 +8577,12 @@
           "title": "External developer via skills.sh"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:15Z",
+          "fetched_at": "2026-12-03T08:20:18Z",
           "friction_score": 14,
           "hops": [
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:15Z",
+              "fetched_at": "2026-12-03T08:20:18Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/a2a-card-lint",
@@ -8557,7 +8595,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:15Z",
+              "fetched_at": "2026-12-03T08:20:19Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/acp-feed-lint",
@@ -8570,7 +8608,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:15Z",
+              "fetched_at": "2026-12-03T08:20:19Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-discoverability-audit",
@@ -8583,7 +8621,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:15Z",
+              "fetched_at": "2026-12-03T08:20:20Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-storefront-lint",
@@ -8596,7 +8634,7 @@
             },
             {
               "body_bytes": 4469,
-              "fetched_at": "2026-12-03T08:17:15Z",
+              "fetched_at": "2026-12-03T08:20:20Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-surface-budget-audit",
@@ -8609,7 +8647,7 @@
             },
             {
               "body_bytes": 4363,
-              "fetched_at": "2026-12-03T08:17:16Z",
+              "fetched_at": "2026-12-03T08:20:20Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/company-enrich",
@@ -8622,7 +8660,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:16Z",
+              "fetched_at": "2026-12-03T08:20:21Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/contract-qualified-search",
@@ -8635,7 +8673,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:16Z",
+              "fetched_at": "2026-12-03T08:20:21Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/deep-audit",
@@ -8648,7 +8686,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:17Z",
+              "fetched_at": "2026-12-03T08:20:21Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/ein-llc-activation-continuation",
@@ -8661,7 +8699,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:17Z",
+              "fetched_at": "2026-12-03T08:20:21Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/lockfile-defect-report",
@@ -8674,7 +8712,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:18Z",
+              "fetched_at": "2026-12-03T08:20:22Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-registry-lint",
@@ -8687,7 +8725,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:18Z",
+              "fetched_at": "2026-12-03T08:20:22Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-wire-check",
@@ -8700,7 +8738,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:18Z",
+              "fetched_at": "2026-12-03T08:20:23Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/morpho-risk",
@@ -8713,7 +8751,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:19Z",
+              "fetched_at": "2026-12-03T08:20:23Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/neomorphic-lab-doctor",
@@ -8726,7 +8764,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:19Z",
+              "fetched_at": "2026-12-03T08:20:23Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/opportunity-preflight",
@@ -8739,7 +8777,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:19Z",
+              "fetched_at": "2026-12-03T08:20:23Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/payment-offer-preflight",
@@ -8752,7 +8790,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:20Z",
+              "fetched_at": "2026-12-03T08:20:24Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/public-careers-board",
@@ -8765,7 +8803,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:20Z",
+              "fetched_at": "2026-12-03T08:20:24Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/received-useful-work",
@@ -8778,7 +8816,7 @@
             },
             {
               "body_bytes": 2328,
-              "fetched_at": "2026-12-03T08:17:20Z",
+              "fetched_at": "2026-12-03T08:20:24Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/repo-security-scan",
@@ -8791,7 +8829,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:21Z",
+              "fetched_at": "2026-12-03T08:20:24Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-machine-commerce",
@@ -8804,7 +8842,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:22Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-task-result",
@@ -8817,7 +8855,7 @@
             },
             {
               "body_bytes": 2460,
-              "fetched_at": "2026-12-03T08:17:22Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/schema-generate",
@@ -8830,7 +8868,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:22Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/settlement-proof",
@@ -8843,7 +8881,7 @@
             },
             {
               "body_bytes": 2627,
-              "fetched_at": "2026-12-03T08:17:22Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/transaction-receipt",
@@ -8856,7 +8894,7 @@
             },
             {
               "body_bytes": 4698,
-              "fetched_at": "2026-12-03T08:17:22Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-enrich",
@@ -8869,7 +8907,7 @@
             },
             {
               "body_bytes": 5220,
-              "fetched_at": "2026-12-03T08:17:23Z",
+              "fetched_at": "2026-12-03T08:20:25Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-policy-safety",
@@ -8882,7 +8920,7 @@
             },
             {
               "body_bytes": 2808,
-              "fetched_at": "2026-12-03T08:17:23Z",
+              "fetched_at": "2026-12-03T08:20:26Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/web-extract",
@@ -8895,7 +8933,20 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:23Z",
+              "fetched_at": "2026-12-03T08:20:27Z",
+              "fetched_at_source": "hop",
+              "method": "GET",
+              "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+              "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+              "sha256_missing": false,
+              "sha256_null_in_baseline": false,
+              "status": 404,
+              "step": "download webmcp-lint",
+              "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint"
+            },
+            {
+              "body_bytes": 21,
+              "fetched_at": "2026-12-03T08:20:27Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-bazaar-check",
@@ -8908,7 +8959,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:23Z",
+              "fetched_at": "2026-12-03T08:20:28Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-cors-and-tags-check",
@@ -8921,7 +8972,7 @@
             },
             {
               "body_bytes": 21,
-              "fetched_at": "2026-12-03T08:17:23Z",
+              "fetched_at": "2026-12-03T08:20:28Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch",
@@ -9093,16 +9144,16 @@
           "title": "Live badge and telemetry consumer"
         },
         "v4": {
-          "fetched_at": "2026-12-03T08:17:24Z",
+          "fetched_at": "2026-12-03T08:20:28Z",
           "friction_score": 0,
           "hops": [
             {
-              "body_bytes": 3737,
-              "fetched_at": "2026-12-03T08:17:24Z",
+              "body_bytes": 3740,
+              "fetched_at": "2026-12-03T08:20:28Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/telemetry/summary",
-              "sha256": "e25d5456d8f85b9d6310cf9e54f60df7650a48837597eddb10d51444233cc4be",
+              "sha256": "3642c6c01df83e41f1353cbb3538fa5e8a938ac89ec49826db984eb7e4066200",
               "sha256_missing": false,
               "sha256_null_in_baseline": false,
               "status": 200,
@@ -9111,7 +9162,7 @@
             },
             {
               "body_bytes": 468,
-              "fetched_at": "2026-12-03T08:17:24Z",
+              "fetched_at": "2026-12-03T08:20:28Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/badge.svg?experiment=doctor",
@@ -9123,12 +9174,12 @@
               "url": "https://api.neomorphic.io/api/lab/v1/badge.svg?experiment=doctor"
             },
             {
-              "body_bytes": 3737,
-              "fetched_at": "2026-12-03T08:17:24Z",
+              "body_bytes": 3740,
+              "fetched_at": "2026-12-03T08:20:29Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/telemetry/summary",
-              "sha256": "aeb87215bb582728627dc2e953d033fffb8a7eaf0cdd24fc1cc6fcd0977a1391",
+              "sha256": "f8fc2355b9707b6c19727c0bf1bd1b0dbe57bed5bfb57444df60f64c5c2bc825",
               "sha256_missing": false,
               "sha256_null_in_baseline": false,
               "status": 200,
@@ -9137,7 +9188,7 @@
             },
             {
               "body_bytes": 20870,
-              "fetched_at": "2026-12-03T08:17:24Z",
+              "fetched_at": "2026-12-03T08:20:29Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://neomorphic.io/lab/conformance-index/",
@@ -9150,7 +9201,7 @@
             },
             {
               "body_bytes": 24639,
-              "fetched_at": "2026-12-03T08:17:25Z",
+              "fetched_at": "2026-12-03T08:20:29Z",
               "fetched_at_source": "hop",
               "method": "GET",
               "requested_url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
@@ -9214,7 +9265,7 @@
       },
       "v4": {
         "body_bytes": 1096777,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:00Z",
         "present": true,
         "sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
         "status": 200
@@ -9247,7 +9298,7 @@
       },
       "v4": {
         "body_bytes": 96073,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:00Z",
         "present": true,
         "sha256": "378ca89c76c43053f8806167d9f760a0b6f8618cc9c896f19dcc684ddb87a1a0",
         "status": 200
@@ -9280,7 +9331,7 @@
       },
       "v4": {
         "body_bytes": 78126,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "present": true,
         "sha256": "0ad095b71de53d4ed5c2ec5d2dcdf6a73c1983e8ae15d825bf5ee5d68b3e52e6",
         "status": 200
@@ -9313,7 +9364,7 @@
       },
       "v4": {
         "body_bytes": 62838,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "present": true,
         "sha256": "a9ea6387d83c0ef1c31e38fed310b39ad7617c814be0a1febeb424a080a622c1",
         "status": 200
@@ -9346,7 +9397,7 @@
       },
       "v4": {
         "body_bytes": 34493,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "present": true,
         "sha256": "df6873cdab3e4434d2863bc066ee8ac2239c4c1afe42b7f03037f209a85aa7e7",
         "status": 200
@@ -9379,7 +9430,7 @@
       },
       "v4": {
         "body_bytes": 20870,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "present": true,
         "sha256": "363fdc5319770205e19af70c8a893cd9782a8f5054449710c654043c12346ad5",
         "status": 200
@@ -9412,7 +9463,7 @@
       },
       "v4": {
         "body_bytes": 24639,
-        "fetched_at": "2026-12-03T08:16:58Z",
+        "fetched_at": "2026-12-03T08:20:01Z",
         "present": true,
         "sha256": "6cf9dfb9b852dd7c8dfe2aed3fb9102a0592926a294fded2fcc801da43274570",
         "status": 200
@@ -9445,7 +9496,7 @@
       },
       "v4": {
         "body_bytes": 24793,
-        "fetched_at": "2026-12-03T08:17:07Z",
+        "fetched_at": "2026-12-03T08:20:10Z",
         "present": true,
         "sha256": "427e92ecb36a75438ad20060e1fc2e4b3b57c50cc2e1e1b63be24adc67452a48",
         "status": 200
@@ -9478,7 +9529,7 @@
       },
       "v4": {
         "body_bytes": 2805,
-        "fetched_at": "2026-12-03T08:17:07Z",
+        "fetched_at": "2026-12-03T08:20:10Z",
         "present": true,
         "sha256": "4372c849b3815b691047fbde6085cf16931ae8ae2f4e6958787e422796d88beb",
         "status": 200
@@ -9511,7 +9562,7 @@
       },
       "v4": {
         "body_bytes": 2805,
-        "fetched_at": "2026-12-03T08:17:07Z",
+        "fetched_at": "2026-12-03T08:20:10Z",
         "present": true,
         "sha256": "4372c849b3815b691047fbde6085cf16931ae8ae2f4e6958787e422796d88beb",
         "status": 200
@@ -9543,10 +9594,10 @@
         "status": 200
       },
       "v4": {
-        "body_bytes": 3737,
-        "fetched_at": "2026-12-03T08:17:24Z",
+        "body_bytes": 3740,
+        "fetched_at": "2026-12-03T08:20:28Z",
         "present": true,
-        "sha256": "e25d5456d8f85b9d6310cf9e54f60df7650a48837597eddb10d51444233cc4be",
+        "sha256": "3642c6c01df83e41f1353cbb3538fa5e8a938ac89ec49826db984eb7e4066200",
         "status": 200
       }
     },
@@ -9577,7 +9628,7 @@
       },
       "v4": {
         "body_bytes": 697,
-        "fetched_at": "2026-12-03T08:17:09Z",
+        "fetched_at": "2026-12-03T08:20:12Z",
         "present": true,
         "sha256": "a8fe9e243be08ab530902a1792bc97a2150e75092dcf3cea3cb950de79ab547d",
         "status": 405
@@ -9610,7 +9661,7 @@
       },
       "v4": {
         "body_bytes": 694,
-        "fetched_at": "2026-12-03T08:17:09Z",
+        "fetched_at": "2026-12-03T08:20:12Z",
         "present": true,
         "sha256": "487a3ba613c0935950a24a90b92931d6ed3d98c149b598f32099316a2b4bb8b7",
         "status": 200
@@ -9643,9 +9694,9 @@
       },
       "v4": {
         "body_bytes": 62866,
-        "fetched_at": "2026-12-03T08:17:06Z",
+        "fetched_at": "2026-12-03T08:20:09Z",
         "present": true,
-        "sha256": "88b2a12a748da0970d4307e742dbe435c4368ab0cc64c21c7874ad9e07fc3101",
+        "sha256": "960b8b6146864cbde939303fa5792eec44185e1c3b5087877044a762d36ba108",
         "status": 200
       }
     },
@@ -9676,7 +9727,7 @@
       },
       "v4": {
         "body_bytes": 16958,
-        "fetched_at": "2026-12-03T08:16:56Z",
+        "fetched_at": "2026-12-03T08:19:59Z",
         "present": true,
         "sha256": "7d8177fd9c40e175ef891740ec5f387168549f7914a5b8d63f3adbaa5dd9a195",
         "status": 200
@@ -9709,7 +9760,7 @@
       },
       "v4": {
         "body_bytes": 1937,
-        "fetched_at": "2026-12-03T08:16:56Z",
+        "fetched_at": "2026-12-03T08:19:59Z",
         "present": true,
         "sha256": "c881297949026b4b04c6c34bf1f7d0d05eec470a0d35237fc4b83052d1d807e0",
         "status": 200
@@ -9742,7 +9793,7 @@
       },
       "v4": {
         "body_bytes": 42859,
-        "fetched_at": "2026-12-03T08:16:56Z",
+        "fetched_at": "2026-12-03T08:19:59Z",
         "present": true,
         "sha256": "a6dbffc0746e65eb058c7ecf51288c307e83c16bca7f266372c3356730cf1d35",
         "status": 200
@@ -9775,7 +9826,7 @@
       },
       "v4": {
         "body_bytes": 139282,
-        "fetched_at": "2026-12-03T08:16:57Z",
+        "fetched_at": "2026-12-03T08:20:00Z",
         "present": true,
         "sha256": "4c6f560dab1fc8b894431e02804d485ce02781f8e192a3296352dce7df4f659c",
         "status": 200
@@ -9808,7 +9859,7 @@
       },
       "v4": {
         "body_bytes": 2900,
-        "fetched_at": "2026-12-03T08:16:59Z",
+        "fetched_at": "2026-12-03T08:20:02Z",
         "present": true,
         "sha256": "144bda5ac2f8b595adbbe1dffb85c83a6d5a1de27c0af6c2e2be17bb5d8cca6f",
         "status": 200
@@ -9841,7 +9892,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:16:59Z",
+        "fetched_at": "2026-12-03T08:20:02Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -9874,7 +9925,7 @@
       },
       "v4": {
         "body_bytes": 11280,
-        "fetched_at": "2026-12-03T08:16:59Z",
+        "fetched_at": "2026-12-03T08:20:02Z",
         "present": true,
         "sha256": "fde6b30ee190cc396707f05e514dab0861465cb5eb4bfdc9622c847c6108cf80",
         "status": 200
@@ -9907,7 +9958,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:00Z",
+        "fetched_at": "2026-12-03T08:20:03Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -9940,7 +9991,7 @@
       },
       "v4": {
         "body_bytes": 4229,
-        "fetched_at": "2026-12-03T08:17:00Z",
+        "fetched_at": "2026-12-03T08:20:03Z",
         "present": true,
         "sha256": "d5dc62cd5fe829340172799b675a892eda90e39d7e4b20936a321af16639cf59",
         "status": 200
@@ -9973,7 +10024,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:00Z",
+        "fetched_at": "2026-12-03T08:20:03Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10006,7 +10057,7 @@
       },
       "v4": {
         "body_bytes": 3461,
-        "fetched_at": "2026-12-03T08:17:00Z",
+        "fetched_at": "2026-12-03T08:20:03Z",
         "present": true,
         "sha256": "1e0c10964618b98c35974817203f4487fa27ee9424c362d4dbb449a5dafc7000",
         "status": 200
@@ -10039,7 +10090,7 @@
       },
       "v4": {
         "body_bytes": 588,
-        "fetched_at": "2026-12-03T08:17:01Z",
+        "fetched_at": "2026-12-03T08:20:04Z",
         "present": true,
         "sha256": "003dd67df459d7a681fc8dd8735c6034e63e0620261ea273235bde96c8d59f90",
         "status": 200
@@ -10072,7 +10123,7 @@
       },
       "v4": {
         "body_bytes": 22401,
-        "fetched_at": "2026-12-03T08:17:01Z",
+        "fetched_at": "2026-12-03T08:20:05Z",
         "present": true,
         "sha256": "bd8f89879949cd23832f145ae669941ea607e1a7874e307d48c93cb2472fcb24",
         "status": 200
@@ -10105,7 +10156,7 @@
       },
       "v4": {
         "body_bytes": 12138,
-        "fetched_at": "2026-12-03T08:17:02Z",
+        "fetched_at": "2026-12-03T08:20:05Z",
         "present": true,
         "sha256": "a15537923fb656393837b479a2130b642d52bca17c022dc35aa3c2b0d1c38ff3",
         "status": 200
@@ -10138,7 +10189,7 @@
       },
       "v4": {
         "body_bytes": 4558,
-        "fetched_at": "2026-12-03T08:17:02Z",
+        "fetched_at": "2026-12-03T08:20:05Z",
         "present": true,
         "sha256": "cfa0371cc39c7626d944008fe5b6b280c3edc1e8f7f5f3dd85224a8330fe2b81",
         "status": 200
@@ -10171,7 +10222,7 @@
       },
       "v4": {
         "body_bytes": 5713,
-        "fetched_at": "2026-12-03T08:17:03Z",
+        "fetched_at": "2026-12-03T08:20:06Z",
         "present": true,
         "sha256": "f81fa3aea27603f963f0b4321818e1aae7439cd86819b0d56d42e2b2ae19932e",
         "status": 200
@@ -10204,7 +10255,7 @@
       },
       "v4": {
         "body_bytes": 969,
-        "fetched_at": "2026-12-03T08:17:03Z",
+        "fetched_at": "2026-12-03T08:20:06Z",
         "present": true,
         "sha256": "84156ad50d343d870663f8681778bc3b52227350d25a5dbb2d51ad23a78e5b8c",
         "status": 200
@@ -10237,7 +10288,7 @@
       },
       "v4": {
         "body_bytes": 16747,
-        "fetched_at": "2026-12-03T08:17:03Z",
+        "fetched_at": "2026-12-03T08:20:06Z",
         "present": true,
         "sha256": "92e165129d523e08a41e7d89ddb073bb9b2e52cb62a9481ec149f59a1bda9e06",
         "status": 200
@@ -10270,7 +10321,7 @@
       },
       "v4": {
         "body_bytes": 16120,
-        "fetched_at": "2026-12-03T08:17:03Z",
+        "fetched_at": "2026-12-03T08:20:06Z",
         "present": true,
         "sha256": "2f427ab842fa3d79a61d1efc06fa583ca571260ea5a71c707835e976bcc8a3de",
         "status": 200
@@ -10303,7 +10354,7 @@
       },
       "v4": {
         "body_bytes": 17700,
-        "fetched_at": "2026-12-03T08:17:03Z",
+        "fetched_at": "2026-12-03T08:20:06Z",
         "present": true,
         "sha256": "0f022e104a2a19a51405eaba029dff707993396e5ef3d839243090bdf4a97a42",
         "status": 200
@@ -10336,7 +10387,7 @@
       },
       "v4": {
         "body_bytes": 15632,
-        "fetched_at": "2026-12-03T08:17:04Z",
+        "fetched_at": "2026-12-03T08:20:07Z",
         "present": true,
         "sha256": "89280046b671f2e985bfc958da3fc80d4617fd0115a93d4034a797798edbcb47",
         "status": 200
@@ -10369,7 +10420,7 @@
       },
       "v4": {
         "body_bytes": 778,
-        "fetched_at": "2026-12-03T08:17:04Z",
+        "fetched_at": "2026-12-03T08:20:07Z",
         "present": true,
         "sha256": "4daa94ac2af3ad3c27f8ff2107537d6a804a423bd17a2df0ad59bf1bed83ed77",
         "status": 200
@@ -10402,7 +10453,7 @@
       },
       "v4": {
         "body_bytes": 762,
-        "fetched_at": "2026-12-03T08:17:04Z",
+        "fetched_at": "2026-12-03T08:20:07Z",
         "present": true,
         "sha256": "9bc26d12b73f38dcb70db839890ef1e4a3f364ab4d55f719c21c0dab93d22183",
         "status": 200
@@ -10435,7 +10486,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:05Z",
+        "fetched_at": "2026-12-03T08:20:08Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10468,7 +10519,7 @@
       },
       "v4": {
         "body_bytes": 1772,
-        "fetched_at": "2026-12-03T08:17:05Z",
+        "fetched_at": "2026-12-03T08:20:08Z",
         "present": true,
         "sha256": "4d96a7b83d6707a389e599d0bd39e353a4644b40221326935be7a4acc2a9bc30",
         "status": 200
@@ -10501,7 +10552,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:05Z",
+        "fetched_at": "2026-12-03T08:20:08Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10534,7 +10585,7 @@
       },
       "v4": {
         "body_bytes": 2048,
-        "fetched_at": "2026-12-03T08:17:05Z",
+        "fetched_at": "2026-12-03T08:20:08Z",
         "present": true,
         "sha256": "3db92cb6315ac2199cb437ed588adfd95bfc617ccca74ad2da4be5899161f496",
         "status": 200
@@ -10567,9 +10618,9 @@
       },
       "v4": {
         "body_bytes": 12704,
-        "fetched_at": "2026-12-03T08:17:06Z",
+        "fetched_at": "2026-12-03T08:20:09Z",
         "present": true,
-        "sha256": "38012c3e70e7d5d98d053bce9a5b1e666ed6e5afee94e8a149d8070b4d413147",
+        "sha256": "9898ae2c3e2e3e84bdeb19c684614c87c572729ff88512dac7fd7aae9dda90c5",
         "status": 402
       }
     },
@@ -10600,7 +10651,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:06Z",
+        "fetched_at": "2026-12-03T08:20:09Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 204
@@ -10633,7 +10684,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:06Z",
+        "fetched_at": "2026-12-03T08:20:10Z",
         "present": true,
         "sha256": null,
         "status": 402
@@ -10666,7 +10717,7 @@
       },
       "v4": {
         "body_bytes": 6525,
-        "fetched_at": "2026-12-03T08:17:07Z",
+        "fetched_at": "2026-12-03T08:20:11Z",
         "present": true,
         "sha256": "6a615a6b4ea8cff84fea056a33361f4e557664aae958ef19321f2e5cf71a7320",
         "status": 200
@@ -10699,7 +10750,7 @@
       },
       "v4": {
         "body_bytes": 2934,
-        "fetched_at": "2026-12-03T08:17:08Z",
+        "fetched_at": "2026-12-03T08:20:11Z",
         "present": true,
         "sha256": "691f61616a7c8dc2de474f9c1c275086534063ab7e218f20c407eddb3d1c7c03",
         "status": 200
@@ -10732,7 +10783,7 @@
       },
       "v4": {
         "body_bytes": 20040,
-        "fetched_at": "2026-12-03T08:17:08Z",
+        "fetched_at": "2026-12-03T08:20:11Z",
         "present": true,
         "sha256": "2e6105ec4dc78fabafca207ddb0ce57c6b4b999ed557118ded7b7758dd9f486c",
         "status": 200
@@ -10765,7 +10816,7 @@
       },
       "v4": {
         "body_bytes": 51486,
-        "fetched_at": "2026-12-03T08:17:09Z",
+        "fetched_at": "2026-12-03T08:20:12Z",
         "present": true,
         "sha256": "113fc1cf004a5d1fe8fa16ede3bbbe63bc430b64bae1e114c54b02a5acf56a02",
         "status": 200
@@ -10798,7 +10849,7 @@
       },
       "v4": {
         "body_bytes": 39471,
-        "fetched_at": "2026-12-03T08:17:09Z",
+        "fetched_at": "2026-12-03T08:20:12Z",
         "present": true,
         "sha256": "5b326a37d9003781ea888becb05fbad65dbbd499f1abe469294f553acc6b7457",
         "status": 200
@@ -10831,7 +10882,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:10Z",
+        "fetched_at": "2026-12-03T08:20:13Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10864,7 +10915,7 @@
       },
       "v4": {
         "body_bytes": 2758,
-        "fetched_at": "2026-12-03T08:17:10Z",
+        "fetched_at": "2026-12-03T08:20:13Z",
         "present": true,
         "sha256": "33a1fb7668e59326b1530072e45f6c0311dff7516ec03e331d4e594bb7a50cbb",
         "status": 200
@@ -10897,7 +10948,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:10Z",
+        "fetched_at": "2026-12-03T08:20:13Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10930,7 +10981,7 @@
       },
       "v4": {
         "body_bytes": 1525,
-        "fetched_at": "2026-12-03T08:17:10Z",
+        "fetched_at": "2026-12-03T08:20:13Z",
         "present": true,
         "sha256": "cb68899ab4103163951d886a68b0ee99ab4166e97c7daf1b025a9e29986eda00",
         "status": 200
@@ -10963,7 +11014,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:10Z",
+        "fetched_at": "2026-12-03T08:20:14Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -10996,7 +11047,7 @@
       },
       "v4": {
         "body_bytes": 2951,
-        "fetched_at": "2026-12-03T08:17:11Z",
+        "fetched_at": "2026-12-03T08:20:14Z",
         "present": true,
         "sha256": "f3a7340e9ac4f7d2c7dbae3ec1bc9f5529f5de0ac8bd19f87429678562fc776c",
         "status": 200
@@ -11029,7 +11080,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:12Z",
+        "fetched_at": "2026-12-03T08:20:15Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -11062,7 +11113,7 @@
       },
       "v4": {
         "body_bytes": 4236,
-        "fetched_at": "2026-12-03T08:17:12Z",
+        "fetched_at": "2026-12-03T08:20:15Z",
         "present": true,
         "sha256": "4c833f3db7774ade912818397a27ec7f43dac1a6340278ec609c8a6ed18df230",
         "status": 200
@@ -11095,7 +11146,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:12Z",
+        "fetched_at": "2026-12-03T08:20:16Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -11128,7 +11179,7 @@
       },
       "v4": {
         "body_bytes": 2796,
-        "fetched_at": "2026-12-03T08:17:12Z",
+        "fetched_at": "2026-12-03T08:20:16Z",
         "present": true,
         "sha256": "82bffe6eac3321eb537e518728766dad632301191dfaf784cf2d87f8b70d02b2",
         "status": 200
@@ -11161,7 +11212,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:13Z",
+        "fetched_at": "2026-12-03T08:20:16Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -11194,7 +11245,7 @@
       },
       "v4": {
         "body_bytes": 3208,
-        "fetched_at": "2026-12-03T08:17:13Z",
+        "fetched_at": "2026-12-03T08:20:16Z",
         "present": true,
         "sha256": "546ac3295a90233c09442a110d8399c57b44bd406d2f60e07c9e4b77b87603f5",
         "status": 200
@@ -11227,7 +11278,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:13Z",
+        "fetched_at": "2026-12-03T08:20:16Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -11260,7 +11311,7 @@
       },
       "v4": {
         "body_bytes": 635,
-        "fetched_at": "2026-12-03T08:17:13Z",
+        "fetched_at": "2026-12-03T08:20:17Z",
         "present": true,
         "sha256": "555ab650d432e43bc65e9402382ab48d11111ccd06a361ea614e72e9ae2e0c59",
         "status": 200
@@ -11293,7 +11344,7 @@
       },
       "v4": {
         "body_bytes": 0,
-        "fetched_at": "2026-12-03T08:17:13Z",
+        "fetched_at": "2026-12-03T08:20:17Z",
         "present": true,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "status": 302
@@ -11326,7 +11377,7 @@
       },
       "v4": {
         "body_bytes": 103,
-        "fetched_at": "2026-12-03T08:17:14Z",
+        "fetched_at": "2026-12-03T08:20:17Z",
         "present": true,
         "sha256": "556621813fba3313eef7ad1825f538f86e2b6e8ba5b4b6fdd5df92f6280193d8",
         "status": 200
@@ -11359,7 +11410,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:15Z",
+        "fetched_at": "2026-12-03T08:20:18Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11392,7 +11443,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:15Z",
+        "fetched_at": "2026-12-03T08:20:19Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11425,7 +11476,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:15Z",
+        "fetched_at": "2026-12-03T08:20:19Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11458,7 +11509,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:15Z",
+        "fetched_at": "2026-12-03T08:20:20Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11491,7 +11542,7 @@
       },
       "v4": {
         "body_bytes": 4469,
-        "fetched_at": "2026-12-03T08:17:15Z",
+        "fetched_at": "2026-12-03T08:20:20Z",
         "present": true,
         "sha256": "5833df1dfc29814c7ca84b84371fe6229fd52d12885399f0caa23bde21cfc761",
         "status": 200
@@ -11524,7 +11575,7 @@
       },
       "v4": {
         "body_bytes": 4363,
-        "fetched_at": "2026-12-03T08:17:16Z",
+        "fetched_at": "2026-12-03T08:20:20Z",
         "present": true,
         "sha256": "b2427329b5f5c48e8f8aa856f35676a7295eb063279b90e0dd5f515b95763443",
         "status": 200
@@ -11557,7 +11608,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:16Z",
+        "fetched_at": "2026-12-03T08:20:21Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11590,7 +11641,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:16Z",
+        "fetched_at": "2026-12-03T08:20:21Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11623,7 +11674,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:17Z",
+        "fetched_at": "2026-12-03T08:20:21Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11656,7 +11707,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:17Z",
+        "fetched_at": "2026-12-03T08:20:21Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11689,7 +11740,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:18Z",
+        "fetched_at": "2026-12-03T08:20:22Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11722,7 +11773,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:18Z",
+        "fetched_at": "2026-12-03T08:20:22Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11755,7 +11806,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:18Z",
+        "fetched_at": "2026-12-03T08:20:23Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11788,7 +11839,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:19Z",
+        "fetched_at": "2026-12-03T08:20:23Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11821,7 +11872,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:19Z",
+        "fetched_at": "2026-12-03T08:20:23Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11854,7 +11905,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:19Z",
+        "fetched_at": "2026-12-03T08:20:23Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11887,7 +11938,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:20Z",
+        "fetched_at": "2026-12-03T08:20:24Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11920,7 +11971,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:20Z",
+        "fetched_at": "2026-12-03T08:20:24Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -11953,7 +12004,7 @@
       },
       "v4": {
         "body_bytes": 2328,
-        "fetched_at": "2026-12-03T08:17:20Z",
+        "fetched_at": "2026-12-03T08:20:24Z",
         "present": true,
         "sha256": "5d32c9dc9764da85e9df17118247d573cc60a59a61817969c4caaeaad31cefe3",
         "status": 200
@@ -11986,7 +12037,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:21Z",
+        "fetched_at": "2026-12-03T08:20:24Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12019,7 +12070,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:22Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12052,7 +12103,7 @@
       },
       "v4": {
         "body_bytes": 2460,
-        "fetched_at": "2026-12-03T08:17:22Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "e97c53e90720424f324e152c862c61dbafdf92af27c335b1195e6df6b0927bbf",
         "status": 200
@@ -12085,7 +12136,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:22Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12118,7 +12169,7 @@
       },
       "v4": {
         "body_bytes": 2627,
-        "fetched_at": "2026-12-03T08:17:22Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "cf2ec5b6922d7c1ea3c7777854ebde856a95f1d3145740fc44ff9a0122eae00a",
         "status": 200
@@ -12151,7 +12202,7 @@
       },
       "v4": {
         "body_bytes": 4698,
-        "fetched_at": "2026-12-03T08:17:22Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "da295d864ca5d0bff2b9a95b1141e34551217844bb8adb60cf0c4cc434440bd4",
         "status": 200
@@ -12184,7 +12235,7 @@
       },
       "v4": {
         "body_bytes": 5220,
-        "fetched_at": "2026-12-03T08:17:23Z",
+        "fetched_at": "2026-12-03T08:20:25Z",
         "present": true,
         "sha256": "a57a24cbcc5647afe6c4ee6732674875f18aed286359989a08d3e8dcacee5368",
         "status": 200
@@ -12217,10 +12268,43 @@
       },
       "v4": {
         "body_bytes": 2808,
-        "fetched_at": "2026-12-03T08:17:23Z",
+        "fetched_at": "2026-12-03T08:20:26Z",
         "present": true,
         "sha256": "03cdd485e7b192ca09c3d974e6d20d76a3066db072e1076150ae9c78cb9cbab1",
         "status": 200
+      }
+    },
+    {
+      "method": "GET",
+      "name": "download webmcp-lint",
+      "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+      "v1": {
+        "body_bytes": null,
+        "fetched_at": null,
+        "present": false,
+        "sha256": null,
+        "status": null
+      },
+      "v2": {
+        "body_bytes": null,
+        "fetched_at": null,
+        "present": false,
+        "sha256": null,
+        "status": null
+      },
+      "v3": {
+        "body_bytes": null,
+        "fetched_at": null,
+        "present": false,
+        "sha256": null,
+        "status": null
+      },
+      "v4": {
+        "body_bytes": 21,
+        "fetched_at": "2026-12-03T08:20:27Z",
+        "present": true,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "status": 404
       }
     },
     {
@@ -12250,7 +12334,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:23Z",
+        "fetched_at": "2026-12-03T08:20:27Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12283,7 +12367,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:23Z",
+        "fetched_at": "2026-12-03T08:20:28Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12316,7 +12400,7 @@
       },
       "v4": {
         "body_bytes": 21,
-        "fetched_at": "2026-12-03T08:17:23Z",
+        "fetched_at": "2026-12-03T08:20:28Z",
         "present": true,
         "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
         "status": 404
@@ -12349,7 +12433,7 @@
       },
       "v4": {
         "body_bytes": 468,
-        "fetched_at": "2026-12-03T08:17:24Z",
+        "fetched_at": "2026-12-03T08:20:28Z",
         "present": true,
         "sha256": "9c859c692ddb6e34757fc7758c2b2d75a0e9609b318a56867372c05da270718e",
         "status": 200
