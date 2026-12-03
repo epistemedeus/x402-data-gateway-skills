@@ -530,6 +530,11 @@ class McpWireCheckTest(unittest.TestCase):
             self.assertNotIn("abuse@", raw.lower(), path)
             self.assertNotIn("Neomorphic LLC", raw, path)
 
+    def test_action_contains_the_standalone_commons_helper(self):
+        loaded = Path(MCP.load_commons_candidate().__file__).resolve()
+        self.assertEqual(loaded, (ACTION / "commons_candidate.py").resolve())
+        self.assertEqual(loaded.read_bytes(), (ROOT / "tools" / "commons_candidate.py").read_bytes())
+
     def test_report_to_commons_is_opt_in(self):
         def failing(body, handler):
             if body.get("method") == "initialize":
