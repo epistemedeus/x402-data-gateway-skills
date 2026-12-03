@@ -1,0 +1,712 @@
+{
+  "pack": "Pilot Agent Commerce Skill Pack",
+  "posted": false,
+  "contact": "contact@neomorphic.io",
+  "repository": "epistemedeus/x402-data-gateway-skills",
+  "baseCommit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+  "installAll": "npx skills add epistemedeus/x402-data-gateway-skills --all --yes",
+  "probe": {
+    "header": "X-Pilot-QA: 1",
+    "userAgent": "skills-pack-pilot/0.1 (unpaid read-only; contact@neomorphic.io)",
+    "method": "GET",
+    "countAs": "agent traffic",
+    "customerRevenue": false
+  },
+  "actionsInCheckout": [
+    {
+      "slug": "a2a-card-lint",
+      "name": "A2A card lint",
+      "description": "Unpaid read-only lint of an A2A agent card, legacy agent.json fallback, and response header budget.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/a2a-card-lint",
+      "skillPath": "skills/a2a-card-lint",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill a2a-card-lint --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/a2a-card-lint@MAIN_OR_TAG"
+    },
+    {
+      "slug": "acp-feed-lint",
+      "name": "ACP feed lint",
+      "description": "Unpaid read-only lint of an OpenAI product feed file or URL.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/acp-feed-lint",
+      "skillPath": "skills/acp-feed-lint",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill acp-feed-lint --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/acp-feed-lint@MAIN_OR_TAG"
+    },
+    {
+      "slug": "agent-storefront-lint",
+      "name": "Agent storefront lint",
+      "description": "Unpaid read-only lint of AUTH.md, BILLING.md, llms.txt, the A2A agent card, and the x402 well-known document.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/agent-storefront-lint",
+      "skillPath": "skills/agent-storefront-lint",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill agent-storefront-lint --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/agent-storefront-lint@MAIN_OR_TAG"
+    },
+    {
+      "slug": "mcp-registry-lint",
+      "name": "MCP registry lint",
+      "description": "Unpaid read-only lint of server.json, Glama ownership, registry isLatest rows, and optional x402 Bazaar metadata.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/mcp-registry-lint",
+      "skillPath": "skills/mcp-registry-lint",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill mcp-registry-lint --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/mcp-registry-lint@MAIN_OR_TAG"
+    },
+    {
+      "slug": "mcp-wire-check",
+      "name": "MCP wire check",
+      "description": "Unpaid read-only MCP Streamable HTTP initialize, tools/list cursor, and schema check.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/mcp-wire-check",
+      "skillPath": "skills/mcp-wire-check",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill mcp-wire-check --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/mcp-wire-check@MAIN_OR_TAG"
+    },
+    {
+      "slug": "webmcp-lint",
+      "name": "WebMCP lint",
+      "description": "Unpaid read-only lint of document.modelContext.registerTool, removed navigator.modelContext, window.toolManager, and declarative form tools.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/webmcp-lint",
+      "skillPath": "skills/webmcp-lint",
+      "skillVersion": "2.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill webmcp-lint --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/webmcp-lint@MAIN_OR_TAG"
+    },
+    {
+      "slug": "x402-bazaar-check",
+      "name": "x402 bazaar check",
+      "description": "Unpaid GET, HEAD, and OPTIONS check that a 402 exposes valid extensions.bazaar metadata.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/x402-bazaar-check",
+      "skillPath": "skills/x402-bazaar-check",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill x402-bazaar-check --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/x402-bazaar-check@MAIN_OR_TAG"
+    },
+    {
+      "slug": "x402-cors-and-tags-check",
+      "name": "x402 CORS and tags check",
+      "description": "Fail when an x402 402 is not browser-readable, exceeds 5 tags, or PAYMENT-REQUIRED exceeds 8190 bytes.",
+      "author": "neomorphic",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/x402-cors-and-tags-check",
+      "skillPath": "skills/x402-cors-and-tags-check",
+      "skillVersion": "0.2.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill x402-cors-and-tags-check --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/x402-cors-and-tags-check@MAIN_OR_TAG"
+    },
+    {
+      "slug": "x402-wire-watch",
+      "name": "x402 wire watch",
+      "description": "Unpaid read-only watch for header size, CORS expose headers, resource.tags, and status drift.",
+      "author": "SameDayDesk",
+      "license": "MIT",
+      "inCheckout": true,
+      "actionPath": "actions/x402-wire-watch",
+      "skillPath": "skills/x402-wire-watch",
+      "skillVersion": "0.1.0",
+      "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill x402-wire-watch --yes",
+      "uses": "epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@MAIN_OR_TAG"
+    }
+  ],
+  "action10": {
+    "number": 10,
+    "slug": "mpp-and-ucp-check",
+    "name": "MPP and UCP check",
+    "license": "MIT",
+    "inCheckout": false,
+    "pullRequest": 78,
+    "pullRequestUrl": "https://github.com/epistemedeus/x402-data-gateway-skills/pull/78",
+    "actionPath": "actions/mpp-and-ucp-check",
+    "skillPath": "skills/mpp-and-ucp-check",
+    "installShape": "npx skills add epistemedeus/x402-data-gateway-skills --skill mpp-and-ucp-check --yes",
+    "installShapeSource": "repository convention, not a line in the pull request skill file",
+    "uses": "epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@REPLACE_WITH_REVIEWED_COMMIT_SHA",
+    "skillsShDownload": {
+      "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mpp-and-ucp-check",
+      "fetchedAt": "2026-12-03T13:29:09Z",
+      "status": 404,
+      "bytes": 21,
+      "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+      "apiError": "not_found"
+    },
+    "skillsShSearch": {
+      "url": "https://skills.sh/api/search?q=mpp-and-ucp-check&owner=epistemedeus",
+      "fetchedAt": "2026-12-03T13:29:10Z",
+      "status": 200,
+      "bytes": 419,
+      "sha256": "7648cd62aff3681aa843cfb4daffc8767b1dcca2dd24541b858d696efb6b64aa",
+      "searchVersion": "algolia",
+      "count": 0,
+      "skillsLength": 0,
+      "indexed": false
+    }
+  },
+  "skillsSh": {
+    "cohort": "MIT action skills present in this checkout",
+    "cohortSize": 9,
+    "download200": "9/9",
+    "searchIndexed": "0/9",
+    "searchIndexedDefinition": "A hit whose source is epistemedeus/x402-data-gateway-skills. An empty skills array is not a hit.",
+    "searchVersion": "algolia",
+    "windowStart": "2026-12-03T13:29:06Z",
+    "windowEnd": "2026-12-03T13:29:11Z",
+    "webmcpDefaultBranchNote": "The webmcp-lint download body at 2026-12-03T13:29:08Z begins with the default-branch skill text that says v2.0. This branch sets skills/webmcp-lint to 2.1.0. npx skills add reads the default branch.",
+    "directoryPage": {
+      "urls": [
+        "https://skills.sh/epistemedeus/x402-data-gateway-skills",
+        "https://www.skills.sh/epistemedeus/x402-data-gateway-skills"
+      ],
+      "fetchedAt": "2026-12-03T13:29:11Z",
+      "status": 200,
+      "bytes": 69992,
+      "sha256": "ca3d15c349e71593d1630f42f88c6f58347698269157570fc427050de7bffc33",
+      "visibleTotalInstalls": 17,
+      "visibleTotalInstallsNote": "The HTML text says 17 total installs. This run did not recompute 17 from per-skill rows. The cohort download bodies have no install counter. 17 is not customer revenue.",
+      "htmlContainsSlug": {
+        "a2a-card-lint": true,
+        "acp-feed-lint": true,
+        "agent-storefront-lint": true,
+        "mcp-registry-lint": true,
+        "mcp-wire-check": true,
+        "webmcp-lint": true,
+        "x402-bazaar-check": true,
+        "x402-cors-and-tags-check": true,
+        "x402-wire-watch": true,
+        "mpp-and-ucp-check": false
+      },
+      "htmlContainsSlugNote": "Substring presence in the HTML body with the sha256 above. HTML text is not an Algolia search hit and is not search_indexed."
+    },
+    "checks": [
+      {
+        "slug": "a2a-card-lint",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/a2a-card-lint",
+          "fetchedAt": "2026-12-03T13:29:06Z",
+          "status": 200,
+          "bytes": 3564,
+          "sha256": "a7a7a601b6155e37840a654fca8e47ac11a9eb4bc2863f41d9c42286f5d3dc48",
+          "skillName": "a2a-card-lint",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=a2a-card-lint&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:06Z",
+          "status": 200,
+          "bytes": 420,
+          "sha256": "85f65f0a3e7eaace54003f14a40bc8af4c7e1e2883421324c25f7348ad58dc44",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "acp-feed-lint",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/acp-feed-lint",
+          "fetchedAt": "2026-12-03T13:29:06Z",
+          "status": 200,
+          "bytes": 3126,
+          "sha256": "631c3ab4db94341db7508b14c4964c24142b044df42d034d7c5f0cff8dcb6109",
+          "skillName": "acp-feed-lint",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=acp-feed-lint&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:07Z",
+          "status": 200,
+          "bytes": 420,
+          "sha256": "b6f85115742167ee5993913d791e2f3442b633abf438de3505e0eddd42b3b9ed",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "agent-storefront-lint",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-storefront-lint",
+          "fetchedAt": "2026-12-03T13:29:07Z",
+          "status": 200,
+          "bytes": 3812,
+          "sha256": "b26b6c3459bc834694577d9f60e1f4185a0c1c34c0ce13a6510489acad385761",
+          "skillName": "agent-storefront-lint",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=agent-storefront-lint&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:07Z",
+          "status": 200,
+          "bytes": 428,
+          "sha256": "d6e939648bb6584e0eeccf352d86cc43f6212510f2773b430a49e86ade11dbee",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "mcp-registry-lint",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-registry-lint",
+          "fetchedAt": "2026-12-03T13:29:07Z",
+          "status": 200,
+          "bytes": 3383,
+          "sha256": "22529f422d31da4e1d24da50ac34936e146922fcec97cc274120dc4d7b0df289",
+          "skillName": "mcp-registry-lint",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=mcp-registry-lint&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 423,
+          "sha256": "3162b6d331d84fc929e14540884d8091681c2b415b6b29f1c7bf69902a8ab8e7",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "mcp-wire-check",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-wire-check",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 3639,
+          "sha256": "94ae19ebd19a0221a2bb0875956f8ac8e78397a79cd4eacbbfab7651970e2076",
+          "skillName": "mcp-wire-check",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=mcp-wire-check&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 423,
+          "sha256": "7782a84a9cc7e469195a4e4ecc24ae9b4ffd8e5dd4b5c294ff5fc052cb651374",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "webmcp-lint",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 6568,
+          "sha256": "1fcaaf424dd1f70e2c522f2f6ca3637855eb0d49ced56a3ad16a79fc79da7ffb",
+          "skillName": "webmcp-lint",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=webmcp-lint&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 415,
+          "sha256": "716aec8e404f860ad91236ed13ef2680191d36ef8e0b2bd71d114ca0b3e1cb1d",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "x402-bazaar-check",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-bazaar-check",
+          "fetchedAt": "2026-12-03T13:29:08Z",
+          "status": 200,
+          "bytes": 3784,
+          "sha256": "ba1657c9b106ac381b02a1485b4b3bef2205f8e82bc00dccc36d6c0c2b3db9ee",
+          "skillName": "x402-bazaar-check",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=x402-bazaar-check&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:09Z",
+          "status": 200,
+          "bytes": 423,
+          "sha256": "aed48b08408c58daed03887e6e9a638801e6d24c6f2f43ce5801e418d132b35a",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "x402-cors-and-tags-check",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-cors-and-tags-check",
+          "fetchedAt": "2026-12-03T13:29:09Z",
+          "status": 200,
+          "bytes": 3930,
+          "sha256": "5685485b9ba1a514e1a118a6ed493e3426d46fdb8f6b975fca2c0cfdee8e2da8",
+          "skillName": "x402-cors-and-tags-check",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=x402-cors-and-tags-check&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:09Z",
+          "status": 200,
+          "bytes": 433,
+          "sha256": "8d6ae4db87e9c2b763e40a41347a19997dd38c603b358ac0b208909eae6f2080",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      },
+      {
+        "slug": "x402-wire-watch",
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch",
+          "fetchedAt": "2026-12-03T13:29:09Z",
+          "status": 200,
+          "bytes": 4018,
+          "sha256": "2b51db60d04ffbd26c5b315efbd360ba1217a1ba3aa3341016d4d54dde1c506d",
+          "skillName": "x402-wire-watch",
+          "licenseMIT": true,
+          "filePaths": [
+            "SKILL.md"
+          ]
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=x402-wire-watch&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:29:09Z",
+          "status": 200,
+          "bytes": 422,
+          "sha256": "dce4757fd7a321c4261ea2c8d87361a9922da00b8e2a2e80c0c8ee563ec51122",
+          "searchVersion": "algolia",
+          "searchType": "fuzzy",
+          "count": 0,
+          "skillsLength": 0,
+          "indexed": false
+        }
+      }
+    ],
+    "controls": [
+      {
+        "slug": "wallet-enrich",
+        "inCohort": false,
+        "downloadStatus": 200,
+        "downloadFetchedAt": "2026-12-03T13:29:10Z",
+        "downloadSha256": "da295d864ca5d0bff2b9a95b1141e34551217844bb8adb60cf0c4cc434440bd4",
+        "searchStatus": 200,
+        "searchFetchedAt": "2026-12-03T13:29:10Z",
+        "searchSha256": "cdc43522ab543bdda3e4d12c822cfe61940bd191ef54cf61e731e2bd8882d6a1",
+        "searchVersion": "algolia",
+        "count": 2,
+        "indexed": true,
+        "exactSourceMatches": [
+          {
+            "name": "wallet-enrich",
+            "source": "epistemedeus/x402-data-gateway-skills",
+            "keys": [
+              "id",
+              "installs",
+              "name",
+              "skillId",
+              "source"
+            ]
+          }
+        ],
+        "installsCopied": false
+      },
+      {
+        "slug": "company-enrich",
+        "inCohort": false,
+        "downloadStatus": 200,
+        "downloadFetchedAt": "2026-12-03T13:29:10Z",
+        "downloadSha256": "b2427329b5f5c48e8f8aa856f35676a7295eb063279b90e0dd5f515b95763443",
+        "searchStatus": 200,
+        "searchFetchedAt": "2026-12-03T13:29:10Z",
+        "searchSha256": "2b7b1e7fcc21a2ae43b874e1841bd2c9efad97f5bedfb23afa0953e3cd07ef99",
+        "searchVersion": "algolia",
+        "count": 1,
+        "indexed": true,
+        "exactSourceMatches": [
+          {
+            "name": "company-enrich",
+            "source": "epistemedeus/x402-data-gateway-skills",
+            "keys": [
+              "id",
+              "installs",
+              "name",
+              "skillId",
+              "source"
+            ]
+          }
+        ],
+        "installsCopied": false
+      }
+    ],
+    "pairingSkills": [
+      {
+        "slug": "neomorphic-lab-doctor",
+        "pairsWith": "io.github.epistemedeus/neomorphic-commons",
+        "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill neomorphic-lab-doctor --yes",
+        "installLineInSkill": true,
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/neomorphic-lab-doctor",
+          "fetchedAt": "2026-12-03T13:35:24Z",
+          "status": 404,
+          "bytes": 21,
+          "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=neomorphic-lab-doctor&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:35:24Z",
+          "status": 200,
+          "searchVersion": "algolia",
+          "count": 0,
+          "sha256": "fb22c1af8dc8624a7cae12ff7a74f93c97c5e4c4f8cd5511c0e0ffbb640e14f5",
+          "exactSourceMatch": false
+        }
+      },
+      {
+        "slug": "samedaydesk-task-result",
+        "pairsWith": "com.samedaydesk/task-evidence",
+        "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill samedaydesk-task-result --yes",
+        "installLineInSkill": false,
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-task-result",
+          "fetchedAt": "2026-12-03T13:35:24Z",
+          "status": 404,
+          "bytes": 21,
+          "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=samedaydesk-task-result&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:35:24Z",
+          "status": 200,
+          "bytesNote": "sha256 is the first GET. Hit identity is from the immediate follow-up GET of the same URL.",
+          "searchVersion": "algolia",
+          "count": 1,
+          "sha256": "f916005989591f566c1bdf94eb906c763b8f4d68005f520563fe409d10004951",
+          "exactSourceMatch": false,
+          "followUpHit": {
+            "name": "samedaydesk-machine-commerce",
+            "source": "epistemedeus/samedaydesk-skill",
+            "installs": 1
+          }
+        }
+      },
+      {
+        "slug": "ein-llc-activation-continuation",
+        "pairsWith": "io.github.epistemedeus/ein-llc",
+        "install": "npx skills add epistemedeus/x402-data-gateway-skills --skill ein-llc-activation-continuation --yes",
+        "installLineInSkill": false,
+        "download": {
+          "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/ein-llc-activation-continuation",
+          "fetchedAt": "2026-12-03T13:35:24Z",
+          "status": 404,
+          "bytes": 21,
+          "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d"
+        },
+        "search": {
+          "url": "https://skills.sh/api/search?q=ein-llc-activation-continuation&owner=epistemedeus",
+          "fetchedAt": "2026-12-03T13:35:25Z",
+          "status": 200,
+          "bytesNote": "sha256 is the first GET. Hit identity is from the immediate follow-up GET of the same URL.",
+          "searchVersion": "algolia",
+          "count": 1,
+          "sha256": "f31cedc1cde9e3e865dc72380ac6962401610139b233a8b81fedc48a7c016334",
+          "exactSourceMatch": false,
+          "followUpHit": {
+            "name": "ein-llc-activation-continuation",
+            "source": "epistemedeus/ein-llc-skill",
+            "installs": 1
+          }
+        }
+      }
+    ]
+  },
+  "mcpRegistry": [
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/neomorphic-commons",
+      "fetchedAt": "2026-12-03T13:29:11Z",
+      "status": 200,
+      "bytes": 766,
+      "sha256": "e1a8bef7bcf46b14855ac70fd8896e1503884bde01da07def85161e4c12f6754",
+      "serverCount": 1,
+      "matches": [
+        {
+          "name": "io.github.epistemedeus/neomorphic-commons",
+          "version": "1.0.0",
+          "description": "Search dated fixes and check public x402, MPP, MCP, and A2A endpoints.",
+          "websiteUrl": "https://neomorphic.io/commons/",
+          "repository": {
+            "url": "https://github.com/epistemedeus/neomorphic-io",
+            "source": "github"
+          },
+          "remotes": [
+            {
+              "type": "streamable-http",
+              "url": "https://api.neomorphic.io/commons/mcp"
+            }
+          ],
+          "officialStatus": "active",
+          "isLatest": true,
+          "publishedAt": "2026-12-03T10:41:42.619366Z"
+        }
+      ]
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.samedaydesk/task-evidence",
+      "fetchedAt": "2026-12-03T13:29:11Z",
+      "status": 200,
+      "bytes": 777,
+      "sha256": "7caa1871c805ae63a14db6116d46b3a0aae5db23ccbe7c880f8ab4274a48e284",
+      "serverCount": 1,
+      "matches": [
+        {
+          "name": "com.samedaydesk/task-evidence",
+          "version": "1.2.0",
+          "description": "Readiness checks, a paid Fix Pack, TaskMarket reads, and caller-declared funnel evidence.",
+          "websiteUrl": "https://samedaydesk.com",
+          "repository": {
+            "url": "https://github.com/epistemedeus/samedaydesk",
+            "source": "github",
+            "id": "1275235172"
+          },
+          "remotes": [
+            {
+              "type": "streamable-http",
+              "url": "https://samedaydesk.com/mcp"
+            }
+          ],
+          "officialStatus": "active",
+          "isLatest": true,
+          "publishedAt": "2026-10-10T11:03:41.415815Z"
+        }
+      ]
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/ein-llc",
+      "fetchedAt": "2026-12-03T13:29:11Z",
+      "status": 200,
+      "bytes": 3567,
+      "sha256": "a0ef32ba5ca59a5cbdca0773aa237556db76c511cea6f66ff3e2614fc7bec197",
+      "serverCount": 3,
+      "matches": [
+        {
+          "name": "io.github.epistemedeus/ein-llc",
+          "version": "2026.09.24",
+          "description": "A human must claim and pay before EIN.LLC files. Agents may assess, prepare, and read status.",
+          "websiteUrl": null,
+          "repository": {
+            "url": "https://github.com/epistemedeus/ein-llc-lean",
+            "source": "github"
+          },
+          "remotes": [
+            {
+              "type": "streamable-http",
+              "url": "https://ein.llc/mcp"
+            }
+          ],
+          "officialStatus": "active",
+          "isLatest": false,
+          "publishedAt": "2026-10-08T06:05:57.32447Z"
+        },
+        {
+          "name": "io.github.epistemedeus/ein-llc",
+          "version": "2026.11.23",
+          "description": "US company + EIN in any state. 299 USD + state fee. Agent prepares; person reviews and pays.",
+          "websiteUrl": "https://ein.llc/start.md",
+          "repository": {
+            "url": "https://github.com/epistemedeus/ein-llc-lean",
+            "source": "github"
+          },
+          "remotes": [
+            {
+              "type": "streamable-http",
+              "url": "https://ein.llc/mcp"
+            }
+          ],
+          "officialStatus": "active",
+          "isLatest": false,
+          "publishedAt": "2026-11-23T18:19:46.097005Z"
+        },
+        {
+          "name": "io.github.epistemedeus/ein-llc",
+          "version": "2026.11.24",
+          "description": "US company + EIN in any state. 299 USD + state fee. Agent prepares; person reviews and pays.",
+          "websiteUrl": "https://ein.llc/start.md",
+          "repository": {
+            "url": "https://github.com/epistemedeus/ein-llc-lean",
+            "source": "github"
+          },
+          "remotes": [
+            {
+              "type": "streamable-http",
+              "url": "https://ein.llc/mcp"
+            }
+          ],
+          "officialStatus": "active",
+          "isLatest": true,
+          "publishedAt": "2026-11-24T18:35:01.791824Z"
+        }
+      ]
+    }
+  ]
+}
