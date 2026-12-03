@@ -1,0 +1,60 @@
+# Packaging template for a future standalone repository.
+# This file is not an action.yml at the root of this repository.
+# Do not publish a Marketplace listing from this path.
+# mpp_and_ucp_check.py is not in this repository. This packet does not add actions/mpp-and-ucp-check/.
+
+name: MPP and UCP check
+description: Unpaid read-only check of MPP Payment challenges, HTTP 401 receipt_required, and x402. No checkout.
+author: SameDayDesk
+branding:
+  icon: search
+  color: blue
+inputs:
+  url:
+    description: HTTPS resource to classify with GET only. The check sends no payment credential.
+    required: false
+    default: ""
+  mpp_url:
+    description: Optional HTTPS URL for one MPP challenge or receipt-gated read. GET only.
+    required: false
+    default: ""
+  ucp_url:
+    description: Optional HTTPS URL of a /.well-known/ucp profile. GET only. Checkout is not called.
+    required: false
+    default: ""
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step. Informational receipt classifications stay non-failing.
+    required: false
+    default: "false"
+outputs:
+  ok:
+    description: true when the report has no error findings. A missing PAYMENT-REQUIRED header on an MPP 402 is not an error.
+    value: ${{ steps.check.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.check.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.check.outputs.warning_count }}
+  info_count:
+    description: Informational findings. HTTP 401 receipt_required is informational, not an x402 error.
+    value: ${{ steps.check.outputs.info_count }}
+  json:
+    description: JSON report with status, header names, and problem code. Challenge token values are omitted.
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_MPP_URL: ${{ inputs.mpp_url }}
+        INPUT_UCP_URL: ${{ inputs.ucp_url }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: python3 "$GITHUB_ACTION_PATH/mpp_and_ucp_check.py" --from-env --json
