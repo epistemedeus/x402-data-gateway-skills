@@ -1660,6 +1660,7 @@ def build_report(results, options, units_meta, dropped, started_at):
         "progression": progression,
         "counts": {
             "targets": len(ordered),
+            "http_status_observed": sum(row.get("status") is not None for row in ordered),
             "PASS": sum(1 for row in ordered if row["verdict"] == "PASS"),
             "WARN": sum(1 for row in ordered if row["verdict"] == "WARN"),
             "FAIL": sum(1 for row in ordered if row["verdict"] == "FAIL"),
@@ -1678,6 +1679,7 @@ def cell(value):
 def render_markdown(report):
     counts = report["counts"]
     probe = report["probe"]
+    observed = counts.get("http_status_observed", sum(row.get("status") is not None for row in report["results"]))
     lines = [
         "# Live Public Agent Protocol Conformance Index",
         "",
@@ -1699,6 +1701,7 @@ def render_markdown(report):
         "## Rates",
         "",
         f"Targets: {counts['targets']}. PASS {counts['PASS']} ({percent(counts['PASS'], counts['targets'])}%). WARN {counts['WARN']} ({percent(counts['WARN'], counts['targets'])}%). FAIL {counts['FAIL']} ({percent(counts['FAIL'], counts['targets'])}%).",
+        f"HTTP status observed for {observed} targets. Rates use all retained targets, including any transport failures without an HTTP status.",
         "",
         "| Protocol | Targets | PASS | WARN | FAIL | PASS % | WARN % | FAIL % |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -1882,7 +1885,7 @@ def progression_lines(report):
         "## Progression",
         "",
         "Three saved runs: `index-2026-12-02.json`, `index-2026-12-03.json`, and this run. "
-        "A URL is counted only when that run recorded an HTTP status and the dead-host filter kept it.",
+        "The table counts targets retained by the dead-host filter, including transport failures without an HTTP status.",
     ]
     if baseline:
         lines.append(
