@@ -206,8 +206,12 @@ class IndexTests(unittest.TestCase):
         routes = {"/paid": (402, x402_headers(value), b"{}")}
         result, _seen, _base = probe("x402", "/paid", routes)
         self.assertEqual(result["payment_required_line_bytes"], 8190)
-        self.assertEqual(result["verdict"], "WARN", codes(result))
+        self.assertEqual(result["payment_required_reconstructed_line_bytes"], 8190)
+        self.assertIn("payment_required_line_near_limit", codes(result))
         self.assertNotIn("payment_required_line_over_limit", codes(result))
+        self.assertGreater(result["header_block_bytes"], 8190)
+        self.assertIn("header_block_over_8190", codes(result))
+        self.assertEqual(result["verdict"], "FAIL", codes(result))
 
     def test_x402_line_8191_fail(self):
         value = payment_value(1, 8171)
@@ -277,6 +281,8 @@ class IndexTests(unittest.TestCase):
         result, _seen, _base = probe("x402", "/paid", routes)
         line = b"PAYMENT-REQUIRED: " + value.encode("ascii") + b"\r\n"
         self.assertEqual(result["payment_required_line_bytes"], len(line))
+        self.assertEqual(result["payment_required_value_bytes"], len(value.encode("ascii")))
+        self.assertEqual(result["payment_required_reconstructed_line_bytes"], len(line))
         self.assertEqual(result["payment_required_line_sha256"], hashlib.sha256(line).hexdigest())
         dumped = json.dumps(result)
         self.assertNotIn(SENTINEL, dumped)
@@ -535,6 +541,119 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(dropped, 1)
         self.assertEqual(len(rows), 2)
 
+    def test_value_over_8190_fails(self):
+        value = payment_value(1, 8191)
+        routes = {"/paid": (402, x402_headers(value), b"{}")}
+        result, _seen, _base = probe("x402", "/paid", routes)
+        self.assertEqual(result["payment_required_value_bytes"], 8191)
+        self.assertGreater(result["payment_required_reconstructed_line_bytes"], 8190)
+        self.assertIn("payment_required_value_over_limit", codes(result))
+        self.assertEqual(result["verdict"], "FAIL")
+
+    def test_deployment_disabled_is_filtered(self):
+        value = payment_value(1, 40)
+        headers = x402_headers(value) + [("X-Vercel-Error", "DEPLOYMENT_DISABLED")]
+        routes = {"/paid": (402, headers, b"{}")}
+        server = Server(routes)
+        try:
+            opt = options()
+            target = {
+                "id": "dead",
+                "protocol": "x402",
+                "url": server.base + "/paid",
+                "source": "test",
+                "source_detail": "dead",
+            }
+            results, _started = run_index.run_targets([target], opt)
+        finally:
+            server.close()
+        self.assertEqual(results, [])
+        self.assertEqual(len(opt.filtered_dead_hosts), 1)
+        self.assertIn("DEPLOYMENT_DISABLED", opt.filtered_dead_hosts[0]["dead_host"])
+
+    def test_parked_domain_reason(self):
+        body = b"<!doctype html><title>This domain is parked</title>"
+        self.assertEqual(run_index.dead_host_reason({}, body), "parked domain")
+        self.assertIsNone(run_index.dead_host_reason({}, b'{"resource":{"tags":[]}}'))
+
+    def test_sibling_card_added_for_flagged_host(self):
+        body = json.dumps(CARD).encode("utf-8")
+        value = payment_value(1, 40)
+        routes = {
+            "/paid": (402, x402_headers(value), b"{}"),
+            "/.well-known/agent-card.json": (200, [("Content-Type", "application/json")], body),
+        }
+        server = Server(routes)
+        try:
+            opt = options()
+            target = {
+                "id": "paid",
+                "protocol": "x402",
+                "url": server.base + "/paid",
+                "source": "test",
+                "source_detail": "sibling",
+                "check_sibling_card": True,
+            }
+            results, _started = run_index.run_targets([target], opt)
+        finally:
+            server.close()
+        self.assertEqual(len(results), 2)
+        self.assertEqual({row["protocol"] for row in results}, {"x402", "a2a"})
+        self.assertEqual(opt.sibling_summary["live_cards"], 1)
+        card = [row for row in results if row["protocol"] == "a2a"][0]
+        self.assertEqual(card["verdict"], "PASS", codes(card))
+
+    def test_fix_score_section(self):
+        report = {
+            "artifact": "2026-12-03",
+            "contact": "contact@neomorphic.io",
+            "counts": {"targets": 1, "PASS": 0, "WARN": 0, "FAIL": 1},
+            "baseline": {
+                "artifact": "2026-12-02",
+                "counts": {
+                    "targets": 140,
+                    "PASS": 22,
+                    "WARN": 60,
+                    "FAIL": 58,
+                    "by_protocol": {
+                        protocol: {
+                            "targets": 1,
+                            "PASS": 0,
+                            "WARN": 0,
+                            "FAIL": 1,
+                            "pass_percent": 0.0,
+                            "warn_percent": 0.0,
+                            "fail_percent": 100.0,
+                        }
+                        for protocol in run_index.PROTOCOLS
+                    },
+                },
+                "removed_urls": ["https://ai-akari.ai/mcp"],
+                "added_targets": 2,
+            },
+            "results": [
+                {
+                    "protocol": "x402",
+                    "verdict": "FAIL",
+                    "url": "https://example.com/paid",
+                    "registry_name": None,
+                }
+            ],
+            "units_catalog": {"url": run_index.UNITS_URL, "records": 280},
+        }
+        text = "\n".join(run_index.fix_score_lines(report) + run_index.comparison_lines(report))
+        self.assertIn("Fix Your Score in 1 PR", text)
+        self.assertIn("actions/acp-feed-lint/acp_feed_lint.py", text)
+        self.assertIn("actions/mcp-wire-check/mcp_wire_check.py", text)
+        self.assertIn("280-record", text)
+        self.assertIn("Before vs After", text)
+        self.assertIn("22", text)
+        self.assertIn("60", text)
+        self.assertIn("58", text)
+        self.assertNotIn(chr(0x2014), text)
+        self.assertNotIn(chr(0x2013), text)
+        self.assertNotIn("abuse" + "@", text)
+
     def test_units_attached_from_catalog(self):
         value = payment_value(1, 8171)
         routes = {"/paid": (402, x402_headers(value), b"{}")}
@@ -710,8 +829,8 @@ class IndexTests(unittest.TestCase):
         document = json.loads((ROOT / "targets.json").read_text(encoding="utf-8"))
         rows, dropped = run_index.load_targets(document)
         self.assertEqual(dropped, 0)
-        self.assertGreaterEqual(len(rows), 120)
-        self.assertLessEqual(len(rows), 150)
+        self.assertGreaterEqual(len(rows), 185)
+        self.assertLessEqual(len(rows), 210)
         counts = {protocol: 0 for protocol in run_index.PROTOCOLS}
         seen = set()
         for row in rows:

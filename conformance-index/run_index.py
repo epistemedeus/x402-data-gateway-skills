@@ -30,7 +30,8 @@ CHECKER = "NeomorphicConformanceIndex"
 VERSION = "1.0"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} ({CONTACT})"
-ARTIFACT = "2026-12-02"
+ARTIFACT = "2026-12-03"
+BASELINE_ARTIFACT = "2026-12-02"
 UNITS_URL = "https://neomorphic.io/commons/units.json"
 ORIGIN = "https://example.com"
 LINE_PASS_MAX = 6500
@@ -38,9 +39,21 @@ LINE_WARN_MAX = 8190
 TAG_CAP = 5
 HEADER_CAP = 131072
 MAX_REDIRECTS = 3
+BADGE_HOST_LIMIT = 40
+RECONSTRUCTED_PREFIX = b"PAYMENT-REQUIRED: "
 PROTOCOLS = ("x402", "mcp", "a2a", "storefront")
 STORE_PATHS = ("/auth.md", "/AUTH.md", "/billing.md", "/BILLING.md", "/llms.txt")
 REDIRECTS = {301, 302, 303, 307, 308}
+PARKED_MARKERS = (
+    b"this domain is parked",
+    b"domain is for sale",
+    b"buy this domain",
+    b"this webpage is parked",
+    b"sedoparking",
+    b"hugedomains.com",
+    b"parkingcrew",
+    b"domainparking",
+)
 HTML_RE = re.compile(br"(?is)^\s*(?:<!doctype html|<html)\b")
 CREDENTIAL_QUERY_KEYS = {
     "access_token", "api_key", "apikey", "auth", "authorization", "password",
@@ -48,8 +61,11 @@ CREDENTIAL_QUERY_KEYS = {
 }
 UNIT_BY_FINDING = {
     "payment_required_line_over_limit": "payment-required-header-too-large",
+    "payment_required_reconstructed_line_over_limit": "payment-required-header-too-large",
+    "payment_required_value_over_limit": "payment-required-header-too-large",
     "header_line_over_limit": "und_err_headers_overflow",
     "response_header_block_over_limit": "und_err_headers_overflow",
+    "header_block_over_8190": "und_err_headers_overflow",
     "cors_expose_headers_missing": "cors-payment-headers-not-exposed",
     "tags_over_cap": "resource-tags-over-5",
     "tags_not_array": "resource-tags-over-5",
@@ -268,6 +284,22 @@ def content_type_of(headers):
     if not raw:
         return ""
     return ascii_text(raw.split(";", 1)[0].strip().lower(), 80)
+
+
+def dead_host_reason(headers, body):
+    vercel = str((headers or {}).get("x-vercel-error") or "")
+    if "deployment_disabled" in vercel.lower():
+        return "x-vercel-error DEPLOYMENT_DISABLED"
+    sample = (body or b"")[:12000].lower()
+    if not sample:
+        return None
+    html = b"<html" in sample or b"<!doctype" in sample or b"sedoparking" in sample
+    if not html:
+        return None
+    for marker in PARKED_MARKERS:
+        if marker in sample:
+            return "parked domain"
+    return None
 
 
 def read_exact(sock, buf, need, max_body):
@@ -576,6 +608,7 @@ def measure(wire):
     line = payment_line(lines)
     line_bytes = len(line) + 2 if line is not None else None
     value = payment_value(line) if line is not None else b""
+    reconstructed = len(RECONSTRUCTED_PREFIX) + len(value) + 2 if line is not None else None
     other = [len(item) + 2 for item in lines if not item.lower().startswith(b"payment-required:")]
     max_other = max(other) if other else 0
     max_line = max([line_bytes or 0, max_other])
@@ -607,7 +640,9 @@ def measure(wire):
         "other_header_line_bytes": max_other if wire.get("status") else None,
         "payment_required_line_bytes": line_bytes,
         "payment_required_value_bytes": len(value) if line is not None else None,
+        "payment_required_reconstructed_line_bytes": reconstructed,
         "payment_required_line_sha256": sha256_bytes(line + b"\r\n") if line is not None else None,
+        "dead_host": dead_host_reason(wire.get("headers") or {}, body),
         "body_bytes": len(body) if wire.get("status") is not None or body else (0 if wire.get("status") is not None else None),
         "body_truncated": bool(wire.get("body_truncated")),
         "body_incomplete": bool(wire.get("body_incomplete")),
@@ -701,6 +736,22 @@ def evaluate_x402(measured):
             "payment_required_line_near_limit",
             "The raw PAYMENT-REQUIRED line",
         )
+        reconstructed = measured.get("payment_required_reconstructed_line_bytes")
+        if reconstructed is not None and reconstructed != line_bytes:
+            add_size(
+                findings,
+                reconstructed,
+                "payment_required_reconstructed_line_over_limit",
+                "payment_required_reconstructed_line_near_limit",
+                "The reconstructed PAYMENT-REQUIRED line",
+            )
+        value_bytes = measured.get("payment_required_value_bytes")
+        if value_bytes is not None and value_bytes > LINE_WARN_MAX:
+            findings.append(finding(
+                "error",
+                "payment_required_value_over_limit",
+                f"The PAYMENT-REQUIRED value is {value_bytes} bytes, over {LINE_WARN_MAX}.",
+            ))
         if measured.get("decode_error"):
             findings.append(finding(
                 "error",
@@ -726,6 +777,13 @@ def evaluate_x402(measured):
                 "cors_expose_headers_missing",
                 "Access-Control-Expose-Headers does not name " + " and ".join(missing) + "." + extra,
             ))
+    block = measured.get("header_block_bytes")
+    if (status == 402 or line_bytes is not None) and block is not None and block > LINE_WARN_MAX:
+        findings.append(finding(
+            "error",
+            "header_block_over_8190",
+            f"The response header block is {block} bytes, over {LINE_WARN_MAX}.",
+        ))
     findings.extend(evaluate_header_budget(measured, ignore_payment_line=True))
     return findings
 
@@ -992,6 +1050,14 @@ def probe_storefront(target, options, pacer):
         documents.append(document_public(path, wire, measured))
         if measured.get("status") is None and measured.get("error"):
             down = measured["error"]
+    dead_host = None
+    for measured in wires.values():
+        reason = measured.get("dead_host")
+        if reason and "DEPLOYMENT_DISABLED" in reason:
+            dead_host = reason
+            break
+    if dead_host is None:
+        dead_host = (wires.get("/llms.txt") or {}).get("dead_host")
     findings = []
     if "/auth.md" in wires and "/AUTH.md" in wires:
         findings.extend(pair_findings("auth", wires["/auth.md"], wires["/AUTH.md"]))
@@ -1019,6 +1085,7 @@ def probe_storefront(target, options, pacer):
         "content_type": "",
         "payment_required_line_bytes": None,
         "payment_required_value_bytes": None,
+        "payment_required_reconstructed_line_bytes": None,
         "payment_required_line_sha256": None,
         "header_block_sha256": None,
         "max_header_line_bytes": None,
@@ -1029,6 +1096,7 @@ def probe_storefront(target, options, pacer):
         "tags_count": None,
         "tags_checked": False,
         "envelope": None,
+        "dead_host": dead_host,
     }
 
 
@@ -1047,6 +1115,7 @@ def public_measured(measured, envelope=None):
         "max_header_line_bytes": measured.get("max_header_line_bytes"),
         "payment_required_line_bytes": measured.get("payment_required_line_bytes"),
         "payment_required_value_bytes": measured.get("payment_required_value_bytes"),
+        "payment_required_reconstructed_line_bytes": measured.get("payment_required_reconstructed_line_bytes"),
         "payment_required_line_sha256": measured.get("payment_required_line_sha256"),
         "body_bytes": measured.get("body_bytes"),
         "body_truncated": bool(measured.get("body_truncated")),
@@ -1057,6 +1126,7 @@ def public_measured(measured, envelope=None):
         "tags_checked": bool(measured.get("tags_checked")),
         "envelope": envelope,
         "documents": None,
+        "dead_host": measured.get("dead_host"),
     }
 
 
@@ -1303,6 +1373,10 @@ def fix_command(mode):
     if code in {
         "payment_required_line_over_limit",
         "payment_required_line_near_limit",
+        "payment_required_reconstructed_line_over_limit",
+        "payment_required_reconstructed_line_near_limit",
+        "payment_required_value_over_limit",
+        "header_block_over_8190",
         "header_line_over_limit",
         "header_line_near_limit",
         "response_header_block_over_limit",
@@ -1323,9 +1397,142 @@ def fix_command(mode):
         return f"python3 actions/a2a-card-lint/a2a_card_lint.py --url {url} --json"
     if protocol == "storefront" or code.startswith("llms_") or code.endswith("_case_mismatch") or code.endswith("_absent") or code.endswith("_html"):
         return f"python3 actions/agent-storefront-lint/agent_storefront_lint.py --url {url} --json"
+    if protocol == "mcp":
+        return f"python3 actions/mcp-wire-check/mcp_wire_check.py --url {url} --json"
     if protocol == "x402":
         return f"python3 actions/x402-wire-watch/x402_wire_watch.py --urls {url} --json"
     return doctor
+
+
+def card_is_live(measured):
+    if measured.get("dead_host") or measured.get("status") != 200:
+        return False
+    card, problem = card_problem(measured)
+    if problem or not isinstance(card, dict):
+        return False
+    name = card.get("name")
+    skills = card.get("skills")
+    if not isinstance(name, str) or not name.strip():
+        return False
+    if not isinstance(skills, list) or not skills:
+        return False
+    return True
+
+
+def sibling_card_url(url):
+    return origin_of(url) + "/.well-known/agent-card.json"
+
+
+def probe_sibling_cards(targets, results, options, pacer):
+    summary = {"hosts_checked": 0, "live_cards": 0, "absent": 0}
+    known = set()
+    for target in targets:
+        if isinstance(target.get("url"), str):
+            known.add(target["url"].rstrip("/"))
+    for row in results:
+        if isinstance(row.get("url"), str):
+            known.add(row["url"].rstrip("/"))
+    pending = []
+    seen_hosts = set()
+    for target in targets:
+        if not target.get("check_sibling_card"):
+            continue
+        host = (urlsplit(target["url"]).hostname or "").lower()
+        if not host or host in seen_hosts:
+            continue
+        seen_hosts.add(host)
+        card_url = sibling_card_url(target["url"])
+        if card_url.rstrip("/") in known:
+            continue
+        pending.append((host, card_url))
+    if not pending:
+        return summary
+
+    def one(item):
+        host, card_url = item
+        pacer.wait(host)
+        wire = fetch(
+            "GET",
+            card_url,
+            options.timeout,
+            options.max_body,
+            options.allow_loopback,
+            options.allow_http,
+            0,
+        )
+        return card_url, measure(wire)
+
+    workers = max(1, options.concurrency)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(one, item) for item in pending]
+        for future in as_completed(futures):
+            card_url, measured = future.result()
+            summary["hosts_checked"] += 1
+            if not card_is_live(measured):
+                summary["absent"] += 1
+                continue
+            summary["live_cards"] += 1
+            target = {
+                "id": "a2a-sibling-" + slug_host(urlsplit(card_url).hostname or "host"),
+                "protocol": "a2a",
+                "url": card_url,
+                "source": "sibling /.well-known/agent-card.json",
+                "source_detail": "v1.2 sibling card check returned HTTP 200 JSON with a name and a non-empty skills array.",
+                "registry": None,
+            }
+            findings = attach_units(evaluate_a2a(measured), options.units_index)
+            row = public_measured(measured, None)
+            row.update(
+                {
+                    "id": target["id"],
+                    "protocol": "a2a",
+                    "url": card_url,
+                    "fetched_at": utc_now(),
+                    "verdict": verdict_of(findings),
+                    "findings": findings,
+                    "source": target["source"],
+                    "source_detail": target["source_detail"],
+                    "registry_name": None,
+                    "registry_version": None,
+                    "registry_is_latest": None,
+                    "registry_status": None,
+                    "registry_remote_type": None,
+                }
+            )
+            results.append(scrub(row))
+    return summary
+
+
+def short_dead_host(row):
+    return {
+        "id": row.get("id"),
+        "protocol": row.get("protocol"),
+        "url": row.get("url"),
+        "status": row.get("status"),
+        "dead_host": row.get("dead_host"),
+    }
+
+
+def load_baseline(path=None):
+    baseline_path = Path(path) if path else HERE / f"index-{BASELINE_ARTIFACT}.json"
+    if not baseline_path.is_file():
+        return None
+    try:
+        payload = json.loads(baseline_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return None
+    counts = payload.get("counts")
+    if not isinstance(counts, dict):
+        return None
+    urls = []
+    for row in payload.get("results") or []:
+        if isinstance(row, dict) and isinstance(row.get("url"), str):
+            urls.append(row["url"])
+    return {
+        "artifact": payload.get("artifact") or BASELINE_ARTIFACT,
+        "counts": counts,
+        "urls": urls,
+    }
 
 
 def build_report(results, options, units_meta, dropped, started_at):
@@ -1335,6 +1542,19 @@ def build_report(results, options, units_meta, dropped, started_at):
         rows = [row for row in ordered if row["protocol"] == protocol]
         by_protocol[protocol] = count_verdicts(rows)
     modes = failure_modes(ordered, options.units_index)
+    baseline_doc = load_baseline()
+    baseline = None
+    if baseline_doc:
+        after_urls = {row["url"] for row in ordered}
+        before_urls = set(baseline_doc.get("urls") or [])
+        baseline = {
+            "artifact": baseline_doc.get("artifact") or BASELINE_ARTIFACT,
+            "counts": baseline_doc.get("counts"),
+            "removed_urls": sorted(before_urls - after_urls),
+            "added_targets": len(after_urls - before_urls),
+        }
+    dead_hosts = list(getattr(options, "filtered_dead_hosts", []) or [])
+    sibling = dict(getattr(options, "sibling_summary", None) or {"hosts_checked": 0, "live_cards": 0, "absent": 0})
     return {
         "artifact": ARTIFACT,
         "title": "Live Public Agent Protocol Conformance Index",
@@ -1347,9 +1567,18 @@ def build_report(results, options, units_meta, dropped, started_at):
             "accept_encoding": "identity",
             "paid": False,
             "post": False,
+            "research_method": "x-twitter-agentic-research v1.2",
+            "byte_accounting": [
+                "payment_required_line_bytes",
+                "payment_required_value_bytes",
+                "payment_required_reconstructed_line_bytes",
+            ],
             "line_pass_max_bytes": LINE_PASS_MAX,
             "line_warn_max_bytes": LINE_WARN_MAX,
+            "header_block_fail_bytes": LINE_WARN_MAX,
             "tag_cap": TAG_CAP,
+            "sibling_card_path": "/.well-known/agent-card.json",
+            "dead_host_filter": "x-vercel-error DEPLOYMENT_DISABLED or a parked-domain body",
             "timeout_seconds": options.timeout,
             "concurrency": options.concurrency,
             "host_interval_seconds": options.host_interval,
@@ -1360,6 +1589,9 @@ def build_report(results, options, units_meta, dropped, started_at):
         "units_catalog": units_meta,
         "targets_sha256": options.targets_sha256,
         "dropped_duplicates": dropped,
+        "filtered_dead_hosts": dead_hosts,
+        "sibling_agent_cards": sibling,
+        "baseline": baseline,
         "counts": {
             "targets": len(ordered),
             "PASS": sum(1 for row in ordered if row["verdict"] == "PASS"),
@@ -1389,7 +1621,12 @@ def render_markdown(report):
         "",
         "This file records one unpaid read-only run. A URL is live here only when the result has an HTTP status from that run. Methods were GET, HEAD, and OPTIONS. No payment was sent and no POST was sent.",
         "",
-        f"Requests used `{probe['user_agent']}` and `{probe['qa_header']}`. Size bands for a raw PAYMENT-REQUIRED line, including CRLF: {probe['line_pass_max_bytes']} bytes or fewer PASS, {probe['line_pass_max_bytes'] + 1} through {probe['line_warn_max_bytes']} WARN, above {probe['line_warn_max_bytes']} FAIL.",
+        f"Requests used `{probe['user_agent']}` and `{probe['qa_header']}`. Method set: GET, HEAD, OPTIONS. Research method: x-twitter-agentic-research v1.2.",
+        "",
+        "Three payment header sizes are stored on every challenge: the raw on-wire line including CRLF, the value bytes after the colon and one space, and the reconstructed line `PAYMENT-REQUIRED: ` plus the value plus CRLF. "
+        f"The raw line and the reconstructed line use the same bands: {probe['line_pass_max_bytes']} bytes or fewer PASS, {probe['line_pass_max_bytes'] + 1} through {probe['line_warn_max_bytes']} WARN, above {probe['line_warn_max_bytes']} FAIL. "
+        f"A value over {probe['line_warn_max_bytes']} bytes fails. A full header block over {probe['line_warn_max_bytes']} bytes fails. `resource.tags` over {probe.get('tag_cap', TAG_CAP)} fails. "
+        "A response with `x-vercel-error: DEPLOYMENT_DISABLED`, or an HTML parked-domain body, is left out of the rates. One sibling GET of `/.well-known/agent-card.json` is recorded for each new host.",
         "",
         "## Rates",
         "",
@@ -1403,6 +1640,8 @@ def render_markdown(report):
         lines.append(
             f"| {protocol} | {row['targets']} | {row['PASS']} | {row['WARN']} | {row['FAIL']} | {row['pass_percent']} | {row['warn_percent']} | {row['fail_percent']} |"
         )
+    lines.extend(comparison_lines(report))
+    lines.extend(fix_score_lines(report))
     catalog = report.get("units_catalog") or {}
     lines.extend([
         "",
@@ -1438,14 +1677,23 @@ def render_markdown(report):
         lines.append(f"### {protocol}")
         lines.append("")
         if protocol == "x402":
-            lines.append("| Verdict | HTTP | PAYMENT-REQUIRED line bytes | Tags | URL |")
-            lines.append("| --- | ---: | ---: | ---: | --- |")
+            lines.append("| Verdict | HTTP | Line | Value | Reconstructed | Header block | Tags | URL |")
+            lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |")
             for row in rows:
                 tags = row.get("tags_count")
                 tags_cell = "" if tags is None else str(tags)
-                line_bytes = row.get("payment_required_line_bytes")
-                line_cell = "" if line_bytes is None else str(line_bytes)
-                lines.append(f"| {row['verdict']} | {row.get('status') or ''} | {line_cell} | {tags_cell} | {cell(row['url'])} |")
+                lines.append(
+                    "| {verdict} | {status} | {line} | {value} | {reconstructed} | {block} | {tags} | {url} |".format(
+                        verdict=row["verdict"],
+                        status=row.get("status") or "",
+                        line=number_cell(row.get("payment_required_line_bytes")),
+                        value=number_cell(row.get("payment_required_value_bytes")),
+                        reconstructed=number_cell(row.get("payment_required_reconstructed_line_bytes")),
+                        block=number_cell(row.get("header_block_bytes")),
+                        tags=tags_cell,
+                        url=cell(row["url"]),
+                    )
+                )
         elif protocol == "mcp":
             lines.append("| Verdict | HTTP | Envelope | isLatest | URL |")
             lines.append("| --- | ---: | --- | --- | --- |")
@@ -1479,9 +1727,157 @@ def render_markdown(report):
                     )
                 )
         lines.append("")
-    lines.append("Badge files are under `conformance-index/badges/`. The host badges are the 25 hosts with the most FAIL results, then the most WARN results, then hostname order.")
+    dead = report.get("filtered_dead_hosts") or []
+    sibling = report.get("sibling_agent_cards") or {}
+    lines.append(
+        f"Dead hosts filtered during this run: {len(dead)}. "
+        f"Sibling card checks on hosts that did not already publish `/.well-known/agent-card.json`: {sibling.get('hosts_checked', 0)}. "
+        f"Live cards added from those checks: {sibling.get('live_cards', 0)}. Not a card: {sibling.get('absent', 0)}."
+    )
+    lines.append("")
+    lines.append(
+        f"Badge files are under `conformance-index/badges/`. The host badges are the {BADGE_HOST_LIMIT} hosts with the most FAIL results, then the most WARN results, then hostname order."
+    )
     lines.append("")
     return scrub_text("\n".join(lines))
+
+
+def number_cell(value):
+    if value is None:
+        return ""
+    return str(value)
+
+
+def rate_cells(counts):
+    if not counts:
+        return ["", "", "", "", "", "", ""]
+    targets = counts.get("targets") or 0
+    passes = counts.get("PASS") or 0
+    warns = counts.get("WARN") or 0
+    fails = counts.get("FAIL") or 0
+    return [
+        str(targets),
+        str(passes),
+        str(warns),
+        str(fails),
+        str(counts.get("pass_percent", percent(passes, targets))),
+        str(counts.get("warn_percent", percent(warns, targets))),
+        str(counts.get("fail_percent", percent(fails, targets))),
+    ]
+
+
+def comparison_lines(report):
+    baseline = report.get("baseline") or None
+    if not baseline or not isinstance(baseline.get("counts"), dict):
+        return []
+    before = baseline["counts"]
+    after = report["counts"]
+    before_cells = rate_cells(before)
+    after_cells = rate_cells(after)
+    removed = baseline.get("removed_urls") or []
+    added = baseline.get("added_targets")
+    lines = [
+        "",
+        "## Before vs After",
+        "",
+        f"Before is the {before.get('targets', 140)}-endpoint artifact `index-{baseline.get('artifact', BASELINE_ARTIFACT)}.json`. After is this run.",
+        f"URLs in the before artifact that are not in this run: {len(removed)}. URLs in this run that were not in the before artifact: {added if added is not None else 0}.",
+    ]
+    if removed:
+        lines.append("Removed URLs:")
+        for url in removed:
+            lines.append(f"- {cell(url)}")
+    lines.extend([
+        "",
+        "| Run | Targets | PASS | WARN | FAIL | PASS % | WARN % | FAIL % |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Before " + str(baseline.get("artifact") or BASELINE_ARTIFACT) + " | " + " | ".join(before_cells) + " |",
+        "| After " + str(report.get("artifact") or ARTIFACT) + " | " + " | ".join(after_cells) + " |",
+        "",
+        "| Protocol | Before targets | Before PASS | Before WARN | Before FAIL | Before PASS % | Before WARN % | Before FAIL % | After targets | After PASS | After WARN | After FAIL | After PASS % | After WARN % | After FAIL % |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    before_protocols = before.get("by_protocol") or {}
+    after_protocols = after.get("by_protocol") or {}
+    for protocol in PROTOCOLS:
+        left = before_protocols.get(protocol) or {}
+        right = after_protocols.get(protocol) or {}
+        lines.append(
+            "| {protocol} | {bt} | {bp} | {bw} | {bf} | {bpp} | {bwp} | {bfp} | {at} | {ap} | {aw} | {af} | {app} | {awp} | {afp} |".format(
+                protocol=protocol,
+                bt=left.get("targets", 0),
+                bp=left.get("PASS", 0),
+                bw=left.get("WARN", 0),
+                bf=left.get("FAIL", 0),
+                bpp=left.get("pass_percent", 0.0),
+                bwp=left.get("warn_percent", 0.0),
+                bfp=left.get("fail_percent", 0.0),
+                at=right.get("targets", 0),
+                ap=right.get("PASS", 0),
+                aw=right.get("WARN", 0),
+                af=right.get("FAIL", 0),
+                app=right.get("pass_percent", 0.0),
+                awp=right.get("warn_percent", 0.0),
+                afp=right.get("fail_percent", 0.0),
+            )
+        )
+    lines.append("")
+    return lines
+
+
+def pick_example(report, protocol):
+    rows = [row for row in report.get("results") or [] if row.get("protocol") == protocol]
+    fails = [row for row in rows if row.get("verdict") == "FAIL"]
+    chosen = (fails or rows or [None])[0]
+    if not chosen:
+        return "https://example.com/replace-with-your-route", None
+    return chosen.get("url") or "https://example.com/replace-with-your-route", chosen.get("registry_name")
+
+
+def fix_score_lines(report):
+    catalog = report.get("units_catalog") or {}
+    records = catalog.get("records")
+    if records:
+        catalog_text = f"the live {records}-record catalog at {catalog.get('url') or UNITS_URL}"
+    else:
+        catalog_text = f"the live catalog at {UNITS_URL}"
+    x402_url, _name = pick_example(report, "x402")
+    a2a_url, _name = pick_example(report, "a2a")
+    mcp_url, mcp_name = pick_example(report, "mcp")
+    store_url, _name = pick_example(report, "storefront")
+    registry_name = mcp_name or "server/name"
+    commands = [
+        "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json "
+        + shlex.quote(x402_url),
+        "python3 actions/x402-wire-watch/x402_wire_watch.py --urls " + shlex.quote(x402_url) + " --json",
+        "node actions/x402-cors-and-tags-check/bin/check.mjs --url " + shlex.quote(x402_url) + " --no-preflight --json",
+        "python3 actions/a2a-card-lint/a2a_card_lint.py --url " + shlex.quote(a2a_url) + " --json",
+        "python3 actions/mcp-registry-lint/mcp_registry_lint.py --name " + shlex.quote(registry_name) + " --json",
+        "python3 actions/mcp-wire-check/mcp_wire_check.py --url " + shlex.quote(mcp_url) + " --json",
+        "python3 actions/agent-storefront-lint/agent_storefront_lint.py --url " + shlex.quote(store_url) + " --json",
+        "python3 actions/acp-feed-lint/acp_feed_lint.py --file feed.jsonl --json",
+    ]
+    lines = [
+        "",
+        "## Fix Your Score in 1 PR",
+        "",
+        "Copy one command, change the URL or file to the route you own, and open one pull request with the fix. "
+        "The seven actions are public MIT programs in this repository: "
+        "`actions/a2a-card-lint`, `actions/acp-feed-lint`, `actions/agent-storefront-lint`, "
+        "`actions/mcp-registry-lint`, `actions/mcp-wire-check`, `actions/x402-cors-and-tags-check`, "
+        "and `actions/x402-wire-watch`. "
+        f"The doctor shim is one unpaid GET. Commons unit ids come from {catalog_text}.",
+        "",
+        "```bash",
+    ]
+    lines.extend(commands)
+    lines.extend([
+        "```",
+        "",
+        f"Contact: {report.get('contact') or CONTACT}",
+        "",
+    ])
+    return lines
 
 
 def badge_color(passes, warns, fails):
@@ -1536,7 +1932,8 @@ def write_badges(report, directory):
     )
     written = []
     used = set()
-    for host, rows in ranked[:25]:
+    kept = set()
+    for host, rows in ranked[:BADGE_HOST_LIMIT]:
         slug = slug_host(host)
         base = slug
         number = 2
@@ -1550,7 +1947,11 @@ def write_badges(report, directory):
         document = badge_document(host, passes, warns, fails)
         path = host_dir / f"{slug}.json"
         path.write_text(json.dumps(scrub(document), indent=2) + "\n", encoding="utf-8")
+        kept.add(path.name)
         written.append({"host": host, "file": str(path.name), "targets": len(rows), "PASS": passes, "WARN": warns, "FAIL": fails})
+    for stale in host_dir.glob("*.json"):
+        if stale.name not in kept:
+            stale.unlink()
     return written
 
 
@@ -1567,7 +1968,25 @@ def run_targets(targets, options):
             done += 1
             if done % 10 == 0 or done == len(targets):
                 print(f"probed {done}/{len(targets)}", file=sys.stderr, flush=True)
-    return results, started_at
+    options.sibling_summary = probe_sibling_cards(targets, results, options, pacer)
+    summary = options.sibling_summary
+    if summary.get("hosts_checked"):
+        print(
+            f"sibling cards checked {summary['hosts_checked']} live {summary['live_cards']} absent {summary['absent']}",
+            file=sys.stderr,
+            flush=True,
+        )
+    live = []
+    dead = []
+    for row in results:
+        if row.get("dead_host"):
+            dead.append(short_dead_host(row))
+        else:
+            live.append(row)
+    options.filtered_dead_hosts = dead
+    if dead:
+        print(f"filtered {len(dead)} dead hosts", file=sys.stderr, flush=True)
+    return live, started_at
 
 
 class Options:
@@ -1580,6 +1999,8 @@ class Options:
         self.allow_http = False
         self.units_index = {}
         self.targets_sha256 = None
+        self.filtered_dead_hosts = []
+        self.sibling_summary = {"hosts_checked": 0, "live_cards": 0, "absent": 0}
 
 
 def write_outputs(report, json_path, markdown_path, badges_dir):
