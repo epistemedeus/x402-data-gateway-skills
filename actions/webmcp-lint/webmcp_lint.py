@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""Unpaid read-only WebMCP lint.
+"""Unpaid read-only WebMCP lint, v2.0.
 
-Scans HTML, JavaScript, and TypeScript, or GETs a public page, for
-document.modelContext.registerTool. Legacy navigator.modelContext is a
-warning. An agentic or MCP page with no registration is a warning.
+Scans HTML, JavaScript, and TypeScript, or GETs a public page, for three
+browser surfaces:
+
+1. Canonical document.modelContext.registerTool(tool, { signal }).
+2. navigator.modelContext, deprecated in Chrome 150 and removed in Chrome 152.0.7943.0.
+3. window.toolManager from Chromium CL 8806158, an emerging experimental surface.
+
+The v1.6 filter counts registerTool( inside inline or bundled JavaScript as a
+real script. The same text in HTML documentation, a blog, or spec prose is a
+docs mention and does not become a registration finding.
 
 The checker sends HTTP GET only. It does not post, pay, or send telemetry.
+A live GET sets X-Pilot-QA: 1. That header marks a synthetic read-only probe.
+Do not count it as customer revenue, and do not count it as traffic from outside an agent.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import ipaddress
 import json
@@ -24,13 +34,20 @@ from pathlib import Path
 from urllib.parse import urlsplit, urljoin
 
 CHECKER = "webmcp-lint"
-VERSION = "0.1.0"
+VERSION = "2.0.0"
+MENTION_FILTER = "v1.6"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} (unpaid read-only; {CONTACT})"
 SPEC_WEBMCP = "https://webmachinelearning.github.io/webmcp/"
 SPEC_CHROME = "https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools"
+CHROME_UPDATES = "https://developer.chrome.com/docs/ai/webmcp/updates"
+TOOL_MANAGER_CL = "8806158"
+TOOL_MANAGER_CL_URL = "https://chromium-review.googlesource.com/c/chromium/src/+/8806158"
 CONFORMANCE_INDEX = "https://neomorphic.io/lab/conformance-index/"
 SPECS = [SPEC_WEBMCP, SPEC_CHROME]
+ISSUE_ABORT = "https://github.com/webmachinelearning/webmcp/issues/346"
+ISSUE_HINTS = "https://github.com/webmachinelearning/webmcp/issues/358"
+ISSUE_FRAME = "https://github.com/webmachinelearning/webmcp/issues/389"
 
 MAX_BODY = 1_500_000
 MAX_SCRIPT_BYTES = 400_000
@@ -86,6 +103,7 @@ MIGRATION_LINES = [
     "  annotations: { readOnlyHint: true, consequentialHint: false },",
     "  execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })",
     "}, { signal: controller.signal });",
+    'window.addEventListener("pagehide", () => controller.abort());',
 ]
 MIGRATION_SNIPPET = "\n".join(MIGRATION_LINES)
 
@@ -103,6 +121,52 @@ DOCUMENT_RE = re.compile(
     r"(?<![\w$])"
     r"(?:(?:window|globalThis)\s*(?:\?\s*\.\s*|\.\s*))?"
     r"document\s*(?:\?\s*\.\s*|\.\s*)modelContext\b"
+)
+TOOL_MANAGER_RE = re.compile(
+    r"(?<![\w$])"
+    r"(?:window|globalThis|self)\s*(?:\?\s*\.\s*|\.\s*)toolManager\b"
+)
+TOOL_MANAGER_CALL_RE = re.compile(
+    r"(?<![\w$])"
+    r"(?:window|globalThis|self)\s*(?:\?\s*\.\s*|\.\s*)toolManager\s*(?:\?\s*\.\s*|\.\s*)registerTool\s*\("
+)
+REGISTER_CALL_RE = re.compile(r"(?<![\w$])registerTool\s*\(")
+OWNER_SIGNAL_RE = re.compile(r"^([A-Za-z_$][\w$]*)\s*(?:\?\s*\.\s*|\.\s*)signal$")
+DOCS_PATH_RE = re.compile(
+    r"/(?:docs|blog|blogs|guide|guides|spec|specs|reference|updates|changelog|learn)(?:/|$)",
+    re.I,
+)
+MARKUP_TOOL_MANAGER_RE = re.compile(
+    r"(?:window|globalthis|self)\s*(?:\?\s*\.\s*|\.\s*)toolmanager\b",
+    re.I,
+)
+MARKUP_REGISTER_RE = re.compile(r"registertool\s*\(", re.I)
+META_TAG_RE = re.compile(r"<meta\b([^>]*)>", re.I | re.S)
+IFRAME_TAG_RE = re.compile(r"<iframe\b([^>]*)>", re.I | re.S)
+ATTR_RE_TEMPLATE = r"""\b{name}\s*=\s*(['"])(.*?)\1"""
+ATTR_BARE_TEMPLATE = r"\b{name}\b"
+EXECUTABLE_KEYS = (
+    "executableDocumentHits",
+    "executableLegacyHits",
+    "executableRegisterCalls",
+    "executableToolManagerHits",
+    "executableToolManagerRegisterCalls",
+    "executableRegisterMentions",
+)
+DOCS_TEXT_MARKERS = (
+    "community group report",
+    "this guide",
+    "this document describes",
+    "table of contents",
+    "draft community group",
+)
+PRODUCT_MARKERS = (
+    "x402",
+    "llms.txt",
+    "agent-card.json",
+    "mcp.json",
+    "/.well-known/mcp",
+    "modelcontextprotocol",
 )
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.I | re.S)
 SRC_RE = re.compile(r"""\bsrc\s*=\s*(['"])(.*?)\1""", re.I | re.S)
@@ -445,10 +509,8 @@ def iter_scripts(html):
         src_match = SRC_RE.search(attrs)
         src = src_match.group(2).strip() if src_match else ""
         line = line_of(html, match.start(2))
-        if script_is_js(attrs):
-            yield {"kind": "js", "body": body, "src": src, "line": line}
-        else:
-            yield {"kind": "other", "body": body, "src": src, "line": line}
+        kind = "js" if script_is_js(attrs) else "other"
+        yield {"kind": kind, "body": body, "src": src, "line": line, "attrs": attrs}
 
 
 def markup_without_js(html):
@@ -468,6 +530,8 @@ def count_mentions(text):
     return {
         "document": folded.count("document.modelcontext"),
         "legacy": folded.count("navigator.modelcontext"),
+        "toolManager": len(MARKUP_TOOL_MANAGER_RE.findall(text)),
+        "register": len(MARKUP_REGISTER_RE.findall(text)),
     }
 
 
@@ -504,20 +568,24 @@ def check_hints(keys, findings, path, line, label):
                 make_finding(
                     "error",
                     code,
-                    f"{label} is missing annotations.{field}. The WebMCP report defines it as a boolean hint.",
+                    f"{label} is missing annotations.{field}. Set the boolean literal true or false. "
+                    "An omitted hint is not the same as false (WebMCP #358).",
                     path,
                     line,
+                    issue=ISSUE_HINTS,
                 )
             )
             continue
-        if not keys[field].strip() in {"true", "false"}:
+        if keys[field].strip() not in {"true", "false"}:
             findings.append(
                 make_finding(
                     "error",
                     "webmcp.hint_not_boolean",
-                    f"annotations.{field} must be the boolean literal true or false.",
+                    f"annotations.{field} must be the boolean literal true or false. "
+                    "A string or other value is not a valid hint (WebMCP #358).",
                     path,
                     line,
+                    issue=ISSUE_HINTS,
                 )
             )
 
@@ -617,15 +685,64 @@ def check_tool_object(keys, spread, findings, path, line, source, source_index):
     )
 
 
+def normalized_expr(text):
+    without_block = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    without_line = re.sub(r"//[^\n]*", "", without_block)
+    return " ".join(without_line.split())
+
+
+def signal_owner(expression):
+    match = OWNER_SIGNAL_RE.fullmatch(normalized_expr(expression))
+    if not match:
+        return None
+    return match.group(1)
+
+
+def has_abort(source, owner):
+    pattern = re.compile(
+        rf"(?<![\w$]){re.escape(owner)}\s*(?:\?\s*\.\s*|\.\s*)abort\s*\("
+    )
+    return pattern.search(mask_code(source)) is not None
+
+
+def missing_signal_finding(path, line, detail):
+    return make_finding(
+        "error",
+        "webmcp.missing_abort_signal",
+        "Missing AbortSignal cleanup (WebMCP #346). "
+        + detail
+        + " Aborting that AbortSignal unregisters the tool. There is no unregisterTool method.",
+        path,
+        line,
+        issue=ISSUE_ABORT,
+    )
+
+
+def note_abort_cleanup(expression, findings, path, line, source):
+    owner = signal_owner(expression)
+    if owner is None or has_abort(source, owner):
+        return
+    findings.append(
+        make_finding(
+            "warning",
+            "webmcp.missing_abort_cleanup",
+            f"Missing AbortSignal cleanup (WebMCP #346). {owner}.signal is passed to registerTool, "
+            f"but {owner}.abort() is not called in this script. Abort the controller on pagehide or unmount "
+            "so the tool is unregistered.",
+            path,
+            line,
+            issue=ISSUE_ABORT,
+        )
+    )
+
+
 def check_signal(args, findings, path, line, source, source_index):
     if len(args) < 2 or args[1].strip() == "":
         findings.append(
-            make_finding(
-                "error",
-                "webmcp.missing_abort_signal",
-                "registerTool options must be an object with signal. Aborting that AbortSignal unregisters the tool. There is no unregisterTool method.",
+            missing_signal_finding(
                 path,
                 line,
+                "registerTool options must be an object with signal.",
             )
         )
         return
@@ -633,29 +750,74 @@ def check_signal(args, findings, path, line, source, source_index):
     if parsed is not None:
         if "signal" not in parsed[0]:
             findings.append(
-                make_finding(
-                    "error",
-                    "webmcp.missing_abort_signal",
-                    "The registerTool options object has no signal property. Pass { signal } from an AbortController.",
+                missing_signal_finding(
                     path,
                     line,
+                    "The registerTool options object has no signal property. Pass { signal } from an AbortController.",
                 )
             )
+            return
+        note_abort_cleanup(parsed[0]["signal"], findings, path, line, source)
         return
     raw = args[1].strip()
     if IDENT_RE.fullmatch(raw):
         bound = find_binding(source, raw, source_index)
         if bound is not None and "signal" in bound[0]:
+            note_abort_cleanup(bound[0]["signal"], findings, path, line, source)
             return
     findings.append(
-        make_finding(
-            "error",
-            "webmcp.missing_abort_signal",
-            "The second registerTool argument must be an object with signal, or a local object binding that includes signal.",
+        missing_signal_finding(
             path,
             line,
+            "The second registerTool argument must be an object with signal, or a local object binding that includes signal.",
         )
     )
+
+
+def check_register_call(match, code, path, line_base, source, offset, findings):
+    paren = match.end() - 1
+    line = line_base + line_of(code, match.start()) - 1
+    try:
+        args, _end = split_call_args(code, paren)
+    except ParseError:
+        findings.append(make_finding("error", "webmcp.call_unreadable", "registerTool arguments could not be read.", path, line))
+        return
+    if not args:
+        findings.append(make_finding("error", "webmcp.missing_input_schema", "registerTool was called without a tool object.", path, line))
+        findings.append(
+            missing_signal_finding(path, line, "registerTool was called without { signal }.")
+        )
+        return
+    tool = args[0]
+    parsed = object_from_text(tool)
+    absolute = offset + paren
+    if parsed is not None:
+        check_tool_object(parsed[0], parsed[1], findings, path, line, source, absolute)
+    elif IDENT_RE.fullmatch(tool.strip()):
+        bound = find_binding(source, tool.strip(), absolute)
+        if bound is None:
+            findings.append(
+                make_finding(
+                    "warning",
+                    "webmcp.tool_unresolved",
+                    f"registerTool tool argument {tool.strip()} is not an object literal or a local const/let/var object. inputSchema and annotations were not checked.",
+                    path,
+                    line,
+                )
+            )
+        else:
+            check_tool_object(bound[0], bound[1], findings, path, line, source, absolute)
+    else:
+        findings.append(
+            make_finding(
+                "warning",
+                "webmcp.tool_unresolved",
+                "registerTool tool argument is not an object literal or a local object binding. inputSchema and annotations were not checked.",
+                path,
+                line,
+            )
+        )
+    check_signal(args, findings, path, line, source, absolute)
 
 
 def lint_javascript(code, path, line_base=1, source_for_bindings=None):
@@ -671,86 +833,335 @@ def lint_javascript(code, path, line_base=1, source_for_bindings=None):
     for match in LEGACY_RE.finditer(masked):
         findings.append(
             make_finding(
-                "warning",
+                "error",
                 "webmcp.legacy_navigator",
-                "navigator.modelContext is deprecated. Register with document.modelContext.registerTool(tool, { signal }). "
-                "Chrome documents this replacement. Aborting signal unregisters the tool.",
+                "navigator.modelContext was deprecated in Chrome 150 and removed in Chrome 152.0.7943.0. "
+                "Register with document.modelContext.registerTool(tool, { signal }). "
+                "Aborting signal unregisters the tool. "
+                f"Chrome update note: {CHROME_UPDATES}",
                 path,
                 line_base + line_of(code, match.start()) - 1,
                 migration=MIGRATION_SNIPPET,
+                deprecatedIn="Chrome 150",
+                removedIn="Chrome 152.0.7943.0",
+                removedInExact="152.0.7943.0",
+                updates=CHROME_UPDATES,
+            )
+        )
+    for match in TOOL_MANAGER_RE.finditer(masked):
+        findings.append(
+            make_finding(
+                "info",
+                "webmcp.tool_manager",
+                "window.toolManager is an emerging compatibility surface from Chromium CL 8806158 "
+                "(experimental WebMCPv2, a facade over the same per-document registry). "
+                "It is distinct from the canonical call document.modelContext.registerTool(tool, { signal }). "
+                "This checker records it as window.toolManager and does not treat it as the canonical registration. "
+                f"CL: {TOOL_MANAGER_CL_URL}",
+                path,
+                line_base + line_of(code, match.start()) - 1,
+                chromiumCl=TOOL_MANAGER_CL,
+                chromiumClUrl=TOOL_MANAGER_CL_URL,
             )
         )
     for match in CALL_RE.finditer(masked):
-        paren = match.end() - 1
-        line = line_base + line_of(code, match.start()) - 1
-        try:
-            args, _end = split_call_args(code, paren)
-        except ParseError:
-            findings.append(make_finding("error", "webmcp.call_unreadable", "registerTool arguments could not be read.", path, line))
-            continue
-        if not args:
-            findings.append(make_finding("error", "webmcp.missing_input_schema", "registerTool was called without a tool object.", path, line))
-            findings.append(
-                make_finding(
-                    "error",
-                    "webmcp.missing_abort_signal",
-                    "registerTool was called without { signal }.",
-                    path,
-                    line,
-                )
-            )
-            continue
-        tool = args[0]
-        parsed = object_from_text(tool)
-        absolute = offset + paren
-        if parsed is not None:
-            check_tool_object(parsed[0], parsed[1], findings, path, line, source, absolute)
-        elif IDENT_RE.fullmatch(tool.strip()):
-            bound = find_binding(source, tool.strip(), absolute)
-            if bound is None:
-                findings.append(
-                    make_finding(
-                        "warning",
-                        "webmcp.tool_unresolved",
-                        f"registerTool tool argument {tool.strip()} is not an object literal or a local const/let/var object. inputSchema and annotations were not checked.",
-                        path,
-                        line,
-                    )
-                )
-            else:
-                check_tool_object(bound[0], bound[1], findings, path, line, source, absolute)
-        else:
-            findings.append(
-                make_finding(
-                    "warning",
-                    "webmcp.tool_unresolved",
-                    "registerTool tool argument is not an object literal or a local object binding. inputSchema and annotations were not checked.",
-                    path,
-                    line,
-                )
-            )
-        check_signal(args, findings, path, line, source, absolute)
+        check_register_call(match, code, path, line_base, source, offset, findings)
+    for match in TOOL_MANAGER_CALL_RE.finditer(masked):
+        check_register_call(match, code, path, line_base, source, offset, findings)
     return {
         "findings": findings,
         "executableDocumentHits": len(DOCUMENT_RE.findall(masked)),
         "executableLegacyHits": len(LEGACY_RE.findall(masked)),
         "executableRegisterCalls": len(CALL_RE.findall(masked)),
+        "executableToolManagerHits": len(TOOL_MANAGER_RE.findall(masked)),
+        "executableToolManagerRegisterCalls": len(TOOL_MANAGER_CALL_RE.findall(masked)),
+        "executableRegisterMentions": len(REGISTER_CALL_RE.findall(masked)),
     }
 
 
 def empty_counts():
-    return {
-        "executableDocumentHits": 0,
-        "executableLegacyHits": 0,
-        "executableRegisterCalls": 0,
-        "markupDocumentMentions": 0,
-        "markupLegacyMentions": 0,
-    }
+    counts = {key: 0 for key in EXECUTABLE_KEYS}
+    counts.update(
+        {
+            "markupDocumentMentions": 0,
+            "markupLegacyMentions": 0,
+            "markupToolManagerMentions": 0,
+            "markupRegisterMentions": 0,
+            "docsMentionOnly": False,
+        }
+    )
+    return counts
 
 
 def add_counts(total, part):
-    for key in ("executableDocumentHits", "executableLegacyHits", "executableRegisterCalls"):
+    for key in EXECUTABLE_KEYS:
         total[key] += part.get(key, 0)
+
+
+def executable_surface_hits(counts):
+    return (
+        counts.get("executableDocumentHits", 0)
+        + counts.get("executableLegacyHits", 0)
+        + counts.get("executableToolManagerHits", 0)
+    )
+
+
+def mention_totals(counts):
+    return (
+        counts.get("markupDocumentMentions", 0)
+        + counts.get("markupLegacyMentions", 0)
+        + counts.get("markupToolManagerMentions", 0)
+        + counts.get("markupRegisterMentions", 0)
+    )
+
+
+def looks_like_docs(text, url):
+    path = urlsplit(url).path if url else ""
+    if path and DOCS_PATH_RE.search(path):
+        return True
+    folded = text.lower()
+    if any(marker in folded for marker in DOCS_TEXT_MARKERS):
+        return True
+    if "<article" in folded and ("blog" in folded or 'class="post"' in folded or "class='post'" in folded):
+        return True
+    return False
+
+
+def has_product_marker(text, url):
+    haystack = f"{text}\n{url}".lower()
+    return any(marker in haystack for marker in PRODUCT_MARKERS)
+
+
+def prose_only_docs(text, url, counts):
+    """v1.6 real-script filter: prose mentions are not registrations.
+
+    A documentation, blog, or spec page whose only WebMCP text sits outside
+    JavaScript must not pick up registration findings. A product page that
+    names x402, llms.txt, an agent card, or mcp.json still gets the missing
+    declaration warning when no real script registers a tool.
+    """
+    if executable_surface_hits(counts) > 0:
+        return False
+    if mention_totals(counts) <= 0:
+        return False
+    if looks_like_docs(text, url):
+        return True
+    if has_product_marker(text, url):
+        return False
+    return True
+
+
+def html_for_markup_policy(html):
+    text = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    text = re.sub(r"<pre\b[^>]*>.*?</pre>", "", text, flags=re.I | re.S)
+    text = re.sub(r"<textarea\b[^>]*>.*?</textarea>", "", text, flags=re.I | re.S)
+    text = re.sub(r"<code\b[^>]*>.*?</code>", "", text, flags=re.I | re.S)
+    text = re.sub(r"<script\b[^>]*>.*?</script>", "", text, flags=re.I | re.S)
+    return text
+
+
+def attr_value(attrs, name):
+    match = re.search(ATTR_RE_TEMPLATE.format(name=re.escape(name)), attrs or "", re.I | re.S)
+    if match:
+        return match.group(2)
+    if re.search(ATTR_BARE_TEMPLATE.format(name=re.escape(name)), attrs or "", re.I):
+        return ""
+    return None
+
+
+def allow_has_tools(allow):
+    if not allow:
+        return False
+    for part in allow.replace(",", ";").split(";"):
+        pieces = part.strip().split()
+        if pieces and pieces[0].lower() == "tools":
+            return True
+    return False
+
+
+def meta_csp_policies(html):
+    policies = []
+    for match in META_TAG_RE.finditer(html_for_markup_policy(html)):
+        attrs = match.group(1)
+        http_equiv = attr_value(attrs, "http-equiv")
+        if not http_equiv or http_equiv.strip().lower() != "content-security-policy":
+            continue
+        content = attr_value(attrs, "content")
+        if content:
+            policies.append(html_unescape_basic(content))
+    return policies
+
+
+def html_unescape_basic(text):
+    return (
+        text.replace("&quot;", '"')
+        .replace("&#34;", '"')
+        .replace("&#39;", "'")
+        .replace("&apos;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+    )
+
+
+def parse_csp(policy):
+    directives = {}
+    for part in policy.split(";"):
+        pieces = part.strip().split()
+        if not pieces:
+            continue
+        directives[pieces[0].lower()] = pieces[1:]
+    return directives
+
+
+def nonce_source_values(sources):
+    values = []
+    for item in sources:
+        text = item.strip()
+        if len(text) >= 2 and text[0] == "'" and text[-1] == "'":
+            text = text[1:-1]
+        if text.lower().startswith("nonce-"):
+            values.append(text.split("-", 1)[1])
+    return values
+
+
+def has_nonce_or_hash_source(sources):
+    for item in sources:
+        text = item.strip().strip("'").lower()
+        if text.startswith(("nonce-", "sha256-", "sha384-", "sha512-")):
+            return True
+    return False
+
+
+def csp_sha256(body):
+    digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
+    return f"sha256-{digest}"
+
+
+def inline_script_allowed(sources, nonce, body):
+    if nonce and nonce in nonce_source_values(sources):
+        return True
+    digest = csp_sha256(body)
+    bare = [item.strip().strip("'") for item in sources]
+    if digest in bare:
+        return True
+    if has_nonce_or_hash_source(sources):
+        return False
+    return any(item.strip().lower() in {"'unsafe-inline'", "unsafe-inline"} for item in sources)
+
+
+def script_nonce(attrs):
+    value = attr_value(attrs or "", "nonce")
+    if value is None:
+        return ""
+    return value.strip()
+
+
+def policy_script_sources(policy):
+    directives = parse_csp(policy)
+    if "script-src" in directives:
+        return directives["script-src"]
+    if "default-src" in directives:
+        return directives["default-src"]
+    return None
+
+
+def security_findings(html, path, policies, counts):
+    findings = []
+    cleaned = html_for_markup_policy(html)
+    registered = executable_surface_hits(counts) > 0
+    for policy in policies:
+        directives = parse_csp(policy)
+        if "sandbox" in directives and "allow-scripts" not in [item.lower() for item in directives["sandbox"]]:
+            if registered:
+                findings.append(
+                    make_finding(
+                        "warning",
+                        "webmcp.csp_sandbox",
+                        "CSP or iframe sandbox warning (WebMCP #389). Content-Security-Policy sandbox does not include "
+                        "allow-scripts, so this page cannot run the script that registers a tool.",
+                        path,
+                        1,
+                        issue=ISSUE_FRAME,
+                    )
+                )
+                break
+    if registered:
+        for script in iter_scripts(html):
+            if script["kind"] != "js" or script["src"] or not script["body"].strip():
+                continue
+            part = lint_javascript(script["body"], path, script["line"], source_for_bindings=script["body"])
+            if executable_surface_hits(part) == 0:
+                continue
+            blocked = False
+            for policy in policies:
+                sources = policy_script_sources(policy)
+                if sources is None:
+                    continue
+                if not inline_script_allowed(sources, script_nonce(script["attrs"]), script["body"]):
+                    blocked = True
+                    break
+            if not blocked:
+                continue
+            findings.append(
+                make_finding(
+                    "warning",
+                    "webmcp.csp_blocks_inline_tool",
+                    "CSP or iframe sandbox warning (WebMCP #389). Content-Security-Policy blocks the inline script "
+                    "that calls registerTool. Allow that script with a matching nonce or hash, or move the call "
+                    "into a script the policy already allows.",
+                    path,
+                    script["line"],
+                    issue=ISSUE_FRAME,
+                )
+            )
+            break
+    frame_ancestors = False
+    for policy in policies:
+        if "frame-ancestors" in parse_csp(policy):
+            frame_ancestors = True
+            break
+    for match in IFRAME_TAG_RE.finditer(cleaned):
+        attrs = match.group(1)
+        sandbox = attr_value(attrs, "sandbox")
+        allow = attr_value(attrs, "allow") or ""
+        src = attr_value(attrs, "src") or ""
+        srcdoc = attr_value(attrs, "srcdoc") or ""
+        tools = allow_has_tools(allow)
+        srcdoc_tool = any(token in srcdoc.lower() for token in ("registertool", "modelcontext", "toolmanager"))
+        if not tools and not srcdoc_tool:
+            continue
+        start = html.find(match.group(0))
+        line = line_of(html, start if start >= 0 else 0)
+        tokens = [] if sandbox is None else sandbox.lower().split()
+        if sandbox is not None and "allow-scripts" not in tokens:
+            findings.append(
+                make_finding(
+                    "warning",
+                    "webmcp.iframe_sandbox",
+                    "CSP or iframe sandbox warning (WebMCP #389). This iframe sandbox does not include allow-scripts, "
+                    "so the frame cannot run registerTool. Add allow-scripts only when that frame should run tools.",
+                    path,
+                    line,
+                    issue=ISSUE_FRAME,
+                )
+            )
+        cross_origin = src.startswith(("http://", "https://", "//"))
+        sandboxed_opaque = sandbox is not None and "allow-same-origin" not in tokens
+        if tools and (cross_origin or sandboxed_opaque) and not frame_ancestors:
+            findings.append(
+                make_finding(
+                    "warning",
+                    "webmcp.iframe_tool_exposure",
+                    "CSP or iframe sandbox warning (WebMCP #389). This page delegates allow=\"tools\" to a cross-origin "
+                    "or sandboxed iframe and does not set CSP frame-ancestors. An open embed is the wrong default for "
+                    "tool exposure. Set frame-ancestors to the parents you accept.",
+                    path,
+                    line,
+                    issue=ISSUE_FRAME,
+                )
+            )
+    return findings
 
 
 def lint_document(text, path, is_html, agentic_mode, url=""):
@@ -760,6 +1171,8 @@ def lint_document(text, path, is_html, agentic_mode, url=""):
         mentions = count_mentions(markup_without_js(text))
         counts["markupDocumentMentions"] = mentions["document"]
         counts["markupLegacyMentions"] = mentions["legacy"]
+        counts["markupToolManagerMentions"] = mentions["toolManager"]
+        counts["markupRegisterMentions"] = mentions["register"]
         for script in iter_scripts(text):
             if script["kind"] != "js" or not script["body"].strip():
                 continue
@@ -776,12 +1189,14 @@ def lint_document(text, path, is_html, agentic_mode, url=""):
         agentic = True
     elif agentic_mode == "false":
         agentic = False
-    if agentic and counts["executableRegisterCalls"] == 0 and counts["executableLegacyHits"] == 0:
+    counts["docsMentionOnly"] = prose_only_docs(text, url, counts)
+    if agentic and executable_surface_hits(counts) == 0 and not counts["docsMentionOnly"]:
         findings.append(
             make_finding(
                 "warning",
                 "webmcp.missing_declaration",
                 "No document.modelContext.registerTool registration was found in executable script on this agentic or MCP page. "
+                "A registerTool( mention in HTML documentation, a blog, or spec prose is not a registration. "
                 "Paste the 15 line starter. It includes inputSchema, annotations.readOnlyHint, annotations.consequentialHint, and { signal }. "
                 f"Optional index: {CONFORMANCE_INDEX}",
                 path,
@@ -975,11 +1390,14 @@ def new_report():
     return {
         "checker": CHECKER,
         "version": VERSION,
+        "mentionFilter": MENTION_FILTER,
         "contact": CONTACT,
         "method": "GET",
+        "pilotQa": "X-Pilot-QA: 1",
         "ok": True,
         "errorCount": 0,
         "warningCount": 0,
+        "infoCount": 0,
         "findings": [],
         "targets": [],
     }
@@ -988,6 +1406,7 @@ def new_report():
 def finalize(report, strict):
     report["errorCount"] = sum(1 for item in report["findings"] if item["severity"] == "error")
     report["warningCount"] = sum(1 for item in report["findings"] if item["severity"] == "warning")
+    report["infoCount"] = sum(1 for item in report["findings"] if item["severity"] == "info")
     report["ok"] = report["errorCount"] == 0 and not (strict and report["warningCount"])
     report["strict"] = bool(strict)
     return report
@@ -1015,24 +1434,35 @@ def collect_files(paths):
     return files
 
 
+def attach_surface(target):
+    info = classify_surfaces(target)
+    target["surface"] = info["primary"]
+    target["surfaces"] = info["surfaces"]
+    target["documentModelContext"] = info["documentModelContext"]
+    target["navigatorModelContext"] = info["navigatorModelContext"]
+    target["windowToolManager"] = info["windowToolManager"]
+    return target
+
+
 def lint_files(paths, agentic_mode):
     report = new_report()
     for path in collect_files(paths):
         text = path.read_text(encoding="utf-8")
         is_html = path.suffix.lower() in HTML_SUFFIXES
-        findings, counts, agentic = lint_text_target(text, str(path), agentic_mode, is_html=is_html)
+        findings, counts, agentic = lint_text_target(text, str(path), agentic_mode, url="", is_html=is_html)
+        if is_html:
+            findings.extend(security_findings(text, str(path), meta_csp_policies(text), counts))
         payload = path.read_bytes()
-        report["targets"].append(
-            {
-                "kind": "file",
-                "path": str(path),
-                "bytes": len(payload),
-                "sha256": hash_bytes(payload),
-                "agentic": agentic,
-                "html": is_html,
-                **counts,
-            }
-        )
+        target = {
+            "kind": "file",
+            "path": str(path),
+            "bytes": len(payload),
+            "sha256": hash_bytes(payload),
+            "agentic": agentic,
+            "html": is_html,
+            **counts,
+        }
+        report["targets"].append(attach_surface(target))
         report["findings"].extend(findings)
     return report
 
@@ -1084,10 +1514,18 @@ def lint_url(url, timeout, agentic_mode, max_bytes=MAX_BODY):
                     "executableDocumentHits": part["executableDocumentHits"],
                     "executableLegacyHits": part["executableLegacyHits"],
                     "executableRegisterCalls": part["executableRegisterCalls"],
+                    "executableToolManagerHits": part["executableToolManagerHits"],
+                    "executableToolManagerRegisterCalls": part["executableToolManagerRegisterCalls"],
+                    "executableRegisterMentions": part["executableRegisterMentions"],
                 }
             )
-        if counts["executableRegisterCalls"] or counts["executableLegacyHits"]:
+        if executable_surface_hits(counts):
             findings = [item for item in findings if item["code"] != "webmcp.missing_declaration"]
+        counts["docsMentionOnly"] = prose_only_docs(text, http["url"], counts)
+    policies = meta_csp_policies(text) if is_html else []
+    policies.extend(value for key, value in http["headers"] if key.lower() == "content-security-policy")
+    if is_html:
+        findings.extend(security_findings(text, http["url"], policies, counts))
     target = {
         "kind": "url",
         "requestedUrl": url,
@@ -1105,32 +1543,61 @@ def lint_url(url, timeout, agentic_mode, max_bytes=MAX_BODY):
     }
     if agentic_mode == "true":
         target["agentic"] = True
-    report["targets"].append(target)
+    report["targets"].append(attach_surface(target))
     report["findings"].extend(findings)
     return report
 
 
+def classify_surfaces(target):
+    document = bool(target.get("executableDocumentHits"))
+    legacy = bool(target.get("executableLegacyHits"))
+    tool_manager = bool(target.get("executableToolManagerHits"))
+    surfaces = []
+    if document:
+        surfaces.append("document.modelContext")
+    if legacy:
+        surfaces.append("navigator.modelContext")
+    if tool_manager:
+        surfaces.append("window.toolManager")
+    if document:
+        primary = "document.modelContext"
+    elif legacy:
+        primary = "navigator.modelContext"
+    elif tool_manager:
+        primary = "window.toolManager"
+    else:
+        primary = "absent"
+    return {
+        "primary": primary,
+        "surfaces": surfaces,
+        "documentModelContext": document,
+        "navigatorModelContext": legacy,
+        "windowToolManager": tool_manager,
+        "legacyAlso": bool(document and legacy),
+    }
+
+
 def classify_target(target):
-    document_hits = target.get("executableDocumentHits", 0)
-    legacy_hits = target.get("executableLegacyHits", 0)
-    if document_hits and legacy_hits:
-        return "document.modelContext", True
-    if document_hits:
-        return "document.modelContext", False
-    if legacy_hits:
-        return "navigator.modelContext", False
-    return "absent", False
+    info = classify_surfaces(target)
+    return info["primary"], info["legacyAlso"]
 
 
 def format_human(report):
     lines = [
         f"{CHECKER} {VERSION}",
         f"contact: {CONTACT}",
+        f"mention filter: {MENTION_FILTER}",
         f"targets: {len(report['targets'])}",
         f"errors: {report['errorCount']}",
         f"warnings: {report['warningCount']}",
+        f"info: {report.get('infoCount', 0)}",
         "",
     ]
+    for target in report["targets"]:
+        surfaces = ", ".join(target.get("surfaces") or []) or "absent"
+        lines.append(f"surface: {target.get('surface', 'absent')} [{surfaces}]")
+    if report["targets"]:
+        lines.append("")
     if not report["findings"]:
         lines.append("No findings.")
     for finding in report["findings"]:
@@ -1156,7 +1623,7 @@ def format_annotation(finding):
     def escape(value):
         return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A").replace(":", "%3A").replace(",", "%2C")
 
-    level = "warning" if finding["severity"] == "warning" else "error"
+    level = {"warning": "warning", "info": "notice"}.get(finding["severity"], "error")
     title = escape(finding["code"])
     return f"::{level} title={title}::{escape(message)}"
 
@@ -1170,6 +1637,7 @@ def write_github_output(report):
         handle.write(f"ok={'true' if report['ok'] else 'false'}\n")
         handle.write(f"error_count={report['errorCount']}\n")
         handle.write(f"warning_count={report['warningCount']}\n")
+        handle.write(f"info_count={report.get('infoCount', 0)}\n")
         handle.write("json<<WEBMCP_LINT_JSON\n")
         handle.write(payload)
         if not payload.endswith("\n"):

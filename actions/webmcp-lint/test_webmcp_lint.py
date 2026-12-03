@@ -54,6 +54,7 @@ await document.modelContext.registerTool({
   annotations: { readOnlyHint: true, consequentialHint: false },
   execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })
 }, { signal: controller.signal });
+window.addEventListener("pagehide", () => controller.abort());
 """
 
 
@@ -208,16 +209,22 @@ document.modelContext.registerTool({
   annotations: { readOnlyHint: false, consequentialHint: true },
   execute: async () => ({ ok: true })
 }, { signal: controller.signal });
+window.addEventListener("pagehide", () => controller.abort());
 """
         report = lint_source("page.js", source)
         self.assertEqual(report["findings"], [], report["findings"])
 
-    def test_legacy_warning_has_exact_migration(self):
+    def test_legacy_navigator_is_removed(self):
         source = "navigator.modelContext.registerTool({});\n"
         report = lint_source("page.js", source)
         self.assertEqual(codes(report), ["webmcp.legacy_navigator"])
-        self.assertEqual(report["findings"][0]["severity"], "warning")
+        self.assertEqual(report["findings"][0]["severity"], "error")
+        self.assertEqual(report["findings"][0]["deprecatedIn"], "Chrome 150")
+        self.assertEqual(report["findings"][0]["removedIn"], "Chrome 152.0.7943.0")
+        self.assertIn("152.0.7943.0", report["findings"][0]["message"])
+        self.assertIn("Chrome 150", report["findings"][0]["message"])
         self.assertEqual(report["findings"][0]["migration"], W.MIGRATION_SNIPPET)
+        self.assertEqual(report["findings"][0]["updates"], W.CHROME_UPDATES)
         self.assertNotIn("starter", report["findings"][0])
         label, legacy_also = W.classify_target(report["targets"][0])
         self.assertEqual(label, "navigator.modelContext")
@@ -277,6 +284,7 @@ export const tool: Record<string, unknown> = {
 };
 const controller = new AbortController();
 document.modelContext.registerTool(tool, { signal: controller.signal });
+window.addEventListener("pagehide", () => controller.abort());
 """
         report = lint_source("tool.ts", source)
         self.assertEqual(report["findings"], [], report["findings"])
@@ -407,8 +415,18 @@ document.modelContext.registerTool(tool, { signal: controller.signal });
 
     def test_strict_and_from_env(self):
         with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "legacy.js"
-            path.write_text("navigator.modelContext;\n", encoding="utf-8")
+            path = Path(tmp) / "schema.js"
+            path.write_text(
+                COMPLIANT.replace(
+                    """inputSchema: {
+    type: "object",
+    properties: { query: { type: "string" } },
+    required: ["query"]
+  }""",
+                    "inputSchema: {}",
+                ),
+                encoding="utf-8",
+            )
             stdout = io.StringIO()
             with redirect_stdout(stdout):
                 code = W.main(["--path", str(path), "--json", "--no-agentic"])
@@ -416,12 +434,22 @@ document.modelContext.registerTool(tool, { signal: controller.signal });
             report = json.loads(stdout.getvalue())
             self.assertTrue(report["ok"])
             self.assertEqual(report["warningCount"], 1)
+            self.assertEqual(report["findings"][0]["code"], "webmcp.input_schema_type")
             stdout = io.StringIO()
             with redirect_stdout(stdout):
                 code = W.main(["--path", str(path), "--json", "--strict", "--no-agentic"])
             self.assertEqual(code, 1)
             report = json.loads(stdout.getvalue())
             self.assertFalse(report["ok"])
+            legacy = Path(tmp) / "legacy.js"
+            legacy.write_text("navigator.modelContext;\n", encoding="utf-8")
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                code = W.main(["--path", str(legacy), "--json", "--no-agentic"])
+            self.assertEqual(code, 1)
+            report = json.loads(stdout.getvalue())
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["errorCount"], 1)
             output = Path(tmp) / "github.out"
             previous = {key: os.environ.get(key) for key in ("INPUT_PATHS", "INPUT_URL", "INPUT_STRICT", "INPUT_AGENTIC", "GITHUB_OUTPUT", "GITHUB_ACTIONS")}
             os.environ["INPUT_PATHS"] = str(path)
@@ -443,8 +471,9 @@ document.modelContext.registerTool(tool, { signal: controller.signal });
             self.assertEqual(code, 1)
             text = output.read_text(encoding="utf-8")
             self.assertIn("ok=false\n", text)
+            self.assertIn("info_count=", text)
             self.assertIn("WEBMCP_LINT_JSON", text)
-            self.assertIn("webmcp.legacy_navigator", stderr.getvalue())
+            self.assertIn("webmcp.input_schema_type", stderr.getvalue())
 
     def test_missing_arguments_exit_2(self):
         stderr = io.StringIO()
@@ -528,6 +557,401 @@ document.modelContext.registerTool(tool, { signal: controller.signal });
         self.assertIn("Copyright (c) 2026 SameDayDesk", license_text)
         self.assertIn("contact@neomorphic.io", W.CONTACT)
         self.assertIn("contact@neomorphic.io", W.USER_AGENT)
+        self.assertIn('version: "2.0.0"', skill)
+        self.assertIn("window.toolManager", skill)
+        self.assertIn("8806158", skill)
+        self.assertIn("152.0.7943.0", skill)
+        self.assertIn("v1.6", skill)
+        self.assertIn("X-Pilot-QA: 1", skill)
+        self.assertIn("2.0.0", readme)
+        self.assertIn("window.toolManager", readme)
+        self.assertIn("info_count", (ACTION / "action.yml").read_text(encoding="utf-8"))
+
+
+TOOL_MANAGER_CLEAN = """\
+const controller = new AbortController();
+window.toolManager.registerTool({
+  name: "lookup_offer",
+  description: "Read one public offer.",
+  inputSchema: { type: "object" },
+  annotations: { readOnlyHint: true, consequentialHint: false },
+  execute: async () => ({ ok: true })
+}, { signal: controller.signal });
+controller.abort();
+"""
+
+DOCS_PROSE = """\
+<!doctype html>
+<html><head><title>WebMCP</title></head>
+<body>
+<article class="post">
+<h1>Blog</h1>
+<p>This guide explains navigator.modelContext, window.toolManager, and document.modelContext.registerTool(tool, options).</p>
+<pre><code>
+document.modelContext.registerTool({
+  name: "lookup_offer"
+}, { signal });
+window.toolManager.registerTool({});
+navigator.modelContext.registerTool({});
+</code></pre>
+<pre><code>&lt;iframe sandbox allow="tools" src="https://partner.example/tool"&gt;&lt;/iframe&gt;</code></pre>
+<pre><code>&lt;meta http-equiv="Content-Security-Policy" content="script-src 'none'"&gt;</code></pre>
+<p>Content-Security-Policy and iframe sandbox are explained here, not applied.</p>
+</article>
+<script type="text/plain">
+navigator.modelContext.registerTool({});
+window.toolManager.registerTool({});
+document.modelContext.registerTool({});
+</script>
+</body></html>
+"""
+
+
+class WebmcpLintV2Test(unittest.TestCase):
+    def test_version_and_filter_identity(self):
+        self.assertEqual(W.VERSION, "2.0.0")
+        self.assertEqual(W.MENTION_FILTER, "v1.6")
+        self.assertIn("2.0.0", W.USER_AGENT)
+        self.assertIn("X-Pilot-QA", "X-Pilot-QA: 1")
+        report = lint_source("page.js", "export const ready = true;\n")
+        self.assertEqual(report["version"], "2.0.0")
+        self.assertEqual(report["mentionFilter"], "v1.6")
+        self.assertEqual(report["pilotQa"], "X-Pilot-QA: 1")
+        self.assertEqual(report["infoCount"], 0)
+
+    def test_three_surfaces_stay_distinct(self):
+        source = "navigator.modelContext;\nglobalThis.toolManager.getTools();\n" + COMPLIANT
+        report = lint_source("page.js", source)
+        self.assertEqual(codes(report), ["webmcp.legacy_navigator", "webmcp.tool_manager"])
+        self.assertEqual(report["findings"][0]["severity"], "error")
+        self.assertEqual(report["findings"][1]["severity"], "info")
+        self.assertEqual(report["errorCount"], 1)
+        self.assertEqual(report["infoCount"], 1)
+        self.assertFalse(report["ok"])
+        target = report["targets"][0]
+        label, legacy_also = W.classify_target(target)
+        self.assertEqual(label, "document.modelContext")
+        self.assertTrue(legacy_also)
+        info = W.classify_surfaces(target)
+        self.assertEqual(
+            info["surfaces"],
+            ["document.modelContext", "navigator.modelContext", "window.toolManager"],
+        )
+        self.assertEqual(target["surface"], "document.modelContext")
+        self.assertTrue(target["documentModelContext"])
+        self.assertTrue(target["navigatorModelContext"])
+        self.assertTrue(target["windowToolManager"])
+        self.assertEqual(target["executableToolManagerHits"], 1)
+        self.assertEqual(target["executableRegisterCalls"], 1)
+        self.assertIn("8806158", report["findings"][1]["message"])
+        self.assertEqual(report["findings"][1]["chromiumCl"], "8806158")
+        self.assertNotEqual(report["findings"][1]["code"], "webmcp.legacy_navigator")
+
+    def test_tool_manager_only_is_not_canonical(self):
+        report = lint_source("page.js", TOOL_MANAGER_CLEAN)
+        self.assertEqual(codes(report), ["webmcp.tool_manager"])
+        label, legacy_also = W.classify_target(report["targets"][0])
+        self.assertEqual(label, "window.toolManager")
+        self.assertFalse(legacy_also)
+        self.assertEqual(report["targets"][0]["surfaces"], ["window.toolManager"])
+        self.assertNotIn("webmcp.missing_declaration", codes(report))
+        self.assertEqual(W.format_annotation(report["findings"][0]).split(" ", 1)[0], "::notice")
+
+    def test_self_and_optional_chaining_tool_manager(self):
+        source = "self?.toolManager?.registerTool();\n"
+        report = lint_source("page.js", source)
+        self.assertIn("webmcp.tool_manager", codes(report))
+        self.assertIn("webmcp.missing_abort_signal", codes(report))
+        self.assertIn("webmcp.missing_input_schema", codes(report))
+        self.assertEqual(report["targets"][0]["executableToolManagerRegisterCalls"], 1)
+        self.assertEqual(report["targets"][0]["executableDocumentHits"], 0)
+
+    def test_tool_manager_comment_and_string_are_not_hits(self):
+        source = """\
+// window.toolManager.registerTool({})
+const note = "window.toolManager";
+const other = "navigator.modelContext";
+const sample = "document.modelContext.registerTool";
+"""
+        report = lint_source("page.js", source)
+        self.assertEqual(report["findings"], [])
+        target = report["targets"][0]
+        self.assertEqual(target["executableToolManagerHits"], 0)
+        self.assertEqual(target["executableLegacyHits"], 0)
+        self.assertEqual(target["executableDocumentHits"], 0)
+        self.assertEqual(target["surface"], "absent")
+
+    def test_strict_ignores_tool_manager_info(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tool.js"
+            path.write_text(TOOL_MANAGER_CLEAN, encoding="utf-8")
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                code = W.main(["--path", str(path), "--json", "--strict", "--no-agentic"])
+        self.assertEqual(code, 0)
+        report = json.loads(stdout.getvalue())
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["infoCount"], 1)
+        self.assertEqual(report["errorCount"], 0)
+        self.assertEqual(report["warningCount"], 0)
+
+    def test_docs_prose_does_not_false_positive(self):
+        report = lint_source("guide.html", DOCS_PROSE)
+        self.assertEqual(report["findings"], [], report["findings"])
+        target = report["targets"][0]
+        self.assertTrue(target["docsMentionOnly"])
+        self.assertEqual(target["surface"], "absent")
+        self.assertEqual(target["executableRegisterCalls"], 0)
+        self.assertEqual(target["executableLegacyHits"], 0)
+        self.assertEqual(target["executableToolManagerHits"], 0)
+        self.assertGreaterEqual(target["markupDocumentMentions"], 1)
+        self.assertGreaterEqual(target["markupLegacyMentions"], 1)
+        self.assertGreaterEqual(target["markupToolManagerMentions"], 1)
+        self.assertGreaterEqual(target["markupRegisterMentions"], 1)
+        self.assertTrue(target["agentic"])
+
+    def test_prose_without_product_marker_is_a_docs_mention(self):
+        source = "<!doctype html><html><body><p>WebMCP draft shows document.modelContext.registerTool(tool, options).</p></body></html>\n"
+        report = lint_source("spec.html", source)
+        self.assertEqual(report["findings"], [])
+        self.assertTrue(report["targets"][0]["docsMentionOnly"])
+
+    def test_product_page_prose_still_warns_missing_registration(self):
+        source = "<!doctype html><html><body><p>Pay with x402. See document.modelContext.registerTool( in the notes.</p></body></html>\n"
+        report = lint_source("store.html", source)
+        self.assertEqual(codes(report), ["webmcp.missing_declaration"])
+        self.assertFalse(report["targets"][0]["docsMentionOnly"])
+
+    def test_text_plain_script_is_a_docs_mention(self):
+        source = """\
+<!doctype html><html><body>
+<p>This guide keeps the sample out of JavaScript.</p>
+<script type="text/plain">
+navigator.modelContext.registerTool({});
+window.toolManager.registerTool({});
+document.modelContext.registerTool({});
+</script>
+</body></html>
+"""
+        report = lint_source("plain.html", source)
+        self.assertEqual(report["findings"], [])
+        self.assertEqual(report["targets"][0]["executableLegacyHits"], 0)
+        self.assertGreaterEqual(report["targets"][0]["markupLegacyMentions"], 1)
+        self.assertGreaterEqual(report["targets"][0]["markupToolManagerMentions"], 1)
+
+    def test_real_inline_script_on_a_docs_page_is_still_linted(self):
+        source = """\
+<!doctype html><html><body>
+<p>This guide also ships a real script.</p>
+<script>
+navigator.modelContext.registerTool({});
+</script>
+</body></html>
+"""
+        report = lint_source("guide.html", source)
+        self.assertEqual(codes(report), ["webmcp.legacy_navigator"])
+        self.assertEqual(report["findings"][0]["severity"], "error")
+        self.assertFalse(report["targets"][0]["docsMentionOnly"])
+        self.assertEqual(report["targets"][0]["surface"], "navigator.modelContext")
+
+    def test_inline_script_and_prose_do_not_double_count(self):
+        source = "<!doctype html><html><body><p>This guide mentions document.modelContext.registerTool( in prose.</p><script>\n" + COMPLIANT + "</script></body></html>\n"
+        report = lint_source("guide.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        target = report["targets"][0]
+        self.assertEqual(target["executableRegisterCalls"], 1)
+        self.assertGreaterEqual(target["markupRegisterMentions"], 1)
+        self.assertEqual(target["surface"], "document.modelContext")
+        self.assertFalse(target["docsMentionOnly"])
+
+    def test_missing_abort_cleanup_warns_and_comment_does_not_count(self):
+        source = COMPLIANT.replace(
+            'window.addEventListener("pagehide", () => controller.abort());',
+            "// controller.abort();",
+        )
+        report = lint_source("page.js", source)
+        self.assertEqual(codes(report), ["webmcp.missing_abort_cleanup"])
+        self.assertEqual(report["findings"][0]["severity"], "warning")
+        self.assertIn("346", report["findings"][0]["message"])
+        self.assertIn(W.ISSUE_ABORT, report["findings"][0]["issue"])
+        self.assertNotIn("webmcp.missing_abort_signal", codes(report))
+
+    def test_invalid_hints_cite_358(self):
+        source = COMPLIANT.replace(
+            "annotations: { readOnlyHint: true, consequentialHint: false }",
+            'annotations: { readOnlyHint: "true", consequentialHint: 1 }',
+        )
+        report = lint_source("page.js", source)
+        hint_findings = [item for item in report["findings"] if item["code"] == "webmcp.hint_not_boolean"]
+        self.assertEqual(len(hint_findings), 2)
+        for finding in hint_findings:
+            self.assertIn("358", finding["message"])
+            self.assertEqual(finding["issue"], W.ISSUE_HINTS)
+            self.assertEqual(finding["severity"], "error")
+
+    def test_iframe_sandbox_and_tool_exposure(self):
+        source = """\
+<!doctype html><html><body>
+<iframe sandbox allow="tools" src="https://partner.example/widget"></iframe>
+</body></html>
+"""
+        report = lint_source("frame.html", source)
+        self.assertEqual(codes(report), ["webmcp.iframe_sandbox", "webmcp.iframe_tool_exposure"])
+        for finding in report["findings"]:
+            self.assertEqual(finding["severity"], "warning")
+            self.assertIn("389", finding["message"])
+            self.assertEqual(finding["issue"], W.ISSUE_FRAME)
+
+    def test_iframe_sample_inside_pre_is_not_a_live_frame(self):
+        source = """\
+<!doctype html><html><body>
+<p>This guide shows a sample.</p>
+<pre><code><iframe sandbox allow="tools" src="https://partner.example/widget"></iframe></code></pre>
+</body></html>
+"""
+        report = lint_source("guide.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+
+    def test_frame_ancestors_suppresses_exposure_warning(self):
+        source = """\
+<!doctype html><html><head>
+<meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self'">
+</head><body>
+<iframe sandbox="allow-scripts" allow="tools" src="https://partner.example/widget"></iframe>
+</body></html>
+"""
+        report = lint_source("frame.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+
+    def test_csp_blocks_inline_tool_script(self):
+        source = (
+            "<!doctype html><html><head>"
+            '<meta http-equiv="Content-Security-Policy" content="script-src \'self\'">'
+            "</head><body><script>\n"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("page.html", source)
+        self.assertEqual(codes(report), ["webmcp.csp_blocks_inline_tool"])
+        self.assertIn("389", report["findings"][0]["message"])
+
+    def test_csp_nonce_and_hash_allow_the_inline_script(self):
+        nonce_page = (
+            "<!doctype html><html><head>"
+            '<meta http-equiv="Content-Security-Policy" content="script-src \'nonce-abc123\' \'self\'">'
+            "</head><body><script nonce=\"abc123\">\n"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("nonce.html", nonce_page)
+        self.assertEqual(report["findings"], [], report["findings"])
+        digest = W.csp_sha256(COMPLIANT)
+        hash_page = (
+            "<!doctype html><html><head>"
+            f"<meta http-equiv=\"Content-Security-Policy\" content=\"script-src '{digest}'\">"
+            "</head><body><script>"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("hash.html", hash_page)
+        self.assertEqual(report["findings"], [], report["findings"])
+
+    def test_csp_unsafe_inline_allows_and_sandbox_blocks(self):
+        allowed = (
+            "<!doctype html><html><head>"
+            '<meta http-equiv="Content-Security-Policy" content="script-src \'unsafe-inline\'">'
+            "</head><body><script>\n"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("inline.html", allowed)
+        self.assertEqual(report["findings"], [], report["findings"])
+        blocked = (
+            "<!doctype html><html><head>"
+            '<meta http-equiv="Content-Security-Policy" content="sandbox">'
+            "</head><body><script>\n"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("sand.html", blocked)
+        self.assertEqual(codes(report), ["webmcp.csp_sandbox"])
+
+    def test_live_docs_page_and_bundled_script_stay_separate(self):
+        docs = """<!doctype html><html><body>
+<p>This guide mentions WebMCP, navigator.modelContext, and window.toolManager.registerTool( in prose.</p>
+<pre>document.modelContext.registerTool({})</pre>
+</body></html>
+"""
+        blog = """<!doctype html><html><body>
+<article class="post"><p>This guide links the bundle.</p>
+<pre>navigator.modelContext.registerTool({})</pre>
+<script src="/app.js"></script>
+</article></body></html>
+"""
+
+        def routes(path):
+            if path == "/docs/guide":
+                return 200, docs, "text/html"
+            if path == "/blog/post":
+                return 200, blog, "text/html"
+            if path == "/app.js":
+                return 200, TOOL_MANAGER_CLEAN, "text/javascript"
+            return 404, "missing", "text/plain"
+
+        httpd = serve(routes)
+        try:
+            docs_report = W.lint_url(httpd.base + "/docs/guide", timeout=5, agentic_mode="auto")
+            W.finalize(docs_report, False)
+            blog_report = W.lint_url(httpd.base + "/blog/post", timeout=5, agentic_mode="auto")
+            W.finalize(blog_report, False)
+        finally:
+            stop(httpd)
+        self.assertEqual(docs_report["findings"], [], docs_report["findings"])
+        self.assertTrue(docs_report["targets"][0]["docsMentionOnly"])
+        self.assertEqual(docs_report["targets"][0]["surface"], "absent")
+        self.assertEqual(codes(blog_report), ["webmcp.tool_manager"])
+        self.assertTrue(blog_report["findings"][0]["path"].endswith("/app.js"))
+        self.assertGreaterEqual(blog_report["targets"][0]["markupLegacyMentions"], 1)
+        self.assertEqual(blog_report["targets"][0]["executableLegacyHits"], 0)
+        self.assertEqual(blog_report["targets"][0]["surface"], "window.toolManager")
+        self.assertEqual(httpd.posts, [])
+        paths = [item["path"] for item in httpd.calls]
+        self.assertEqual(paths, ["/docs/guide", "/blog/post", "/app.js"])
+        for call in httpd.calls:
+            headers = header_map(call["headers"])
+            self.assertEqual(call["method"], "GET")
+            self.assertEqual(headers.get("x-pilot-qa"), "1")
+            self.assertIn("contact@neomorphic.io", headers.get("user-agent", ""))
+            self.assertIn("2.0.0", headers.get("user-agent", ""))
+
+    def test_live_csp_header_blocks_inline_registration(self):
+        html = "<!doctype html><html><body><script>\n" + COMPLIANT + "</script></body></html>"
+
+        class CspHandler(Handler):
+            def do_GET(self):
+                self.server.calls.append({"method": "GET", "path": self.path, "headers": dict(self.headers)})
+                data = html.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Security-Policy", "script-src 'self'")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), CspHandler)
+        httpd.calls = []
+        httpd.posts = []
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        try:
+            report = W.lint_url(base + "/", timeout=5, agentic_mode="false")
+            W.finalize(report, False)
+        finally:
+            stop(httpd)
+        self.assertIn("webmcp.csp_blocks_inline_tool", codes(report))
+        self.assertEqual(httpd.posts, [])
+        self.assertEqual(header_map(httpd.calls[0]["headers"]).get("x-pilot-qa"), "1")
 
 
 if __name__ == "__main__":
