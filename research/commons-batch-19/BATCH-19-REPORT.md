@@ -8,7 +8,7 @@ Contact: contact@neomorphic.io
 
 This batch holds 25 new Tier-1 units. The live catalog at https://neomorphic.io/commons/units.json was GET at 2026-12-03T12:18:55Z and held 330 records (1198203 bytes, SHA-256 62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3). Last-Modified was Thu, 03 Dec 2026 11:56:36 GMT. A later GET in this run, at 2026-12-03T12:50:46Z, returned the same byte count, the same SHA-256, and the same 330 records. research/commons-batch-18/batch-18-units.json holds 25 units that are not in that catalog. The pipeline count is 355 if Batch 18 is published, then 380 if this batch is published after it. This file does not publish either batch. publish is false. network_write is false.
 
-The 25 units are disjoint from both sets by id, signature key, provider hostname, and observation URL. Each unit uses one provider. Verified receipts at or above 10 USD: 0.
+The 25 candidates have distinct IDs, signature keys, providers, and primary observation URLs relative to the repository copies of Batch 17 and Batch 18. A shared standards citation is reference material. Full 330 seed ID disjointness: UNVERIFIED in the offline correction because the exact dated catalog response body was unavailable. The 330 observation and the conditional 355 and 380 source projections remain distinct.
 
 ## Method
 

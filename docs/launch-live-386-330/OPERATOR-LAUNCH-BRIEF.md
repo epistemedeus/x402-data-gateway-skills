@@ -53,7 +53,7 @@ The same body lists progression. The current row is artifact 2026-12-03-v4 with 
 
 live_production GET https://neomorphic.io/commons/units.json at 2026-12-03T12:18:55Z returned HTTP/1.1 200 OK, Content-Type application/json; charset=UTF-8. Last-Modified was Thu, 03 Dec 2026 11:56:36 GMT. Body bytes 1198203. SHA-256 62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3. The data array length is 330. A later GET in this run, at 2026-12-03T12:50:46Z, returned the same byte count, the same SHA-256, and the same 330 records.
 
-research/commons-batch-18/batch-18-units.json holds 25 units that are not in that catalog. research/commons-batch-19/batch-19-units.json holds 25 further units that are not in that catalog and not in Batch 18. The file pipeline is 355 if Batch 18 is published, then 380 if Batch 19 is published after it. publish is false on Batch 19. Those 50 units are not part of the live 330.
+Batch 18 and Batch 19 propose 25 candidates each. The source pipeline projects 355 after Batch 18 and 380 after both batches, conditional on integration and deduplication. Batch 19 is unpublished. The correction does not have the exact 330 catalog body for a full ID-set comparison, so that check is UNVERIFIED.
 
 ## Lab actions and WebMCP
 
@@ -138,6 +138,7 @@ https://ucp.dev/latest/specification/overview/ returned HTTP/1.1 200 OK, body by
 {
   "label": "live_measurements",
   "catalog_records": 330,
+  "full_330_seed_id_disjointness": "UNVERIFIED",
   "catalog_bytes": 1198203,
   "catalog_sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3",
   "index_artifact": "2026-12-03-v4",

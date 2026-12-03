@@ -1,39 +1,20 @@
 #!/usr/bin/env python3
-"""Schema, dedup, and copy checks for Commons batch 19.
-
-The catalog fetch and the host probes are unpaid GETs. Each request sends
-X-Pilot-QA: 1 and a User-Agent that cites contact@neomorphic.io.
-X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only.
-"""
+"""Offline contract, provenance, deduplication, and copy checks for Batch 19."""
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
 import re
-import subprocess
 import unittest
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-UNITS_URL = "https://neomorphic.io/commons/units.json"
-UA = "x402-commons-batch19-readonly/1.0 (unpaid GET; contact@neomorphic.io)"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 COPY_DIRS = (HERE,)
-PARKED = (
-    b"this domain is parked",
-    b"domain is for sale",
-    b"buy this domain",
-    b"this webpage is parked",
-    b"sedoparking",
-    b"hugedomains.com",
-    b"parkingcrew",
-    b"domainparking",
-)
 ACCOUNTING = (
     "raw_payment_required_line_bytes",
     "payment_required_value_bytes",
@@ -74,79 +55,11 @@ def load_candidate():
     return module
 
 
-def curl(url):
-    command = [
-        "curl", "--http1.1", "--max-redirs", "0", "--silent", "--show-error",
-        "--max-time", "25", "-A", UA, "-H", "X-Pilot-QA: 1",
-        "-H", "Accept-Encoding: identity", "-H", "Origin: https://example.com",
-        "-D", "-", "-o", "-", url,
-    ]
-    last = None
-    for _ in range(2):
-        proc = subprocess.run(command, capture_output=True)
-        if proc.returncode == 0 and proc.stdout:
-            return proc.stdout
-        last = proc.stderr.decode()[:240]
-    raise AssertionError(f"{url} failed: {last}")
-
-
-def split_response(raw):
-    marker = b"\r\n\r\n"
-    if marker not in raw:
-        raw = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
-        if not raw.endswith(b"\r\n"):
-            raw += b"\r\n"
-        if b"\r\n\r\n" not in raw:
-            raw += b"\r\n"
-    if marker not in raw:
-        raise AssertionError("response has no header terminator")
-    header, body = raw.split(marker, 1)
-    status = header.split(b"\r\n", 1)[0].decode("latin-1", "replace")
-    headers = {}
-    for line in header.split(b"\r\n")[1:]:
-        if b":" not in line:
-            continue
-        name, value = line.split(b":", 1)
-        if value.startswith(b" "):
-            value = value[1:]
-        headers[name.decode("latin-1", "replace").lower()] = value.decode("latin-1", "replace")
-    return status, headers, body
-
-
-def dead_reason(headers, body):
-    vercel = headers.get("x-vercel-error") or ""
-    if "deployment_disabled" in vercel.lower():
-        return "DEPLOYMENT_DISABLED"
-    sample = body[:12000].lower()
-    if b"<html" in sample or b"<!doctype" in sample or b"sedoparking" in sample:
-        for marker in PARKED:
-            if marker in sample:
-                return "parked"
-    return None
-
-
-def catalog_index(payload):
-    if isinstance(payload, dict):
-        records = payload.get("data") or payload.get("units") or []
-    else:
-        records = payload
-    ids, hosts, urls, keys = set(), set(), set(), set()
-    for record in records:
-        ids.add(record["id"])
-        signature = (record.get("extensions") or {}).get("neomorphic:signature") or {}
-        if signature.get("key"):
-            keys.add(signature["key"])
-        provider = str(signature.get("provider") or "").lower()
-        if "." in provider:
-            hosts.add(provider)
-        for match in re.findall(r"https://[^\s\"'\\<>]+", json.dumps(record)):
-            match = match.rstrip(".,);]")
-            urls.add(match)
-            urls.add(match.split("?")[0])
-            host = urlsplit(match).hostname
-            if host:
-                hosts.add(host.lower())
-    return records, ids, hosts, urls, keys
+def primary_keys(unit):
+    extensions = unit["extensions"]
+    signature = extensions["neomorphic:signature"]
+    observation = extensions["neomorphic:sources"][0]["url"]
+    return unit["id"], signature["key"], signature["provider"], observation
 
 
 def public_files():
@@ -163,7 +76,6 @@ class Batch19Test(unittest.TestCase):
     def setUpClass(cls):
         cls.envelope = json.loads((HERE / "batch-19-units.json").read_text())
         cls.report = (HERE / "BATCH-19-REPORT.md").read_text()
-        cls.batch18 = json.loads((ROOT / "research" / "commons-batch-18" / "batch-18-units.json").read_text())
         cls.candidate = load_candidate()
 
     def test_schema_uniqueness_and_copy_rules(self):
@@ -215,55 +127,32 @@ class Batch19Test(unittest.TestCase):
             self.assertNotIn("\u2014", unit["insight"]["detail"])
             self.assertNotIn("\u2013", unit["insight"]["detail"])
         self.assertIn("posted: false", self.report)
+        self.assertIn("Full 330 seed ID disjointness: UNVERIFIED", self.report)
         self.assertIn("355", self.report)
         self.assertIn("380", self.report)
         self.assertIn("v1.8", self.report)
 
-    @unittest.skipUnless(os.environ.get("PILOT_VERIFY_LIVE_READS") == "1", "live reads require explicit opt-in")
-    def test_zero_overlap_with_live_catalog_and_batch_18(self):
-        raw = curl(UNITS_URL)
-        status, _headers, body = split_response(raw)
-        self.assertTrue(status.startswith("HTTP/1.1 "))
-        payload = json.loads(body)
-        records, ids, hosts, urls, keys = catalog_index(payload)
-        self.assertGreaterEqual(len(records), 330)
-        self.assertEqual(self.envelope["catalog_records_checked"], len(records))
-        prior_records, prior_ids, prior_hosts, prior_urls, prior_keys = catalog_index(self.batch18)
-        self.assertEqual(len(prior_records), 25)
-        for unit in self.envelope["units"]:
-            signature = unit["extensions"]["neomorphic:signature"]
-            observation = unit["extensions"]["neomorphic:sources"][0]["url"]
-            host = urlsplit(observation).hostname.lower()
-            for blocked_ids, blocked_keys, blocked_hosts, blocked_urls in (
-                (ids, keys, hosts, urls),
-                (prior_ids, prior_keys, prior_hosts, prior_urls),
-            ):
-                self.assertNotIn(unit["id"], blocked_ids)
-                self.assertNotIn(signature["key"], blocked_keys)
-                self.assertNotIn(signature["provider"], blocked_hosts)
-                self.assertNotIn(host, blocked_hosts)
-                self.assertNotIn(observation, blocked_urls)
-                self.assertNotIn(observation.split("?")[0], blocked_urls)
+    def test_distinct_from_prior_batch_primary_observations(self):
+        current = list(zip(*(primary_keys(unit) for unit in self.envelope["units"])))
+        for number in (17, 18):
+            path = ROOT / "research" / f"commons-batch-{number}" / f"batch-{number}-units.json"
+            previous = json.loads(path.read_bytes())["units"]
+            self.assertEqual(len(previous), 25)
+            for offered, existing in zip(current, zip(*(primary_keys(unit) for unit in previous))):
+                self.assertFalse(set(offered).intersection(existing))
 
-    @unittest.skipUnless(os.environ.get("PILOT_VERIFY_LIVE_READS") == "1", "live reads require explicit opt-in")
-    def test_observation_hosts_are_not_dead(self):
-        urls = [unit["extensions"]["neomorphic:sources"][0]["url"] for unit in self.envelope["units"]]
-        failures = []
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            futures = {pool.submit(curl, url): url for url in urls}
-            for future in as_completed(futures):
-                url = futures[future]
-                try:
-                    raw = future.result()
-                    status, headers, body = split_response(raw)
-                    reason = dead_reason(headers, body)
-                    if reason:
-                        failures.append(f"{url} {reason} {status}")
-                    if not status.startswith("HTTP/1.1 "):
-                        failures.append(f"{url} bad status {status}")
-                except AssertionError as exc:
-                    failures.append(str(exc))
-        self.assertEqual(failures, [])
+    def test_dated_full_seed_id_set_if_archived(self):
+        path = os.environ.get("COMMONS_330_ARCHIVE")
+        if not path:
+            self.skipTest("UNVERIFIED: pinned historical catalog body was not supplied")
+        raw = Path(path).read_bytes()
+        self.assertEqual(len(raw), self.envelope["catalog_bytes"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), self.envelope["catalog_sha256"])
+        rows = json.loads(raw)["data"]
+        ids = {row["id"] for row in rows}
+        self.assertEqual(len(ids), len(rows))
+        self.assertEqual(len(ids), self.envelope["catalog_records_checked"])
+        self.assertFalse(ids.intersection(unit["id"] for unit in self.envelope["units"]))
 
     def test_public_copy(self):
         files = public_files()
