@@ -1,0 +1,65 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.neomorphic/lab-doctor",
+  "title": "Neomorphic Lab Protocol Doctor",
+  "description": "Inspect x402, MCP, and A2A payloads for wire regressions and return dated status proofs.",
+  "version": "0.1.0",
+  "websiteUrl": "https://neomorphic.io/commons/units.json",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.neomorphic.io/api/lab/v1/doctor"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://api.neomorphic.io/api/lab/v1/doctor/badge.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "distribution-activation-v1",
+      "contact": "contact@neomorphic.io",
+      "submitted": false,
+      "network_write": false,
+      "checkedAt": "2026-12-03T02:42:16Z",
+      "links": {
+        "commonsUnits": "https://neomorphic.io/commons/units.json",
+        "mcpManifest": "https://api.neomorphic.io/api/lab/v1/doctor/mcp.json"
+      },
+      "note": "websiteUrl is the live Commons units catalog. The remote is the endpointUrl named by the live doctor mcp.json. Unpaid GET of the remote returns the experiment document, not a JSON-RPC result. Registry search for io.neomorphic/lab-doctor returned count 0. This file was not submitted.",
+      "verified": [
+        {
+          "url": "https://api.neomorphic.io/api/lab/v1/doctor",
+          "role": "remote",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://neomorphic.io/commons/units.json",
+          "role": "websiteUrl",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://api.neomorphic.io/api/lab/v1/doctor/badge.svg",
+          "role": "icon",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "image/svg+xml"
+        },
+        {
+          "url": "https://api.neomorphic.io/api/lab/v1/doctor/mcp.json",
+          "role": "mcpManifest",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        }
+      ]
+    }
+  }
+}
