@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fix-your-score-v2.top25",
+  "title": "Top 25 Fix-Your-Score handback cards",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_file",
+    "title",
+    "contact",
+    "posted",
+    "external_posts",
+    "posts",
+    "tier",
+    "research_method",
+    "claim",
+    "source_index",
+    "commercial_audit",
+    "marketplace",
+    "selection",
+    "filters",
+    "impact_model",
+    "qa_header",
+    "qa_probes_count_as_outside_demand",
+    "qa_probes_count_as_outside_revenue",
+    "qa_note",
+    "cards"
+  ],
+  "properties": {
+    "schema": {"const": "fix-your-score-v2.top25"},
+    "schema_file": {"const": "experiments/fix-your-score-v2/handback-cards.schema.json"},
+    "title": {"type": "string", "minLength": 1},
+    "contact": {"const": "contact@neomorphic.io"},
+    "posted": {"const": false},
+    "external_posts": {"const": 0},
+    "posts": {"type": "array", "maxItems": 0},
+    "tier": {"const": 1},
+    "research_method": {"type": "string", "minLength": 1},
+    "claim": {"$ref": "#/$defs/claim"},
+    "source_index": {"$ref": "#/$defs/sourceIndex"},
+    "commercial_audit": {"$ref": "#/$defs/audit"},
+    "marketplace": {"$ref": "#/$defs/marketplace"},
+    "selection": {"$ref": "#/$defs/selection"},
+    "filters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "impact_model": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "qa_header": {"type": "string", "minLength": 1},
+    "qa_probes_count_as_outside_demand": {"const": false},
+    "qa_probes_count_as_outside_revenue": {"const": false},
+    "qa_note": {"type": "string", "minLength": 20},
+    "cards": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {"$ref": "#/$defs/card"}
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_claimed_targets",
+        "measured_targets",
+        "measured_results",
+        "claim_matches_file",
+        "note"
+      ],
+      "properties": {
+        "root_claimed_targets": {"const": 905},
+        "measured_targets": {"type": "integer", "minimum": 0},
+        "measured_results": {"type": "integer", "minimum": 0},
+        "claim_matches_file": {"type": "boolean"},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "sourceIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "local_path",
+        "artifact",
+        "sha256",
+        "bytes",
+        "http_request_version",
+        "probe_started_at",
+        "probe_finished_at",
+        "research_method",
+        "posted"
+      ],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://"},
+        "local_path": {"const": "experiments/fix-your-score-v2/index-2026-12-03-v5.json"},
+        "artifact": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "http_request_version": {"const": "HTTP/1.1"},
+        "probe_started_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "probe_finished_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "research_method": {"type": "string", "minLength": 1},
+        "posted": {"const": false}
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "endpoints",
+        "counts_endpoints",
+        "http_402",
+        "bazaar_ready",
+        "silent_expose_fail",
+        "expose_pass",
+        "required_brand_bazaar_ready",
+        "required_brand_silent_expose_fail",
+        "prior_index_sha256_recorded",
+        "prior_index_path",
+        "prior_index_sha256_from_bytes",
+        "prior_index_bytes",
+        "prior_index_sha256_matches",
+        "posted"
+      ],
+      "properties": {
+        "path": {"const": "experiments/commercial-cors-audit-v1/results-2026-12-03.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "endpoints": {"type": "integer", "minimum": 0},
+        "counts_endpoints": {"type": "integer", "minimum": 0},
+        "http_402": {"type": "integer", "minimum": 0},
+        "bazaar_ready": {"type": "integer", "minimum": 0},
+        "silent_expose_fail": {"type": "integer", "minimum": 0},
+        "expose_pass": {"type": "integer", "minimum": 0},
+        "required_brand_bazaar_ready": {"type": "integer", "minimum": 0},
+        "required_brand_silent_expose_fail": {"type": "integer", "minimum": 0},
+        "prior_index_sha256_recorded": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "prior_index_path": {"const": "conformance-index/index-2026-12-03-v4.json"},
+        "prior_index_sha256_from_bytes": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "prior_index_bytes": {"type": "integer", "minimum": 1},
+        "prior_index_sha256_matches": {"type": "boolean"},
+        "posted": {"const": false}
+      }
+    },
+    "marketplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fetched_by_generator", "observed_on", "listings"],
+      "properties": {
+        "fetched_by_generator": {"const": false},
+        "observed_on": {"type": "string", "minLength": 1},
+        "listings": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/listing"}
+        }
+      }
+    },
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "url", "uses", "tag", "http_status_observed"],
+      "properties": {
+        "slug": {
+          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check"]
+        },
+        "url": {"type": "string", "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "uses": {"type": "string", "pattern": "^epistemedeus/[a-z0-9-]+@v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "http_status_observed": {"const": 200}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cards_emitted",
+        "by_category",
+        "by_protocol",
+        "excluded_noncommercial_x402_line_overflows",
+        "longest_excluded_noncommercial_line_bytes",
+        "longest_excluded_noncommercial_url"
+      ],
+      "properties": {
+        "cards_emitted": {"const": 25},
+        "by_category": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "payment_required_over_8190",
+            "commercial_bazaar_browser_readable_402",
+            "protocol_mpp_a2a_mcp"
+          ],
+          "properties": {
+            "payment_required_over_8190": {"type": "integer", "minimum": 1},
+            "commercial_bazaar_browser_readable_402": {"type": "integer", "minimum": 1},
+            "protocol_mpp_a2a_mcp": {"type": "integer", "minimum": 1}
+          }
+        },
+        "by_protocol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x402", "mpp", "a2a", "mcp"],
+          "properties": {
+            "x402": {"type": "integer", "minimum": 1},
+            "mpp": {"type": "integer", "minimum": 1},
+            "a2a": {"type": "integer", "minimum": 1},
+            "mcp": {"type": "integer", "minimum": 1}
+          }
+        },
+        "excluded_noncommercial_x402_line_overflows": {"type": "integer", "minimum": 0},
+        "longest_excluded_noncommercial_line_bytes": {"type": ["integer", "null"]},
+        "longest_excluded_noncommercial_url": {"type": ["string", "null"]}
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "id",
+        "category",
+        "source_id",
+        "protocol",
+        "url",
+        "host",
+        "vendor",
+        "required_brand",
+        "commercial_cohort",
+        "verdict",
+        "http_status",
+        "http_version",
+        "method",
+        "fetched_at",
+        "dead_host",
+        "parked",
+        "posted",
+        "external_posts",
+        "tier",
+        "impact_score",
+        "impact_reasons",
+        "word_count",
+        "measurements",
+        "marketplace_slug",
+        "marketplace_url",
+        "marketplace_tag",
+        "check_command",
+        "badge_url",
+        "body"
+      ],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1, "maximum": 25},
+        "id": {"type": "string", "pattern": "^fixscore-v2-[0-9]{2}$"},
+        "category": {
+          "enum": [
+            "payment_required_over_8190",
+            "commercial_bazaar_browser_readable_402",
+            "protocol_mpp_a2a_mcp"
+          ]
+        },
+        "source_id": {"type": "string", "minLength": 1},
+        "protocol": {"enum": ["x402", "mpp", "a2a", "mcp"]},
+        "url": {"type": "string", "pattern": "^https://"},
+        "host": {"type": "string", "pattern": "^[A-Za-z0-9.-]+$"},
+        "vendor": {"type": ["string", "null"]},
+        "required_brand": {"type": "boolean"},
+        "commercial_cohort": {"type": "boolean"},
+        "verdict": {"const": "FAIL"},
+        "http_status": {"type": "integer", "minimum": 100, "maximum": 599},
+        "http_version": {"const": "HTTP/1.1"},
+        "method": {"const": "GET"},
+        "fetched_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "dead_host": {"const": false},
+        "parked": {"const": false},
+        "posted": {"const": false},
+        "external_posts": {"const": 0},
+        "tier": {"const": 1},
+        "impact_score": {"type": "integer", "minimum": 0},
+        "impact_reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "word_count": {"type": "integer", "minimum": 1, "maximum": 119},
+        "measurements": {"$ref": "#/$defs/measurements"},
+        "marketplace_slug": {
+          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check"]
+        },
+        "marketplace_url": {"type": "string", "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "marketplace_tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "check_command": {"type": "string", "pattern": "^- uses: epistemedeus/.+ # https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "badge_url": {"type": "string", "pattern": "^https://api\\.neomorphic\\.io/api/lab/v1/conformance-index/badge\\.svg\\?host=[A-Za-z0-9.-]+$"},
+        "body": {"type": "string", "minLength": 1}
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_payment_required_line_bytes",
+        "payment_required_value_bytes",
+        "full_response_header_bytes",
+        "payment_required_line_sha256",
+        "bazaar_header_ready",
+        "browser_readable_402",
+        "exposes_payment_required",
+        "expose_token_payment_required",
+        "access_control_allow_origin",
+        "acao_covers_probe_origin",
+        "finding_codes",
+        "tags_count",
+        "listed_amount",
+        "mcp_initialize_outcome"
+      ],
+      "properties": {
+        "raw_payment_required_line_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "payment_required_value_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "full_response_header_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "payment_required_line_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "bazaar_header_ready": {"type": ["boolean", "null"]},
+        "browser_readable_402": {"type": ["boolean", "null"]},
+        "exposes_payment_required": {"type": ["boolean", "null"]},
+        "expose_token_payment_required": {"type": ["boolean", "null"]},
+        "access_control_allow_origin": {"type": ["string", "null"]},
+        "acao_covers_probe_origin": {"type": ["boolean", "null"]},
+        "finding_codes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "tags_count": {"type": ["integer", "null"], "minimum": 0},
+        "listed_amount": {"type": ["integer", "null"], "minimum": 1},
+        "mcp_initialize_outcome": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
