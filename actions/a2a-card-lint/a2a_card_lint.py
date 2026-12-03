@@ -638,7 +638,7 @@ def write_github_output(report):
 def load_commons_candidate():
     import importlib.util
 
-    path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tools", "commons_candidate.py"))
+    path = os.path.join(os.path.dirname(__file__), "commons_candidate.py")
     spec = importlib.util.spec_from_file_location("commons_candidate", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
