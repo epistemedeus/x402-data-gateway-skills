@@ -301,6 +301,77 @@ class FixYourScoreTest(unittest.TestCase):
         ranked = self.mod.eligible_rows(index)
         self.assertEqual([item[2] for item in ranked], ["https://ok.example/x"])
 
+    def test_launch_package(self):
+        files = sorted(LAUNCH.glob("*.md"))
+        names = {path.name for path in files}
+        self.assertEqual(
+            names,
+            {
+                "72H-CHANNEL-CHECKLIST.md",
+                "SHOW-HN-AND-X-LAUNCH-386.md",
+                "STATE-OF-AGENT-PROTOCOLS-386.md",
+            },
+        )
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            self.assert_clean(path.name, text)
+            self.assertIn("posted=false", text)
+            self.assertIn("live_production", text)
+            self.assertIn("file_on_main", text)
+            self.assertIn("contact@neomorphic.io", text)
+            self.assertIn("x-twitter-agentic-research v1.6", text)
+            emails = set(EMAIL_RE.findall(text))
+            self.assertEqual(emails, {"contact@neomorphic.io"}, path.name)
+            self.check_links(path, text)
+        show = (LAUNCH / "SHOW-HN-AND-X-LAUNCH-386.md").read_text(encoding="utf-8")
+        checklist = (LAUNCH / "72H-CHANNEL-CHECKLIST.md").read_text(encoding="utf-8")
+        state = (LAUNCH / "STATE-OF-AGENT-PROTOCOLS-386.md").read_text(encoding="utf-8")
+        for needle in (
+            "show_hn_posted=false",
+            "x_thread_posted=false",
+            "82.0",
+            "95.5",
+            "386",
+            "254",
+            "EXP-013",
+        ):
+            self.assertIn(needle, show, needle)
+        for needle in (
+            "show_hn_posted=false",
+            "x_thread_posted=false",
+            "devto_posted=false",
+            "communities_posted=false",
+            "external_posts=0",
+        ):
+            self.assertIn(needle, checklist, needle)
+        for needle in (
+            "82.0",
+            "95.5",
+            "114 of 139",
+            "127 of 133",
+            "2025-03-26",
+            "1.1%",
+            "82 of 89",
+            "1 of 89",
+            "10 of 10",
+            "disk-daily-rollup",
+            "4634",
+            "4636",
+            "glim.sh",
+            "attestation/preview?host=glim.sh",
+            "305",
+            "v0.1.0",
+            "nine MIT",
+            "https://neomorphic.io/lab/",
+            "https://ein.llc/agents/capabilities",
+            "unsigned_snapshot",
+            "continuousHistory",
+        ):
+            self.assertIn(needle, state, needle)
+        self.assertIn("false", state)
+        self.assertNotIn("continuousHistory` is true", state)
+        self.assertNotIn("continuousHistory is true", state)
+
     def assert_clean(self, name, text):
         for token in (EM, EN, *EXTRA_DASHES, ABUSE, LLC):
             self.assertNotIn(token, text, f"{name} contains {token!r}")
