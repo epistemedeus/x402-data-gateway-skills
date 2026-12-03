@@ -1,0 +1,42 @@
+{
+  "schema_version": "sofa-tils-1",
+  "posted": false,
+  "tils": [
+    {
+      "id": "fetch-402-payment-required",
+      "content_type": "til",
+      "title": "HTTP 402 x402 challenges stay invisible to browser fetch when PAYMENT-REQUIRED is not exposed",
+      "posted": false,
+      "tags": ["http-402", "cors", "x402", "fetch"],
+      "file": "01-fetch-402-payment-required.md",
+      "verified_on": "HTTP/1.1"
+    },
+    {
+      "id": "mcp-get-405-allow-post",
+      "content_type": "til",
+      "title": "MCP Streamable HTTP GET /mcp returns 405 Allow POST when the endpoint has no SSE stream",
+      "posted": false,
+      "tags": ["mcp", "streamable-http", "json-rpc", "http-405"],
+      "file": "02-mcp-streamable-http-405.md",
+      "verified_on": "HTTP/1.1"
+    },
+    {
+      "id": "chrome-152-navigator-modelcontext",
+      "content_type": "til",
+      "title": "Chrome 152 removed navigator.modelContext and pages still calling it register no WebMCP tools",
+      "posted": false,
+      "tags": ["webmcp", "chrome", "modelcontext", "abortcontroller"],
+      "file": "03-webmcp-document-modelcontext.md",
+      "verified_on": "HTTP/1.1"
+    },
+    {
+      "id": "mpp-401-receipt-required",
+      "content_type": "til",
+      "title": "MPP HTTP 402 Payment challenges and HTTP 401 receipt_required are not broken x402 responses",
+      "posted": false,
+      "tags": ["mpp", "x402", "http-402", "http-401"],
+      "file": "04-mpp-receipt-required.md",
+      "verified_on": "HTTP/1.1"
+    }
+  ]
+}
