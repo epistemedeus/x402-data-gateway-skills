@@ -1,0 +1,1965 @@
+{
+  "baseline_label": "2026-12-02",
+  "contact": "contact@neomorphic.io",
+  "fetched_at": "2026-12-03T01:53:27Z",
+  "harness": "cold-agent-funnel-v1",
+  "methods_allowed": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "methods_used": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "payment_attempted": false,
+  "personas": [
+    {
+      "body_bytes": 1098251,
+      "defects": [
+        {
+          "code": "rules_not_on_landing",
+          "detail": "doctor landing text does not state both the 8190 byte line limit and Access-Control-Expose-Headers",
+          "points": 6,
+          "step": "discover doctor page",
+          "url": "https://neomorphic.io/lab/doctor/"
+        },
+        {
+          "code": "escalation_not_linked",
+          "detail": "doctor HTML and markdown do not contain https://samedaydesk.com/start.md",
+          "points": 8,
+          "step": "discover doctor page",
+          "url": "https://neomorphic.io/lab/doctor/"
+        },
+        {
+          "code": "large_fetch",
+          "detail": "fetched 849489 body bytes before the next action. Threshold for this signal is 100000.",
+          "points": 4,
+          "step": "query commons units",
+          "url": "https://neomorphic.io/commons/units.json"
+        },
+        {
+          "code": "knowledge_primary_404",
+          "detail": "the shim assigns KNOWLEDGE_URL and that GET returned 404",
+          "points": 12,
+          "step": "shim KNOWLEDGE_URL",
+          "url": "https://neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "doctor advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/doctor"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "doctor advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/doctor/mcp.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "doctor advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/doctor/badge.svg"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "doctor advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/doctor/badge.json"
+        }
+      ],
+      "fetched_bytes": 1110998,
+      "first_value": "verified doctor shim SHA-256",
+      "fixes": [
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 for advertised lab routes: https://neomorphic.io/api/lab/v1/doctor, https://neomorphic.io/api/lab/v1/doctor/mcp.json, https://neomorphic.io/api/lab/v1/doctor/badge.svg, https://neomorphic.io/api/lab/v1/doctor/badge.json, https://neomorphic.io/api/lab/v1/ucp-discovery, https://neomorphic.io/api/lab/v1/ucp-discovery/mcp.json. Plus 14 more. A cold agent that follows API endpoint, MCP manifest, and badge lines stops there.",
+          "personas": [
+            "p1",
+            "p4"
+          ],
+          "rank": 1,
+          "rank_score": 88,
+          "title": "Serve the lab endpoints the markdown already names, or remove those lines."
+        },
+        {
+          "code": "knowledge_primary_404",
+          "detail": "The shim assigns KNOWLEDGE_URL and that GET returned 404. Keep the assignment on a URL whose first page returns 200, or start from units.json. Evidence: the shim assigns KNOWLEDGE_URL and that GET returned 404",
+          "personas": [
+            "p1"
+          ],
+          "rank": 2,
+          "rank_score": 84,
+          "title": "Point the doctor shim KNOWLEDGE_URL at the host that answers."
+        },
+        {
+          "code": "escalation_not_linked",
+          "detail": "Add https://samedaydesk.com/start.md to the doctor HTML and the doctor markdown. This run found that URL in the later escalation hop, not in the landing body. Evidence: doctor HTML and markdown do not contain https://samedaydesk.com/start.md",
+          "personas": [
+            "p1"
+          ],
+          "rank": 6,
+          "rank_score": 62,
+          "title": "Put the escalation URL on the doctor page."
+        },
+        {
+          "code": "large_fetch",
+          "detail": "A fetched catalog family was over 100000 body bytes. A seller or MCP builder should be able to ask for those records without downloading the whole file. Evidence: fetched 849489 body bytes before the next action. Threshold for this signal is 100000. fetched 644546 body bytes before the next action. Threshold for this signal is 100000.",
+          "personas": [
+            "p1",
+            "p2",
+            "p4"
+          ],
+          "rank": 10,
+          "rank_score": 50,
+          "title": "Offer a filtered knowledge and units fetch for the 8190 byte and expose-header cases."
+        },
+        {
+          "code": "rules_not_on_landing",
+          "detail": "The landing text did not state both 8190 and Access-Control-Expose-Headers. Put both next to the shim command so a seller sees the bug class before running the file. Evidence: doctor landing text does not state both the 8190 byte line limit and Access-Control-Expose-Headers",
+          "personas": [
+            "p1"
+          ],
+          "rank": 11,
+          "rank_score": 46,
+          "title": "State the 8190 byte rule and the expose-header names on the doctor page."
+        }
+      ],
+      "friction_score": 66,
+      "friction_uncapped": 66,
+      "goal": "Discover the lab doctor, verify the shim, query Commons for the 8190 byte and expose-header units, then open the escalation note.",
+      "header_bytes": 12747,
+      "hops": [
+        {
+          "body_bytes": 15976,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 99,
+          "header_block_bytes": 1342,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "62a086f9d8beb7910fcabb55363e383ef6d12b97e232e9a7c73900d46508a078",
+          "status": 200,
+          "step": "discover doctor page",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/doctor/"
+        },
+        {
+          "body_bytes": 1414,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 88,
+          "header_block_bytes": 1317,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "4ba7fbef5cf5ae16ad2b4818ca4a17a7daab48432ad4a45053387d00200a71b6",
+          "status": 200,
+          "step": "read doctor markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/doctor/index.md"
+        },
+        {
+          "body_bytes": 42815,
+          "content_type": "text/plain; charset=UTF-8",
+          "elapsed_ms": 115,
+          "header_block_bytes": 1240,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "4fed4095a966983429e40e4ad58361a5d30b84316f4e21e3b6fd1a013bfe52c9",
+          "status": 200,
+          "step": "download x402-doctor.py",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/shims/x402-doctor.py"
+        },
+        {
+          "body_bytes": 849489,
+          "content_type": "application/json; charset=UTF-8",
+          "elapsed_ms": 267,
+          "header_block_bytes": 1292,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "498caf5d53f8816a9cb8baa5f3058cd736c96b4c6bb08acb9309a01475aeb546",
+          "status": 200,
+          "step": "query commons units",
+          "truncated": false,
+          "url": "https://neomorphic.io/commons/units.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 94,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "shim KNOWLEDGE_URL",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 122992,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 611,
+          "header_block_bytes": 681,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "3869780aaf6a21a08c707f96d14c291557d36b29f5df7c77f26d06841a5e4829",
+          "status": 200,
+          "step": "shim KNOWLEDGE_TWIN_URL",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 82,
+          "header_block_bytes": 1213,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "doctor advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/doctor"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 93,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "doctor advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/doctor/mcp.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 87,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "doctor advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/doctor/badge.svg"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 85,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "doctor advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/doctor/badge.json"
+        },
+        {
+          "body_bytes": 2365,
+          "content_type": "text/markdown; charset=utf-8",
+          "elapsed_ms": 349,
+          "header_block_bytes": 806,
+          "longest_header_line": 155,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "ebdeb8e06ef673590cde7f5deb96da222464ce92e7b00ddce2c87f9177b8b912",
+          "status": 200,
+          "step": "follow escalation start.md",
+          "truncated": false,
+          "url": "https://samedaydesk.com/start.md"
+        }
+      ],
+      "id": "p1",
+      "notes": {
+        "landing_states_8190": false,
+        "landing_states_expose": false,
+        "published_sha256": "4fed4095a966983429e40e4ad58361a5d30b84316f4e21e3b6fd1a013bfe52c9",
+        "sha256_match": true,
+        "shim_sha256": "4fed4095a966983429e40e4ad58361a5d30b84316f4e21e3b6fd1a013bfe52c9",
+        "unit_hits": [
+          {
+            "id": "ku_9bbb376b6e50f81960441e04b9d6b3c2",
+            "reasons": [
+              "8190"
+            ],
+            "summary": "Your 402 is valid, but buyers on Node fetch fail with UND_ERR_HEADERS_OVERFLOW and buyers on aiohttp fail with \"Got more than 8190 bytes when reading\". They never see the price."
+          },
+          {
+            "id": "ku_7efc3c7da8e59c14da3a6430c68ea3ad",
+            "reasons": [
+              "8190"
+            ],
+            "summary": "fetch throws \"TypeError: fetch failed\" with cause.code UND_ERR_HEADERS_OVERFLOW (or aiohttp raises 400 \"Got more than 8190 bytes\") on a paid route, before any 402 reaches your c..."
+          },
+          {
+            "id": "ku_e31c883cc12e7fd084197e86774fed0e",
+            "reasons": [
+              "expose-headers"
+            ],
+            "summary": "A web app on another origin gets your 402 but reads no PAYMENT-REQUIRED header, or its paid retry fails the preflight."
+          },
+          {
+            "id": "ku_ddab9939102aeb6ee6ab999e0fb09703",
+            "reasons": [
+              "expose-headers"
+            ],
+            "summary": "A browser on another origin gets your 402 and cannot read PAYMENT-REQUIRED, because Access-Control-Expose-Headers does not name it."
+          }
+        ],
+        "units_records": 260
+      },
+      "steps": [
+        "discover doctor page",
+        "read doctor markdown",
+        "download x402-doctor.py",
+        "query commons units",
+        "shim KNOWLEDGE_URL",
+        "shim KNOWLEDGE_TWIN_URL",
+        "doctor advertised endpoint",
+        "follow escalation start.md"
+      ],
+      "time_to_first_value_ms": 303,
+      "title": "x402 API seller, 8190 byte and CORS",
+      "token_estimate_body_div4": 274563
+    },
+    {
+      "body_bytes": 1531346,
+      "defects": [
+        {
+          "code": "pagination_field_mismatch",
+          "detail": "page 1 has next_cursor and Link rel=next, and it does not have nextCursor. An MCP client that only reads nextCursor stops after the first page.",
+          "points": 8,
+          "step": "knowledge page 1",
+          "url": "https://api.neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "code": "large_fetch",
+          "detail": "fetched 644546 body bytes before the next action. Threshold for this signal is 100000.",
+          "points": 4,
+          "step": "knowledge pages",
+          "url": "https://api.neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "code": "large_fetch",
+          "detail": "fetched 849489 body bytes before the next action. Threshold for this signal is 100000.",
+          "points": 4,
+          "step": "commons remediation",
+          "url": "https://neomorphic.io/commons/units.json"
+        }
+      ],
+      "fetched_bytes": 1556349,
+      "first_value": "knowledge page returned a data array",
+      "fixes": [
+        {
+          "code": "pagination_field_mismatch",
+          "detail": "Knowledge page 1 returned next_cursor and Link rel=next, and it did not return nextCursor. The MCP wire skill tells a builder to follow nextCursor. Without the alias, a client stops after the first page. Evidence: page 1 has next_cursor and Link rel=next, and it does not have nextCursor. An MCP client that only reads nextCursor stops after the first page.",
+          "personas": [
+            "p2"
+          ],
+          "rank": 8,
+          "rank_score": 58,
+          "title": "Add nextCursor as an alias of next_cursor on the knowledge API."
+        },
+        {
+          "code": "large_fetch",
+          "detail": "A fetched catalog family was over 100000 body bytes. A seller or MCP builder should be able to ask for those records without downloading the whole file. Evidence: fetched 849489 body bytes before the next action. Threshold for this signal is 100000. fetched 644546 body bytes before the next action. Threshold for this signal is 100000.",
+          "personas": [
+            "p1",
+            "p2",
+            "p4"
+          ],
+          "rank": 10,
+          "rank_score": 50,
+          "title": "Offer a filtered knowledge and units fetch for the 8190 byte and expose-header cases."
+        }
+      ],
+      "friction_score": 16,
+      "friction_uncapped": 16,
+      "goal": "Read the public GitHub MCP wire docs, check knowledge pagination, and follow the Commons remediation links.",
+      "header_bytes": 25003,
+      "hops": [
+        {
+          "body_bytes": 0,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 179,
+          "header_block_bytes": 4954,
+          "longest_header_line": 4205,
+          "method": "GET",
+          "reason": "Found",
+          "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/README.md",
+          "sha256": null,
+          "status": 302,
+          "step": "fetch repository README",
+          "truncated": false,
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/README.md"
+        },
+        {
+          "body_bytes": 11280,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 28,
+          "header_block_bytes": 913,
+          "longest_header_line": 81,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "fde6b30ee190cc396707f05e514dab0861465cb5eb4bfdc9622c847c6108cf80",
+          "status": 200,
+          "step": "fetch repository README redirect",
+          "truncated": false,
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/README.md"
+        },
+        {
+          "body_bytes": 0,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 50,
+          "header_block_bytes": 4977,
+          "longest_header_line": 4205,
+          "method": "GET",
+          "reason": "Found",
+          "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/mcp-wire-check/README.md",
+          "sha256": null,
+          "status": 302,
+          "step": "fetch mcp-wire-check action README",
+          "truncated": false,
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/actions/mcp-wire-check/README.md"
+        },
+        {
+          "body_bytes": 4229,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 32,
+          "header_block_bytes": 912,
+          "longest_header_line": 81,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "d5dc62cd5fe829340172799b675a892eda90e39d7e4b20936a321af16639cf59",
+          "status": 200,
+          "step": "fetch mcp-wire-check action README redirect",
+          "truncated": false,
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/actions/mcp-wire-check/README.md"
+        },
+        {
+          "body_bytes": 0,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 141,
+          "header_block_bytes": 4975,
+          "longest_header_line": 4205,
+          "method": "GET",
+          "reason": "Found",
+          "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/mcp-wire-check/SKILL.md",
+          "sha256": null,
+          "status": 302,
+          "step": "fetch mcp-wire-check skill",
+          "truncated": false,
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/skills/mcp-wire-check/SKILL.md"
+        },
+        {
+          "body_bytes": 3461,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 17,
+          "header_block_bytes": 912,
+          "longest_header_line": 81,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "1e0c10964618b98c35974817203f4487fa27ee9424c362d4dbb449a5dafc7000",
+          "status": 200,
+          "step": "fetch mcp-wire-check skill redirect",
+          "truncated": false,
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/mcp-wire-check/SKILL.md"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 122992,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 312,
+          "header_block_bytes": 681,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "3869780aaf6a21a08c707f96d14c291557d36b29f5df7c77f26d06841a5e4829",
+          "status": 200,
+          "step": "knowledge page 1",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 122796,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 234,
+          "header_block_bytes": 680,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "ce1864bc5ef4bf73285e2e456820e6a79ddf393276f3d95c766d74bec32fe30c",
+          "status": 200,
+          "step": "knowledge page 2",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge?cursor=a3VfMzA5ZWJkYzEyOTM3NzdlZTAzOGQ5MDdmYjU3NjVjYzE&limit=50"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 119448,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 224,
+          "header_block_bytes": 681,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "14bdc75c5347a7b77198f17801c88bfdbb9df6e65e46602de7008410ef67d8f7",
+          "status": 200,
+          "step": "knowledge page 3",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge?cursor=a3VfNWMzMmZmMTVkNDAzNjUwOGEwNDA5OGEzYzEwOWRlMzY&limit=50"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 128289,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 244,
+          "header_block_bytes": 681,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "7c1ac0c99d17c95f474b200e4dea30c9d520a529441980df505bd77f7e69cabb",
+          "status": 200,
+          "step": "knowledge page 4",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge?cursor=a3VfOTEyOGQ1NmEwZjk4OWViNmU5MDFkZmNiMmE4ZmU0MWU&limit=50"
+        },
+        {
+          "access_control_expose_headers": "Link",
+          "body_bytes": 125631,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 229,
+          "header_block_bytes": 681,
+          "longest_header_line": 128,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "674a8fb0bf410b62a2f47f530d402fb9de4f6506678679ad09bf38fc724c497c",
+          "status": 200,
+          "step": "knowledge page 5",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge?cursor=a3VfYmQ1YjQ2NzdhMjhjMWE3ZjNmYTU3NTU1ZTYyMmE1NWE&limit=50"
+        },
+        {
+          "body_bytes": 25390,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 174,
+          "header_block_bytes": 516,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "d0733880274c6dd34e6a486229e84ff26cfea7d0862cf7694d9491bd57093b23",
+          "status": 200,
+          "step": "knowledge page 6",
+          "truncated": false,
+          "url": "https://api.neomorphic.io/api/v1/knowledge?cursor=a3VfZWQwMjFkNTllYmU2YmM2MGJkOGIzOTAwYzQ4MDQ1MDk&limit=50"
+        },
+        {
+          "body_bytes": 849489,
+          "content_type": "application/json; charset=UTF-8",
+          "elapsed_ms": 238,
+          "header_block_bytes": 1293,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "498caf5d53f8816a9cb8baa5f3058cd736c96b4c6bb08acb9309a01475aeb546",
+          "status": 200,
+          "step": "commons remediation",
+          "truncated": false,
+          "url": "https://neomorphic.io/commons/units.json"
+        },
+        {
+          "body_bytes": 15976,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 101,
+          "header_block_bytes": 1342,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "62a086f9d8beb7910fcabb55363e383ef6d12b97e232e9a7c73900d46508a078",
+          "status": 200,
+          "step": "commons remediation",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/doctor/"
+        },
+        {
+          "body_bytes": 2365,
+          "content_type": "text/markdown; charset=utf-8",
+          "elapsed_ms": 275,
+          "header_block_bytes": 805,
+          "longest_header_line": 155,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "ebdeb8e06ef673590cde7f5deb96da222464ce92e7b00ddce2c87f9177b8b912",
+          "status": 200,
+          "step": "commons remediation",
+          "truncated": false,
+          "url": "https://samedaydesk.com/start.md"
+        }
+      ],
+      "id": "p2",
+      "notes": {
+        "knowledge": {
+          "body_bytes": 644546,
+          "field_mismatch": true,
+          "items": 261,
+          "pages": 6,
+          "source": "https://api.neomorphic.io/api/v1/knowledge",
+          "status": 200
+        },
+        "remediation_followed": [
+          "https://neomorphic.io/commons/units.json",
+          "https://neomorphic.io/lab/doctor/",
+          "https://samedaydesk.com/start.md"
+        ],
+        "remediation_units": 260,
+        "skill_mentions_nextCursor": true
+      },
+      "steps": [
+        "fetch repository README",
+        "fetch repository README redirect",
+        "fetch mcp-wire-check action README",
+        "fetch mcp-wire-check action README redirect",
+        "fetch mcp-wire-check skill",
+        "fetch mcp-wire-check skill redirect",
+        "knowledge page 1",
+        "knowledge page 2",
+        "knowledge page 3",
+        "knowledge page 4",
+        "knowledge page 5",
+        "knowledge page 6",
+        "commons remediation"
+      ],
+      "time_to_first_value_ms": 763,
+      "title": "MCP server builder",
+      "token_estimate_body_div4": 382837
+    },
+    {
+      "body_bytes": 35637,
+      "defects": [
+        {
+          "code": "discovery_miss",
+          "detail": "lab HTML and the linked lab markdown do not contain a2a-card-lint",
+          "points": 12,
+          "step": "open lab index",
+          "url": "https://neomorphic.io/lab/"
+        }
+      ],
+      "fetched_bytes": 39847,
+      "first_value": "live agent card at https://ein.llc/.well-known/agent-card.json",
+      "fixes": [
+        {
+          "code": "discovery_miss",
+          "detail": "The lab fetch returned 200 and the body did not contain a2a-card-lint. Link the public skill path skills/a2a-card-lint/SKILL.md and one card URL that this run actually fetched. Evidence: lab HTML and the linked lab markdown do not contain a2a-card-lint",
+          "personas": [
+            "p3"
+          ],
+          "rank": 3,
+          "rank_score": 82,
+          "title": "Name a2a-card-lint on the lab index and the lab markdown."
+        }
+      ],
+      "friction_score": 12,
+      "friction_uncapped": 12,
+      "goal": "Start at the lab index, look for a2a-card-lint, then check the EIN.LLC and SameDayDesk agent cards.",
+      "header_bytes": 4210,
+      "hops": [
+        {
+          "body_bytes": 17910,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 104,
+          "header_block_bytes": 1342,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "5e295e8f689f777e2ed810b94cb639e68ffba9fff900f8ec94cc6f39c8eeb6ee",
+          "status": 200,
+          "step": "open lab index",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/"
+        },
+        {
+          "body_bytes": 7456,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 82,
+          "header_block_bytes": 1310,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "f152c3436e05e1cdb71826e3894825243be44be79a93564f0eb91463ecad872d",
+          "status": 200,
+          "step": "open lab markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/index.md"
+        },
+        {
+          "body_bytes": 4558,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 94,
+          "header_block_bytes": 876,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "cfa0371cc39c7626d944008fe5b6b280c3edc1e8f7f5f3dd85224a8330fe2b81",
+          "status": 200,
+          "step": "fetch ein.llc agent card",
+          "truncated": false,
+          "url": "https://ein.llc/.well-known/agent-card.json"
+        },
+        {
+          "body_bytes": 5713,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 124,
+          "header_block_bytes": 682,
+          "longest_header_line": 155,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "f81fa3aea27603f963f0b4321818e1aae7439cd86819b0d56d42e2b2ae19932e",
+          "status": 200,
+          "step": "fetch samedaydesk agent card",
+          "truncated": false,
+          "url": "https://samedaydesk.com/.well-known/agent-card.json"
+        }
+      ],
+      "id": "p3",
+      "notes": {
+        "a2a_card_lint_on_lab": false,
+        "ein_card_live": true,
+        "samedaydesk_card_live": true
+      },
+      "steps": [
+        "open lab index",
+        "open lab markdown",
+        "fetch ein.llc agent card",
+        "fetch samedaydesk agent card"
+      ],
+      "time_to_first_value_ms": 281,
+      "title": "A2A agent developer",
+      "token_estimate_body_div4": 8910
+    },
+    {
+      "body_bytes": 1148534,
+      "defects": [
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "fetch ucp discovery advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "fetch ucp discovery advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/mcp.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 12,
+          "step": "fetch ucp discovery advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/badge.svg"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch ucp discovery advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/badge.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch webmcp tools advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch webmcp tools advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/mcp.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch webmcp tools advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/badge.svg"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch webmcp tools advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/badge.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch agent hook packs advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch agent hook packs advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/mcp.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch agent hook packs advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/badge.svg"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch agent hook packs advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/badge.json"
+        },
+        {
+          "code": "large_fetch",
+          "detail": "fetched 849489 body bytes before the next action. Threshold for this signal is 100000.",
+          "points": 4,
+          "step": "fetch agent hook packs artifact",
+          "url": "https://neomorphic.io/commons/units.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/mcp.json"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/badge.svg"
+        },
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 text/html; charset=UTF-8",
+          "points": 0,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/badge.json"
+        },
+        {
+          "code": "placeholder_template",
+          "detail": "template still contains {{ placeholders: https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md, https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
+          "points": 8,
+          "step": "fetch storefront templates",
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md"
+        }
+      ],
+      "fetched_bytes": 1194264,
+      "first_value": "lab page https://neomorphic.io/lab/ucp-discovery/ returned instructions",
+      "fixes": [
+        {
+          "code": "http_404",
+          "detail": "GET returned 404 for advertised lab routes: https://neomorphic.io/api/lab/v1/doctor, https://neomorphic.io/api/lab/v1/doctor/mcp.json, https://neomorphic.io/api/lab/v1/doctor/badge.svg, https://neomorphic.io/api/lab/v1/doctor/badge.json, https://neomorphic.io/api/lab/v1/ucp-discovery, https://neomorphic.io/api/lab/v1/ucp-discovery/mcp.json. Plus 14 more. A cold agent that follows API endpoint, MCP manifest, and badge lines stops there.",
+          "personas": [
+            "p1",
+            "p4"
+          ],
+          "rank": 1,
+          "rank_score": 88,
+          "title": "Serve the lab endpoints the markdown already names, or remove those lines."
+        },
+        {
+          "code": "placeholder_template",
+          "detail": "The fetched template still contains double-brace placeholders, and BILLING.md leaves price and payee unset. A lab page that presents the file as a live storefront should point at a filled file instead. Evidence: template still contains {{ placeholders: https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md, https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
+          "personas": [
+            "p4"
+          ],
+          "rank": 9,
+          "rank_score": 57,
+          "title": "Keep AUTH.md and BILLING.md marked as templates until the placeholders are gone."
+        },
+        {
+          "code": "large_fetch",
+          "detail": "A fetched catalog family was over 100000 body bytes. A seller or MCP builder should be able to ask for those records without downloading the whole file. Evidence: fetched 849489 body bytes before the next action. Threshold for this signal is 100000. fetched 644546 body bytes before the next action. Threshold for this signal is 100000.",
+          "personas": [
+            "p1",
+            "p2",
+            "p4"
+          ],
+          "rank": 10,
+          "rank_score": 50,
+          "title": "Offer a filtered knowledge and units fetch for the 8190 byte and expose-header cases."
+        }
+      ],
+      "friction_score": 48,
+      "friction_uncapped": 48,
+      "goal": "Read the four lab builder pages and the public storefront AUTH and BILLING templates.",
+      "header_bytes": 45730,
+      "hops": [
+        {
+          "body_bytes": 16331,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 120,
+          "header_block_bytes": 1342,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "19659cb29c38063a1ddeaa445115cf2eb238a5ed5443c9505802b541e509e0ad",
+          "status": 200,
+          "step": "fetch ucp discovery",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/ucp-discovery/"
+        },
+        {
+          "body_bytes": 1509,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 94,
+          "header_block_bytes": 1323,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "86a764e3aa4c59b7e30b040475bdfcc634239780527af2b64d0da5de16af85a1",
+          "status": 200,
+          "step": "fetch ucp discovery markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/ucp-discovery/index.md"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 89,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch ucp discovery advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 104,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch ucp discovery advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/mcp.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 82,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch ucp discovery advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/badge.svg"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 84,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch ucp discovery advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/ucp-discovery/badge.json"
+        },
+        {
+          "body_bytes": 15709,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 115,
+          "header_block_bytes": 1341,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "7488d25243527d1427b4be83500b05f808996391c3065bf781535f54e9ac05a4",
+          "status": 200,
+          "step": "fetch webmcp tools",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/webmcp-tools/"
+        },
+        {
+          "body_bytes": 1158,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 80,
+          "header_block_bytes": 1323,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "7a06d9f59191f63442d5aeaa17a5892bd95fb9859cbff135ab458d7a9f78ad1c",
+          "status": 200,
+          "step": "fetch webmcp tools markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/webmcp-tools/index.md"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 85,
+          "header_block_bytes": 1213,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch webmcp tools advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 83,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch webmcp tools advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/mcp.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 80,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch webmcp tools advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/badge.svg"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 101,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch webmcp tools advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/webmcp-tools/badge.json"
+        },
+        {
+          "body_bytes": 17269,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 108,
+          "header_block_bytes": 1341,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "83c16dcbd2f8143d35739ee419b4b35f1a254f17a00bb79a92934c305828190e",
+          "status": 200,
+          "step": "fetch agent hook packs",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/agent-hook-packs/"
+        },
+        {
+          "body_bytes": 2224,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 89,
+          "header_block_bytes": 1326,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "e472091b9c3eab3b43fa7ae5b205b86c76fa1c7d015d9b66fe7ba7164439994c",
+          "status": 200,
+          "step": "fetch agent hook packs markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/agent-hook-packs/index.md"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 81,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch agent hook packs advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 89,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch agent hook packs advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/mcp.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 96,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch agent hook packs advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/badge.svg"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 86,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch agent hook packs advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/agent-hook-packs/badge.json"
+        },
+        {
+          "body_bytes": 22279,
+          "content_type": "text/plain; charset=UTF-8",
+          "elapsed_ms": 126,
+          "header_block_bytes": 1240,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "03d12a1668b9f4c0201f74ecb9074fc6a963ba97e5b3c7286d3528d86569b4d0",
+          "status": 200,
+          "step": "fetch agent hook packs artifact",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/agent-hook-packs/x402_hook.py"
+        },
+        {
+          "body_bytes": 267,
+          "content_type": "application/json; charset=UTF-8",
+          "elapsed_ms": 86,
+          "header_block_bytes": 1326,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "c56f91df16e81f457f79c2c1418c68eb34700b53336d35a460fd68083dd1c5f8",
+          "status": 200,
+          "step": "fetch agent hook packs artifact",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/agent-hook-packs/claude-hooks.json"
+        },
+        {
+          "body_bytes": 849489,
+          "content_type": "application/json; charset=UTF-8",
+          "elapsed_ms": 218,
+          "header_block_bytes": 1293,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "498caf5d53f8816a9cb8baa5f3058cd736c96b4c6bb08acb9309a01475aeb546",
+          "status": 200,
+          "step": "fetch agent hook packs artifact",
+          "truncated": false,
+          "url": "https://neomorphic.io/commons/units.json"
+        },
+        {
+          "body_bytes": 15201,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 119,
+          "header_block_bytes": 1342,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "c29ab2646e5055dc3c8e390523f1b7cb4f57457aa8d89d79c02eec006aae58e8",
+          "status": 200,
+          "step": "fetch 402 spend signal",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/402-spend-signal/"
+        },
+        {
+          "body_bytes": 1038,
+          "content_type": "text/markdown; charset=UTF-8",
+          "elapsed_ms": 80,
+          "header_block_bytes": 1327,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "e944ad19bb87e48c735e8e03911ca64ca30223d0ca8a90a09d00086417447aa4",
+          "status": 200,
+          "step": "fetch 402 spend signal markdown",
+          "truncated": false,
+          "url": "https://neomorphic.io/lab/402-spend-signal/index.md"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 91,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 83,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/mcp.json"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 79,
+          "header_block_bytes": 1214,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/badge.svg"
+        },
+        {
+          "body_bytes": 12640,
+          "content_type": "text/html; charset=UTF-8",
+          "elapsed_ms": 81,
+          "header_block_bytes": 1213,
+          "longest_header_line": 467,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859",
+          "status": 404,
+          "step": "fetch 402 spend signal advertised endpoint",
+          "truncated": false,
+          "url": "https://neomorphic.io/api/lab/v1/402-spend-signal/badge.json"
+        },
+        {
+          "body_bytes": 0,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 44,
+          "header_block_bytes": 4979,
+          "longest_header_line": 4205,
+          "method": "GET",
+          "reason": "Found",
+          "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/AUTH.md",
+          "sha256": null,
+          "status": 302,
+          "step": "fetch AUTH.md template",
+          "truncated": false,
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md"
+        },
+        {
+          "body_bytes": 1772,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 96,
+          "header_block_bytes": 912,
+          "longest_header_line": 81,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "4d96a7b83d6707a389e599d0bd39e353a4644b40221326935be7a4acc2a9bc30",
+          "status": 200,
+          "step": "fetch AUTH.md template redirect",
+          "truncated": false,
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/AUTH.md"
+        },
+        {
+          "body_bytes": 0,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 46,
+          "header_block_bytes": 4981,
+          "longest_header_line": 4205,
+          "method": "GET",
+          "reason": "Found",
+          "redirect_to": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/BILLING.md",
+          "sha256": null,
+          "status": 302,
+          "step": "fetch BILLING.md template",
+          "truncated": false,
+          "url": "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md"
+        },
+        {
+          "body_bytes": 2048,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 18,
+          "header_block_bytes": 912,
+          "longest_header_line": 81,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "3db92cb6315ac2199cb437ed588adfd95bfc617ccca74ad2da4be5899161f496",
+          "status": 200,
+          "step": "fetch BILLING.md template redirect",
+          "truncated": false,
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/templates/agent-storefront/BILLING.md"
+        }
+      ],
+      "id": "p4",
+      "notes": {
+        "placeholder_templates": [
+          "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md",
+          "https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md"
+        ]
+      },
+      "steps": [
+        "fetch ucp discovery",
+        "fetch ucp discovery markdown",
+        "fetch ucp discovery advertised endpoint",
+        "fetch webmcp tools",
+        "fetch webmcp tools markdown",
+        "fetch webmcp tools advertised endpoint",
+        "fetch agent hook packs",
+        "fetch agent hook packs markdown",
+        "fetch agent hook packs advertised endpoint",
+        "fetch agent hook packs artifact",
+        "fetch 402 spend signal",
+        "fetch 402 spend signal markdown",
+        "fetch 402 spend signal advertised endpoint",
+        "fetch AUTH.md template",
+        "fetch AUTH.md template redirect",
+        "fetch BILLING.md template",
+        "fetch BILLING.md template redirect"
+      ],
+      "time_to_first_value_ms": 120,
+      "title": "Agentic storefront, WebMCP, and UCP builder",
+      "token_estimate_body_div4": 287134
+    },
+    {
+      "body_bytes": 77588,
+      "defects": [
+        {
+          "code": "audit_not_named_in_start",
+          "detail": "start.md does not contain seller-integrity-audit. The example URL was found only in the x402 catalog.",
+          "points": 6,
+          "step": "read samedaydesk start.md",
+          "url": "https://samedaydesk.com/start.md"
+        }
+      ],
+      "fetched_bytes": 91838,
+      "first_value": "unpaid GET returned a decodable 402 challenge",
+      "fixes": [
+        {
+          "code": "audit_not_named_in_start",
+          "detail": "start.md did not contain seller-integrity-audit. The unpaid example URL was found only inside the x402 catalog. Add that published exampleUrl to start.md. Evidence: start.md does not contain seller-integrity-audit. The example URL was found only in the x402 catalog.",
+          "personas": [
+            "p5"
+          ],
+          "rank": 7,
+          "rank_score": 60,
+          "title": "Name the seller-integrity-audit example on start.md."
+        }
+      ],
+      "friction_score": 6,
+      "friction_uncapped": 6,
+      "goal": "Read start.md, open the x402 catalog, and run an unpaid GET preflight on the published seller-integrity-audit example.",
+      "header_bytes": 14250,
+      "hops": [
+        {
+          "body_bytes": 2365,
+          "content_type": "text/markdown; charset=utf-8",
+          "elapsed_ms": 279,
+          "header_block_bytes": 806,
+          "longest_header_line": 155,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "ebdeb8e06ef673590cde7f5deb96da222464ce92e7b00ddce2c87f9177b8b912",
+          "status": 200,
+          "step": "read samedaydesk start.md",
+          "truncated": false,
+          "url": "https://samedaydesk.com/start.md"
+        },
+        {
+          "access_control_expose_headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+          "body_bytes": 62866,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 111,
+          "header_block_bytes": 919,
+          "longest_header_line": 195,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "ae596e62576762decb391c67fe767e5f89f2be051e0cb07f94bc040c40245b9e",
+          "status": 200,
+          "step": "read x402 catalog",
+          "truncated": false,
+          "url": "https://agents.samedaydesk.com/.well-known/x402"
+        },
+        {
+          "access_control_expose_headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+          "body_bytes": 12357,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 79,
+          "header_block_bytes": 5628,
+          "longest_header_line": 3848,
+          "measurement": {
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "band": "ok",
+            "decoded": true,
+            "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+            "expose_missing": [],
+            "header_block_bytes": 5628,
+            "line_bytes": 3848,
+            "longest_header_line": 3848,
+            "network": "eip155:8453",
+            "observed_name": "payment-required",
+            "pay_to": "0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee",
+            "payment_required_present": true,
+            "resource_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
+            "status": 402,
+            "tag_count": 5,
+            "value_bytes": 3828,
+            "www_authenticate_bytes": 802
+          },
+          "method": "GET",
+          "reason": "Payment Required",
+          "sha256": "835877f778c3ca56b5fa83b94c849be207f8b2f89659ad5852b9c8c6b512d153",
+          "status": 402,
+          "step": "unpaid seller-integrity-audit GET",
+          "truncated": false,
+          "url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight"
+        },
+        {
+          "access_control_expose_headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+          "body_bytes": 0,
+          "content_type": null,
+          "elapsed_ms": 71,
+          "header_block_bytes": 606,
+          "longest_header_line": 127,
+          "method": "OPTIONS",
+          "reason": "No Content",
+          "sha256": null,
+          "status": 204,
+          "step": "seller-integrity-audit OPTIONS",
+          "truncated": false,
+          "url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight"
+        },
+        {
+          "access_control_expose_headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+          "body_bytes": 0,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 76,
+          "header_block_bytes": 6291,
+          "longest_header_line": 5356,
+          "method": "HEAD",
+          "reason": "Payment Required",
+          "sha256": null,
+          "status": 402,
+          "step": "seller-integrity-audit HEAD",
+          "truncated": false,
+          "url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight"
+        }
+      ],
+      "id": "p5",
+      "notes": {
+        "challenge": {
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "band": "ok",
+          "decoded": true,
+          "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+          "expose_missing": [],
+          "header_block_bytes": 5628,
+          "line_bytes": 3848,
+          "longest_header_line": 3848,
+          "network": "eip155:8453",
+          "observed_name": "payment-required",
+          "pay_to": "0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee",
+          "payment_required_present": true,
+          "resource_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
+          "status": 402,
+          "tag_count": 5,
+          "value_bytes": 3828,
+          "www_authenticate_bytes": 802
+        },
+        "head_status": 402,
+        "options_status": 204,
+        "seller_example_url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit?method=GET&origin=https%3A%2F%2Fagents.samedaydesk.com&requireBazaar=true&requiredPaths=decision%2Coffers&route=%2Fcommerce%2Fpayment-offer-preflight",
+        "start_names_seller_integrity_audit": false,
+        "x402_linked_from_start": true
+      },
+      "steps": [
+        "read samedaydesk start.md",
+        "read x402 catalog",
+        "unpaid seller-integrity-audit GET",
+        "seller-integrity-audit OPTIONS",
+        "seller-integrity-audit HEAD"
+      ],
+      "time_to_first_value_ms": 471,
+      "title": "Autonomous buyer, paid seller audit",
+      "token_estimate_body_div4": 19397
+    },
+    {
+      "body_bytes": 200821,
+      "defects": [
+        {
+          "code": "post_route_get_404",
+          "detail": "GET returned 404 application/a2a+json. The source line tells the agent to POST this URL.",
+          "points": 10,
+          "step": "probe documented POST URL with GET",
+          "url": "https://ein.llc/a2a/rest/message:send"
+        },
+        {
+          "code": "post_route_get_404",
+          "detail": "GET returned 404 text/html; charset=utf-8. The source line tells the agent to POST this URL.",
+          "points": 10,
+          "step": "probe documented POST URL with GET",
+          "url": "https://ein.llc/api/agent/v1/assessments"
+        },
+        {
+          "code": "post_route_get_404",
+          "detail": "GET returned 404 text/html; charset=utf-8. The source line tells the agent to POST this URL.",
+          "points": 0,
+          "step": "probe documented POST URL with GET",
+          "url": "https://ein.llc/api/agent/v1/applications"
+        },
+        {
+          "code": "post_route_get_405",
+          "detail": "GET returned 405. Allow is POST. A read-only agent cannot list the action from this URL.",
+          "points": 6,
+          "step": "probe documented MCP URL with GET",
+          "url": "https://ein.llc/mcp"
+        }
+      ],
+      "fetched_bytes": 210213,
+      "first_value": "document states a USD literal and a next URL",
+      "fixes": [
+        {
+          "code": "post_route_get_404",
+          "detail": "GET of a URL the EIN document marks as POST returned 404. Return 405, Allow: POST, and a JSON body that links the fetched OpenAPI document so the route does not look missing. Evidence: GET returned 404 application/a2a+json. The source line tells the agent to POST this URL.",
+          "personas": [
+            "p6"
+          ],
+          "rank": 4,
+          "rank_score": 72,
+          "title": "Answer GET on documented POST routes with 405 and the OpenAPI URL."
+        },
+        {
+          "code": "post_route_get_405",
+          "detail": "GET of the documented MCP URL returned 405. Keep POST for the session, and add a GET JSON list of the tool names the start file already names. Evidence: GET returned 405. Allow is POST. A read-only agent cannot list the action from this URL.",
+          "personas": [
+            "p6"
+          ],
+          "rank": 5,
+          "rank_score": 66,
+          "title": "Return a GET tool index next to the MCP POST endpoint."
+        }
+      ],
+      "friction_score": 26,
+      "friction_uncapped": 26,
+      "goal": "Read the EIN.LLC skill, start file, agent card, and llms.txt, then judge pricing, flow, and machine-readable next actions from those fetches.",
+      "header_bytes": 9392,
+      "hops": [
+        {
+          "body_bytes": 6525,
+          "content_type": "text/markdown; charset=utf-8",
+          "elapsed_ms": 94,
+          "header_block_bytes": 853,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "6a615a6b4ea8cff84fea056a33361f4e557664aae958ef19321f2e5cf71a7320",
+          "status": 200,
+          "step": "read ein skill.md",
+          "truncated": false,
+          "url": "https://ein.llc/skill.md"
+        },
+        {
+          "body_bytes": 2807,
+          "content_type": "text/markdown; charset=utf-8",
+          "elapsed_ms": 100,
+          "header_block_bytes": 695,
+          "longest_header_line": 63,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "1251a8dbd86a13b4715f9da053038af6dfc217403591b05035823e581e0bce8f",
+          "status": 200,
+          "step": "read ein start.md",
+          "truncated": false,
+          "url": "https://ein.llc/start.md"
+        },
+        {
+          "body_bytes": 4558,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 87,
+          "header_block_bytes": 877,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "cfa0371cc39c7626d944008fe5b6b280c3edc1e8f7f5f3dd85224a8330fe2b81",
+          "status": 200,
+          "step": "read ein agent card",
+          "truncated": false,
+          "url": "https://ein.llc/.well-known/agent-card.json"
+        },
+        {
+          "body_bytes": 20040,
+          "content_type": "text/plain; charset=utf-8",
+          "elapsed_ms": 115,
+          "header_block_bytes": 907,
+          "longest_header_line": 73,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "2e6105ec4dc78fabafca207ddb0ce57c6b4b999ed557118ded7b7758dd9f486c",
+          "status": 200,
+          "step": "read ein llms.txt",
+          "truncated": false,
+          "url": "https://ein.llc/llms.txt"
+        },
+        {
+          "body_bytes": 51486,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 137,
+          "header_block_bytes": 849,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "113fc1cf004a5d1fe8fa16ede3bbbe63bc430b64bae1e114c54b02a5acf56a02",
+          "status": 200,
+          "step": "read service catalog",
+          "truncated": false,
+          "url": "https://ein.llc/api/v1/service-catalog"
+        },
+        {
+          "body_bytes": 5278,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 92,
+          "header_block_bytes": 840,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "cf600a864b6ab97b85fc76273afc9b4479b35b2f37ec9750480fbcdee530d917",
+          "status": 200,
+          "step": "read linked openapi",
+          "truncated": false,
+          "url": "https://ein.llc/openapi.json"
+        },
+        {
+          "body_bytes": 39471,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 133,
+          "header_block_bytes": 893,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "OK",
+          "sha256": "5b326a37d9003781ea888becb05fbad65dbbd499f1abe469294f553acc6b7457",
+          "status": 200,
+          "step": "read linked openapi",
+          "truncated": false,
+          "url": "https://ein.llc/api/agent/v1/openapi.json"
+        },
+        {
+          "body_bytes": 70299,
+          "content_type": "application/a2a+json",
+          "elapsed_ms": 164,
+          "header_block_bytes": 864,
+          "longest_header_line": 73,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "226d9151560acb9042227ed08aac4da9e5db70e9a9dd74f118ad6f4330298bf2",
+          "status": 404,
+          "step": "probe documented POST URL with GET",
+          "truncated": false,
+          "url": "https://ein.llc/a2a/rest/message:send"
+        },
+        {
+          "body_bytes": 163,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 90,
+          "header_block_bytes": 830,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "a47af88f4861bb9a1ea46ee3015d0bccd106bbcb58bbabfde5617e2bff5c1bbb",
+          "status": 404,
+          "step": "probe documented POST URL with GET",
+          "truncated": false,
+          "url": "https://ein.llc/api/agent/v1/assessments"
+        },
+        {
+          "body_bytes": 164,
+          "content_type": "text/html; charset=utf-8",
+          "elapsed_ms": 100,
+          "header_block_bytes": 830,
+          "longest_header_line": 64,
+          "method": "GET",
+          "reason": "Not Found",
+          "sha256": "a2719e5f9af8b7744209f2ac5ecfc58de54314515c9613d22b30d7d85506f676",
+          "status": 404,
+          "step": "probe documented POST URL with GET",
+          "truncated": false,
+          "url": "https://ein.llc/api/agent/v1/applications"
+        },
+        {
+          "access_control_expose_headers": "Mcp-Session-Id, Mcp-Protocol-Version",
+          "body_bytes": 30,
+          "content_type": "application/json; charset=utf-8",
+          "elapsed_ms": 88,
+          "header_block_bytes": 954,
+          "longest_header_line": 97,
+          "method": "GET",
+          "reason": "Method Not Allowed",
+          "sha256": "a95fc358abdccaedaa897d7b52208a16be222db5273af907da49ea31f40fad0a",
+          "status": 405,
+          "step": "probe documented MCP URL with GET",
+          "truncated": false,
+          "url": "https://ein.llc/mcp"
+        }
+      ],
+      "id": "p6",
+      "notes": {
+        "agent_card_live": true,
+        "catalog_prices": [
+          {
+            "amount": 0,
+            "currency": "USD",
+            "path": "offers[0].price"
+          },
+          {
+            "amount": 299,
+            "currency": "USD",
+            "path": "relatedHumanOffers[0].price"
+          },
+          {
+            "amount": 0,
+            "currency": "USD",
+            "path": "operations[0].price"
+          },
+          {
+            "amount": 0,
+            "currency": "USD",
+            "path": "operations[1].price"
+          },
+          {
+            "amount": 0,
+            "currency": "USD",
+            "path": "operations[2].price"
+          },
+          {
+            "amount": 0,
+            "currency": "USD",
+            "path": "operations[3].price"
+          }
+        ],
+        "probed_next_actions": [
+          "https://ein.llc/a2a/rest/message:send",
+          "https://ein.llc/api/agent/v1/applications",
+          "https://ein.llc/api/agent/v1/assessments",
+          "https://ein.llc/api/agent/v1/openapi.json",
+          "https://ein.llc/api/v1/service-catalog",
+          "https://ein.llc/mcp",
+          "https://ein.llc/openapi.json"
+        ],
+        "state_comparison_count": 6,
+        "usd_literals": [
+          "299 USD",
+          "479 USD",
+          "399 USD",
+          "400 USD"
+        ]
+      },
+      "steps": [
+        "read ein skill.md",
+        "read ein start.md",
+        "read ein agent card",
+        "read ein llms.txt",
+        "read service catalog",
+        "read linked openapi",
+        "probe documented POST URL with GET",
+        "probe documented MCP URL with GET"
+      ],
+      "time_to_first_value_ms": 94,
+      "title": "Founder needing a US LLC and EIN",
+      "token_estimate_body_div4": 50206
+    }
+  ],
+  "qa_header": {
+    "X-Pilot-QA": "1"
+  },
+  "thresholds": {
+    "overflow_bytes": 8190,
+    "warn_bytes": 6500
+  },
+  "token_estimate": "ceil(body bytes / 4)",
+  "top_fixes": [
+    {
+      "code": "http_404",
+      "detail": "GET returned 404 for advertised lab routes: https://neomorphic.io/api/lab/v1/doctor, https://neomorphic.io/api/lab/v1/doctor/mcp.json, https://neomorphic.io/api/lab/v1/doctor/badge.svg, https://neomorphic.io/api/lab/v1/doctor/badge.json, https://neomorphic.io/api/lab/v1/ucp-discovery, https://neomorphic.io/api/lab/v1/ucp-discovery/mcp.json. Plus 14 more. A cold agent that follows API endpoint, MCP manifest, and badge lines stops there.",
+      "personas": [
+        "p1",
+        "p4"
+      ],
+      "rank": 1,
+      "rank_score": 88,
+      "title": "Serve the lab endpoints the markdown already names, or remove those lines."
+    },
+    {
+      "code": "knowledge_primary_404",
+      "detail": "The shim assigns KNOWLEDGE_URL and that GET returned 404. Keep the assignment on a URL whose first page returns 200, or start from units.json. Evidence: the shim assigns KNOWLEDGE_URL and that GET returned 404",
+      "personas": [
+        "p1"
+      ],
+      "rank": 2,
+      "rank_score": 84,
+      "title": "Point the doctor shim KNOWLEDGE_URL at the host that answers."
+    },
+    {
+      "code": "discovery_miss",
+      "detail": "The lab fetch returned 200 and the body did not contain a2a-card-lint. Link the public skill path skills/a2a-card-lint/SKILL.md and one card URL that this run actually fetched. Evidence: lab HTML and the linked lab markdown do not contain a2a-card-lint",
+      "personas": [
+        "p3"
+      ],
+      "rank": 3,
+      "rank_score": 82,
+      "title": "Name a2a-card-lint on the lab index and the lab markdown."
+    },
+    {
+      "code": "post_route_get_404",
+      "detail": "GET of a URL the EIN document marks as POST returned 404. Return 405, Allow: POST, and a JSON body that links the fetched OpenAPI document so the route does not look missing. Evidence: GET returned 404 application/a2a+json. The source line tells the agent to POST this URL.",
+      "personas": [
+        "p6"
+      ],
+      "rank": 4,
+      "rank_score": 72,
+      "title": "Answer GET on documented POST routes with 405 and the OpenAPI URL."
+    },
+    {
+      "code": "post_route_get_405",
+      "detail": "GET of the documented MCP URL returned 405. Keep POST for the session, and add a GET JSON list of the tool names the start file already names. Evidence: GET returned 405. Allow is POST. A read-only agent cannot list the action from this URL.",
+      "personas": [
+        "p6"
+      ],
+      "rank": 5,
+      "rank_score": 66,
+      "title": "Return a GET tool index next to the MCP POST endpoint."
+    },
+    {
+      "code": "escalation_not_linked",
+      "detail": "Add https://samedaydesk.com/start.md to the doctor HTML and the doctor markdown. This run found that URL in the later escalation hop, not in the landing body. Evidence: doctor HTML and markdown do not contain https://samedaydesk.com/start.md",
+      "personas": [
+        "p1"
+      ],
+      "rank": 6,
+      "rank_score": 62,
+      "title": "Put the escalation URL on the doctor page."
+    },
+    {
+      "code": "audit_not_named_in_start",
+      "detail": "start.md did not contain seller-integrity-audit. The unpaid example URL was found only inside the x402 catalog. Add that published exampleUrl to start.md. Evidence: start.md does not contain seller-integrity-audit. The example URL was found only in the x402 catalog.",
+      "personas": [
+        "p5"
+      ],
+      "rank": 7,
+      "rank_score": 60,
+      "title": "Name the seller-integrity-audit example on start.md."
+    },
+    {
+      "code": "pagination_field_mismatch",
+      "detail": "Knowledge page 1 returned next_cursor and Link rel=next, and it did not return nextCursor. The MCP wire skill tells a builder to follow nextCursor. Without the alias, a client stops after the first page. Evidence: page 1 has next_cursor and Link rel=next, and it does not have nextCursor. An MCP client that only reads nextCursor stops after the first page.",
+      "personas": [
+        "p2"
+      ],
+      "rank": 8,
+      "rank_score": 58,
+      "title": "Add nextCursor as an alias of next_cursor on the knowledge API."
+    },
+    {
+      "code": "placeholder_template",
+      "detail": "The fetched template still contains double-brace placeholders, and BILLING.md leaves price and payee unset. A lab page that presents the file as a live storefront should point at a filled file instead. Evidence: template still contains {{ placeholders: https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/AUTH.md, https://github.com/epistemedeus/x402-data-gateway-skills/raw/main/templates/agent-storefront/BILLING.md",
+      "personas": [
+        "p4"
+      ],
+      "rank": 9,
+      "rank_score": 57,
+      "title": "Keep AUTH.md and BILLING.md marked as templates until the placeholders are gone."
+    },
+    {
+      "code": "large_fetch",
+      "detail": "A fetched catalog family was over 100000 body bytes. A seller or MCP builder should be able to ask for those records without downloading the whole file. Evidence: fetched 849489 body bytes before the next action. Threshold for this signal is 100000. fetched 644546 body bytes before the next action. Threshold for this signal is 100000.",
+      "personas": [
+        "p1",
+        "p2",
+        "p4"
+      ],
+      "rank": 10,
+      "rank_score": 50,
+      "title": "Offer a filtered knowledge and units fetch for the 8190 byte and expose-header cases."
+    }
+  ],
+  "user_agent": "Pilot-ColdAgentBench/1.0 (contact@neomorphic.io)"
+}
