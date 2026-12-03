@@ -27,7 +27,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qsl, urljoin, urlsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 
 CHECKER = "NeomorphicConformanceIndexV5"
 VERSION = "1.0"
@@ -43,10 +43,11 @@ MAX_REDIRECTS = 3
 RECONSTRUCTED_PREFIX = b"PAYMENT-REQUIRED: "
 CANONICAL_LINE_OVERHEAD = len(RECONSTRUCTED_PREFIX) + 2
 INIT_PROTOCOL = "2025-03-26"
+INIT_ID = 1
 INIT_BODY = json.dumps(
     {
         "jsonrpc": "2.0",
-        "id": 1,
+        "id": INIT_ID,
         "method": "initialize",
         "params": {
             "protocolVersion": INIT_PROTOCOL,
@@ -333,7 +334,7 @@ def lookup_ips(hostname):
 
 def ip_is_public(ip):
     if hasattr(ip, "is_global"):
-        return bool(ip.is_global)
+        return bool(ip.is_global and not ip.is_multicast and not ip.is_reserved)
     return not (
         ip.is_private or ip.is_loopback or ip.is_link_local
         or ip.is_reserved or ip.is_multicast or ip.is_unspecified
@@ -363,7 +364,7 @@ def guard_url(url):
         if ip_is_public(ip):
             continue
         raise UsageError("The host resolves to a non-public address. This probe does not connect.")
-    return parsed
+    return parsed, tuple(ips)
 
 
 def origin_of(url):
@@ -395,8 +396,8 @@ def request_target(parsed):
 
 
 def build_request(method, parsed, body=None, accept=None, content_type=None):
-    if method not in {"GET", "HEAD", "OPTIONS", "POST"}:
-        raise UsageError("method is not allowed")
+    if method not in {"GET", "POST"} or body != (INIT_BODY if method == "POST" else None):
+        raise UsageError("only GET and the enrolled initialize request are permitted")
     header_lines = [
         f"{method} {request_target(parsed)} HTTP/1.1",
         f"Host: {host_header(parsed)}",
@@ -412,9 +413,6 @@ def build_request(method, parsed, body=None, accept=None, content_type=None):
         payload = body if isinstance(body, bytes) else body.encode("utf-8")
         header_lines.append(f"Content-Type: {content_type or 'application/json'}")
         header_lines.append(f"Content-Length: {len(payload)}")
-        compact = payload.replace(b" ", b"").replace(b"\n", b"").replace(b"\r", b"").replace(b"\t", b"")
-        if b'"method":"tools/call"' in compact or b'"method":"tools/list"' in compact:
-            raise UsageError("refusing a tools request")
     return ("\r\n".join(header_lines) + "\r\n\r\n").encode("ascii") + payload
 
 
@@ -600,9 +598,18 @@ def fetch_once(method, url, timeout, max_body, body=None, accept=None):
     wire = blank_wire(url, method)
     sock = None
     try:
-        parsed = guard_url(url)
+        parsed, addresses = guard_url(url)
         port = parsed.port or 443
-        sock = socket.create_connection((idna_host(parsed.hostname), port), timeout=timeout)
+        # Dial the exact vetted addresses. Keep the original hostname for TLS and Host.
+        connection_error = None
+        for address in addresses:
+            try:
+                sock = socket.create_connection((str(address), port), timeout=timeout)
+                break
+            except OSError as exc:
+                connection_error = exc
+        if sock is None:
+            raise connection_error or UsageError("no vetted address available")
         sock.settimeout(timeout)
         context = ssl.create_default_context()
         try:
@@ -647,7 +654,7 @@ def fetch_once(method, url, timeout, max_body, body=None, accept=None):
     except ConnectionRefusedError:
         wire["error"] = "connection refused"
     except OSError as exc:
-        wire["error"] = ascii_text(f"{type(exc).__name__}: {exc}", 180)
+        wire["error"] = f"transport {type(exc).__name__}"
     finally:
         if sock is not None:
             try:
@@ -857,12 +864,6 @@ def challenge_view(document, bazaar, tags):
     description = document.get("description") if isinstance(document, dict) else None
     if not isinstance(description, str) and isinstance(document.get("resource"), dict):
         description = document["resource"].get("description")
-    resource = document.get("resource") if isinstance(document, dict) else None
-    resource_url = None
-    if isinstance(resource, str):
-        resource_url = ascii_text(resource, 300)
-    elif isinstance(resource, dict) and isinstance(resource.get("url"), str):
-        resource_url = ascii_text(resource["url"], 300)
     return {
         "decoded": True,
         "listed_amount_is_not_a_receipt": True,
@@ -877,7 +878,7 @@ def challenge_view(document, bazaar, tags):
         "bazaar_schema": isinstance(bazaar, dict) and isinstance(bazaar.get("schema"), dict),
         "bazaar_input_type": ascii_text(input_node.get("type"), 40) if isinstance(input_node, dict) else None,
         "bazaar_input_method": ascii_text(input_node.get("method"), 20) if isinstance(input_node, dict) else None,
-        "resource_url": resource_url,
+        "resource_url": None,
         "resource_tag_count": len(tags) if isinstance(tags, list) else None,
         "description_length": len(description) if isinstance(description, str) else None,
     }
@@ -937,15 +938,32 @@ def allow_has_post(value):
 
 
 def initialize_trigger(spec, measured):
-    if spec.get("protocol") != "mcp":
+    if spec.get("protocol") != "mcp" or measured.get("error") or measured.get("dead_host"):
         return None
-    if measured.get("status") == 405 and allow_has_post(measured.get("allow")):
+    destination = measured.get("final_url")
+    if not destination:
+        return None
+    original, final = urlsplit(spec["url"]), urlsplit(destination)
+    if (original.scheme, original.hostname, original.port or 443) != (
+        final.scheme, final.hostname, final.port or 443
+    ):
+        return None
+    status = measured.get("status")
+    if status == 405 and allow_has_post(measured.get("allow")):
         return "get_405_allow_post"
-    if measured.get("status") == 200 and measured.get("content_type") == "text/event-stream":
-        return "get_200_event_stream"
-    if spec.get("force_initialize") and measured.get("status") is not None:
+    if status == 200 and spec.get("force_initialize"):
         return "registry_streamable_http"
     return None
+
+
+def is_initialize_response(obj):
+    return (
+        isinstance(obj, dict)
+        and obj.get("jsonrpc") == "2.0"
+        and type(obj.get("id")) is int
+        and obj["id"] == INIT_ID
+        and ("result" in obj) != ("error" in obj)
+    )
 
 
 def parse_jsonrpc(body, content_type):
@@ -962,14 +980,14 @@ def parse_jsonrpc(body, content_type):
                 obj = json.loads(payload)
             except ValueError:
                 continue
-            if isinstance(obj, dict):
+            if is_initialize_response(obj):
                 return obj, "sse"
         return None, "sse"
     try:
         obj = json.loads(stripped or "null")
     except ValueError:
         return None, None
-    if isinstance(obj, dict):
+    if is_initialize_response(obj):
         return obj, "json"
     return None, None
 
@@ -983,37 +1001,37 @@ def post_initialize(url, timeout):
         follow=0,
         body=INIT_BODY,
         accept="application/json, text/event-stream",
-        attempts=2,
+        attempts=1,
     )
     measured = measure(wire)
     obj, kind = parse_jsonrpc(measured.get("body") or b"", measured.get("content_type"))
     outcome = "http_error"
     protocol = None
-    server_name = None
     error = None
-    if isinstance(obj, dict) and isinstance(obj.get("result"), dict):
-        protocol = obj["result"].get("protocolVersion")
-        info = obj["result"].get("serverInfo")
-        if isinstance(info, dict) and isinstance(info.get("name"), str):
-            server_name = ascii_text(info["name"], 80)
+    result = obj.get("result") if obj else None
+    info = result.get("serverInfo") if isinstance(result, dict) else None
+    if (
+        measured.get("status") == 200 and isinstance(result, dict)
+        and isinstance(result.get("capabilities"), dict)
+        and isinstance(info, dict)
+        and all(isinstance(info.get(key), str) and info[key] for key in ("name", "version"))
+    ):
+        version = result.get("protocolVersion")
+        if isinstance(version, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", version):
+            protocol = version
         if protocol == INIT_PROTOCOL:
             outcome = "accepted"
         else:
             outcome = "version_mismatch"
-            error = ascii_text(protocol, 40)
-    elif isinstance(obj, dict) and obj.get("error") is not None:
+            error = "initialize_version_mismatch"
+    elif obj and isinstance(obj.get("error"), dict):
         outcome = "jsonrpc_error"
-        err = obj.get("error")
-        if isinstance(err, dict):
-            error = ascii_text(f"{err.get('code')}: {err.get('message')}", 160)
-        else:
-            error = ascii_text(err, 160)
+        error = "initialize_jsonrpc_error"
     elif measured.get("status") is None:
         outcome = "transport_error"
-        error = measured.get("error")
+        error = "initialize_transport_error"
     else:
-        outcome = "http_error"
-        error = f"HTTP {measured.get('status')} without a JSON-RPC object"
+        error = "initialize_response_unverified"
     headers = (wire.get("headers") or {})
     return {
         "attempted": True,
@@ -1026,7 +1044,7 @@ def post_initialize(url, timeout):
         "status": measured.get("status"),
         "outcome": outcome,
         "response_protocol_version": protocol if isinstance(protocol, str) else None,
-        "server_name": server_name,
+        "server_name": None,
         "jsonrpc": kind,
         "session_header_present": "mcp-session-id" in headers,
         "content_type": measured.get("content_type") or "",
@@ -1564,7 +1582,7 @@ def discover_mcp(book, stats, claims):
                     remote_url,
                     "mcp",
                     "official-mcp-registry",
-                    "Official MCP registry row with isLatest true and a streamable-http remote. Verified with one unpaid POST initialize, protocolVersion 2025-03-26. No tools/call.",
+                    "Official MCP registry row with isLatest true and a streamable-http remote. An initialize attempt is recorded separately when eligible.",
                     force_initialize=True,
                     registry_required=True,
                     registry={
@@ -2051,17 +2069,297 @@ def count_rows(rows):
     return counts
 
 
-def init_summary(rows):
+PUBLIC_METHODS = ("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "TRACE", "CONNECT")
+PUBLIC_CONTENT_TYPES = (
+    "", "application/a2a+json", "application/json", "application/problem+json",
+    "text/event-stream", "text/html", "text/markdown", "text/plain",
+)
+PUBLIC_SOURCES = (
+    "a2acards-registry", "cdp-bazaar", "commercial-cors-audit-v1", "index-2026-12-03-v4",
+    "mpp-catalog", "official-mcp-registry", "sibling-agent-card",
+    "ucp-profile-mcp-endpoint", "ucp-well-known",
+)
+WEBMCP_SURFACES = ("document.modelContext", "navigator.modelContext", "window.toolManager")
+PUBLIC_FINDING_CODES = set("""
+    auth_required body_incomplete card_not_json challenge_header_absent cors_expose_headers_missing
+    header_block_over_8190 header_line_near_limit http_not_found http_server_error http_status
+    initialize_not_jsonrpc initialize_rejected initialize_transport initialize_version jsonrpc_batch
+    jsonrpc_version legacy_agent_json_missing legacy_agent_json_served llms_txt_broken llms_txt_empty
+    llms_txt_html llms_txt_missing_h1 llms_txt_truncated manifest_not_json manifest_shape mcp_not_found
+    method_not_allowed missing_field no_envelope payment_handlers_absent payment_required_absent
+    payment_required_line_near_limit payment_required_line_over_limit payment_required_undecodable
+    payment_required_value_over_limit probe_failed registry_flag_missing registry_not_latest
+    registry_status response_header_block_near_limit tags_not_array tags_over_cap ucp_profile_missing
+""".split())
+PUBLIC_FINDING_CODES.update(
+    f"{name}_{kind}" for name in ("auth", "billing")
+    for kind in ("absent", "case_mismatch", "unreachable", "transport", "truncated", "html",
+                 "empty", "case_body_differs")
+)
+CLAIM_FIELDS = {
+    "cdp_bazaar_pagination_total": "pagination.total",
+    "mcp_registry_page_count": "metadata.count",
+    "a2a_registry_total": "total",
+    "mpp_catalog": "services",
+    "quality_fields": "quality.l30DaysTotalCalls, quality.l30DaysUniquePayers, quality.lastCalledAt",
+}
+HISTORICAL_INIT_MATCH = "parsed_offered_version_match"
+
+
+def public_url(value):
+    """Keep an HTTPS display URL without credentials, queries, or fragments."""
+    if not isinstance(value, str) or len(value) > 2048:
+        return None
+    # urlsplit can silently remove control characters before parsing.
+    if re.search(r"[\x00-\x20\x7f\\]", value):
+        return None
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme != "https" or not parsed.hostname:
+            return None
+        host = idna_host(parsed.hostname)
+        port = parsed.port
+        if ":" in host:
+            host = f"[{ipaddress.IPv6Address(host)}]"
+        elif not re.fullmatch(r"[a-zA-Z0-9.-]+", host):
+            return None
+    except (UnicodeError, ValueError):
+        return None
+    path = unquote(parsed.path)
+    if re.search(r"[\x00-\x20\x7f\\@?&#=<>]", path):
+        return None
+    authority = f"{host}:{port}" if port is not None else host
+    return f"https://{authority}{parsed.path}"
+
+
+def public_scalars(item, fields):
+    result = {}
+    for key in fields.split():
+        if key in item:
+            value = item[key]
+            bounded = isinstance(value, bool) or (type(value) is int and 0 <= value < 2**53)
+            result[key] = value if bounded else None
+    return result
+
+
+def public_choice(value, choices, other=None):
+    return value if isinstance(value, str) and value in choices else other
+
+
+def public_pattern(value, pattern):
+    return value if isinstance(value, str) and re.fullmatch(pattern, value) else None
+
+
+def public_wire(item, *, transport_error=True):
+    wire = public_scalars(item, """
+        status elapsed_ms redirect_hops attempts header_block_bytes max_header_line_bytes
+        payment_required_line_bytes payment_required_value_bytes payment_required_reconstructed_line_bytes
+        raw_payment_required_line_bytes full_response_header_bytes body_bytes body_truncated tags_count
+        tags_checked bazaar_header_ready expose_wildcard expose_token_payment_required
+        exposes_payment_required acao_covers_probe_origin browser_exposable_bazaar_header
+        browser_readable_402 www_authenticate_present paid tools_call payment_header_sent posted
+    """)
+    for key in ("header_block_sha256", "body_sha256", "payment_required_line_sha256", "sha256"):
+        if key in item:
+            wire[key] = public_pattern(item[key], r"[a-f0-9]{64}")
+    for key in ("url", "final_url"):
+        if key in item:
+            wire[key] = public_url(item[key])
+    for key in ("http_request_version", "response_http_version"):
+        if key in item:
+            wire[key] = public_choice(item[key], ("HTTP/1.0", "HTTP/1.1"))
+    if "fetched_at" in item:
+        wire["fetched_at"] = public_pattern(item["fetched_at"], r"[0-9T:+.Z-]{20,32}")
+    if "body_sha256_scope" in item:
+        wire["body_sha256_scope"] = public_choice(item["body_sha256_scope"], ("full", "prefix"))
+    if "content_type" in item:
+        wire["content_type"] = public_choice(item["content_type"], PUBLIC_CONTENT_TYPES, "other")
+    if "dead_host" in item:
+        wire["dead_host"] = public_choice(item["dead_host"], ("x-vercel-error DEPLOYMENT_DISABLED", "parked domain"))
+    if transport_error and "error" in item:
+        wire["transport_error_observed"] = bool(item["error"] and item.get("status") is None)
+    return wire
+
+
+def public_initialize(item, historical):
+    init = public_wire(item, transport_error=False)
+    init.update(public_scalars(item, "attempted tools_call_sent session_header_present"))
+    if not init.get("attempted"):
+        return init
+    outcome = public_choice(item.get("outcome"), (
+        "accepted", "http_error", "jsonrpc_error", "transport_error", "version_mismatch",
+    ), "unknown")
+    if historical and outcome == "accepted":
+        outcome = HISTORICAL_INIT_MATCH
+    init.update({
+        "outcome": outcome,
+        "request_method": "initialize",
+        "protocol_version_offered": INIT_PROTOCOL,
+        "response_protocol_version": public_pattern(item.get("response_protocol_version"), r"[0-9]{4}-[0-9]{2}-[0-9]{2}"),
+        "jsonrpc": public_choice(item.get("jsonrpc"), ("json", "sse")),
+        "trigger": public_choice(item.get("trigger"), (
+            "get_200_event_stream", "get_405_allow_post", "registry_streamable_http",
+        )),
+        "post_url": public_url(item.get("post_url")),
+    })
+    return init
+
+
+def public_row(row, historical, prior_urls):
+    result = public_wire(row)
+    origin = row.get("access_control_allow_origin")
+    allow = {method.strip() for method in str(row.get("allow") or "").upper().split(",")}
+    result.update({
+        "id": public_pattern(row.get("id"), r"(?:x402|mpp|mcp|a2a|ucp|storefront)-[0-9]{3,8}"),
+        "protocol": public_choice(row.get("protocol"), PROTOCOL_ORDER),
+        "verdict": public_choice(row.get("verdict"), ("PASS", "WARN", "FAIL")),
+        "method": "GET",
+        "source": public_choice(row.get("source"), PUBLIC_SOURCES),
+        "sources": [name for name in PUBLIC_SOURCES if name in row.get("sources", ())],
+        "commercial_cors": row.get("commercial_cors") is True,
+        "retained_from_v4": row.get("retained_from_v4") is True,
+        "input_url_in_v4": row.get("url") in prior_urls,
+        "registry_entry_observed": bool(row.get("registry_name")),
+        "registry_is_latest": public_scalars(row, "registry_is_latest").get("registry_is_latest"),
+        "registry_status": public_choice(row.get("registry_status"), ("active", "deprecated")),
+        "registry_remote_type": public_choice(row.get("registry_remote_type"), ("streamable-http", "sse")),
+        "access_control_allow_origin": public_choice(origin, ("*", ORIGIN), "other" if origin else None),
+        "allow": ", ".join(method for method in PUBLIC_METHODS if method in allow),
+        "measurement_cohort": "v5-live",
+        "mcp_initialize": public_initialize(row.get("mcp_initialize") or {}, historical),
+        "findings": [
+            {"severity": public_choice(item.get("severity"), ("error", "warning"), "other"),
+             "code": public_choice(item.get("code"), PUBLIC_FINDING_CODES, "other")}
+            for item in row.get("findings", ())
+        ],
+    })
+    challenge = row.get("challenge")
+    result["challenge"] = None
+    if isinstance(challenge, dict):
+        result["challenge"] = {
+            **public_scalars(challenge, """
+                decoded listed_amount_is_not_a_receipt x402_version accepts_count bazaar_present
+                bazaar_info bazaar_schema resource_tag_count description_length
+            """),
+            "amount_present": bool(challenge.get("amount")),
+            "asset_present": bool(challenge.get("asset")),
+            "network_present": bool(challenge.get("network")),
+            "scheme": public_choice(challenge.get("scheme"), ("exact", "upto")),
+            "bazaar_input_type": public_choice(challenge.get("bazaar_input_type"), ("http",)),
+            "bazaar_input_method": public_choice(challenge.get("bazaar_input_method"), PUBLIC_METHODS),
+        }
+    bazaar = row.get("extensions_bazaar")
+    result["extensions_bazaar"] = None
+    if isinstance(bazaar, dict):
+        result["extensions_bazaar"] = {
+            **public_scalars(bazaar, "info schema"),
+            "header_source": public_choice(bazaar.get("header_source"), ("payment-required",)),
+        }
+    if "documents" in row:
+        result["documents"] = [
+            {**public_wire(item), **public_scalars(item, "fetched"),
+             "path": public_choice(item.get("path"), STORE_PATHS)}
+            for item in row["documents"]
+        ]
+    return result
+
+
+def public_survey(item):
+    survey = public_wire(item)
+    survey.update(public_scalars(item, """
+        document_model_context navigator_model_context window_tool_manager real_script
+        docs_mention docs_mention_only external_scripts_fetched external_script_errors
+    """))
+    survey["webmcp_detected"] = public_choice(item.get("webmcp_detected"), ("real_script", "docs_mention", "none"))
+    survey["layers"] = {
+        name: public_scalars(layer, "fetched " + " ".join(WEBMCP_SURFACES))
+        for name, layer in item["layers"].items() if name in ("inline", "mjs", "chunks", "markup")
+    }
+    for key in ("surfaces_real_script", "surfaces_docs_mention"):
+        survey[key] = [name for name in item[key] if name in WEBMCP_SURFACES]
+    return survey
+
+
+def project_public_document(document, prior_urls, *, historical=False):
+    """Publish protocol measurements while keeping response text and full URL identities private."""
+    raw_rows = document["results"]
+    rows = [public_row(item, historical, prior_urls) for item in raw_rows]
+    final_ids = {}
+    for raw, row in zip(raw_rows, rows):
+        if raw.get("final_url"):
+            # Ordinals preserve final URL equivalence without encoding undisclosed components.
+            row["final_url_id"] = final_ids.setdefault(raw["final_url"], len(final_ids) + 1)
+        else:
+            row["final_url_id"] = None
+
+    # These metadata sections are assembled by this runner from local constants and counts.
+    result = {key: document[key] for key in (
+        "artifact", "title", "contact", "posted", "verified_receipts_at_or_above_10_usd", "probe",
+        "discovery", "new_live_targets", "inherited_targets", "prior_artifact", "prior_targets",
+        "progression",
+    )}
+    result["source_claims"] = {
+        key: {"label": "source_claim", "field": field,
+              **public_scalars(document["source_claims"][key], "value services_in_fetched_document")}
+        for key, field in CLAIM_FIELDS.items() if key in document["source_claims"]
+    }
+    commercial = document["commercial_cors"]
+    result["commercial_cors"] = {
+        "path": "experiments/commercial-cors-audit-v1/results-2026-12-03.json",
+        **public_scalars(commercial, "source_rows folded"),
+        "urls": [public_url(url) for url in commercial["urls"]],
+    }
+    units = document["units_catalog"]
+    result["units_catalog"] = {**public_wire(units), **public_scalars(units, "loaded records bytes")}
+    for key in ("filtered_dead_hosts", "filtered_not_live"):
+        result[key] = [
+            {**public_wire(item), "protocol": public_choice(item.get("protocol"), PROTOCOL_ORDER),
+             "reason": "dead_host" if key == "filtered_dead_hosts" else "not_kept"}
+            for item in document[key]
+        ]
+    result["counts"] = count_rows(rows)
+    result["mcp_initialize_summary"] = init_summary(rows, historical=historical)
+    result["webmcp_survey"] = [public_survey(item) for item in document["webmcp_survey"]]
+    result["webmcp_summary"] = summarize_webmcp(result["webmcp_survey"])
+    result["failure_modes"] = [
+        {**public_scalars(item, "count errors warnings"),
+         "code": public_choice(item.get("code"), PUBLIC_FINDING_CODES, "other"),
+         "example_protocol": public_choice(item.get("example_protocol"), PROTOCOL_ORDER)}
+        for item in document["failure_modes"]
+    ]
+    result["results"] = rows
+    result["evidence"] = {
+        "public_projection_version": 1,
+        "kind": "historical_snapshot" if historical else "captured_http_run",
+        "distinct_input_urls": len({row["url"] for row in raw_rows}),
+        "distinct_final_urls": len(final_ids),
+        "distinct_public_input_urls": len({row["url"] for row in rows if row["url"]}),
+        "distinct_public_final_urls": len({row["final_url"] for row in rows if row["final_url"]}),
+        "browser_readable_402": "response_header_screen",
+        "webmcp_detected": "lexical_script_and_markup_screen",
+    }
+    if historical:
+        result["probe"] = {
+            **result["probe"],
+            "post_scope": "Historical JSON-RPC initialize requests. No tools/call, tools/list, or payment header.",
+        }
+    return result
+
+
+def init_summary(rows, *, historical=False):
+    match = HISTORICAL_INIT_MATCH if historical else "accepted"
+    total = "parsed_offered_version_matches" if historical else "verified_initialize_results"
+    verdicts = "parsed_match_verdict" if historical else "verified_result_verdict"
     summary = {
         "attempted": 0,
-        "accepted": 0,
+        total: 0,
         "tools_call_sent": 0,
         "paid": False,
         "offered_protocol_version": INIT_PROTOCOL,
         "response_protocol_version": {},
         "outcomes": {},
         "triggers": {},
-        "accepted_verdict": {},
+        verdicts: {},
     }
     for row in rows:
         init = row.get("mcp_initialize") or {}
@@ -2074,11 +2372,11 @@ def init_summary(rows):
         summary["outcomes"][outcome] = summary["outcomes"].get(outcome, 0) + 1
         trigger = init.get("trigger") or "unspecified"
         summary["triggers"][trigger] = summary["triggers"].get(trigger, 0) + 1
-        if outcome == "accepted":
-            summary["accepted"] += 1
+        if outcome == match:
+            summary[total] += 1
             version = init.get("response_protocol_version") or "missing"
             summary["response_protocol_version"][version] = summary["response_protocol_version"].get(version, 0) + 1
-            summary["accepted_verdict"][row["verdict"]] = summary["accepted_verdict"].get(row["verdict"], 0) + 1
+            summary[verdicts][row["verdict"]] = summary[verdicts].get(row["verdict"], 0) + 1
     return summary
 
 
@@ -2115,6 +2413,9 @@ def render_report(document):
     counts = document["counts"]
     browser = counts["browser_402"]
     probe = document["probe"]
+    evidence = document["evidence"]
+    historical = evidence["kind"] == "historical_snapshot"
+    initialize = document["mcp_initialize_summary"]
     lines = [
         "# Live Public Agent Protocol Conformance Index",
         "",
@@ -2124,19 +2425,21 @@ def render_report(document):
         f"Contact: {CONTACT}",
         "Posted: false",
         "",
-        "This file records one unpaid read-only HTTP/1.1 run. Methods were GET and one POST initialize when a target was Streamable HTTP. The POST body is JSON-RPC initialize with protocolVersion 2025-03-26. No tools/call was sent. No tools/list was sent. No payment was sent.",
+        ("This is an offline public projection of a stored unpaid HTTP/1.1 snapshot. Statuses, verdicts, and cohort totals describe that snapshot."
+         if historical else "This file records one unpaid HTTP/1.1 run."),
+        "The run used GET and JSON-RPC POST initialize with offered protocolVersion 2025-03-26. Initialization can create server session state. No tools/call, tools/list, or payment was sent.",
         "",
         f"Requests used `{probe['user_agent']}` and `{probe['qa_header']}`. Research method: {probe['research_method']}.",
         "",
         "Six measurement dimensions are recorded: x402, mcp, a2a, storefront, webmcp_detected, and browser_readable_402. browser_exposable_bazaar_header is the bazaar half of that sixth dimension. Both fields are measured on every HTTP 402 row.",
         "",
-        "browser_readable_402 is true only when Access-Control-Expose-Headers names PAYMENT-REQUIRED and Access-Control-Allow-Origin covers the probe origin (https://example.com or *). A wildcard star in Access-Control-Expose-Headers is false, including when the star sits beside the payment name. Access-Control-Allow-Origin * with Access-Control-Allow-Credentials true does not cover the origin.",
+        "browser_readable_402 is true only when Access-Control-Expose-Headers names PAYMENT-REQUIRED and Access-Control-Allow-Origin covers the probe origin (https://example.com or *). A wildcard star in Access-Control-Expose-Headers is false, including when the star sits beside the payment name. This rule treats Access-Control-Allow-Origin * with Access-Control-Allow-Credentials true as inadequate. It is a response-header screen. It excludes OPTIONS, browser execution, and the full CORS checker verdict.",
         "",
         "browser_exposable_bazaar_header is true only when the row is HTTP 402, the PAYMENT-REQUIRED header has extensions.bazaar with both an info object and a schema object, and the expose list names PAYMENT-REQUIRED without a wildcard star.",
         "",
         "Three payment header sizes are stored when a PAYMENT-REQUIRED line is present: raw_payment_required_line_bytes (the on-wire line including CRLF), payment_required_value_bytes (the bytes after the colon and one space), and full_response_header_bytes (the status line, every header line, and the blank line). The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, which is value bytes plus 20. The raw line uses the same bands as earlier runs: 6500 bytes or fewer PASS, 6501 through 8190 WARN, above 8190 FAIL. A value over 8190 bytes fails. A full header block over 8190 bytes fails. resource.tags over 5 fails. A response with x-vercel-error DEPLOYMENT_DISABLED, or an HTML parked-domain body, is left out.",
         "",
-        "webmcp_detected keeps three surfaces separate: document.modelContext, navigator.modelContext, and window.toolManager. Discovery has three script layers (inline scripts, same-origin .mjs, and same-origin chunk or asset .js) plus a markup layer. real_script means an executable layer matched. docs_mention means the markup matched. docs_mention_only means the markup matched and no executable layer matched. The check does not register a tool.",
+        "webmcp_detected keeps three surfaces separate: document.modelContext, navigator.modelContext, and window.toolManager. real_script marks a text match in inline script content or a selected external script. docs_mention marks a match in the remaining markup. docs_mention_only marks a markup match without a script text match. These labels do not establish registration or runtime behavior.",
         "",
         "Catalog pagination.total and quality.* are source_claim fields. They are not measured endpoint counts, not receipts, and not revenue. Synthetic QA probes use X-Pilot-QA: 1. They count as agent traffic. They are not customer revenue and they are not outside demand.",
         "",
@@ -2148,9 +2451,17 @@ def render_report(document):
             f"WARN {counts['WARN']} ({percent(counts['WARN'], counts['targets'])}%). "
             f"FAIL {counts['FAIL']} ({percent(counts['FAIL'], counts['targets'])}%)."
         ),
-        f"HTTP status observed for {counts['http_status_observed']} targets. Unique live verified endpoints: {counts['http_status_observed']}.",
-        f"Retained from artifact 2026-12-03-v4 and still live on this run: {document['inherited_targets']}.",
-        f"New unique live endpoints added beyond artifact 2026-12-03-v4: {document['new_live_targets']}.",
+        f"The captured cohort contains {evidence['distinct_input_urls']} unique input URLs and "
+        f"{evidence['distinct_final_urls']} distinct final URLs. "
+        f"HTTP status observed for {counts['http_status_observed']} records. "
+        "The cohort includes authentication, payment, and other error statuses.",
+        f"After removing URL credentials, query strings, and fragments, the public display has "
+        f"{evidence['distinct_public_input_urls']} distinct input URLs and "
+        f"{evidence['distinct_public_final_urls']} distinct final URLs. "
+        "Row IDs preserve input records. final_url_id groups the original final URLs within this snapshot.",
+        "The public schema keeps response categories, shape flags, sizes, and digests. It omits remote message and name text, challenge URLs, and free-form catalog descriptions.",
+        f"Input URLs also present in artifact 2026-12-03-v4: {document['inherited_targets']}.",
+        f"Input URLs absent from artifact 2026-12-03-v4: {document['new_live_targets']}.",
         "Verified receipts at or above 10 USD: 0.",
         "Posted: false.",
         "",
@@ -2183,11 +2494,13 @@ def render_report(document):
         "## MCP initialize",
         "",
         (
-            f"POST initialize attempts: {document['mcp_initialize_summary']['attempted']}. "
-            f"Accepted JSON-RPC results: {document['mcp_initialize_summary']['accepted']}. "
-            f"tools/call sent: {document['mcp_initialize_summary']['tools_call_sent']}. "
+            f"Rows recording POST initialize: {initialize['attempted']}. "
+            f"tools/call sent: {initialize['tools_call_sent']}. "
             f"Offered protocolVersion: {INIT_PROTOCOL}."
         ),
+        (f"{initialize['parsed_offered_version_matches']} historical records contain a parsed offered-version match. "
+         "The snapshot lacks the response evidence needed to establish correlated successful initialization."
+         if historical else f"Verified correlated initialize results: {initialize['verified_initialize_results']}."),
         "",
         "## webmcp_detected",
         "",
@@ -2221,7 +2534,8 @@ def render_report(document):
     for key, claim in document["source_claims"].items():
         if isinstance(claim, dict) and claim.get("label") == "source_claim":
             value = claim.get("value", claim.get("services_in_fetched_document"))
-            lines.append(f"- {key}: {claim.get('field')} = {value}. {claim.get('note')}")
+            if value is not None:
+                lines.append(f"- {CLAIM_FIELDS[key]} = {value}.")
     lines.extend([
         "",
         "## QA probes",
@@ -2238,9 +2552,9 @@ def render_report(document):
     lines.extend(["", "## Discovery", ""])
     for key, value in sorted(document["discovery"].items()):
         lines.append(f"- {key}: {value}")
-    lines.extend(["", "## Failure modes", "", "| Mode | Count | Example |", "| --- | ---: | --- |"])
+    lines.extend(["", "## Failure modes", "", "| Mode | Count | Example protocol |", "| --- | ---: | --- |"])
     for mode in document["failure_modes"][:20]:
-        lines.append(f"| {mode['code']} | {mode['count']} | {mode['example_url']} |")
+        lines.append(f"| {mode['code']} | {mode['count']} | {mode['example_protocol']} |")
     lines.extend([
         "",
         "## Commercial rows",
@@ -2292,7 +2606,7 @@ def build_document(rows, dropped, prior_urls, commercial_urls, claims, stats, su
         "probe": {
             "methods": ["GET", "POST"],
             "http_request_version": "HTTP/1.1",
-            "post_scope": "One JSON-RPC initialize with protocolVersion 2025-03-26. No tools/call. No tools/list. No payment header.",
+            "post_scope": "At most one JSON-RPC initialize per eligible probe. No tools/call, tools/list, or payment header.",
             "user_agent": USER_AGENT,
             "qa_header": "X-Pilot-QA: 1",
             "origin": ORIGIN,
@@ -2356,8 +2670,6 @@ def build_document(rows, dropped, prior_urls, commercial_urls, claims, stats, su
         "prior_targets": len(prior_urls),
         "progression": progression,
         "counts": counts,
-        "mcp_initialize_summary": init_summary(rows),
-        "webmcp_summary": summarize_webmcp(survey),
         "webmcp_survey": survey,
         "failure_modes": engine().failure_modes(rows, units_index),
         "results": rows,
@@ -2400,7 +2712,8 @@ def self_check(document, prior_urls, commercial_urls):
     return problems
 
 
-def write_outputs(document):
+def write_outputs(document, prior_urls, *, historical=False):
+    document = project_public_document(document, prior_urls, historical=historical)
     INDEX_PATH.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     report = render_report(document)
     report = scrub_text(report)
@@ -2502,15 +2815,15 @@ def main(argv=None):
     document = build_document(
         rows, dropped, prior_urls, commercial_urls, claims, stats, survey, units_meta, units_index, started
     )
-    write_outputs(document)
     problems = self_check(document, prior_urls, commercial_urls)
+    if problems:
+        eprint("SELF CHECK " + "; ".join(problems))
+        return 2
+    write_outputs(document, prior_urls)
     eprint(
         f"wrote {INDEX_PATH} targets {document['counts']['targets']} "
         f"new {document['new_live_targets']} commercial {document['commercial_cors']['folded']}"
     )
-    if problems:
-        eprint("SELF CHECK " + "; ".join(problems))
-        return 2
     return 0
 
 
