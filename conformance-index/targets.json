@@ -1,0 +1,1730 @@
+{
+  "name": "be-delusional-live-public-agent-protocol-conformance-index",
+  "contact": "contact@neomorphic.io",
+  "assembled_at": "2026-12-03T02:48:29Z",
+  "rules": {
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "paid": false,
+    "post": false,
+    "user_agent": "NeomorphicConformanceIndex/1.0 (contact@neomorphic.io)",
+    "qa_header": "X-Pilot-QA: 1"
+  },
+  "sources": [
+    {
+      "protocol": "x402",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "note": "Unpaid GET URLs recorded in the wave 9 packet on this repository."
+    },
+    {
+      "protocol": "x402",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "note": "First catalog page. Only concrete https resource URLs were copied. Amounts, assets, and payees were not copied.",
+      "catalog_total": 92742,
+      "page_limit": 100,
+      "page_offset": 0
+    },
+    {
+      "protocol": "mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "note": "Official registry page with version=latest. One https remote per host from the first 46 such hosts on this page."
+    },
+    {
+      "protocol": "mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?limit=100",
+      "note": "Official registry page without version=latest. Two rows with isLatest false and a remote URL that the latest page selection did not already use."
+    },
+    {
+      "protocol": "a2a",
+      "source": "https://a2acards.com/registry/summary.json",
+      "note": "Public summary cardUrl values whose source health status was online and HTTP 200.",
+      "generated_at": "2026-12-02T02:41:09.457Z",
+      "summary_total": 207
+    },
+    {
+      "protocol": "storefront",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "note": "Origins named by the wave 9 packet for AUTH.md and auth.md."
+    },
+    {
+      "protocol": "storefront",
+      "source": "experiments/cold-agent-funnel-v1/BASELINE-20261202.md",
+      "note": "Origins whose llms.txt or agent card was fetched in that baseline."
+    },
+    {
+      "protocol": "storefront",
+      "source": "https://a2acards.com/registry/index.json",
+      "note": "Embedded auth.md and llms.txt URLs from the public registry index."
+    },
+    {
+      "protocol": "storefront",
+      "source": "https://samedaydesk.com/llms.txt",
+      "note": "Live llms.txt linked the agents.samedaydesk.com llms.txt URL."
+    },
+    {
+      "protocol": "storefront",
+      "source": "https://www.agenticmcpstores.com/llms.txt",
+      "note": "Live llms.txt names auth.md and links trusteed llms.txt URLs."
+    }
+  ],
+  "counts": {
+    "x402": 42,
+    "mcp": 48,
+    "a2a": 32,
+    "storefront": 18,
+    "total": 140
+  },
+  "targets": [
+    {
+      "protocol": "x402",
+      "url": "https://x402.klimalabs.com/api/catalog",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-001"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.ottoai.services/crypto-news",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-002"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.agentmasterdata.com/v1/reference-data/software-end-of-life",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-003"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://twitter.use.x402atlas.com/search",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-004"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://scvd.store/api/buy/spot_check",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-005"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-006"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.402rates.com/v1/ping",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-007"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://convert.guru/api/x402/v1/detect-file-type",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-008"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://pool.linkrra.com/api/billing/x402/chat/completions",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-009"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agents.dyoeway.org/verify",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-010"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agent.massive.com/v2/reference/news",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-011"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://hypernatt.com/api/m2m/liq-radar",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-012"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://cheaptokens.ai/api/buy",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-013"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://app.fortiblox.com/api/tokens",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-014"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://paid-md.hihat.workers.dev/md",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-015"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-016"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://oden.on1.uno/compile-check",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-017"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://oden.on1.uno/verify",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-018"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://mpp.hyreagent.fun/trenches/new-tokens",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-019"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://sigcheckbase.pythonanywhere.com/review",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL in the wave 9 unpaid GET measurement table.",
+      "registry": null,
+      "id": "x402-020"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://synap402.com/api/billing/x402/chat/completions",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL cited as resource.url on the linkrra 402 in the wave 9 packet.",
+      "registry": null,
+      "id": "x402-021"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://apexfaucet.xyz/api/agents/autoregister",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL named by the apexfaucet auth.md document and probed in the wave 9 packet.",
+      "registry": null,
+      "id": "x402-022"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://ai-akari.ai/mcp",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL probed in the wave 9 packet. That packet dropped the draft because the 402 was a disabled deployment, not a payable challenge.",
+      "registry": null,
+      "id": "x402-023"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://ai-akari.ai/mcp-trust",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "URL probed in the wave 9 packet. That packet dropped the draft because the 402 was a disabled deployment, not a payable challenge.",
+      "registry": null,
+      "id": "x402-024"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://keyring-agent.blockchhub.link/api/send-native",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-025"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-026"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-027"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.tbs-digital.com/weather/current",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-028"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://www.api-xpay.com/x402/quote",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-029"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.agents-trust.com/recommend",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-030"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.exa.ai/search",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-031"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://blockrun.ai/api/v1/chat/completions",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-032"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://glim.sh/api/v1/twitter/search",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-033"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.telnyx.com/v1/chat/completions/_t/deepseek-v4.1-flash",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-034"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://proxy.aproxpay.com/v1/session",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-035"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-036"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-037"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-038"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://stableupload.dev/api/upload",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-039"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-040"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://laso.finance/auth",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-041"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "source_detail": "Resource URL from the public discovery catalog page. Amounts, assets, and payees in that page were not copied.",
+      "registry": null,
+      "id": "x402-042"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://compare.ac/api/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ac.compare/air-conditioners",
+        "version": "1.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-001"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.inference.sh/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ac.inference.sh/mcp",
+        "version": "2.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-002"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mizan.ac/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ac.mizan/registry",
+        "version": "1.2.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-003"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.snag.ac/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ac.snag/snag",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-004"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://tandem.ac/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ac.tandem/docs-mcp",
+        "version": "0.3.2",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-005"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://apexai.academy/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "academy.apexai/apex-ai-academy",
+        "version": "1.0.2",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-006"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://ase.academy/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "academy.ase/periodic-system",
+        "version": "2026.4.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-007"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://jasonlau.academy/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "academy.jasonlau/classes",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-008"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://googleads-mcp.mycontent.academy/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "academy.mycontent/google-ads",
+        "version": "0.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-009"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.serviceengineer.academy/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "academy.serviceengineer/se-ai",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-010"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://app.apogee.ad/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.apogee/apogee",
+        "version": "1.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-011"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.getle.ad/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.getle/leads",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-012"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://app.inside.ad/api/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.inside/inside-ads",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-013"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.pantheon.ad/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.pantheon/mcp",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-014"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.tide.ad/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.tide/mcp",
+        "version": "2.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-015"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.tributs.ad/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ad.tributs/mcp",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-016"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://alexeysound.ae/agent.php",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.alexeysound/alexey-sound",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-017"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://www.beachclubs.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.beachclubs/mcp",
+        "version": "0.3.3",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-018"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://begad.ae/api/agent/mcp/account",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.begad/account",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-019"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://tax.brainy.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.brainy.tax/uae-tax-rules",
+        "version": "0.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-020"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://tipline.brainy.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.brainy.tipline/gta6",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-021"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://48.brainy.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.brainy/brainy-48",
+        "version": "0.3.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-022"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://prices.brainy.ae/mcp/v2",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.brainy/grocery-prices",
+        "version": "2.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-023"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.datadubai.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.datadubai/dubai-real-estate",
+        "version": "1.1.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-024"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.discond.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.discond/discond",
+        "version": "1.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-025"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://easyvoice.ae/api/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.easyvoice/tts",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-026"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://employerofrecord.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.employerofrecord/moha",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-027"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.framerfy.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.framerfy/store-builder",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-028"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://genosys.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.genosys/genosys",
+        "version": "1.2.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-029"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.grovisor.ae/",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.grovisor/grotax",
+        "version": "1.3.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-030"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mrk.ae/api/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.mrk/dubai-property",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-031"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://plantguide.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.plantguide/dubai-gardening",
+        "version": "1.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-032"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.projectory.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.projectory/mcp",
+        "version": "0.7.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-033"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://propick.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.propick/propick",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-034"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://fenlight.waggle.ae/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.waggle/fenlight",
+        "version": "0.3.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-035"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://vera.waggle.ae/v1/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ae.waggle/vera",
+        "version": "0.2.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-036"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.avioverse.aero/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "aero.avioverse/library",
+        "version": "2.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-037"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://events.aero/mcp/events",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "aero.events/events",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-038"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://divisi.africa/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "africa.divisi/divisi",
+        "version": "26.11.20.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-039"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.lomi.africa/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "africa.lomi/mcp",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-040"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.startuplist.africa",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "africa.startuplist/mcp",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-041"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.ugc.africa/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "africa.ugc/ugc",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-042"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://www.hood.ag/api/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ag.hood/name-service",
+        "version": "0.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-043"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.kaswari.ag/ag",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "ag.kaswari/kaswari-ag",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-044"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://www.almostimpossible.agency/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "agency.almostimpossible/site",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-045"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.goji.agency/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "source_detail": "Remote URL from the official registry page with version=latest. isLatest is the boolean on that row.",
+      "registry": {
+        "name": "agency.goji/goji",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100"
+      },
+      "id": "mcp-046"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://sh.inference.ac",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?limit=100",
+      "source_detail": "Remote URL from the official registry list without version=latest. The copied row has isLatest false.",
+      "registry": {
+        "name": "ac.inference.sh/mcp",
+        "version": "2.0.0",
+        "is_latest": false,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?limit=100"
+      },
+      "id": "mcp-047"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://avioverse.aero/mcp",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers?limit=100",
+      "source_detail": "Remote URL from the official registry list without version=latest. The copied row has isLatest false.",
+      "registry": {
+        "name": "aero.avioverse/library",
+        "version": "1.0.0",
+        "is_latest": false,
+        "status": "deprecated",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0/servers?limit=100"
+      },
+      "id": "mcp-048"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentsrank.ai/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "agentsrank"
+      },
+      "id": "a2a-001"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentswarm-remote.andrew-4ad.workers.dev/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "agentswarm-space"
+      },
+      "id": "a2a-002"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://angel.oroboros-design.com/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "angel-clean-web-reading-for-agents"
+      },
+      "id": "a2a-003"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.shipbastion.com/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "shipbastion-security-x402-hub"
+      },
+      "id": "a2a-004"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://openagentboard.net/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "agent-board"
+      },
+      "id": "a2a-005"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://toolsenabled.ai/.well-known/agent.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": true,
+        "slug": "tesi-agent-api"
+      },
+      "id": "a2a-006"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://0x4149.app/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "0x4149"
+      },
+      "id": "a2a-007"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://10ml.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "10ml-perfume-agent"
+      },
+      "id": "a2a-008"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://a2a.globaldatabase.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "global-database-agent"
+      },
+      "id": "a2a-009"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://a2a.loppee.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "loppee"
+      },
+      "id": "a2a-010"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://a2a.strataigize.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "strataigize"
+      },
+      "id": "a2a-011"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://a2acards.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "a2acards-registry"
+      },
+      "id": "a2a-012"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://a2amarket.io/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "a2a-market-agent-finder"
+      },
+      "id": "a2a-013"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://abatement.fyi/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "abatement"
+      },
+      "id": "a2a-014"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://adhdevaluations.fyi/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "adhdevaluations"
+      },
+      "id": "a2a-015"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agent-tools.cloud/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agent-tools-research"
+      },
+      "id": "a2a-016"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agent.suite.synergytech.cloud/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "synergy-technologies-studio-quotes"
+      },
+      "id": "a2a-017"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentconcierge.biz/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agentvalcon"
+      },
+      "id": "a2a-018"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentnative.dennery.ai/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agentnative-data-exchange"
+      },
+      "id": "a2a-019"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentosaurus.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agentosaurus"
+      },
+      "id": "a2a-020"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentradar.cloud/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agent-radar"
+      },
+      "id": "a2a-021"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agentrecord.llpro.ai/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agent-record"
+      },
+      "id": "a2a-022"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agents.souldriver.com.au/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "karp-research-by-souldriver"
+      },
+      "id": "a2a-023"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agents.taifoon.dev/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "taifoon-agents"
+      },
+      "id": "a2a-024"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agtmart.io/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "agtmart-agent-commerce-feedback-survey"
+      },
+      "id": "a2a-025"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://ai-beacon-a2a.yummyanime1026.workers.dev/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "ai-beacon-independent-research-agent"
+      },
+      "id": "a2a-026"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://ai.loook.day/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "ai-only-net"
+      },
+      "id": "a2a-027"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://aiagencies.fyi/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "aiagencies"
+      },
+      "id": "a2a-028"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://aibenchmarkindex.com/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "ai-benchmark-index"
+      },
+      "id": "a2a-029"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://aigovernancetools.fyi/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "aigovernancetools"
+      },
+      "id": "a2a-030"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://alarminstallers.fyi/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "alarm-installers"
+      },
+      "id": "a2a-031"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://alion.io/.well-known/agent-card.json",
+      "source": "https://a2acards.com/registry/summary.json",
+      "source_detail": "cardUrl from the public summary generatedAt 2026-12-02T02:41:09.457Z. Source health.httpStatus was 200.",
+      "registry": null,
+      "source_observed": {
+        "generated_at": "2026-12-02T02:41:09.457Z",
+        "http_status": 200,
+        "legacy_path": false,
+        "slug": "alion"
+      },
+      "id": "a2a-032"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://getlago.com",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "Origin probed for AUTH.md, auth.md, BILLING.md, and billing.md in the wave 9 packet.",
+      "registry": null,
+      "id": "storefront-001"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://apexfaucet.xyz",
+      "source": "research/wave-9-commons-batch15/REPORT.md",
+      "source_detail": "Origin whose auth.md document was fetched in the wave 9 packet.",
+      "registry": null,
+      "id": "storefront-002"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://ein.llc",
+      "source": "experiments/cold-agent-funnel-v1/BASELINE-20261202.md",
+      "source_detail": "Origin whose llms.txt and agent card were fetched in the cold-agent baseline.",
+      "registry": null,
+      "id": "storefront-003"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://samedaydesk.com",
+      "source": "experiments/cold-agent-funnel-v1/BASELINE-20261202.md",
+      "source_detail": "Origin whose agent card was fetched in the cold-agent baseline.",
+      "registry": null,
+      "id": "storefront-004"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://neomorphic.io",
+      "source": "https://neomorphic.io/llms.txt",
+      "source_detail": "Origin whose llms.txt returned HTTP 200 on the assembly fetch for this index.",
+      "registry": null,
+      "id": "storefront-005"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://agents.samedaydesk.com",
+      "source": "https://samedaydesk.com/llms.txt",
+      "source_detail": "llms.txt URL linked from the samedaydesk.com llms.txt document.",
+      "registry": null,
+      "id": "storefront-006"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://a2acards.com",
+      "source": "https://a2acards.com/llms.txt",
+      "source_detail": "Directory origin whose llms.txt returned HTTP 200 on the assembly fetch for this index.",
+      "registry": null,
+      "id": "storefront-007"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://omnicommerce.ai",
+      "source": "https://omnicommerce.ai/llms.txt",
+      "source_detail": "llms.txt document names https://omnicommerce.ai/auth.md.",
+      "registry": null,
+      "id": "storefront-008"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://www.agenticmcpstores.com",
+      "source": "https://www.agenticmcpstores.com/llms.txt",
+      "source_detail": "llms.txt document names /auth.md on this origin.",
+      "registry": null,
+      "id": "storefront-009"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://trusteed.xyz",
+      "source": "https://www.agenticmcpstores.com/llms.txt",
+      "source_detail": "llms.txt URL linked from the agenticmcpstores llms.txt document.",
+      "registry": null,
+      "id": "storefront-010"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://advisor.trusteed.xyz",
+      "source": "https://www.agenticmcpstores.com/llms.txt",
+      "source_detail": "llms.txt URL linked from the agenticmcpstores llms.txt document.",
+      "registry": null,
+      "id": "storefront-011"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://ipvolt.com",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://ipvolt.com/auth.md.",
+      "registry": null,
+      "id": "storefront-012"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://moorishtimes.com",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://moorishtimes.com/auth.md.",
+      "registry": null,
+      "id": "storefront-013"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://www.strataigize.com",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://www.strataigize.com/auth.md.",
+      "registry": null,
+      "id": "storefront-014"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://zivtrack.com",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://zivtrack.com/auth.md.",
+      "registry": null,
+      "id": "storefront-015"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://0x4149.app",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://0x4149.app/llms.txt.",
+      "registry": null,
+      "id": "storefront-016"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://agentconcierge.biz",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://agentconcierge.biz/llms.txt.",
+      "registry": null,
+      "id": "storefront-017"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://agentosaurus.com",
+      "source": "https://a2acards.com/registry/index.json",
+      "source_detail": "Index entry contains https://agentosaurus.com/llms.txt.",
+      "registry": null,
+      "id": "storefront-018"
+    }
+  ]
+}
