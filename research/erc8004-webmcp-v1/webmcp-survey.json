@@ -1,0 +1,1771 @@
+{
+  "schema": "erc8004-webmcp-v1/survey/1",
+  "generated_at": "2026-12-03T07:12:49Z",
+  "contact": "contact@neomorphic.io",
+  "base_commit": "0c310e8d859ba4e35f5c376c1c8a602bedd95b0e",
+  "method": {
+    "verb": "GET",
+    "user_agent": "webmcp-lint/0.1.0 (unpaid read-only; contact@neomorphic.io)",
+    "qa_header": "X-Pilot-QA: 1",
+    "js_executed": false,
+    "max_scripts": 6,
+    "script_cap_note": "Same-origin script URLs are preferred. Analytics hosts are skipped. The scan is textual.",
+    "redirects": "The page scanner follows up to 5 HTTPS or loopback redirects and records hops. API probes in the ERC packet did not follow redirects.",
+    "acceptance": "HTTP 200 HTML of at least 200 bytes, and a second GET of the final URL whose first 8000 bytes are not a challenge title or a for-sale title.",
+    "selection": "websiteUrl values from the registry response, in order, skipping duplicate URLs. A declared fallback list was not used because the first 30 were accepted.",
+    "not_counted": "Markup mentions of the API do not move a page out of absent. A page is document.modelContext only when an executable script body contains that call."
+  },
+  "registry_source": {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100",
+    "status": 200,
+    "bytes": 74872,
+    "sha256": "f1aad41d913fd1393c135e6fbd01d33754503c0d30aa0698b054ba98cab37f0b",
+    "website_candidates": 87
+  },
+  "accepted_count": 30,
+  "rejected_count": 0,
+  "classification_counts": {
+    "document.modelContext": 0,
+    "navigator.modelContext": 0,
+    "absent": 30
+  },
+  "legacy_also_count": 0,
+  "agentic_autodetect_count": 17,
+  "missing_declaration_count": 17,
+  "script_requests": 90,
+  "script_http_200": 90,
+  "script_cap_reached": 11,
+  "redirect_count": 3,
+  "calibration_not_in_the_30": {
+    "chrome_guide_saved_get": {
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools",
+      "status": 200,
+      "bytes": 294275,
+      "sha256": "f4290bc6e9c766d23e80eb9033e794e7d3ec0de495783b18783e06f8dafcade2",
+      "contiguous_document_modelContext": 13,
+      "contiguous_navigator_modelContext": 1
+    },
+    "chrome_guide_later_lint": {
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools",
+      "status": 200,
+      "bytes": 294279,
+      "sha256": "1ebde8ad2ff1abf78babc4d47cd0cec3905ec00458893f809ef70a0f9c7d8bdf",
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "markup_document_mentions": 13,
+      "markup_legacy_mentions": 1,
+      "scripts": 0,
+      "classification": "absent"
+    },
+    "older_chrome_imperative_saved_get": {
+      "url": "https://developer.chrome.com/docs/ai/webmcp/imperative-api",
+      "status": 200,
+      "bytes": 202938,
+      "sha256": "0661e1c72e39d56ffa9d4a3e061d37cffef2e41bae17d2ad2c00fa797222dad3",
+      "contiguous_document_modelContext": 4,
+      "contiguous_navigator_modelContext": 0
+    },
+    "spec_html": {
+      "url": "https://webmachinelearning.github.io/webmcp/",
+      "status": 200,
+      "bytes": 600190,
+      "sha256": "5552b0f40c4ea4e353639eda71516510661858a3bfc09429f39278f7d54b77c9",
+      "contiguous_document_modelContext": 0,
+      "contiguous_navigator_modelContext": 0,
+      "registerTool": 31,
+      "phrase_not_a_w3c_standard": true,
+      "phrase_draft_community_group_report": true,
+      "phrase_date": true
+    },
+    "index_bs": {
+      "url": "https://raw.githubusercontent.com/webmachinelearning/webmcp/main/index.bs",
+      "status": 200,
+      "bytes": 110959,
+      "sha256": "08d7a09ce2e4b04a9cb8243fdcaf21bcd50c7d8da0575e7394642de67661a1e3",
+      "status_line": "Status: CG-DRAFT",
+      "exact_document_modelContext": 17,
+      "exact_navigator_modelContext": 0
+    }
+  },
+  "sites": [
+    {
+      "server": "ac.compare/air-conditioners",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://compare.ac/ai-assistants",
+      "final_url": "https://compare.ac/ai-assistants",
+      "status": 200,
+      "bytes": 85564,
+      "sha256": "3b88cbd391d730bb2e15f831c2b0962bf9795ed628ff13839e1f8d14497f9b79",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://compare.ac/ai-assistants"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://compare.ac/_next/static/chunks/1356-3d3a6e783a6eab9c.js",
+          "status": 200,
+          "bytes": 14419,
+          "sha256": "c0ac8334505a0c248fcbcb52219fb7e4431c5857d4f2ed5f677066ff40934721",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://compare.ac/_next/static/chunks/176-2c5dbc54cfd1adfc.js",
+          "status": 200,
+          "bytes": 8078,
+          "sha256": "70af9a7744ac833f0eb0b42945240810b2f7f1349891e996e1fa8b4884bc340e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://compare.ac/_next/static/chunks/1937-28ee40f32bb16296.js",
+          "status": 200,
+          "bytes": 187583,
+          "sha256": "2ac63ced6ee570e98c2d8a3690f48175655ac453037ddcf630fcb886961220c4",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://compare.ac/_next/static/chunks/3491-54596a7217353877.js",
+          "status": 200,
+          "bytes": 3518,
+          "sha256": "74ea4ed70abc444e8b31166ca90ad4c126f15640cef10cea9890258a86383997",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://compare.ac/_next/static/chunks/3636-9f0b781fa4a87c77.js",
+          "status": 200,
+          "bytes": 174644,
+          "sha256": "d021c2adc131c671ef9a69b5090fdac140704fb88cc1e4d141195f04c5537f46",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://compare.ac/_next/static/chunks/4104-8b0cd39a229025db.js",
+          "status": 200,
+          "bytes": 59473,
+          "sha256": "9132df9d3b58190d031c05f907187523177512b21211ec48908888ef480a08f1",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ac.mizan/registry",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://mizan.ac/capabilities",
+      "final_url": "https://mizan.ac/capabilities",
+      "status": 200,
+      "bytes": 59338,
+      "sha256": "c33f1585fea3db3104be7c556511aea4941fb95f1c712a9f2233a74d650d62e0",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://mizan.ac/capabilities"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": []
+    },
+    {
+      "server": "ac.tandem/docs-mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://tandem.ac/docs-mcp",
+      "final_url": "https://tandem.ac/docs-mcp",
+      "status": 200,
+      "bytes": 81111,
+      "sha256": "f8ba861356d96b4b5efd27c9c7fd4568fdfcf542397c76b7d4b00f34d8fba24f",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://tandem.ac/docs-mcp"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://tandem.ac/_next/static/chunks/038927fcd8926478.js",
+          "status": 200,
+          "bytes": 118380,
+          "sha256": "4c9a491e7fb6fc7b825a393cf2df1d13c3aaef2413a8edf0ab0cbc2c8606df76",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tandem.ac/_next/static/chunks/13c2e3982f9dadb5.js",
+          "status": 200,
+          "bytes": 16270,
+          "sha256": "2f0cb0a91a6bd9a17e6ca23e204791abb1481f8386b525e9fb9c71eb82b391f3",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tandem.ac/_next/static/chunks/2fbdce6093e3b506.js",
+          "status": 200,
+          "bytes": 22310,
+          "sha256": "50795a4e896e4d7e636a3ccbac86b4ce21f032a43235c30a81bf348c48446359",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tandem.ac/_next/static/chunks/7ef0fccb0e0ff2d9.js",
+          "status": 200,
+          "bytes": 126483,
+          "sha256": "d6082936219a3a41ebab528432a10457651f9296aba6a2a3844a77b67a6975bb",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tandem.ac/_next/static/chunks/82abf2d65f5428ae.js",
+          "status": 200,
+          "bytes": 33299,
+          "sha256": "bbc0826384faf59b3d35a439a95f7787cd19280ee35469c84cd0b213bc306f11",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tandem.ac/_next/static/chunks/90cc38a4e3a0480f.js",
+          "status": 200,
+          "bytes": 23660,
+          "sha256": "d17c58bf7b1096fd0acbddc6e6b2870b3e6a38c9d79205d8f1b48b660ca9a2df",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "academy.apexai/apex-ai-academy",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://apexai.academy/developers/",
+      "final_url": "https://apexai.academy/developers/",
+      "status": 200,
+      "bytes": 49071,
+      "sha256": "64a51c77d77236912a8b4a2749a2354d7be63dc80962fd4b569f1d84340d4210",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://apexai.academy/developers/"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://apexai.academy/assets/developers.js?v=20261021-e9a9fb5b0e85d861",
+          "status": 200,
+          "bytes": 2490,
+          "sha256": "be3ab6ba67f37b33a3fe7a2acdc26a6b35ba510131bf3897f8db8f22976f7720",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://apexai.academy/assets/ga.js?v=20261021-e9a9fb5b0e85d861",
+          "status": 200,
+          "bytes": 6981,
+          "sha256": "d0340d00b4b66c87d2bc32c522ccbfdea52f53b4113b3e05d5be15cac54ae2cb",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://apexai.academy/assets/nav.js?v=20261021-e9a9fb5b0e85d861",
+          "status": 200,
+          "bytes": 21113,
+          "sha256": "c73b9777a2d69a3837cc25d3d6d442e85535fdd2b2d95f0d2b1f26c240aab5af",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://apexai.academy/assets/prose.js?v=20261021-e9a9fb5b0e85d861",
+          "status": 200,
+          "bytes": 2757,
+          "sha256": "6d9779e7f0f5f20ee0ada552b955216b81c9e1a30bb5bca26cfc86b6aef7c33d",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://apexai.academy/assets/socials.js?v=20261021-e9a9fb5b0e85d861",
+          "status": 200,
+          "bytes": 4391,
+          "sha256": "5c64cf3b35168722e1759ce27470fdeac863dc57bd68f6e2f4230216418047d3",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "academy.ase/periodic-system",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://ase.academy/agentic-engineering/periodic-system/",
+      "final_url": "https://ase.academy/agentic-engineering/periodic-system/",
+      "status": 200,
+      "bytes": 156547,
+      "sha256": "bd6a4060c1f2ea4ec016730484d2c78286839256aa27b10563686ced4eae0222",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://ase.academy/agentic-engineering/periodic-system/"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://plausible.io/js/pa-49gb3zuFeUPLtPU0Nc6NA.js",
+          "status": 200,
+          "bytes": 6024,
+          "sha256": "c051f32567a24dd872b91a6cb358407f7479d62c8a69291daebc5a6cb37c91e1",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "academy.jasonlau/classes",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://jasonlau.academy/ai-assistants/",
+      "final_url": "https://jasonlau.academy/ai-assistants/",
+      "status": 200,
+      "bytes": 11582,
+      "sha256": "9225b74192c32fe7c6f14f8504b4c0110cdf469c08b0933919bcc69b292f34f9",
+      "truncated": false,
+      "content_type": "text/html",
+      "hops": [
+        "https://jasonlau.academy/ai-assistants/"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://jasonlau.academy/assets/nav.js",
+          "status": 200,
+          "bytes": 1561,
+          "sha256": "3fde4bfdd6d9af1aa9e37f5170345c7308e5f84f9f58378024cb5d9f810159fe",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://jasonlau.academy/assets/theme.js",
+          "status": 200,
+          "bytes": 1813,
+          "sha256": "56b1f491a5eba516c235455ad9955e81f8175936317a93c9f11aeaec091297bb",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+          "status": 200,
+          "bytes": 31853,
+          "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "academy.mycontent/google-ads",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://googleads-mcp.mycontent.academy/review",
+      "final_url": "https://googleads-mcp.mycontent.academy/review",
+      "status": 200,
+      "bytes": 12030,
+      "sha256": "b65d2685296cc716c17250679021befcc075fa6c86fc19ea5bdd7a89f51e9971",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://googleads-mcp.mycontent.academy/review"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+          "status": 200,
+          "bytes": 31853,
+          "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "academy.serviceengineer/se-ai",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://serviceengineer.academy/ai/connect/",
+      "final_url": "https://serviceengineer.academy/ai/connect/",
+      "status": 200,
+      "bytes": 212317,
+      "sha256": "b3586124dbe6b3983012c0c7e7655b593e0e34c82b9ccf335750a50903a995ac",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://serviceengineer.academy/ai/connect/"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": []
+    },
+    {
+      "server": "ad.apogee/apogee",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://www.apogee.ad/developers/mcp/",
+      "final_url": "https://www.apogee.ad/developers/mcp/",
+      "status": 200,
+      "bytes": 336429,
+      "sha256": "bd65d9d697f06163ddf3f306c6893eb5afab28e1be7530c65dedf45e04bff2ec",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://www.apogee.ad/developers/mcp/"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": []
+    },
+    {
+      "server": "ad.getle/leads",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://getle.ad/mcp",
+      "final_url": "https://getle.ad/mcp",
+      "status": 200,
+      "bytes": 484256,
+      "sha256": "a6f17afe4befe61a531a471b192cf15178fcbd4d0746b81acb9cc3c2ea399d8e",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://getle.ad/mcp"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://getle.ad/_next/static/chunks/1424-00c636245a79e565.js",
+          "status": 200,
+          "bytes": 34105,
+          "sha256": "41084fc9382e5f094ee56760693d18c2251d6da4aa422db7974bc49a6e3a566d",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://getle.ad/_next/static/chunks/1462-7dd4800fef1678f3.js",
+          "status": 200,
+          "bytes": 21947,
+          "sha256": "adf6f362bb6ff107fc1870734d1d31927deb7285cf7d55bd465a50ee97e36ba3",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://getle.ad/_next/static/chunks/2387-eade20b254042439.js",
+          "status": 200,
+          "bytes": 121025,
+          "sha256": "2ba35f9edf33dc30b437361f55ea8e9ccf7b2a4dec727c0d8e418c7d7055c042",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://getle.ad/_next/static/chunks/3457-e693fe3ff4d2e9a3.js",
+          "status": 200,
+          "bytes": 29130,
+          "sha256": "467fb149947ebfdd101ec4cf6c1a9a0af321c9e208f39447c83210a746db680c",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://getle.ad/_next/static/chunks/359-dcdce8f20b083a40.js",
+          "status": 200,
+          "bytes": 189621,
+          "sha256": "d6ac3b7a61f3f0171a7f1aa26831f0fd801b05df9400f9ef82d882dc252f3f7a",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://getle.ad/_next/static/chunks/4991-d793578747b10994.js",
+          "status": 200,
+          "bytes": 22524,
+          "sha256": "7b0037612cc2ec6362494eff9a1ae4c73cfee828fd460d98459b89b0b2b3d43b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ad.inside/inside-ads",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://inside.ad",
+      "final_url": "https://inside.ad/en",
+      "status": 200,
+      "bytes": 330525,
+      "sha256": "927b54bf318c75683c0a3015c1ad95b9a97b6d5b514b88c8ffc468b52e1d0d97",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://inside.ad",
+        "https://inside.ad/en"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://inside.ad/_next/static/chunks/255-864ef5436c005440.js",
+          "status": 200,
+          "bytes": 173749,
+          "sha256": "48179802235490fb9223aa3485e8beeae590de25e2e4359c8c6f97cc0a22d578",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://inside.ad/_next/static/chunks/26-2738e9d50db32fad.js",
+          "status": 200,
+          "bytes": 71889,
+          "sha256": "1ffb2af8fbee7c2a76695840392928af2a9503024295e2d0bce5fe279ed45fbb",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://inside.ad/_next/static/chunks/274-9f812ab849306664.js",
+          "status": 200,
+          "bytes": 9231,
+          "sha256": "e92e380d79276a44c00ccff83d2683af311d455e128390f342434a4ecb5559ae",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://inside.ad/_next/static/chunks/402-2b934fe3e86bf632.js",
+          "status": 200,
+          "bytes": 92910,
+          "sha256": "505fffa3baccd7565806400b50447ce8078787c7c257bd1e04216405d304538b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://inside.ad/_next/static/chunks/4bd1b696-21f374d1156f834a.js",
+          "status": 200,
+          "bytes": 173019,
+          "sha256": "8f17e846e16070e07820ac8c0a9f74cd7027b5ae688ee928e2fbf822582e0260",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://inside.ad/_next/static/chunks/567-a0dbdddb46286301.js",
+          "status": 200,
+          "bytes": 41125,
+          "sha256": "be145064c1b388cc630a6fd472f2aee3a3ccebcdb90c06e15e15fdecbb03bab0",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ad.pantheon/mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://pantheon.ad",
+      "final_url": "https://pantheon.ad/en",
+      "status": 200,
+      "bytes": 121497,
+      "sha256": "054b496f10e7faa2dcca5046d11e576d781884fa1dcd418bd73c7522b7f3fe57",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://pantheon.ad",
+        "https://pantheon.ad/en"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://pantheon.ad/assets/index-ChOcJPlz.js",
+          "status": 200,
+          "bytes": 296452,
+          "sha256": "4c2c8b4ace935cc13af91e6f826c0801f7ba7a8685759c962b48a3640c5e75e8",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+          "status": 200,
+          "bytes": 31853,
+          "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ad.tide/mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://tide.ad/docs/mcp",
+      "final_url": "https://tide.ad/docs/mcp",
+      "status": 200,
+      "bytes": 251943,
+      "sha256": "62cae63faf9736eb17d9770da265a4faa75a7d16573feaa0b81067116377e1b8",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://tide.ad/docs/mcp"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://tide.ad/_next/static/chunks/03xdu336hct1s.js",
+          "status": 200,
+          "bytes": 2096,
+          "sha256": "2cebcf0207b3c9a1e3858f4fd1e1e32f8bee5644a3ab6805d30c86645389a4ce",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tide.ad/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "status": 200,
+          "bytes": 112594,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tide.ad/_next/static/chunks/0r1d6t1e7qbwx.js",
+          "status": 200,
+          "bytes": 1200,
+          "sha256": "a4f3978952b237d00df2c4257eea226306cb2188bba91b6ead4ae8de4758f305",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tide.ad/_next/static/chunks/1-l_kwbm_y5-9.js",
+          "status": 200,
+          "bytes": 17861,
+          "sha256": "5f876c262a625853d4539ab6df24f643b1f9e79254b2d113b9f177e2b3bf4cbf",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tide.ad/_next/static/chunks/1r-uz665b92tj.js",
+          "status": 200,
+          "bytes": 8758,
+          "sha256": "d8dfb78c104ed8613b7e20b979c8be65e90f99ce69e428fa970b23aa9964dcd6",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tide.ad/_next/static/chunks/1ua2kfq9s-me6.js",
+          "status": 200,
+          "bytes": 13994,
+          "sha256": "890002b4e7ccf6ef3ddebcb8a0eab7953d11231160dbd71c67c8bf43ee237442",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ad.tributs/mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://tributs.ad/en/ai",
+      "final_url": "https://tributs.ad/en/ai",
+      "status": 200,
+      "bytes": 39718,
+      "sha256": "2f8e0c6c28922fc814847fb4cb3c27f539549a55d611eb2620c1565f6fe6dcac",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://tributs.ad/en/ai"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": []
+    },
+    {
+      "server": "ae.alexeysound/alexey-sound",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://alexeysound.ae",
+      "final_url": "https://alexeysound.ae",
+      "status": 200,
+      "bytes": 170349,
+      "sha256": "f5cf36371c7b1c03e6d8b3bfa3014578eb601c608d53ab099a9d29d6bb0c9694",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://alexeysound.ae"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://alexeysound.ae/assets/js/main.js?v=bf5fbf9e81",
+          "status": 200,
+          "bytes": 17789,
+          "sha256": "4c3e381d7dcaf451b11138a7676c5795212e560622af7f9b939835121ec8dd4f",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.beachclubs/mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://www.beachclubs.ae/mcp-server",
+      "final_url": "https://www.beachclubs.ae/mcp-server",
+      "status": 200,
+      "bytes": 39188,
+      "sha256": "8525bb533e7be97ef2b228624ee6e1faea3c2eb85b7d94ce70dfa0205c28109e",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://www.beachclubs.ae/mcp-server"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://www.beachclubs.ae/__l5e/events.1851fa895e86309c.js",
+          "status": 200,
+          "bytes": 29818,
+          "sha256": "757d1388e384bb91344365ab1ce52cc3b89aac2d0ee77df408fd95f4aa482982",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.beachclubs.ae/assets/index-C5yEmJu_.js",
+          "status": 200,
+          "bytes": 400000,
+          "sha256": "409299addd25e495b8f338afb8ebf6dd2bcd870341588654948910628387a09d",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.beachclubs.ae/bc-tracking.js",
+          "status": 200,
+          "bytes": 9959,
+          "sha256": "546baab16591c79025be6a35eb8d0d4e279ce292d6850a84e55c94e1a5ca2efe",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.begad/account",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://begad.ae/agents/authentication",
+      "final_url": "https://begad.ae/agents/authentication",
+      "status": 200,
+      "bytes": 11167,
+      "sha256": "c00312a22d3eccbbf83a34033f9833a4a565989a1b427edbd9dae34756b165a3",
+      "truncated": false,
+      "content_type": "text/html; charset=UTF-8",
+      "hops": [
+        "https://begad.ae/agents/authentication"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": []
+    },
+    {
+      "server": "ae.begad/shop",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://begad.ae/agents",
+      "final_url": "https://begad.ae/agents",
+      "status": 200,
+      "bytes": 11538,
+      "sha256": "5c1f1dfccbb6fafc81398f317954113489a54bd0084d7ef514dd4c6881053395",
+      "truncated": false,
+      "content_type": "text/html; charset=UTF-8",
+      "hops": [
+        "https://begad.ae/agents"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": []
+    },
+    {
+      "server": "ae.brainy.tax/uae-tax-rules",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://tax.brainy.ae",
+      "final_url": "https://tax.brainy.ae",
+      "status": 200,
+      "bytes": 38821,
+      "sha256": "b4ce2bd61f25b6b4efcf19b30d914b8b80810ed35f181e9db4b45ef9b95ebeeb",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://tax.brainy.ae"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://tax.brainy.ae/assets/app.mjs",
+          "status": 200,
+          "bytes": 20346,
+          "sha256": "9cf79154dd84628dd47f7a81a89d12cbd47670348c75defa3ad1604117a0227d",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://tax.brainy.ae/assets/page-view.mjs",
+          "status": 200,
+          "bytes": 571,
+          "sha256": "cac8436df019fb642386bbcf00e4f4a9c675a243cbab3cb497f34633de33d1b5",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.brainy.tipline/gta6",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://tipline.brainy.ae/developers/",
+      "final_url": "https://tipline.brainy.ae/developers/",
+      "status": 200,
+      "bytes": 44452,
+      "sha256": "b6739fd48397d1d0638132f7357a701fab640bae133acb3ca0b24fcfeda76878",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://tipline.brainy.ae/developers/"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": []
+    },
+    {
+      "server": "ae.brainy/grocery-prices",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://prices.brainy.ae/developers.html",
+      "final_url": "https://prices.brainy.ae/developers.html",
+      "status": 200,
+      "bytes": 58803,
+      "sha256": "232638a54f36de808e0abb02a7f5b0d593145ffe60b4da09e3a4d1f700648b40",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://prices.brainy.ae/developers.html"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://prices.brainy.ae/pw-view.pw-08e5f9ae19b16c28.mjs",
+          "status": 200,
+          "bytes": 357,
+          "sha256": "e8835371f7e9de283397e7e4b25e536d3c3fb441e36627ca597c9406a5620d49",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://prices.brainy.ae/table-sort.pw-b3e8e4ea4f249198.mjs",
+          "status": 200,
+          "bytes": 7069,
+          "sha256": "4376bcfa9ed8c9c017582a18b9afe478882098964fd696440cb691f434ab9dea",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.datadubai/dubai-real-estate",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://datadubai.ae/mcp/",
+      "final_url": "https://datadubai.ae/mcp/",
+      "status": 200,
+      "bytes": 15644,
+      "sha256": "a560ba7dd2f2642a3a3f7223a97935e5da415d140d42e5bb54f5ab80e34a40f5",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://datadubai.ae/mcp/"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://datadubai.ae/site.js?v=a779f9864b",
+          "status": 200,
+          "bytes": 25945,
+          "sha256": "cf78028bd18423d9209a5f99f2b122565eba3567b173da8cde4388535093fa67",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://analytics.ahrefs.com/analytics.js",
+          "status": 200,
+          "bytes": 7274,
+          "sha256": "3e1c5806bc995ef3d23a83f861a93720ec3aca580c25b672d9e5b55f9d1eb15b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.discond/discond",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://www.discond.ae/en-us/developers",
+      "final_url": "https://www.discond.ae/en-us/developers",
+      "status": 200,
+      "bytes": 106349,
+      "sha256": "4f0427327d3a0efd9975f0bb7a9a9fd3c12ddc0e02cb1de6401c6f1b9e48f08e",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://www.discond.ae/en-us/developers"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/2749-f5537e7f226823f5.js",
+          "status": 200,
+          "bytes": 124363,
+          "sha256": "db44834a868bf0a529d9ead29e73bd82145a86077e6fe95ce90b31044886501a",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/2814-44a7551f257c0114.js",
+          "status": 200,
+          "bytes": 34909,
+          "sha256": "ab8511c157bd75529fe476c74c71fd56c0f47659b5c732f2d5221a7f9dc2d620",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/3422-2bda6839bc5559ac.js",
+          "status": 200,
+          "bytes": 13308,
+          "sha256": "aa9e1f6173ef1c7b059fe8b571cb9da40c4febf563784debf91d9582b0cabf0b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/3860-48e8dc51b3c1761e.js",
+          "status": 200,
+          "bytes": 67222,
+          "sha256": "91f7f83ff9f0af33069744fd936fa4e1eac7ff766bc0cf11ab4eaaaa8b3f3f33",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/4269-58be03217d975464.js",
+          "status": 200,
+          "bytes": 15026,
+          "sha256": "f1dc7d57e78b7b9034d9d50434114b62f2778ff3cced9f445cfbe13c4465b18c",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://www.discond.ae/_next/static/chunks/5411-c6b19e4d957baf8e.js",
+          "status": 200,
+          "bytes": 26060,
+          "sha256": "8ce212218cbe81e9389d4cdc86aac90c7c9cc4d71ebbe2ebb102d73894b1d0f0",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.easyvoice/tts",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://easyvoice.ae/tts-mcp-server",
+      "final_url": "https://easyvoice.ae/tts-mcp-server",
+      "status": 200,
+      "bytes": 159423,
+      "sha256": "6c7ba4bc9ef65cda6d85bb8b02ccc341075d04da828b8296990055efdff18f27",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://easyvoice.ae/tts-mcp-server"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/03e033fbe7651128.js",
+          "status": 200,
+          "bytes": 224739,
+          "sha256": "5cdc83de50b1516b1a43767043ec54f3aea2c134ff2d295b78b06c7e92d31b74",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/07c956c526365060.js",
+          "status": 200,
+          "bytes": 56559,
+          "sha256": "3bd5d3aedbb0ba26fc60fcde3e410cb5d7e1dcf163516f65847801b9d13cd633",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/09289c1411b5d385.js",
+          "status": 200,
+          "bytes": 323,
+          "sha256": "c535a28f9e34443c3c3849dfa63e3bdba43d8ffbd9f31b06b28662f59f7eddc0",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/231408166bfc508a.js",
+          "status": 200,
+          "bytes": 136870,
+          "sha256": "de854667ac6f07bc51c36a0f1b74dce3d4276dfc05794656b26399fa6358aa45",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/40dec94310edc298.js",
+          "status": 200,
+          "bytes": 66610,
+          "sha256": "9d99cf5ca86dcb81234f9eddff1b19b3e1e4469efe18911daffc8bfe08b99300",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://easyvoice.ae/_next/static/chunks/4165b076a3960035.js",
+          "status": 200,
+          "bytes": 49865,
+          "sha256": "6c62ed5562b76553c1f69b54807b9003437de316ae612f0aa3cb8ecb5c9fbf64",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.framerfy/store-builder",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://docs.framerfy.ae/ai-builder",
+      "final_url": "https://docs.framerfy.ae/ai-builder/overview",
+      "status": 200,
+      "bytes": 111247,
+      "sha256": "4fb7dbe44cc4a6c1a5d7b1d66e4cd5708312b6a4d73db48ce930ac49f788fd91",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://docs.framerfy.ae/ai-builder",
+        "https://docs.framerfy.ae/ai-builder/overview"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": []
+    },
+    {
+      "server": "ae.genosys/genosys",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://genosys.ae/ai",
+      "final_url": "https://genosys.ae/ai",
+      "status": 200,
+      "bytes": 279942,
+      "sha256": "f22ad10fb00e3d7b5c71eac77e6060720efaa07144224c6af83faa291856181b",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://genosys.ae/ai"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://genosys.ae/_next/static/chunks/01hcpq1sqct33.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 47650,
+          "sha256": "40008292c8024458351a6b641fb78dfc5561bfe36ed7631f565e41e251b529f7",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://genosys.ae/_next/static/chunks/0cz1d0mv5g_q7.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 112594,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://genosys.ae/_next/static/chunks/0j0375dw_klku.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 141147,
+          "sha256": "dd609df23c03da6911831177be74b5f055d96d8ace7175dd68e0e816c15aa754",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://genosys.ae/_next/static/chunks/0q_mi501gpw49.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 138179,
+          "sha256": "0a5c11a38b19e9fc8502c6584860be8785ddd84c829497d9ca0287bce8af161b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://genosys.ae/_next/static/chunks/0uas0bkdicjb0.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 44355,
+          "sha256": "7cda6bf1c0792ffc91c71dc2e5bab7db04259d92e64a5b27c24d42d08eddca2d",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://genosys.ae/_next/static/chunks/1325lu901g174.js?dpl=dpl_GHrBZcxGTXAoDT8C9i1UotXgcwQh",
+          "status": 200,
+          "bytes": 2720,
+          "sha256": "6a9e51f5bd8d25741a0f4adc639332b1647a3ec9fd5755a8e1c6e45cd19ba261",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.grovisor/grotax",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://grovisor.ae/tools",
+      "final_url": "https://grovisor.ae/tools",
+      "status": 200,
+      "bytes": 34754,
+      "sha256": "ca2f180975d5b8853786409aa81381a591689d402cdb926f4ab07d63d9b4cae2",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://grovisor.ae/tools"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://grovisor.ae/assets/js/ct-engine.js?v=3.4.0",
+          "status": 200,
+          "bytes": 32504,
+          "sha256": "6b378605640ffc00efdf02c69b1aba2f759658dd969553e3de383e4d097e11b4",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://grovisor.ae/assets/js/gro.js?v=3.9.0",
+          "status": 200,
+          "bytes": 9028,
+          "sha256": "a3453030801b455bbde6e3e35ee8223d492ad3996d04e7400702af8f873961f9",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://grovisor.ae/assets/js/grovisor.min.js",
+          "status": 200,
+          "bytes": 2219,
+          "sha256": "8a05a91da72a50d3ab5e2e463434313f142daeb7ff8509196ea9cb68e4ef5f0e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://grovisor.ae/assets/js/tb-import.js?v=3.7.1",
+          "status": 200,
+          "bytes": 40198,
+          "sha256": "adcfbafa491758547c7b2cf3231dc7efb02bd3a78c28eb87e4b5d10afe8ab001",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://grovisor.ae/assets/js/tools.js?v=3.10.0",
+          "status": 200,
+          "bytes": 31772,
+          "sha256": "deabe9b5f809466681d94cd1269063598dc6c2f90b907a55b3bf1aaa8d148738",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://grovisor.ae/assets/js/vat-engine.js?v=3.9.0",
+          "status": 200,
+          "bytes": 11401,
+          "sha256": "1f79106b27882bcdef4ffb8cb8ff7267e6b607bd0bd2c56c5087a52db3e4c477",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.mrk/dubai-property",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://mrk.ae",
+      "final_url": "https://mrk.ae",
+      "status": 200,
+      "bytes": 135759,
+      "sha256": "3cd97eb0930ec0296ddffb0fadf1381a04f1add7ca2b22514066b01e11644bcc",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://mrk.ae"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://mrk.ae/_next/static/chunks/0.0.816xrcoa-.js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 15419,
+          "sha256": "629ae6ca6bae6b892a77e4f19b278af45251275bdb98212f2ccdcc55e3206f42",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://mrk.ae/_next/static/chunks/01_a1ce_zh1o6.js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 44492,
+          "sha256": "3ef608b460538fe0f47e1217dc872de7bd1fb1d741bd0f23da892adcc9e30443",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://mrk.ae/_next/static/chunks/03~yq9q893hmn.js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 112594,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://mrk.ae/_next/static/chunks/05jssc14sfra..js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 46253,
+          "sha256": "31ee6bb160db4b196db4a6d0ed27828399af616ecb8e20f6f5ad6b91b4174e49",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://mrk.ae/_next/static/chunks/0m97bbjp.vgzu.js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 6558,
+          "sha256": "bcf5020ac0266a80668e75fe1d7c08d3c4bf8c9ca4441496334d15653ccfa126",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://mrk.ae/_next/static/chunks/0nizk2j2s9up9.js?dpl=dpl_H8b93xNN2krU52GR2GbrSETh1PVZ",
+          "status": 200,
+          "bytes": 114681,
+          "sha256": "ab1bcad17abf83700313c9a7e859c26f1de26bf43d22d69c0b37cf12e03b1fe3",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.plantguide/dubai-gardening",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://plantguide.ae/agents",
+      "final_url": "https://plantguide.ae/agents",
+      "status": 200,
+      "bytes": 292556,
+      "sha256": "c701068444347a177057843fd2426d5778c73ec176f3dfd94cccefc0797c31bb",
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8",
+      "hops": [
+        "https://plantguide.ae/agents"
+      ],
+      "agentic_autodetect": true,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [
+        "webmcp.missing_declaration"
+      ],
+      "scripts": [
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/00amc_jz_6vp0.js",
+          "status": 200,
+          "bytes": 22972,
+          "sha256": "654bf2d7dbe20bb573404461229c750ee1220e376a25b1091f9eaa6bcb31fe6b",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/0cz1d0mv5g_q7.js",
+          "status": 200,
+          "bytes": 112594,
+          "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/0ji7491thvuc8.js",
+          "status": 200,
+          "bytes": 249,
+          "sha256": "bf60c2421cd1b53bb50b568b08c49af1ae6a0fe51fa3c438e6e78689929a6f70",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/0uk63h0tuavo5.js",
+          "status": 200,
+          "bytes": 6559,
+          "sha256": "b4c355d04b63f1eb431de30c8fe01a968833e447eb0e820de93ac228afea31b7",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/0wj0noag-9_fs.js",
+          "status": 200,
+          "bytes": 14262,
+          "sha256": "1aa3b3a7e81e8b96ea0a6248e735ebc663bebe6a29f927c136b7c352adcb08dc",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://plantguide.ae/_next/static/chunks/12kuk0na6x_-_.js",
+          "status": 200,
+          "bytes": 228123,
+          "sha256": "fb1f4fa74755cc7e1e0a6dfd845302dd938463fc67d5a6c3717cd448dd6f7aca",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "server": "ae.projectory/mcp",
+      "source": "mcp-registry-websiteUrl",
+      "requested_url": "https://projectory.ae/mcp/",
+      "final_url": "https://projectory.ae/mcp/",
+      "status": 200,
+      "bytes": 84173,
+      "sha256": "543a611129f2b1b81f8a051c197920d70bcb52976365604bef4c9371fdc5b197",
+      "truncated": false,
+      "content_type": "text/html",
+      "hops": [
+        "https://projectory.ae/mcp/"
+      ],
+      "agentic_autodetect": false,
+      "classification": "absent",
+      "legacy_also": false,
+      "executable_document_hits": 0,
+      "executable_legacy_hits": 0,
+      "executable_register_calls": 0,
+      "markup_document_mentions": 0,
+      "markup_legacy_mentions": 0,
+      "finding_codes": [],
+      "scripts": [
+        {
+          "url": "https://plausible.io/js/pa-FMKocEsuDHYtw9L81fKf8.js",
+          "status": 200,
+          "bytes": 6026,
+          "sha256": "5628329ce6e4956d40bd139befae6637d982ff521aa194e969ef484ac55261c8",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        },
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+          "status": 200,
+          "bytes": 31853,
+          "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+          "executable_document_hits": 0,
+          "executable_legacy_hits": 0,
+          "executable_register_calls": 0,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
