@@ -10,8 +10,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -21,11 +22,7 @@ PRIOR_INDEX_PATH = ROOT / "conformance-index" / "index-2026-12-03-v4.json"
 JSON_PATH = HERE / "top-25-handback-cards.json"
 MARKDOWN_PATH = HERE / "TOP-25-HANDBACK-CARDS.md"
 
-INDEX_URL = (
-    "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/"
-    "cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884/"
-    "conformance-index/index-2026-12-03-v5.json"
-)
+INDEX_URL = "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/d041282b12a6e8943e8b679b89c8b9849deae824/conformance-index/index-2026-12-03-v5.json"
 CLAIMED_TARGETS = 905
 CAP = 8190
 TOP_N = 25
@@ -65,6 +62,13 @@ ACTIONS = {
     },
 }
 
+MPP_ACTION = "mpp-and-ucp-check"
+ACTIONS[MPP_ACTION] = {
+    "uses": "epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110",
+    "url": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
+    "input": "url",
+}
+
 DASHES = ("\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015", "\u2212")
 PITCH = ("signup", "sign up", "subscribe", "buy now", "book a demo")
 
@@ -87,13 +91,6 @@ def hostname(url):
 
 def finding_codes(row):
     return [item.get("code") for item in (row.get("findings") or []) if item.get("code")]
-
-
-def finding_message(row, code):
-    for item in row.get("findings") or []:
-        if item.get("code") == code and item.get("message"):
-            return item["message"]
-    return None
 
 
 def error_code(row):
@@ -353,6 +350,26 @@ def fill_protocols(rows, slots):
     return chosen
 
 
+def audit_display_url(url):
+    parsed = urlsplit(url)
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
+
+
+def unambiguous_audit_rows(audit, rows):
+    index_counts = Counter(row["url"] for row in rows)
+    by_url = {}
+    ambiguous = set()
+    for endpoint in audit.get("endpoints") or []:
+        url = audit_display_url(endpoint["url"])
+        if url in by_url:
+            ambiguous.add(url)
+        by_url[url] = endpoint
+    return {
+        url: endpoint for url, endpoint in by_url.items()
+        if url not in ambiguous and index_counts[url] == 1
+    }
+
+
 def choose_rows(index, audit, top_n=TOP_N, max_overflow=MAX_OVERFLOW, min_protocol=MIN_PROTOCOL):
     dead_urls = {item.get("url") for item in index.get("filtered_dead_hosts") or []}
     not_live_urls = {item.get("url") for item in index.get("filtered_not_live") or []}
@@ -360,7 +377,7 @@ def choose_rows(index, audit, top_n=TOP_N, max_overflow=MAX_OVERFLOW, min_protoc
     def dead(row):
         return dead_or_parked(row, dead_urls, not_live_urls)
 
-    audit_map = {endpoint["url"]: endpoint for endpoint in audit.get("endpoints") or []}
+    audit_map = unambiguous_audit_rows(audit, index["results"])
     overflows = pool_overflow(index["results"], dead)[:max_overflow]
     exclude = {row["url"] for row in overflows}
     brand_cap = max(0, top_n - len(overflows) - min_protocol)
@@ -399,6 +416,8 @@ def noncommercial_line_overflows(index):
 
 
 def action_for(category, row):
+    if row.get("protocol") == "mpp":
+        return MPP_ACTION
     if category == CAT_PROTOCOL and row.get("protocol") == "a2a":
         return "a2a-card-lint"
     if category == CAT_PROTOCOL and row.get("protocol") == "mcp":
@@ -483,13 +502,7 @@ def build_body(rank, row, category, command, badge, vendor):
     ):
         if row.get("browser_readable_402") is False:
             head.append(sentence("browser_readable_402 is false"))
-        message = finding_message(row, "cors_expose_headers_missing")
-        head.append(
-            sentence(
-                message
-                or "Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE"
-            )
-        )
+        head.append(sentence("Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE"))
         if category == CAT_BROWSER and row.get("bazaar_header_ready") is True:
             head.append(sentence("bazaar_header_ready is true"))
     elif category in (CAT_OVERFLOW, CAT_PROTOCOL) and isinstance(
@@ -530,12 +543,11 @@ def build_body(rank, row, category, command, badge, vendor):
         optional.append(
             sentence("Access-Control-Allow-Origin covers the probe origin")
         )
-    tags_message = finding_message(row, "tags_over_cap")
-    if tags_message:
-        optional.append(sentence(tags_message))
+    if "tags_over_cap" in codes:
+        optional.append("Resource tags exceed five.")
     tail = [
         sentence(f"Verdict {row.get('verdict')}"),
-        sentence(f"Free one-line CI fix: {command}"),
+        sentence(f"CI recheck: {command}"),
         sentence(f"Re-check: {badge}"),
         "posted=false.",
     ]
@@ -628,9 +640,11 @@ def card_from(rank, category, row, audit_map):
             "listed_amount": listed_amount(endpoint),
             "mcp_initialize_outcome": outcome if isinstance(outcome, str) else None,
         },
-        "marketplace_slug": slug,
-        "marketplace_url": ACTIONS[slug]["url"],
-        "marketplace_tag": ACTIONS[slug]["tag"],
+        "check_ref": ACTIONS[slug]["uses"].rsplit("@", 1)[1],
+        "check_source_url": ACTIONS[slug]["url"],
+        "marketplace_slug": slug if slug != MPP_ACTION else None,
+        "marketplace_url": ACTIONS[slug]["url"] if slug != MPP_ACTION else None,
+        "marketplace_tag": ACTIONS[slug].get("tag"),
         "check_command": command,
         "badge_url": badge,
         "body": body,
@@ -682,8 +696,10 @@ def _report_from(index, audit, index_sha, index_bytes, audit_sha, audit_bytes, p
     if audit_counts.get("endpoints") != len(endpoints):
         raise ValueError("commercial audit endpoint count does not match the array")
     if index.get("artifact") == "2026-12-03-v5":
-        commercial_urls = {row["url"] for row in index["results"] if row.get("commercial_cors")}
-        audit_urls = {endpoint["url"] for endpoint in endpoints}
+        commercial_urls = Counter(
+            row["url"] for row in index["results"] if row.get("commercial_cors")
+        )
+        audit_urls = Counter(audit_display_url(endpoint["url"]) for endpoint in endpoints)
         if commercial_urls != audit_urls:
             raise ValueError("v5 commercial_cors URLs do not match the audit URLs")
         recorded_prior = (audit.get("index_input") or {}).get("sha256")
@@ -711,6 +727,8 @@ def _report_from(index, audit, index_sha, index_bytes, audit_sha, audit_bytes, p
     longest = excluded[0] if excluded else None
     listings = []
     for slug, spec in ACTIONS.items():
+        if slug == MPP_ACTION:
+            continue
         listings.append(
             {
                 "slug": slug,
@@ -875,6 +893,10 @@ def render_markdown(report):
         "",
         "## Measured inputs",
         "",
+        "The cards use the accepted historical public projection. Display URLs omit original query strings. A recheck of a displayed route can differ when the original request depended on its query.",
+        "",
+        "MCP initialize outcomes are historical classifications with successful correlation unverified. WebMCP labels in the source describe lexical checks.",
+        "",
         f"v5 index URL: {source['url']}",
         "",
         f"Local bytes: `{source['local_path']}`",
@@ -892,6 +914,8 @@ def render_markdown(report):
             f"Research method: {source['research_method']}. "
             f"HTTP request version: {source['http_request_version']}."
         ),
+        "",
+        "The ranking uses commercial audit details only when a public display URL maps to one audit row and one index row.",
         "",
         f"Commercial audit: `{audit['path']}`",
         "",
@@ -925,6 +949,7 @@ def render_markdown(report):
         lines.append(
             f"- {listing['url']} latest tag {listing['tag']}. One-line uses: `{listing['uses']}`."
         )
+    lines.extend(["", f"- MPP source-pinned recheck: `{ACTIONS[MPP_ACTION]['uses']}`."])
     lines.extend(
         [
             "",

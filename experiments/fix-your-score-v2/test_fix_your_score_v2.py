@@ -9,6 +9,7 @@ import importlib.util
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -21,8 +22,8 @@ JSON_PATH = HERE / "top-25-handback-cards.json"
 MARKDOWN_PATH = HERE / "TOP-25-HANDBACK-CARDS.md"
 SCHEMA_PATH = HERE / "handback-cards.schema.json"
 
-V5_SHA = "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2"
-V5_BYTES = 3064476
+V5_SHA = "2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c"
+V5_BYTES = 2767474
 AUDIT_SHA = "0103d9f4ac96930b46504b5af8382f758434008ea296d9896bcda938c8298de8"
 AUDIT_BYTES = 273107
 PRIOR_SHA = "8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6"
@@ -218,10 +219,44 @@ class FixYourScoreV2Test(unittest.TestCase):
         self.assertEqual(self.audit["index_input"]["sha256"], PRIOR_SHA)
         self.assertEqual(self.report["commercial_audit"]["prior_index_sha256_from_bytes"], PRIOR_SHA)
         self.assertIs(self.report["commercial_audit"]["prior_index_sha256_matches"], True)
-        commercial = {row["url"] for row in self.index["results"] if row.get("commercial_cors")}
-        audited = {endpoint["url"] for endpoint in self.audit["endpoints"]}
+        commercial = Counter(
+            row["url"] for row in self.index["results"] if row.get("commercial_cors")
+        )
+        audited = Counter(
+            self.mod.audit_display_url(endpoint["url"]) for endpoint in self.audit["endpoints"]
+        )
         self.assertEqual(commercial, audited)
-        self.assertEqual(len(commercial), 60)
+        self.assertEqual(sum(commercial.values()), 60)
+        self.assertEqual(len(commercial), 58)
+
+    def test_audit_matches_require_unique_public_routes(self):
+        url = "https://cards.example/path"
+        rows = [{"url": url}]
+        endpoint = {"url": url + "?fixture=1"}
+        audit = {"endpoints": [endpoint]}
+        self.assertEqual(self.mod.unambiguous_audit_rows(audit, rows), {url: endpoint})
+        self.assertEqual(self.mod.unambiguous_audit_rows(audit, rows * 2), {})
+        collision = {"endpoints": [endpoint, {"url": url + "?fixture=2"}]}
+        self.assertEqual(self.mod.unambiguous_audit_rows(collision, rows), {})
+        self.assertEqual(self.mod.unambiguous_audit_rows(audit, rows), {url: endpoint})
+
+    def test_public_projection_keeps_measurements_without_remote_text(self):
+        merged_source = ROOT / "conformance-index" / INDEX_PATH.name
+        self.assertEqual(self.index_bytes, merged_source.read_bytes())
+        for row in self.index["results"]:
+            for url in (row["url"], row.get("final_url")):
+                if url:
+                    parsed = urlparse(url)
+                    self.assertFalse(parsed.username or parsed.password or parsed.query or parsed.fragment)
+            mcp = row.get("mcp_initialize") or {}
+            self.assertFalse({"error", "error_message", "server_name", "result"} & mcp.keys())
+            challenge = row.get("challenge") or {}
+            self.assertFalse({"resource", "resource_url", "url", "payment_url"} & challenge.keys())
+            if mcp.get("post_url"):
+                parsed = urlparse(mcp["post_url"])
+                self.assertFalse(parsed.username or parsed.password or parsed.query or parsed.fragment)
+        self.assertIn("successful correlation unverified", self.markdown)
+        self.assertIn("describe lexical checks", self.markdown)
 
     def test_outputs_match_a_fresh_run(self):
         fresh = self.mod.build_report()
@@ -300,13 +335,13 @@ class FixYourScoreV2Test(unittest.TestCase):
         for endpoint in self.audit["endpoints"]:
             if not endpoint.get("required_brand"):
                 continue
-            row = self.by_url[endpoint["url"]]
+            row = self.by_url[self.mod.audit_display_url(endpoint["url"])]
             self.assertIs(row.get("bazaar_header_ready"), True)
             self.assertIs(row.get("browser_readable_402"), False)
             self.assertIs(row.get("exposes_payment_required"), False)
             self.assertEqual(row.get("status"), 402)
             self.assertEqual(row.get("verdict"), "FAIL")
-            brands.add(endpoint["url"])
+            brands.add(self.mod.audit_display_url(endpoint["url"]))
         mcp_fails = {
             row["url"]
             for row in self.index["results"]
@@ -329,7 +364,7 @@ class FixYourScoreV2Test(unittest.TestCase):
         self.assertEqual(cards[0]["measurements"]["raw_payment_required_line_bytes"], 12656)
         self.assertEqual(cards[1]["url"], "https://stabletravel.dev/api/google-flights/search")
         self.assertEqual(cards[1]["protocol"], "mpp")
-        excluded = "https://solpulsedata.duckdns.org/v1/dipscan?min_score=60"
+        excluded = "https://solpulsedata.duckdns.org/v1/dipscan"
         self.assertNotIn(excluded, {card["url"] for card in cards})
         self.assertEqual(self.report["selection"]["excluded_noncommercial_x402_line_overflows"], 16)
         self.assertEqual(self.report["selection"]["longest_excluded_noncommercial_url"], excluded)
@@ -388,21 +423,24 @@ class FixYourScoreV2Test(unittest.TestCase):
             if isinstance(measured["raw_payment_required_line_bytes"], int):
                 self.assertIn(str(measured["raw_payment_required_line_bytes"]), body)
             self.assertIn(card["badge_url"], body)
-            self.assertIn(card["marketplace_url"], body)
+            self.assertIn(card["check_source_url"], body)
             self.assertIn(card["check_command"], body)
-            self.assertIn("Free one-line CI fix:", body)
+            self.assertIn("CI recheck:", body)
             self.assertIn("posted=false.", body)
             self.assertIn(body, self.markdown)
             command = card["check_command"]
             self.assertNotIn("\n", command)
             self.assertNotIn("\r", command)
             self.assertIn(card["url"], command)
+            if card["protocol"] == "mpp":
+                self.assertIsNone(card["marketplace_slug"])
+                self.assertIsNone(card["marketplace_tag"])
+                self.assertEqual(card["check_ref"], "8ada9206239a7423eaa2ec4d38b1410d873f8110")
+                self.assertIn("x402-data-gateway-skills/actions/mpp-and-ucp-check@" + card["check_ref"], command)
+                self.assertIn("with: {url:", command)
+                continue
             self.assertNotIn("x402-data-gateway-skills/actions", command)
             self.assertIn("github.com/marketplace/actions/", command)
-            self.assertRegex(
-                command,
-                r'^- \{uses: "epistemedeus/(x402-cors-and-tags-check|a2a-card-lint|mcp-wire-check)@',
-            )
             if card["protocol"] == "a2a":
                 self.assertEqual(card["marketplace_slug"], "a2a-card-lint")
                 self.assertEqual(card["marketplace_tag"], "v0.1.0")

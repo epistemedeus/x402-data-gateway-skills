@@ -16,11 +16,11 @@
     "note": "Root claimed 905 targets. counts.targets is 905. The results array length is 905. The claim matches the measured count."
   },
   "source_index": {
-    "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884/conformance-index/index-2026-12-03-v5.json",
+    "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/d041282b12a6e8943e8b679b89c8b9849deae824/conformance-index/index-2026-12-03-v5.json",
     "local_path": "experiments/fix-your-score-v2/index-2026-12-03-v5.json",
     "artifact": "2026-12-03-v5",
-    "sha256": "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
-    "bytes": 3064476,
+    "sha256": "2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c",
+    "bytes": 2767474,
     "http_request_version": "HTTP/1.1",
     "probe_started_at": "2026-12-03T12:03:58Z",
     "probe_finished_at": "2026-12-03T12:08:28Z",
@@ -88,7 +88,7 @@
     },
     "excluded_noncommercial_x402_line_overflows": 16,
     "longest_excluded_noncommercial_line_bytes": 12992,
-    "longest_excluded_noncommercial_url": "https://solpulsedata.duckdns.org/v1/dipscan?min_score=60"
+    "longest_excluded_noncommercial_url": "https://solpulsedata.duckdns.org/v1/dipscan"
   },
   "filters": [
     "drop dead_host",
@@ -113,7 +113,7 @@
   "qa_header": "X-Pilot-QA: 1",
   "qa_probes_count_as_outside_demand": false,
   "qa_probes_count_as_outside_revenue": false,
-  "qa_note": "Probes send X-Pilot-QA: 1. Count those probes inside demand and inside revenue. This file keeps them there. posted=false. external_posts=0.",
+  "qa_note": "X-Pilot-QA: 1 marks synthetic QA traffic. These observations establish availability only. posted=false. external_posts=0.",
   "cards": [
     {
       "rank": 1,
@@ -145,7 +145,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 72,
+      "word_count": 70,
       "measurements": {
         "raw_payment_required_line_bytes": 12656,
         "payment_required_value_bytes": 12636,
@@ -167,12 +167,14 @@
         "listed_amount": 5000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.geoprimitives.dev/v1/marine/depth\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.geoprimitives.dev/v1/marine/depth\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.geoprimitives.dev",
-      "body": "Rank 1. Commercial x402 header over 8190 for Geoprimitives. Unpaid Tier-1 HTTP/1.1 GET https://api.geoprimitives.dev/v1/marine/depth at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 12656 bytes, value 12636 bytes, full header 13234 bytes. The line is 4466 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.geoprimitives.dev/v1/marine/depth\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.geoprimitives.dev. posted=false."
+      "body": "Rank 1. Commercial x402 header over 8190 for Geoprimitives. Unpaid Tier-1 HTTP/1.1 GET https://api.geoprimitives.dev/v1/marine/depth at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 12656 bytes, value 12636 bytes, full header 13234 bytes. The line is 4466 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.geoprimitives.dev/v1/marine/depth\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.geoprimitives.dev. posted=false."
     },
     {
       "rank": 2,
@@ -204,7 +206,7 @@
         "protocol_header_overflow",
         "expose_omits_payment_required"
       ],
-      "word_count": 68,
+      "word_count": 66,
       "measurements": {
         "raw_payment_required_line_bytes": 11788,
         "payment_required_value_bytes": 11768,
@@ -226,12 +228,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
-      "marketplace_slug": "x402-cors-and-tags-check",
-      "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
-      "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://stabletravel.dev/api/google-flights/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_ref": "8ada9206239a7423eaa2ec4d38b1410d873f8110",
+      "check_source_url": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
+      "marketplace_slug": null,
+      "marketplace_url": null,
+      "marketplace_tag": null,
+      "check_command": "- {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://stabletravel.dev/api/google-flights/search\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stabletravel.dev",
-      "body": "Rank 2. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://stabletravel.dev/api/google-flights/search at 2026-12-03T12:05:42Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11788 bytes, value 11768 bytes, full header 13032 bytes. The line is 3598 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://stabletravel.dev/api/google-flights/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stabletravel.dev. posted=false."
+      "body": "Rank 2. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://stabletravel.dev/api/google-flights/search at 2026-12-03T12:05:42Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11788 bytes, value 11768 bytes, full header 13032 bytes. The line is 3598 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://stabletravel.dev/api/google-flights/search\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stabletravel.dev. posted=false."
     },
     {
       "rank": 3,
@@ -263,7 +267,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 73,
+      "word_count": 71,
       "measurements": {
         "raw_payment_required_line_bytes": 11580,
         "payment_required_value_bytes": 11560,
@@ -285,12 +289,14 @@
         "listed_amount": 1000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.klimalabs.com/api/catalog\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.klimalabs.com/api/catalog\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.klimalabs.com",
-      "body": "Rank 3. Commercial x402 header over 8190 for Klima Labs. Unpaid Tier-1 HTTP/1.1 GET https://x402.klimalabs.com/api/catalog at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11580 bytes, value 11560 bytes, full header 11904 bytes. The line is 3390 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.klimalabs.com/api/catalog\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.klimalabs.com. posted=false."
+      "body": "Rank 3. Commercial x402 header over 8190 for Klima Labs. Unpaid Tier-1 HTTP/1.1 GET https://x402.klimalabs.com/api/catalog at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11580 bytes, value 11560 bytes, full header 11904 bytes. The line is 3390 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.klimalabs.com/api/catalog\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.klimalabs.com. posted=false."
     },
     {
       "rank": 4,
@@ -322,7 +328,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 81,
+      "word_count": 75,
       "measurements": {
         "raw_payment_required_line_bytes": 11416,
         "payment_required_value_bytes": 11396,
@@ -345,12 +351,14 @@
         "listed_amount": 50000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://hotels.use.x402atlas.com/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://hotels.use.x402atlas.com/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=hotels.use.x402atlas.com",
-      "body": "Rank 4. Commercial x402 header over 8190 for x402 Atlas. Unpaid Tier-1 HTTP/1.1 GET https://hotels.use.x402atlas.com/search at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11416 bytes, value 11396 bytes, full header 11684 bytes. The line is 3226 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. resource.tags has 10 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://hotels.use.x402atlas.com/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=hotels.use.x402atlas.com. posted=false."
+      "body": "Rank 4. Commercial x402 header over 8190 for x402 Atlas. Unpaid Tier-1 HTTP/1.1 GET https://hotels.use.x402atlas.com/search at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 11416 bytes, value 11396 bytes, full header 11684 bytes. The line is 3226 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://hotels.use.x402atlas.com/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=hotels.use.x402atlas.com. posted=false."
     },
     {
       "rank": 5,
@@ -380,7 +388,7 @@
         "header_block_over_8190",
         "commercial_x402_overflow"
       ],
-      "word_count": 69,
+      "word_count": 67,
       "measurements": {
         "raw_payment_required_line_bytes": 10620,
         "payment_required_value_bytes": 10600,
@@ -401,12 +409,14 @@
         "listed_amount": 1000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.ottoai.services/crypto-news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.ottoai.services/crypto-news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.ottoai.services",
-      "body": "Rank 5. Commercial x402 header over 8190 for Otto AI. Unpaid Tier-1 HTTP/1.1 GET https://x402.ottoai.services/crypto-news at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 10620 bytes, value 10600 bytes, full header 11166 bytes. The line is 2430 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.ottoai.services/crypto-news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.ottoai.services. posted=false."
+      "body": "Rank 5. Commercial x402 header over 8190 for Otto AI. Unpaid Tier-1 HTTP/1.1 GET https://x402.ottoai.services/crypto-news at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 10620 bytes, value 10600 bytes, full header 11166 bytes. The line is 2430 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.ottoai.services/crypto-news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.ottoai.services. posted=false."
     },
     {
       "rank": 6,
@@ -438,7 +448,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 81,
+      "word_count": 75,
       "measurements": {
         "raw_payment_required_line_bytes": 9276,
         "payment_required_value_bytes": 9256,
@@ -461,12 +471,14 @@
         "listed_amount": 5000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://twitter.use.x402atlas.com/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://twitter.use.x402atlas.com/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=twitter.use.x402atlas.com",
-      "body": "Rank 6. Commercial x402 header over 8190 for x402 Atlas. Unpaid Tier-1 HTTP/1.1 GET https://twitter.use.x402atlas.com/search at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 9276 bytes, value 9256 bytes, full header 9544 bytes. The line is 1086 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. resource.tags has 10 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://twitter.use.x402atlas.com/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=twitter.use.x402atlas.com. posted=false."
+      "body": "Rank 6. Commercial x402 header over 8190 for x402 Atlas. Unpaid Tier-1 HTTP/1.1 GET https://twitter.use.x402atlas.com/search at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 9276 bytes, value 9256 bytes, full header 9544 bytes. The line is 1086 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://twitter.use.x402atlas.com/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=twitter.use.x402atlas.com. posted=false."
     },
     {
       "rank": 7,
@@ -498,7 +510,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 80,
+      "word_count": 74,
       "measurements": {
         "raw_payment_required_line_bytes": 8692,
         "payment_required_value_bytes": 8672,
@@ -521,12 +533,14 @@
         "listed_amount": 1500,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://readfetch.com/v1/fetch\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://readfetch.com/v1/fetch\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com",
-      "body": "Rank 7. Commercial x402 header over 8190 for Readfetch. Unpaid Tier-1 HTTP/1.1 GET https://readfetch.com/v1/fetch at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8692 bytes, value 8672 bytes, full header 9817 bytes. The line is 502 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. resource.tags has 6 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://readfetch.com/v1/fetch\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com. posted=false."
+      "body": "Rank 7. Commercial x402 header over 8190 for Readfetch. Unpaid Tier-1 HTTP/1.1 GET https://readfetch.com/v1/fetch at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8692 bytes, value 8672 bytes, full header 9817 bytes. The line is 502 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://readfetch.com/v1/fetch\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com. posted=false."
     },
     {
       "rank": 8,
@@ -558,7 +572,7 @@
         "expose_omits_payment_required",
         "browser_readable_402_false"
       ],
-      "word_count": 80,
+      "word_count": 74,
       "measurements": {
         "raw_payment_required_line_bytes": 8676,
         "payment_required_value_bytes": 8656,
@@ -581,12 +595,14 @@
         "listed_amount": 1000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://news.apitoll.cloud/v1/cointelegraph/news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://news.apitoll.cloud/v1/cointelegraph/news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=news.apitoll.cloud",
-      "body": "Rank 8. Commercial x402 header over 8190 for Apitoll. Unpaid Tier-1 HTTP/1.1 GET https://news.apitoll.cloud/v1/cointelegraph/news at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8676 bytes, value 8656 bytes, full header 8906 bytes. The line is 486 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. resource.tags has 8 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://news.apitoll.cloud/v1/cointelegraph/news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=news.apitoll.cloud. posted=false."
+      "body": "Rank 8. Commercial x402 header over 8190 for Apitoll. Unpaid Tier-1 HTTP/1.1 GET https://news.apitoll.cloud/v1/cointelegraph/news at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8676 bytes, value 8656 bytes, full header 8906 bytes. The line is 486 bytes over the 8190 cap. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://news.apitoll.cloud/v1/cointelegraph/news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=news.apitoll.cloud. posted=false."
     },
     {
       "rank": 9,
@@ -616,7 +632,7 @@
         "header_block_over_8190",
         "commercial_x402_overflow"
       ],
-      "word_count": 77,
+      "word_count": 71,
       "measurements": {
         "raw_payment_required_line_bytes": 8604,
         "payment_required_value_bytes": 8584,
@@ -638,12 +654,14 @@
         "listed_amount": 2000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://convert.guru/api/x402/v1/detect-file-type\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://convert.guru/api/x402/v1/detect-file-type\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=convert.guru",
-      "body": "Rank 9. Commercial x402 header over 8190 for Convert Guru. Unpaid Tier-1 HTTP/1.1 GET https://convert.guru/api/x402/v1/detect-file-type at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8604 bytes, value 8584 bytes, full header 10286 bytes. The line is 414 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. resource.tags has 18 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://convert.guru/api/x402/v1/detect-file-type\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=convert.guru. posted=false."
+      "body": "Rank 9. Commercial x402 header over 8190 for Convert Guru. Unpaid Tier-1 HTTP/1.1 GET https://convert.guru/api/x402/v1/detect-file-type at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8604 bytes, value 8584 bytes, full header 10286 bytes. The line is 414 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://convert.guru/api/x402/v1/detect-file-type\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=convert.guru. posted=false."
     },
     {
       "rank": 10,
@@ -673,7 +691,7 @@
         "header_block_over_8190",
         "commercial_x402_overflow"
       ],
-      "word_count": 68,
+      "word_count": 66,
       "measurements": {
         "raw_payment_required_line_bytes": 8212,
         "payment_required_value_bytes": 8192,
@@ -694,12 +712,14 @@
         "listed_amount": 15000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.asterpay.io/v1/agent/deep-analysis/:address\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.asterpay.io/v1/agent/deep-analysis/:address\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.asterpay.io",
-      "body": "Rank 10. Commercial x402 header over 8190 for Asterpay. Unpaid Tier-1 HTTP/1.1 GET https://x402.asterpay.io/v1/agent/deep-analysis/:address at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8212 bytes, value 8192 bytes, full header 10195 bytes. The line is 22 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://x402.asterpay.io/v1/agent/deep-analysis/:address\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.asterpay.io. posted=false."
+      "body": "Rank 10. Commercial x402 header over 8190 for Asterpay. Unpaid Tier-1 HTTP/1.1 GET https://x402.asterpay.io/v1/agent/deep-analysis/:address at 2026-12-03T12:05:18Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 8212 bytes, value 8192 bytes, full header 10195 bytes. The line is 22 bytes over the 8190 cap. browser_readable_402 is true. exposes_payment_required is true. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://x402.asterpay.io/v1/agent/deep-analysis/:address\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=x402.asterpay.io. posted=false."
     },
     {
       "rank": 11,
@@ -730,7 +750,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 67,
+      "word_count": 65,
       "measurements": {
         "raw_payment_required_line_bytes": 6664,
         "payment_required_value_bytes": 6644,
@@ -750,12 +770,14 @@
         "listed_amount": 5000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=pro-api.coingecko.com",
-      "body": "Rank 11. Commercial bazaar browser_readable_402 fail for CoinGecko. Unpaid Tier-1 HTTP/1.1 GET https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 6664 bytes, value 6644 bytes, full header 7797 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=pro-api.coingecko.com. posted=false."
+      "body": "Rank 11. Commercial bazaar browser_readable_402 fail for CoinGecko. Unpaid Tier-1 HTTP/1.1 GET https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 6664 bytes, value 6644 bytes, full header 7797 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=pro-api.coingecko.com. posted=false."
     },
     {
       "rank": 12,
@@ -786,7 +808,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 67,
+      "word_count": 65,
       "measurements": {
         "raw_payment_required_line_bytes": 5636,
         "payment_required_value_bytes": 5616,
@@ -805,12 +827,14 @@
         "listed_amount": 10000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agent.massive.com/v2/reference/news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agent.massive.com/v2/reference/news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com",
-      "body": "Rank 12. Commercial bazaar browser_readable_402 fail for Massive. Unpaid Tier-1 HTTP/1.1 GET https://agent.massive.com/v2/reference/news at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 5636 bytes, value 5616 bytes, full header 5909 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agent.massive.com/v2/reference/news\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com. posted=false."
+      "body": "Rank 12. Commercial bazaar browser_readable_402 fail for Massive. Unpaid Tier-1 HTTP/1.1 GET https://agent.massive.com/v2/reference/news at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 5636 bytes, value 5616 bytes, full header 5909 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agent.massive.com/v2/reference/news\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com. posted=false."
     },
     {
       "rank": 13,
@@ -841,7 +865,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 67,
+      "word_count": 65,
       "measurements": {
         "raw_payment_required_line_bytes": 3148,
         "payment_required_value_bytes": 3128,
@@ -860,12 +884,14 @@
         "listed_amount": 10000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com",
-      "body": "Rank 13. Commercial bazaar browser_readable_402 fail for Massive. Unpaid Tier-1 HTTP/1.1 GET https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3148 bytes, value 3128 bytes, full header 3421 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com. posted=false."
+      "body": "Rank 13. Commercial bazaar browser_readable_402 fail for Massive. Unpaid Tier-1 HTTP/1.1 GET https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3148 bytes, value 3128 bytes, full header 3421 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agent.massive.com. posted=false."
     },
     {
       "rank": 14,
@@ -895,7 +921,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 62,
+      "word_count": 60,
       "measurements": {
         "raw_payment_required_line_bytes": 4640,
         "payment_required_value_bytes": 4620,
@@ -914,12 +940,14 @@
         "listed_amount": 1000000000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.bitrefill.com/x402/invoice/pay\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.bitrefill.com/x402/invoice/pay\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com",
-      "body": "Rank 14. Commercial bazaar browser_readable_402 fail for Bitrefill. Unpaid Tier-1 HTTP/1.1 GET https://api.bitrefill.com/x402/invoice/pay at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 4640 bytes, value 4620 bytes, full header 5105 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.bitrefill.com/x402/invoice/pay\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com. posted=false."
+      "body": "Rank 14. Commercial bazaar browser_readable_402 fail for Bitrefill. Unpaid Tier-1 HTTP/1.1 GET https://api.bitrefill.com/x402/invoice/pay at 2026-12-03T12:05:16Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 4640 bytes, value 4620 bytes, full header 5105 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.bitrefill.com/x402/invoice/pay\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com. posted=false."
     },
     {
       "rank": 15,
@@ -949,7 +977,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 62,
+      "word_count": 60,
       "measurements": {
         "raw_payment_required_line_bytes": 4452,
         "payment_required_value_bytes": 4432,
@@ -968,12 +996,14 @@
         "listed_amount": 1000000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agi.apify.com/protocols/x402/prepaid-tokens\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agi.apify.com/protocols/x402/prepaid-tokens\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agi.apify.com",
-      "body": "Rank 15. Commercial bazaar browser_readable_402 fail for Apify. Unpaid Tier-1 HTTP/1.1 GET https://agi.apify.com/protocols/x402/prepaid-tokens at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 4452 bytes, value 4432 bytes, full header 4701 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://agi.apify.com/protocols/x402/prepaid-tokens\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agi.apify.com. posted=false."
+      "body": "Rank 15. Commercial bazaar browser_readable_402 fail for Apify. Unpaid Tier-1 HTTP/1.1 GET https://agi.apify.com/protocols/x402/prepaid-tokens at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 4452 bytes, value 4432 bytes, full header 4701 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://agi.apify.com/protocols/x402/prepaid-tokens\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=agi.apify.com. posted=false."
     },
     {
       "rank": 16,
@@ -1003,7 +1033,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 70,
+      "word_count": 64,
       "measurements": {
         "raw_payment_required_line_bytes": 5952,
         "payment_required_value_bytes": 5932,
@@ -1023,12 +1053,14 @@
         "listed_amount": 2000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.bitrefill.com/x402/gift-cards/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.bitrefill.com/x402/gift-cards/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com",
-      "body": "Rank 16. Commercial bazaar browser_readable_402 fail for Bitrefill. Unpaid Tier-1 HTTP/1.1 GET https://api.bitrefill.com/x402/gift-cards/search at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 5952 bytes, value 5932 bytes, full header 6443 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. resource.tags has 6 entries. The cap is 5. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://api.bitrefill.com/x402/gift-cards/search\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com. posted=false."
+      "body": "Rank 16. Commercial bazaar browser_readable_402 fail for Bitrefill. Unpaid Tier-1 HTTP/1.1 GET https://api.bitrefill.com/x402/gift-cards/search at 2026-12-03T12:05:15Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 5952 bytes, value 5932 bytes, full header 6443 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Resource tags exceed five. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://api.bitrefill.com/x402/gift-cards/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=api.bitrefill.com. posted=false."
     },
     {
       "rank": 17,
@@ -1036,7 +1068,7 @@
       "category": "commercial_bazaar_browser_readable_402",
       "source_id": "x402-227",
       "protocol": "x402",
-      "url": "https://search.agent.s.brave.app/res/v1/llm/context?q=rust",
+      "url": "https://search.agent.s.brave.app/res/v1/llm/context",
       "host": "search.agent.s.brave.app",
       "vendor": "Brave Search",
       "required_brand": true,
@@ -1058,7 +1090,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 63,
+      "word_count": 61,
       "measurements": {
         "raw_payment_required_line_bytes": 3772,
         "payment_required_value_bytes": 3752,
@@ -1077,12 +1109,14 @@
         "listed_amount": 5000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://search.agent.s.brave.app/res/v1/llm/context?q=rust\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://search.agent.s.brave.app/res/v1/llm/context\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app",
-      "body": "Rank 17. Commercial bazaar browser_readable_402 fail for Brave Search. Unpaid Tier-1 HTTP/1.1 GET https://search.agent.s.brave.app/res/v1/llm/context?q=rust at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3772 bytes, value 3752 bytes, full header 3880 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://search.agent.s.brave.app/res/v1/llm/context?q=rust\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app. posted=false."
+      "body": "Rank 17. Commercial bazaar browser_readable_402 fail for Brave Search. Unpaid Tier-1 HTTP/1.1 GET https://search.agent.s.brave.app/res/v1/llm/context at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3772 bytes, value 3752 bytes, full header 3880 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://search.agent.s.brave.app/res/v1/llm/context\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app. posted=false."
     },
     {
       "rank": 18,
@@ -1090,7 +1124,7 @@
       "category": "commercial_bazaar_browser_readable_402",
       "source_id": "x402-228",
       "protocol": "x402",
-      "url": "https://search.agent.s.brave.app/res/v1/web/search?q=rust",
+      "url": "https://search.agent.s.brave.app/res/v1/web/search",
       "host": "search.agent.s.brave.app",
       "vendor": "Brave Search",
       "required_brand": true,
@@ -1112,7 +1146,7 @@
         "listed_amount",
         "required_brand"
       ],
-      "word_count": 63,
+      "word_count": 61,
       "measurements": {
         "raw_payment_required_line_bytes": 3688,
         "payment_required_value_bytes": 3668,
@@ -1131,12 +1165,14 @@
         "listed_amount": 5000,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.2.0",
+      "check_source_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_slug": "x402-cors-and-tags-check",
       "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://search.agent.s.brave.app/res/v1/web/search?q=rust\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_command": "- {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://search.agent.s.brave.app/res/v1/web/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app",
-      "body": "Rank 18. Commercial bazaar browser_readable_402 fail for Brave Search. Unpaid Tier-1 HTTP/1.1 GET https://search.agent.s.brave.app/res/v1/web/search?q=rust at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3688 bytes, value 3668 bytes, full header 3796 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://search.agent.s.brave.app/res/v1/web/search?q=rust\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app. posted=false."
+      "body": "Rank 18. Commercial bazaar browser_readable_402 fail for Brave Search. Unpaid Tier-1 HTTP/1.1 GET https://search.agent.s.brave.app/res/v1/web/search at 2026-12-03T12:05:17Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3688 bytes, value 3668 bytes, full header 3796 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-cors-and-tags-check@v0.2.0\", with: {urls: \"https://search.agent.s.brave.app/res/v1/web/search\"}} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=search.agent.s.brave.app. posted=false."
     },
     {
       "rank": 19,
@@ -1163,7 +1199,7 @@
       "impact_reasons": [
         "protocol_mpp"
       ],
-      "word_count": 64,
+      "word_count": 62,
       "measurements": {
         "raw_payment_required_line_bytes": 3188,
         "payment_required_value_bytes": 3168,
@@ -1182,12 +1218,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
-      "marketplace_slug": "x402-cors-and-tags-check",
-      "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
-      "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://laso.finance/get-card\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_ref": "8ada9206239a7423eaa2ec4d38b1410d873f8110",
+      "check_source_url": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
+      "marketplace_slug": null,
+      "marketplace_url": null,
+      "marketplace_tag": null,
+      "check_command": "- {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://laso.finance/get-card\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=laso.finance",
-      "body": "Rank 19. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://laso.finance/get-card at 2026-12-03T12:05:41Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3188 bytes, value 3168 bytes, full header 6052 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://laso.finance/get-card\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=laso.finance. posted=false."
+      "body": "Rank 19. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://laso.finance/get-card at 2026-12-03T12:05:41Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 3188 bytes, value 3168 bytes, full header 6052 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Access-Control-Allow-Origin covers the probe origin. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://laso.finance/get-card\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=laso.finance. posted=false."
     },
     {
       "rank": 20,
@@ -1214,7 +1252,7 @@
       "impact_reasons": [
         "protocol_mpp"
       ],
-      "word_count": 59,
+      "word_count": 57,
       "measurements": {
         "raw_payment_required_line_bytes": 2288,
         "payment_required_value_bytes": 2268,
@@ -1233,12 +1271,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
-      "marketplace_slug": "x402-cors-and-tags-check",
-      "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
-      "marketplace_tag": "v0.2.0",
-      "check_command": "- uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://stableenrich.dev/api/google-maps/place-details/full\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "check_ref": "8ada9206239a7423eaa2ec4d38b1410d873f8110",
+      "check_source_url": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
+      "marketplace_slug": null,
+      "marketplace_url": null,
+      "marketplace_tag": null,
+      "check_command": "- {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://stableenrich.dev/api/google-maps/place-details/full\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stableenrich.dev",
-      "body": "Rank 20. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://stableenrich.dev/api/google-maps/place-details/full at 2026-12-03T12:05:42Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 2288 bytes, value 2268 bytes, full header 3553 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/x402-cors-and-tags-check@v0.2.0 with: {urls: \"https://stableenrich.dev/api/google-maps/place-details/full\"} # https://github.com/marketplace/actions/x402-cors-and-tags-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stableenrich.dev. posted=false."
+      "body": "Rank 20. Failing MPP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://stableenrich.dev/api/google-maps/place-details/full at 2026-12-03T12:05:42Z returned HTTP 402. Tier-1 wire: raw PAYMENT-REQUIRED line 2288 bytes, value 2268 bytes, full header 3553 bytes. browser_readable_402 is false. Access-Control-Expose-Headers does not name PAYMENT-REQUIRED and PAYMENT-RESPONSE. bazaar_header_ready is true. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/x402-data-gateway-skills/actions/mpp-and-ucp-check@8ada9206239a7423eaa2ec4d38b1410d873f8110\", with: {url: \"https://stableenrich.dev/api/google-maps/place-details/full\"}} # https://github.com/epistemedeus/x402-data-gateway-skills/tree/8ada9206239a7423eaa2ec4d38b1410d873f8110/actions/mpp-and-ucp-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=stableenrich.dev. posted=false."
     },
     {
       "rank": 21,
@@ -1265,7 +1305,7 @@
       "impact_reasons": [
         "protocol_mcp"
       ],
-      "word_count": 59,
+      "word_count": 47,
       "measurements": {
         "raw_payment_required_line_bytes": null,
         "payment_required_value_bytes": null,
@@ -1285,12 +1325,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": "http_error"
       },
+      "check_ref": "v0.1.0",
+      "check_source_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_slug": "mcp-wire-check",
       "marketplace_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_tag": "v0.1.0",
-      "check_command": "- uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://mcp.kaswari.ag/ag\"} # https://github.com/marketplace/actions/mcp-wire-check",
+      "check_command": "- {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://mcp.kaswari.ag/ag\"}} # https://github.com/marketplace/actions/mcp-wire-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.kaswari.ag",
-      "body": "Rank 21. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://mcp.kaswari.ag/ag at 2026-12-03T12:05:26Z returned HTTP 502. Tier-1 wire: no PAYMENT-REQUIRED line, full header 161 bytes. MCP initialize outcome is http_error. Initialize error: HTTP 502 without a JSON-RPC object. Finding: HTTP status is 502. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://mcp.kaswari.ag/ag\"} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.kaswari.ag. posted=false."
+      "body": "Rank 21. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://mcp.kaswari.ag/ag at 2026-12-03T12:05:26Z returned HTTP 502. Tier-1 wire: no PAYMENT-REQUIRED line, full header 161 bytes. MCP initialize outcome is http_error. Finding code: http_server_error. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://mcp.kaswari.ag/ag\"}} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.kaswari.ag. posted=false."
     },
     {
       "rank": 22,
@@ -1317,7 +1359,7 @@
       "impact_reasons": [
         "protocol_mcp"
       ],
-      "word_count": 51,
+      "word_count": 47,
       "measurements": {
         "raw_payment_required_line_bytes": null,
         "payment_required_value_bytes": null,
@@ -1338,12 +1380,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.1.0",
+      "check_source_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_slug": "mcp-wire-check",
       "marketplace_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_tag": "v0.1.0",
-      "check_command": "- uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://avioverse.aero/mcp\"} # https://github.com/marketplace/actions/mcp-wire-check",
+      "check_command": "- {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://avioverse.aero/mcp\"}} # https://github.com/marketplace/actions/mcp-wire-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=avioverse.aero",
-      "body": "Rank 22. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://avioverse.aero/mcp at 2026-12-03T12:05:21Z returned HTTP 404. Tier-1 wire: no PAYMENT-REQUIRED line, full header 1105 bytes. MCP initialize was not attempted. Finding: HTTP status is 404. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://avioverse.aero/mcp\"} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=avioverse.aero. posted=false."
+      "body": "Rank 22. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://avioverse.aero/mcp at 2026-12-03T12:05:21Z returned HTTP 404. Tier-1 wire: no PAYMENT-REQUIRED line, full header 1105 bytes. MCP initialize was not attempted. Finding code: mcp_not_found. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://avioverse.aero/mcp\"}} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=avioverse.aero. posted=false."
     },
     {
       "rank": 23,
@@ -1370,7 +1414,7 @@
       "impact_reasons": [
         "protocol_mcp"
       ],
-      "word_count": 59,
+      "word_count": 47,
       "measurements": {
         "raw_payment_required_line_bytes": null,
         "payment_required_value_bytes": null,
@@ -1390,12 +1434,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": "jsonrpc_error"
       },
+      "check_ref": "v0.1.0",
+      "check_source_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_slug": "mcp-wire-check",
       "marketplace_url": "https://github.com/marketplace/actions/mcp-wire-check",
       "marketplace_tag": "v0.1.0",
-      "check_command": "- uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://mcp.snag.ac/mcp\"} # https://github.com/marketplace/actions/mcp-wire-check",
+      "check_command": "- {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://mcp.snag.ac/mcp\"}} # https://github.com/marketplace/actions/mcp-wire-check",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.snag.ac",
-      "body": "Rank 23. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://mcp.snag.ac/mcp at 2026-12-03T12:05:22Z returned HTTP 404. Tier-1 wire: no PAYMENT-REQUIRED line, full header 612 bytes. MCP initialize outcome is jsonrpc_error. Initialize error: -32001: invalid or missing MCP token. Finding: HTTP status is 404. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/mcp-wire-check@v0.1.0 with: {url: \"https://mcp.snag.ac/mcp\"} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.snag.ac. posted=false."
+      "body": "Rank 23. Failing MCP endpoint. Unpaid Tier-1 HTTP/1.1 GET https://mcp.snag.ac/mcp at 2026-12-03T12:05:22Z returned HTTP 404. Tier-1 wire: no PAYMENT-REQUIRED line, full header 612 bytes. MCP initialize outcome is jsonrpc_error. Finding code: mcp_not_found. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/mcp-wire-check@v0.1.0\", with: {url: \"https://mcp.snag.ac/mcp\"}} # https://github.com/marketplace/actions/mcp-wire-check. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=mcp.snag.ac. posted=false."
     },
     {
       "rank": 24,
@@ -1422,7 +1468,7 @@
       "impact_reasons": [
         "protocol_a2a"
       ],
-      "word_count": 46,
+      "word_count": 42,
       "measurements": {
         "raw_payment_required_line_bytes": null,
         "payment_required_value_bytes": null,
@@ -1441,12 +1487,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.1.0",
+      "check_source_url": "https://github.com/marketplace/actions/a2a-card-lint",
       "marketplace_slug": "a2a-card-lint",
       "marketplace_url": "https://github.com/marketplace/actions/a2a-card-lint",
       "marketplace_tag": "v0.1.0",
-      "check_command": "- uses: epistemedeus/a2a-card-lint@v0.1.0 with: {url: \"https://readfetch.com/.well-known/agent-card.json\"} # https://github.com/marketplace/actions/a2a-card-lint",
+      "check_command": "- {uses: \"epistemedeus/a2a-card-lint@v0.1.0\", with: {url: \"https://readfetch.com/.well-known/agent-card.json\"}} # https://github.com/marketplace/actions/a2a-card-lint",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com",
-      "body": "Rank 24. Failing A2A endpoint. Unpaid Tier-1 HTTP/1.1 GET https://readfetch.com/.well-known/agent-card.json at 2026-12-03T12:05:25Z returned HTTP 502. Tier-1 wire: no PAYMENT-REQUIRED line, full header 447 bytes. Finding: HTTP status is 502. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/a2a-card-lint@v0.1.0 with: {url: \"https://readfetch.com/.well-known/agent-card.json\"} # https://github.com/marketplace/actions/a2a-card-lint. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com. posted=false."
+      "body": "Rank 24. Failing A2A endpoint. Unpaid Tier-1 HTTP/1.1 GET https://readfetch.com/.well-known/agent-card.json at 2026-12-03T12:05:25Z returned HTTP 502. Tier-1 wire: no PAYMENT-REQUIRED line, full header 447 bytes. Finding code: http_status. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/a2a-card-lint@v0.1.0\", with: {url: \"https://readfetch.com/.well-known/agent-card.json\"}} # https://github.com/marketplace/actions/a2a-card-lint. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=readfetch.com. posted=false."
     },
     {
       "rank": 25,
@@ -1473,7 +1521,7 @@
       "impact_reasons": [
         "protocol_a2a"
       ],
-      "word_count": 46,
+      "word_count": 42,
       "measurements": {
         "raw_payment_required_line_bytes": null,
         "payment_required_value_bytes": null,
@@ -1492,12 +1540,14 @@
         "listed_amount": null,
         "mcp_initialize_outcome": null
       },
+      "check_ref": "v0.1.0",
+      "check_source_url": "https://github.com/marketplace/actions/a2a-card-lint",
       "marketplace_slug": "a2a-card-lint",
       "marketplace_url": "https://github.com/marketplace/actions/a2a-card-lint",
       "marketplace_tag": "v0.1.0",
-      "check_command": "- uses: epistemedeus/a2a-card-lint@v0.1.0 with: {url: \"https://a2a.loppee.com/.well-known/agent-card.json\"} # https://github.com/marketplace/actions/a2a-card-lint",
+      "check_command": "- {uses: \"epistemedeus/a2a-card-lint@v0.1.0\", with: {url: \"https://a2a.loppee.com/.well-known/agent-card.json\"}} # https://github.com/marketplace/actions/a2a-card-lint",
       "badge_url": "https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=a2a.loppee.com",
-      "body": "Rank 25. Failing A2A endpoint. Unpaid Tier-1 HTTP/1.1 GET https://a2a.loppee.com/.well-known/agent-card.json at 2026-12-03T12:05:23Z returned HTTP 403. Tier-1 wire: no PAYMENT-REQUIRED line, full header 408 bytes. Finding: HTTP status is 403. Verdict FAIL. Free one-line CI fix: - uses: epistemedeus/a2a-card-lint@v0.1.0 with: {url: \"https://a2a.loppee.com/.well-known/agent-card.json\"} # https://github.com/marketplace/actions/a2a-card-lint. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=a2a.loppee.com. posted=false."
+      "body": "Rank 25. Failing A2A endpoint. Unpaid Tier-1 HTTP/1.1 GET https://a2a.loppee.com/.well-known/agent-card.json at 2026-12-03T12:05:23Z returned HTTP 403. Tier-1 wire: no PAYMENT-REQUIRED line, full header 408 bytes. Finding code: http_status. Verdict FAIL. CI recheck: - {uses: \"epistemedeus/a2a-card-lint@v0.1.0\", with: {url: \"https://a2a.loppee.com/.well-known/agent-card.json\"}} # https://github.com/marketplace/actions/a2a-card-lint. Re-check: https://api.neomorphic.io/api/lab/v1/conformance-index/badge.svg?host=a2a.loppee.com. posted=false."
     }
   ]
 }

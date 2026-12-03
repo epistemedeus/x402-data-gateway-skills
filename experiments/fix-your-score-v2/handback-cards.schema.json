@@ -173,7 +173,7 @@
       "required": ["slug", "url", "uses", "tag", "http_status_observed"],
       "properties": {
         "slug": {
-          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check"]
+          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check", null]
         },
         "url": {"type": "string", "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
         "uses": {"type": "string", "pattern": "^epistemedeus/[a-z0-9-]+@v[0-9]+\\.[0-9]+\\.[0-9]+$"},
@@ -252,6 +252,8 @@
         "impact_reasons",
         "word_count",
         "measurements",
+        "check_ref",
+        "check_source_url",
         "marketplace_slug",
         "marketplace_url",
         "marketplace_tag",
@@ -294,12 +296,14 @@
         },
         "word_count": {"type": "integer", "minimum": 1, "maximum": 119},
         "measurements": {"$ref": "#/$defs/measurements"},
+        "check_ref": {"type": "string", "minLength": 1},
+        "check_source_url": {"type": "string", "pattern": "^https://github.com/"},
         "marketplace_slug": {
-          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check"]
+          "enum": ["x402-cors-and-tags-check", "a2a-card-lint", "mcp-wire-check", null]
         },
-        "marketplace_url": {"type": "string", "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
-        "marketplace_tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
-        "check_command": {"type": "string", "pattern": "^- \\{uses: \"epistemedeus/[a-z0-9-]+@[^\"]+\", with: \\{(?:url|urls): .+\\}\\} # https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "marketplace_url": {"type": ["string", "null"], "pattern": "^https://github.com/marketplace/actions/[a-z0-9-]+$"},
+        "marketplace_tag": {"type": ["string", "null"], "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "check_command": {"type": "string", "pattern": "^- \\{uses: \"epistemedeus/[a-z0-9/-]+@[^\"]+\", with: \\{(?:url|urls): .+\\}\\} # https://github.com/[^ ]+$"},
         "badge_url": {"type": "string", "pattern": "^https://api\\.neomorphic\\.io/api/lab/v1/conformance-index/badge\\.svg\\?host=[A-Za-z0-9.-]+$"},
         "body": {"type": "string", "minLength": 1}
       }
