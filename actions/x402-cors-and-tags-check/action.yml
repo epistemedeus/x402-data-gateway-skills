@@ -1,5 +1,5 @@
 name: x402 CORS and tags check
-description: Fail when an x402 402 hides payment headers, exceeds 5 resource tags, or sends PAYMENT-REQUIRED over 8190 bytes.
+description: Fail when an x402 402 is not browser-readable, exceeds 5 tags, or PAYMENT-REQUIRED exceeds 8190 bytes.
 author: neomorphic
 branding:
   icon: shield
@@ -30,7 +30,7 @@ inputs:
     required: false
     default: "20000"
   preflight:
-    description: Send OPTIONS and require PAYMENT-SIGNATURE in Access-Control-Allow-Headers.
+    description: Send OPTIONS and require payment-signature plus GET.
     required: false
     default: "true"
   strict:

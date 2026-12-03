@@ -1,11 +1,14 @@
 import {
   AIOHTTP_HEADER_LIMIT_BYTES,
+  FETCH_SPEC_URL,
   ISSUE_3803_URL,
   ISSUE_3808_URL,
   LINE_PREFIX,
   LINE_SUFFIX,
   REQUIRED_ALLOW_HEADER,
   REQUIRED_EXPOSE_HEADERS,
+  RESEARCH_METHOD,
+  SAFE_BUDGET_BYTES,
   SPEC_BAZAAR_URL,
   SPEC_HTTP_URL,
   TAG_CAP,
@@ -36,14 +39,84 @@ export function allowsPaymentSignature(value) {
   return names.some((name) => name.toLowerCase() === REQUIRED_ALLOW_HEADER.toLowerCase());
 }
 
+export function allowsMethod(value, method) {
+  const wanted = String(method || '').toLowerCase();
+  return splitHeaderList(value).some((name) => name.toLowerCase() === wanted);
+}
+
+function plainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+export function bazaarParts(decoded) {
+  const extensions = plainObject(decoded) ? decoded.extensions : null;
+  const bazaar = plainObject(extensions) ? extensions.bazaar : null;
+  const info = plainObject(bazaar) && plainObject(bazaar.info);
+  const schema = plainObject(bazaar) && plainObject(bazaar.schema);
+  return { info, schema, ready: info && schema };
+}
+
+export function curlVisibleBazaarHeader(input) {
+  const status = input?.status;
+  const paymentRequired = input?.paymentRequired;
+  if (status !== 402) {
+    return { ok: false, info: false, schema: false, reason: 'not_402' };
+  }
+  if (paymentRequired == null || paymentRequired === '') {
+    return { ok: false, info: false, schema: false, reason: 'missing_payment_required' };
+  }
+  let decoded;
+  try {
+    decoded = decodePaymentRequired(paymentRequired);
+  } catch {
+    return { ok: false, info: false, schema: false, reason: 'undecodable' };
+  }
+  if (!plainObject(decoded)) {
+    return { ok: false, info: false, schema: false, reason: 'not_object' };
+  }
+  const parts = bazaarParts(decoded);
+  if (!parts.ready) {
+    return { ok: false, info: parts.info, schema: parts.schema, reason: 'bazaar_info_or_schema_missing' };
+  }
+  return { ok: true, info: true, schema: true, reason: '' };
+}
+
+export function browserExposableBazaarHeader(exposeHeaders) {
+  const names = splitHeaderList(exposeHeaders);
+  const lower = new Set(names.map((name) => name.toLowerCase()));
+  const wildcard = lower.has('*');
+  const explicit = lower.has('payment-required');
+  if (!explicit && wildcard) {
+    return { ok: false, wildcard: true, explicit: false, reason: 'wildcard_star_does_not_expose' };
+  }
+  if (!explicit) {
+    return { ok: false, wildcard, explicit: false, reason: 'payment_required_not_named' };
+  }
+  return { ok: true, wildcard, explicit: true, reason: '' };
+}
+
+export function allowOriginCoversProbe(allowOrigin, probeOrigin) {
+  if (allowOrigin == null || String(allowOrigin).trim() === '') {
+    return { ok: false, value: null, reason: 'absent' };
+  }
+  const token = String(allowOrigin).trim();
+  const origin = String(probeOrigin || '').trim();
+  if (token === '*' || (origin && token === origin)) return { ok: true, value: token, reason: '' };
+  return { ok: false, value: token, reason: 'origin_mismatch' };
+}
+
 export function paymentRequiredSize(value) {
   const text = value == null ? '' : String(value);
   const valueBytes = Buffer.byteLength(text, 'utf8');
   const lineBytes = Buffer.byteLength(`${LINE_PREFIX}${text}${LINE_SUFFIX}`, 'utf8');
+  const over = valueBytes > AIOHTTP_HEADER_LIMIT_BYTES || lineBytes > AIOHTTP_HEADER_LIMIT_BYTES;
+  const overSafeBudget = valueBytes > SAFE_BUDGET_BYTES || lineBytes > SAFE_BUDGET_BYTES;
   return {
     valueBytes,
     lineBytes,
-    over: valueBytes > AIOHTTP_HEADER_LIMIT_BYTES || lineBytes > AIOHTTP_HEADER_LIMIT_BYTES,
+    over,
+    overSafeBudget,
+    band: over ? 'fail' : (overSafeBudget ? 'warn' : 'pass'),
   };
 }
 
@@ -156,6 +229,16 @@ export function sizeFinding(size) {
   };
 }
 
+export function safeBudgetFinding(size) {
+  return {
+    severity: 'warning',
+    code: 'payment_required_over_safe_budget',
+    valueBytes: size.valueBytes,
+    lineBytes: size.lineBytes,
+    message: `PAYMENT-REQUIRED value is ${size.valueBytes} bytes and the reconstructed line is ${size.lineBytes} bytes. The safe budget is ${SAFE_BUDGET_BYTES} bytes. A size above ${SAFE_BUDGET_BYTES} and at or under ${AIOHTTP_HEADER_LIMIT_BYTES} is a warning. A size above ${AIOHTTP_HEADER_LIMIT_BYTES} fails. ${ISSUE_3803_URL}`,
+  };
+}
+
 export function evaluateChallenge(input) {
   const findings = [];
   const status = input.status;
@@ -184,6 +267,7 @@ export function evaluateChallenge(input) {
   } else {
     size = paymentRequiredSize(paymentRequired);
     if (size.over) findings.push(sizeFinding(size));
+    else if (size.overSafeBudget) findings.push(safeBudgetFinding(size));
     try {
       decoded = decodePaymentRequired(paymentRequired);
       if (decoded && typeof decoded === 'object' && decoded.resource && Object.prototype.hasOwnProperty.call(decoded.resource, 'tags')) {
@@ -257,4 +341,102 @@ export function evaluatePreflight(input) {
     }];
   }
   return [];
+}
+
+function shownHeader(value) {
+  return value == null || value === '' ? '(absent)' : String(value);
+}
+
+export function unavailableBrowserReadable(reason) {
+  return {
+    researchMethod: RESEARCH_METHOD,
+    curl_visible_bazaar_header: false,
+    browser_exposable_bazaar_header: false,
+    allow_origin_covers_probe: false,
+    preflight_allows_payment_signature: null,
+    preflight_allows_get: null,
+    preflight_allow_origin_covers_probe: null,
+    browser_readable_402: false,
+    expose_wildcard: false,
+    reason,
+  };
+}
+
+export function evaluateBrowserReadable(input) {
+  const probeOrigin = input.probeOrigin || 'https://example.com';
+  const curl = curlVisibleBazaarHeader(input);
+  const expose = browserExposableBazaarHeader(input.exposeHeaders);
+  const origin = allowOriginCoversProbe(input.allowOrigin, probeOrigin);
+  const preflight = input.preflight;
+  let signature = null;
+  let method = null;
+  let preflightOrigin = null;
+  const preflightUsable = Boolean(
+    preflight && !preflight.error && preflight.status != null && preflight.status >= 200 && preflight.status < 300,
+  );
+  if (preflight && !preflight.error && preflight.status != null) {
+    signature = preflightUsable ? allowsPaymentSignature(preflight.allowHeaders) : false;
+    method = preflightUsable ? allowsMethod(preflight.allowMethods, 'GET') : false;
+    preflightOrigin = preflightUsable ? allowOriginCoversProbe(preflight.allowOrigin, probeOrigin).ok : false;
+  }
+  const browserReadable = Boolean(
+    curl.ok && expose.ok && origin.ok && signature === true && method === true && preflightOrigin === true,
+  );
+  const findings = [];
+  if (input.status === 402 && !curl.ok && curl.reason !== 'missing_payment_required') {
+    findings.push({
+      severity: 'error',
+      code: 'bazaar_header_not_curl_visible',
+      reason: curl.reason,
+      message: `curl_visible_bazaar_header is false (${curl.reason}). An HTTP 402 PAYMENT-REQUIRED value must decode to an object whose extensions.bazaar.info and extensions.bazaar.schema are both objects. A JSON body is not this check. ${SPEC_BAZAAR_URL}`,
+    });
+  }
+  if ((input.status === 402 || (input.paymentRequired != null && input.paymentRequired !== '')) && !expose.ok) {
+    const fetchNote = expose.reason === 'wildcard_star_does_not_expose'
+      ? ` Fetch exposes every response header when Access-Control-Expose-Headers contains * and credentials mode is not include. When credentials mode is include, * is a literal header name and does not expose PAYMENT-REQUIRED (${FETCH_SPEC_URL}).`
+      : '';
+    findings.push({
+      severity: 'error',
+      code: 'browser_expose_payment_required_missing',
+      reason: expose.reason,
+      wildcard: expose.wildcard,
+      message: `browser_exposable_bazaar_header is false (${expose.reason}). Access-Control-Expose-Headers is ${JSON.stringify(shownHeader(input.exposeHeaders))}. The list must name PAYMENT-REQUIRED. A wildcard * does not name it.${fetchNote} ${SPEC_HTTP_URL}`,
+    });
+  }
+  if (input.status === 402 && !origin.ok) {
+    findings.push({
+      severity: 'error',
+      code: 'cors_allow_origin_missing',
+      allowOrigin: origin.value,
+      message: `Access-Control-Allow-Origin is ${JSON.stringify(shownHeader(input.allowOrigin))}. It must be * or the probe origin ${probeOrigin}. ${SPEC_HTTP_URL}`,
+    });
+  }
+  if (preflightUsable && preflightOrigin === false) {
+    findings.push({
+      severity: 'error',
+      code: 'cors_preflight_allow_origin_missing',
+      message: `OPTIONS returned HTTP ${preflight.status} and Access-Control-Allow-Origin is ${JSON.stringify(shownHeader(preflight.allowOrigin))}. It must be * or the probe origin ${probeOrigin}. ${SPEC_HTTP_URL}`,
+    });
+  }
+  if (preflightUsable && method === false) {
+    findings.push({
+      severity: 'error',
+      code: 'cors_preflight_method_missing',
+      allowMethods: shownHeader(preflight.allowMethods),
+      message: `OPTIONS returned HTTP ${preflight.status} and Access-Control-Allow-Methods is ${JSON.stringify(shownHeader(preflight.allowMethods))}. It does not include GET. A value of * is not the method GET. ${FETCH_SPEC_URL}`,
+    });
+  }
+  return {
+    researchMethod: RESEARCH_METHOD,
+    curl_visible_bazaar_header: curl.ok,
+    browser_exposable_bazaar_header: expose.ok,
+    allow_origin_covers_probe: origin.ok,
+    preflight_allows_payment_signature: signature,
+    preflight_allows_get: method,
+    preflight_allow_origin_covers_probe: preflightOrigin,
+    browser_readable_402: browserReadable,
+    expose_wildcard: expose.wildcard,
+    reason: browserReadable ? '' : 'browser_readable_402_false',
+    findings,
+  };
 }
