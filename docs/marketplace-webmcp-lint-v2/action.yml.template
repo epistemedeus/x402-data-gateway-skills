@@ -1,0 +1,60 @@
+# Packaging template copied from pull request 73 head 8f49b7fbbcaf49bdb841ab0954bf45251aa16780.
+# Pull request 73 merged to main as 177dd42f084e1f2eaca273efb3ac12328796b48f.
+# This file is not an action.yml at the repository root. Do not publish from this path.
+# Re-hash actions/webmcp-lint/action.yml from that merge when the standalone repo is created.
+
+name: WebMCP lint
+description: Unpaid read-only lint of canonical document.modelContext.registerTool, removed navigator.modelContext, and emerging window.toolManager.
+author: SameDayDesk
+branding:
+  icon: cpu
+  color: green
+inputs:
+  paths:
+    description: Local HTML, JS, or TS files or directories. Separate with commas or newlines.
+    required: false
+    default: ""
+  url:
+    description: HTTPS page URL. The check sends GET only and may GET up to 6 script URLs.
+    required: false
+    default: ""
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+  agentic:
+    description: auto, true, or false. auto detects an agentic or MCP page.
+    required: false
+    default: "auto"
+outputs:
+  ok:
+    description: true when the report has no error findings. Strict mode also requires no warnings.
+    value: ${{ steps.check.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.check.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.check.outputs.warning_count }}
+  info_count:
+    description: Number of informational findings. Info does not fail the step, including when strict is true.
+    value: ${{ steps.check.outputs.info_count }}
+  json:
+    description: JSON report. A migration or starter snippet is present only on the finding that needs it.
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_AGENTIC: ${{ inputs.agentic }}
+      run: python3 "$GITHUB_ACTION_PATH/webmcp_lint.py" --from-env --json
