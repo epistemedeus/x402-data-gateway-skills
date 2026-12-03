@@ -1,0 +1,39 @@
+name: Refresh conformance index
+
+# Manual refresh only. No schedule is enabled. This workflow does not push commits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run the unpaid conformance index
+        run: python3 conformance-index/run_index.py --concurrency 8 --host-interval 0.2
+      - name: Print the rate line
+        run: |
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          files = sorted(Path("conformance-index").glob("index-*.json"))
+          payload = json.loads(files[-1].read_text(encoding="utf-8"))
+          counts = payload["counts"]
+          print(
+              files[-1].name,
+              counts["targets"],
+              "PASS",
+              counts["PASS"],
+              "WARN",
+              counts["WARN"],
+              "FAIL",
+              counts["FAIL"],
+          )
+          PY

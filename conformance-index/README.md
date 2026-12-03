@@ -6,13 +6,15 @@ The engine sends `GET`, `HEAD`, and `OPTIONS` only. Every request includes `X-Pi
 
 ## Checks
 
-x402 size uses the raw `PAYMENT-REQUIRED` line, including its CRLF:
+x402 size uses three stored counts. The raw `PAYMENT-REQUIRED` line includes its CRLF. The value is the bytes after the colon and one space. The reconstructed line is the 18 byte prefix `PAYMENT-REQUIRED: `, plus the value, plus CRLF. That reconstructed length is the one the public checker compares with 8,190.
 
 - 6,500 bytes or fewer: PASS
 - 6,501 through 8,190 bytes: WARN
 - more than 8,190 bytes: FAIL
 
-A 402 also needs `Access-Control-Expose-Headers` to name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A bare `*` does not name them. `resource.tags`, when present, must be an array of at most 5 entries. The header value, amount, and payee are not written to the report. The report keeps the line length and the SHA-256 of the raw line.
+The same bands apply to the raw line and to the reconstructed line. A value over 8,190 bytes fails. A full header block over 8,190 bytes fails. A 402 also needs `Access-Control-Expose-Headers` to name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A bare `*` does not name them. `resource.tags`, when present, must be an array of at most 5 entries. The header value, amount, and payee are not written to the report. The report keeps the three lengths and the SHA-256 of the raw line.
+
+A response with `x-vercel-error: DEPLOYMENT_DISABLED`, or an HTML parked-domain body, is left out of the rates. For each new host that does not already have the path, the run sends one sibling GET of `/.well-known/agent-card.json` and keeps the URL when the body is HTTP 200 JSON with a name and a non-empty skills array.
 
 MCP records the HTTP status, whether the GET or OPTIONS body is a JSON-RPC object or a `text/event-stream` body, and the registry `isLatest` flag copied onto the target. This index does not send the JSON-RPC initialize POST.
 
@@ -29,9 +31,11 @@ python3 conformance-index/run_index.py
 
 `run_index.py` reads `conformance-index/targets.json` and writes:
 
-- `conformance-index/index-2026-12-02.json`
-- `conformance-index/INDEX-2026-12-02.md`
+- `conformance-index/index-2026-12-03.json`
+- `conformance-index/INDEX-2026-12-03.md`
 - `conformance-index/badges/`
+
+`index-2026-12-02.json` and `INDEX-2026-12-02.md` stay in place as the 140 endpoint baseline. The 2026-12-03 markdown includes that Before vs After comparison. Host badges are the aggregate file plus the 40 hosts with the most FAIL results. A manual refresh, with no schedule and no push, is `.github/workflows/refresh-conformance-index.yml`.
 
 Targets are URLs copied from the wave 9 packet in this repository, the public discovery catalog, the official MCP registry, and public A2A and storefront documents named in `targets.json`. The baseline JSON is the probe output. A URL is live there only when that run recorded an HTTP status.
 

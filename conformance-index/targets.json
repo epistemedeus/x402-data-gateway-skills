@@ -1,7 +1,7 @@
 {
   "name": "be-delusional-live-public-agent-protocol-conformance-index",
   "contact": "contact@neomorphic.io",
-  "assembled_at": "2026-12-03T02:48:29Z",
+  "assembled_at": "2026-12-03T03:54:19Z",
   "rules": {
     "methods": [
       "GET",
@@ -68,14 +68,24 @@
       "protocol": "storefront",
       "source": "https://www.agenticmcpstores.com/llms.txt",
       "note": "Live llms.txt names auth.md and links trusteed llms.txt URLs."
+    },
+    {
+      "protocol": "x402",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "note": "Run 22 verified live endpoints merged on 2026-12-03. URLs already in this file were not copied. ai-akari.ai was removed after x-vercel-error DEPLOYMENT_DISABLED. New hosts gained one sibling /.well-known/agent-card.json when that GET returned a live card."
+    },
+    {
+      "protocol": "a2a",
+      "source": "sibling /.well-known/agent-card.json",
+      "note": "x-twitter-agentic-research v1.2. One GET per new Run 22 host. Kept only when the body was HTTP 200 JSON with a name and a non-empty skills array."
     }
   ],
   "counts": {
-    "x402": 42,
-    "mcp": 48,
-    "a2a": 32,
+    "x402": 60,
+    "mcp": 63,
+    "a2a": 45,
     "storefront": 18,
-    "total": 140
+    "total": 186
   },
   "targets": [
     {
@@ -253,22 +263,6 @@
       "source_detail": "URL named by the apexfaucet auth.md document and probed in the wave 9 packet.",
       "registry": null,
       "id": "x402-022"
-    },
-    {
-      "protocol": "x402",
-      "url": "https://ai-akari.ai/mcp",
-      "source": "research/wave-9-commons-batch15/REPORT.md",
-      "source_detail": "URL probed in the wave 9 packet. That packet dropped the draft because the 402 was a disabled deployment, not a payable challenge.",
-      "registry": null,
-      "id": "x402-023"
-    },
-    {
-      "protocol": "x402",
-      "url": "https://ai-akari.ai/mcp-trust",
-      "source": "research/wave-9-commons-batch15/REPORT.md",
-      "source_detail": "URL probed in the wave 9 packet. That packet dropped the draft because the 402 was a disabled deployment, not a payable challenge.",
-      "registry": null,
-      "id": "x402-024"
     },
     {
       "protocol": "x402",
@@ -1725,6 +1719,545 @@
       "source_detail": "Index entry contains https://agentosaurus.com/llms.txt.",
       "registry": null,
       "id": "storefront-018"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://search.agent.s.brave.app/res/v1/llm/context?q=rust",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e01. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-043",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://search.agent.s.brave.app/res/v1/web/search?q=rust",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e02. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-044",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agent402.tools/api/tx-receipt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e06. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-045",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://402.com.tr/api/x402/base-receipt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e09. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-046",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://glim.sh/api/v1/twitter/tweets/search",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e11. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-047",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.flashpoint.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e15. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-048",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.kadec0.xyz/v1/token-price",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e16. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-049",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402tap.com/api/weather",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e17. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-050",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://wiki.use.x402atlas.com/summary",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e18. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-051",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.asterpay.io/v1/agent/deep-analysis/:address",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e19. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-052",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://headers.use.x402atlas.com/",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e20. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-053",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://gas.apitoll.cloud/v1/base/gas",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e21. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-054",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e22. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-055",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://kronossignals.com/api/v1/funding-extremes",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e23. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-056",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e24. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-057",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.crawlwitness.com/v1/can-use",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e25. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-058",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402-seller-pmlm.onrender.com/price",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e26. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-059",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.financialdatasets.ai/prices",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e27. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-060",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://readx.sh/api/search/tweets",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e28. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-061",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://x402.botsmith.dev/x/search",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live x402 endpoint e29. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "x402-062",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://facilitator.payai.network/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e31. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "mcp-049",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e32. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "mcp-050",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://developers.quip.network/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e33. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "mcp-051",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.achiral.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e34. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.achiral/mcp",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-052",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.prod.adaptionlabs.ai/api/v1/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e35. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.adaptionlabs/adaption",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-053",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.agentapigate.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e36. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.agentapigate/agentapigate-mcp",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-054",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://alternately.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e37. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.alternately/alternately",
+        "version": "0.1.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-055",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.applyguy.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e39. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.applyguy/apply-guy",
+        "version": "1.0.1",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-056",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.bittuitive.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e40. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.bittuitive.api/bittuitive",
+        "version": "1.4.6",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-057",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://clearpage-x402.vercel.app/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e41. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "app.vercel.clearpage-x402/clearpage",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402&version=latest&limit=100"
+      },
+      "id": "mcp-058",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.allgasnobrakes.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e42. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.allgasnobrakes/agnb",
+        "version": "2.32.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-059",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://chainguard-studio-production.up.railway.app/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e43. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "app.railway.up.chainguard-studio-production/defi-yield-swap-x402-mcp",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402&version=latest&limit=100"
+      },
+      "id": "mcp-060",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://x402-preflight-grokbot.netlify.app/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e44. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "app.netlify.x402-preflight-grokbot/usdc-rpc-reference",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402&version=latest&limit=100"
+      },
+      "id": "mcp-061",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://bankrolled.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e45. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.bankrolled/agent-hub",
+        "version": "1.6.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-062",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://0miss.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live mcp endpoint e46. The URL was not in the 2026-12-02 index. Registry name, version, isLatest, and status were copied from the official registry.",
+      "registry": {
+        "name": "ai.0miss/receptionist",
+        "version": "1.0.0",
+        "is_latest": true,
+        "status": "active",
+        "remote_type": "streamable-http",
+        "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100"
+      },
+      "id": "mcp-063",
+      "cohort": "x-research-cohort-v1",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agent402.tools/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live a2a endpoint e47. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "a2a-033",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agent402.tools/.well-known/agent.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live a2a endpoint e48. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "a2a-034",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://x402.clashofcoins.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live a2a endpoint e49. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "a2a-035",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://x402.clashofcoins.com/.well-known/agent.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/x-research-cohort-v1-20261203/research/x-cohort-v1/new-50-endpoints.json",
+      "source_detail": "Run 22 verified live a2a endpoint e50. The URL was not in the 2026-12-02 index.",
+      "registry": null,
+      "id": "a2a-036",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://x402.asterpay.io/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-037",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://kronossignals.com/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-038",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.crawlwitness.com/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-039",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://readx.sh/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-040",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://x402.botsmith.dev/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-041",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://mcp.agentapigate.ai/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-042",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.bittuitive.ai/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-043",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://chainguard-studio-production.up.railway.app/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-044",
+      "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://bankrolled.ai/.well-known/agent-card.json",
+      "source": "sibling /.well-known/agent-card.json",
+      "source_detail": "x-twitter-agentic-research v1.2 sibling check on a Run 22 host. HTTP 200 JSON with a name and a non-empty skills array.",
+      "registry": null,
+      "id": "a2a-045",
+      "cohort": "x-research-cohort-v1"
     }
   ]
 }
