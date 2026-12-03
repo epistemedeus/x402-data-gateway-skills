@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
@@ -18,7 +19,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 CHECKER = "mcp-registry-lint"
 VERSION = "0.1.0"
@@ -90,6 +91,10 @@ REMEDIATION = (
 )
 
 MAX_BODY_DEFAULT = 2_000_000
+CREDENTIAL_QUERY_KEYS = {
+    "access_token", "api_key", "apikey", "auth", "authorization", "password",
+    "sig", "signature", "token", "x-amz-signature", "x-goog-signature",
+}
 
 
 class UsageError(Exception):
@@ -164,10 +169,11 @@ def new_report():
 
 def load_units(path=None, url=None, timeout=20, max_bytes=2_000_000):
     if path:
-        payload = Path(path).read_text(encoding="utf-8")
-        if len(payload.encode("utf-8")) > max_bytes:
+        with Path(path).open("rb") as handle:
+            payload = handle.read(max_bytes + 1)
+        if len(payload) > max_bytes:
             raise UsageError("units file is larger than the read limit")
-        data = json.loads(payload)
+        data = parse_json_bytes(payload)
     elif url:
         guard_url(url, allow_http=False)
         http, error = http_request(
@@ -181,7 +187,9 @@ def load_units(path=None, url=None, timeout=20, max_bytes=2_000_000):
             raise UsageError(f"units fetch failed: {error}")
         if http["status"] != 200:
             raise UsageError(f"units fetch returned HTTP {http['status']}")
-        data = json.loads(http["body"].decode("utf-8"))
+        if http["truncated"]:
+            raise UsageError("units document is larger than the read limit")
+        data = parse_json_bytes(http["body"])
     else:
         return {}
     records = data.get("data") if isinstance(data, dict) else data
@@ -220,12 +228,32 @@ def address_blocked(hostname):
     return None
 
 
+def checked_url(url):
+    try:
+        parsed = urlsplit(url)
+        parsed.port
+        return parsed
+    except ValueError as exc:
+        raise UsageError("The URL has an invalid host or port.") from exc
+
+
+def display_url(url):
+    try:
+        parts = checked_url(url)
+    except UsageError:
+        return "[invalid URL]"
+    return urlunsplit((parts.scheme, parts.netloc.rsplit("@", 1)[-1], parts.path, "", ""))
+
+
 def guard_url(url, allow_http):
-    parsed = urlsplit(url)
+    parsed = checked_url(url)
     if parsed.scheme not in {"https", "http"} or not parsed.hostname:
         raise UsageError("The URL needs an http or https host.")
-    if parsed.username or parsed.password:
+    if parsed.username is not None:
         raise UsageError("The URL must not contain userinfo.")
+    if parsed.fragment or any(key.lower() in CREDENTIAL_QUERY_KEYS
+                              for key, _ in parse_qsl(parsed.query, keep_blank_values=True)):
+        raise UsageError("The URL must not contain credentials or a fragment.")
     if parsed.scheme == "http":
         try:
             infos = socket.getaddrinfo(parsed.hostname, None)
@@ -249,9 +277,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def http_request(method, url, headers, timeout, max_bytes):
+def http_request(method, url, headers, timeout, max_bytes, *, allow_http=False):
     current = url
-    opener = urllib.request.build_opener(_NoRedirect)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
     last_error = None
     for _hop in range(6):
         request = urllib.request.Request(current, headers=headers, method=method)
@@ -268,19 +296,24 @@ def http_request(method, url, headers, timeout, max_bytes):
                 }, None
         except urllib.error.HTTPError as exc:
             pairs = list(exc.headers.items()) if exc.headers else []
-            raw = exc.read(max_bytes + 1) if exc.fp else b""
             location = next((value for key, value in pairs if key.lower() == "location"), "")
             if exc.code in {301, 302, 303, 307, 308} and location:
-                next_url = urllib.request.urljoin(current, location)
-                parsed = urlsplit(next_url)
-                if parsed.scheme not in {"https", "http"} or not parsed.hostname:
-                    return None, "Redirect target is not http or https."
-                blocked = address_blocked(parsed.hostname)
-                if blocked:
-                    return None, blocked
+                exc.close()
+                try:
+                    next_url = urllib.request.urljoin(current, location)
+                    parsed = guard_url(next_url, allow_http)
+                    if checked_url(current).scheme == "https" and parsed.scheme != "https":
+                        raise UsageError("Redirect left HTTPS.")
+                except (UsageError, ValueError) as error:
+                    return None, str(error) if isinstance(error, UsageError) else "Invalid redirect URL."
                 current = next_url
-                method = "GET"
                 continue
+            try:
+                raw = exc.read(max_bytes + 1) if exc.fp else b""
+            except OSError as error:
+                return None, type(error).__name__
+            finally:
+                exc.close()
             return {
                 "status": exc.code,
                 "reason": exc.reason or "",
@@ -290,7 +323,7 @@ def http_request(method, url, headers, timeout, max_bytes):
                 "url": current,
             }, None
         except Exception as exc:  # noqa: BLE001 - transport failures become findings
-            last_error = str(exc)
+            last_error = type(exc).__name__
             break
     return None, last_error or "Too many redirects."
 
@@ -298,12 +331,12 @@ def http_request(method, url, headers, timeout, max_bytes):
 def fetch(report, url, timeout, max_bytes, allow_http):
     guard_url(url, allow_http)
     headers = {"Accept": "application/json, text/plain;q=0.5", "User-Agent": USER_AGENT}
-    http, error = http_request("GET", url, headers, timeout, max_bytes)
+    http, error = http_request("GET", url, headers, timeout, max_bytes, allow_http=allow_http)
     report["calls"].append(
         {
             "httpMethod": "GET",
-            "url": url,
-            "finalUrl": None if http is None else http.get("url"),
+            "url": display_url(url),
+            "finalUrl": None if http is None else display_url(http["url"]),
             "httpStatus": None if http is None else http.get("status"),
         }
     )
@@ -327,24 +360,24 @@ def load_json_source(report, source, timeout, max_bytes, allow_http, label):
     if re.match(r"^https?://", source, re.IGNORECASE):
         http, error = fetch(report, source, timeout, max_bytes, allow_http)
         if error or http is None:
-            add_finding(report, "error", "transport", f"GET {source} failed before a response: {error}", [QUICKSTART_URL])
+            add_finding(report, "error", "transport", f"GET {display_url(source)} failed before a response: {error}", [QUICKSTART_URL])
             return None
         if http["truncated"]:
-            add_finding(report, "error", "body_too_large", f"GET {source} exceeded the read limit.", [REQUIREMENTS_URL])
+            add_finding(report, "error", "body_too_large", f"GET {display_url(source)} exceeded the read limit.", [REQUIREMENTS_URL])
             return None
         if http["status"] != 200:
             add_finding(
                 report,
                 "error",
                 "transport",
-                f"GET {source} returned HTTP {http['status']}.",
+                f"GET {display_url(source)} returned HTTP {http['status']}.",
                 [QUICKSTART_URL],
             )
             return None
         try:
             payload = parse_json_bytes(http["body"])
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            add_finding(report, "error", "malformed_json", f"{label} body is not JSON ({exc}).", [SCHEMA_URL])
+        except (ValueError, RecursionError) as exc:
+            add_finding(report, "error", "malformed_json", f"{label} body is not JSON ({type(exc).__name__}).", [SCHEMA_URL])
             return None
         ctype = content_type_of(http)
         if ctype and ctype not in {"application/json", "text/json"} and not ctype.endswith("+json"):
@@ -359,14 +392,15 @@ def load_json_source(report, source, timeout, max_bytes, allow_http, label):
     path = Path(source)
     if not path.is_file():
         raise UsageError(f"{label} file was not found: {source}")
-    raw = path.read_bytes()
+    with path.open("rb") as handle:
+        raw = handle.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise UsageError(f"{label} file is larger than the read limit")
     try:
         text = raw.decode("utf-8-sig")
         return json.loads(text)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        add_finding(report, "error", "malformed_json", f"{label} file is not JSON ({exc}).", [SCHEMA_URL])
+    except (ValueError, RecursionError) as exc:
+        add_finding(report, "error", "malformed_json", f"{label} file is not JSON ({type(exc).__name__}).", [SCHEMA_URL])
         return None
 
 
@@ -429,8 +463,12 @@ def lint_transport_url(report, url, label, variables, remote):
             [SCHEMA_URL],
         )
         return
-    parsed = urlsplit(url)
-    if parsed.username or parsed.password:
+    try:
+        parsed = checked_url(url)
+    except UsageError:
+        add_finding(report, "error", "transport_url", f"{label} has an invalid host or port.", [SCHEMA_URL])
+        return
+    if parsed.username is not None:
         add_finding(
             report,
             "warning",
@@ -595,8 +633,12 @@ def lint_repository(report, repository):
     url = repository.get("url")
     if isinstance(url, str) and url and not TRANSPORT_URL_RE.fullmatch(url):
         add_finding(report, "error", "repository_shape", "repository.url must be an http or https URL without spaces.", [SCHEMA_URL])
-    elif isinstance(url, str) and urlsplit(url).username:
-        add_finding(report, "warning", "url_userinfo", "repository.url contains userinfo.", [SCHEMA_URL])
+    elif isinstance(url, str) and url:
+        try:
+            if checked_url(url).username is not None:
+                add_finding(report, "warning", "url_userinfo", "repository.url contains userinfo.", [SCHEMA_URL])
+        except UsageError:
+            add_finding(report, "error", "repository_shape", "repository.url has an invalid host or port.", [SCHEMA_URL])
     subfolder = repository.get("subfolder")
     if subfolder is None:
         return
@@ -623,7 +665,7 @@ def lint_icons(report, icons):
         if not isinstance(src, str) or not src.startswith("https://") or len(src) > 255 or not TRANSPORT_URL_RE.fullmatch(src):
             add_finding(report, "error", "icon_src", f"{label}.src must be an https URL of at most 255 characters.", [SCHEMA_URL])
         mime = icon.get("mimeType")
-        if mime is not None and mime not in {"image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/webp"}:
+        if mime is not None and mime not in ("image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/webp"):
             add_finding(report, "error", "icon_src", f"{label}.mimeType is not one of the schema enum values.", [SCHEMA_URL])
 
 
@@ -662,7 +704,7 @@ def lint_server_json(report, document, source):
     try:
         encoded = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     except (TypeError, ValueError) as exc:
-        add_finding(report, "error", "malformed_json", f"{source} could not be re-encoded as JSON ({exc}).", [SCHEMA_URL])
+        add_finding(report, "error", "malformed_json", f"{source} could not be re-encoded as JSON ({type(exc).__name__}).", [SCHEMA_URL])
         return
     if len(encoded) > DOCUMENT_LIMIT:
         add_finding(
@@ -939,7 +981,7 @@ def lint_glama(report, document, source, mode):
 def glama_request(source):
     if not re.match(r"^https?://", source, re.IGNORECASE):
         return source, "auto"
-    parsed = urlsplit(source)
+    parsed = checked_url(source)
     path = parsed.path or ""
     if path in {"", "/"}:
         url = urlunsplit((parsed.scheme, parsed.netloc, "/.well-known/glama.json", parsed.query, ""))
@@ -1117,21 +1159,21 @@ def collect_registry(report, base, name, timeout, max_bytes, allow_http, max_pag
             exhausted = False
             break
         if error or http is None:
-            add_finding(report, "error", "transport", f"GET {url} failed before a response: {error}", [REGISTRY_URL])
+            add_finding(report, "error", "transport", f"GET {display_url(url)} failed before a response: {error}", [REGISTRY_URL])
             exhausted = False
             break
         if http["status"] != 200:
-            add_finding(report, "error", "registry_http", f"GET {url} returned HTTP {http['status']}.", [OPENAPI_URL, REGISTRY_URL])
+            add_finding(report, "error", "registry_http", f"GET {display_url(url)} returned HTTP {http['status']}.", [OPENAPI_URL, REGISTRY_URL])
             exhausted = False
             break
         if http["truncated"]:
-            add_finding(report, "error", "body_too_large", f"GET {url} exceeded the read limit.", [OPENAPI_URL])
+            add_finding(report, "error", "body_too_large", f"GET {display_url(url)} exceeded the read limit.", [OPENAPI_URL])
             exhausted = False
             break
         try:
             payload = parse_json_bytes(http["body"])
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            add_finding(report, "error", "malformed_json", f"Registry search body is not JSON ({exc}).", [OPENAPI_URL])
+        except (ValueError, RecursionError) as exc:
+            add_finding(report, "error", "malformed_json", f"Registry search body is not JSON ({type(exc).__name__}).", [OPENAPI_URL])
             exhausted = False
             break
         pages.append(payload)
@@ -1160,7 +1202,7 @@ def collect_registry(report, base, name, timeout, max_bytes, allow_http, max_pag
     report["registry"] = {
         "searchedName": name,
         "fetched": bool(pages),
-        "requestUrl": urls[0] if urls else "",
+        "requestUrl": display_url(urls[0]) if urls else "",
         "matched": 0,
         "isLatestTrue": 0,
         "isLatestFalse": 0,
@@ -1207,7 +1249,7 @@ def lint_bazaar_input(report, info):
     kind = payload.get("type")
     if kind == "http":
         method = payload.get("method")
-        if method not in HTTP_METHODS:
+        if not isinstance(method, str) or method not in HTTP_METHODS:
             add_finding(
                 report,
                 "error",
@@ -1226,7 +1268,8 @@ def lint_bazaar_input(report, info):
                 UNIT_BAZAAR_QUERY_BODY,
             )
         if method in BODY_METHODS:
-            if payload.get("bodyType") not in BODY_TYPES or "body" not in payload:
+            body_type = payload.get("bodyType")
+            if not isinstance(body_type, str) or body_type not in BODY_TYPES or "body" not in payload:
                 add_finding(
                     report,
                     "error",
@@ -1241,7 +1284,7 @@ def lint_bazaar_input(report, info):
         if not isinstance(payload.get("inputSchema"), dict):
             add_finding(report, "error", "bazaar_input", "MCP bazaar input requires an inputSchema object.", [BAZAAR_SPEC_URL])
         transport = payload.get("transport")
-        if transport is not None and transport not in MCP_TRANSPORTS:
+        if transport is not None and (not isinstance(transport, str) or transport not in MCP_TRANSPORTS):
             add_finding(
                 report,
                 "error",
@@ -1289,8 +1332,8 @@ def lint_x402(report, status, body, headers, source):
             break
     try:
         document = parse_json_bytes(body or b"")
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        add_finding(report, "error", "x402_body", f"402 body is not JSON ({exc}).", [BAZAAR_SPEC_URL])
+    except (ValueError, RecursionError) as exc:
+        add_finding(report, "error", "x402_body", f"402 body is not JSON ({type(exc).__name__}).", [BAZAAR_SPEC_URL])
         return
     if ctype and ctype not in {"application/json", "text/json"} and not ctype.endswith("+json"):
         add_finding(
@@ -1340,7 +1383,7 @@ def lint_x402(report, status, body, headers, source):
     info = bazaar.get("info")
     payload = lint_bazaar_input(report, info)
     if isinstance(payload, dict):
-        summary["inputType"] = payload.get("type") if payload.get("type") in {"http", "mcp"} else None
+        summary["inputType"] = payload.get("type") if payload.get("type") in ("http", "mcp") else None
         if isinstance(payload.get("method"), str):
             summary["inputMethod"] = payload.get("method")
         if isinstance(payload.get("toolName"), str):
@@ -1407,7 +1450,7 @@ def check(
     if server_json:
         document = load_json_source(report, server_json, timeout, max_bytes, allow_http, "server.json")
         if document is not None:
-            lint_server_json(report, document, server_json)
+            lint_server_json(report, document, display_url(server_json))
             if isinstance(report.get("server"), dict) and isinstance(report["server"].get("version"), str):
                 report["_serverVersion"] = report["server"]["version"]
     search_name = name.strip() if isinstance(name, str) else ""
@@ -1441,9 +1484,9 @@ def check(
         target, mode = glama_request(glama)
         document = load_json_source(report, target, timeout, max_bytes, allow_http, "glama.json")
         if document is not None:
-            lint_glama(report, document, target, mode)
+            lint_glama(report, document, display_url(target), mode)
         elif report.get("glama") is None:
-            report["glama"] = {"source": target, "mode": mode, "schema": None, "maintainerCount": 0, "claimPresent": False}
+            report["glama"] = {"source": display_url(target), "mode": mode, "schema": None, "maintainerCount": 0, "claimPresent": False}
     if x402_url:
         try:
             http, error = fetch(report, x402_url, timeout, max_bytes, allow_http)
@@ -1452,9 +1495,9 @@ def check(
             http, error = None, str(exc)
         if error or http is None:
             if not any(item["code"] == "transport" for item in report["findings"]):
-                add_finding(report, "error", "transport", f"GET {x402_url} failed before a response: {error}", [BAZAAR_SPEC_URL])
+                add_finding(report, "error", "transport", f"GET {display_url(x402_url)} failed before a response: {error}", [BAZAAR_SPEC_URL])
             report["x402"] = {
-                "url": x402_url,
+                "url": display_url(x402_url),
                 "httpStatus": None,
                 "bazaar": False,
                 "ready": False,
@@ -1466,10 +1509,9 @@ def check(
             }
         else:
             if http["truncated"]:
-                add_finding(report, "error", "body_too_large", f"GET {x402_url} exceeded the read limit.", [BAZAAR_SPEC_URL])
-            lint_x402(report, http["status"], http["body"], http["headers"], http["url"])
-            if http["truncated"] and isinstance(report.get("x402"), dict):
-                report["x402"]["ready"] = False
+                add_finding(report, "error", "body_too_large", f"GET {display_url(x402_url)} exceeded the read limit.", [BAZAAR_SPEC_URL])
+            else:
+                lint_x402(report, http["status"], http["body"], http["headers"], display_url(http["url"]))
     report.pop("_serverVersion", None)
     return close_report(report, strict)
 
@@ -1608,6 +1650,8 @@ def parse_args(argv):
         if truthy(os.environ.get("INPUT_ALLOW_HTTP", "")):
             args.allow_http = True
         args.units_url = args.units_url or os.environ.get("INPUT_UNITS_URL", "")
+        if not truthy(os.environ.get("INPUT_UNITS", "true")):
+            args.no_units = True
         args.annotations = True
     if args.timeout is None:
         args.timeout = 20
@@ -1619,8 +1663,10 @@ def parse_args(argv):
         args.registry_url = REGISTRY_URL
     if not args.units_url:
         args.units_url = UNITS_URL
-    if args.timeout <= 0 or args.max_pages <= 0 or args.limit <= 0:
-        raise UsageError("timeout, max pages, and limit must be positive.")
+    if not math.isfinite(args.timeout) or not 0 < args.timeout <= 120:
+        raise UsageError("Timeout must be positive and at most 120 seconds.")
+    if not 1 <= args.max_pages <= 20 or not 1 <= args.limit <= 1000:
+        raise UsageError("Max pages must be 1 to 20, and limit must be 1 to 1000.")
     return args
 
 
@@ -1630,6 +1676,9 @@ def main(argv=None):
         args = parse_args(argv)
     except UsageError as exc:
         sys.stderr.write(str(exc) + "\n")
+        return 2
+    except ValueError:
+        sys.stderr.write("Timeout and page settings must be numbers.\n")
         return 2
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else 2
@@ -1643,7 +1692,7 @@ def main(argv=None):
             units = load_units(path=args.units_file)
         elif not args.no_units:
             units = load_units(url=args.units_url, timeout=min(args.timeout, 20))
-    except (UsageError, OSError, json.JSONDecodeError) as exc:
+    except (UsageError, OSError, ValueError, RecursionError) as exc:
         if args.units_file:
             sys.stderr.write(f"units file: {exc}\n")
             return 2

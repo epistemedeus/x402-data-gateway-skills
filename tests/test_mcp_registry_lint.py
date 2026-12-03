@@ -179,6 +179,40 @@ def assert_escalation(test, blob):
 
 
 class McpRegistryLintTest(unittest.TestCase):
+    def test_malformed_bazaar_values_are_findings(self):
+        for input_shape in (
+            {"type": []},
+            {"type": "http", "method": {}},
+            {"type": "http", "method": "POST", "bodyType": [], "body": {}},
+            {"type": "mcp", "transport": {}, "toolName": "demo", "inputSchema": {}},
+        ):
+            with self.subTest(input_shape=input_shape):
+                doc = bazaar_body()
+                doc["extensions"]["bazaar"]["info"]["input"] = input_shape
+                report = fresh()
+                MOD.lint_x402(report, 402, json.dumps(doc).encode(), [], "https://example.com/test")
+                self.assertIn("bazaar_input", codes(report))
+
+    def test_redirect_credentials_are_refused_then_plain_route_recovers(self):
+        target = [""]
+
+        def routes(path, _handler):
+            if path == "/redirect":
+                return 302, [], "", [("Location", target[0])]
+            return json_response(402, bazaar_body())
+
+        httpd = serve(routes)
+        self.addCleanup(stop, httpd)
+        target[0] = httpd.base + "/resource?access_token=fixture-private-token"
+        options = {"x402_url": httpd.base + "/redirect", "registry": False}
+        report = MOD.check(**options)
+        self.assertIn("transport", codes(report))
+        self.assertEqual([call["path"] for call in httpd.calls], ["/redirect"])
+        self.assertNotIn("fixture-private-token", json.dumps(report))
+        target[0] = httpd.base + "/resource"
+        self.assertTrue(MOD.check(**options)["x402"]["ready"])
+        self.assertFalse(httpd.posts)
+
     def test_stdio_server_passes_without_escalation_or_payment(self):
         report = fresh()
         MOD.lint_server_json(report, valid_server(), "server.json")

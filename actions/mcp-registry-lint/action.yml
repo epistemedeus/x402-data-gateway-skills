@@ -41,6 +41,10 @@ inputs:
     description: Allow public http URLs. Loopback http is allowed without this.
     required: false
     default: "false"
+  units:
+    description: Fetch the Commons catalog. Set false with registry false for local-only manifest lint.
+    required: false
+    default: "true"
   units_url:
     description: Commons units.json URL used to attach fix text.
     required: false
@@ -73,5 +77,6 @@ runs:
         INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_ALLOW_HTTP: ${{ inputs.allow_http }}
+        INPUT_UNITS: ${{ inputs.units }}
         INPUT_UNITS_URL: ${{ inputs.units_url }}
-      run: python3 "$GITHUB_ACTION_PATH/mcp_registry_lint.py" --from-env
+      run: python3 "$GITHUB_ACTION_PATH/mcp_registry_lint.py" --from-env --json

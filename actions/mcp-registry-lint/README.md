@@ -31,6 +31,7 @@ python3 actions/mcp-registry-lint/mcp_registry_lint.py \
   --server-json server.json \
   --glama glama.json \
   --no-registry \
+  --no-units \
   --json
 ```
 
