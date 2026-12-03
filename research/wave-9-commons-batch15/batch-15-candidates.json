@@ -1,0 +1,1658 @@
+{
+  "publish": false,
+  "schema_source": "https://neomorphic.io/commons/units.json",
+  "catalog_unit_count_checked": 258,
+  "generated_from_probes_ended_at": "2026-12-03T00:05:45Z",
+  "measurement": {
+    "method": "curl --http1.1 --max-redirs 0, unpaid GET, Origin https://example.com",
+    "payment_required_raw_line_bytes": "Bytes of the single PAYMENT-REQUIRED header line as curl wrote it, including the terminating CRLF.",
+    "reconstructed_line_bytes": "Byte length of PAYMENT-REQUIRED: plus the header value plus CRLF. This is the line the public checker in actions/x402-cors-and-tags-check measures, and it fails when the value or this line is greater than 8190.",
+    "total_response_header_bytes": "Byte length of the curl -D header file, including the status line, every header line, and the blank line. curl size_header matched this length on every probe.",
+    "pr36_correction": "Pull request 36 stored payment_required_line_bytes equal to the raw line with the CRLF removed, while its text said the count included CRLF. Its summary high of 11873 bytes is the klimalabs header block with the status line removed."
+  },
+  "duplicate_check": {
+    "live_unit_count": 258,
+    "batch14_ids_excluded": [
+      "ku_ddab9939102aeb6ee6ab999e0fb09703",
+      "ku_eb0898b1e1b780fe130aac76c01dfc45"
+    ],
+    "batch14_signature_keys_excluded": [
+      "x402/http/expose-headers-hide-payment-required",
+      "x402/payment-required/resource-tags-over-max"
+    ],
+    "id_collisions": [],
+    "signature_key_collisions": []
+  },
+  "dropped": [
+    {
+      "draft_id": "candidate-m37-2-01",
+      "host": "ai-akari.ai",
+      "reason": "x-vercel-error DEPLOYMENT_DISABLED on both probed paths",
+      "paths": [
+        {
+          "url": "https://ai-akari.ai/mcp",
+          "probed_at": "2026-12-03T00:05:44Z",
+          "status": 402,
+          "x_vercel_error": "DEPLOYMENT_DISABLED",
+          "server": "Vercel",
+          "payment_required_present": false,
+          "total_response_header_bytes": 324,
+          "body_bytes": 57,
+          "body_sha256": "deaef0b6030ffe6fedc2148a0ab97d938e49b47dce19266dae5d551c1ad45b29"
+        },
+        {
+          "url": "https://ai-akari.ai/mcp-trust",
+          "probed_at": "2026-12-03T00:05:45Z",
+          "status": 402,
+          "x_vercel_error": "DEPLOYMENT_DISABLED",
+          "server": "Vercel",
+          "payment_required_present": false,
+          "total_response_header_bytes": 324,
+          "body_bytes": 57,
+          "body_sha256": "deaef0b6030ffe6fedc2148a0ab97d938e49b47dce19266dae5d551c1ad45b29"
+        }
+      ]
+    }
+  ],
+  "count": 20,
+  "units": [
+    {
+      "publish": false,
+      "id": "ku_da2bdc3c46f1fd27288ab9c2c45b783f",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The 402 body is a v2 PaymentRequired document and the PAYMENT-REQUIRED header is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://sigcheckbase.pythonanywhere.com/review at 2026-12-03T00:05:31Z returned HTTP/1.1 402 Payment Required. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 228 bytes. The body is 1882 bytes, SHA-256 5bf56afe5587e6ee941fffae2856a491bb9a8b54124e0d2490220afa5fb5cd05. WWW-Authenticate is the 4 byte token x402. Access-Control-Allow-Origin is *. The body is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 50000). resource.url is https://sigcheckbase.pythonanywhere.com/review. A client that reads only the header sees no price.",
+        "action": "Copy the v2 PaymentRequired document into the PAYMENT-REQUIRED header, and name that header in Access-Control-Expose-Headers."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:31Z",
+        "last_confirmed": "2026-12-03T00:05:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "v2 challenge left in the body only",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "sigcheckbase-body-only-v2-challenge",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/sigcheckbase-body-only-v2-challenge",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Copy the v2 PaymentRequired document into the PAYMENT-REQUIRED header, and name that header in Access-Control-Expose-Headers.",
+          "steps": [
+            "Base64-encode the same PaymentRequired object the body already returns.",
+            "Send it as one PAYMENT-REQUIRED header line whose raw bytes, including CRLF, stay at or under 8190.",
+            "Add PAYMENT-REQUIRED to Access-Control-Expose-Headers."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://sigcheckbase.pythonanywhere.com/review\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://sigcheckbase.pythonanywhere.com/review",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:31Z. status 402. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 228. body_bytes 1882. body_sha256 5bf56afe5587e6ee941fffae2856a491bb9a8b54124e0d2490220afa5fb5cd05."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_f80ccf12c6109960cc67bd939562ca6c",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The catalog 402 sends a PAYMENT-REQUIRED line of 11580 bytes including CRLF, over the 8190 byte line limit. The full header block is 11885 bytes.",
+        "detail": "Unpaid HTTP/1.1 GET of https://x402.klimalabs.com/api/catalog at 2026-12-03T00:05:31Z returned HTTP/1.1 402 Payment Required. The on-wire header name is Payment-Required. The raw PAYMENT-REQUIRED line is 11580 bytes including its CRLF. The header value is 11560 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 11580 bytes. The full response header block, status line included, is 11885 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 9454 bytes, SHA-256 2a4c1758d61e5f458ef2172c251db96e29a45ea7b61bd763b474c045926895d2. The header is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 1000). resource.url is https://x402.klimalabs.com/api/catalog. The body is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 1000). resource.url is https://x402.klimalabs.com/api/catalog. Pull request 36 stored 11578 for this line, which is this raw line with the CRLF removed, and stored 11873 as the header block with the status line removed. This unit keeps those two counts apart.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer. Keep one Bazaar example and move the rest out of the header."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:31Z",
+        "last_confirmed": "2026-12-03T00:05:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes on the catalog route",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "klimalabs-payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/klimalabs-payment-required-line-over-8190",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer. Keep one Bazaar example and move the rest out of the header.",
+          "steps": [
+            "Measure the raw header line including CRLF, and measure the full header block separately.",
+            "Trim extensions.bazaar examples until the raw line is at or under 8190 bytes.",
+            "Keep the line and the full header block as separate CI checks."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://x402.klimalabs.com/api/catalog\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://x402.klimalabs.com/api/catalog",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:31Z. status 402. payment_required_raw_line_bytes_including_crlf 11580. payment_required_value_bytes 11560. reconstructed_line_bytes 11580. total_response_header_bytes 11885. body_bytes 9454. body_sha256 2a4c1758d61e5f458ef2172c251db96e29a45ea7b61bd763b474c045926895d2."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_677cb1bae2fd9ac7275c246efc3be57b",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The crypto news 402 sends a PAYMENT-REQUIRED line of 10620 bytes including CRLF.",
+        "detail": "Unpaid HTTP/1.1 GET of https://x402.ottoai.services/crypto-news at 2026-12-03T00:05:32Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 10620 bytes including its CRLF. The header value is 10600 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 10620 bytes. The full response header block, status line included, is 11171 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 1517 bytes, SHA-256 a6fc1d86f14bca3c3c13068df673a29790f06ce6fa000254b3b538654fbb4652. The header is x402Version 2 with 3 accepts (scheme exact, network eip155:8453, amount 1000; scheme exact, network eip155:8453, amount 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000). resource.url is https://x402.ottoai.services/crypto-news. Access-Control-Expose-Headers already names PAYMENT-REQUIRED. resource.tags has 4 entries.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:32Z",
+        "last_confirmed": "2026-12-03T00:05:32Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes on crypto news",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "ottoai-payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/ottoai-payment-required-line-over-8190",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "Trim Bazaar examples out of the header.",
+            "Re-measure the raw line including CRLF and the full header block as separate numbers."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://x402.ottoai.services/crypto-news\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://x402.ottoai.services/crypto-news",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:32Z. status 402. payment_required_raw_line_bytes_including_crlf 10620. payment_required_value_bytes 10600. reconstructed_line_bytes 10620. total_response_header_bytes 11171. body_bytes 1517. body_sha256 a6fc1d86f14bca3c3c13068df673a29790f06ce6fa000254b3b538654fbb4652."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_9ca85f12bf3aa175ad41fa1bfdf0396c",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The software end of life 402 sends a PAYMENT-REQUIRED line of 9708 bytes including CRLF.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.agentmasterdata.com/v1/reference-data/software-end-of-life at 2026-12-03T00:05:32Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 9708 bytes including its CRLF. The header value is 9688 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 9708 bytes. The full response header block, status line included, is 10572 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 7266 bytes, SHA-256 bd6cc518e45d710e6f71b24fc0a001c935442c78d1e59c59985209602df450f0. The header is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 10000). resource.url is https://api.agentmasterdata.com/v1/reference-data/software-end-of-life. The body repeats that header object.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:32Z",
+        "last_confirmed": "2026-12-03T00:05:32Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes on software end of life",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "agentmasterdata-payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/agentmasterdata-payment-required-line-over-8190",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "Trim the Bazaar example payload in the header.",
+            "Re-measure the raw line including CRLF separately from the full header block."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://api.agentmasterdata.com/v1/reference-data/software-end-of-life\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://api.agentmasterdata.com/v1/reference-data/software-end-of-life",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:32Z. status 402. payment_required_raw_line_bytes_including_crlf 9708. payment_required_value_bytes 9688. reconstructed_line_bytes 9708. total_response_header_bytes 10572. body_bytes 7266. body_sha256 bd6cc518e45d710e6f71b24fc0a001c935442c78d1e59c59985209602df450f0."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_433e9450bc6b1c20ad911a62bd8d155b",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The search 402 sends a PAYMENT-REQUIRED line of 9276 bytes including CRLF.",
+        "detail": "Unpaid HTTP/1.1 GET of https://twitter.use.x402atlas.com/search at 2026-12-03T00:05:33Z returned HTTP/1.1 402 Payment Required. The on-wire header name is Payment-Required. The raw PAYMENT-REQUIRED line is 9276 bytes including its CRLF. The header value is 9256 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 9276 bytes. The full response header block, status line included, is 9525 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 2105 bytes, SHA-256 7935ab4be40e2a7875d27b3c8ae5718fd490a7044131bfa675fa6cf55d86d6db. The header is x402Version 2 with 4 accepts (scheme exact, network eip155:8453, amount 5000; scheme exact, network eip155:137, amount 5000; scheme exact, network eip155:42161, amount 5000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 5000). resource.url is https://twitter.use.x402atlas.com/search. resource.tags has 10 entries.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:33Z",
+        "last_confirmed": "2026-12-03T00:05:33Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes on the search route",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "x402atlas-payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/x402atlas-payment-required-line-over-8190",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "Trim accepts examples and Bazaar samples until the raw line is at or under 8190 bytes.",
+            "Re-measure the raw line including CRLF separately from the full header block."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://twitter.use.x402atlas.com/search\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://twitter.use.x402atlas.com/search",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:33Z. status 402. payment_required_raw_line_bytes_including_crlf 9276. payment_required_value_bytes 9256. reconstructed_line_bytes 9276. total_response_header_bytes 9525. body_bytes 2105. body_sha256 7935ab4be40e2a7875d27b3c8ae5718fd490a7044131bfa675fa6cf55d86d6db."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_83d4263b1b9470dbc4ad12a82691ce4c",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The detect-file-type 402 sends a PAYMENT-REQUIRED line of 8604 bytes including CRLF. The header value is 8584 bytes, within 8190.",
+        "detail": "Unpaid HTTP/1.1 GET of https://convert.guru/api/x402/v1/detect-file-type at 2026-12-03T00:05:33Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8604 bytes including its CRLF. The header value is 8584 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8604 bytes. The full response header block, status line included, is 10291 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 12689 bytes, SHA-256 f234c9d506c42a07090d453a771cfe0874f3a0b690e20e7570805d0cc8f9339e. The header is x402Version 2 with 4 accepts (scheme exact, network eip155:8453, amount 2000; scheme exact, network eip155:137, amount 2000; scheme exact, network eip155:42161, amount 2000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 2000). resource.url is https://convert.guru/api/x402/v1/detect-file-type. Access-Control-Expose-Headers names PAYMENT-REQUIRED. resource.tags has 18 entries. A check that looks only at the value length misses this line.",
+        "action": "Shorten the raw PAYMENT-REQUIRED line, including the name, colon, space, value, and CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:33Z",
+        "last_confirmed": "2026-12-03T00:05:33Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes while the value is within 8190",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "convert-guru-payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/convert-guru-payment-required-line-over-8190",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the raw PAYMENT-REQUIRED line, including the name, colon, space, value, and CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "Measure the value and the reconstructed line separately.",
+            "Trim the header until the reconstructed line is at or under 8190 bytes."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://convert.guru/api/x402/v1/detect-file-type\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://convert.guru/api/x402/v1/detect-file-type",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:33Z. status 402. payment_required_raw_line_bytes_including_crlf 8604. payment_required_value_bytes 8584. reconstructed_line_bytes 8604. total_response_header_bytes 10291. body_bytes 12689. body_sha256 f234c9d506c42a07090d453a771cfe0874f3a0b690e20e7570805d0cc8f9339e."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_ac1b1d3d47243e1ecc757d1d1064d0ec",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The ping 402 puts the challenge in an 8624 byte PAYMENT-REQUIRED line and returns a body of {}.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.402rates.com/v1/ping at 2026-12-03T00:05:34Z returned HTTP/1.1 402 Payment Required. The on-wire header name is Payment-Required. The raw PAYMENT-REQUIRED line is 8624 bytes including its CRLF. The header value is 8604 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8624 bytes. The full response header block, status line included, is 9176 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 2 bytes, SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. The header is x402Version 2 with 4 accepts (scheme exact, network eip155:8453, amount 1000; scheme exact, network eip155:137, amount 1000; scheme exact, network eip155:42161, amount 1000; scheme exact, network eip155:50, amount 1000). resource.url is https://api.402rates.com/v1/ping. Access-Control-Expose-Headers already names payment-required. The body is the two bytes {}.",
+        "action": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and return a PaymentRequired body that matches the header."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:34Z",
+        "last_confirmed": "2026-12-03T00:05:34Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Oversized PAYMENT-REQUIRED line and an empty body",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "402rates-oversized-header-empty-body",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/402rates-oversized-header-empty-body",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and return a PaymentRequired body that matches the header.",
+          "steps": [
+            "Trim Bazaar examples out of the header.",
+            "Return the same challenge in the JSON body."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://api.402rates.com/v1/ping\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://api.402rates.com/v1/ping",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:34Z. status 402. payment_required_raw_line_bytes_including_crlf 8624. payment_required_value_bytes 8604. reconstructed_line_bytes 8624. total_response_header_bytes 9176. body_bytes 2. body_sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_4356cb1b1ad9fc597ce634f2f7a1dd14",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The news 402 sends an 8676 byte PAYMENT-REQUIRED line. The JSON body has no accepts array and no x402Version.",
+        "detail": "Unpaid HTTP/1.1 GET of https://news.apitoll.cloud/v1/cointelegraph/news at 2026-12-03T00:05:35Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8676 bytes including its CRLF. The header value is 8656 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8676 bytes. The full response header block, status line included, is 8911 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 143 bytes, SHA-256 15f0d15a9f0b4b956bfd2e115fac9919bc4df56dc9f8cff6b37e4d922e899115. The header is x402Version 2 with 2 accepts (scheme exact, network eip155:8453, amount 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000). resource.url is https://news.apitoll.cloud/v1/cointelegraph/news. resource.tags has 8 entries. The body keys are error and message. This host is news.apitoll.cloud, a different host from crypto.apitoll.cloud and edgar.apitoll.cloud.",
+        "action": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and put an accepts array in the body that matches the header."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:35Z",
+        "last_confirmed": "2026-12-03T00:05:35Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Oversized PAYMENT-REQUIRED line and a body with no accepts",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "apitoll-news-oversized-header-body-without-accepts",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/apitoll-news-oversized-header-body-without-accepts",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and put an accepts array in the body that matches the header.",
+          "steps": [
+            "Trim the header examples.",
+            "Return the PaymentRequired object in the body as well as the header."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://news.apitoll.cloud/v1/cointelegraph/news\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:35Z. status 402. payment_required_raw_line_bytes_including_crlf 8676. payment_required_value_bytes 8656. reconstructed_line_bytes 8676. total_response_header_bytes 8911. body_bytes 143. body_sha256 15f0d15a9f0b4b956bfd2e115fac9919bc4df56dc9f8cff6b37e4d922e899115."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_c43a99297d564033fd11b6dc9ba43e42",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The spot check 402 sends an 8804 byte PAYMENT-REQUIRED line. The JSON body has no x402Version and no accepts array.",
+        "detail": "Unpaid HTTP/1.1 GET of https://scvd.store/api/buy/spot_check at 2026-12-03T00:05:35Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8804 bytes including its CRLF. The header value is 8784 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8804 bytes. The full response header block, status line included, is 10615 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 28539 bytes, SHA-256 42824125b8067158afd9c52e8433735652f06fd64763a07a3dbe25cf498129a1. The header is x402Version 2 with 6 accepts (scheme exact, network eip155:8453, amount 1000; scheme exact, network eip155:137, amount 1000; scheme exact, network eip155:42161, amount 1000; scheme exact, network eip155:480, amount 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000; scheme exact, network eip155:5042, amount 1000). resource.url is https://scvd.store/api/buy/spot_check. Access-Control-Expose-Headers names PAYMENT-REQUIRED. WWW-Authenticate uses the Payment scheme. The body is a shop document, and this probe did not treat WWW-Authenticate as a substitute for PAYMENT-REQUIRED.",
+        "action": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and return a PaymentRequired body."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:35Z",
+        "last_confirmed": "2026-12-03T00:05:35Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Oversized PAYMENT-REQUIRED line and a body that is not PaymentRequired",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "scvd-oversized-header-body-not-payment-required",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/scvd-oversized-header-body-not-payment-required",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the PAYMENT-REQUIRED line to 8190 bytes or fewer, and return a PaymentRequired body.",
+          "steps": [
+            "Trim the header examples.",
+            "Return the challenge JSON as the body."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://scvd.store/api/buy/spot_check\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://scvd.store/api/buy/spot_check",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:35Z. status 402. payment_required_raw_line_bytes_including_crlf 8804. payment_required_value_bytes 8784. reconstructed_line_bytes 8804. total_response_header_bytes 10615. body_bytes 28539. body_sha256 42824125b8067158afd9c52e8433735652f06fd64763a07a3dbe25cf498129a1."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_f9222d093d050ad345ed2c062639de11",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The 402 is served by pool.linkrra.com, and both the header and the body set resource.url to https://synap402.com/api/billing/x402/chat/completions.",
+        "detail": "Unpaid HTTP/1.1 GET of https://pool.linkrra.com/api/billing/x402/chat/completions at 2026-12-03T00:05:36Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8160 bytes including its CRLF. The header value is 8140 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8160 bytes. The full response header block, status line included, is 9486 bytes. The value is 8140 bytes and the raw line is 8160 bytes, both within 8190. The body is 6629 bytes, SHA-256 a300befef1dcf582df8c31a3dd57dbac1f4c7229e650a3f3b0d91607f4576003. The header is x402Version 2 with 2 accepts (scheme exact, network eip155:8453, amount 1000, maxAmountRequired 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000, maxAmountRequired 1000). resource.url is https://synap402.com/api/billing/x402/chat/completions. The body is x402Version 2 with 2 accepts (scheme exact, network eip155:8453, amount 1000, maxAmountRequired 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000, maxAmountRequired 1000). resource.url is https://synap402.com/api/billing/x402/chat/completions. Access-Control-Expose-Headers names PAYMENT-REQUIRED. The raw line is within 8190 bytes, so size is a separate question from the host mismatch.",
+        "action": "Set resource.url to the URL that returned the 402, https://pool.linkrra.com/api/billing/x402/chat/completions."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:36Z",
+        "last_confirmed": "2026-12-03T00:05:36Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "resource.url names a different host",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "linkrra-resource-url-host-mismatch",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/linkrra-resource-url-host-mismatch",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Set resource.url to the URL that returned the 402, https://pool.linkrra.com/api/billing/x402/chat/completions.",
+          "steps": [
+            "Put the request URL in resource.url in the header and in the body.",
+            "Keep the raw PAYMENT-REQUIRED line at or under 8190 bytes."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://pool.linkrra.com/api/billing/x402/chat/completions\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://pool.linkrra.com/api/billing/x402/chat/completions",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:36Z. status 402. payment_required_raw_line_bytes_including_crlf 8160. payment_required_value_bytes 8140. reconstructed_line_bytes 8160. total_response_header_bytes 9486. body_bytes 6629. body_sha256 a300befef1dcf582df8c31a3dd57dbac1f4c7229e650a3f3b0d91607f4576003."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_bda2a441e9abbd1b61a21d714b87fb06",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The header is x402Version 2 with two accepts entries. The body is x402Version 1 with an empty accepts array.",
+        "detail": "Unpaid HTTP/1.1 GET of https://app.fortiblox.com/api/tokens at 2026-12-03T00:05:37Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 4020 bytes including its CRLF. The header value is 4000 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 4020 bytes. The full response header block, status line included, is 8542 bytes. The value is 4000 bytes and the raw line is 4020 bytes, both within 8190. The body is 372 bytes, SHA-256 3c42205fd0946f1eac202790b93336f05878c197ae04d9e47eb5422c1316e7bb. The header is x402Version 2 with 2 accepts (scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000; scheme exact, network eip155:8453, amount 1000). resource.url is https://app.fortiblox.com/api/tokens. The body is x402Version 1 with an empty accepts array. The body tells the client to read the v2 header.",
+        "action": "Return the same accepts entries in the body that the header already lists, with x402Version 2."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:37Z",
+        "last_confirmed": "2026-12-03T00:05:37Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Body accepts array is empty while the header is not",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "fortiblox-header-v2-body-empty-accepts",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/fortiblox-header-v2-body-empty-accepts",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Return the same accepts entries in the body that the header already lists, with x402Version 2.",
+          "steps": [
+            "Decode the PAYMENT-REQUIRED header.",
+            "Write that object as the JSON body."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://app.fortiblox.com/api/tokens\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://app.fortiblox.com/api/tokens",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:37Z. status 402. payment_required_raw_line_bytes_including_crlf 4020. payment_required_value_bytes 4000. reconstructed_line_bytes 4020. total_response_header_bytes 8542. body_bytes 372. body_sha256 3c42205fd0946f1eac202790b93336f05878c197ae04d9e47eb5422c1316e7bb."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_a3b33e50259693e39cc7e0cf66a72156",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The header is x402Version 2, network eip155:8453, amount 1000000. The body is x402Version 1, network base, maxAmountRequired 1000000.",
+        "detail": "Unpaid HTTP/1.1 GET of https://cheaptokens.ai/api/buy at 2026-12-03T00:05:37Z returned HTTP/1.1 402 Payment Required. The on-wire header name is Payment-Required. The raw PAYMENT-REQUIRED line is 4264 bytes including its CRLF. The header value is 4244 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 4264 bytes. The full response header block, status line included, is 11276 bytes. The value is 4244 bytes and the raw line is 4264 bytes, both within 8190. The body is 4930 bytes, SHA-256 0826e46fb6cbe7a46d1f82e5cd1730fad6e40caaf415084528d27baddcc1b161. The header is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 1000000). resource.url is https://cheaptokens.ai/api/buy. The body is x402Version 1 with 1 accepts (scheme exact, network base, maxAmountRequired 1000000). resource.url is None. The header resource.tags count is 8.",
+        "action": "Send x402Version 2, network eip155:8453, and amount 1000000 in the body as well as the header."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:37Z",
+        "last_confirmed": "2026-12-03T00:05:37Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Body is v1 while the header is v2",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "cheaptokens-header-v2-body-v1",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/cheaptokens-header-v2-body-v1",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Send x402Version 2, network eip155:8453, and amount 1000000 in the body as well as the header.",
+          "steps": [
+            "Stop writing the v1 field maxAmountRequired and the network name base.",
+            "Repeat the header accepts entry in the body."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://cheaptokens.ai/api/buy\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://cheaptokens.ai/api/buy",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:37Z. status 402. payment_required_raw_line_bytes_including_crlf 4264. payment_required_value_bytes 4244. reconstructed_line_bytes 4264. total_response_header_bytes 11276. body_bytes 4930. body_sha256 0826e46fb6cbe7a46d1f82e5cd1730fad6e40caaf415084528d27baddcc1b161."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_2284e23839520cf1b2bda38cfc965c42",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The header is x402Version 2, network eip155:8453, amount 2000, and Access-Control-Expose-Headers names PAYMENT-REQUIRED. The body is x402Version 1, network base, maxAmountRequired 2000.",
+        "detail": "Unpaid HTTP/1.1 GET of https://paid-md.hihat.workers.dev/md at 2026-12-03T00:05:37Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 3396 bytes including its CRLF. The header value is 3376 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 3396 bytes. The full response header block, status line included, is 4207 bytes. The value is 3376 bytes and the raw line is 3396 bytes, both within 8190. The body is 4901 bytes, SHA-256 76b00c92caf23b04edb60b2d83eaf8d68f716b379f9ef0624a1bd5f2e7da42b6. The header is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 2000). resource.url is https://paid-md.hihat.workers.dev/md. The body is x402Version 1 with 1 accepts (scheme exact, network base, maxAmountRequired 2000). resource.url is https://paid-md.hihat.workers.dev/md. This probe did not call a free query flag.",
+        "action": "Send the v2 accepts entry in the body, using network eip155:8453 and amount 2000."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:37Z",
+        "last_confirmed": "2026-12-03T00:05:37Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Body is v1 while the exposed header is v2",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "hihat-header-v2-body-v1-exposed",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/hihat-header-v2-body-v1-exposed",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Send the v2 accepts entry in the body, using network eip155:8453 and amount 2000.",
+          "steps": [
+            "Replace the body challenge with the decoded PAYMENT-REQUIRED object.",
+            "Keep PAYMENT-REQUIRED in Access-Control-Expose-Headers."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://paid-md.hihat.workers.dev/md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://paid-md.hihat.workers.dev/md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:37Z. status 402. payment_required_raw_line_bytes_including_crlf 3396. payment_required_value_bytes 3376. reconstructed_line_bytes 3396. total_response_header_bytes 4207. body_bytes 4901. body_sha256 76b00c92caf23b04edb60b2d83eaf8d68f716b379f9ef0624a1bd5f2e7da42b6."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_a37897c1f3b653743ceece566723e159",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The header is x402Version 2, network eip155:8453, amount 10000. The body is x402Version 1, network base, and says an X-PAYMENT header is required.",
+        "detail": "Unpaid HTTP/1.1 GET of https://agents.dyoeway.org/verify at 2026-12-03T00:05:38Z returned HTTP/1.1 402 Payment Required. The on-wire header name is Payment-Required. The raw PAYMENT-REQUIRED line is 7880 bytes including its CRLF. The header value is 7860 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 7880 bytes. The full response header block, status line included, is 8399 bytes. The value is 7860 bytes and the raw line is 7880 bytes, both within 8190. The body is 964 bytes, SHA-256 899b524931e50d8bf61a8147587ab17ca84c7c46ee6559d31fb4240db81340f8. The header is x402Version 2 with 1 accepts (scheme exact, network eip155:8453, amount 10000). resource.url is https://agents.dyoeway.org/verify. The body is x402Version 1 with 1 accepts (scheme exact, network base, amount 10000, maxAmountRequired 10000). resource.url is None.",
+        "action": "Describe the v2 PAYMENT-SIGNATURE retry in the body, and use network eip155:8453 there too."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:38Z",
+        "last_confirmed": "2026-12-03T00:05:38Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Body asks for the v1 payment header",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "dyoeway-body-asks-for-x-payment",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/dyoeway-body-asks-for-x-payment",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Describe the v2 PAYMENT-SIGNATURE retry in the body, and use network eip155:8453 there too.",
+          "steps": [
+            "Match the body x402Version, network, and amount to the header.",
+            "Name PAYMENT-SIGNATURE as the retry header."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://agents.dyoeway.org/verify\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://agents.dyoeway.org/verify",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:38Z. status 402. payment_required_raw_line_bytes_including_crlf 7880. payment_required_value_bytes 7860. reconstructed_line_bytes 7880. total_response_header_bytes 8399. body_bytes 964. body_sha256 899b524931e50d8bf61a8147587ab17ca84c7c46ee6559d31fb4240db81340f8."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_7eb0a73d60d9a3b0fe7f3a42adfc55f1",
+      "version": 1,
+      "domains": [
+        "x402"
+      ],
+      "insight": {
+        "summary": "The header is x402Version 2, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 80000. The body is x402Version 1, network solana, maxAmountRequired 80000.",
+        "detail": "Unpaid HTTP/1.1 GET of https://mpp.hyreagent.fun/trenches/new-tokens at 2026-12-03T00:05:38Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 852 bytes including its CRLF. The header value is 832 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 852 bytes. The full response header block, status line included, is 1513 bytes. The value is 832 bytes and the raw line is 852 bytes, both within 8190. The body is 1535 bytes, SHA-256 84e94603ef8022314e8d3175aabc47c6020e15943dfeb2ccf24cd0cfbd204960. The header is x402Version 2 with 1 accepts (scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 80000). resource.url is https://mpp.hyreagent.fun/trenches/new-tokens. The body is x402Version 1 with 1 accepts (scheme exact, network solana, maxAmountRequired 80000). resource.url is None. Access-Control-Expose-Headers names PAYMENT-REQUIRED. The raw line is 852 bytes.",
+        "action": "Send network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp and amount 80000 in a v2 body."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:38Z",
+        "last_confirmed": "2026-12-03T00:05:38Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Body uses the v1 Solana network name",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "hyreagent-body-v1-solana-network-name",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/hyreagent-body-v1-solana-network-name",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Send network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp and amount 80000 in a v2 body.",
+          "steps": [
+            "Replace the body network name solana with the CAIP-2 network from the header.",
+            "Set the body x402Version to 2."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://mpp.hyreagent.fun/trenches/new-tokens\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://mpp.hyreagent.fun/trenches/new-tokens",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:38Z. status 402. payment_required_raw_line_bytes_including_crlf 852. payment_required_value_bytes 832. reconstructed_line_bytes 852. total_response_header_bytes 1513. body_bytes 1535. body_sha256 84e94603ef8022314e8d3175aabc47c6020e15943dfeb2ccf24cd0cfbd204960."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_ee310763f701cba44b14a63659ca495c",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "Both paths send a v2 header and a v1 body with network base. Access-Control-Allow-Origin is * and Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://oden.on1.uno/compile-check at 2026-12-03T00:05:39Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 2160 bytes including its CRLF. The header value is 2140 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 2160 bytes. The full response header block, status line included, is 2763 bytes. The value is 2140 bytes and the raw line is 2160 bytes, both within 8190. The body is 1037 bytes, SHA-256 698b3bc425bfd4e92d06c2d43b3ff4d9e289d28329c2398c37a2d26476185fba. Unpaid HTTP/1.1 GET of https://oden.on1.uno/verify at 2026-12-03T00:05:40Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 2144 bytes including its CRLF. The header value is 2124 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 2144 bytes. The full response header block, status line included, is 2749 bytes. The value is 2124 bytes and the raw line is 2144 bytes, both within 8190. The body is 1039 bytes, SHA-256 0df5a5c009caee607a83b6a3f5fe1048d14abce1a186158095f6583222b55e72. compile-check asks for amount 10000. verify asks for amount 50000. A browser on this origin cannot read PAYMENT-REQUIRED.",
+        "action": "Repeat the v2 header challenge in the body, and add PAYMENT-REQUIRED and PAYMENT-RESPONSE to Access-Control-Expose-Headers."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:39Z",
+        "last_confirmed": "2026-12-03T00:05:40Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "v1 body and an empty expose list",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "oden-header-v2-body-v1-empty-expose",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/oden-header-v2-body-v1-empty-expose",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Repeat the v2 header challenge in the body, and add PAYMENT-REQUIRED and PAYMENT-RESPONSE to Access-Control-Expose-Headers.",
+          "steps": [
+            "Match each body to its own header amount and network eip155:8453.",
+            "Expose PAYMENT-REQUIRED on both paths."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://oden.on1.uno/compile-check\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://oden.on1.uno/verify\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://oden.on1.uno/compile-check",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:39Z. status 402. payment_required_raw_line_bytes_including_crlf 2160. payment_required_value_bytes 2140. reconstructed_line_bytes 2160. total_response_header_bytes 2763. body_bytes 1037. body_sha256 698b3bc425bfd4e92d06c2d43b3ff4d9e289d28329c2398c37a2d26476185fba."
+          },
+          {
+            "kind": "probe",
+            "url": "https://oden.on1.uno/verify",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:40Z. status 402. payment_required_raw_line_bytes_including_crlf 2144. payment_required_value_bytes 2124. reconstructed_line_bytes 2144. total_response_header_bytes 2749. body_bytes 1039. body_sha256 0df5a5c009caee607a83b6a3f5fe1048d14abce1a186158095f6583222b55e72."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_75da5090b880b91ee4f042e849050cbd",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "Access-Control-Allow-Origin is * and Access-Control-Expose-Headers lists X-Payment-Response and PAYMENT-RESPONSE only.",
+        "detail": "Unpaid HTTP/1.1 GET of https://hypernatt.com/api/m2m/liq-radar at 2026-12-03T00:05:40Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 5048 bytes including its CRLF. The header value is 5028 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 5048 bytes. The full response header block, status line included, is 5696 bytes. The value is 5028 bytes and the raw line is 5048 bytes, both within 8190. The body is 3770 bytes, SHA-256 a118937f24d2543562d18894ca792a26b0d17cf101fefe77bbf5b41690e8ecb5. The header is x402Version 2 with 2 accepts (scheme exact, network eip155:8453, amount 1000, maxAmountRequired 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000, maxAmountRequired 1000). resource.url is https://hypernatt.com/api/m2m/liq-radar. The body is x402Version 2 with 2 accepts (scheme exact, network eip155:8453, amount 1000, maxAmountRequired 1000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 1000, maxAmountRequired 1000). resource.url is https://hypernatt.com/api/m2m/liq-radar. Server-side clients that read the header directly can see the price. A browser cannot read PAYMENT-REQUIRED.",
+        "action": "Add PAYMENT-REQUIRED to Access-Control-Expose-Headers."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:40Z",
+        "last_confirmed": "2026-12-03T00:05:40Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Browser expose list omits PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "hypernatt-expose-omits-payment-required",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/hypernatt-expose-omits-payment-required",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Add PAYMENT-REQUIRED to Access-Control-Expose-Headers.",
+          "steps": [
+            "Keep the existing PAYMENT-RESPONSE name.",
+            "Add PAYMENT-REQUIRED to the same expose list."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://hypernatt.com/api/m2m/liq-radar\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://hypernatt.com/api/m2m/liq-radar",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:40Z. status 402. payment_required_raw_line_bytes_including_crlf 5048. payment_required_value_bytes 5028. reconstructed_line_bytes 5048. total_response_header_bytes 5696. body_bytes 3770. body_sha256 a118937f24d2543562d18894ca792a26b0d17cf101fefe77bbf5b41690e8ecb5."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_da34198e34da016352c1ab226e390cbf",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "Both 402 responses send Access-Control-Allow-Origin * and do not send Access-Control-Expose-Headers.",
+        "detail": "Unpaid HTTP/1.1 GET of https://agent.massive.com/v2/reference/news at 2026-12-03T00:05:41Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 5636 bytes including its CRLF. The header value is 5616 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 5636 bytes. The full response header block, status line included, is 5890 bytes. The value is 5616 bytes and the raw line is 5636 bytes, both within 8190. The body is 96 bytes, SHA-256 0a32141aa8c76c645d9ddb3d0fd78adc0e2076ce57832aef40013d4d41c33d5c. Unpaid HTTP/1.1 GET of https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers at 2026-12-03T00:05:41Z returned HTTP/1.1 402 Payment Required. The on-wire header name is payment-required. The raw PAYMENT-REQUIRED line is 3224 bytes including its CRLF. The header value is 3204 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 3224 bytes. The full response header block, status line included, is 3478 bytes. The value is 3204 bytes and the raw line is 3224 bytes, both within 8190. The body is 96 bytes, SHA-256 0a32141aa8c76c645d9ddb3d0fd78adc0e2076ce57832aef40013d4d41c33d5c. Each header is x402Version 2, network eip155:8453, amount 10000, for its own URL. Both bodies are 96 bytes with the same SHA-256 and the keys message and status. The snapshot route line is 3224 bytes including CRLF. Pull request 36 stored 3146 for that line with the CRLF removed, so the line has grown since that draft.",
+        "action": "Add Access-Control-Expose-Headers with PAYMENT-REQUIRED and PAYMENT-RESPONSE."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:41Z",
+        "last_confirmed": "2026-12-03T00:05:41Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Allow-origin star with no expose list",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "massive-allow-origin-star-no-expose",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/massive-allow-origin-star-no-expose",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Add Access-Control-Expose-Headers with PAYMENT-REQUIRED and PAYMENT-RESPONSE.",
+          "steps": [
+            "Expose PAYMENT-REQUIRED on both routes.",
+            "Keep each resource.url equal to the route that returned the 402."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://agent.massive.com/v2/reference/news\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://agent.massive.com/v2/reference/news",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:41Z. status 402. payment_required_raw_line_bytes_including_crlf 5636. payment_required_value_bytes 5616. reconstructed_line_bytes 5636. total_response_header_bytes 5890. body_bytes 96. body_sha256 0a32141aa8c76c645d9ddb3d0fd78adc0e2076ce57832aef40013d4d41c33d5c."
+          },
+          {
+            "kind": "probe",
+            "url": "https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:41Z. status 402. payment_required_raw_line_bytes_including_crlf 3224. payment_required_value_bytes 3204. reconstructed_line_bytes 3224. total_response_header_bytes 3478. body_bytes 96. body_sha256 0a32141aa8c76c645d9ddb3d0fd78adc0e2076ce57832aef40013d4d41c33d5c."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_9299cb12433ad3640f1a9cecff2a8b9d",
+      "version": 1,
+      "domains": [
+        "x402",
+        "agent-discovery"
+      ],
+      "insight": {
+        "summary": "https://apexfaucet.xyz/auth.md returns HTTP 200 and points a GET at /api/agents/autoregister. That GET returns HTTP 402 with no PAYMENT-REQUIRED header.",
+        "detail": "Unpaid HTTP/1.1 GET of https://apexfaucet.xyz/auth.md at 2026-12-03T00:05:41Z returned HTTP/1.1 200 OK. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 1593 bytes. The body is 6532 bytes, SHA-256 78a79cbb12ee400b6757af8486d30b62f0060fab8ccd32a9c07ae76195451233. Unpaid HTTP/1.1 GET of https://apexfaucet.xyz/api/agents/autoregister at 2026-12-03T00:05:42Z returned HTTP/1.1 402 Payment Required. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 1873 bytes. The body is 393 bytes, SHA-256 bba01afb597da9c7d996767b54cfab1f0e97519d4d944317161fb268d924bce0. The auth.md response Content-Type is application/octet-stream and the body is 6532 bytes. Its text names GET https://apexfaucet.xyz/api/agents/autoregister. The GET body is 393 bytes and its error string is \"this data is paid for programs\". This probe sent no POST and no payment header.",
+        "action": "On the unpaid GET, return a PAYMENT-REQUIRED header whose raw line, including CRLF, is at or under 8190 bytes."
+      },
+      "context": {
+        "languages": [
+          "python",
+          "typescript"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "payment-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:41Z",
+        "last_confirmed": "2026-12-03T00:05:42Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Registration GET returns 402 with no PAYMENT-REQUIRED header",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "x402-http",
+          "code": "apexfaucet-402-missing-payment-required",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "x402/x402-http/apexfaucet-402-missing-payment-required",
+          "versions": "x402 v2 HTTP transport"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "On the unpaid GET, return a PAYMENT-REQUIRED header whose raw line, including CRLF, is at or under 8190 bytes.",
+          "steps": [
+            "Keep auth.md as the discovery document.",
+            "Put the payable challenge in the PAYMENT-REQUIRED header on GET /api/agents/autoregister."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://apexfaucet.xyz/auth.md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://apexfaucet.xyz/api/agents/autoregister\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://apexfaucet.xyz/auth.md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:41Z. status 200. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 1593. body_bytes 6532. body_sha256 78a79cbb12ee400b6757af8486d30b62f0060fab8ccd32a9c07ae76195451233."
+          },
+          {
+            "kind": "probe",
+            "url": "https://apexfaucet.xyz/api/agents/autoregister",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:42Z. status 402. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 1873. body_bytes 393. body_sha256 bba01afb597da9c7d996767b54cfab1f0e97519d4d944317161fb268d924bce0."
+          },
+          {
+            "kind": "spec",
+            "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+            "observed_at": "2026-12-03",
+            "note": "Cited by actions/x402-cors-and-tags-check in this repository as the v2 HTTP transport spec."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "publish": false,
+      "id": "ku_0074819cc0e8eb49a18eee80124243a5",
+      "version": 1,
+      "domains": [
+        "http",
+        "agent-discovery"
+      ],
+      "insight": {
+        "summary": "GET https://getlago.com/AUTH.md and GET https://getlago.com/BILLING.md return HTTP 404. GET https://getlago.com/auth.md returns HTTP 200 text/markdown. GET https://getlago.com/billing.md also returns HTTP 404.",
+        "detail": "Unpaid HTTP/1.1 GET of https://getlago.com/AUTH.md at 2026-12-03T00:05:42Z returned HTTP/1.1 404 Not Found. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 613 bytes. The body is 63379 bytes, SHA-256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d. Unpaid HTTP/1.1 GET of https://getlago.com/BILLING.md at 2026-12-03T00:05:42Z returned HTTP/1.1 404 Not Found. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 613 bytes. The body is 63379 bytes, SHA-256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d. Unpaid HTTP/1.1 GET of https://getlago.com/auth.md at 2026-12-03T00:05:43Z returned HTTP/1.1 200 OK. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 404 bytes. The body is 1907 bytes, SHA-256 4f98edb4945b45cdfb02d876f220a183046b8d3c50e9408f2965bfe5eb68de0e. Unpaid HTTP/1.1 GET of https://getlago.com/billing.md at 2026-12-03T00:05:43Z returned HTTP/1.1 404 Not Found. The response has no PAYMENT-REQUIRED header. The full response header block, status line included, is 613 bytes. The body is 63379 bytes, SHA-256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d. The two uppercase 404 bodies and the lowercase billing.md 404 body share one SHA-256. www.getlago.com answers HTTP 301 to the same path on getlago.com, preserving case. The lowercase auth.md document describes bearer API keys. This probe did not find a lowercase billing.md document.",
+        "action": "Serve the auth document at AUTH.md, or redirect AUTH.md to auth.md. Publish BILLING.md only when a billing document exists."
+      },
+      "context": {
+        "pattern": "agent-discovery"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T00:05:42Z",
+        "last_confirmed": "2026-12-03T00:05:43Z"
+      },
+      "tier": "public",
+      "created_by": "research:wave-9-commons-batch15",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Uppercase AUTH.md and BILLING.md return 404 while lowercase auth.md returns 200",
+        "neomorphic:signature": {
+          "surface": "http",
+          "provider": "discovery",
+          "code": "getlago-auth-md-case-mismatch",
+          "http": 404,
+          "environment": "unpaid HTTP/1.1 GET with Origin https://example.com",
+          "key": "http/discovery/getlago-auth-md-case-mismatch"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Serve the auth document at AUTH.md, or redirect AUTH.md to auth.md. Publish BILLING.md only when a billing document exists.",
+          "steps": [
+            "Return the auth.md document for AUTH.md, with Content-Type text/markdown.",
+            "Add BILLING.md when a billing document is ready. Both cases 404 today."
+          ],
+          "snippet": {
+            "lang": "sh",
+            "text": "curl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://getlago.com/AUTH.md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://getlago.com/BILLING.md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://getlago.com/auth.md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'\ncurl --http1.1 --max-redirs 0 -sS -D /tmp/hdr -o /tmp/body -A \"x402-commons-batch15-readonly/1.0 (unpaid GET; contact@neomorphic.io)\" -H \"Accept: application/json, text/plain;q=0.9, */*;q=0.1\" -H \"Origin: https://example.com\" --max-time 25 \"https://getlago.com/billing.md\"\npython3 -c 'from pathlib import Path; raw=Path(\"/tmp/hdr\").read_bytes(); print(\"total_response_header_bytes\", len(raw)); lines=raw.split(b\"\\r\\n\\r\\n\",1)[0].split(b\"\\r\\n\"); [print(\"payment_required_raw_line_bytes\", len(line)+2) for line in lines[1:] if line.lower().startswith(b\"payment-required:\")]'"
+          }
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "probe",
+            "url": "https://getlago.com/AUTH.md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:42Z. status 404. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 613. body_bytes 63379. body_sha256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d."
+          },
+          {
+            "kind": "probe",
+            "url": "https://getlago.com/BILLING.md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:42Z. status 404. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 613. body_bytes 63379. body_sha256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d."
+          },
+          {
+            "kind": "probe",
+            "url": "https://getlago.com/auth.md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:43Z. status 200. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 404. body_bytes 1907. body_sha256 4f98edb4945b45cdfb02d876f220a183046b8d3c50e9408f2965bfe5eb68de0e."
+          },
+          {
+            "kind": "probe",
+            "url": "https://getlago.com/billing.md",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T00:05:43Z. status 404. payment_required_raw_line_bytes_including_crlf absent. payment_required_value_bytes 0. reconstructed_line_bytes None. total_response_header_bytes 613. body_bytes 63379. body_sha256 b741898b31891470c27534a60d04a0b7e34f7501a5bfab861f23740bb8c65b7d."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "research",
+          "name": "wave-9 commons batch 15"
+        },
+        "neomorphic:escalation": "publisher",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    }
+  ]
+}
