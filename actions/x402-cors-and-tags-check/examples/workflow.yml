@@ -16,6 +16,8 @@ jobs:
           specs: openapi.json
 
 # Replace <ref> with a commit or tag that contains this action.
+# Marketplace latestRelease observed on 2026-12-03 is v0.1.0.
+# The checker in this tree is 0.2.0 and is not that published tag.
 # This file is an example. It is not a workflow in .github/workflows, and it
 # does not publish a status badge. Badge instructions:
 # https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge

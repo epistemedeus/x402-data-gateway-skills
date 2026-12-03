@@ -6,16 +6,25 @@ import {
   CONTACT,
   CORS_UNIT_ID,
   DEFAULT_UNITS_URL,
+  FETCH_SPEC_URL,
   HANDOFF_LINKS,
   HEADER_SIZE_UNIT_ID,
   ISSUE_3803_URL,
+  RESEARCH_METHOD,
+  SAFE_BUDGET_BYTES,
   SPEC_BAZAAR_URL,
   SPEC_HTTP_URL,
 } from './constants.mjs';
 import { compareCatalog } from './catalog.mjs';
 import { parseAndCheckOpenApi } from './openapi.mjs';
 import { assertProbeUrl, fetchText, probeUrl } from './probe.mjs';
-import { checkTags, evaluateChallenge, evaluatePreflight } from './rules.mjs';
+import {
+  checkTags,
+  evaluateBrowserReadable,
+  evaluateChallenge,
+  evaluatePreflight,
+  unavailableBrowserReadable,
+} from './rules.mjs';
 import { buildEnvelope } from './commons-candidate.mjs';
 import { attachUnits, recordsFromUnits } from './units.mjs';
 
@@ -43,6 +52,11 @@ Options:
 The process exits 0 when there is no error. It exits 1 when a check fails.
 It exits 2 when the arguments are not usable.
 No wallet, signature, payment, or telemetry is sent.
+Probes send X-Pilot-QA: 1. Count them as agent traffic. Do not count them as customer revenue.
+browser_readable_402 requires curl_visible_bazaar_header, an explicit PAYMENT-REQUIRED
+expose name (* does not expose it on a credentialed request), Access-Control-Allow-Origin
+of * or the probe origin, and an OPTIONS preflight that allows payment-signature and GET.
+The safe budget is ${SAFE_BUDGET_BYTES} bytes. Above ${SAFE_BUDGET_BYTES} and at or under 8190 warns.
 `;
 
 function splitList(value) {
@@ -205,7 +219,13 @@ async function checkUrl(target, options, units, catalog) {
       code: 'probe_failed',
       message: `Probe failed for ${target}: ${error.message}`,
     }], units);
-    return { target, kind: 'url', http: null, findings };
+    return {
+      target,
+      kind: 'url',
+      http: null,
+      browserReadable: unavailableBrowserReadable('probe_failed'),
+      findings,
+    };
   }
   if (probed.overflow) {
     const findings = applyUnits([{
@@ -213,10 +233,25 @@ async function checkUrl(target, options, units, catalog) {
       code: 'payment_required_unreadable',
       message: `The unpaid GET failed before a 402 could be read (${probed.message}). Node reports this when response headers exceed its limit. aiohttp's documented line limit is 8190 bytes (${ISSUE_3803_URL}). This checker did not execute aiohttp.`,
     }], units);
-    return { target, kind: 'url', http: { overflow: true }, findings };
+    return {
+      target,
+      kind: 'url',
+      http: { overflow: true },
+      browserReadable: unavailableBrowserReadable('payment_required_unreadable'),
+      findings,
+    };
   }
   const evaluated = evaluateChallenge(probed.get);
   const findings = [...evaluated.findings];
+  const browser = evaluateBrowserReadable({
+    status: probed.get.status,
+    paymentRequired: probed.get.paymentRequired,
+    exposeHeaders: probed.get.exposeHeaders,
+    allowOrigin: probed.get.allowOrigin,
+    probeOrigin: options.origin,
+    preflight: options.preflight ? probed.preflight : null,
+  });
+  findings.push(...browser.findings);
   let tags = evaluated.tags;
   if (tags == null && probed.get.bodyTags != null) {
     tags = probed.get.bodyTags;
@@ -263,7 +298,19 @@ async function checkUrl(target, options, units, catalog) {
       preflightStatus: probed.preflight && !probed.preflight.error ? probed.preflight.status : null,
       valueBytes: evaluated.size ? evaluated.size.valueBytes : null,
       lineBytes: evaluated.size ? evaluated.size.lineBytes : null,
+      headerBand: evaluated.size ? evaluated.size.band : null,
       tags: previewTags(tags),
+    },
+    browserReadable: {
+      researchMethod: browser.researchMethod,
+      curl_visible_bazaar_header: browser.curl_visible_bazaar_header,
+      browser_exposable_bazaar_header: browser.browser_exposable_bazaar_header,
+      allow_origin_covers_probe: browser.allow_origin_covers_probe,
+      preflight_allows_payment_signature: browser.preflight_allows_payment_signature,
+      preflight_allows_get: browser.preflight_allows_get,
+      preflight_allow_origin_covers_probe: browser.preflight_allow_origin_covers_probe,
+      browser_readable_402: browser.browser_readable_402,
+      expose_wildcard: browser.expose_wildcard,
     },
     findings,
   };
@@ -305,9 +352,12 @@ export function renderReport(report) {
   const lines = [
     `${CHECKER_NAME} ${CHECKER_VERSION}`,
     `units: ${report.units.source} records ${report.units.records}${report.units.status == null ? '' : ` HTTP ${report.units.status}`}`,
-    `rules: expose PAYMENT-REQUIRED and PAYMENT-RESPONSE (${CORS_UNIT_ID}); resource.tags cap 5; PAYMENT-REQUIRED over 8190 bytes (${HEADER_SIZE_UNIT_ID})`,
+    `method: ${RESEARCH_METHOD}`,
+    `rules: expose PAYMENT-REQUIRED and PAYMENT-RESPONSE (${CORS_UNIT_ID}); resource.tags cap 5; PAYMENT-REQUIRED over 8190 bytes (${HEADER_SIZE_UNIT_ID}); safe budget ${SAFE_BUDGET_BYTES} bytes`,
+    `browser_readable_402: curl-visible bazaar info and schema, explicit PAYMENT-REQUIRED expose, Allow-Origin, OPTIONS payment-signature and GET`,
     `specs: ${SPEC_HTTP_URL}`,
     `       ${SPEC_BAZAAR_URL}`,
+    `       ${FETCH_SPEC_URL}`,
     `       ${ISSUE_3803_URL}`,
   ];
   for (const result of report.results) {
@@ -324,6 +374,10 @@ export function renderReport(report) {
         lines.push(`  PAYMENT-REQUIRED value ${result.http.valueBytes} bytes, reconstructed line ${result.http.lineBytes} bytes`);
       }
       if (result.http.tags) lines.push(`  resource.tags (${result.http.tags.length} shown up to 20): ${JSON.stringify(result.http.tags)}`);
+    }
+    if (result.browserReadable) {
+      const browser = result.browserReadable;
+      lines.push(`  browser_readable_402 ${browser.browser_readable_402} curl_visible_bazaar_header ${browser.curl_visible_bazaar_header} browser_exposable_bazaar_header ${browser.browser_exposable_bazaar_header}`);
     }
     if (result.findings.length === 0) lines.push('  no findings');
     for (const finding of result.findings) {
@@ -445,6 +499,7 @@ export async function execute(options) {
   const report = {
     checker: CHECKER_NAME,
     version: CHECKER_VERSION,
+    researchMethod: RESEARCH_METHOD,
     ok: errorCount === 0 && (!options.strict || warningCount === 0),
     errorCount,
     warningCount,

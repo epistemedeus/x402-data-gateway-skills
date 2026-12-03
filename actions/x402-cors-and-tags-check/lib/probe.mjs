@@ -1,4 +1,4 @@
-import { USER_AGENT } from './constants.mjs';
+import { QA_HEADER, QA_HEADER_VALUE, USER_AGENT } from './constants.mjs';
 
 const REDIRECT = new Set([301, 302, 303, 307, 308]);
 
@@ -51,6 +51,7 @@ async function readLimited(response, maxBytes) {
 export async function requestOnce(method, target, options) {
   const headers = {
     'user-agent': USER_AGENT,
+    [QA_HEADER]: QA_HEADER_VALUE,
     origin: options.origin,
     accept: 'application/json, text/plain;q=0.9, */*;q=0.1',
   };
@@ -126,6 +127,7 @@ export async function fetchText(target, options, maxBytes = 4_000_000) {
       redirect: 'manual',
       headers: {
         'user-agent': USER_AGENT,
+        [QA_HEADER]: QA_HEADER_VALUE,
         accept: 'application/json, application/yaml, text/yaml, */*;q=0.1',
       },
       cache: 'no-store',
