@@ -1,0 +1,157 @@
+{
+  "schema": "x-research-cohort-v1/cards/1",
+  "generated_at": "2026-12-03T03:11:11Z",
+  "contact": "contact@neomorphic.io",
+  "base_commit": "946f3005c1eafe3218aead578fced923d4c577b8",
+  "lane_counts": {
+    "A": 9,
+    "B": 5
+  },
+  "evidence_tier_counts": {
+    "1": 9,
+    "2": 4,
+    "3": 1
+  },
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "evidence_tier": 2,
+      "title": "Three receipt profiles for EXP-014",
+      "claim": "Tier 2. The x402-foundation raw spec at specs/x402-specification-v2.md (HTTP 200, 39012 bytes, SHA-256 c0c94b8cc8ed6b95ebc85c893277b6259a8ff92c0545d746c9574a1682ccb1a5) defines SettlementResponse with required success, transaction, and network, and optional errorReason, errorMessage, payer, amount, and extensions. HTTP transport carries that object as base64 in PAYMENT-RESPONSE. Tier 2. ERC-8004 raw text (HTTP 200, SHA-256 249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9) puts proofOfPayment only in the off-chain feedback file, with fromAddress, toAddress, chainId, and txHash. Tier 2. https://mpp.dev/protocol/receipts.md (HTTP 200, 2250 bytes) defines Payment-Receipt as optional base64url JSON with method, reference, status, and timestamp, plus optional externalId, fundingCurrency, and subscriptionId. stripe/charge uses a PaymentIntent id as reference. tempo/charge uses a transaction hash. tempo/session uses a channel id and may add txHash on close. Tier 1. None of the unpaid GETs in this run returned a settlement receipt. Brave's unpaid 402 bodies were empty.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add three decoders that do not share a field name: x402 SettlementResponse, ERC-8004 proofOfPayment, and MPP Payment-Receipt. Map txHash and reference onto a transaction slot only after the profile is chosen. Require errorReason, not errorMessage text, when matching an x402 failure.",
+      "tangible_72h_feedback_metric": "Three official example objects decode with zero missing required fields: the foundation SettlementResponse example, the ERC-8004 proofOfPayment example, and the MPP receipt example. The run writes a pass or fail per field."
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Brave unpaid search 402 matches the published 0.005 USDC price",
+      "claim": "Tier 2. https://brave.com/blog/search-api-agentic-payments/ returned HTTP 200 and is dated Nov 12, 2026. It says an unpaid request gets HTTP 402, the agent pays USDC on Base, and LLM Context and web search are 0.005 USD. Tier 1. GET https://search.agent.s.brave.app/res/v1/web/search?q=rust at 2026-12-03 returned HTTP/1.1 402, payment-required line 3688 bytes, value 3668, header block 3796, body 0 bytes, SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. x402Version 2, scheme exact, network eip155:8453, amount 5000, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, maxTimeoutSeconds 300, resource.url equal to the request URL, resource.tags 5, extension keys bazaar and mppx. A same-run confirming GET reproduced line 3688 and showed mppx.info.method GET. The llm context path was the same shape with line 3772 and amount 5000. Access-Control-Expose-Headers was absent. OPTIONS returned 405 with Allow: GET, HEAD. Tier 2. https://search.agent.s.brave.app/llms.txt (HTTP 200) says this deployment takes the x402 rail only, the 402 body is empty, the challenge is Payment-Required, and the receipt header on a paid result is Payment-Response. The mppx key is recorded. It is not treated as an offer to pay on a second rail.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add a Brave fixture for an unpaid 402: empty body, amount 5000, Base USDC, timeout 300 seconds, and an mppx extension whose info.method echoes the HTTP method. Do not require PAYMENT-RESPONSE on the unpaid response.",
+      "tangible_72h_feedback_metric": "Re-GET both Brave paths. Pass if both stay HTTP 402, amount stays 5000, the asset stays the Base USDC address, the body digest stays the empty-body digest, and the web search line stays within 200 bytes of 3688."
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Two live 402 lines exceed 8190 bytes and a third block does too",
+      "claim": "Tier 1. GET https://agent402.tools/api/tx-receipt returned payment-required line 9820 bytes including CRLF, value 9800, reconstructed line 9820, header block 14480. GET https://x402.asterpay.io/v1/agent/deep-analysis/:address returned line 8212, value 8192, reconstructed line 8212, header block 10193. The path is the literal text the catalog and the resource.url both used. GET https://x402-seller-pmlm.onrender.com/price returned line 8072, which is under 8190, and header block 8647, which is over 8190. Seven other selected 402 lines were over 6500 and at or under 8190, including CoinGecko at 6664 and wiki.use.x402atlas.com at 6576. Tier 2. The HTTP transport spec says a browser cannot read PAYMENT-REQUIRED unless it is exposed. The line budget used here is the public checker rule: value over 8190 or reconstructed line over 8190 fails.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "Draft three units from e06, e19, and e26 using the three byte counts already stored. Keep the asterpay path as the literal colon segment that answered.",
+      "tangible_72h_feedback_metric": "Re-GET e06 and e19. Pass if both reconstructed lines are still greater than 8190. Re-GET e26. Pass if the header block is still greater than 8190 while the payment line stays at or under 8190, or record the new sizes."
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Seven live challenges carry more than 5 resource tags",
+      "claim": "Tier 1. Decoded resource.tags counts on unpaid 402 responses: 402.com.tr base-receipt 11, kronossignals.com funding-extremes 10, edgar.apitoll.cloud filings 9, gas.apitoll.cloud base gas 8, api.hyperextend.xyz candles 8, headers.use.x402atlas.com 7, api.bitrefill.com gift-card search 6. These hosts are not the news.apitoll.cloud or twitter.use.x402atlas.com hosts already in the wave 9 packet. Tier 2. The foundation PaymentRequired text caps resource.tags at 5.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "File one unit per host with the tag count, the line size, and the body SHA-256 from new-50-endpoints.json. Do not copy tag strings into the unit.",
+      "tangible_72h_feedback_metric": "Re-GET the seven URLs. Pass if each resource.tag count is still above 5. Publish the seven new counts next to the counts in this card."
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Browser read and browser send fail on different hosts",
+      "claim": "Tier 1. Of 30 selected HTTP 402 responses, 20 omit both PAYMENT-REQUIRED and PAYMENT-RESPONSE as Access-Control-Expose-Headers tokens. Nine include PAYMENT-RESPONSE. e06 includes PAYMENT-REQUIRED and WWW-Authenticate and omits PAYMENT-RESPONSE, while its OPTIONS 204 expose list includes PAYMENT-RESPONSE. The 402 response is the one a browser uses to read the challenge. e11 glim OPTIONS 204 allows Content-Type, Accept, Authorization, and MCP headers, and does not allow payment-signature, while the 402 itself exposes PAYMENT-REQUIRED and PAYMENT-RESPONSE. e01 and e02 Brave OPTIONS returned 405 Allow: GET, HEAD with no CORS headers. e14 laso GET expose is a rate-limit list and does not name the payment headers. OPTIONS there allows payment-signature and reflects Origin https://laso.finance. e10 keyring, e05 clashofcoins, e30 api-xpay, and e12 tbs-digital name the payment headers on the 402 and allow payment-signature on OPTIONS. e26 seller OPTIONS allow-headers is a single asterisk.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "Split the CORS unit into two checks: the 402 expose list must name PAYMENT-REQUIRED and PAYMENT-RESPONSE, and a passing OPTIONS must allow payment-signature or use an asterisk. Do not treat an OPTIONS expose list as a substitute for the 402 list.",
+      "tangible_72h_feedback_metric": "Re-run GET and OPTIONS on e06, e11, and e02. Pass if e06 GET still omits PAYMENT-RESPONSE, e11 OPTIONS still omits payment-signature, and e02 OPTIONS is still 405."
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "One live Solana exact challenge uses the USDC mint and feePayer",
+      "claim": "Tier 1. GET https://glim.sh/api/v1/twitter/tweets/search returned HTTP 402, line 1260, value 1240, header block 2243, body 394 bytes, SHA-256 6091c1bc83617fcfaf79f35ba25caad78b52176f636e1dd9623bbfeca269f1ff. scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 5000, asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, extra key feePayer, maxTimeoutSeconds 300. The catalog URL https://glim.sh/api/v1/twitter/search returned HTTP 404. Tier 1. PayAI GET /supported returned 38 kinds, including legacy names base and solana and CAIP ids eip155:8453 and solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. Tier 2. Stripe's x402 doc names that same Solana USDC mint. A bazaar search for the word solana returned Base-network resources whose paths contain the word solana, so the word is not a network filter.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Accept a Solana transaction id in SettlementResponse.transaction when network starts with solana:. Accept both the legacy PayAI network names and the CAIP-2 ids. Keep feePayer as scheme extra, not as payer.",
+      "tangible_72h_feedback_metric": "Re-GET the glim tweets path. Pass if network and asset are unchanged. Re-GET the catalog search path. Record whether it is still 404."
+    },
+    {
+      "id": "A7",
+      "lane": "A",
+      "evidence_tier": 2,
+      "title": "Foundation and Coinbase copies of the v2 spec disagree on errorMessage",
+      "claim": "Tier 2. GET https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md returned HTTP 200, 39012 bytes, SHA-256 c0c94b8cc8ed6b95ebc85c893277b6259a8ff92c0545d746c9574a1682ccb1a5, and the SettleResponse table includes errorMessage. The same path on coinbase/x402 returned HTTP 200, 38469 bytes, SHA-256 cb66bdef710298233316b02d48fce4a9417ec5449ed9cab7f5d9fe6a454920cd, and the word errorMessage does not occur. PayAI's reference page returned HTTP 200 and also has zero occurrences of errorMessage. The foundation text says clients match errorReason and must not match message text.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Pin the foundation raw hash as the field source for errorMessage. Treat a Coinbase or PayAI copy as a drift signal, not as a second required field.",
+      "tangible_72h_feedback_metric": "Re-GET both raw URLs. Pass if the foundation hash is unchanged and the Coinbase file still has zero errorMessage occurrences, or publish the new hashes if either file moved."
+    },
+    {
+      "id": "A8",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Bazaar, the MCP registry, skills.sh, ClawHub, and Actions Marketplace answered",
+      "claim": "Tier 1. GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0 returned HTTP 200, x402Version 2, and pagination.total 92730. That total is the catalog field, not a count of hosts probed here. Tier 2. The CDP bazaar doc, after a 307 to /x402/buyer/discover-services.md which itself returned HTTP 200, says a resource is indexed when the CDP facilitator settles it. Tier 1. GET https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-01T00:00:00Z&version=latest&limit=100 returned HTTP 200, 100 servers, and metadata.nextCursor. Tier 1. GET https://skills.sh/api/search?q=x402 returned HTTP 200, searchType fuzzy, searchVersion algolia, count 100, and 100 rows. 46 of those rows have x402 in the id or name. The largest installs value on that page is 16683 on okx/onchainos-skills/okx-agent-payments-protocol, which does not have x402 in the id. The largest x402 id on the page is affaan-m/ecc/agent-payment-x402 at 11362 installs. Tier 1. GET https://clawhub.ai/api/v1/search?q=x402 returned HTTP 200 and 10 results. The first two slugs are x402 at 1733 downloads and x402-2 at 1855 downloads. Tier 1. GET https://github.com/marketplace?type=actions&query=x402 returned HTTP 200 HTML, 465121 bytes. The payload contains 20 /marketplace/actions/ slugs. 12 of those slugs contain x402, including x402-conformance, x402-lint, x402-endpoint-validator, and aether-x402-preflight-audit. The actions were not executed. Tier 1. GET https://api.github.com/search/repositories?q=x402+in:name,description returned total_count 12274. That figure is a repository search total, not an actions count.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "Schedule two unpaid reads: bazaar resources with offset 0 limit 20, and the MCP registry with updated_since set to this packet's generated_at. Publish new remote URLs only after a GET with the pilot headers. On skills.sh, filter to ids that contain x402 before quoting installs.",
+      "tangible_72h_feedback_metric": "The next pull prints how many bazaar resource URLs and MCP remotes have an update time after 2026-12-03T03:11:11Z, and how many of those URLs still answer."
+    },
+    {
+      "id": "A9",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "v1.1 should start from indexes, expand t.co, and score header bytes",
+      "claim": "Tier 1. Bazaar-sourced x402 probes: 47 of 62 returned HTTP 402 with a payment header (75.8 percent). MCP registry remotes: 29 of 35 answered as a live MCP endpoint (82.9 percent), counting JSON 200, 401, and 405. Sibling /auth.md on 12 bazaar hosts: 0 documents. A further 14 named /auth.md URLs were 404 or 301. Sibling agent cards: 2 hosts of 12, 4 URLs, all HTTP 200 JSON. X full-archive query for x402 receipts from 2026-11-20: 19 posts, 0 Tier 1 endpoints. The one expanded t.co on the vet402 post was a photo URL. X distribution query from 2026-12-01: 10 posts, 1 non-social URL, and that URL (developers.quip.network/mcp) returned HTTP 405 Allow: POST, DELETE, OPTIONS. Phase 1 official GETs: 47 responses, 40 with HTTP 200, 3 with 403 from blockscout, 1 with 307, 1 with 301, 2 with 405.",
+      "pilot_integration_target": "x-twitter-agentic-research v1.1",
+      "concrete_next_build": "Change the first queries to CDP bazaar discovery and the official MCP registry updated_since. Expand t.co only through entities.expanded_url or one redirect, then drop photo and status links. On every 402, store the three byte counts and flag line or value over 8190, header block over 8190, resource.tags over 5, and a missing expose token. Drop DEPLOYMENT_DISABLED before a unit is written. Pin the foundation spec hash for receipt fields.",
+      "tangible_72h_feedback_metric": "The next 20 probes from the new first queries stay at or above this run's live rates: 47 of 62 for bazaar 402s and 29 of 35 for registry remotes. A t.co that lands on a photo is counted as Tier 3 and is not copied into a card as a number."
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Settled payment then an HTTP error is a lab counter, not a published rate",
+      "claim": "Tier 3. A post by @vet402_com on 2026-12-01 said vet402 counts 858 of 16655 settled x402 purchases, as of Dec 2, where money settled and the paid call still returned an error. A post by @cryptojasonchen on 2026-12-03 quoted that post and described a retry rule that reuses the first authorization or stops. The expanded link on the vet402 post is a photo on X. No table, no transaction hash, and no facilitator export was fetched. The counts stay Tier 3. The failure mode is still worth a sandbox counter. A mature-market screen that demands a named buyer does not apply to this prototype.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add a local counter that records the HTTP status seen after a mocked settlement. Statuses to mock: 200, 402, 4xx, and a timeout. The counter must not sign a payment and must not read the Tier 3 counts as inputs.",
+      "tangible_72h_feedback_metric": "The counter prints a four-row table from mocks. Zero mainnet payments. The table does not contain 858 or 16655."
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "evidence_tier": 2,
+      "title": "MPP receipt sandbox beside x402, without a buyer-size gate",
+      "claim": "Tier 2. Stripe's machine payments page and MPP page returned HTTP 200 markdown. MPP is described as co-authored by Stripe and Tempo. The sample handler returns response.challenge on 402 and response.withReceipt on success. The doc states a 0.50 USD example for the card path and says stablecoin charges can be as low as 0.01 USDC. Tier 2. mpp.dev receipts use Payment-Receipt, not PAYMENT-RESPONSE. Tier 1. This run did not capture a Payment-Receipt or a PAYMENT-RESPONSE, because every probe was unpaid. Lane B keeps the sandbox even though no paid receipt was observed.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add a decoder fixture for the MPP example object only. Label stripe/charge references as PaymentIntent ids and tempo/charge references as transaction hashes. Do not send a credential.",
+      "tangible_72h_feedback_metric": "The fixture decodes the four core fields method, reference, status, and timestamp from the official example. A second fixture shows that the same bytes fail the x402 SettlementResponse required-field check. Zero charges."
+    },
+    {
+      "id": "B3",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Agent-card sibling crawl is the discovery prototype that hit",
+      "claim": "Tier 1. On 12 bazaar hosts, GET /auth.md returned no storefront document (all 404). GET /.well-known/agent-card.json and /.well-known/agent.json returned HTTP 200 JSON on 2 hosts: agent402.tools protocolVersion 0.3.0, name Agent402, 5 skills, body SHA-256 1a61de8b3dd13ccf08df4fe0a2c6a2dd94b27ca56f106a579a68629672e13cda on both paths; x402.clashofcoins.com protocolVersion 0.2.6, name Clash of Coins, 10 skills, body SHA-256 c23125096d50a37ef0e70630e99cf79216b2a1a54ca61c6130cc9b084a9316a7 on both paths. A later pass of 14 well known auth.md URLs on docs and facilitator hosts was also 404 or 301.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "Prototype a crawler that, for each new bazaar host, GETs only /.well-known/agent-card.json. Skip /auth.md until a live document appears. Store protocolVersion, name, skill count, and body SHA-256.",
+      "tangible_72h_feedback_metric": "Run the crawler on 30 hosts that are not in this packet. Report how many return HTTP 200 JSON with protocolVersion and skills. Baseline from this run: 2 hosts of 12."
+    },
+    {
+      "id": "B4",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Catalog URL drift: one glim path 404, the sibling path 402",
+      "claim": "Tier 1. The bazaar item https://glim.sh/api/v1/twitter/search returned HTTP 404, body 21 bytes, JSON error Not found, while https://glim.sh/api/v1/twitter/tweets/search returned the Solana 402 in card A6. Exa search URLs in the same newest-page sample returned HTTP 404. Several catalog chat paths returned HTTP 405 to GET. Those 404 and 405 URLs are not in the 50. The drift is a watch item, not a filed payable unit.",
+      "pilot_integration_target": "conformance index v2",
+      "concrete_next_build": "Add a diff job that re-GETs a bazaar resource URL and records status changes from 402 to 404 or from 404 to 402. Do not open an issue on the seller.",
+      "tangible_72h_feedback_metric": "Re-GET the two glim paths. Report the pair of statuses. A change from the 404 and 402 pair is the result, either way."
+    },
+    {
+      "id": "B5",
+      "lane": "B",
+      "evidence_tier": 2,
+      "title": "Stripe x402 records a PaymentIntent id in addition to the tx hash",
+      "claim": "Tier 2. https://docs.stripe.com/payments/machine/x402 returned HTTP 200 markdown. It shows an unpaid response header named payment-required with a truncated base64 example, tells the reader to create a PaymentIntent in mode transaction_verification, and names USDC on Base at 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. The doc says to set Stripe-Version 2026-05-27.preview for that call. Tier 1. Sourcify GET for chain 8453 and that address returned exact_match, matchId 1839631, verifiedAt 2024-08-08T13:59:29Z. DeFiLlama GET for the same address returned symbol USDC, decimals 6. Blockscout returned HTTP 403 to this user agent, so this run did not execute eth_getCode. No PaymentIntent was created.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add a labeler that classifies a string as an x402 transaction hash or as a Stripe PaymentIntent id from the doc's shape. Do not call the Stripe API.",
+      "tangible_72h_feedback_metric": "Two fixtures are classified, one per profile. The output names the profile and does not contain a secret key. Zero PaymentIntents created."
+    }
+  ]
+}
