@@ -6,6 +6,8 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import subprocess
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from datetime import datetime, timezone
@@ -43,6 +45,9 @@ class ScriptedFetch:
         return status, body, response_headers
 
 
+SOURCE = "epistemedeus/x402-data-gateway-skills"
+
+
 def github_body(push=False):
     return {
         "stargazers_count": 0,
@@ -65,6 +70,20 @@ def units_body():
         row("ku_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "2026-12-02"),
         row("ku_cccccccccccccccccccccccccccccccc", "2026-12-02"),
     ]}
+
+
+def support_routes():
+    return {
+        "https://api.github.com/repos/epistemedeus/x402-data-gateway-skills": (
+            200, json.dumps(github_body()), {},
+        ),
+        "https://neomorphic.io/commons/units.json": (200, json.dumps(units_body()), {}),
+        "https://api.neomorphic.io/api/lab/v1/telemetry/summary": (
+            404,
+            '{"title":"Experiment Not Found","detail":"no experiment slug telemetry"}',
+            {},
+        ),
+    }
 
 
 class ExternalSignalCollectorTest(unittest.TestCase):
@@ -92,55 +111,56 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         self.assertEqual(COLLECTOR.next_url(COLLECTOR.SKILLS_OWNER_URL, "https://www.skills.sh/next", {}),
                          "https://www.skills.sh/next")
 
-    def test_owner_search_fallback_is_read_only_and_exact(self):
-        page = (
-            '<a href="/epistemedeus/x402-data-gateway-skills/web-extract">web-extract</a>'
-            '<a href="/epistemedeus/x402-data-gateway-skills/opengraph-image">opengraph-image</a>'
-            "8<!-- --> total installs"
-        )
-        routes = {
-            "https://skills.sh/api/search?owner=epistemedeus": (
-                400, '{"error":"Query must be at least 2 characters"}', {},
-            ),
-            "https://www.skills.sh/epistemedeus/x402-data-gateway-skills": (200, page, {}),
-            "https://skills.sh/api/search?q=web-extract&owner=epistemedeus": (
-                200,
-                json.dumps({
-                    "count": 1,
-                    "skills": [{
-                        "skillId": "web-extract",
-                        "name": "web-extract",
-                        "source": "epistemedeus/x402-data-gateway-skills",
-                        "installs": 3,
-                    }],
-                }),
-                {},
-            ),
-            "https://skills.sh/api/search?q=opengraph-image&owner=epistemedeus": (
-                200, '{"count":0,"skills":[]}', {},
-            ),
-            "https://api.github.com/repos/epistemedeus/x402-data-gateway-skills": (
-                200, json.dumps(github_body()), {},
-            ),
-            "https://neomorphic.io/commons/units.json": (200, json.dumps(units_body()), {}),
-            "https://api.neomorphic.io/api/lab/v1/telemetry/summary": (
-                404,
-                '{"title":"Experiment Not Found","detail":"no experiment slug telemetry"}',
-                {},
-            ),
+    def test_q_parameter_exact_token_ignores_trending_rows(self):
+        trending = [
+            {
+                "id": "vercel-labs/agent-skills/find-skills",
+                "name": "find-skills",
+                "source": "vercel-labs/agent-skills",
+                "installs": 16683,
+            },
+            {
+                "skillId": "other-skill",
+                "name": "other-skill",
+                "source": SOURCE,
+                "installs": 50,
+            },
+        ]
+        exact = {
+            "id": "epistemedeus/x402-data-gateway-skills/web-extract",
+            "skillId": "web-extract",
+            "name": "web-extract",
+            "source": SOURCE,
+            "installs": 3,
         }
+        routes = support_routes()
+        routes["https://skills.sh/api/search?q=web-extract&owner=epistemedeus"] = (
+            200, json.dumps({"count": 3, "skills": trending + [exact]}), {},
+        )
+        routes["https://skills.sh/api/search?q=opengraph-image&owner=epistemedeus"] = (
+            200, json.dumps({"count": 2, "skills": trending}), {},
+        )
         fetch = ScriptedFetch(routes)
-        report = COLLECTOR.collect(fetch=fetch, token="secret-token", with_traffic=False, now=NOW)
+        report = COLLECTOR.collect(
+            fetch=fetch,
+            token="secret-token",
+            with_traffic=False,
+            now=NOW,
+            skill_names=["web-extract", "opengraph-image"],
+        )
         urls = [call["url"] for call in fetch.calls]
-        self.assertEqual(urls[0], "https://skills.sh/api/search?owner=epistemedeus")
-        self.assertTrue(any(url.startswith("https://skills.sh/api/search?q=") for url in urls))
+        self.assertEqual(urls[0], "https://skills.sh/api/search?q=web-extract&owner=epistemedeus")
+        self.assertNotIn(COLLECTOR.SKILLS_OWNER_URL, urls)
+        self.assertFalse(any("www.skills.sh" in url for url in urls))
+        self.assertTrue(all("q=" in url and "owner=epistemedeus" in url for url in urls if "skills.sh" in url))
         self.assertFalse(any("download" in url or "/api/install" in url for url in urls))
         self.assertFalse(any("/traffic/" in url for url in urls))
         by_id = {row["skillId"]: row for row in report["skills_sh"]["skills"]}
         self.assertEqual(by_id["web-extract"]["installs"], 3)
         self.assertIsNone(by_id["opengraph-image"]["installs"])
-        self.assertIn("no exact match", by_id["opengraph-image"]["note"])
-        self.assertEqual(report["skills_sh"]["directory_total_installs_text"], "8 total installs")
+        self.assertIn("id or name", by_id["opengraph-image"]["note"])
+        self.assertNotIn("16683", json.dumps(by_id))
+        self.assertNotEqual(by_id["web-extract"]["installs"], 50)
         self.assertEqual(report["github"]["stars"], 0)
         self.assertEqual(report["github"]["forks"], 0)
         self.assertEqual(report["github"]["open_issues_count"], 9)
@@ -162,25 +182,137 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         self.assertNotIn("\u2013", report["scorecard_markdown"])
         self.assertIn("web-extract", report["scorecard_markdown"])
         self.assertIn("contact@neomorphic.io", report["scorecard_markdown"])
+        self.assertNotIn("abuse@", report["scorecard_markdown"])
         github_calls = [call for call in fetch.calls if "api.github.com" in call["url"]]
         self.assertNotIn("Authorization", github_calls[0]["headers"])
         skill_calls = [call for call in fetch.calls if "skills.sh" in call["url"]]
         self.assertTrue(all("Authorization" not in call["headers"] for call in skill_calls))
 
+    def test_missing_q_does_not_attach_installs(self):
+        document = {
+            "count": 1,
+            "skills": [{
+                "id": "web-extract",
+                "name": "web-extract",
+                "skillId": "web-extract",
+                "source": SOURCE,
+                "installs": 9,
+            }],
+        }
+        bare = "https://skills.sh/api/search?owner=epistemedeus"
+        self.assertIsNone(COLLECTOR.installs_for_query(bare, "web-extract", document))
+        self.assertIsNone(COLLECTOR.installs_for_query(bare + "&q=", "web-extract", document))
+        self.assertIsNone(COLLECTOR.installs_for_query(
+            "https://skills.sh/api/search?q=other-skill&owner=epistemedeus",
+            "web-extract",
+            document,
+        ))
+        self.assertEqual(COLLECTOR.installs_for_query(
+            "https://skills.sh/api/search?q=web-extract&owner=epistemedeus",
+            "web-extract",
+            document,
+        ), 9)
+        self.assertFalse(COLLECTOR.row_matches_skill(
+            {"id": "find-skills", "name": "find-skills", "source": "vercel-labs/agent-skills", "installs": 99},
+            "web-extract",
+        ))
+        self.assertFalse(COLLECTOR.row_matches_skill(
+            {"skillId": "other-skill", "name": "other-skill", "source": SOURCE, "installs": 50},
+            "web-extract",
+        ))
+
+    def test_dynamic_discovery_reads_main_skill_md_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("alpha-skill", "beta-skill"):
+                folder = root / "skills" / name
+                folder.mkdir(parents=True)
+                (folder / "SKILL.md").write_text("---\nname: " + name + "\n---\n", encoding="utf-8")
+            loose = root / "skills" / "notes-only"
+            loose.mkdir()
+            (loose / "README.md").write_text("no skill file\n", encoding="utf-8")
+            hidden = root / "plugins" / "extra" / "skills" / "hidden-skill"
+            hidden.mkdir(parents=True)
+            (hidden / "SKILL.md").write_text("# hidden\n", encoding="utf-8")
+            self.assertEqual(COLLECTOR.discover_skill_names(root), ["alpha-skill", "beta-skill"])
+
+            subprocess.run(["git", "init", "-b", "main"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.email", "contact@neomorphic.io"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "signal-test"], cwd=root, check=True)
+            subprocess.run(["git", "add", "skills/alpha-skill", "skills/beta-skill"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "commit", "-m", "skills on main"],
+                cwd=root,
+                check=True,
+                capture_output=True,
+            )
+            extra = root / "skills" / "not-on-main"
+            extra.mkdir()
+            (extra / "SKILL.md").write_text("# not on main\n", encoding="utf-8")
+            self.assertEqual(COLLECTOR.discover_skill_names(root), ["alpha-skill", "beta-skill"])
+
+        routes = support_routes()
+        for name, installs in (("alpha-skill", 2), ("beta-skill", None)):
+            body = {"count": 1, "skills": []}
+            if installs is not None:
+                body["skills"].append({
+                    "name": name,
+                    "id": name,
+                    "source": SOURCE,
+                    "installs": installs,
+                })
+            else:
+                body["skills"].append({
+                    "name": "unrelated-trending",
+                    "id": "unrelated-trending",
+                    "source": "other/repo",
+                    "installs": 1000,
+                })
+            routes[f"https://skills.sh/api/search?q={name}&owner=epistemedeus"] = (
+                200, json.dumps(body), {},
+            )
+        fetch = ScriptedFetch(routes)
+        report = COLLECTOR.collect(
+            fetch=fetch,
+            token="",
+            with_traffic=False,
+            now=NOW,
+            skill_names=["beta-skill", "alpha-skill", "alpha-skill"],
+        )
+        queried = [call["url"] for call in fetch.calls if "skills.sh" in call["url"]]
+        self.assertEqual(queried, [
+            "https://skills.sh/api/search?q=beta-skill&owner=epistemedeus",
+            "https://skills.sh/api/search?q=alpha-skill&owner=epistemedeus",
+        ])
+        by_id = {row["skillId"]: row for row in report["skills_sh"]["skills"]}
+        self.assertEqual(by_id["alpha-skill"]["installs"], 2)
+        self.assertIsNone(by_id["beta-skill"]["installs"])
+        self.assertEqual(report["skills_sh"]["discovered_from"], "skills/*/SKILL.md on main")
+        live = COLLECTOR.discover_skill_names(ROOT)
+        self.assertIn("mcp-wire-check", live)
+        self.assertIn("a2a-card-lint", live)
+        self.assertIn("x402-cors-and-tags-check", live)
+        self.assertNotIn("samedaydesk-remote-mcp", live)
+        self.assertGreaterEqual(len(live), 29)
+        for name in live:
+            self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
+
     def test_owner_array_skips_directory_and_traffic_needs_push(self):
         routes = {
-            "https://skills.sh/api/search?owner=epistemedeus": (
+            "https://skills.sh/api/search?q=web-extract&owner=epistemedeus": (
                 200,
                 json.dumps({
-                    "count": 1,
+                    "count": 2,
                     "skills": [{
-                        "skillId": "web-extract",
-                        "source": "epistemedeus/x402-data-gateway-skills",
-                        "installs": 1,
-                    }, {
-                        "skillId": "other",
+                        "id": "find-skills",
+                        "name": "find-skills",
                         "source": "someone/else",
                         "installs": 9,
+                    }, {
+                        "skillId": "web-extract",
+                        "name": "web-extract",
+                        "source": "epistemedeus/x402-data-gateway-skills",
+                        "installs": 1,
                     }],
                 }),
                 {},
@@ -194,9 +326,17 @@ class ExternalSignalCollectorTest(unittest.TestCase):
             ),
         }
         fetch = ScriptedFetch(routes)
-        report = COLLECTOR.collect(fetch=fetch, token="token", with_traffic=False, now=NOW)
+        report = COLLECTOR.collect(
+            fetch=fetch,
+            token="token",
+            with_traffic=False,
+            now=NOW,
+            skill_names=["web-extract"],
+        )
         urls = [call["url"] for call in fetch.calls]
+        self.assertNotIn(COLLECTOR.SKILLS_OWNER_URL, urls)
         self.assertFalse(any("www.skills.sh" in url for url in urls))
+        self.assertEqual(urls[0], "https://skills.sh/api/search?q=web-extract&owner=epistemedeus")
         self.assertEqual(len(report["skills_sh"]["skills"]), 1)
         self.assertEqual(report["skills_sh"]["skills"][0]["installs"], 1)
         self.assertTrue(report["telemetry"]["deployed"])
@@ -215,7 +355,9 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         pushed.routes["https://api.github.com/repos/epistemedeus/x402-data-gateway-skills"] = (
             200, json.dumps(github_body(push=True)), {},
         )
-        with_traffic = COLLECTOR.collect(fetch=pushed, token="token", with_traffic=True, now=NOW)
+        with_traffic = COLLECTOR.collect(
+            fetch=pushed, token="token", with_traffic=True, now=NOW, skill_names=["web-extract"],
+        )
         self.assertTrue(with_traffic["github"]["traffic"]["fetched"])
         self.assertEqual(with_traffic["github"]["traffic"]["views"]["count"], 1)
         denied_routes = dict(routes)
@@ -223,7 +365,9 @@ class ExternalSignalCollectorTest(unittest.TestCase):
             200, json.dumps(github_body(push=False)), {},
         )
         denied = ScriptedFetch(denied_routes)
-        denied_report = COLLECTOR.collect(fetch=denied, token="token", with_traffic=True, now=NOW)
+        denied_report = COLLECTOR.collect(
+            fetch=denied, token="token", with_traffic=True, now=NOW, skill_names=["web-extract"],
+        )
         self.assertFalse(any("/traffic/" in call["url"] for call in denied.calls))
         self.assertIn("push access", denied_report["github"]["traffic"]["reason"])
 
@@ -237,7 +381,9 @@ class ExternalSignalCollectorTest(unittest.TestCase):
                 return 200, json.dumps(units_body()).encode(), {}
             return 400, b'{"error":"Query must be at least 2 characters"}', {}
 
-        report = COLLECTOR.collect(fetch=fetch, token="", with_traffic=True, now=NOW)
+        report = COLLECTOR.collect(
+            fetch=fetch, token="", with_traffic=True, now=NOW, skill_names=["web-extract"],
+        )
         self.assertFalse(report["telemetry"]["deployed"])
         self.assertIn("TimeoutError", report["telemetry"]["fallback"])
         self.assertEqual(report["commons"]["total_units"], 3)
@@ -252,7 +398,9 @@ class ExternalSignalCollectorTest(unittest.TestCase):
 
         def http_get(url, headers, timeout=30):
             calls.append(url)
-            if url == COLLECTOR.SKILLS_OWNER_URL:
+            if url.startswith("https://skills.sh/api/search?"):
+                if "q=" not in url or "owner=epistemedeus" not in url:
+                    raise AssertionError(url)
                 return 200, b'{"skills":[],"count":0}', {}
             if url == COLLECTOR.GITHUB_URL:
                 return 200, json.dumps(github_body()).encode(), {}
@@ -275,6 +423,14 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         self.assertIn("scorecard_markdown", payload)
         self.assertEqual(payload["commons"]["total_units"], 0)
         self.assertFalse(any("/traffic/" in url for url in calls))
+        skill_calls = [url for url in calls if url.startswith("https://skills.sh/")]
+        self.assertEqual(skill_calls, [
+            COLLECTOR.skill_search_url(name) for name in COLLECTOR.discover_skill_names(ROOT)
+        ])
+        self.assertNotIn(COLLECTOR.SKILLS_OWNER_URL, calls)
+        self.assertGreaterEqual(payload["skills_sh"]["discovered_count"], 29)
+        self.assertNotIn("\u2014", stdout.getvalue())
+        self.assertNotIn("\u2013", stdout.getvalue())
 
 
 if __name__ == "__main__":
