@@ -2,40 +2,69 @@
 
 Contact: contact@neomorphic.io
 
-Status: ready to approve. Not posted. This file performs no network write. Figures are Tier 1 rows from `conformance-index/INDEX-2026-12-03-V3.md` at `6a50a86bed7e06c4ef07ff98d68a2a075200b091` and `experiments/cold-agent-funnel-v3/BASELINE-V3-20261203.md` at `52eedb8f8717c0ecf6b91557068e232990b586c2`.
+posted=false
+
+This file performs no network write and no directory submission. `live_production` figures below are unpaid reads on 2026-12-03. `file_on_main` figures are files at `eede53366aaac74778debcd6916e22c6db1dab08`. Full channel drafts, Dev.to, community notes, and the pre-post commands are in [the channel file](WEBMCP-FIRST-MOVER-AND-CHANNELS.md).
+
+## Two counts
+
+| Class | Where it lives | Count on this writing |
+| --- | --- | ---: |
+| live_production | [Lab page](https://neomorphic.io/lab/conformance-index/) and [API twin](https://api.neomorphic.io/api/lab/v1/conformance-index) `totals.measured` | 186 |
+| file_on_main | [Index v3](../../conformance-index/INDEX-2026-12-03-V3.md) target rows | 254 |
+
+Publish the posts in this file only after the live count gate equals 254. Until that gate passes, both drafts stay `posted=false`.
+
+## file_on_main findings the posts may use
+
+The v3 index finished at 2026-12-03T06:16:23Z. Methods were GET, HEAD, and OPTIONS. No payment was sent. Targets: 254. HTTP status observed on 253 targets. PASS 50 (19.7%), WARN 95 (37.4%), FAIL 109 (42.9%).
+
+x402 is 88 targets, 10 PASS, 1 WARN, 77 FAIL, which is 87.5% FAIL. Live HTTP 402 x402 endpoints in that file: 82. `bazaar_header_ready`: 76 (92.7%). A 402 body does not count. A ready bazaar header does not change PASS, WARN, or FAIL.
+
+[The WebMCP survey](../../research/erc8004-webmcp-v1/WEBMCP-SURVEY-2026-12-03.md) merged in pull request 65 records 0 executable `document.modelContext` calls and 0 executable `navigator.modelContext` calls across 30 pages (0/30). Main has nine MIT actions, including [webmcp-lint](../../actions/webmcp-lint/README.md). The copy-paste block is [the AGENTS.md snippet](AGENTS-MD-SNIPPET.md).
+
+[Funnel v4](../../experiments/cold-agent-funnel-v4/BASELINE-V4-20261203.md), merged in pull request 66, scores 10 personas. All 10 are under 15 friction. Five are at 0 friction: p3, p5, p6, p7, and p10.
+
+## live_production readings that block the post
+
+The unpaid catalog GET at 2026-12-03T08:41:36Z returned 305 object records. The four shard GETs at 2026-12-03T08:41:37Z each returned a body under 100000 bytes. The API twin returned HTTP 200 with `totals.measured` 186 and 186 entries. That body is the 186-target index. It is a different document from the 254-target file.
+
+The unpaid seller GET on `agents.samedaydesk.com` returned `extensions.bazaar` with both an info object and a schema object. The raw `PAYMENT-REQUIRED` line was 4636 bytes, which is inside the 6500 byte pass band. Gateway #306 is the name of that live header. An unpaid `initialize` to `https://ein.llc/mcp` returned `protocolVersion` `2025-03-26` on the manifest transport `streamable-http`.
+
+Probes that send `X-Pilot-QA: 1` stay in the record. This file states no revenue figure, and it does not move those probes outside agent traffic or outside customer revenue.
 
 ## Show HN title
 
-Show HN: 254 agent endpoints probed, 87.5% of x402 APIs fail unpaid wire checks
+Show HN: 87.5% of 88 probed x402 APIs fail unpaid wire checks
 
-## Opening paragraphs
+show_hn_posted=false
 
-### Paragraph 1
+## Show HN body
 
-On 2026-12-03 an unpaid probe used GET, HEAD, and OPTIONS only. No payment was sent and no POST was sent. The three saved runs report retained targets, including transport failures without an HTTP status. Dead hosts filtered in the v3 run: 0. The target counts are 140, 186, and 254. The runs observed HTTP status on 139, 185, and 253 targets respectively. The v3 probe started at 2026-12-03T06:15:59Z and finished at 2026-12-03T06:16:23Z. On 254 targets the verdicts are PASS 50 (19.7%), WARN 95 (37.4%), and FAIL 109 (42.9%).
+The committed index records 254 agent endpoints, probed with unpaid GET, HEAD, and OPTIONS, finished 2026-12-03T06:16:23Z. x402: 88 targets, 77 FAIL (87.5%). Among 82 HTTP 402 x402 endpoints, 76 (92.7%) have extensions.bazaar info and schema inside the PAYMENT-REQUIRED header. A 402 body does not count, and that ready flag does not change the FAIL.
 
-### Paragraph 2
+A separate survey of the first 30 MCP Registry website URLs found 0 executable WebMCP registrations (0/30). The same main tree has nine MIT GitHub Actions, including webmcp-lint, plus a 15-line AGENTS.md checklist.
 
-The v3 x402 row is 88 targets, 10 PASS, 1 WARN, and 77 FAIL, which is 87.5% FAIL. Among 82 live HTTP 402 x402 endpoints, 76 (92.7%) have extensions.bazaar with both an info object and a schema object inside the PAYMENT-REQUIRED header. A 402 body does not count, and that percentage does not change PASS, WARN, or FAIL. MCP is 79 targets and 74 WARN (93.7%). A2A is 61 targets and 16 FAIL (26.2%). Storefronts are 26 targets and 12 FAIL (46.2%). The unpaid x402 check is `curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json <URL>`. The v3 index names eight MIT actions: a2a-card-lint, acp-feed-lint, agent-storefront-lint, mcp-registry-lint, mcp-wire-check, x402-bazaar-check, x402-cors-and-tags-check, and x402-wire-watch. x402-bazaar-check reads the unpaid 402 header and does not settle a payment. That action directory was absent at the historical source pin 0c310e8d859ba4e35f5c376c1c8a602bedd95b0e.
+Cold-agent funnel v4 on our own pages: 10 of 10 personas under 15 friction, and 5 of 10 at 0 friction.
 
-### Paragraph 3
-
-Cold-Agent Funnel v3, run 2026-12-03T06:00:49Z to 2026-12-03T06:01:22Z, scored our own pages. Friction moved p1 66->16, p3 12->0, p4 48->8, and p6 26->6. p6 was 26 in v1, 12 in v2, and 6 in v3. p5 moved 6->8 and p10 moved 0->8. A v3 score is not a rescore of the v2 hop list. Static Lab `https://neomorphic.io/lab/conformance-index/` returned HTTP 200, 24518 bytes. The House API `https://api.neomorphic.io/api/lab/v1/conformance-index` returned HTTP 404, 444 bytes. Static receipt verifier returned HTTP 200, 24793 bytes. The House API receipt verifier returned HTTP 404, 440 bytes. Static status was not copied onto either House API row. The funnel names deploy reference neomorphic-io PR 572 and records that the run did not fetch that PR. The 254-endpoint table is the v3 index file, finished later at 2026-12-03T06:16:23Z. It is not the House API body. Remediation contact: contact@neomorphic.io.
+Contact: contact@neomorphic.io
 
 ## X thread
 
-Status: not posted. Three posts. Each post is one block under its heading.
+x_thread_posted=false
+
+Three posts. Each post is one block. Post them as one thread, once, after the live count gate prints 254.
 
 ### Post 1
 
-254 agent endpoints probed, unpaid GET/HEAD/OPTIONS, finished 2026-12-03T06:16:23Z. HTTP status observed on 253 targets. x402: 88 live, 77 FAIL (87.5%). bazaar header: 76 of 82 HTTP 402 (92.7%). A 402 body does not count.
+254 endpoints in the committed unpaid index, finished 2026-12-03T06:16:23Z. x402 FAIL 77 of 88 (87.5%). bazaar header ready 76 of 82 HTTP 402 (92.7%). A ready bazaar header is a separate column from PASS.
 
 ### Post 2
 
-MCP: 79 probed, 74 WARN (93.7%). A2A: 61 targets, 16 FAIL (26.2%). Storefronts: 26 targets, 12 FAIL (46.2%). Eight MIT actions include x402-bazaar-check. Unpaid check: curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json URL
+WebMCP on the first 30 MCP Registry sites: 0 executable document.modelContext calls (0/30). Nine MIT actions on main, including webmcp-lint. The checklist is the AGENTS.md snippet in the repo.
 
 ### Post 3
 
-Funnel v3 on our pages: p1 66->16, p3 12->0, p4 48->8, p6 26->6. Same run: p5 6->8, p10 0->8. Static Lab conformance index HTTP 200. House API twin HTTP 404. Static status was not copied. Contact: contact@neomorphic.io
+Live Commons catalog on 2026-12-03: 305 units and 4 shards under 100000 bytes. Seller header on agents.samedaydesk.com: extensions.bazaar, 4636 bytes, inside 6500. ein.llc/mcp initialize returned 2025-03-26 on Streamable HTTP. The live lab count I read was 186, so this stays a draft until that live count is 254. Contact: contact@neomorphic.io
 
 Contact: contact@neomorphic.io
