@@ -184,6 +184,7 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(result["status"], 402)
         self.assertEqual(result["payment_required_line_bytes"], 20 + len(value.encode("ascii")))
         self.assertEqual(result["tags_count"], 1)
+        self.assertIs(result["bazaar_header_ready"], False)
         self.assertNotIn(SENTINEL, json.dumps(result))
 
     def test_x402_line_6500_pass(self):
@@ -264,6 +265,7 @@ class IndexTests(unittest.TestCase):
         result, _seen, _base = probe("x402", "/paid", routes)
         self.assertEqual(result["verdict"], "FAIL")
         self.assertIn("http_status", codes(result))
+        self.assertIsNone(result["bazaar_header_ready"])
 
     def test_x402_base64_payment_header(self):
         import base64
@@ -274,6 +276,96 @@ class IndexTests(unittest.TestCase):
         result, _seen, _base = probe("x402", "/paid", routes)
         self.assertEqual(result["tags_count"], 2)
         self.assertEqual(result["verdict"], "PASS", codes(result))
+        self.assertIs(result["bazaar_header_ready"], False)
+
+    def test_bazaar_header_ready_true_keeps_pass(self):
+        payload = {
+            "resource": {"tags": ["a"]},
+            "extensions": {
+                "bazaar": {
+                    "info": {"input": {"type": "http", "method": "GET"}},
+                    "schema": {"type": "object", "properties": {"input": {"type": "object"}}},
+                }
+            },
+            "payTo": SENTINEL,
+        }
+        value = json.dumps(payload, separators=(",", ":"))
+        routes = {"/paid": (402, x402_headers(value), b"{}")}
+        result, _seen, _base = probe("x402", "/paid", routes)
+        self.assertIs(result["bazaar_header_ready"], True)
+        self.assertEqual(result["verdict"], "PASS", codes(result))
+        dumped = json.dumps(result)
+        self.assertNotIn(SENTINEL, dumped)
+        self.assertNotIn("payTo", dumped)
+
+    def test_bazaar_header_ready_false_without_schema(self):
+        payload = {
+            "resource": {"tags": ["a"]},
+            "extensions": {"bazaar": {"info": {"input": {"type": "http", "method": "GET"}}}},
+        }
+        value = json.dumps(payload, separators=(",", ":"))
+        routes = {"/paid": (402, x402_headers(value), b"{}")}
+        result, _seen, _base = probe("x402", "/paid", routes)
+        self.assertIs(result["bazaar_header_ready"], False)
+        self.assertEqual(result["verdict"], "PASS", codes(result))
+
+    def test_bazaar_header_ready_base64(self):
+        import base64
+
+        payload = {
+            "resource": {"tags": ["a"]},
+            "extensions": {
+                "bazaar": {
+                    "info": {"input": {"type": "http", "method": "GET"}},
+                    "schema": {"type": "object"},
+                }
+            },
+        }
+        value = base64.b64encode(json.dumps(payload).encode("ascii")).decode("ascii")
+        routes = {"/paid": (402, x402_headers(value), b"{}")}
+        result, _seen, _base = probe("x402", "/paid", routes)
+        self.assertIs(result["bazaar_header_ready"], True)
+        self.assertEqual(result["verdict"], "PASS", codes(result))
+
+    def test_bazaar_in_body_is_not_header_ready(self):
+        body = json.dumps({
+            "extensions": {"bazaar": {"info": {"input": {}}, "schema": {"type": "object"}}},
+            "payTo": SENTINEL,
+        }).encode("ascii")
+        routes = {"/paid": (402, [("Content-Type", "application/json")], body)}
+        result, _seen, _base = probe("x402", "/paid", routes)
+        self.assertIs(result["bazaar_header_ready"], False)
+        self.assertIn("payment_required_absent", codes(result))
+        self.assertNotIn(SENTINEL, json.dumps(result))
+
+    def test_bazaar_ready_requires_both_objects(self):
+        ready = {
+            "extensions": {
+                "bazaar": {
+                    "info": {"input": {"type": "http"}},
+                    "schema": {"type": "object"},
+                }
+            }
+        }
+        self.assertTrue(run_index.bazaar_header_ready_value(ready))
+        missing_schema = {"extensions": {"bazaar": {"info": {"input": {}}}}}
+        self.assertFalse(run_index.bazaar_header_ready_value(missing_schema))
+        string_info = {"extensions": {"bazaar": {"info": "text", "schema": {"type": "object"}}}}
+        self.assertFalse(run_index.bazaar_header_ready_value(string_info))
+        self.assertFalse(run_index.bazaar_header_ready_value({"outputSchema": {"input": {}}}))
+
+    def test_bazaar_summary_counts_http_402_only(self):
+        rows = [
+            {"protocol": "x402", "status": 402, "bazaar_header_ready": True},
+            {"protocol": "x402", "status": 402, "bazaar_header_ready": False},
+            {"protocol": "x402", "status": 404, "bazaar_header_ready": None},
+            {"protocol": "mcp", "status": 402, "bazaar_header_ready": True},
+        ]
+        summary = run_index.bazaar_summary(rows)
+        self.assertEqual(summary["http_402"], 2)
+        self.assertEqual(summary["ready"], 1)
+        self.assertEqual(summary["not_ready"], 1)
+        self.assertEqual(summary["percent"], 50.0)
 
     def test_x402_line_sha256_and_value_not_stored(self):
         value = '{"resource":{"tags":["a"]},"note":"' + SENTINEL + '"}'
@@ -294,6 +386,7 @@ class IndexTests(unittest.TestCase):
         result, _seen, _base = probe("mcp", "/mcp", routes, registry=mcp_registry())
         self.assertEqual(result["verdict"], "PASS", codes(result))
         self.assertEqual(result["envelope"], "jsonrpc")
+        self.assertIsNone(result["bazaar_header_ready"])
         self.assertEqual(result["body_sha256"], hashlib.sha256(body).hexdigest())
         self.assertEqual(result["body_sha256_scope"], "full")
 
@@ -645,6 +738,7 @@ class IndexTests(unittest.TestCase):
         self.assertIn("Fix Your Score in 1 PR", text)
         self.assertIn("actions/acp-feed-lint/acp_feed_lint.py", text)
         self.assertIn("actions/mcp-wire-check/mcp_wire_check.py", text)
+        self.assertIn("actions/x402-bazaar-check/x402_bazaar_check.py", text)
         self.assertIn("280-record", text)
         self.assertIn("Before vs After", text)
         self.assertIn("22", text)
@@ -829,8 +923,9 @@ class IndexTests(unittest.TestCase):
         document = json.loads((ROOT / "targets.json").read_text(encoding="utf-8"))
         rows, dropped = run_index.load_targets(document)
         self.assertEqual(dropped, 0)
-        self.assertGreaterEqual(len(rows), 185)
-        self.assertLessEqual(len(rows), 210)
+        self.assertGreaterEqual(len(rows), 245)
+        self.assertLessEqual(len(rows), 260)
+        self.assertEqual(document["counts"]["total"], len(rows))
         counts = {protocol: 0 for protocol in run_index.PROTOCOLS}
         seen = set()
         for row in rows:
@@ -847,6 +942,95 @@ class IndexTests(unittest.TestCase):
         self.assertIn("https://compare.ac/api/mcp", urls)
         self.assertTrue(any(url.endswith("/agent-card.json") or url.endswith("/agent.json") for url in urls))
         self.assertIn("https://getlago.com", urls)
+        self.assertIn("https://api.geoprimitives.dev/v1/marine/depth", urls)
+        self.assertIn("https://4ai.ai/mcp", urls)
+        self.assertIn("https://aplaceforagents.com/.well-known/agent-card.json", urls)
+        self.assertIn("https://aptu.dev/auth.md", urls)
+        for protocol in run_index.PROTOCOLS:
+            self.assertEqual(document["counts"][protocol], counts[protocol])
+
+    def test_saved_runs_and_progression_table(self):
+        first = run_index.load_saved_run("2026-12-02")
+        second = run_index.load_saved_run("2026-12-03")
+        self.assertEqual(first["counts"]["targets"], 140)
+        self.assertEqual(second["counts"]["targets"], 186)
+        report = {
+            "artifact": "2026-12-03-v3",
+            "contact": "contact@neomorphic.io",
+            "counts": {
+                "targets": 253,
+                "PASS": 1,
+                "WARN": 1,
+                "FAIL": 1,
+                "pass_percent": 0.4,
+                "warn_percent": 0.4,
+                "fail_percent": 0.4,
+                "by_protocol": {
+                    protocol: {
+                        "targets": 1,
+                        "PASS": 0,
+                        "WARN": 0,
+                        "FAIL": 1,
+                        "pass_percent": 0.0,
+                        "warn_percent": 0.0,
+                        "fail_percent": 100.0,
+                    }
+                    for protocol in run_index.PROTOCOLS
+                },
+                "bazaar_header_ready": {"http_402": 4, "ready": 1, "not_ready": 3, "percent": 25.0},
+            },
+            "probe": {
+                "started_at": "2026-12-03T06:00:00Z",
+                "finished_at": "2026-12-03T06:01:00Z",
+                "user_agent": run_index.USER_AGENT,
+                "qa_header": "X-Pilot-QA: 1",
+                "line_pass_max_bytes": 6500,
+                "line_warn_max_bytes": 8190,
+                "research_method": run_index.RESEARCH_METHOD,
+                "tag_cap": 5,
+            },
+            "units_catalog": {"url": run_index.UNITS_URL, "records": 280, "sha256": "abc"},
+            "progression": [
+                {"artifact": first["artifact"], "counts": first["counts"]},
+                {"artifact": second["artifact"], "counts": second["counts"]},
+            ],
+            "baseline": {
+                "artifact": second["artifact"],
+                "counts": second["counts"],
+                "removed_urls": [],
+                "added_targets": 67,
+            },
+            "results": [
+                {
+                    "protocol": "x402",
+                    "verdict": "FAIL",
+                    "status": 402,
+                    "url": "https://example.com/paid",
+                    "bazaar_header_ready": False,
+                    "payment_required_line_bytes": 40,
+                    "payment_required_value_bytes": 20,
+                    "payment_required_reconstructed_line_bytes": 40,
+                    "header_block_bytes": 80,
+                    "tags_count": 1,
+                }
+            ],
+            "failure_modes": [],
+        }
+        text = run_index.render_markdown(report)
+        self.assertIn("## Progression", text)
+        self.assertIn("2026-12-02", text)
+        self.assertIn("2026-12-03", text)
+        self.assertIn("2026-12-03-v3", text)
+        self.assertIn("| 2026-12-02 | 140 |", text)
+        self.assertIn("| 2026-12-03 | 186 |", text)
+        self.assertIn("bazaar_header_ready", text)
+        self.assertIn("1 (25.0%)", text)
+        self.assertIn("x402-bazaar-check", text)
+        self.assertIn("x-twitter-agentic-research v1.4", text)
+        self.assertIn("| no |", text)
+        self.assertNotIn(chr(0x2014), text)
+        self.assertNotIn(chr(0x2013), text)
+        self.assertNotIn("abuse" + "@", text)
 
     def test_public_copy_characters(self):
         banned_mail = "abuse" + "@"
