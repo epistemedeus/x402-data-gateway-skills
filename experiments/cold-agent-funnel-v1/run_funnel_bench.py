@@ -12,10 +12,10 @@ from __future__ import annotations
 
 import argparse
 import base64
-import binascii
 import hashlib
 import http.client
 import json
+import math
 import re
 import socket
 import ssl
@@ -24,6 +24,7 @@ import time
 import urllib.parse
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from http import HTTPStatus
 from typing import Callable
 
 USER_AGENT = "Pilot-ColdAgentBench/1.0 (contact@neomorphic.io)"
@@ -69,6 +70,39 @@ URL = {
     "ein_llms": "https://ein.llc/llms.txt",
     "ein_catalog": "https://ein.llc/api/v1/service-catalog",
 }
+
+PUBLIC_HOSTS = {urllib.parse.urlsplit(value).hostname for value in URL.values()} | {"raw.githubusercontent.com"}
+CREDENTIAL_QUERY_KEYS = {
+    "access_token", "api_key", "apikey", "auth", "authorization", "password",
+    "sig", "signature", "token", "x-amz-signature", "x-goog-signature",
+}
+REPORT_URL_RE = re.compile(r"https?://[^\s<>\"']+")
+PAYMENT_ADDRESS_RE = re.compile(r"(?:0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})")
+
+
+def public_url(url):
+    try:
+        parts = urllib.parse.urlsplit(url)
+        if parts.hostname not in PUBLIC_HOSTS and parts.hostname not in {"127.0.0.1", "::1"}:
+            return "[outside benchmark URL]"
+        host = parts.hostname
+        netloc = f"[{host}]" if ":" in host else host
+        if parts.port:
+            netloc += f":{parts.port}"
+        return urllib.parse.urlunsplit((parts.scheme, netloc, parts.path, "", ""))
+    except ValueError:
+        return "[invalid URL]"
+
+
+def report_safe(value):
+    if isinstance(value, str):
+        return REPORT_URL_RE.sub(lambda match: public_url(match.group()), value)
+    if isinstance(value, list):
+        return [report_safe(item) for item in value]
+    if isinstance(value, dict):
+        return {key: report_safe(item) for key, item in value.items()}
+    return value
+
 
 REMEDIATION_URLS = (
     "https://neomorphic.io/commons/units.json",
@@ -317,7 +351,7 @@ def header_get(pairs: list[tuple[str, str]], name: str) -> str | None:
 def loads_json(body: bytes):
     try:
         return json.loads(body.decode("utf-8-sig"))
-    except (UnicodeError, json.JSONDecodeError, ValueError):
+    except (ValueError, RecursionError):
         return None
 
 
@@ -454,8 +488,8 @@ class Hop:
             "method": self.method,
             "url": self.url,
             "status": self.status,
-            "reason": scrub(self.reason, 80),
-            "content_type": self.content_type,
+            "reason": HTTPStatus(self.status).phrase if self.status in HTTPStatus._value2member_map_ else "",
+            "content_type": self.content_type.split(";", 1)[0] if self.content_type else None,
             "body_bytes": self.body_bytes,
             "header_block_bytes": self.header_block_bytes,
             "longest_header_line": self.longest_header_line,
@@ -469,7 +503,10 @@ class Hop:
             item["redirect_to"] = self.redirect_to
         expose = self.header("access-control-expose-headers")
         if expose is not None:
-            item["access_control_expose_headers"] = scrub(expose, 300)
+            item["access_control_expose_headers"] = ", ".join(
+                name for name in (*EXPOSE_REQUIRED, "*")
+                if name.lower() in {part.lower() for part in split_header_list(expose)}
+            )
         if self.extra:
             item["measurement"] = self.extra
         return item
@@ -480,6 +517,13 @@ class Client:
 
     def __init__(self, mock_origin: str | None = None, timeout: float = 40.0):
         self.mock_origin = mock_origin.rstrip("/") if mock_origin else None
+        if self.mock_origin:
+            mock = urllib.parse.urlsplit(self.mock_origin)
+            if (mock.scheme != "http" or mock.hostname not in {"127.0.0.1", "::1"} or not mock.port
+                    or mock.username is not None or mock.path or mock.query or mock.fragment):
+                raise ValueError("Mock origin must be a bare HTTP loopback origin with a port.")
+        if not math.isfinite(timeout) or not 0 < timeout <= 120:
+            raise ValueError("Timeout must be positive and at most 120 seconds.")
         self.timeout = timeout
         self.methods_used: list[str] = []
         self._ssl = ssl.create_default_context()
@@ -490,34 +534,49 @@ class Client:
             raise MethodNotAllowed(method)
         hops: list[Hop] = []
         current = url
-        current_method = method
         seen: set[str] = set()
         for index in range(MAX_REDIRECTS + 1):
+            if not self._allowed(current):
+                hops.append(self._failed(method, current, step, "URL is outside the credential-free benchmark origins"))
+                break
             if current in seen:
-                hops.append(self._failed(current_method, current, step, "redirect loop"))
+                hops.append(self._failed(method, current, step, "redirect loop"))
                 break
             seen.add(current)
-            hop = self._once(current_method, current, step if index == 0 else step + " redirect")
+            hop = self._once(method, current, step if index == 0 else step + " redirect")
             hops.append(hop)
             if hop.status not in (301, 302, 303, 307, 308):
                 break
             location = hop.header("location")
             if not location:
                 break
-            nxt = urllib.parse.urljoin(current, location.strip())
+            try:
+                nxt = urllib.parse.urljoin(current, location.strip())
+            except ValueError:
+                hops.append(self._failed(method, current, step + " redirect", "invalid redirect URL"))
+                break
+            if not self._allowed(nxt):
+                hops.append(self._failed(method, nxt, step + " redirect", "redirect outside the credential-free benchmark origins"))
+                break
             hop.redirect_to = nxt
-            if urllib.parse.urlsplit(nxt).scheme not in ("https", "http"):
-                hops.append(self._failed(current_method, nxt, step + " redirect", "redirect scheme refused"))
-                break
-            if urllib.parse.urlsplit(nxt).scheme == "http" and not self.mock_origin:
-                hops.append(self._failed(current_method, nxt, step + " redirect", "plain http redirect refused"))
-                break
             current = nxt
-            if hop.status == 303 or (hop.status in (301, 302) and current_method == "HEAD"):
-                current_method = "GET"
             if index == MAX_REDIRECTS:
-                hops.append(self._failed(current_method, current, step + " redirect", "redirect cap"))
+                hops.append(self._failed(method, current, step + " redirect", "redirect cap"))
         return hops
+
+    def _allowed(self, url: str) -> bool:
+        try:
+            parts = urllib.parse.urlsplit(url)
+            if parts.username is not None or parts.fragment or any(
+                key.lower() in CREDENTIAL_QUERY_KEYS
+                for key, _ in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+            ):
+                return False
+            if parts.scheme == "https" and parts.hostname in PUBLIC_HOSTS and parts.port in (None, 443):
+                return True
+            return bool(self.mock_origin and f"{parts.scheme}://{parts.netloc}" == self.mock_origin)
+        except ValueError:
+            return False
 
     def _failed(self, method: str, url: str, step: str, message: str) -> Hop:
         self.methods_used.append(method)
@@ -595,7 +654,7 @@ class Client:
                 body = response.read(MAX_BODY + 1)
                 if len(body) > MAX_BODY:
                     truncated = True
-                    body = body[:MAX_BODY]
+                    body = b""
             elapsed = int((time.perf_counter() - started) * 1000)
             return Hop(
                 step=step,
@@ -605,7 +664,7 @@ class Client:
                 reason=reason,
                 content_type=header_get(pairs, "content-type"),
                 body=body,
-                body_bytes=len(body),
+                body_bytes=MAX_BODY if truncated else len(body),
                 header_block_bytes=block,
                 longest_header_line=longest,
                 elapsed_ms=elapsed,
@@ -696,7 +755,10 @@ def measure_challenge(hop: Hop) -> dict:
         "longest_header_line": hop.longest_header_line,
         "band": "ok",
         "decoded": False,
-        "expose": expose,
+        "expose": ", ".join(
+            name for name in (*EXPOSE_REQUIRED, "*")
+            if name.lower() in {part.lower() for part in split_header_list(expose)}
+        ) if expose is not None else None,
         "expose_missing": [],
         "amount": None,
         "asset": None,
@@ -726,8 +788,14 @@ def measure_challenge(hop: Hop) -> dict:
                     ("payTo", "pay_to"),
                     ("network", "network"),
                 ):
-                    if key in first and first[key] is not None:
-                        measurement[dest] = first[key] if isinstance(first[key], (str, int, float)) else str(first[key])
+                    value = first.get(key)
+                    if key == "amount" and isinstance(value, (int, str)) and re.fullmatch(r"[0-9]{1,50}", str(value)):
+                        measurement[dest] = value
+                    elif isinstance(value, str) and (
+                        (key in ("asset", "payTo") and PAYMENT_ADDRESS_RE.fullmatch(value))
+                        or (key == "network" and re.fullmatch(r"[a-z0-9-]{3,8}:[a-zA-Z0-9_-]{1,32}", value))
+                    ):
+                        measurement[dest] = value
             resource = parsed.get("resource")
             if isinstance(resource, dict):
                 if isinstance(resource.get("url"), str):
@@ -735,7 +803,7 @@ def measure_challenge(hop: Hop) -> dict:
                 tags = resource.get("tags")
                 if isinstance(tags, list):
                     measurement["tag_count"] = len(tags)
-        except (ValueError, json.JSONDecodeError, binascii.Error):
+        except (ValueError, RecursionError):
             measurement["decoded"] = False
     sizes = [
         measurement["value_bytes"] if value else 0,
@@ -1134,6 +1202,7 @@ def walk_knowledge(client: Client, result: PersonaResult) -> dict:
     }
     current = URL["knowledge"]
     seen_cursors: list[str] = []
+    followed_link = False
     for index in range(1, KNOWLEDGE_PAGE_CAP + 1):
         hop = result.extend(client.fetch("GET", current, f"knowledge page {index}"))
         if index == 1:
@@ -1151,7 +1220,12 @@ def walk_knowledge(client: Client, result: PersonaResult) -> dict:
             result.defects.append(defect("catalog_unreadable", current, hop.step, "knowledge page was not a JSON object"))
             return summary
         data = payload.get("data")
-        count = len(data) if isinstance(data, list) else 0
+        if not isinstance(data, list):
+            result.defects.append(defect("catalog_unreadable", current, hop.step, "knowledge page has no data array"))
+            return summary
+        count = len(data)
+        if followed_link:
+            summary["link_next_worked"] = True
         if index == 1 and count > 0:
             result.mark("knowledge page returned a data array")
         cursor = payload.get("next_cursor")
@@ -1169,8 +1243,6 @@ def walk_knowledge(client: Client, result: PersonaResult) -> dict:
         })
         summary["items"] += count
         summary["body_bytes"] += hop.body_bytes
-        if link:
-            summary["link_next_worked"] = True
         if cursor is None and link is None:
             break
         if cursor and cursor in seen_cursors:
@@ -1179,8 +1251,17 @@ def walk_knowledge(client: Client, result: PersonaResult) -> dict:
         if cursor:
             seen_cursors.append(cursor)
         if link:
-            nxt = urllib.parse.urljoin(hop.url, link)
-            query = urllib.parse.parse_qs(urllib.parse.urlsplit(nxt).query)
+            try:
+                nxt = urllib.parse.urljoin(hop.url, link)
+                parts = urllib.parse.urlsplit(nxt)
+            except ValueError:
+                result.defects.append(defect("pagination_broken", current, hop.step, "Link rel=next URL is malformed"))
+                break
+            base = urllib.parse.urlsplit(URL["knowledge"])
+            if (parts.scheme, parts.netloc, parts.path) != (base.scheme, base.netloc, base.path):
+                result.defects.append(defect("pagination_broken", current, hop.step, "Link rel=next left the catalog route"))
+                break
+            query = urllib.parse.parse_qs(parts.query)
             link_cursor = (query.get("cursor") or [None])[0]
             if cursor and link_cursor and link_cursor != cursor:
                 result.defects.append(defect(
@@ -1198,6 +1279,7 @@ def walk_knowledge(client: Client, result: PersonaResult) -> dict:
         if nxt == current:
             result.defects.append(defect("pagination_broken", current, hop.step, "next page URL did not change"))
             break
+        followed_link = bool(link)
         current = nxt
     else:
         result.defects.append(defect(
@@ -1923,6 +2005,7 @@ def run_benchmark(client_factory: Callable[[], Client], only: set[str] | None = 
             personas[-1]["friction_score"] = score
             personas[-1]["friction_uncapped"] = uncapped
         methods.extend(client.methods_used)
+    personas = report_safe(personas)
     fixes = build_fixes(personas)
     for persona in personas:
         persona["fixes"] = persona_fixes(fixes, persona["id"])
@@ -1967,11 +2050,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--json-out", help="Write the JSON report to this path.")
     parser.add_argument("--md-out", help="Write the markdown report to this path.")
-    parser.add_argument("--mock-origin", help="Rewrite public URLs onto this http origin for tests.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--mock-origin", help="Rewrite public URLs onto this HTTP loopback origin.")
+    source.add_argument("--live", action="store_true", help="Run the synthetic QA benchmark against public destinations.")
     parser.add_argument("--timeout", type=float, default=40.0, help="Per-request timeout in seconds.")
     parser.add_argument("--only", action="append", default=[], help="Persona id to run, such as p1. Repeatable.")
     args = parser.parse_args(argv)
     only = set(args.only) if args.only else None
+    try:
+        Client(mock_origin=args.mock_origin, timeout=args.timeout)
+    except ValueError as exc:
+        parser.error(str(exc))
     report = run_benchmark(lambda: Client(mock_origin=args.mock_origin, timeout=args.timeout), only=only)
     write_report(report, args.json_out, args.md_out)
     scores = ", ".join(f"{item['id']}={item['friction_score']}" for item in report["personas"])

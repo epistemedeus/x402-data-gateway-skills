@@ -15,6 +15,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -41,8 +42,8 @@ def payment_token(pad: str = "") -> str:
         },
         "accepts": [{
             "amount": "1",
-            "asset": "fixture-asset",
-            "payTo": "fixture-payee",
+            "asset": "0x0000000000000000000000000000000000000002",
+            "payTo": "0x0000000000000000000000000000000000000001",
             "network": "fixture",
         }],
     }
@@ -470,6 +471,47 @@ class HarnessTest(unittest.TestCase):
         self.assertIn(b"Repository", hops[1].body)
         self.assert_methods(server)
 
+    def test_refuses_redirects_before_contact_and_redacts_export(self):
+        target = ["https://outside-fixture.invalid/next"]
+
+        def routes(_method, _host, path, _query):
+            if path == "/redirect":
+                return 302, [("Location", target[0])], ""
+            return 200, [], "{}"
+
+        server = Server(routes)
+        self.servers.append(server)
+        client = bench.Client(mock_origin=server.origin, timeout=2)
+        source = "https://neomorphic.io/redirect"
+        for url in ("https://outside-fixture.invalid/next",
+                    "https://name:fixture-secret" + "@" + "github.com/next",
+                    "https://github.com/next?token=fixture-secret"):
+            target[0] = url
+            before = len(server.calls)
+            hops = client.fetch("HEAD", source, "redirect")
+            self.assertEqual([hop.status for hop in hops], [302, None])
+            self.assertEqual(len(server.calls) - before, 1)
+            self.assertNotIn("fixture-secret", json.dumps(bench.report_safe([hop.to_public() for hop in hops])))
+        target[0] = "https://neomorphic.io/next?cursor=fixture-cursor"
+        recovered = client.fetch("HEAD", source, "redirect")
+        self.assertEqual([hop.status for hop in recovered], [302, 200])
+        self.assertTrue(all(call["method"] == "HEAD" for call in server.calls))
+        self.assertNotIn("fixture-cursor", json.dumps(bench.report_safe([hop.to_public() for hop in recovered])))
+
+    def test_truncated_payload_stays_unreadable_and_default_is_offline(self):
+        server = Server(lambda *_args: (200, [], b'{}' + b' ' * 80))
+        self.servers.append(server)
+        client = bench.Client(mock_origin=server.origin)
+        with patch.object(bench, "MAX_BODY", 16):
+            hop = client.fetch("GET", server.origin + "/fixture", "body")[0]
+        self.assertTrue(hop.truncated)
+        self.assertEqual(hop.body_bytes, 16)
+        self.assertIsNone(bench.loads_json(hop.body))
+        with patch.object(bench, "run_benchmark", side_effect=AssertionError("unexpected probe")):
+            with self.assertRaises(SystemExit) as error:
+                bench.main([])
+            self.assertEqual(error.exception.code, 2)
+
     def test_clean_six_personas_have_zero_friction(self):
         real_https = http.client.HTTPSConnection
         real_http = http.client.HTTPConnection
@@ -505,7 +547,7 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual([item["id"] for item in seller["notes"]["unit_hits"]], ["ku_real"])
         buyer = report["personas"][4]
         self.assertEqual(buyer["notes"]["challenge"]["amount"], "1")
-        self.assertEqual(buyer["notes"]["challenge"]["pay_to"], "fixture-payee")
+        self.assertEqual(buyer["notes"]["challenge"]["pay_to"], "0x0000000000000000000000000000000000000001")
         self.assertEqual(buyer["notes"]["challenge"]["band"], "ok")
         self.assertEqual(buyer["notes"]["challenge"]["status"], 402)
         self.assertEqual(buyer["notes"]["options_status"], 204)
