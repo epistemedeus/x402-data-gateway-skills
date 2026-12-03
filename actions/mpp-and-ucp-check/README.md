@@ -104,6 +104,8 @@ python3 actions/mpp-and-ucp-check/mpp_ucp_check.py \
 
 `--timeout 20` sets the per-request timeout in seconds, from 1 to 60. `--output report.json` writes the JSON report. `--summary path.md` appends a markdown table. `--allow-loopback` permits a loopback fixture. `--strict` fails the process on warnings.
 
+Displayed URLs omit query strings and fragments. Requests retain the selected URL query.
+
 Exit 0 means no error. Exit 1 means a check failed. Exit 2 means the arguments are not usable.
 
 ## GitHub Action

@@ -491,6 +491,13 @@ class UcpDocumentTests(unittest.TestCase):
             self.assertTrue(summary["capabilities"], name)
             self.assertTrue(any("checkout" in item for item in summary["capabilities"]), name)
 
+    def test_profile_binding_urls_omit_query_and_fragment(self):
+        profile = {"ucp": {"services": {"dev.ucp.shopping": [
+            {"transport": "rest", "endpoint": "https://shop.example/ucp?trace=fixture#section"}
+        ]}}}
+        summary = MOD.profile_summary(profile)
+        self.assertEqual(summary["bindings"][0]["endpoint"], "https://shop.example/ucp")
+
     def test_invalid_profiles_fail_closed(self):
         _item, _raw, sezane = self.profiles["sezane"]
         missing_version = json.loads(json.dumps(sezane))
