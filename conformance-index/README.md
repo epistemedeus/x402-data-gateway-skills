@@ -16,7 +16,7 @@ The same bands apply to the raw line and to the reconstructed line. A value over
 
 `bazaar_header_ready` is recorded on every live HTTP 402 x402 result. It is true only when the decoded `PAYMENT-REQUIRED` header contains `extensions.bazaar` with both an `info` object and a `schema` object. A 402 body does not count. The percentage is `ready / live HTTP 402 x402 endpoints`. It does not change PASS, WARN, or FAIL. v1.4 scores that header on the fresh response. The CDP validate route is not called, because that route is POST.
 
-A response with `x-vercel-error: DEPLOYMENT_DISABLED`, or an HTML parked-domain body, is left out of the rates. For each new host that does not already have the path, the run sends one sibling GET of `/.well-known/agent-card.json` and keeps the URL when the body is HTTP 200 JSON with a name and a non-empty skills array.
+A response with `x-vercel-error: DEPLOYMENT_DISABLED`, or an HTML parked-domain body, is left out of the rates. Transport failures are retained in the target denominator. The report gives a separate count of targets with an HTTP status. For each new host that does not already have the path, the run sends one sibling GET of `/.well-known/agent-card.json` and keeps the URL when the body is HTTP 200 JSON with a name and a non-empty skills array.
 
 MCP records the HTTP status, whether the GET or OPTIONS body is a JSON-RPC object or a `text/event-stream` body, and the registry `isLatest` flag copied onto the target. This index does not send the JSON-RPC initialize POST.
 

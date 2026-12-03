@@ -954,6 +954,9 @@ class IndexTests(unittest.TestCase):
         second = run_index.load_saved_run("2026-12-03")
         self.assertEqual(first["counts"]["targets"], 140)
         self.assertEqual(second["counts"]["targets"], 186)
+        third = run_index.load_saved_run("2026-12-03-v3")
+        self.assertEqual(third["counts"]["targets"], 254)
+        self.assertEqual(third["counts"]["http_status_observed"], 253)
         report = {
             "artifact": "2026-12-03-v3",
             "contact": "contact@neomorphic.io",
