@@ -177,25 +177,22 @@ def checked_parts(url):
     return parsed
 
 
-def guard_url(url, allow_loopback):
+def resolve_probe(url, allow_loopback):
     if not isinstance(url, str) or not url or len(url) > 2048:
-        return "The URL is missing or longer than 2048 characters."
-    try:
-        parsed = checked_parts(url)
-    except UsageError as exc:
-        return str(exc)
+        raise UsageError("The URL is missing or longer than 2048 characters.")
+    parsed = checked_parts(url)
     host = parsed.hostname
     if parsed.scheme not in {"https", "http"} or not host:
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
+        raise UsageError("Only https URLs are probed. Loopback http is available with --allow-loopback.")
     if parsed.username is not None or parsed.password is not None:
-        return "Refusing a URL that contains userinfo."
+        raise UsageError("Refusing a URL that contains userinfo.")
     if parsed.fragment:
-        return "Refusing a URL that contains a fragment."
+        raise UsageError("Refusing a URL that contains a fragment.")
     if any(
         key.lower() in CREDENTIAL_QUERY_KEYS
         for key, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
     ):
-        return "Refusing a URL that contains credential query parameters."
+        raise UsageError("Refusing a URL that contains credential query parameters.")
     literal_host = host.strip("[]")
     try:
         literal_ip = ipaddress.ip_address(literal_host)
@@ -203,11 +200,12 @@ def guard_url(url, allow_loopback):
         literal_ip = None
     named_loopback = host.lower().rstrip(".") in LOOPBACK_NAMES
     if parsed.scheme != "https" and literal_ip is None and not named_loopback:
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
+        raise UsageError("Only https URLs are probed. Loopback http is available with --allow-loopback.")
     try:
-        infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
-    except socket.gaierror:
-        return "DNS lookup failed."
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except socket.gaierror as exc:
+        raise UsageError("DNS lookup failed.") from exc
     ips = []
     for info in infos:
         raw = info[4][0].split("%", 1)[0]
@@ -215,19 +213,19 @@ def guard_url(url, allow_loopback):
             raw = raw.removeprefix("::ffff:")
         try:
             ips.append(ipaddress.ip_address(raw))
-        except ValueError:
-            return "DNS returned an unreadable address."
+        except ValueError as exc:
+            raise UsageError("DNS returned an unreadable address.") from exc
     if not ips:
-        return "DNS returned no addresses."
+        raise UsageError("DNS returned no addresses.")
     if all(ip.is_loopback for ip in ips):
         if not allow_loopback:
-            return "Loopback is allowed only with --allow-loopback."
-        return None
-    if not all(ip.is_global for ip in ips):
-        return "The host resolves to a non-public address. This check does not send to that address."
+            raise UsageError("Loopback is allowed only with --allow-loopback.")
+        return parsed, infos
+    if not all(ip.is_global and not ip.is_multicast and not ip.is_reserved for ip in ips):
+        raise UsageError("The host resolves to a non-public address. This check does not send to that address.")
     if parsed.scheme != "https":
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
-    return None
+        raise UsageError("Only https URLs are probed. Loopback http is available with --allow-loopback.")
+    return parsed, infos
 
 
 def request_target(parsed):
@@ -248,13 +246,7 @@ def display_url(url):
     port = parsed.port
     default = (parsed.scheme == "https" and port == 443) or (parsed.scheme == "http" and port == 80)
     netloc = host if port is None or default else f"{host}:{port}"
-    query = parsed.query
-    if parsed.username is not None or any(
-        key.lower() in CREDENTIAL_QUERY_KEYS
-        for key, _ in urllib.parse.parse_qsl(query, keep_blank_values=True)
-    ):
-        query = ""
-    return urllib.parse.urlunsplit((parsed.scheme, netloc, parsed.path, query, ""))
+    return urllib.parse.urlunsplit((parsed.scheme, netloc, parsed.path, "", ""))
 
 
 def rebuild_url(parsed, path):
@@ -531,7 +523,7 @@ def problem_code(body):
 
 
 def classify_protocol(status, has_payment_required, challenges, code):
-    has_mpp = bool(challenges) or (status == 401 and code == "receipt_required")
+    has_mpp = (status == 402 and bool(challenges)) or (status == 401 and code == "receipt_required")
     has_x402 = status == 402 and has_payment_required
     if has_x402 and has_mpp:
         return "dual"
@@ -1102,7 +1094,7 @@ def profile_summary(document):
             bindings.append({
                 "service": name,
                 "transport": transport,
-                "endpoint": endpoint,
+                "endpoint": display_url(endpoint) if endpoint else None,
                 "version": item.get("version") if isinstance(item.get("version"), str) else None,
             })
     return {
@@ -1138,16 +1130,30 @@ def read_body(response, limit):
     return raw, False
 
 
-def send_once(parsed, kind, timeout):
-    if parsed.scheme == "https":
-        connection = http_client.HTTPSConnection(
-            parsed.hostname,
-            parsed.port or 443,
-            timeout=timeout,
-            context=ssl.create_default_context(),
-        )
-    else:
-        connection = http_client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+def open_probe_socket(parsed, addresses, timeout):
+    tls_context = ssl.create_default_context() if parsed.scheme == "https" else None
+    last_error = None
+    for family, kind, proto, _canonical, sockaddr in addresses:
+        stream = socket.socket(family, kind, proto)
+        try:
+            stream.settimeout(timeout)
+            stream.connect(sockaddr)
+            if tls_context is not None:
+                return tls_context.wrap_socket(stream, server_hostname=parsed.hostname)
+            return stream
+        except OSError as error:
+            stream.close()
+            last_error = error
+    if last_error is None:
+        raise OSError("No usable DNS address.")
+    raise last_error
+
+
+def send_once(parsed, kind, timeout, addresses):
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    connection_type = http_client.HTTPSConnection if parsed.scheme == "https" else http_client.HTTPConnection
+    connection = connection_type(parsed.hostname, port, timeout=timeout)
+    connection.sock = open_probe_socket(parsed, addresses, timeout)
     connection._http_vsn = 11
     connection._http_vsn_str = "HTTP/1.1"
     connection.response_class = AccountingResponse
@@ -1185,14 +1191,10 @@ def empty_probe(method, url):
 
 def probe_once(url, kind, timeout, allow_loopback):
     method = "OPTIONS" if kind == "OPTIONS" else "GET"
-    refusal = guard_url(url, allow_loopback)
     probe = empty_probe(method, url)
-    if refusal:
-        probe["error"] = refusal
-        return probe, None
     try:
-        parsed = checked_parts(url)
-        observed = send_once(parsed, kind, timeout)
+        parsed, addresses = resolve_probe(url, allow_loopback)
+        observed = send_once(parsed, kind, timeout, addresses)
     except UsageError as exc:
         probe["error"] = str(exc)
         return probe, None

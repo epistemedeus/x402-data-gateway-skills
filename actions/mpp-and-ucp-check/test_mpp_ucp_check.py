@@ -14,6 +14,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 ACTION = Path(__file__).resolve().parent
 ROOT = ACTION.parents[1]
@@ -563,6 +564,19 @@ class ProbeTests(unittest.TestCase):
         for call in server.calls:
             assert_safe_call(self, call)
             self.assertEqual(call["headers"].get("origin"), "https://example.com")
+
+    def test_loopback_uses_one_resolution_per_request_and_redacts_query(self):
+        with Server(lambda *_args: (200, [], b"")) as server:
+            url = server.url + "?trace=fixture-only"
+            with patch.object(MOD.socket, "getaddrinfo", wraps=MOD.socket.getaddrinfo) as resolve:
+                report = MOD.check([url], timeout=5, allow_loopback=True)
+            self.assertEqual(resolve.call_count, 2)
+            self.assertEqual([call["method"] for call in server.calls], ["GET", "OPTIONS"])
+        self.assertNotIn("fixture-only", json.dumps(report))
+
+    def test_a_payment_header_does_not_make_http_200_a_challenge(self):
+        headers = raw_response(200, "OK", [("WWW-Authenticate", 'Payment realm="fixture"')])
+        self.assertEqual(MOD.classify_exchange(200, headers, b"")["protocol"], "not_402")
 
     def test_loopback_mpp_402_and_401(self):
         def route(method, path):
