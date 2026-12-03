@@ -2,6 +2,11 @@
 """Read-only scorecard for skills.sh, GitHub, Commons, and Lab telemetry.
 
 No install. No POST. No file write. Contact: contact@neomorphic.io
+
+skills.sh installs are read with q=<skill-name>&owner=epistemedeus.
+Skill names come from skills/*/SKILL.md on main. A search that omits q=
+is ignored. installs is copied only from a row whose id or name matches
+the queried skill name.
 """
 
 from __future__ import annotations
@@ -10,14 +15,16 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 CHECKER = "external-signal-collector"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} (unpaid read-only; {CONTACT})"
 
@@ -30,18 +37,17 @@ GITHUB_URL = f"https://api.github.com/repos/{OWNER}/{REPO}"
 UNITS_URL = "https://neomorphic.io/commons/units.json"
 TELEMETRY_URL = "https://api.neomorphic.io/api/lab/v1/telemetry/summary"
 
-SLUG_RE = re.compile(r"/epistemedeus/x402-data-gateway-skills/([a-z0-9][a-z0-9-]{0,95})(?![a-z0-9-])")
 SKILL_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,95}")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SEARCH_URL = "https://skills.sh/api/search"
 UNIT_ID_RE = re.compile(r"ku_[0-9a-f]{32}")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 STAMP_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z")
+SKILL_PATH_RE = re.compile(r"^skills/([a-z0-9][a-z0-9-]{0,95})/SKILL\.md$")
 MAX_BODY = 4_000_000
 ALLOWED_HOSTS = {urllib.parse.urlsplit(url).hostname for url in (
     SKILLS_OWNER_URL, DIRECTORY_URL, GITHUB_URL, UNITS_URL, TELEMETRY_URL,
 )}
-TOTAL_RE = re.compile(r"(\d+)\s*(?:<!--\s*-->)?\s*total installs")
-
-
 def decode(body):
     if isinstance(body, bytes):
         return body.decode("utf-8", "replace")
@@ -126,93 +132,154 @@ def base_headers():
     return {"Accept": "application/json", "User-Agent": USER_AGENT}
 
 
-def directory_slugs(text):
+def filesystem_skill_names(root):
+    skills_dir = Path(root) / "skills"
     found = []
-    for slug in SLUG_RE.findall(text):
-        if slug not in found:
-            found.append(slug)
-    return sorted(found)[:100]
+    if not skills_dir.is_dir():
+        return found
+    for child in sorted(skills_dir.iterdir(), key=lambda item: item.name):
+        if child.is_dir() and (child / "SKILL.md").is_file() and SKILL_ID_RE.fullmatch(child.name):
+            found.append(child.name)
+    return found
 
 
-def directory_total(text):
-    match = TOTAL_RE.search(text)
-    return match.group(0).replace("<!-- -->", "").replace("  ", " ").strip() if match else ""
-
-
-def exact_rows(items):
-    rows = []
-    seen = set()
-    for item in items or []:
-        if not isinstance(item, dict):
+def git_skill_names(root):
+    base = Path(root)
+    if not (base / ".git").exists():
+        return None
+    for ref in ("main", "origin/main"):
+        try:
+            proc = subprocess.run(
+                ["git", "-C", str(base), "ls-tree", "-r", "--name-only", ref, "--", "skills"],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+        except (OSError, subprocess.TimeoutExpired):
             continue
-        if item.get("source") != SOURCE:
+        if proc.returncode != 0:
             continue
-        skill_id = item.get("skillId") or item.get("name")
-        if not isinstance(skill_id, str) or not SKILL_ID_RE.fullmatch(skill_id) or skill_id in seen:
-            continue
-        seen.add(skill_id)
-        installs = count(item.get("installs"))
-        rows.append({
-            "skillId": skill_id,
-            "source": SOURCE,
-            "installs": installs,
-            "search_status": 200,
-        })
-    return rows
+        found = []
+        for line in proc.stdout.splitlines():
+            match = SKILL_PATH_RE.fullmatch(line.strip())
+            if match and match.group(1) not in found:
+                found.append(match.group(1))
+        return sorted(found)
+    return None
 
 
-def collect_skills(fetch, headers):
-    status, body, _headers = fetch(SKILLS_OWNER_URL, headers)
-    document = try_json(decode(body))
-    result = {"url": SKILLS_OWNER_URL, "status": status, "skills": []}
-    if status == 200 and isinstance(document, dict) and isinstance(document.get("skills"), list):
-        result["skills"] = exact_rows(document["skills"])
-        result["count"] = count(document.get("count"))
-        result["method"] = "The owner search URL returned a skills array."
+def discover_skill_names(root=None):
+    base = Path(root) if root is not None else REPO_ROOT
+    listed = git_skill_names(base)
+    if listed is not None:
+        return listed
+    return filesystem_skill_names(base)
+
+
+def skill_search_url(skill_name):
+    query = urllib.parse.urlencode({"q": skill_name, "owner": OWNER})
+    return SEARCH_URL + "?" + query
+
+
+def query_token(url):
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return ""
+    values = urllib.parse.parse_qs(parts.query).get("q") or []
+    if len(values) != 1 or not isinstance(values[0], str):
+        return ""
+    return values[0]
+
+
+def row_matches_skill(item, skill_name):
+    if not isinstance(item, dict) or not SKILL_ID_RE.fullmatch(skill_name):
+        return False
+    source = item.get("source")
+    if source != SOURCE:
+        return False
+    expected = {
+        skill_name,
+        f"{SOURCE}/{skill_name}",
+    }
+    if "skillId" in item:
+        return isinstance(item["skillId"], str) and item["skillId"] in expected
+    for key in ("id", "name"):
+        value = item.get(key)
+        if isinstance(value, str) and value in expected:
+            return True
+    return False
+
+
+def matching_search_row(url, skill_name, document):
+    if query_token(url) != skill_name:
+        return None
+    if not isinstance(document, dict) or not isinstance(document.get("skills"), list):
+        return None
+    for item in document["skills"]:
+        if row_matches_skill(item, skill_name):
+            return item
+    return None
+
+
+def installs_for_query(url, skill_name, document):
+    """Return installs only for an exact, repository-scoped skill match."""
+    row = matching_search_row(url, skill_name, document)
+    return count(row.get("installs")) if row is not None else None
+
+
+def collect_skills(fetch, headers, skill_names):
+    names = []
+    for name in skill_names or []:
+        if isinstance(name, str) and SKILL_ID_RE.fullmatch(name) and name not in names:
+            names.append(name)
+    result = {
+        "url": SEARCH_URL + "?q=<skill-name>&owner=epistemedeus",
+        "status": None,
+        "skills": [],
+        "discovered_from": "skills/*/SKILL.md on main",
+        "discovered_count": len(names),
+        "method": (
+            "Skill names were read from skills/*/SKILL.md on main. "
+            "Each name was queried as https://skills.sh/api/search?q=<skill-name>&owner=epistemedeus. "
+            "An exact match requires this repository as source and the queried skill identity. "
+            "A response that omits q= is not used. "
+            "Unrelated rows, including default trending rows, are not attached."
+        ),
+    }
+    if not names:
+        result["error"] = "No skills were discovered under skills/*/SKILL.md on main."
         return result
-    result["error"] = "Owner search did not return a skills array."
-    result["method"] = (
-        "The owner search URL did not return a skills array. "
-        "Skill ids were read from the public directory page, then each id was queried "
-        "on the same search endpoint with owner=epistemedeus. "
-        "installs is set only for an exact source and skillId match."
-    )
-    page_headers = dict(headers)
-    page_headers["Accept"] = "text/html"
-    page_status, page_body, _page_headers = fetch(DIRECTORY_URL, page_headers)
-    page = decode(page_body)
-    result["directory_url"] = DIRECTORY_URL
-    result["directory_status"] = page_status
-    result["directory_total_installs_text"] = directory_total(page)
     skills = []
-    for slug in directory_slugs(page):
-        url = "https://skills.sh/api/search?q=" + urllib.parse.quote(slug) + "&owner=epistemedeus"
+    for skill_name in names:
+        url = skill_search_url(skill_name)
         search_status, search_body, _search_headers = fetch(url, headers)
         search = try_json(decode(search_body))
-        match = None
-        search_count = None
-        if isinstance(search, dict):
-            search_count = count(search.get("count"))
-            items = search.get("skills")
-            for item in items if isinstance(items, list) else []:
-                if not isinstance(item, dict) or item.get("source") != SOURCE:
-                    continue
-                if item.get("skillId") == slug or item.get("name") == slug:
-                    match = item
-                    break
-        installs = count(match.get("installs")) if isinstance(match, dict) else None
+        search_count = count(search.get("count")) if isinstance(search, dict) else None
+        usable = search_status == 200 and isinstance(search, dict) and isinstance(search.get("skills"), list)
+        matched = matching_search_row(url, skill_name, search) if usable else None
+        installs = count(matched.get("installs")) if matched is not None else None
         row = {
-            "skillId": slug,
+            "skillId": skill_name,
             "source": SOURCE,
             "search_url": url,
             "search_status": search_status,
             "search_count": search_count,
             "installs": installs,
+            "listing_status": "listed" if matched is not None else "unlisted" if usable else "unknown",
         }
-        if match is None:
-            row["note"] = "The directory lists this slug. The owner search returned no exact match."
+        if not usable:
+            row["note"] = "The search result could not establish listing status."
+        elif matched is None:
+            row["note"] = "No returned row has an id or name that matches this skill."
         skills.append(row)
     result["skills"] = skills
+    statuses = [row["search_status"] for row in skills]
+    if statuses and all(status == 200 for status in statuses):
+        result["status"] = 200
+    else:
+        result["status"] = next((status for status in statuses if status != 200), None)
     return result
 
 
@@ -352,11 +419,10 @@ def render_markdown(report):
         f"- HTTP: {skills['status']}",
     ]
     if skills.get("error"):
-        lines.append(f"- Owner search error: {skills['error']}")
-    if skills.get("directory_url"):
-        lines.append(f"- Directory: {skills['directory_url']} HTTP {skills.get('directory_status')}")
-    if skills.get("directory_total_installs_text"):
-        lines.append(f"- Directory text: {skills['directory_total_installs_text']}")
+        lines.append(f"- Discovery note: {skills['error']}")
+    if skills.get("discovered_from"):
+        lines.append(f"- Discovered from: {skills['discovered_from']}")
+        lines.append(f"- Discovered count: {skills.get('discovered_count')}")
     lines.append(f"- Method: {skills.get('method', '')}")
     lines.append("")
     if skills["skills"]:
@@ -411,13 +477,14 @@ def render_markdown(report):
     return "\n".join(lines)
 
 
-def collect(fetch=None, token="", with_traffic=False, now=None):
+def collect(fetch=None, token="", with_traffic=False, now=None, repo_root=None, skill_names=None):
     getter = fetch or http_get
     headers = base_headers()
     moment = now or datetime.now(timezone.utc)
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     moment = moment.astimezone(timezone.utc).replace(microsecond=0)
+    names = list(skill_names) if skill_names is not None else discover_skill_names(repo_root)
     report = {
         "checker": CHECKER,
         "version": VERSION,
@@ -426,7 +493,7 @@ def collect(fetch=None, token="", with_traffic=False, now=None):
         "network_write": False,
         "installs_performed": 0,
         "collected_at": moment.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "skills_sh": collect_skills(getter, headers),
+        "skills_sh": collect_skills(getter, headers, names),
         "github": collect_github(getter, headers, token, with_traffic),
         "commons": collect_commons(getter, headers),
         "telemetry": collect_telemetry(getter, headers),
