@@ -1,0 +1,79 @@
+# x402 bazaar check
+
+Zero-dependency MIT GitHub Action and Python 3 CLI. It probes an x402 resource URL and reports whether the unpaid HTTP 402 challenge can be cataloged by Coinbase x402 Bazaar.
+
+Coinbase x402 Bazaar has no submit form. The CDP facilitator indexes a route only when both of these are true:
+
+1. The unpaid challenge exposes valid `extensions.bazaar` metadata.
+2. One payment for that route has settled through the CDP facilitator, and the payment payload includes `paymentPayload.resource`.
+
+This command checks the first item. It does not send a wallet, a signature, a payment header, a request body, or a settlement. `challengeReady` means the unpaid challenge passed. It does not mean the catalog already lists the URL.
+
+Marketplace branding for this action is icon `compass` and color `purple`.
+
+## What it sends
+
+For each URL it sends three requests, in order: GET, HEAD, OPTIONS.
+
+Request headers are `User-Agent`, `Accept`, `X-Pilot-QA: 1`, and `Connection: close`. The User-Agent cites contact@neomorphic.io. No other request headers are added. Public HTTP is refused. Loopback HTTP is available with `--allow-loopback` for a local fixture.
+
+## What it checks
+
+1. GET returns HTTP 402. A different status is an error. Spec: https://docs.cdp.coinbase.com/x402/bazaar
+2. `PAYMENT-REQUIRED` is present and decodes to a JSON object. The value may be raw JSON or base64, including base64url. A 402 body is read only when the header is absent, and that absence stays an error because x402 v2 puts the challenge in the header.
+3. Header byte accounting has three counts, taken from the raw response bytes:
+   - raw line: the `PAYMENT-REQUIRED` header line, including the CRLF
+   - value: the header value after the colon, without surrounding whitespace or the CRLF
+   - header block: the status line, every header line, and the blank line that ends the header
+   A canonical line is 20 bytes longer than its value (`PAYMENT-REQUIRED: ` plus CRLF). A raw line or the header block over 8,190 bytes is an error. A size above 6,500 and at or under 8,190 is a warning. Background: https://github.com/x402-foundation/x402/issues/3803
+4. `extensions.bazaar.info` and `extensions.bazaar.schema`. HTTP input needs `type` and `method`. GET, HEAD, and DELETE do not carry `body` or `bodyType`. POST, PUT, and PATCH need `bodyType` and `body`. MCP input needs `toolName` and `inputSchema`. `output`, when present, needs a `type` string. The schema must require `input`. Info is checked against that schema for type, const, enum, properties, required, and additionalProperties. External `$ref` and `$id` values are errors. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+5. `accepts` pricing fields. `network` must be CAIP-2 (`namespace:reference`). `amount` must be a decimal string of atomic token units with no leading zero, sign, or fraction. `scheme`, `asset`, `payTo`, and `maxTimeoutSeconds` must be present and well typed. Observed values are copied into the fix snippet when they already match. Invalid values become angle-bracket placeholders. This command does not convert an amount to a currency, and it does not invent a price, a payee, an asset, or a network. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md
+
+`resource.serviceName`, `resource.tags`, and `resource.iconUrl` follow the facilitator soft-drop rules and are warnings. An invalid `routeTemplate` is a warning because facilitators fall back to the concrete path. A missing JSON Schema `$schema` of `https://json-schema.org/draft/2020-12/schema` is a warning.
+
+## Failure output
+
+An error produces two extra fields:
+
+- `fixSnippet.paymentRequired`: a copy-paste JSON object for a v2 challenge. Angle-bracket strings are placeholders. The `placeholders` array names them. A placeholder is not a price and not a payee.
+- `nextStep`: one note and these two links, once per failed run:
+  - https://neomorphic.io/lab/conformance-index/
+  - https://samedaydesk.com/start.md
+
+A report with no errors omits both the snippet and the next step. Warnings alone do not add them. `--strict` makes warnings fail the process and still does not add the next step unless an error is present.
+
+## CLI
+
+Requires Python 3 on PATH. No install.
+
+```bash
+python3 actions/x402-bazaar-check/x402_bazaar_check.py \
+  --urls https://example.com/replace-with-your-route \
+  --json
+```
+
+`example.com` in that command is a placeholder. Replace it before a run. Repeat `--urls`, or separate URLs with commas or newlines. `--targets targets.json` reads a JSON list of URL strings or objects with a `url` field. At most 16 URLs are accepted.
+
+`--timeout 20` sets the per-request timeout in seconds, from 1 to 60. `--output report.json` writes the JSON report. `--summary path.md` appends a markdown table. `--allow-loopback` permits a loopback fixture.
+
+Exit 0 means no error. Exit 1 means a check failed. Exit 2 means the arguments are not usable.
+
+## GitHub Action
+
+```yaml
+permissions:
+  contents: read
+jobs:
+  bazaar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-bazaar-check@REPLACE_WITH_REVIEWED_COMMIT_SHA
+        with:
+          urls: https://example.com/replace-with-your-route
+```
+
+Replace `REPLACE_WITH_REVIEWED_COMMIT_SHA` with the full SHA of a reviewed commit containing the action. This commit does not publish the action to GitHub Marketplace. Publish steps: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace
+
+The action does not call `POST /v2/x402/validate`. That CDP endpoint is a separate unpaid probe documented at https://docs.cdp.coinbase.com/x402/bazaar
+
+Contact: contact@neomorphic.io
