@@ -1479,7 +1479,7 @@ def render_markdown(report):
                     )
                 )
         lines.append("")
-    lines.append("Badge files are under `conformance-index/badges/`.")
+    lines.append("Badge files are under `conformance-index/badges/`. The host badges are the 25 hosts with the most FAIL results, then the most WARN results, then hostname order.")
     lines.append("")
     return scrub_text("\n".join(lines))
 
