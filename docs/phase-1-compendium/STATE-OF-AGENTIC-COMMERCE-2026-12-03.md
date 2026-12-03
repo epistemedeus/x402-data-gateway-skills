@@ -12,7 +12,7 @@ The machine-readable index is [COMPENDIUM-INDEX.json](COMPENDIUM-INDEX.json). A 
 
 ## Three populations
 
-Open pull request 77 holds the v5 file: 905 targets, 392 PASS, 165 WARN, 348 FAIL.
+The accepted PR 77 historical projection contains 905 targets, 392 PASS, 165 WARN, 348 FAIL.
 
 Live production API entries: 386. Live HTTP status observed: 383.
 
@@ -22,12 +22,12 @@ Live Commons catalog records: 330.
 
 | Lane | Artifact | What was measured | SHA-256 of the bytes read |
 | --- | --- | --- | --- |
-| open pull request 77 | 2026-12-03-v5 | 905 targets, 392 PASS, 165 WARN, 348 FAIL | `fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2` |
+| accepted PR 77 archive | 2026-12-03-v5 | 905 targets, 392 PASS, 165 WARN, 348 FAIL | `2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c` |
 | live_production API and lab markdown | 2026-12-03-v4 | 386 entries, 117 PASS, 112 WARN, 157 FAIL, live HTTP 383 | API `427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297` |
 | file_on_main `ce59cf8b0235ae13b1e42724c537fd7dec24f0a4` | 2026-12-03-v4 | 386 results, same 117 / 112 / 157 split, HTTP status observed 383 | `8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6` |
 | live_production Commons | units.json | 330 records | `62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3` |
 
-Two GETs of the v5 raw URL, at 2026-12-03T12:26:32Z and 2026-12-03T12:33:44Z, both returned 3064476 bytes and the SHA-256 above. The Git blob SHA-1 of that path on the pull request head is `c9a31319c2b7b5da2df8b956d2de60eefed6a6b6`. The raw response etag was `f84051f6e6e2283c7fa820feefa6299dbdc6458a45b5ee6dd36466da62ec9823`. That etag is a different identifier from the body SHA-256.
+The corrected v5 source is commit `d041282b12a6e8943e8b679b89c8b9849deae824`, merged in `d57d4f3d9a1240519a163584e4ab1840f4acce80`. The stored projection is 2767474 bytes, SHA-256 `2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c`, and Git blob `d179743c667e648ab5de9a9b9439b33af593835b`. The correction verified these Git bytes offline.
 
 A public GitHub search of `org:epistemedeus type:pr 578` returned 0. This note attaches no file and no target count to pull request 578.
 
@@ -42,7 +42,7 @@ GET [https://api.neomorphic.io/api/lab/v1/conformance-index](https://api.neomorp
 | A2A | 95 | 63 | 6 | 26 |
 | Agentic storefronts | 35 | 0 | 23 | 12 |
 
-114 of 139 x402 rows fail. The API field `x402FailPercent` is 82. `bazaarHeaderReady` is 127 of 133 HTTP 402 x402 rows, 95.5%. MCP initialize accepted 38 results at protocolVersion `2025-03-26`. `toolsCallSent` is 0. `paid` is false.
+114 of 139 x402 rows fail. The API field `x402FailPercent` is 82. `bazaarHeaderReady` is 127 of 133 HTTP 402 x402 rows, 95.5%. The dated v4 artifact reports 38 accepted initialize results at protocolVersion `2025-03-26`. `toolsCallSent` is 0. `paid` is false.
 
 WebMCP on this live body: 100 pages fetched, 89 live HTTP 200, 2 canonical `document.modelContext`, 0 deprecated `navigator.modelContext` only, 5 both, 82 absent. 82 of 89 is 92.1%.
 
@@ -54,21 +54,21 @@ GET [https://neomorphic.io/commons/units.json](https://neomorphic.io/commons/uni
 
 `main` at `ce59cf8b0235ae13b1e42724c537fd7dec24f0a4` holds [conformance-index/index-2026-12-03-v4.json](https://github.com/epistemedeus/x402-data-gateway-skills/blob/ce59cf8b0235ae13b1e42724c537fd7dec24f0a4/conformance-index/index-2026-12-03-v4.json). 1184329 bytes. SHA-256 `8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6`. `results` length 386. The counts object matches the live API split above, including bazaar 127 of 133 and the WebMCP summary 100 / 89 / 2 / 0 / 5 / 82. Research method on that file: x-twitter-agentic-research v1.5. Probe window: 2026-12-03T08:46:20Z to 2026-12-03T08:46:59Z.
 
-POST initialize in that file: attempted 53, accepted 38, every accepted result selected `2025-03-26`, `tools_call_sent` 0, `paid` false.
+POST initialize in that file: attempted 53, reported accepted 38, recorded response protocol `2025-03-26`, `tools_call_sent` 0, `paid` false.
 
 The file's `units_catalog` is a snapshot, not the live catalog. It records 305 records, 1096777 bytes, SHA-256 `5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098`, fetched at 2026-12-03T08:53:15Z.
 
 The same commit has 9 MIT action directories and 31 `skills/*/SKILL.md` files. The nine LICENSE files are byte-identical. SHA-256 `c9e2795d29bf1008cbd36ac045bd3c77d537438a51d8dda34e158f4e82a6a27c`. A 10th action directory is absent from that tree. The starting claim of 10 MIT actions does not match this commit. The measured directory count is 9.
 
-## Open pull request 77
+## Accepted PR 77 historical projection
 
-Pull request 77 is open. Head `cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884`. Base `main`. The v5 index is not on `main`.
+PR 77 is merged. The compendium reads the immutable source commit `d041282b12a6e8943e8b679b89c8b9849deae824`.
 
-Raw URL: [index-2026-12-03-v5.json](https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884/conformance-index/index-2026-12-03-v5.json).
+Pinned public projection [index-2026-12-03-v5.json](https://github.com/epistemedeus/x402-data-gateway-skills/blob/d041282b12a6e8943e8b679b89c8b9849deae824/conformance-index/index-2026-12-03-v5.json).
 
-The file's own probe block uses x-twitter-agentic-research v1.7, User-Agent `NeomorphicConformanceIndexV5/1.0 (contact@neomorphic.io)`, and `X-Pilot-QA: 1`. Window: 2026-12-03T12:03:58Z to 2026-12-03T12:08:28Z. Methods were GET and one JSON-RPC `initialize` with `protocolVersion` `2025-03-26`. `tools/call` sent: 0. `tools/list` sent: 0. Payment header sent: 0. `posted` is false. Verified receipts at or above 10 USD: 0.
+The historical probe window was 2026-12-03T12:03:58Z to 2026-12-03T12:08:28Z with X-Pilot-QA: 1 and method stamp x-twitter-agentic-research v1.7. It records GET and JSON-RPC POST initialize, with zero tools/list, tools/call, or payment headers. Initialization can create server session state. The correction made no new endpoint probes.
 
-`counts.targets` is 905. A recount of `results` is 905. Verdict recount: 392 PASS, 165 WARN, 348 FAIL. HTTP status was observed for all 905 rows.
+`counts.targets` and the stored result count are 905. Verdicts are 392 PASS, 165 WARN, 348 FAIL. The historical run recorded HTTP status for all 905 rows. The sanitized projection has 900 distinct displayed inputs; row IDs distinguish records with shared display URLs.
 
 | Protocol | Targets | PASS | WARN | FAIL | FAIL share |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -79,7 +79,7 @@ The file's own probe block uses x-twitter-agentic-research v1.7, User-Agent `Neo
 | ucp | 20 | 20 | 0 | 0 | 0 of 20 is 0.0% |
 | storefront | 35 | 1 | 23 | 11 | 11 of 35 is 31.4% |
 
-The header field `inherited_targets` is 384 and `new_live_targets` is 521. 384 plus 521 is 905. The row field `retained_from_v4` is true on 383 rows and false on 522 rows. 383 plus 522 is 905. `prior_targets` is 383. Rows whose `source` is `index-2026-12-03-v4` number 381. This note keeps those integers side by side. The verdict totals do not depend on which inherited split a reader uses.
+The accepted source records 384 original input URLs also present in v4 and 521 absent from v4. Legacy fields separately contain `prior_targets` 383, 383 true `retained_from_v4` rows, and 381 rows labeled with the v4 source. These fields use different definitions.
 
 Catalog `pagination.total` 93024, one MCP registry page count of 100, an A2A registry total of 212, and 143 MPP catalog services are `source_claim` fields in the file. They are publisher or registry sizes. They are not the 905.
 
@@ -89,7 +89,7 @@ Layer 1 is how an agent finds a business surface before it calls a tool or reads
 
 ### UCP
 
-The v5 file keeps a row when `GET /.well-known/ucp` returns HTTP 200 JSON with a `ucp` member. 20 candidates were measured. 20 returned HTTP 200. 20 are PASS. 0 are WARN. 0 are FAIL. Source on every row: `ucp-well-known`. That 20/20 result lives on pull request 77.
+The v5 file keeps a row when `GET /.well-known/ucp` returns HTTP 200 JSON with a `ucp` member. 20 candidates were measured. 20 returned HTTP 200. 20 are PASS. 0 are WARN. 0 are FAIL. Source on every row: `ucp-well-known`. That 20/20 result is in the accepted historical projection.
 
 ### WebMCP, from the bytes fetched this run
 
@@ -103,9 +103,9 @@ On `main`, `skills/webmcp-lint/SKILL.md` names three checker surfaces: canonical
 
 ### Three Pilot brands, live this run
 
-Each brand returned HTTP 200 on the surface that actually registers tools. The registrations guard on a `modelContext` property and call `registerTool`. The contiguous string `document.modelContext` is 0 in all three of these bodies, because the code uses a parameter or `document` and then reads `.modelContext`.
+The dated HTTP 200 responses contain guarded registration code. The code reads a modelContext property before invoking registerTool. Runtime registration remains unverified by these HTTP reads.
 
-| Brand | Surface this run read | Tools registered in that source |
+| Brand | Dated source response | Tool names in registration code |
 | --- | --- | --- |
 | Neomorphic Lab | [https://neomorphic.io/lab/](https://neomorphic.io/lab/) inline script, 25881 bytes, SHA-256 `53c16ab7cfc16187e2c019051bf1e647d5444fed3b4f85e522146a8e006489a2` | `neomorphic_search_commons`, `neomorphic_lookup_conformance` |
 | EIN.LLC | [capabilities script](https://ein.llc/_astro/capabilities.astro_astro_type_script_index_0_lang.4yJkA6m3.js), 18217 bytes, SHA-256 `637bf4976230079f2f99e289477feeab9689bf060787a3d722377ab1b0602dd1` | `ein_assess_formation_route`, `ein_get_compliance_checklist` |
@@ -119,17 +119,17 @@ The Lab inline script sets `readOnlyHint` true, `consequentialHint` false, and `
 
 The v5 survey fetched 64 pages. Live HTTP 200: 58. `real_script`: 3. `docs_mention`: 6. `docs_mention_only`: 3. `none`: 52. Real-script surfaces: `document.modelContext` 3, `navigator.modelContext` 1, `window.toolManager` 0.
 
-The three `real_script` pages are the WebMCP GitHub repository page, laso.finance, and a richdevtools origin-trial article. Those three URLs are not the Lab page, the EIN.LLC capabilities script, or `samedaydesk.mjs`. The survey's 3 real scripts and the 3 Pilot brands are different sets. Both counts are real. They answer different questions.
+The three historical `real_script` labels describe lexical hits on the WebMCP GitHub page, laso.finance, and a richdevtools article. These differ from the three Pilot source responses. The scan establishes source text matches only.
 
 ## Layer 2. Capabilities and skills
 
-Layer 2 is how an agent reaches a capability once it has a host: MCP initialize, an agent card, a registry row, or a skills.sh skill. The v5 MCP and A2A blocks are on pull request 77. The registry rows and the skills.sh responses below are live GETs from this run. The 31 skill directories are file_on_main.
+Layer 2 is how an agent reaches a capability once it has a host: MCP initialize, an agent card, a registry row, or a skills.sh skill. The v5 MCP and A2A blocks describe the accepted historical projection. The registry rows and the skills.sh responses below are live GETs from this run. The 31 skill directories are file_on_main.
 
 ### MCP
 
-v5 measured 203 MCP targets: 67 PASS, 133 WARN, 3 FAIL. POST `initialize` attempts: 194. Accepted JSON-RPC results: 73. Every accepted result selected `protocolVersion` `2025-03-26`. `tools/call` sent: 0. `paid` is false. The offered version string in the probe is `2025-03-26`.
+The historical v5 cohort has 203 MCP targets: 67 PASS, 133 WARN, 3 FAIL. It records 194 POST initialize attempts and 73 parsed responses matching the offered protocol version, 2025-03-26. The snapshot lacks the response evidence needed to establish correlated successful initialization. The verified correlated count is unknown.
 
-The live API, still on the v4 artifact, records 38 accepted initializes at the same protocol version and 0 `tools/call`. 38 and 73 are successive measurements, not one denominator.
+The dated live v4 API reports 38 initialize outcomes from a different cohort. That reported result remains separate from the 73 parsed matches in the historical v5 projection.
 
 ### Official MCP Registry
 
@@ -243,7 +243,7 @@ Live records: 330, as hashed above.
 
 `research/commons-batch-18/batch-18-units.json` holds 25 units. `publish` is false. 0 of those 25 ids are in the live 330. The file was written when the catalog snapshot was 305 records, and its `pipeline_if_batch_17_published` object says from 330 to 355. Batch 17 is now inside the live 330. Adding the unpublished batch 18 ids to that live catalog is 330 plus 25, which is 355.
 
-The measured pipeline is 355. The starting claim of 380 does not match 330 plus the 25 unpublished batch 18 ids.
+The pinned baseline projects 355 if Batch 18 is integrated. PR 79 proposes 25 Batch 19 candidates and a conditional 380 total after both batches. The exact 330-body ID comparison is UNVERIFIED in this correction. PR 78 adds an MIT Action and a skill to the nine Actions and 31 skills at the baseline, giving 10 Actions and 32 skill directories in companion source.
 
 ## Experiments this run can cite
 
@@ -266,13 +266,13 @@ A complete EXP-001 through EXP-017 roster was not in the sources fetched here. `
 | v1.4 | `conformance-index/index-2026-12-03-v3.json` | Research method on the 254-target index. |
 | v1.5 | `conformance-index/index-2026-12-03-v4.json` | Research method on the 386-target index. |
 | v1.6 | `experiments/commercial-cors-audit-v1/results-2026-12-03.json` | Commercial CORS audit. The launch notes on `main` use v1.6 for the live_production versus file_on_main split and for posted false. |
-| v1.7 | v5 probe on pull request 77 | Research method on the 905-target index. Also the method line on Commons batch 18 and cohort v4. |
+| v1.7 | Accepted v5 historical snapshot | Research method on the 905-target index. Also the method line on Commons batch 18 and cohort v4. |
 
 The sources read for this note do not contain the method stamp `x-twitter-agentic-research v1.0` or `x-twitter-agentic-research v1.8`. This compendium does not invent either stamp.
 
 ## What the index file holds
 
-[COMPENDIUM-INDEX.json](COMPENDIUM-INDEX.json) repeats the lane figures, the nine actions, the 31 skills with download status, the four Marketplace repositories, the three registry servers, the three Pilot WebMCP surfaces, the four cited experiments, the Commons pipeline of 355, and the research-method stamps. `posted` is false.
+[COMPENDIUM-INDEX.json](COMPENDIUM-INDEX.json) records the dated availability facts, the immutable historical v5 projection, the nine-Action baseline and the conditional 10-Action companion projection. It carries 330 dated live records, the 355 baseline pipeline and the conditional 380 candidate pipeline. `posted` is false.
 
 posted: false
 

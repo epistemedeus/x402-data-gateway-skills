@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static checks for the Phase 1 compendium."""
 
+import hashlib
 import json
 import re
 import unittest
@@ -87,10 +88,10 @@ class CompendiumTest(unittest.TestCase):
         self.assertNotEqual(parity["v5_targets"], parity["live_api_entries"])
         self.assertNotEqual(parity["live_api_entries"], parity["live_commons_records"])
         self.assertNotEqual(parity["live_api_live_http"], parity["live_api_entries"])
-        self.assertEqual(parity["v5_bytes"], 3064476)
+        self.assertEqual(parity["v5_bytes"], 2767474)
         self.assertEqual(
             parity["v5_sha256"],
-            "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
+            "2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c",
         )
         self.assertEqual(
             parity["live_commons_sha256"],
@@ -100,10 +101,18 @@ class CompendiumTest(unittest.TestCase):
             parity["file_on_main_v4_sha256"],
             "8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6",
         )
-        pr77 = self.doc["lanes"]["open_pull_request_77"]
+        pr77 = self.doc["lanes"]["accepted_pull_request_77"]
         self.assertEqual(pr77["targets"], 905)
-        self.assertEqual(pr77["state"], "OPEN")
-        self.assertIs(pr77["etag_is_body_sha256"], False)
+        self.assertEqual(pr77["state"], "MERGED")
+        self.assertEqual(pr77["source_commit"], "d041282b12a6e8943e8b679b89c8b9849deae824")
+        self.assertEqual(pr77["merge_commit"], "d57d4f3d9a1240519a163584e4ab1840f4acce80")
+        archive = (Path(__file__).resolve().parents[2] / "conformance-index" / "index-2026-12-03-v5.json").read_bytes()
+        self.assertEqual(hashlib.sha256(archive).hexdigest(), pr77["sha256"])
+        actual = json.loads(archive)
+        mcp = self.doc["stack"]["layer_2_capabilities_and_skills"]["mcp_v5"]
+        self.assertEqual(mcp["parsed_offered_version_matches"], actual["mcp_initialize_summary"]["parsed_offered_version_matches"])
+        self.assertIsNone(mcp["verified_correlated_initializes"])
+        self.assertEqual(pr77["evidence"], actual["evidence"])
         self.assertEqual(self.doc["lanes"]["open_pull_request_578"]["public_total_count"], 0)
         self.assertIsNone(self.doc["lanes"]["open_pull_request_578"]["measured_targets"])
 
@@ -112,7 +121,7 @@ class CompendiumTest(unittest.TestCase):
         required = [
             "live_production",
             "file_on_main",
-            "Open pull request 77 holds the v5 file: 905 targets, 392 PASS, 165 WARN, 348 FAIL.",
+            "The accepted PR 77 historical projection contains 905 targets, 392 PASS, 165 WARN, 348 FAIL.",
             "Live production API entries: 386.",
             "Live HTTP status observed: 383.",
             "Live Commons catalog records: 330.",
@@ -124,8 +133,8 @@ class CompendiumTest(unittest.TestCase):
             parity["v5_sha256"],
             parity["live_commons_sha256"],
             parity["file_on_main_v4_sha256"],
-            "The measured pipeline is 355.",
-            "The starting claim of 380 does not match 330 plus the 25 unpublished batch 18 ids.",
+            "The pinned baseline projects 355",
+            "a conditional 380 total after both batches",
             "The measured directory count is 9.",
             "9 of 9",
             "31 skill directories",
@@ -138,7 +147,7 @@ class CompendiumTest(unittest.TestCase):
         self.assertIn(str(parity["live_commons_records"]), self.md)
 
     def test_stack_fractions_match_the_v5_counts(self):
-        protocols = self.doc["lanes"]["open_pull_request_77"]["by_protocol"]
+        protocols = self.doc["lanes"]["accepted_pull_request_77"]["by_protocol"]
         total = 0
         passed = 0
         warned = 0
@@ -177,7 +186,8 @@ class CompendiumTest(unittest.TestCase):
 
     def test_inventory_counts(self):
         self.assertEqual(len(self.doc["mit_actions"]), 9)
-        self.assertEqual(self.doc["claimed_mit_action_count_10"], "main_tree_has_9")
+        self.assertEqual(self.doc["combined_source_projection"]["mit_action_count_with_pr78"], 10)
+        self.assertEqual(self.doc["combined_source_projection"]["skill_directory_count_with_pr78"], 32)
         self.assertEqual(len(self.doc["marketplace_repositories"]), 4)
         self.assertTrue(all(row["marketplace_http"] == 200 for row in self.doc["marketplace_repositories"]))
         self.assertTrue(all(row["license"] == "MIT" for row in self.doc["marketplace_repositories"]))
@@ -204,7 +214,8 @@ class CompendiumTest(unittest.TestCase):
         self.assertEqual(pipeline["batch_17_ids_in_live"], 25)
         self.assertEqual(pipeline["batch_18_ids_in_live"], 0)
         self.assertEqual(pipeline["pipeline_if_batch_18_published"], 355)
-        self.assertEqual(pipeline["claimed_380"], "does_not_match_measured_sum")
+        self.assertEqual(pipeline["conditional_pipeline_if_batch_18_and_19_integrated"], 380)
+        self.assertEqual(pipeline["full_330_seed_id_disjointness"], "UNVERIFIED")
         self.assertEqual(
             pipeline["live_records"] + pipeline["batch_18_units"],
             355,

@@ -15,8 +15,8 @@
     "v5_pass": 392,
     "v5_warn": 165,
     "v5_fail": 348,
-    "v5_sha256": "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
-    "v5_bytes": 3064476,
+    "v5_sha256": "2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c",
+    "v5_bytes": 2767474,
     "live_api_entries": 386,
     "live_api_totals_measured": 386,
     "live_api_pass": 117,
@@ -165,19 +165,18 @@
       "skill_directories": 31,
       "skill_frontmatter_license_mit": 15
     },
-    "open_pull_request_77": {
+    "open_pull_request_578": {
+      "lookup": "GitHub search org:epistemedeus type:pr 578",
+      "public_total_count": 0,
+      "measured_targets": null
+    },
+    "accepted_pull_request_77": {
       "number": 77,
-      "state": "OPEN",
+      "state": "MERGED",
       "url": "https://github.com/epistemedeus/x402-data-gateway-skills/pull/77",
-      "head": "cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884",
-      "base": "main",
-      "v5_index_raw_url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884/conformance-index/index-2026-12-03-v5.json",
-      "bytes": 3064476,
-      "sha256": "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
-      "git_blob_sha1": "c9a31319c2b7b5da2df8b956d2de60eefed6a6b6",
-      "raw_response_etag": "f84051f6e6e2283c7fa820feefa6299dbdc6458a45b5ee6dd36466da62ec9823",
-      "etag_is_body_sha256": false,
-      "repeated_get_sha256_matched": true,
+      "bytes": 2767474,
+      "sha256": "2f9431baefcec3b613fe8e3560d97f757e8e7e1b1976a5f2743a0e34f610cf5c",
+      "git_blob_sha1": "d179743c667e648ab5de9a9b9439b33af593835b",
       "artifact": "2026-12-03-v5",
       "posted": false,
       "research_method": "x-twitter-agentic-research v1.7",
@@ -235,12 +234,21 @@
           "warn": 23,
           "fail": 11
         }
+      },
+      "source_commit": "d041282b12a6e8943e8b679b89c8b9849deae824",
+      "source_tree": "c8e096667c914432501b317e35c7e3b2710eaa56",
+      "merge_commit": "d57d4f3d9a1240519a163584e4ab1840f4acce80",
+      "index_url": "https://github.com/epistemedeus/x402-data-gateway-skills/blob/d041282b12a6e8943e8b679b89c8b9849deae824/conformance-index/index-2026-12-03-v5.json",
+      "evidence": {
+        "public_projection_version": 1,
+        "kind": "historical_snapshot",
+        "distinct_input_urls": 905,
+        "distinct_final_urls": 902,
+        "distinct_public_input_urls": 900,
+        "distinct_public_final_urls": 897,
+        "browser_readable_402": "response_header_screen",
+        "webmcp_detected": "lexical_script_and_markup_screen"
       }
-    },
-    "open_pull_request_578": {
-      "lookup": "GitHub search org:epistemedeus type:pr 578",
-      "public_total_count": 0,
-      "measured_targets": null
     }
   },
   "stack": {
@@ -253,7 +261,7 @@
         "http_200": 20,
         "source": "ucp-well-known",
         "path": "/.well-known/ucp",
-        "lane": "open_pull_request_77"
+        "lane": "accepted_pull_request_77"
       },
       "webmcp_spec": {
         "bikeshed_url": "https://raw.githubusercontent.com/webmachinelearning/webmcp/main/index.bs",
@@ -285,7 +293,7 @@
       },
       "pilot_brands_live": 3,
       "v5_survey": {
-        "lane": "open_pull_request_77",
+        "lane": "accepted_pull_request_77",
         "fetched": 64,
         "live_http_200": 58,
         "real_script": 3,
@@ -297,8 +305,11 @@
           "github.com/webmachinelearning/webmcp",
           "laso.finance",
           "richdevtools.com/articles/web/webmcp-origin-trial"
-        ]
-      }
+        ],
+        "evidence_kind": "lexical_script_and_markup_screen",
+        "runtime_registration": "UNVERIFIED"
+      },
+      "pilot_brands_runtime_registration": "UNVERIFIED"
     },
     "layer_2_capabilities_and_skills": {
       "mcp_v5": {
@@ -307,11 +318,18 @@
         "warn": 133,
         "fail": 3,
         "initialize_attempted": 194,
-        "initialize_accepted": 73,
         "offered_protocol_version": "2025-03-26",
-        "accepted_response_protocol_version_2025_03_26": 73,
         "tools_call_sent": 0,
-        "paid": false
+        "paid": false,
+        "parsed_offered_version_matches": 73,
+        "stored_outcomes": {
+          "parsed_offered_version_match": 73,
+          "jsonrpc_error": 99,
+          "version_mismatch": 3,
+          "http_error": 19
+        },
+        "verified_correlated_initializes": null,
+        "correlation": "UNVERIFIED"
       },
       "a2a_v5": {
         "targets": 297,
@@ -384,8 +402,10 @@
     "batch_18_ids_in_live": 0,
     "batch_18_publish": false,
     "pipeline_if_batch_18_published": 355,
-    "claimed_380": "does_not_match_measured_sum",
-    "v4_file_catalog_records": 305
+    "v4_file_catalog_records": 305,
+    "batch_19_candidates": 25,
+    "conditional_pipeline_if_batch_18_and_19_integrated": 380,
+    "full_330_seed_id_disjointness": "UNVERIFIED"
   },
   "mit_actions": [
     {
@@ -436,7 +456,6 @@
   ],
   "mit_action_license_sha256": "c9e2795d29bf1008cbd36ac045bd3c77d537438a51d8dda34e158f4e82a6a27c",
   "mit_action_license_files": 9,
-  "claimed_mit_action_count_10": "main_tree_has_9",
   "marketplace_repositories": [
     {
       "repo": "epistemedeus/x402-cors-and-tags-check",
@@ -1191,5 +1210,16 @@
     "scheme": "Payment",
     "multiple_challenges_in_one_402": true,
     "multi_rail_string_count": 0
+  },
+  "combined_source_projection": {
+    "base_mit_action_count": 9,
+    "base_skill_directory_count": 31,
+    "mit_action_count_with_pr78": 10,
+    "skill_directory_count_with_pr78": 32,
+    "commons_candidates_with_pr79": 25,
+    "commons_projected_after_both_batches": 380,
+    "count_semantics": "conditional source counts after companion PRs and catalog integration",
+    "independent_adoption": null,
+    "settled_revenue": null
   }
 }
