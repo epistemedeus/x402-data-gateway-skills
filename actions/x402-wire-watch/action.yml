@@ -1,0 +1,78 @@
+name: x402 wire watch
+description: Unpaid read-only watch for header size, CORS expose headers, resource.tags, and status drift.
+author: SameDayDesk
+branding:
+  icon: watch
+  color: blue
+inputs:
+  urls:
+    description: HTTPS x402, MCP, or A2A URLs. Separate with commas or newlines.
+    required: false
+    default: ""
+  targets:
+    description: JSON target file path. Each entry has a url and an optional kind of x402, mcp, or a2a.
+    required: false
+    default: ""
+  baseline:
+    description: Optional JSON snapshot of expected HTTP status codes.
+    required: false
+    default: ""
+  previous:
+    description: Optional earlier JSON report. A return to the baseline is marked recovered.
+    required: false
+    default: ""
+  units_url:
+    description: Commons units.json URL used to attach a fix when a failure matches.
+    required: false
+    default: https://neomorphic.io/commons/units.json
+  units_file:
+    description: Local units JSON. When set, the units URL is not fetched.
+    required: false
+    default: ""
+  origin:
+    description: Origin header sent on the unpaid GET.
+    required: false
+    default: https://example.com
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+  badge:
+    description: Path for the shields.io endpoint badge JSON.
+    required: false
+    default: wire-watch-badge.json
+outputs:
+  ok:
+    description: true when the report has no error findings.
+    value: ${{ steps.watch.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.watch.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.watch.outputs.warning_count }}
+  json:
+    description: JSON report.
+    value: ${{ steps.watch.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: watch
+      shell: bash
+      env:
+        X402_WIRE_WATCH_FROM_ENV: "1"
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_TARGETS: ${{ inputs.targets }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_PREVIOUS: ${{ inputs.previous }}
+        INPUT_UNITS_URL: ${{ inputs.units_url }}
+        INPUT_UNITS_FILE: ${{ inputs.units_file }}
+        INPUT_ORIGIN: ${{ inputs.origin }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_BADGE: ${{ inputs.badge }}
+      run: python3 "$GITHUB_ACTION_PATH/x402_wire_watch.py" --from-env --json

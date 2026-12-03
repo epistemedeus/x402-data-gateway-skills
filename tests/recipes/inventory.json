@@ -195,6 +195,42 @@
       "skill": "web-extract",
       "status": "non_changing_audit",
       "note": "S81 refreshed; thin regression only"
+    },
+    {
+      "skill": "a2a-card-lint",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid A2A card lint. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "acp-feed-lint",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid product feed lint. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "agent-storefront-lint",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid storefront lint. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "mcp-wire-check",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid MCP wire check. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "neomorphic-lab-doctor",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid CORS and tag check. Node tests, not a merchant recipe."
+    },
+    {
+      "skill": "x402-wire-watch",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid x402 wire watch. Python unittest, not a merchant recipe."
     }
   ]
 }

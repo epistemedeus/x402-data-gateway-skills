@@ -1,0 +1,51 @@
+name: Agent storefront lint
+description: Unpaid read-only lint of AUTH.md, BILLING.md, llms.txt, the A2A agent card, and the x402 well-known document.
+author: SameDayDesk
+branding:
+  icon: search
+  color: blue
+inputs:
+  url:
+    description: Storefront origin or any URL on that origin. The check sends GET only.
+    required: true
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+  max_probes:
+    description: Maximum advertised free GET requests, from 0 to 40.
+    required: false
+    default: "40"
+  units_url:
+    description: Commons units.json URL compared on errors. No unit id is invented.
+    required: false
+    default: https://neomorphic.io/commons/units.json
+outputs:
+  ok:
+    description: true when the report has no error findings.
+    value: ${{ steps.lint.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.lint.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.lint.outputs.warning_count }}
+  json:
+    description: JSON report. Payment header values are omitted.
+    value: ${{ steps.lint.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: lint
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_MAX_PROBES: ${{ inputs.max_probes }}
+        INPUT_UNITS_URL: ${{ inputs.units_url }}
+      run: python3 "$GITHUB_ACTION_PATH/agent_storefront_lint.py" --from-env --json
