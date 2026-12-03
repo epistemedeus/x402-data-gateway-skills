@@ -1,0 +1,1195 @@
+{
+  "artifact": "phase-1-compendium-2026-12-03",
+  "title": "State of Agentic Commerce",
+  "posted": false,
+  "contact": "contact@neomorphic.io",
+  "batch_fetched_at": "2026-12-03T12:33:44Z",
+  "user_agent": "Phase1Compendium/1.0 (contact@neomorphic.io)",
+  "qa_header": "X-Pilot-QA: 1",
+  "qa_probes_are_customer_revenue": false,
+  "qa_probes_count_as_outside_demand": false,
+  "qa_probes_count_as_agent_traffic": true,
+  "verified_receipts_at_or_above_10_usd": 0,
+  "parity": {
+    "v5_targets": 905,
+    "v5_pass": 392,
+    "v5_warn": 165,
+    "v5_fail": 348,
+    "v5_sha256": "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
+    "v5_bytes": 3064476,
+    "live_api_entries": 386,
+    "live_api_totals_measured": 386,
+    "live_api_pass": 117,
+    "live_api_warn": 112,
+    "live_api_fail": 157,
+    "live_api_live_http": 383,
+    "live_api_http_status_observed": 383,
+    "live_api_artifact": "2026-12-03-v4",
+    "live_api_sha256": "427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297",
+    "live_api_bytes": 28254,
+    "live_commons_records": 330,
+    "live_commons_sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3",
+    "live_commons_bytes": 1198203,
+    "file_on_main_v4_results": 386,
+    "file_on_main_v4_sha256": "8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6",
+    "file_on_main_v4_bytes": 1184329,
+    "file_on_main_commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4"
+  },
+  "lanes": {
+    "live_production": {
+      "conformance_api": {
+        "url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
+        "http": 200,
+        "artifact": "2026-12-03-v4",
+        "generated_at": "2026-12-03T08:46:20Z",
+        "entries": 386,
+        "totals_measured": 386,
+        "pass": 117,
+        "warn": 112,
+        "fail": 157,
+        "live_http": 383,
+        "http_status_observed": 383,
+        "x402_fail_percent_field": 82,
+        "bytes": 28254,
+        "sha256": "427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297",
+        "by_protocol": {
+          "x402": {
+            "measured": 139,
+            "pass": 24,
+            "warn": 1,
+            "fail": 114
+          },
+          "mcp": {
+            "measured": 117,
+            "pass": 30,
+            "warn": 82,
+            "fail": 5
+          },
+          "a2a": {
+            "measured": 95,
+            "pass": 63,
+            "warn": 6,
+            "fail": 26
+          },
+          "storefront": {
+            "measured": 35,
+            "pass": 0,
+            "warn": 23,
+            "fail": 12
+          }
+        },
+        "protocols_absent": [
+          "mpp",
+          "ucp"
+        ],
+        "mcp_initialize_accepted": 38,
+        "mcp_initialize_protocol_version": "2025-03-26",
+        "mcp_initialize_tools_call_sent": 0,
+        "webmcp": {
+          "fetched": 100,
+          "live_http_200": 89,
+          "canonical_document": 2,
+          "deprecated_navigator": 0,
+          "both": 5,
+          "absent": 82,
+          "unimplemented_percent": 92.1
+        },
+        "bazaar_header_ready": {
+          "http_402": 133,
+          "ready": 127,
+          "percent": 95.5
+        }
+      },
+      "conformance_markdown": {
+        "url": "https://neomorphic.io/lab/conformance-index/index.md",
+        "http": 200,
+        "bytes": 23593,
+        "sha256": "949d9c53131b621365d59650ba7babaa2b7f41e821f49bb9358e009d6c7126ff",
+        "artifact": "2026-12-03-v4",
+        "targets": 386,
+        "pass": 117,
+        "warn": 112,
+        "fail": 157,
+        "live_http": 383
+      },
+      "commons_units": {
+        "url": "https://neomorphic.io/commons/units.json",
+        "http": 200,
+        "records": 330,
+        "bytes": 1198203,
+        "sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3"
+      }
+    },
+    "file_on_main": {
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "v4_index": {
+        "path": "conformance-index/index-2026-12-03-v4.json",
+        "url": "https://github.com/epistemedeus/x402-data-gateway-skills/blob/ce59cf8b0235ae13b1e42724c537fd7dec24f0a4/conformance-index/index-2026-12-03-v4.json",
+        "bytes": 1184329,
+        "sha256": "8d7ce318dbc60d46132df5806f43fc21838548388afa8e2dcd865a455a5331c6",
+        "results": 386,
+        "http_status_observed": 383,
+        "pass": 117,
+        "warn": 112,
+        "fail": 157,
+        "research_method": "x-twitter-agentic-research v1.5",
+        "probe_started_at": "2026-12-03T08:46:20Z",
+        "probe_finished_at": "2026-12-03T08:46:59Z",
+        "units_catalog_records": 305,
+        "units_catalog_bytes": 1096777,
+        "units_catalog_sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
+        "units_catalog_fetched_at": "2026-12-03T08:53:15Z",
+        "mcp_initialize": {
+          "attempted": 53,
+          "accepted": 38,
+          "offered_protocol_version": "2025-03-26",
+          "response_protocol_version_2025_03_26": 38,
+          "tools_call_sent": 0,
+          "paid": false
+        },
+        "bazaar_header_ready": {
+          "http_402": 133,
+          "ready": 127,
+          "percent": 95.5
+        },
+        "webmcp": {
+          "fetched": 100,
+          "live_http_200": 89,
+          "canonical_document": 2,
+          "deprecated_navigator": 0,
+          "both": 5,
+          "none": 82
+        }
+      },
+      "mit_action_directories": 9,
+      "skill_directories": 31,
+      "skill_frontmatter_license_mit": 15
+    },
+    "open_pull_request_77": {
+      "number": 77,
+      "state": "OPEN",
+      "url": "https://github.com/epistemedeus/x402-data-gateway-skills/pull/77",
+      "head": "cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884",
+      "base": "main",
+      "v5_index_raw_url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/w26-index-v5-460-plan34-w26-index-v5-460-20261203t1135z-2884/conformance-index/index-2026-12-03-v5.json",
+      "bytes": 3064476,
+      "sha256": "fc7781c802598a53a94d7b72699efed74aaf995791d03cf0619ac81ced2204f2",
+      "git_blob_sha1": "c9a31319c2b7b5da2df8b956d2de60eefed6a6b6",
+      "raw_response_etag": "f84051f6e6e2283c7fa820feefa6299dbdc6458a45b5ee6dd36466da62ec9823",
+      "etag_is_body_sha256": false,
+      "repeated_get_sha256_matched": true,
+      "artifact": "2026-12-03-v5",
+      "posted": false,
+      "research_method": "x-twitter-agentic-research v1.7",
+      "probe_started_at": "2026-12-03T12:03:58Z",
+      "probe_finished_at": "2026-12-03T12:08:28Z",
+      "targets": 905,
+      "pass": 392,
+      "warn": 165,
+      "fail": 348,
+      "http_status_observed": 905,
+      "prior_artifact": "2026-12-03-v4",
+      "prior_targets": 383,
+      "inherited_targets_header": 384,
+      "new_live_targets_header": 521,
+      "retained_from_v4_true_rows": 383,
+      "retained_from_v4_false_rows": 522,
+      "source_index_v4_rows": 381,
+      "verified_receipts_at_or_above_10_usd": 0,
+      "paid": false,
+      "tools_call_sent": 0,
+      "by_protocol": {
+        "x402": {
+          "targets": 311,
+          "pass": 74,
+          "warn": 3,
+          "fail": 234
+        },
+        "mpp": {
+          "targets": 39,
+          "pass": 12,
+          "warn": 0,
+          "fail": 27
+        },
+        "mcp": {
+          "targets": 203,
+          "pass": 67,
+          "warn": 133,
+          "fail": 3
+        },
+        "a2a": {
+          "targets": 297,
+          "pass": 218,
+          "warn": 6,
+          "fail": 73
+        },
+        "ucp": {
+          "targets": 20,
+          "pass": 20,
+          "warn": 0,
+          "fail": 0
+        },
+        "storefront": {
+          "targets": 35,
+          "pass": 1,
+          "warn": 23,
+          "fail": 11
+        }
+      }
+    },
+    "open_pull_request_578": {
+      "lookup": "GitHub search org:epistemedeus type:pr 578",
+      "public_total_count": 0,
+      "measured_targets": null
+    }
+  },
+  "stack": {
+    "layer_1_discovery_and_browser_tools": {
+      "ucp_v5": {
+        "targets": 20,
+        "pass": 20,
+        "warn": 0,
+        "fail": 0,
+        "http_200": 20,
+        "source": "ucp-well-known",
+        "path": "/.well-known/ucp",
+        "lane": "open_pull_request_77"
+      },
+      "webmcp_spec": {
+        "bikeshed_url": "https://raw.githubusercontent.com/webmachinelearning/webmcp/main/index.bs",
+        "bikeshed_http": 200,
+        "bikeshed_bytes": 110959,
+        "bikeshed_sha256": "08d7a09ce2e4b04a9cb8243fdcaf21bcd50c7d8da0575e7394642de67661a1e3",
+        "bikeshed_counts": {
+          "document.modelContext": 17,
+          "registerTool": 18,
+          "readOnlyHint": 5,
+          "consequentialHint": 6,
+          "untrustedContentHint": 6,
+          "navigator.modelContext": 0,
+          "window.toolManager": 0,
+          "toolname": 0,
+          "tooldescription": 0
+        },
+        "report_url": "https://webmachinelearning.github.io/webmcp/",
+        "report_http": 200,
+        "report_bytes": 600190,
+        "report_sha256": "5552b0f40c4ea4e353639eda71516510661858a3bfc09429f39278f7d54b77c9",
+        "report_form_tags": 0,
+        "chrome_updates_url": "https://developer.chrome.com/docs/ai/webmcp/updates",
+        "chrome_updates_http": 200,
+        "chrome_updates_bytes": 206815,
+        "chrome_updates_sha256": "abe4ddb2c1ff8bb48d338cb02b5b999756ddb01ec05704261dc4d5e4ad818d3a",
+        "chrome_navigator_removed": "deprecated in Chrome 150, removed as of Chrome 152.0.7943.0",
+        "chrome_window_tool_manager_count": 0
+      },
+      "pilot_brands_live": 3,
+      "v5_survey": {
+        "lane": "open_pull_request_77",
+        "fetched": 64,
+        "live_http_200": 58,
+        "real_script": 3,
+        "docs_mention": 6,
+        "docs_mention_only": 3,
+        "none": 52,
+        "window_tool_manager_real_script": 0,
+        "real_script_hosts": [
+          "github.com/webmachinelearning/webmcp",
+          "laso.finance",
+          "richdevtools.com/articles/web/webmcp-origin-trial"
+        ]
+      }
+    },
+    "layer_2_capabilities_and_skills": {
+      "mcp_v5": {
+        "targets": 203,
+        "pass": 67,
+        "warn": 133,
+        "fail": 3,
+        "initialize_attempted": 194,
+        "initialize_accepted": 73,
+        "offered_protocol_version": "2025-03-26",
+        "accepted_response_protocol_version_2025_03_26": 73,
+        "tools_call_sent": 0,
+        "paid": false
+      },
+      "a2a_v5": {
+        "targets": 297,
+        "pass": 218,
+        "warn": 6,
+        "fail": 73,
+        "fail_percent_1dp": "24.6"
+      },
+      "registry_servers_active_latest": 3,
+      "skill_directories_on_main": 31,
+      "skills_sh_download_http_200": 17,
+      "skills_sh_download_http_404": 14,
+      "action_skill_download_http_200": 9,
+      "action_skill_download_expected": 9,
+      "directory_page_skill_count_text": 17,
+      "directory_page_total_installs_text": 17,
+      "algolia_webmcp_lint_count": 0,
+      "algolia_company_enrich_count": 1
+    },
+    "layer_3_payment_and_settlement": {
+      "x402_v5": {
+        "targets": 311,
+        "pass": 74,
+        "warn": 3,
+        "fail": 234,
+        "fail_percent_1dp": "75.2",
+        "http_402": 286,
+        "bazaar_header_ready": 278,
+        "bazaar_header_ready_percent_1dp": "97.2"
+      },
+      "browser_402_v5": {
+        "http_402_all_protocols": 303,
+        "browser_readable_402": 125,
+        "browser_readable_402_percent_1dp": "41.3",
+        "browser_exposable_bazaar_header": 124,
+        "x402_http_402_browser_readable": 124
+      },
+      "commercial_rows_in_v5": {
+        "rows": 60,
+        "http_402": 60,
+        "bazaar_header_ready": 60,
+        "exposes_payment_required_false": 42,
+        "exposes_payment_required_true": 18,
+        "browser_readable_402_true": 16,
+        "verdict_fail": 46,
+        "verdict_pass": 14,
+        "required_brand_rows": 8,
+        "required_brand_exposes_payment_required_false": 8,
+        "samedaydesk_verdict": "PASS",
+        "samedaydesk_browser_readable_402": true,
+        "reprobed_in_this_compendium_run": false
+      },
+      "mpp_v5": {
+        "targets": 39,
+        "pass": 12,
+        "warn": 0,
+        "fail": 27,
+        "fail_percent_1dp": "69.2",
+        "http_402": 17,
+        "www_authenticate_present_on_http_402": 17,
+        "header_value_stored": false
+      }
+    }
+  },
+  "commons_pipeline": {
+    "live_records": 330,
+    "batch_17_units": 25,
+    "batch_17_ids_in_live": 25,
+    "batch_18_units": 25,
+    "batch_18_ids_in_live": 0,
+    "batch_18_publish": false,
+    "pipeline_if_batch_18_published": 355,
+    "claimed_380": "does_not_match_measured_sum",
+    "v4_file_catalog_records": 305
+  },
+  "mit_actions": [
+    {
+      "directory": "actions/a2a-card-lint",
+      "name": "A2A card lint",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/acp-feed-lint",
+      "name": "ACP feed lint",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/agent-storefront-lint",
+      "name": "Agent storefront lint",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/mcp-registry-lint",
+      "name": "MCP registry lint",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/mcp-wire-check",
+      "name": "MCP wire check",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/webmcp-lint",
+      "name": "WebMCP lint",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/x402-bazaar-check",
+      "name": "x402 bazaar check",
+      "author": "SameDayDesk"
+    },
+    {
+      "directory": "actions/x402-cors-and-tags-check",
+      "name": "x402 CORS and tags check",
+      "author": "neomorphic"
+    },
+    {
+      "directory": "actions/x402-wire-watch",
+      "name": "x402 wire watch",
+      "author": "SameDayDesk"
+    }
+  ],
+  "mit_action_license_sha256": "c9e2795d29bf1008cbd36ac045bd3c77d537438a51d8dda34e158f4e82a6a27c",
+  "mit_action_license_files": 9,
+  "claimed_mit_action_count_10": "main_tree_has_9",
+  "marketplace_repositories": [
+    {
+      "repo": "epistemedeus/x402-cors-and-tags-check",
+      "license": "MIT",
+      "latest_release_tag": "v0.2.0",
+      "latest_release_published_at": "2026-12-03T12:26:10Z",
+      "marketplace_url": "https://github.com/marketplace/actions/x402-cors-and-tags-check",
+      "marketplace_http": 200,
+      "marketplace_title": "x402 CORS and tags check",
+      "marketplace_html_contains_epistemedeus": true
+    },
+    {
+      "repo": "epistemedeus/a2a-card-lint",
+      "license": "MIT",
+      "latest_release_tag": "v0.1.0",
+      "latest_release_published_at": "2026-12-03T10:28:51Z",
+      "marketplace_url": "https://github.com/marketplace/actions/a2a-card-lint",
+      "marketplace_http": 200,
+      "marketplace_title": "A2A card lint",
+      "marketplace_html_contains_epistemedeus": true
+    },
+    {
+      "repo": "epistemedeus/mcp-wire-check",
+      "license": "MIT",
+      "latest_release_tag": "v0.1.0",
+      "latest_release_published_at": "2026-12-03T10:28:48Z",
+      "marketplace_url": "https://github.com/marketplace/actions/mcp-wire-check",
+      "marketplace_http": 200,
+      "marketplace_title": "MCP wire check",
+      "marketplace_html_contains_epistemedeus": true
+    },
+    {
+      "repo": "epistemedeus/webmcp-lint",
+      "license": "MIT",
+      "latest_release_tag": "v0.2.0",
+      "latest_release_published_at": "2026-12-03T12:25:43Z",
+      "marketplace_url": "https://github.com/marketplace/actions/webmcp-lint",
+      "marketplace_http": 200,
+      "marketplace_title": "WebMCP lint",
+      "marketplace_html_contains_epistemedeus": true
+    }
+  ],
+  "mcp_registry_servers": [
+    {
+      "name": "io.github.epistemedeus/neomorphic-commons",
+      "version": "1.0.0",
+      "title": "Neomorphic Commons",
+      "status": "active",
+      "is_latest": true,
+      "published_at": "2026-12-03T10:41:42.619366Z",
+      "search_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/neomorphic-commons",
+      "http": 200,
+      "metadata_count": 1
+    },
+    {
+      "name": "com.samedaydesk/task-evidence",
+      "version": "1.2.0",
+      "title": "SameDayDesk agent tools",
+      "status": "active",
+      "is_latest": true,
+      "published_at": "2026-10-10T11:03:41.415815Z",
+      "search_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.samedaydesk/task-evidence",
+      "http": 200,
+      "metadata_count": 1
+    },
+    {
+      "name": "io.github.epistemedeus/ein-llc",
+      "version": "2026.11.24",
+      "title": "EIN.LLC: Form a US company",
+      "status": "active",
+      "is_latest": true,
+      "published_at": "2026-11-24T18:35:01.791824Z",
+      "search_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/ein-llc",
+      "http": 200,
+      "metadata_count": 3,
+      "older_active_versions_also_returned": [
+        "2026.09.24",
+        "2026.11.23"
+      ]
+    }
+  ],
+  "webmcp_pilot_brands": [
+    {
+      "brand": "Neomorphic Lab",
+      "url": "https://neomorphic.io/lab/",
+      "http": 200,
+      "bytes": 25881,
+      "sha256": "53c16ab7cfc16187e2c019051bf1e647d5444fed3b4f85e522146a8e006489a2",
+      "register_tool_names": [
+        "neomorphic_search_commons",
+        "neomorphic_lookup_conformance"
+      ],
+      "contiguous_document_model_context": 0,
+      "untrusted_content_hint_in_html": 1,
+      "hints": {
+        "readOnlyHint": true,
+        "consequentialHint": false,
+        "untrustedContentHint": true
+      }
+    },
+    {
+      "brand": "EIN.LLC",
+      "page_url": "https://ein.llc/agents/capabilities",
+      "page_http": 200,
+      "page_bytes": 83978,
+      "page_sha256": "e1b8622f1b6795c7db9505a6b2e70277f7fd52aeda1143c5f2116ab06db7bcb3",
+      "script_url": "https://ein.llc/_astro/capabilities.astro_astro_type_script_index_0_lang.4yJkA6m3.js",
+      "script_http": 200,
+      "script_bytes": 18217,
+      "script_sha256": "637bf4976230079f2f99e289477feeab9689bf060787a3d722377ab1b0602dd1",
+      "register_tool_names": [
+        "ein_assess_formation_route",
+        "ein_get_compliance_checklist"
+      ],
+      "contiguous_document_model_context": 0,
+      "untrusted_content_hint_in_script": 0
+    },
+    {
+      "brand": "SameDayDesk",
+      "page_url": "https://samedaydesk.com/for-agents",
+      "page_http": 200,
+      "page_bytes": 42779,
+      "page_sha256": "365f1280be35ea9a49cc50bf860f7500c85bb384450400146d76544e01a23b27",
+      "module_url": "https://samedaydesk.com/webmcp/samedaydesk.mjs",
+      "module_http": 200,
+      "module_bytes": 2674,
+      "module_sha256": "aa3ec65c9658f1fefd54a740b24c298a7983ad9b8243996313992d107f290e41",
+      "export": "registerSameDayDeskWebMcp",
+      "register_tool_names": [
+        "samedaydesk_check_seller_audit_requirements",
+        "samedaydesk_get_agent_discovery_routes"
+      ],
+      "homepage_bundle_register_tool_count": 0
+    }
+  ],
+  "experiments_cited": [
+    {
+      "id": "EXP-001",
+      "lane": "live_production",
+      "source_url": "https://api.neomorphic.io/api/lab/v1/doctor",
+      "http": 200,
+      "bytes": 1348,
+      "sha256": "c8b0705425d77d78c6e15a380568adfd70caec21941a6673dbe657ad7df87695",
+      "title": "In-Path Protocol Doctor and Dated Proof Badges",
+      "status": "building",
+      "mounted": true,
+      "latest_measured": null
+    },
+    {
+      "id": "EXP-013",
+      "lane": "file_on_main",
+      "source": "docs/launch-386/STATE-OF-AGENT-PROTOCOLS-386.md",
+      "label_used_for": "the 254-target artifact 2026-12-03-v3 read at 2026-12-03T09:54Z",
+      "current_live_index_contains_string": false
+    },
+    {
+      "id": "EXP-014",
+      "lane": "file_on_main",
+      "source": "research/x-cohort-v1/cards.json",
+      "title": "EXP-014 Receipt Verifier",
+      "role": "pilot integration target in that packet"
+    },
+    {
+      "id": "EXP-016",
+      "lane": "file_on_main",
+      "source": "experiments/fix-your-score-v1/top-20-handback-cards.json",
+      "title": "Top 20 handback cards",
+      "research_method_loop": "x-twitter-agentic-research v1.6",
+      "research_method_index": "x-twitter-agentic-research v1.5"
+    }
+  ],
+  "exp_001_through_017_complete_roster": false,
+  "skills": [
+    {
+      "name": "a2a-card-lint",
+      "path": "skills/a2a-card-lint/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/a2a-card-lint",
+        "http": 200,
+        "bytes": 3564,
+        "sha256": "a7a7a601b6155e37840a654fca8e47ac11a9eb4bc2863f41d9c42286f5d3dc48",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "acp-feed-lint",
+      "path": "skills/acp-feed-lint/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/acp-feed-lint",
+        "http": 200,
+        "bytes": 3126,
+        "sha256": "631c3ab4db94341db7508b14c4964c24142b044df42d034d7c5f0cff8dcb6109",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "agent-discoverability-audit",
+      "path": "skills/agent-discoverability-audit/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-discoverability-audit",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "agent-storefront-lint",
+      "path": "skills/agent-storefront-lint/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-storefront-lint",
+        "http": 200,
+        "bytes": 3812,
+        "sha256": "b26b6c3459bc834694577d9f60e1f4185a0c1c34c0ce13a6510489acad385761",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "agent-surface-budget-audit",
+      "path": "skills/agent-surface-budget-audit/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/agent-surface-budget-audit",
+        "http": 200,
+        "bytes": 4469,
+        "sha256": "5833df1dfc29814c7ca84b84371fe6229fd52d12885399f0caa23bde21cfc761",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "company-enrich",
+      "path": "skills/company-enrich/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/company-enrich",
+        "http": 200,
+        "bytes": 4363,
+        "sha256": "b2427329b5f5c48e8f8aa856f35676a7295eb063279b90e0dd5f515b95763443",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "contract-qualified-search",
+      "path": "skills/contract-qualified-search/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/contract-qualified-search",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "deep-audit",
+      "path": "skills/deep-audit/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/deep-audit",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "ein-llc-activation-continuation",
+      "path": "skills/ein-llc-activation-continuation/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/ein-llc-activation-continuation",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "lockfile-defect-report",
+      "path": "skills/lockfile-defect-report/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/lockfile-defect-report",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "mcp-registry-lint",
+      "path": "skills/mcp-registry-lint/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-registry-lint",
+        "http": 200,
+        "bytes": 3383,
+        "sha256": "22529f422d31da4e1d24da50ac34936e146922fcec97cc274120dc4d7b0df289",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "mcp-wire-check",
+      "path": "skills/mcp-wire-check/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/mcp-wire-check",
+        "http": 200,
+        "bytes": 3639,
+        "sha256": "94ae19ebd19a0221a2bb0875956f8ac8e78397a79cd4eacbbfab7651970e2076",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "morpho-risk",
+      "path": "skills/morpho-risk/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/morpho-risk",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "neomorphic-lab-doctor",
+      "path": "skills/neomorphic-lab-doctor/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/neomorphic-lab-doctor",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "opportunity-preflight",
+      "path": "skills/opportunity-preflight/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/opportunity-preflight",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "payment-offer-preflight",
+      "path": "skills/payment-offer-preflight/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/payment-offer-preflight",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "public-careers-board",
+      "path": "skills/public-careers-board/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/public-careers-board",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "received-useful-work",
+      "path": "skills/received-useful-work/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/received-useful-work",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "repo-security-scan",
+      "path": "skills/repo-security-scan/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/repo-security-scan",
+        "http": 200,
+        "bytes": 2328,
+        "sha256": "5d32c9dc9764da85e9df17118247d573cc60a59a61817969c4caaeaad31cefe3",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "samedaydesk-machine-commerce",
+      "path": "skills/samedaydesk-machine-commerce/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-machine-commerce",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "samedaydesk-task-result",
+      "path": "skills/samedaydesk-task-result/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/samedaydesk-task-result",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "schema-generate",
+      "path": "skills/schema-generate/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/schema-generate",
+        "http": 200,
+        "bytes": 2460,
+        "sha256": "e97c53e90720424f324e152c862c61dbafdf92af27c335b1195e6df6b0927bbf",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "settlement-proof",
+      "path": "skills/settlement-proof/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/settlement-proof",
+        "http": 404,
+        "bytes": 21,
+        "sha256": "d2dfdc9511fbeaa0701d1f8730f4989313b062ca1b61a2bd8bed8f4f5d654b5d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": false
+    },
+    {
+      "name": "transaction-receipt",
+      "path": "skills/transaction-receipt/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/transaction-receipt",
+        "http": 200,
+        "bytes": 2627,
+        "sha256": "cf2ec5b6922d7c1ea3c7777854ebde856a95f1d3145740fc44ff9a0122eae00a",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "wallet-enrich",
+      "path": "skills/wallet-enrich/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-enrich",
+        "http": 200,
+        "bytes": 4698,
+        "sha256": "da295d864ca5d0bff2b9a95b1141e34551217844bb8adb60cf0c4cc434440bd4",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "wallet-policy-safety",
+      "path": "skills/wallet-policy-safety/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/wallet-policy-safety",
+        "http": 200,
+        "bytes": 5220,
+        "sha256": "a57a24cbcc5647afe6c4ee6732674875f18aed286359989a08d3e8dcacee5368",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "web-extract",
+      "path": "skills/web-extract/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": false,
+      "pairs_with_action": false,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/web-extract",
+        "http": 200,
+        "bytes": 2808,
+        "sha256": "03cdd485e7b192ca09c3d974e6d20d76a3066db072e1076150ae9c78cb9cbab1",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "webmcp-lint",
+      "path": "skills/webmcp-lint/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/webmcp-lint",
+        "http": 200,
+        "bytes": 6568,
+        "sha256": "1fcaaf424dd1f70e2c522f2f6ca3637855eb0d49ced56a3ad16a79fc79da7ffb",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "x402-bazaar-check",
+      "path": "skills/x402-bazaar-check/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-bazaar-check",
+        "http": 200,
+        "bytes": 3784,
+        "sha256": "ba1657c9b106ac381b02a1485b4b3bef2205f8e82bc00dccc36d6c0c2b3db9ee",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "x402-cors-and-tags-check",
+      "path": "skills/x402-cors-and-tags-check/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-cors-and-tags-check",
+        "http": 200,
+        "bytes": 3930,
+        "sha256": "5685485b9ba1a514e1a118a6ed493e3426d46fdb8f6b975fca2c0cfdee8e2da8",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    },
+    {
+      "name": "x402-wire-watch",
+      "path": "skills/x402-wire-watch/SKILL.md",
+      "lane": "file_on_main",
+      "commit": "ce59cf8b0235ae13b1e42724c537fd7dec24f0a4",
+      "frontmatter_license_mit": true,
+      "pairs_with_action": true,
+      "skills_sh_download": {
+        "url": "https://skills.sh/api/download/epistemedeus/x402-data-gateway-skills/x402-wire-watch",
+        "http": 200,
+        "bytes": 4018,
+        "sha256": "2b51db60d04ffbd26c5b315efbd360ba1217a1ba3aa3341016d4d54dde1c506d",
+        "fetched_at": "2026-12-03T12:33:44Z"
+      },
+      "directory_page_lists_it": true
+    }
+  ],
+  "skills_sh": {
+    "directory_url": "https://skills.sh/epistemedeus/x402-data-gateway-skills",
+    "directory_http": 200,
+    "directory_bytes": 69992,
+    "directory_sha256": "ca3d15c349e71593d1630f42f88c6f58347698269157570fc427050de7bffc33",
+    "visible_skill_count": 17,
+    "visible_total_installs": 17,
+    "displayed_installs_per_listed_skill": 1,
+    "installs_counted_as_receipts": false,
+    "search": [
+      {
+        "url": "https://skills.sh/api/search?q=webmcp-lint&owner=epistemedeus",
+        "http": 200,
+        "count": 0
+      },
+      {
+        "url": "https://skills.sh/api/search?q=x402-cors&owner=epistemedeus",
+        "http": 200,
+        "count": 0
+      },
+      {
+        "url": "https://skills.sh/api/search?q=a2a-card&owner=epistemedeus",
+        "http": 200,
+        "count": 0
+      },
+      {
+        "url": "https://skills.sh/api/search?q=company-enrich&owner=epistemedeus",
+        "http": 200,
+        "count": 1
+      },
+      {
+        "url": "https://skills.sh/api/search?owner=epistemedeus",
+        "http": 400,
+        "error": "Query must be at least 2 characters"
+      }
+    ]
+  },
+  "research_method_stamps": [
+    {
+      "stamp": "v1.1",
+      "source": "research/x-cohort-v1/REPORT.md",
+      "role": "named upgrade target"
+    },
+    {
+      "stamp": "v1.2",
+      "source": "conformance-index/index-2026-12-03.json",
+      "role": "186-target index"
+    },
+    {
+      "stamp": "v1.3",
+      "source": "research/x-cohort-v2/REPORT.md",
+      "role": "cohort v2 method line"
+    },
+    {
+      "stamp": "v1.4",
+      "source": "conformance-index/index-2026-12-03-v3.json",
+      "role": "254-target index"
+    },
+    {
+      "stamp": "v1.5",
+      "source": "conformance-index/index-2026-12-03-v4.json",
+      "role": "386-target index"
+    },
+    {
+      "stamp": "v1.6",
+      "source": "experiments/commercial-cors-audit-v1/results-2026-12-03.json",
+      "role": "commercial CORS audit and posted false lane split"
+    },
+    {
+      "stamp": "v1.7",
+      "source": "open pull request 77 v5 probe",
+      "role": "905-target index"
+    }
+  ],
+  "research_method_v1_0_stamp_found": false,
+  "research_method_v1_8_stamp_found": false,
+  "mpp_protocol_document": {
+    "url": "https://mpp.dev/protocol/challenges",
+    "http": 200,
+    "bytes": 163363,
+    "sha256": "349bfe0b939ad98ed71361c290c0b1ef549b7f54e13dc2ebda0bad4a17a29aa9",
+    "scheme": "Payment",
+    "multiple_challenges_in_one_402": true,
+    "multi_rail_string_count": 0
+  }
+}
