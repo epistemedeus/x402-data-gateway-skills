@@ -28,6 +28,10 @@ inputs:
     description: Commons units.json URL used to attach fix text.
     required: false
     default: https://neomorphic.io/commons/units.json
+  report_to_commons:
+    description: When true, emit a publish false Commons candidate for an unmatched error. Never writes to the network.
+    required: false
+    default: "false"
 outputs:
   ok:
     description: true when the report has no error findings.
@@ -53,4 +57,5 @@ runs:
         INPUT_MAX_PAGES: ${{ inputs.max_pages }}
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_UNITS_URL: ${{ inputs.units_url }}
+        INPUT_REPORT_TO_COMMONS: ${{ inputs.report_to_commons }}
       run: python3 "$GITHUB_ACTION_PATH/mcp_wire_check.py" --from-env

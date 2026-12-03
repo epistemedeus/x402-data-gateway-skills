@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { CORS_UNIT_ID, HEADER_SIZE_UNIT_ID } from '../actions/x402-cors-and-tags-check/lib/constants.mjs';
 import { compareCatalog } from '../actions/x402-cors-and-tags-check/lib/catalog.mjs';
 import { execute, parseArgs } from '../actions/x402-cors-and-tags-check/lib/cli.mjs';
+import { validateEnvelope } from '../actions/x402-cors-and-tags-check/lib/commons-candidate.mjs';
 import { checkOpenApi } from '../actions/x402-cors-and-tags-check/lib/openapi.mjs';
 import {
   checkTags,
@@ -366,4 +367,60 @@ test('installed skill copy matches the action CLI byte for byte', () => {
   assert.match(skill, /^name: neomorphic-lab-doctor$/m);
   assert.doesNotMatch(skill, /metadata:\n(?:.*\n)*?  internal: true/);
   assert.equal(parseArgs(['--help']).help, true);
+});
+
+test('report to commons is off unless asked and never invents a matched unit', async () => {
+  assert.equal(parseArgs([]).reportToCommons, false);
+  const help = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
+  assert.match(help.stdout, /--report-to-commons/);
+  const file = unitsFile();
+  const base = {
+    urls: [],
+    unitsUrl: 'https://neomorphic.io/commons/units.json',
+    unitsFile: file,
+    catalog: '',
+    origin: 'https://example.com',
+    timeoutMs: 1000,
+    preflight: true,
+    strict: false,
+    json: true,
+    allowLoopback: false,
+    now: new Date('2026-12-03T00:00:00Z'),
+  };
+  const quiet = await execute({
+    ...base,
+    specs: [path.join(actionDir, 'examples/openapi-fail.json')],
+    reportToCommons: false,
+  });
+  assert.equal(Object.hasOwn(quiet, 'commonsCandidates'), false);
+  const flagged = await execute({
+    ...base,
+    specs: [path.join(actionDir, 'examples/openapi-fail.json')],
+    reportToCommons: true,
+  });
+  const envelope = flagged.commonsCandidates;
+  assert.equal(envelope.publish, false);
+  assert.equal(envelope.network_write, false);
+  assert.deepEqual(validateEnvelope(envelope), []);
+  const codes = envelope.units.map((unit) => unit.extensions['neomorphic:signature'].code);
+  assert.ok(codes.includes('openapi_tags_over_cap'));
+  assert.equal(codes.includes('openapi_cors_expose_missing'), false);
+  assert.equal(envelope.units.every((unit) => unit.extensions['neomorphic:author'].kind === 'unsigned'), true);
+  const passed = await execute({
+    ...base,
+    specs: [path.join(actionDir, 'examples/openapi-pass.json')],
+    reportToCommons: true,
+  });
+  assert.equal(passed.ok, true);
+  assert.deepEqual(passed.commonsCandidates.units, []);
+  const skill = readFileSync(path.join(root, 'skills/x402-cors-and-tags-check/SKILL.md'), 'utf8');
+  const front = skill.match(/^---\n([\s\S]+?)\n---\n/);
+  assert.match(front[1], /^name: x402-cors-and-tags-check$/m);
+  assert.match(front[1], /^description: .+/m);
+  assert.match(front[1], /^license: MIT$/m);
+  assert.match(front[1], /^  author: neomorphic$/m);
+  assert.doesNotMatch(front[1], /internal:/);
+  assert.equal(skill.includes('\u2014'), false);
+  assert.equal(skill.includes('\u2013'), false);
+  assert.match(skill, /contact@neomorphic\.io/);
 });

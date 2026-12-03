@@ -16,6 +16,7 @@ import { compareCatalog } from './catalog.mjs';
 import { parseAndCheckOpenApi } from './openapi.mjs';
 import { assertProbeUrl, fetchText, probeUrl } from './probe.mjs';
 import { checkTags, evaluateChallenge, evaluatePreflight } from './rules.mjs';
+import { buildEnvelope } from './commons-candidate.mjs';
 import { attachUnits, recordsFromUnits } from './units.mjs';
 
 const HELP = `${CHECKER_NAME} ${CHECKER_VERSION}
@@ -34,6 +35,7 @@ Options:
   --timeout-ms N         Per request timeout, 1 to 120000. Default: 20000
   --no-preflight         Do not OPTIONS the URL.
   --strict               Warnings fail the process.
+  --report-to-commons    Emit a publish false Commons candidate for an unmatched error. No network write.
   --allow-http-loopback  Allow http://127.0.0.1, localhost, and ::1. Tests only.
   --json                 Print the JSON report on stdout.
   --help                 Show this help.
@@ -61,6 +63,7 @@ export function parseArgs(argv) {
     timeoutMs: 20_000,
     preflight: true,
     strict: false,
+    reportToCommons: false,
     json: false,
     allowLoopback: false,
     help: false,
@@ -88,6 +91,7 @@ export function parseArgs(argv) {
     else if (arg === '--timeout-ms') options.timeoutMs = Number(take());
     else if (arg === '--no-preflight') options.preflight = false;
     else if (arg === '--strict') options.strict = true;
+    else if (arg === '--report-to-commons') options.reportToCommons = true;
     else if (arg === '--json') options.json = true;
     else if (arg === '--allow-http-loopback') options.allowLoopback = true;
     else {
@@ -125,6 +129,7 @@ export function optionsFromEnv(env) {
     timeoutMs: Number(env.INPUT_TIMEOUT_MS || 20_000),
     preflight: String(env.INPUT_PREFLIGHT ?? 'true').toLowerCase() !== 'false',
     strict: String(env.INPUT_STRICT ?? 'false').toLowerCase() === 'true',
+    reportToCommons: ['1', 'true', 'yes'].includes(String(env.INPUT_REPORT_TO_COMMONS || '').trim().toLowerCase()),
     json: false,
     allowLoopback: false,
     help: false,
@@ -341,6 +346,9 @@ export function renderReport(report) {
     ...HANDOFF_LINKS,
     `Contact: ${CONTACT}`,
   );
+  if (report.commonsCandidates) {
+    lines.push('', 'commons_candidates publish false', JSON.stringify(report.commonsCandidates, null, 2));
+  }
   return `${lines.join('\n')}\n`;
 }
 
@@ -450,6 +458,15 @@ export async function execute(options) {
     handoff: HANDOFF_LINKS,
     results,
   };
+  if (options.reportToCommons) {
+    report.commonsCandidates = buildEnvelope(report, {
+      checker: CHECKER_NAME,
+      surface: 'x402',
+      records: units.list,
+      now: options.now,
+      specUrls: [SPEC_HTTP_URL, SPEC_BAZAAR_URL, ISSUE_3803_URL],
+    });
+  }
   return report;
 }
 

@@ -1121,7 +1121,22 @@ def build_parser():
     parser.add_argument("--allow-loopback", action="store_true")
     parser.add_argument("--github", action="store_true", help="Emit GitHub workflow commands.")
     parser.add_argument("--from-env", action="store_true", help="Read INPUT_* variables.")
+    parser.add_argument(
+        "--report-to-commons",
+        action="store_true",
+        help="Emit a publish false Commons candidate for an unmatched error. No network write.",
+    )
     return parser
+
+
+def load_commons_candidate():
+    import importlib.util
+
+    path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tools", "commons_candidate.py"))
+    spec = importlib.util.spec_from_file_location("commons_candidate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def args_from_env(argv):
@@ -1143,6 +1158,8 @@ def args_from_env(argv):
     add("--badge", "INPUT_BADGE")
     if os.environ.get("INPUT_STRICT", "").strip().lower() == "true":
         mapped.append("--strict")
+    if os.environ.get("INPUT_REPORT_TO_COMMONS", "").strip().lower() in {"1", "true", "yes"}:
+        mapped.append("--report-to-commons")
     if os.environ.get("INPUT_ALLOW_LOOPBACK", "").strip().lower() == "true":
         mapped.append("--allow-loopback")
     if "--json" in argv:
@@ -1197,6 +1214,16 @@ def run(argv):
             ))
             findings = apply_units(findings, records)
         report = build_report(snapshots, findings, units_meta, args.strict)
+        if args.report_to_commons:
+            kind_by_url = {item.get("url"): item.get("kind") for item in report.get("targets") or []}
+            load_commons_candidate().attach_report(
+                report,
+                checker=CHECKER_NAME,
+                surface="x402",
+                records=records,
+                kind_by_url=kind_by_url,
+                spec_urls=[HTTP_SPEC_URL, BAZAAR_URL, ISSUE_3803_URL],
+            )
         badge = build_badge(report)
         if args.badge:
             write_json(args.badge, badge)
@@ -1211,7 +1238,11 @@ def run(argv):
             if annotations:
                 sys.stderr.write(annotations)
         else:
-            sys.stdout.write(render_text(report))
+            text = render_text(report)
+            if report.get("commonsCandidates") is not None:
+                text += "\ncommons_candidates publish false\n"
+                text += json.dumps(report["commonsCandidates"], indent=2, sort_keys=True) + "\n"
+            sys.stdout.write(text)
             if annotations:
                 sys.stdout.write(annotations)
         write_github_output(report)

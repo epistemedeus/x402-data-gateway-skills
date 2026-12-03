@@ -635,6 +635,47 @@ class CliTests(unittest.TestCase):
             "calls": list(server.calls),
         }
 
+    def test_report_to_commons_emits_only_unmatched_errors(self):
+        def tags():
+            return 402, [expose(), ("PAYMENT-REQUIRED", challenge(["a", "b", "c", "d", "e", "f"]))], b"{}"
+
+        with Server(tags) as server:
+            flagged = self.cli(server, ["--report-to-commons"], [])
+            quiet = self.cli(server, [], [])
+        self.assertEqual(flagged["code"], 1)
+        self.assertIsNone(by_code(flagged["report"]["findings"], "tags_over_cap")["unit"])
+        envelope = flagged["report"]["commonsCandidates"]
+        self.assertIs(envelope["publish"], False)
+        self.assertIs(envelope["network_write"], False)
+        self.assertEqual(WATCH.load_commons_candidate().validate_envelope(envelope), [])
+        codes = {unit["extensions"]["neomorphic:signature"]["code"] for unit in envelope["units"]}
+        self.assertEqual(codes, {"tags_over_cap"})
+        self.assertEqual(envelope["units"][0]["extensions"]["neomorphic:escalation"], "seller")
+        self.assertNotIn("commonsCandidates", quiet["report"])
+
+        def warn():
+            return 402, [expose(), ("PAYMENT-REQUIRED", sized_challenge(7000))], b"{}"
+
+        with Server(warn) as server:
+            warned = self.cli(server, ["--report-to-commons"], [])
+        self.assertEqual(warned["code"], 0)
+        self.assertEqual(warned["report"]["commonsCandidates"]["units"], [])
+
+        def overflow():
+            return 402, [expose(), ("PAYMENT-REQUIRED", sized_challenge(9000))], b"{}"
+
+        with Server(overflow) as server:
+            matched = self.cli(server, ["--report-to-commons"], [HEADER_UNIT])
+        self.assertEqual(matched["report"]["commonsCandidates"]["units"], [])
+
+        def ok():
+            return 200, [], b"{}"
+
+        with Server(ok) as server:
+            passed = self.cli(server, ["--report-to-commons"], [])
+        self.assertEqual(passed["code"], 0)
+        self.assertEqual(passed["report"]["commonsCandidates"]["units"], [])
+
 
 class RepositoryTests(unittest.TestCase):
     def test_public_files_avoid_forbidden_marks(self):
