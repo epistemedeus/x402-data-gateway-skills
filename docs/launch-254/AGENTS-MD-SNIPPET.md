@@ -4,7 +4,7 @@ Contact: contact@neomorphic.io
 
 Copy the 15 lines in the fence into `AGENTS.md` or `CLAUDE.md`. The fence is the whole snippet. Lines outside the fence stay in this file.
 
-The four commands are the unpaid checks from the 2026-12-03-v3 index. `x402-bazaar-check` is named there and is not a directory on main `0c310e8d859ba4e35f5c376c1c8a602bedd95b0e`. `mcp-wire-check` and `a2a-card-lint` are on that main. The doctor line downloads `https://neomorphic.io/lab/shims/x402-doctor.py`.
+The four commands are the unpaid checks from the 2026-12-03-v3 index. `x402-bazaar-check` is named there and was absent at source pin `0c310e8d859ba4e35f5c376c1c8a602bedd95b0e`. `mcp-wire-check` and `a2a-card-lint` are on that main. The doctor line downloads `https://neomorphic.io/lab/shims/x402-doctor.py`.
 
 ```text
 Before you deploy an agentic API or storefront, run these four unpaid checks on the URL you own.

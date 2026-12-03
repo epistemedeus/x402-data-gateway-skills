@@ -31,11 +31,13 @@ Static Lab status stays on the static URL. The House API status is the live GET 
 | p10 | static conformance index | 200 | 24518 | `0c502d6030f976008de645189c4a56b94467380c6e8840e15d34195e81a5f51b` | 2026-12-03T06:01:22Z | `https://neomorphic.io/lab/conformance-index/` |
 | p10 | House API conformance index | 404 | 444 | `68f3eea628f956f039fb47e26dfbf2aec37cc14e27998b71d96a7754ab4e2ad4` | 2026-12-03T06:01:22Z | `https://api.neomorphic.io/api/lab/v1/conformance-index` |
 
-The 254-endpoint table is the v3 index file. It is not a House API body. The funnel fetched the static lab page about 15 minutes before the v3 probe finished. The static markdown SHA-256 above is the page the funnel saved. It is not a claim that `INDEX-2026-12-03-V3.md` was the body of that GET.
+The v3 index file contains 254 target results and 253 HTTP statuses. It is not a House API body. The funnel fetched the static lab page about 15 minutes before the v3 probe finished. The static markdown SHA-256 above is the page the funnel saved. It is not a claim that `INDEX-2026-12-03-V3.md` was the body of that GET.
 
 ## 140 -> 186 -> 254
 
-A URL is counted only when that run recorded an HTTP status and the dead-host filter kept it. URLs in `2026-12-03` that are not in the v3 run: 0. URLs in the v3 run that were not in `2026-12-03`: 68.
+The saved runs retained 140, 186, and 254 targets and recorded HTTP status on 139, 185, and 253 targets respectively. Each run retained one MCP transport failure without an HTTP status.
+
+The progression counts targets retained by the dead-host filter, including transport failures without an HTTP status. URLs in `2026-12-03` that are not in the v3 run: 0. URLs in the v3 run that were not in `2026-12-03`: 68.
 
 | Run | Targets | PASS | WARN | FAIL | PASS % | WARN % | FAIL % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -144,7 +146,7 @@ Dogfooding drops named from v1 to v3: p1 66->16, p3 12->0, p4 48->8, p6 26->6. p
 
 p1 defects in v3, 16 points: `large_fetch` 4 on `https://api.neomorphic.io/api/v1/knowledge` (128861 bytes, threshold 100000), `api_twin_not_200` 8 on the conformance House API 404, `large_fetch` 4 on `https://neomorphic.io/commons/units.json` (952611 bytes).
 
-p9 used exact token rule v1.3. A row is kept only when `source` is `epistemedeus/x402-data-gateway-skills` and `skillId` equals the query name. Hyphen-separated tokens must be the same sequence. Directories 29. Listed with installs 1: 8. Unseeded action skills: 7. Other: 14. Owner search without `q` returned HTTP 400. Discarded rows: 0. Rows attached: 0. The deterministic seed command recorded there is `npx skills add epistemedeus/x402-data-gateway-skills --all --yes`. That harness does not run it.
+p9 used exact token rule v1.3. A row is kept only when `source` is `epistemedeus/x402-data-gateway-skills` and `skillId` equals the query name. Hyphen-separated tokens must be the same sequence. At the recorded funnel pin there were 29 directories. Listed with installs 1: 8. Unseeded action skills: 7. Other: 14. Owner search without `q` returned HTTP 400. Discarded rows: 0. Rows attached: 0. The deterministic seed command recorded there is `npx skills add epistemedeus/x402-data-gateway-skills --all --yes`. That harness does not run it.
 
 Listed with installs 1: `agent-surface-budget-audit`, `company-enrich`, `repo-security-scan`, `schema-generate`, `transaction-receipt`, `wallet-enrich`, `wallet-policy-safety`, `web-extract`.
 

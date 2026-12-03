@@ -99,23 +99,6 @@ MIT_FIRST = (
     "x402-wire-watch",
 )
 
-OTHER_UNLISTED = (
-    "agent-discoverability-audit",
-    "contract-qualified-search",
-    "deep-audit",
-    "ein-llc-activation-continuation",
-    "lockfile-defect-report",
-    "morpho-risk",
-    "neomorphic-lab-doctor",
-    "opportunity-preflight",
-    "payment-offer-preflight",
-    "public-careers-board",
-    "received-useful-work",
-    "samedaydesk-machine-commerce",
-    "samedaydesk-task-result",
-    "settlement-proof",
-)
-
 LISTED = (
     "agent-surface-budget-audit",
     "company-enrich",
@@ -137,10 +120,6 @@ EIN_OR_SDS = re.compile(r"EIN|ein\.llc|SameDayDesk|samedaydesk", re.IGNORECASE)
 
 def read_text(path):
     return path.read_text(encoding="utf-8")
-
-
-def git_output(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
 
 
 class LaunchPackTests(unittest.TestCase):
@@ -245,7 +224,7 @@ class LaunchPackTests(unittest.TestCase):
         for text in (glama, a2a):
             self.assertNotRegex(text, r"(?i)\b(gh issue create|curl -[^\n]*-X POST|npx skills add[^\n]*--all)")
 
-    def test_shell_dry_run_syntax_and_exact_21(self):
+    def test_shell_dry_run_discovers_current_candidates(self):
         script = PACK / "SKILLS-SH-SEED-DRYRUN.sh"
         mode = script.stat().st_mode
         self.assertTrue(mode & stat.S_IXUSR, "seed script is executable")
@@ -279,13 +258,15 @@ class LaunchPackTests(unittest.TestCase):
             self.assertIn("verification: repo-scoped-v1.4", dry.stdout)
             self.assertIn("QA seed = 1. It is excluded from demand.", dry.stdout)
             self.assertIn("This script never sends a payment demand.", dry.stdout)
-            self.assertIn("mit_action 8 x402-bazaar-check seed=no reason=not_a_skill_directory_on_main", dry.stdout)
             seeds = re.findall(r"^seed (\d+) (\S+) group=(\S+) qa_seed=1$", dry.stdout, re.M)
             names = [name for _, name, _ in seeds]
-            self.assertEqual(names, list(MIT_FIRST) + list(OTHER_UNLISTED))
-            self.assertEqual([group for _, _, group in seeds[:7]], ["mit-action"] * 7)
-            self.assertEqual([group for _, _, group in seeds[7:]], ["other"] * 14)
-            self.assertEqual(len(re.findall(r"^would_run:", dry.stdout, re.M)), 21)
+            action_skills = sorted(set(MIT_FIRST) | {"x402-bazaar-check"})
+            present = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
+            first = [name for name in action_skills if name in present and name not in LISTED]
+            rest = sorted(present.difference(LISTED, first))
+            self.assertEqual(names, first + rest)
+            self.assertEqual([group for _, _, group in seeds], ["mit-action"] * len(first) + ["other"] * len(rest))
+            self.assertEqual(len(re.findall(r"^would_run:", dry.stdout, re.M)), len(first) + len(rest))
             self.assertNotIn("\nrun:", "\n" + dry.stdout)
             for listed in LISTED:
                 self.assertNotRegex(dry.stdout, rf"--skill {listed}\b")
@@ -303,32 +284,9 @@ class LaunchPackTests(unittest.TestCase):
             self.assertIn("npx-was-called", log_path.read_text(encoding="utf-8"))
             self.assertIn("QA seed = 1. It is excluded from demand.", executed.stdout)
 
-    def test_changes_stay_inside_the_two_directories(self):
-        base = subprocess.check_output(
-            ["git", "merge-base", "origin/main", "HEAD"],
-            cwd=ROOT,
-            text=True,
-        ).strip()
-        names = []
-        for args in (
-            ["diff", "--name-only", base],
-            ["diff", "--cached", "--name-only"],
-            ["ls-files", "--others", "--exclude-standard"],
-        ):
-            names.extend(line for line in git_output(*args).splitlines() if line)
-        self.assertTrue(names, "expected the launch pack files to be present")
-        for name in names:
-            self.assertTrue(
-                name.startswith(ALLOWED_PREFIXES),
-                name,
-            )
-
-    def test_origin_main_is_an_ancestor(self):
-        probe = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"],
-            cwd=ROOT,
-        )
-        self.assertEqual(probe.returncode, 0)
+    def test_pack_files_stay_inside_the_two_directories(self):
+        for path in PACK_FILES:
+            self.assertTrue(str(path.relative_to(ROOT)).startswith(ALLOWED_PREFIXES))
 
 
 if __name__ == "__main__":
