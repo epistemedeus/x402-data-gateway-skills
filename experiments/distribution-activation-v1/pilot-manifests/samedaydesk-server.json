@@ -1,0 +1,77 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-data-gateway",
+  "description": "Agent tools for discovery, payment safety, data extraction, and DeFi.",
+  "version": "1.23.55",
+  "websiteUrl": "https://samedaydesk.com/start.md",
+  "repository": {
+    "url": "https://github.com/epistemedeus/x402-url-extractor",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agents.samedaydesk.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "distribution-activation-v1",
+      "contact": "contact@neomorphic.io",
+      "submitted": false,
+      "network_write": false,
+      "checkedAt": "2026-12-03T02:42:16Z",
+      "registry": {
+        "name": "io.github.epistemedeus/x402-data-gateway",
+        "version": "1.23.55",
+        "isLatest": true,
+        "status": "active",
+        "websiteUrl": "https://agents.samedaydesk.com/",
+        "remoteUrl": "https://agents.samedaydesk.com/mcp"
+      },
+      "links": {
+        "startMd": "https://samedaydesk.com/start.md",
+        "x402WellKnown": "https://agents.samedaydesk.com/.well-known/x402",
+        "registryWebsite": "https://agents.samedaydesk.com/"
+      },
+      "note": "websiteUrl is the verified start note. links.x402WellKnown is the verified x402 catalog. The remote matches the isLatest registry row. The registry websiteUrl returned GET 200 and is kept in verified. This file was not submitted.",
+      "verified": [
+        {
+          "url": "https://samedaydesk.com/start.md",
+          "role": "websiteUrl",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "text/markdown"
+        },
+        {
+          "url": "https://agents.samedaydesk.com/.well-known/x402",
+          "role": "x402Catalog",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://agents.samedaydesk.com/mcp",
+          "role": "remote",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://agents.samedaydesk.com/",
+          "role": "registryWebsite",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "application/json"
+        },
+        {
+          "url": "https://github.com/epistemedeus/x402-url-extractor",
+          "role": "repository",
+          "getStatus": 200,
+          "headStatus": 200,
+          "contentType": "text/html"
+        }
+      ]
+    }
+  }
+}
