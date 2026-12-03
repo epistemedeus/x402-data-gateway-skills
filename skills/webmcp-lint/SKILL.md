@@ -1,18 +1,18 @@
 ---
 name: webmcp-lint
-description: Lint HTML, JavaScript, and TypeScript, or an unpaid GET of a live page, for canonical document.modelContext.registerTool. v2.0 records removed navigator.modelContext and emerging window.toolManager, ignores documentation prose, and checks AbortSignal cleanup, hint booleans, and CSP or iframe sandbox.
+description: Lint HTML, JavaScript, and TypeScript, or an unpaid GET of a live page, for canonical document.modelContext.registerTool, declarative form tools, and hint booleans. v2.1 records removed navigator.modelContext and emerging window.toolManager, ignores documentation prose, and checks AbortSignal cleanup and CSP or iframe sandbox.
 license: MIT
 compatibility: Requires Python 3. Local files or unpaid HTTPS GET only. No wallet, payment, or telemetry.
 metadata:
   author: neomorphic
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Lint a WebMCP registration
 
 Lint one file, directory, or origin with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send telemetry. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable. Informational findings do not change the exit code. `--strict` fails the process on warnings. Info still does not fail under `--strict`.
 
-This skill is `skills/webmcp-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 2.0.0. Mention filter v1.6.
+This skill is `skills/webmcp-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 2.1.0. Mention filter v1.7 keeps the v1.6 real-script versus docs-mention split and separates live declarative forms from prose samples.
 
 The published call shape comes from the Web Machine Learning Community Group report at https://webmachinelearning.github.io/webmcp/ :
 
@@ -26,11 +26,23 @@ The published call shape comes from the Web Machine Learning Community Group rep
 2. Removed: `navigator.modelContext`. Error. It was deprecated in Chrome 150 and removed in Chrome 152.0.7943.0. Chrome's note is https://developer.chrome.com/docs/ai/webmcp/updates . The migration uses `document.modelContext.registerTool` and aborts the controller on `pagehide`.
 3. Emerging: `window.toolManager`, including `globalThis.toolManager` and `self.toolManager`. Informational. Chromium CL 8806158 (https://chromium-review.googlesource.com/c/chromium/src/+/8806158) adds it behind the experimental WebMCPv2 flag as a facade over the same per-document registry. It is distinct from canonical `document.modelContext`. A clean `window.toolManager.registerTool` call is recorded as `window.toolManager` and does not count as the canonical surface.
 
-## Real script versus docs mention (v1.6)
+## Real script versus docs mention (v1.6 and v1.7)
 
 A registration is real only when `registerTool(` appears in JavaScript: an inline `<script>` (or `type=module`) or a bundled script file the checker reads. The same text in HTML documentation, a blog, or spec prose is a docs mention. That includes `<pre>`, `<code>`, and a `<script>` whose type is not JavaScript, such as `text/plain`.
 
-Docs mentions do not create legacy errors, toolManager info, or schema errors. A documentation page whose only WebMCP text is prose does not get `webmcp.missing_declaration`. A product page that names `x402`, `llms.txt`, `agent-card.json`, `mcp.json`, or `/.well-known/mcp`, and has no real script registration, still gets that warning. A real `<script>` on a docs page is still linted.
+v1.7 uses that same split for declarative forms. A live `<form>` with `toolname`, `tooldescription`, or `toolautosubmit` is a form tool. The same attributes inside `<pre>`, `<code>`, a comment, or a script sample are docs mentions. An ordinary `<form>` with none of those attributes is not a WebMCP tool. `data-toolname` is not `toolname`.
+
+Docs mentions do not create legacy errors, toolManager info, schema errors, or form errors. A documentation page whose only WebMCP text is prose does not get `webmcp.missing_declaration`. A product page that names `x402`, `llms.txt`, `agent-card.json`, `mcp.json`, or `/.well-known/mcp`, and has no real script registration and no live form tool, still gets that warning. A real `<script>` on a docs page is still linted.
+
+## Declarative forms
+
+Chrome's declarative API is https://developer.chrome.com/docs/ai/webmcp/declarative-api . The form attributes are:
+
+- `toolname`: the tool name. Same character rule as imperative `tool.name`.
+- `tooldescription`: required. An empty value is an error. This is not imperative `tool.description`.
+- `toolautosubmit`: optional. Absent means the person submits. A bare attribute, `true`, or `false` is accepted. Any other value is an error.
+
+A live form does not require `inputSchema`, `execute`, `signal`, or hint annotations. Those rules stay on `document.modelContext.registerTool` and on `window.toolManager.registerTool`. When both a live form and a real script are present, the report lists `document.modelContext` and `declarative.form` as separate surfaces. The primary surface stays `document.modelContext` when that script exists.
 
 ## Run the checker
 
@@ -47,11 +59,11 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 
 ## Rules
 
-1. On each canonical `document.modelContext.registerTool` call, and on each emerging `window.toolManager.registerTool` call, require `inputSchema`, `annotations.readOnlyHint`, `annotations.consequentialHint`, `execute`, and a second argument object with `signal`. Boolean hints must be the literals `true` or `false`. An omitted hint is not the same as false (WebMCP #358).
+1. On each canonical `document.modelContext.registerTool` call, and on each emerging `window.toolManager.registerTool` call, require `inputSchema`, `annotations.readOnlyHint`, `annotations.consequentialHint`, `annotations.untrustedContentHint`, `execute`, and a second argument object with `signal`. Boolean hints must be the literals `true` or `false`. An omitted hint is not the same as false (WebMCP #358). `untrustedContentHint` means the tool output is untrusted from the author's point of view.
 2. Missing AbortSignal cleanup (WebMCP #346). The options object must carry `signal`. When that signal is `controller.signal`, the same script must call `controller.abort()`, for example on `pagehide`. Aborting the signal unregisters the tool.
 3. Error on `navigator.modelContext` and print a migration that uses `document.modelContext.registerTool` and `{ signal }`.
 4. Info on `window.toolManager`. Do not treat it as a passing canonical registration.
-5. On an agentic or MCP page with no executable surface, warn and print a 15 line starter. The finding names https://neomorphic.io/lab/conformance-index/ as optional reading. Do not fetch that index from this command unless you are already checking that URL yourself. The v1.6 filter suppresses this warning for docs-only prose.
+5. On an agentic or MCP page with no executable script surface and no live declarative form, warn and print a 15 line starter. The finding names https://neomorphic.io/lab/conformance-index/ as optional reading. Do not fetch that index from this command unless you are already checking that URL yourself. The v1.6 filter suppresses this warning for docs-only prose. A prose sample of `toolname` does not count as a live form.
 6. CSP or iframe sandbox warnings (WebMCP #389). Warn when a real registration is blocked by a `script-src` or `default-src` that does not allow the inline script, when CSP `sandbox` omits `allow-scripts`, when an iframe `sandbox` omits `allow-scripts` on a frame that is given `allow="tools"` or whose `srcdoc` names a tool API, and when `allow="tools"` is delegated to a cross-origin or sandboxed iframe without CSP `frame-ancestors`. Samples inside `<pre>` or `<code>` are not live policy.
 
 `--agentic` forces rule 5. `--no-agentic` skips it. `--strict` makes warnings fail the process. Info does not fail the process.

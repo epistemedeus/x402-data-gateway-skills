@@ -51,7 +51,7 @@ await document.modelContext.registerTool({
     properties: { query: { type: "string" } },
     required: ["query"]
   },
-  annotations: { readOnlyHint: true, consequentialHint: false },
+  annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
   execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })
 }, { signal: controller.signal });
 window.addEventListener("pagehide", () => controller.abort());
@@ -122,7 +122,14 @@ class WebmcpLintTest(unittest.TestCase):
     def test_starter_is_15_lines_and_clean(self):
         self.assertEqual(len(W.STARTER_LINES), 15)
         self.assertEqual(W.STARTER_SNIPPET.count("\n") + 1, 15)
-        for token in ("document.modelContext.registerTool", "inputSchema", "readOnlyHint", "consequentialHint", "signal"):
+        for token in (
+            "document.modelContext.registerTool",
+            "inputSchema",
+            "readOnlyHint",
+            "consequentialHint",
+            "untrustedContentHint",
+            "signal",
+        ):
             self.assertIn(token, W.STARTER_SNIPPET)
         report = lint_source("starter.js", W.STARTER_SNIPPET)
         self.assertEqual(report["findings"], [])
@@ -146,14 +153,14 @@ class WebmcpLintTest(unittest.TestCase):
 
     def test_missing_hints_are_separate_errors(self):
         source = COMPLIANT.replace(
-            "annotations: { readOnlyHint: true, consequentialHint: false }",
+            "annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false }",
             "annotations: { consequentialHint: false }",
         )
         report = lint_source("page.js", source)
         self.assertIn("webmcp.missing_read_only_hint", codes(report))
         self.assertNotIn("webmcp.missing_consequential_hint", codes(report))
         source = COMPLIANT.replace(
-            "annotations: { readOnlyHint: true, consequentialHint: false }",
+            "annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false }",
             "annotations: { readOnlyHint: true }",
         )
         report = lint_source("page.js", source)
@@ -177,7 +184,7 @@ document?.modelContext?.registerTool({
   name: "lookup_offer",
   description: "Read one public offer.",
   inputSchema: { type: "object" },
-  annotations: { readOnlyHint: true, consequentialHint: true },
+  annotations: { readOnlyHint: true, consequentialHint: true, untrustedContentHint: false },
   execute: async () => ({ ok: true })
 }, { signal });
 """
@@ -206,7 +213,7 @@ document.modelContext.registerTool({
   name: "lookup_offer",
   description: "Read one public offer.",
   inputSchema: { type: "object" },
-  annotations: { readOnlyHint: false, consequentialHint: true },
+  annotations: { readOnlyHint: false, consequentialHint: true, untrustedContentHint: false },
   execute: async () => ({ ok: true })
 }, { signal: controller.signal });
 window.addEventListener("pagehide", () => controller.abort());
@@ -279,7 +286,7 @@ export const tool: Record<string, unknown> = {
   name: "lookup_offer",
   description: "Read one public offer.",
   inputSchema: { type: "object" },
-  annotations: { readOnlyHint: true, consequentialHint: false },
+  annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
   execute: async () => ({ ok: true })
 };
 const controller = new AbortController();
@@ -557,13 +564,20 @@ window.addEventListener("pagehide", () => controller.abort());
         self.assertIn("Copyright (c) 2026 SameDayDesk", license_text)
         self.assertIn("contact@neomorphic.io", W.CONTACT)
         self.assertIn("contact@neomorphic.io", W.USER_AGENT)
-        self.assertIn('version: "2.0.0"', skill)
+        self.assertIn('version: "2.1.0"', skill)
         self.assertIn("window.toolManager", skill)
         self.assertIn("8806158", skill)
         self.assertIn("152.0.7943.0", skill)
         self.assertIn("v1.6", skill)
+        self.assertIn("v1.7", skill)
+        self.assertIn("toolname", skill)
+        self.assertIn("tooldescription", skill)
+        self.assertIn("toolautosubmit", skill)
+        self.assertIn("untrustedContentHint", skill)
         self.assertIn("X-Pilot-QA: 1", skill)
-        self.assertIn("2.0.0", readme)
+        self.assertIn("2.1.0", readme)
+        self.assertIn("toolname", readme)
+        self.assertIn("untrustedContentHint", readme)
         self.assertIn("window.toolManager", readme)
         self.assertIn("info_count", (ACTION / "action.yml").read_text(encoding="utf-8"))
 
@@ -574,7 +588,7 @@ window.toolManager.registerTool({
   name: "lookup_offer",
   description: "Read one public offer.",
   inputSchema: { type: "object" },
-  annotations: { readOnlyHint: true, consequentialHint: false },
+  annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
   execute: async () => ({ ok: true })
 }, { signal: controller.signal });
 controller.abort();
@@ -609,13 +623,13 @@ document.modelContext.registerTool({});
 
 class WebmcpLintV2Test(unittest.TestCase):
     def test_version_and_filter_identity(self):
-        self.assertEqual(W.VERSION, "2.0.0")
-        self.assertEqual(W.MENTION_FILTER, "v1.6")
-        self.assertIn("2.0.0", W.USER_AGENT)
+        self.assertEqual(W.VERSION, "2.1.0")
+        self.assertEqual(W.MENTION_FILTER, "v1.7")
+        self.assertIn("2.1.0", W.USER_AGENT)
         self.assertIn("X-Pilot-QA", "X-Pilot-QA: 1")
         report = lint_source("page.js", "export const ready = true;\n")
-        self.assertEqual(report["version"], "2.0.0")
-        self.assertEqual(report["mentionFilter"], "v1.6")
+        self.assertEqual(report["version"], "2.1.0")
+        self.assertEqual(report["mentionFilter"], "v1.7")
         self.assertEqual(report["pilotQa"], "X-Pilot-QA: 1")
         self.assertEqual(report["infoCount"], 0)
 
@@ -778,7 +792,7 @@ navigator.modelContext.registerTool({});
 
     def test_invalid_hints_cite_358(self):
         source = COMPLIANT.replace(
-            "annotations: { readOnlyHint: true, consequentialHint: false }",
+            "annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false }",
             'annotations: { readOnlyHint: "true", consequentialHint: 1 }',
         )
         report = lint_source("page.js", source)
@@ -922,7 +936,7 @@ navigator.modelContext.registerTool({});
             self.assertEqual(call["method"], "GET")
             self.assertEqual(headers.get("x-pilot-qa"), "1")
             self.assertIn("contact@neomorphic.io", headers.get("user-agent", ""))
-            self.assertIn("2.0.0", headers.get("user-agent", ""))
+            self.assertIn("2.1.0", headers.get("user-agent", ""))
 
     def test_live_csp_header_blocks_inline_registration(self):
         html = "<!doctype html><html><body><script>\n" + COMPLIANT + "</script></body></html>"
@@ -952,6 +966,218 @@ navigator.modelContext.registerTool({});
         self.assertIn("webmcp.csp_blocks_inline_tool", codes(report))
         self.assertEqual(httpd.posts, [])
         self.assertEqual(header_map(httpd.calls[0]["headers"]).get("x-pilot-qa"), "1")
+
+
+class WebmcpLintV21Test(unittest.TestCase):
+    def test_declarative_form_is_not_an_imperative_call(self):
+        source = """\
+<!doctype html>
+<html><body>
+<form
+  toolname="lookup_offer"
+  tooldescription="Read one public offer."
+  toolautosubmit>
+  <label>Query <input name="query"></label>
+  <button type="submit">Search</button>
+</form>
+</body></html>
+"""
+        report = lint_source("page.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        target = report["targets"][0]
+        self.assertEqual(target["declarativeFormCount"], 1)
+        self.assertEqual(target["declarativeFormNames"], ["lookup_offer"])
+        self.assertEqual(target["executableRegisterCalls"], 0)
+        self.assertEqual(target["executableDocumentHits"], 0)
+        self.assertEqual(target["markupDeclarativeFormMentions"], 0)
+        self.assertEqual(target["surface"], "declarative.form")
+        self.assertEqual(target["surfaces"], ["declarative.form"])
+        self.assertTrue(W.classify_surfaces(target)["declarativeForm"])
+        self.assertFalse(target["documentModelContext"])
+
+    def test_missing_tooldescription_stays_off_the_imperative_codes(self):
+        source = '<!doctype html><html><body><form toolname="lookup_offer"></form></body></html>\n'
+        report = lint_source("page.html", source)
+        self.assertEqual(codes(report), ["webmcp.form_missing_tooldescription"])
+        finding = report["findings"][0]
+        self.assertEqual(finding["severity"], "error")
+        self.assertIn("tooldescription", finding["message"])
+        self.assertNotIn("webmcp.missing_description", codes(report))
+        self.assertNotIn("webmcp.missing_execute", codes(report))
+        self.assertNotIn("webmcp.missing_input_schema", codes(report))
+        self.assertNotIn("webmcp.missing_abort_signal", codes(report))
+        self.assertEqual(report["targets"][0]["executableRegisterCalls"], 0)
+        self.assertEqual(report["targets"][0]["declarativeFormCount"], 1)
+        self.assertIn(W.SPEC_DECLARATIVE, finding["spec"])
+
+    def test_invalid_untrusted_content_hint_types(self):
+        source = COMPLIANT.replace(
+            "untrustedContentHint: false",
+            'untrustedContentHint: "yes"',
+        )
+        report = lint_source("string.js", source)
+        hinted = [item for item in report["findings"] if item["code"] == "webmcp.hint_not_boolean"]
+        self.assertEqual(len(hinted), 1)
+        self.assertIn("untrustedContentHint", hinted[0]["message"])
+        self.assertIn("358", hinted[0]["message"])
+        self.assertEqual(hinted[0]["issue"], W.ISSUE_HINTS)
+        self.assertNotIn("webmcp.missing_read_only_hint", codes(report))
+        self.assertNotIn("webmcp.missing_consequential_hint", codes(report))
+        source = COMPLIANT.replace("untrustedContentHint: false", "untrustedContentHint: 1")
+        report = lint_source("number.js", source)
+        hinted = [item for item in report["findings"] if item["code"] == "webmcp.hint_not_boolean"]
+        self.assertEqual(len(hinted), 1)
+        self.assertIn("untrustedContentHint", hinted[0]["message"])
+        source = COMPLIANT.replace("untrustedContentHint: false", "untrustedContentHint: null")
+        report = lint_source("null.js", source)
+        self.assertIn("webmcp.hint_not_boolean", codes(report))
+        self.assertIn("untrustedContentHint", report["findings"][0]["message"])
+
+    def test_missing_untrusted_content_hint_is_its_own_error(self):
+        source = COMPLIANT.replace(", untrustedContentHint: false", "")
+        report = lint_source("page.js", source)
+        self.assertEqual(codes(report), ["webmcp.missing_untrusted_content_hint"])
+        self.assertEqual(report["findings"][0]["severity"], "error")
+
+    def test_boolean_untrusted_content_hint_passes(self):
+        for literal in ("true", "false"):
+            source = COMPLIANT.replace("untrustedContentHint: false", f"untrustedContentHint: {literal}")
+            report = lint_source("page.js", source)
+            self.assertEqual(report["findings"], [], report["findings"])
+
+    def test_mixed_imperative_and_declarative_page(self):
+        source = (
+            "<!doctype html><html><body><p>x402 catalog</p>"
+            '<form toolname="lookup_offer" tooldescription="Read one public offer." toolautosubmit="false">'
+            '<input name="query"></form><script>\n'
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("store.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        target = report["targets"][0]
+        self.assertEqual(target["executableRegisterCalls"], 1)
+        self.assertEqual(target["declarativeFormCount"], 1)
+        self.assertEqual(target["declarativeFormNames"], ["lookup_offer"])
+        self.assertEqual(target["surface"], "document.modelContext")
+        self.assertEqual(target["surfaces"], ["document.modelContext", "declarative.form"])
+        self.assertFalse(target["docsMentionOnly"])
+        self.assertNotIn("webmcp.missing_declaration", codes(report))
+
+    def test_form_sample_in_pre_is_a_docs_mention(self):
+        source = """\
+<!doctype html>
+<html><body>
+<article class="post">
+<p>This guide shows a sample form, not a live tool.</p>
+<pre><code><form toolname="lookup_offer" tooldescription="Read one public offer." toolautosubmit></form></code></pre>
+</article>
+</body></html>
+"""
+        report = lint_source("guide.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        target = report["targets"][0]
+        self.assertEqual(target["declarativeFormCount"], 0)
+        self.assertEqual(target["declarativeFormNames"], [])
+        self.assertGreaterEqual(target["markupDeclarativeFormMentions"], 3)
+        self.assertTrue(target["docsMentionOnly"])
+        self.assertEqual(target["surface"], "absent")
+        self.assertEqual(target["executableRegisterCalls"], 0)
+
+    def test_product_page_form_sample_still_warns_missing_registration(self):
+        source = """\
+<!doctype html><html><body>
+<p>Pay with x402.</p>
+<pre><form toolname="lookup_offer" tooldescription="Read one public offer."></form></pre>
+</body></html>
+"""
+        report = lint_source("store.html", source)
+        self.assertEqual(codes(report), ["webmcp.missing_declaration"])
+        self.assertEqual(report["targets"][0]["declarativeFormCount"], 0)
+        self.assertGreaterEqual(report["targets"][0]["markupDeclarativeFormMentions"], 2)
+        self.assertFalse(report["targets"][0]["docsMentionOnly"])
+
+    def test_ordinary_form_and_data_attribute_are_not_tools(self):
+        source = """\
+<!doctype html><html><body>
+<p>Pay with x402.</p>
+<form action="/pay" method="post"><input name="card" data-toolname="not-a-tool"></form>
+</body></html>
+"""
+        report = lint_source("pay.html", source)
+        self.assertEqual(codes(report), ["webmcp.missing_declaration"])
+        self.assertEqual(report["targets"][0]["declarativeFormCount"], 0)
+        self.assertEqual(report["targets"][0]["markupDeclarativeFormMentions"], 0)
+
+    def test_script_string_form_is_not_a_live_form(self):
+        source = """\
+<!doctype html><html><body>
+<p>This guide keeps the sample in a script string.</p>
+<script>
+const sample = '<form toolname="lookup_offer" tooldescription="Read one public offer."></form>';
+</script>
+</body></html>
+"""
+        report = lint_source("guide.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        self.assertEqual(report["targets"][0]["declarativeFormCount"], 0)
+        self.assertGreaterEqual(report["targets"][0]["markupDeclarativeFormMentions"], 2)
+        self.assertEqual(report["targets"][0]["executableRegisterCalls"], 0)
+
+    def test_invalid_toolname_and_toolautosubmit(self):
+        source = '<form toolname="bad name" tooldescription="Read one public offer." toolautosubmit="yes"></form>\n'
+        report = lint_source("page.html", "<!doctype html><html><body>" + source + "</body></html>\n")
+        self.assertEqual(
+            codes(report),
+            ["webmcp.form_invalid_toolname", "webmcp.form_toolautosubmit_not_boolean"],
+        )
+        self.assertEqual(report["targets"][0]["declarativeFormNames"], ["bad name"])
+
+    def test_empty_tooldescription_and_missing_toolname(self):
+        empty = '<!doctype html><html><body><form toolname="lookup_offer" tooldescription=""></form></body></html>\n'
+        report = lint_source("empty.html", empty)
+        self.assertEqual(codes(report), ["webmcp.form_empty_tooldescription"])
+        missing = '<!doctype html><html><body><form tooldescription="Read one public offer." toolautosubmit></form></body></html>\n'
+        report = lint_source("missing.html", missing)
+        self.assertEqual(codes(report), ["webmcp.form_missing_toolname"])
+        self.assertEqual(report["targets"][0]["declarativeFormNames"], [""])
+
+    def test_single_quoted_and_unquoted_attributes(self):
+        source = """\
+<!doctype html><html><body>
+<form toolname='lookup_offer' tooldescription='Read one public offer.' toolautosubmit='true'>
+  <input name="query">
+</form>
+<form toolname=lookup_offer tooldescription=Read>
+  <input name="query">
+</form>
+</body></html>
+"""
+        report = lint_source("page.html", source)
+        self.assertEqual(report["findings"], [], report["findings"])
+        self.assertEqual(report["targets"][0]["declarativeFormCount"], 2)
+        self.assertEqual(report["targets"][0]["declarativeFormNames"], ["lookup_offer", "lookup_offer"])
+
+    def test_three_surfaces_plus_a_form_keep_document_primary(self):
+        source = (
+            "<!doctype html><html><body>"
+            '<form toolname="lookup_offer" tooldescription="Read one public offer."></form>'
+            "<script>\n"
+            "navigator.modelContext;\n"
+            "globalThis.toolManager.getTools();\n"
+            + COMPLIANT
+            + "</script></body></html>\n"
+        )
+        report = lint_source("page.html", source)
+        self.assertEqual(codes(report), ["webmcp.legacy_navigator", "webmcp.tool_manager"])
+        target = report["targets"][0]
+        self.assertEqual(
+            target["surfaces"],
+            ["document.modelContext", "navigator.modelContext", "window.toolManager", "declarative.form"],
+        )
+        self.assertEqual(target["surface"], "document.modelContext")
+        self.assertEqual(target["declarativeFormCount"], 1)
+        self.assertEqual(target["executableRegisterCalls"], 1)
 
 
 if __name__ == "__main__":

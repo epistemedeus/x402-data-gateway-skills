@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Unpaid read-only WebMCP lint, v2.0.
+"""Unpaid read-only WebMCP lint, v2.1.
 
-Scans HTML, JavaScript, and TypeScript, or GETs a public page, for three
-browser surfaces:
+Scans HTML, JavaScript, and TypeScript, or GETs a public page, for:
 
 1. Canonical document.modelContext.registerTool(tool, { signal }).
 2. navigator.modelContext, deprecated in Chrome 150 and removed in Chrome 152.0.7943.0.
 3. window.toolManager from Chromium CL 8806158, an emerging experimental surface.
+4. Declarative WebMCP forms. A live form element can carry toolname,
+   tooldescription, and toolautosubmit. That form is not an imperative
+   document.modelContext.registerTool call.
 
-The v1.6 filter counts registerTool( inside inline or bundled JavaScript as a
-real script. The same text in HTML documentation, a blog, or spec prose is a
-docs mention and does not become a registration finding.
+The v1.7 mention filter keeps the v1.6 rule. registerTool( inside inline or
+bundled JavaScript is a real script. The same text in HTML documentation, a
+blog, or spec prose is a docs mention and does not become a registration
+finding. A live form with one of the declarative attributes is a form tool.
+The same attributes inside pre, code, a comment, or a script sample are docs
+mentions, not form tools.
+
+readOnlyHint, consequentialHint, and untrustedContentHint must be the boolean
+literals true or false. An omitted hint is not the same as false.
 
 The checker sends HTTP GET only. It does not post, pay, or send telemetry.
 A live GET sets X-Pilot-QA: 1. That header marks a synthetic read-only probe.
@@ -34,17 +42,19 @@ from pathlib import Path
 from urllib.parse import urlsplit, urljoin
 
 CHECKER = "webmcp-lint"
-VERSION = "2.0.0"
-MENTION_FILTER = "v1.6"
+VERSION = "2.1.0"
+MENTION_FILTER = "v1.7"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} (unpaid read-only; {CONTACT})"
 SPEC_WEBMCP = "https://webmachinelearning.github.io/webmcp/"
 SPEC_CHROME = "https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools"
+SPEC_DECLARATIVE = "https://developer.chrome.com/docs/ai/webmcp/declarative-api"
 CHROME_UPDATES = "https://developer.chrome.com/docs/ai/webmcp/updates"
 TOOL_MANAGER_CL = "8806158"
 TOOL_MANAGER_CL_URL = "https://chromium-review.googlesource.com/c/chromium/src/+/8806158"
 CONFORMANCE_INDEX = "https://neomorphic.io/lab/conformance-index/"
 SPECS = [SPEC_WEBMCP, SPEC_CHROME]
+FORM_SPECS = [SPEC_WEBMCP, SPEC_DECLARATIVE]
 ISSUE_ABORT = "https://github.com/webmachinelearning/webmcp/issues/346"
 ISSUE_HINTS = "https://github.com/webmachinelearning/webmcp/issues/358"
 ISSUE_FRAME = "https://github.com/webmachinelearning/webmcp/issues/389"
@@ -86,7 +96,7 @@ STARTER_LINES = [
     '    properties: { query: { type: "string" } },',
     '    required: ["query"]',
     "  },",
-    "  annotations: { readOnlyHint: true, consequentialHint: false },",
+    "  annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },",
     "  execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })",
     "}, { signal: controller.signal });",
     'window.addEventListener("pagehide", () => {',
@@ -100,7 +110,7 @@ MIGRATION_LINES = [
     '  name: "lookup_offer",',
     '  description: "Read one public offer. This tool does not pay or submit.",',
     '  inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },',
-    "  annotations: { readOnlyHint: true, consequentialHint: false },",
+    "  annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },",
     "  execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })",
     "}, { signal: controller.signal });",
     'window.addEventListener("pagehide", () => controller.abort());',
@@ -143,6 +153,13 @@ MARKUP_TOOL_MANAGER_RE = re.compile(
 MARKUP_REGISTER_RE = re.compile(r"registertool\s*\(", re.I)
 META_TAG_RE = re.compile(r"<meta\b([^>]*)>", re.I | re.S)
 IFRAME_TAG_RE = re.compile(r"<iframe\b([^>]*)>", re.I | re.S)
+FORM_TAG_RE = re.compile(r"<form\b([^>]*)>", re.I | re.S)
+EXCLUDED_REGION_RE = re.compile(
+    r"<!--.*?-->|<pre\b[^>]*>.*?</pre>|<textarea\b[^>]*>.*?</textarea>|<code\b[^>]*>.*?</code>|<script\b[^>]*>.*?</script>",
+    re.I | re.S,
+)
+DECLARATIVE_FORM_ATTRS = ("toolname", "tooldescription", "toolautosubmit")
+DECLARATIVE_MENTION_RE = re.compile(r"(?<![\w-])(?:toolname|tooldescription|toolautosubmit)(?![\w-])", re.I)
 ATTR_RE_TEMPLATE = r"""\b{name}\s*=\s*(['"])(.*?)\1"""
 ATTR_BARE_TEMPLATE = r"\b{name}\b"
 EXECUTABLE_KEYS = (
@@ -562,6 +579,7 @@ def check_hints(keys, findings, path, line, label):
     for field, code in (
         ("readOnlyHint", "webmcp.missing_read_only_hint"),
         ("consequentialHint", "webmcp.missing_consequential_hint"),
+        ("untrustedContentHint", "webmcp.missing_untrusted_content_hint"),
     ):
         if field not in keys:
             findings.append(
@@ -678,7 +696,7 @@ def check_tool_object(keys, spread, findings, path, line, source, source_index):
         make_finding(
             "error",
             "webmcp.annotations_unreadable",
-            "annotations was not an object literal or a local const binding, so readOnlyHint and consequentialHint were not checked.",
+            "annotations was not an object literal or a local const binding, so readOnlyHint, consequentialHint, and untrustedContentHint were not checked.",
             path,
             line,
         )
@@ -887,6 +905,9 @@ def empty_counts():
             "markupLegacyMentions": 0,
             "markupToolManagerMentions": 0,
             "markupRegisterMentions": 0,
+            "markupDeclarativeFormMentions": 0,
+            "declarativeFormCount": 0,
+            "declarativeFormNames": [],
             "docsMentionOnly": False,
         }
     )
@@ -912,6 +933,7 @@ def mention_totals(counts):
         + counts.get("markupLegacyMentions", 0)
         + counts.get("markupToolManagerMentions", 0)
         + counts.get("markupRegisterMentions", 0)
+        + counts.get("markupDeclarativeFormMentions", 0)
     )
 
 
@@ -1164,6 +1186,129 @@ def security_findings(html, path, policies, counts):
     return findings
 
 
+def index_in_spans(index, spans):
+    return any(start <= index < end for start, end in spans)
+
+
+def form_attr_value(attrs, name):
+    """Read one exact form attribute. data-toolname is not toolname."""
+    text = attrs or ""
+    quoted = re.search(
+        rf"(?:^|[\s]){name}\s*=\s*([\"'])(.*?)\1",
+        text,
+        re.I | re.S,
+    )
+    if quoted:
+        return html_unescape_basic(quoted.group(2))
+    unquoted = re.search(
+        rf"(?:^|[\s]){name}\s*=\s*([^\s\"'=<>`]+)",
+        text,
+        re.I,
+    )
+    if unquoted:
+        return html_unescape_basic(unquoted.group(1))
+    if re.search(rf"(?:^|[\s]){name}(?=$|[\s/])", text, re.I):
+        return ""
+    return None
+
+
+def toolautosubmit_state(value):
+    """Absent is manual submit. A bare attribute is true. Other tokens are invalid."""
+    if value is None:
+        return "absent"
+    token = value.strip().lower()
+    if token in {"", "toolautosubmit", "true"}:
+        return "true"
+    if token == "false":
+        return "false"
+    return "invalid"
+
+
+def form_finding(code, message, path, line):
+    return make_finding("error", code, message, path, line, spec=list(FORM_SPECS))
+
+
+def lint_declarative_forms(html, path):
+    """Live <form toolname> tools stay separate from registerTool and from prose samples.
+
+    v1.7 keeps the v1.6 script-versus-prose split and adds this form split.
+    A form inside pre, code, a comment, or a script is a docs mention.
+    A form with none of the three attributes is an ordinary HTML form.
+    """
+    excluded = [match.span() for match in EXCLUDED_REGION_RE.finditer(html)]
+    findings = []
+    names = []
+    live_spans = []
+    for match in FORM_TAG_RE.finditer(html):
+        if index_in_spans(match.start(), excluded):
+            continue
+        attrs = match.group(1) or ""
+        values = {name: form_attr_value(attrs, name) for name in DECLARATIVE_FORM_ATTRS}
+        if all(value is None for value in values.values()):
+            continue
+        live_spans.append(match.span())
+        line = line_of(html, match.start())
+        toolname = values["toolname"]
+        description = values["tooldescription"]
+        if toolname is None:
+            names.append("")
+            findings.append(
+                form_finding(
+                    "webmcp.form_missing_toolname",
+                    "Declarative WebMCP form is missing toolname. A live form tool needs toolname and tooldescription. "
+                    "This is not an imperative document.modelContext.registerTool call.",
+                    path,
+                    line,
+                )
+            )
+        else:
+            names.append(toolname)
+            if not NAME_RE.fullmatch(toolname):
+                findings.append(
+                    form_finding(
+                        "webmcp.form_invalid_toolname",
+                        "Declarative form toolname must be 1 to 128 characters and use only ASCII letters, digits, underscore, hyphen, or dot.",
+                        path,
+                        line,
+                    )
+                )
+        if description is None:
+            findings.append(
+                form_finding(
+                    "webmcp.form_missing_tooldescription",
+                    "Declarative WebMCP form is missing tooldescription. Removing tooldescription unregisters the form tool. "
+                    "This check is separate from imperative tool.description.",
+                    path,
+                    line,
+                )
+            )
+        elif description.strip() == "":
+            findings.append(
+                form_finding(
+                    "webmcp.form_empty_tooldescription",
+                    "Declarative form tooldescription is empty. The report rejects an empty description.",
+                    path,
+                    line,
+                )
+            )
+        if toolautosubmit_state(values["toolautosubmit"]) == "invalid":
+            findings.append(
+                form_finding(
+                    "webmcp.form_toolautosubmit_not_boolean",
+                    "Declarative form toolautosubmit must be absent, bare, true, or false. "
+                    "Any other value is not a boolean autosubmit flag.",
+                    path,
+                    line,
+                )
+            )
+    mentions = 0
+    for mention in DECLARATIVE_MENTION_RE.finditer(html):
+        if index_in_spans(mention.start(), live_spans):
+            continue
+        mentions += 1
+    return findings, names, mentions
+
+
 def lint_document(text, path, is_html, agentic_mode, url=""):
     counts = empty_counts()
     findings = []
@@ -1179,6 +1324,11 @@ def lint_document(text, path, is_html, agentic_mode, url=""):
             part = lint_javascript(script["body"], path, script["line"], source_for_bindings=script["body"])
             add_counts(counts, part)
             findings.extend(part["findings"])
+        form_findings, form_names, form_mentions = lint_declarative_forms(text, path)
+        counts["declarativeFormCount"] = len(form_names)
+        counts["declarativeFormNames"] = form_names
+        counts["markupDeclarativeFormMentions"] = form_mentions
+        findings.extend(form_findings)
         agentic = looks_agentic(text, url)
     else:
         part = lint_javascript(text, path, 1)
@@ -1190,14 +1340,22 @@ def lint_document(text, path, is_html, agentic_mode, url=""):
     elif agentic_mode == "false":
         agentic = False
     counts["docsMentionOnly"] = prose_only_docs(text, url, counts)
-    if agentic and executable_surface_hits(counts) == 0 and not counts["docsMentionOnly"]:
+    if (
+        agentic
+        and executable_surface_hits(counts) == 0
+        and counts.get("declarativeFormCount", 0) == 0
+        and not counts["docsMentionOnly"]
+    ):
         findings.append(
             make_finding(
                 "warning",
                 "webmcp.missing_declaration",
-                "No document.modelContext.registerTool registration was found in executable script on this agentic or MCP page. "
+                "No document.modelContext.registerTool registration was found in executable script on this agentic or MCP page, "
+                "and no live declarative form tool was found. "
                 "A registerTool( mention in HTML documentation, a blog, or spec prose is not a registration. "
-                "Paste the 15 line starter. It includes inputSchema, annotations.readOnlyHint, annotations.consequentialHint, and { signal }. "
+                "A form toolname sample inside pre, code, or a script is not a declarative tool. "
+                "Paste the 15 line starter. It includes inputSchema, annotations.readOnlyHint, annotations.consequentialHint, "
+                "annotations.untrustedContentHint, and { signal }. "
                 f"Optional index: {CONFORMANCE_INDEX}",
                 path,
                 1,
@@ -1552,6 +1710,7 @@ def classify_surfaces(target):
     document = bool(target.get("executableDocumentHits"))
     legacy = bool(target.get("executableLegacyHits"))
     tool_manager = bool(target.get("executableToolManagerHits"))
+    form = bool(target.get("declarativeFormCount"))
     surfaces = []
     if document:
         surfaces.append("document.modelContext")
@@ -1559,12 +1718,16 @@ def classify_surfaces(target):
         surfaces.append("navigator.modelContext")
     if tool_manager:
         surfaces.append("window.toolManager")
+    if form:
+        surfaces.append("declarative.form")
     if document:
         primary = "document.modelContext"
     elif legacy:
         primary = "navigator.modelContext"
     elif tool_manager:
         primary = "window.toolManager"
+    elif form:
+        primary = "declarative.form"
     else:
         primary = "absent"
     return {
@@ -1573,6 +1736,7 @@ def classify_surfaces(target):
         "documentModelContext": document,
         "navigatorModelContext": legacy,
         "windowToolManager": tool_manager,
+        "declarativeForm": form,
         "legacyAlso": bool(document and legacy),
     }
 
@@ -1596,6 +1760,7 @@ def format_human(report):
     for target in report["targets"]:
         surfaces = ", ".join(target.get("surfaces") or []) or "absent"
         lines.append(f"surface: {target.get('surface', 'absent')} [{surfaces}]")
+        lines.append(f"declarative forms: {target.get('declarativeFormCount', 0)}")
     if report["targets"]:
         lines.append("")
     if not report["findings"]:
