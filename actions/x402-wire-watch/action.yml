@@ -75,4 +75,4 @@ runs:
         INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_BADGE: ${{ inputs.badge }}
-      run: python3 "$GITHUB_ACTION_PATH/x402_wire_watch.py" --from-env
+      run: python3 "$GITHUB_ACTION_PATH/x402_wire_watch.py" --from-env --json

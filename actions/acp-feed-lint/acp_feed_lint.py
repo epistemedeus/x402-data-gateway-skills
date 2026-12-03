@@ -14,6 +14,7 @@ import csv
 import io
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
@@ -92,11 +93,20 @@ def is_loopback(hostname):
     return saw
 
 
+def parse_url(url):
+    try:
+        parsed = urlsplit(url)
+        parsed.port
+        return parsed
+    except ValueError as exc:
+        raise UsageError("The URL has an invalid host or port.") from exc
+
+
 def guard_url(url, allow_http):
-    parsed = urlsplit(url)
+    parsed = parse_url(url)
     if parsed.scheme not in {"https", "http"} or not parsed.hostname:
         raise UsageError("The URL needs an http or https host.")
-    if parsed.username or parsed.password:
+    if parsed.username is not None:
         raise UsageError("The URL must not contain userinfo.")
     blocked = address_blocked(parsed.hostname)
     if blocked:
@@ -107,7 +117,7 @@ def guard_url(url, allow_http):
 
 
 def canonical(url):
-    parts = urlsplit(url)
+    parts = parse_url(url)
     host = (parts.hostname or "").lower()
     port = parts.port
     if (parts.scheme == "https" and port == 443) or (parts.scheme == "http" and port == 80):
@@ -132,9 +142,9 @@ def http_once(url, timeout, allow_http):
             raw = response.read(MAX_BODY + 1)
             return response.status, list(response.headers.items()), raw[:MAX_BODY], len(raw) > MAX_BODY, ""
     except urllib.error.HTTPError as exc:
-        raw = exc.read(MAX_BODY + 1) if exc.fp else b""
         pairs = list(exc.headers.items()) if exc.headers else []
-        return exc.code, pairs, raw[:MAX_BODY], len(raw) > MAX_BODY, ""
+        exc.close()
+        return exc.code, pairs, b"", False, ""
     except UsageError:
         raise
     except Exception as exc:
@@ -170,8 +180,11 @@ def fetch_url(url, timeout, allow_http):
                 break
         if not location:
             raise UsageError("Redirect had no Location header.")
-        nxt = urljoin(current, location)
-        if urlsplit(url).scheme == "https" and urlsplit(nxt).scheme != "https":
+        try:
+            nxt = urljoin(current, location)
+        except ValueError as exc:
+            raise UsageError("The redirect URL is invalid.") from exc
+        if parse_url(url).scheme == "https" and parse_url(nxt).scheme != "https":
             raise UsageError("Redirect left https.")
         guard_url(nxt, allow_http)
         current = nxt
@@ -195,8 +208,11 @@ def https_problem(value):
         return "missing"
     if any(char.isspace() for char in value):
         return "whitespace"
-    parsed = urlsplit(value.strip())
-    if parsed.username or parsed.password:
+    try:
+        parsed = parse_url(value)
+    except UsageError:
+        return "invalid"
+    if parsed.username is not None:
         return "userinfo"
     if parsed.scheme != "https" or not parsed.hostname:
         return "not_https"
@@ -319,7 +335,7 @@ def validate_row(report, row, number, line, delimited):
     if item_id is not None:
         prior = report["seenIds"].get(item_id)
         if prior is not None:
-            add(report, "error", "duplicate_item_id", f"item_id {item_id} repeats row {prior}.", number, line, "item_id")
+            add(report, "error", "duplicate_item_id", f"item_id repeats row {prior}.", number, line, "item_id")
         else:
             report["seenIds"][item_id] = number
 
@@ -510,6 +526,8 @@ def check_text(text, fmt, source, method):
             validate_row(report, row, number, line, fmt in {"csv", "tsv"})
     except json.JSONDecodeError as exc:
         add(report, "error", "feed_parse", f"The feed is not valid {fmt}: {exc.msg}.", None, getattr(exc, "lineno", None))
+    except (ValueError, RecursionError):
+        add(report, "error", "feed_parse", f"The feed contains an unsupported {fmt} value.")
     except csv.Error as exc:
         add(report, "error", "feed_parse", f"The feed is not valid {fmt}: {exc}.")
     except UsageError as exc:
@@ -622,6 +640,8 @@ def parse_args(argv):
         args.annotations = True
     if args.timeout is None:
         args.timeout = 20
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        raise UsageError("Timeout must be a positive, finite number of seconds.")
     if bool(args.file) == bool(args.url):
         raise UsageError(f"Pass exactly one of --file or --url. Contact: {CONTACT}")
     if args.format not in {"", "json", "jsonl", "csv", "tsv"}:
@@ -636,6 +656,9 @@ def main(argv=None):
     except UsageError as exc:
         sys.stderr.write(str(exc) + "\n")
         return 2
+    except ValueError:
+        sys.stderr.write("Timeout must be a number.\n")
+        return 2
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else 2
     content_type = ""
@@ -646,7 +669,8 @@ def main(argv=None):
             if not path.is_file():
                 sys.stderr.write(f"Feed file not found. Contact: {CONTACT}\n")
                 return 2
-            raw = path.read_bytes()
+            with path.open("rb") as handle:
+                raw = handle.read(MAX_BODY + 1)
             if len(raw) > MAX_BODY:
                 sys.stderr.write("The feed is larger than the read limit.\n")
                 return 2
@@ -662,7 +686,8 @@ def main(argv=None):
         sys.stderr.write(str(exc) + "\n")
         return 2
     fmt = args.format or detect_format(source, content_type, text)
-    report = check_text(text, fmt, source, method)
+    report_source = source if args.file else parse_url(source)._replace(query="", fragment="").geturl()
+    report = check_text(text, fmt, report_source, method)
     report["strict"] = bool(args.strict)
     github = args.from_env or os.environ.get("GITHUB_ACTIONS") == "true"
     emit(report, args.json, args.annotations or github, github, source if args.file else "")

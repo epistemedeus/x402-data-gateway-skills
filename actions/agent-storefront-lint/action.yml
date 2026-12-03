@@ -48,4 +48,4 @@ runs:
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_MAX_PROBES: ${{ inputs.max_probes }}
         INPUT_UNITS_URL: ${{ inputs.units_url }}
-      run: python3 "$GITHUB_ACTION_PATH/agent_storefront_lint.py" --from-env
+      run: python3 "$GITHUB_ACTION_PATH/agent_storefront_lint.py" --from-env --json

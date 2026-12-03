@@ -13,13 +13,14 @@ import argparse
 import hashlib
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
 import sys
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit, urlunsplit, urljoin
+from urllib.parse import parse_qsl, urlsplit, urlunsplit, urljoin
 
 CHECKER = "agent-storefront-lint"
 VERSION = "0.1.0"
@@ -45,8 +46,11 @@ FREE_HEADING_RE = re.compile(
     r"(?i)(\bfree\b|\bno auth\b|\bunpaid\b|\bno payment\b|\bno credentials\b|\$0\b)"
 )
 URL_RE = re.compile(r"https?://[^\s<>\]\)\"']+")
-POST_RE = re.compile(r"\bPOST\b", re.IGNORECASE)
-GET_RE = re.compile(r"\bGET\b", re.IGNORECASE)
+METHOD_RE = re.compile(r"\b(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|CONNECT|TRACE)\b", re.IGNORECASE)
+CREDENTIAL_QUERY_KEYS = {
+    "access_token", "api_key", "apikey", "auth", "authorization", "password",
+    "sig", "signature", "token", "x-amz-signature", "x-goog-signature",
+}
 HTML_RE = re.compile(r"(?is)^\s*(?:<!doctype html|<html)\b")
 
 PAIRS = (
@@ -109,12 +113,25 @@ def is_loopback(hostname):
     return saw
 
 
-def guard_url(url, allow_http):
-    parsed = urlsplit(url)
+def parse_url(url):
+    try:
+        parsed = urlsplit(url)
+        parsed.port
+    except ValueError as exc:
+        raise UsageError("The URL has an invalid host or port.") from exc
     if parsed.scheme not in {"https", "http"} or not parsed.hostname:
         raise UsageError("The URL needs an http or https host.")
-    if parsed.username or parsed.password:
-        raise UsageError("The URL must not contain userinfo.")
+    if parsed.username is not None or any(
+        key.lower() in CREDENTIAL_QUERY_KEYS for key, _ in parse_qsl(parsed.query, keep_blank_values=True)
+    ):
+        raise UsageError("The URL must not contain credentials.")
+    if parsed.fragment:
+        raise UsageError("The URL must not contain a fragment.")
+    return parsed
+
+
+def guard_url(url, allow_http):
+    parsed = parse_url(url)
     blocked = address_blocked(parsed.hostname)
     if blocked:
         raise UsageError(blocked)
@@ -248,10 +265,11 @@ def http_follow(url, timeout, max_bytes, allow_http, origin):
         if not location:
             result["error"] = "Redirect had no Location header."
             return result
-        nxt = urljoin(current, location)
-        parsed = urlsplit(nxt)
-        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
-            result["error"] = "Redirect target is not http or https."
+        try:
+            nxt = urljoin(current, location)
+            parsed = parse_url(nxt)
+        except (UsageError, ValueError):
+            result["error"] = "Redirect target is not a usable credential-free URL."
             return result
         if urlsplit(origin).scheme == "https" and parsed.scheme != "https":
             result["error"] = "Redirect left https."
@@ -387,20 +405,28 @@ def extract_free_gets(text, origin):
             continue
         if free_level is None:
             continue
-        if POST_RE.search(line) and not GET_RE.search(line):
-            continue
-        for raw in URL_RE.findall(line):
-            url = strip_url(raw)
+        end = 0
+        for match in URL_RE.finditer(line):
+            methods = METHOD_RE.findall(line[end:match.start()])
+            end = match.end()
+            if not methods or methods[-1].upper() != "GET":
+                continue
+            url = strip_url(match.group())
             if url in seen:
                 continue
             seen.add(url)
+            try:
+                parse_url(url)
+            except UsageError:
+                found.append({"url": None, "action": "rejected"})
+                continue
             if has_placeholder(url):
                 found.append({"url": url, "action": "template"})
                 continue
             try:
                 guard_url(url, allow_http=True)
             except UsageError:
-                found.append({"url": url, "action": "rejected"})
+                found.append({"url": None, "action": "rejected"})
                 continue
             if not same_host(origin, url):
                 found.append({"url": url, "action": "off_host"})
@@ -414,7 +440,7 @@ def routes_from_body(body, origin, allow_http):
         return []
     try:
         payload = json.loads(body.decode("utf-8"))
-    except (UnicodeError, json.JSONDecodeError):
+    except (UnicodeError, ValueError, RecursionError):
         return []
     if not isinstance(payload, dict):
         return []
@@ -428,6 +454,8 @@ def routes_from_body(body, origin, allow_http):
             continue
         for item in block:
             if not isinstance(item, dict):
+                continue
+            if "method" in item and item["method"] != "GET":
                 continue
             for field in ("free", "url"):
                 value = item.get(field)
@@ -748,7 +776,7 @@ def check_agent_card(report, origin, timeout, allow_http):
         return
     try:
         payload = json.loads(result["body"].decode("utf-8"))
-    except (UnicodeError, json.JSONDecodeError):
+    except (UnicodeError, ValueError, RecursionError):
         add_finding(report, "error", "agent_card_not_json", f"GET {path} returned HTTP 200 and the body is not JSON.", [SPEC_A2A], url)
         return
     if not isinstance(payload, dict):
@@ -783,13 +811,14 @@ def check_x402_well_known(report, origin, timeout, allow_http):
         return
     try:
         payload = json.loads(result["body"].decode("utf-8"))
-    except (UnicodeError, json.JSONDecodeError):
+    except (UnicodeError, ValueError, RecursionError):
         add_finding(report, "error", "x402_well_known_not_json", f"GET {path} returned HTTP 200 and the body is not JSON.", [SPEC_X402_WK], url)
         return
     if not isinstance(payload, dict):
         add_finding(report, "error", "x402_well_known_not_object", f"GET {path} returned JSON that is not an object.", [SPEC_X402_WK], url)
         return
-    draft = isinstance(payload.get("x402Version"), int) and payload.get("kind") in {"facilitator", "resource-server", "both"}
+    kind = payload.get("kind")
+    draft = type(payload.get("x402Version")) is int and kind in ("facilitator", "resource-server", "both")
     legacy = isinstance(payload.get("version"), int) and isinstance(payload.get("resources"), list)
     if not draft and not legacy:
         add_finding(
@@ -859,7 +888,7 @@ def check_origin(url, timeout, units, units_meta, allow_http, max_probes):
         result = http_follow(target, timeout, MAX_BODY, allow_http, origin)
         report["probes"].append(probe_view(target, result))
         classify_probe(report, result, target)
-        if not result.get("error") and result.get("status") == 200:
+        if not result.get("error") and result.get("status") == 200 and not result["truncated"]:
             extras.extend(routes_from_body(result.get("body") or b"", origin, allow_http))
     pending = [target for target in extras if target not in probed]
     for target in pending:
@@ -889,7 +918,7 @@ def check_origin(url, timeout, units, units_meta, allow_http, max_probes):
 
 def load_units(path=None, url=None, timeout=20, max_bytes=2_000_000):
     if path:
-        with open(path, "r", encoding="utf-8") as handle:
+        with open(path, "rb") as handle:
             payload = handle.read(max_bytes + 1)
         if len(payload) > max_bytes:
             raise UsageError("units file is larger than the read limit")
@@ -901,6 +930,8 @@ def load_units(path=None, url=None, timeout=20, max_bytes=2_000_000):
             raise UsageError(result["error"])
         if result["status"] != 200:
             raise UsageError(f"units fetch returned HTTP {result['status']}")
+        if result["truncated"]:
+            raise UsageError("units document is larger than the read limit")
         data = json.loads(result["body"].decode("utf-8"))
     else:
         return {}
@@ -1014,6 +1045,8 @@ def parse_args(argv):
         args.annotations = True
     if args.timeout is None:
         args.timeout = 20
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        raise UsageError("Timeout must be a positive, finite number of seconds.")
     if args.max_probes is None:
         args.max_probes = 40
     if args.max_probes < 0 or args.max_probes > 40:
@@ -1030,6 +1063,9 @@ def main(argv=None):
     except UsageError as exc:
         sys.stderr.write(str(exc) + "\n")
         return 2
+    except ValueError:
+        sys.stderr.write("Timeout and probe count must be numbers.\n")
+        return 2
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else 2
     if not args.url:
@@ -1045,7 +1081,7 @@ def main(argv=None):
         elif not args.no_units:
             units = load_units(url=args.units_url, timeout=min(args.timeout, 20))
             units_meta = {"loaded": True, "records": len(units)}
-    except (UsageError, OSError, json.JSONDecodeError) as exc:
+    except (UsageError, OSError, ValueError, RecursionError) as exc:
         if args.units_file:
             sys.stderr.write(f"units file: {exc}\n")
             return 2

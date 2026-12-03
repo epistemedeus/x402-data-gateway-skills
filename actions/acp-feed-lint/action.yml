@@ -49,4 +49,4 @@ runs:
         INPUT_FORMAT: ${{ inputs.format }}
         INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
         INPUT_STRICT: ${{ inputs.strict }}
-      run: python3 "$GITHUB_ACTION_PATH/acp_feed_lint.py" --from-env
+      run: python3 "$GITHUB_ACTION_PATH/acp_feed_lint.py" --from-env --json

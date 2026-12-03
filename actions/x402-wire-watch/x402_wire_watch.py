@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import os
 import ssl
 import sys
@@ -43,6 +44,10 @@ ESCALATION = (
     {"role": "business_verification", "url": "https://ein.llc/skill.md"},
 )
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
+CREDENTIAL_QUERY_KEYS = {
+    "access_token", "api_key", "apikey", "auth", "authorization", "password",
+    "sig", "signature", "token", "x-amz-signature", "x-goog-signature",
+}
 
 
 class UsageError(Exception):
@@ -147,13 +152,19 @@ def split_list(value):
 def validate_url(value, allow_loopback):
     try:
         parsed = urllib.parse.urlsplit(value)
+        parsed.port
     except ValueError as exc:
-        raise UsageError(f"Not a URL: {value}") from exc
-    if parsed.username or parsed.password:
+        raise UsageError("URL has an invalid host or port.") from exc
+    if parsed.username is not None or any(
+        key.lower() in CREDENTIAL_QUERY_KEYS
+        for key, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    ):
         raise UsageError("Refusing a URL that contains credentials.")
+    if parsed.fragment:
+        raise UsageError("Refusing a URL that contains a fragment.")
     host = (parsed.hostname or "").lower()
     if not host:
-        raise UsageError(f"URL has no host: {value}")
+        raise UsageError("URL has no host.")
     loopback = host in LOOPBACK_HOSTS
     if parsed.scheme == "https":
         return parsed
@@ -191,29 +202,30 @@ def measure_payment(pairs):
             "lineBytes": 0,
             "value": None,
         }
-    name, value = max(found, key=lambda item: len(item[1].encode("utf-8")))
-    field = f"{PAYMENT_NAME}: {value}"
-    line = f"{field}\r\n"
+    # http.client decodes the response header octets with ISO-8859-1.
+    name, value = max(found, key=lambda item: len(item[1]))
+    value_bytes = len(value)
+    field_bytes = len(PAYMENT_NAME) + 2 + value_bytes
     return {
         "present": True,
         "observedName": name,
-        "valueBytes": len(value.encode("utf-8")),
-        "fieldBytes": len(field.encode("utf-8")),
-        "lineBytes": len(line.encode("utf-8")),
+        "valueBytes": value_bytes,
+        "fieldBytes": field_bytes,
+        "lineBytes": field_bytes + 2,
         "value": value,
     }
 
 
 def header_block_bytes(status_line, pairs):
-    total = len(status_line.encode("utf-8"))
+    total = len(status_line)
     lines = []
     for name, value in pairs:
-        raw = f"{name}: {value}\r\n"
-        total += len(raw.encode("utf-8"))
+        line_bytes = len(name) + len(value) + 4
+        total += line_bytes
         lines.append({
             "name": name,
-            "lineBytes": len(raw.encode("utf-8")),
-            "valueBytes": len(value.encode("utf-8")),
+            "lineBytes": line_bytes,
+            "valueBytes": len(value),
         })
     total += len(b"\r\n")
     return total, lines
@@ -230,7 +242,7 @@ def decode_payment_required(value):
     else:
         padded = text.replace("-", "+").replace("_", "/")
         padded += "=" * ((4 - len(padded) % 4) % 4)
-        decoded = base64.b64decode(padded)
+        decoded = base64.b64decode(padded, validate=True)
         parsed = json.loads(decoded.decode("utf-8").lstrip("\ufeff").strip())
     if not isinstance(parsed, dict):
         raise ValueError("PAYMENT-REQUIRED did not decode to an object.")
@@ -248,7 +260,7 @@ def tags_from_body(body):
         return None, False
     try:
         parsed = json.loads(body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
+    except (ValueError, RecursionError):
         return None, False
     if isinstance(parsed, dict):
         resource = parsed.get("resource")
@@ -378,7 +390,7 @@ def probe_target(target, timeout, origin, allow_loopback):
         try:
             tags = decode_payment_required(payment["value"])
             tags_checked = tags is not None
-        except (ValueError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        except (ValueError, RecursionError) as exc:
             decode_error = type(exc).__name__
     elif observed["status"] == 402:
         tags, tags_checked = tags_from_body(observed.get("body") or b"")
@@ -460,8 +472,8 @@ def evaluate(snapshot, baseline_status, previous_drift, records):
                 (
                     f"PAYMENT-REQUIRED line is {line_bytes} bytes "
                     f"(field {payment.get('fieldBytes')} bytes, value {payment.get('valueBytes')} bytes). "
-                    f"The line is over {LINE_LIMIT} bytes. aiohttp fails a response header line over "
-                    f"{LINE_LIMIT} bytes ({ISSUE_3803_URL}). This monitor did not run aiohttp."
+                    f"The reconstructed line exceeds this monitor's {LINE_LIMIT}-byte budget. "
+                    f"Client parser limits vary ({ISSUE_3803_URL})."
                 ),
                 lineBytes=line_bytes,
                 fieldBytes=payment.get("fieldBytes"),
@@ -475,7 +487,7 @@ def evaluate(snapshot, baseline_status, previous_drift, records):
                 url,
                 (
                     f"PAYMENT-REQUIRED line is {line_bytes} bytes, above {LINE_WARN} and at or under "
-                    f"{LINE_LIMIT}. This warning is not the aiohttp line failure."
+                    f"{LINE_LIMIT}."
                 ),
                 lineBytes=line_bytes,
                 fieldBytes=payment.get("fieldBytes"),
@@ -495,9 +507,8 @@ def evaluate(snapshot, baseline_status, previous_drift, records):
                 "header_line_over_limit",
                 url,
                 (
-                    f"Response header {name} line is {line_bytes} bytes, over {LINE_LIMIT}. "
-                    f"aiohttp fails a response header line over {LINE_LIMIT} bytes ({ISSUE_3803_URL}). "
-                    "This monitor did not run aiohttp."
+                    f"Response header {name} line is {line_bytes} bytes, over this monitor's "
+                    f"{LINE_LIMIT}-byte budget. Client parser limits vary ({ISSUE_3803_URL})."
                 ),
                 header=name,
                 lineBytes=line_bytes,
@@ -546,7 +557,7 @@ def evaluate(snapshot, baseline_status, previous_drift, records):
     if payment_surface(snapshot):
         missing, wildcard = missing_expose(snapshot.get("expose"))
         if missing:
-            shown = "(absent)" if snapshot.get("expose") in (None, "") else str(snapshot.get("expose"))
+            shown = "(absent)" if not snapshot.get("expose") else "(present)"
             wildcard_note = " A value of * does not name the payment headers." if wildcard else ""
             findings.append(finding(
                 "error",
@@ -716,6 +727,11 @@ def public_snapshot(snapshot):
     payment = dict(snapshot.get("payment") or empty_payment())
     payment.pop("value", None)
     tags = snapshot.get("tags")
+    expose = snapshot.get("expose")
+    missing, wildcard = missing_expose(expose)
+    exposed = [name for name in EXPOSE_NAMES if name not in missing]
+    if wildcard:
+        exposed.append("*")
     return {
         "url": snapshot["url"],
         "finalUrl": snapshot.get("finalUrl") or snapshot["url"],
@@ -723,7 +739,7 @@ def public_snapshot(snapshot):
         "status": snapshot.get("status"),
         "headerBlockBytes": snapshot.get("headerBlockBytes") or 0,
         "paymentRequired": payment,
-        "exposeHeaders": snapshot.get("expose"),
+        "exposeHeaders": ", ".join(exposed) if expose is not None else None,
         "tagCount": len(tags) if isinstance(tags, list) else None,
         "tagsChecked": bool(snapshot.get("tagsChecked")),
         "error": snapshot.get("error"),
@@ -911,10 +927,13 @@ def write_github_output(report):
 
 def load_json_file(path, label):
     try:
-        with open(path, encoding="utf-8") as handle:
-            return json.load(handle)
-    except (OSError, json.JSONDecodeError) as exc:
-        raise UsageError(f"Could not read {label} {path}: {type(exc).__name__}.") from exc
+        with open(path, "rb") as handle:
+            raw = handle.read(MAX_UNITS_BYTES + 1)
+        if len(raw) > MAX_UNITS_BYTES:
+            raise UsageError(f"The {label} is larger than the read limit.")
+        return json.loads(raw)
+    except (OSError, ValueError, RecursionError) as exc:
+        raise UsageError(f"Could not read {label}: {type(exc).__name__}.") from exc
 
 
 def records_from_units(document):
@@ -1126,6 +1145,8 @@ def args_from_env(argv):
         mapped.append("--strict")
     if os.environ.get("INPUT_ALLOW_LOOPBACK", "").strip().lower() == "true":
         mapped.append("--allow-loopback")
+    if "--json" in argv:
+        mapped.append("--json")
     mapped.append("--github")
     return mapped
 
@@ -1134,18 +1155,26 @@ def run(argv):
     parser = build_parser()
     try:
         args = parser.parse_args(args_from_env(argv))
-        if args.timeout_seconds <= 0 or args.timeout_seconds > 120:
+        if not math.isfinite(args.timeout_seconds) or not 0 < args.timeout_seconds <= 120:
             raise UsageError("Timeout must be greater than 0 and at most 120 seconds.")
         origin = args.origin.strip() or DEFAULT_ORIGIN
-        origin_parts = urllib.parse.urlsplit(origin)
-        if origin_parts.username or origin_parts.password or origin_parts.scheme not in {"http", "https"}:
-            raise UsageError("Origin must be an http or https URL without credentials.")
+        try:
+            origin_parts = urllib.parse.urlsplit(origin)
+            origin_parts.port
+        except ValueError as exc:
+            raise UsageError("Origin has an invalid host or port.") from exc
+        if (origin_parts.scheme not in {"http", "https"} or not origin_parts.hostname
+                or origin_parts.username is not None or origin_parts.path
+                or origin_parts.query or origin_parts.fragment or origin != origin_parts.geturl()):
+            raise UsageError("Origin must be an http or https origin without credentials, path, query, or fragment.")
         document = load_json_file(args.targets, "target file") if args.targets else None
         targets = parse_targets(split_list(args.urls), document)
         for target in targets:
             validate_url(target["url"], args.allow_loopback)
         baseline = baseline_map(load_json_file(args.baseline, "baseline file") if args.baseline else None)
         previous = load_json_file(args.previous, "previous report") if args.previous else None
+        if args.previous and (not isinstance(previous, dict) or not isinstance(previous.get("findings"), list)):
+            raise UsageError("Previous report must contain a findings array.")
         records, units_meta = load_units(args.units_file, args.units_url, args.timeout_seconds, args.allow_loopback)
         snapshots = [
             probe_target(target, args.timeout_seconds, origin or DEFAULT_ORIGIN, args.allow_loopback)

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import importlib.util
 import io
 import json
@@ -224,6 +225,8 @@ class EvaluateTests(unittest.TestCase):
             "present": True, "valueBytes": 8171, "fieldBytes": 8189, "lineBytes": 8191,
         }, headerBlockBytes=8191), None, False, [HEADER_UNIT, UNRELATED_UNIT])
         error = by_code(findings, "payment_required_line_over_limit")
+        self.assertIn("8190-byte budget", error["message"])
+        self.assertNotIn("aiohttp fails", error["message"])
         self.assertEqual(error["unit"]["id"], "ku_fixture_header")
         self.assertIn("8,190", error["unit"]["fix"])
         self.assertEqual([item["url"] for item in error["escalation"]], [SELLER, BUSINESS])
@@ -383,6 +386,59 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("x-payment", sent)
         self.assertNotIn("authorization", sent)
         self.assertEqual(sent.get("origin"), "https://example.com")
+
+    def test_malformed_challenge_reports_finding_then_recovers(self):
+        data = ["[" * 1400 + "]" * 1400]
+
+        def route():
+            return 402, [expose(), ("PAYMENT-REQUIRED", data[0])], b"{}"
+
+        encoded = base64.b64encode(challenge(["one"]).encode()).decode()
+        data[0] = base64.b64encode(data[0].encode()).decode()
+        with Server(route) as server:
+            nested = self.cli(server, [])
+            self.assertEqual(nested["code"], 1)
+            self.assertIn("payment_required_undecodable", codes(nested["report"]["findings"]))
+            data[0] = encoded[:4] + "!" + encoded[4:]
+            malformed = self.cli(server, [])
+            self.assertEqual(malformed["code"], 1)
+            self.assertIn("payment_required_undecodable", codes(malformed["report"]["findings"]))
+            data[0] = encoded
+            recovered = self.cli(server, [])
+            self.assertEqual(recovered["code"], 0, recovered["stdout"])
+
+    def test_previous_report_rejects_malformed_input_without_traceback(self):
+        with Server(lambda: (200, [], b"{}")) as server:
+            previous = self.directory / "previous.json"
+            previous.write_text('{"findings": 1}', encoding="utf-8")
+            units = write_units(self.directory, [])
+            args = [
+                "--urls", server.url, "--allow-loopback", "--units-file", str(units),
+                "--previous", str(previous), "--json",
+            ]
+            code, stdout, stderr = run_cli(args)
+            self.assertEqual(code, 2)
+            self.assertEqual(stdout, "")
+            self.assertIn("findings", stderr)
+            self.assertEqual(server.calls, [])
+            previous.write_text('{"findings": []}', encoding="utf-8")
+            code, stdout, _stderr = run_cli(args)
+            self.assertEqual(code, 0, stdout)
+
+    def test_header_octets_and_expose_redaction(self):
+        def route():
+            return 402, [
+                ("Access-Control-Expose-Headers", "PAYMENT-REQUIRED, fixture-private-value"),
+                ("PAYMENT-REQUIRED", '{"resource":{"note":"\u00e9"}}'),
+            ], b"{}"
+
+        with Server(route) as server:
+            result = self.cli(server, [])
+        self.assertEqual(result["code"], 1)
+        target = result["report"]["targets"][0]
+        self.assertEqual(target["paymentRequired"]["valueBytes"], len('{"resource":{"note":"\u00e9"}}'))
+        self.assertEqual(target["exposeHeaders"], "PAYMENT-REQUIRED")
+        self.assertNotIn("fixture-private-value", result["stdout"] + result["stderr"] + result["summary"])
 
     def test_cli_overflow_above_8190_and_cta_gate(self):
         def route():
@@ -626,6 +682,13 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("actions/x402-wire-watch", workflow)
         self.assertIn("schedule:", workflow)
         self.assertIn("pull_request:", workflow)
+        for path in (ACTION / "examples" / "workflow.yml",
+                     TEMPLATES / ".github" / "workflows" / "x402-wire-watch.yml"):
+            source = path.read_text(encoding="utf-8")
+            uses = next(line for line in source.splitlines() if "uses:" in line)
+            self.assertRegex(uses, r"@(?:[0-9a-f]{40}|REPLACE_WITH_REVIEWED_COMMIT_SHA)$")
+            self.assertIn("  contents: read", source)
+            self.assertNotIn("baseline: baselines/", source)
         self.assertIn("MIT License", (TEMPLATES / "LICENSE").read_text(encoding="utf-8"))
         for text in (auth, billing, readme, workflow):
             self.assertNotRegex(text, r"\$\d")
