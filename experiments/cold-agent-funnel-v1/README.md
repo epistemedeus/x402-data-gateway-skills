@@ -16,10 +16,12 @@ The client sends no request body, no `PAYMENT-SIGNATURE`, and no `Authorization`
 From the repository root:
 
 ```bash
-python3 experiments/cold-agent-funnel-v1/run_funnel_bench.py \
+python3 experiments/cold-agent-funnel-v1/run_funnel_bench.py --live \
   --json-out experiments/cold-agent-funnel-v1/baseline-20261202.json \
   --md-out experiments/cold-agent-funnel-v1/BASELINE-20261202.md
 ```
+
+Use `--mock-origin http://127.0.0.1:PORT` for a loopback replay. The public run is synthetic QA and does not measure customer demand.
 
 The file name keeps the label `20261202`. The report records the UTC time the fetches actually ran.
 
