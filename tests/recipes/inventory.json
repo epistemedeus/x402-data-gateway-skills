@@ -233,6 +233,12 @@
       "note": "Public unpaid CORS and tag check. Node tests, not a merchant recipe."
     },
     {
+      "skill": "x402-bazaar-check",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid x402 Bazaar metadata check. Python unittest, not a merchant recipe."
+    },
+    {
       "skill": "x402-cors-and-tags-check",
       "status": "candidate",
       "cell": "reserve",
