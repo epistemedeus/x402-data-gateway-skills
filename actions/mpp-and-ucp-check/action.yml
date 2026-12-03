@@ -1,0 +1,50 @@
+name: MPP and UCP check
+description: Classify an unpaid endpoint as x402, MPP, dual, unpayable 402, or not 402, and lint a UCP discovery profile.
+author: neomorphic
+branding:
+  icon: globe
+  color: green
+inputs:
+  url:
+    description: HTTPS resource URLs to classify. Separate with commas or newlines.
+    required: false
+    default: ""
+  ucp_origin:
+    description: HTTPS origins. The action fetches only /.well-known/ucp for each origin.
+    required: false
+    default: ""
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+outputs:
+  ok:
+    description: true when the report has no error findings. Strict mode also requires no warnings.
+    value: ${{ steps.check.outputs.ok }}
+  protocol:
+    description: Comma-separated classes. Payment classes are x402, mpp, dual, unpayable_402, and not_402. A UCP target adds ucp.
+    value: ${{ steps.check.outputs.protocol }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.check.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.check.outputs.warning_count }}
+  json:
+    description: JSON report.
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_UCP_ORIGIN: ${{ inputs.ucp_origin }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: python3 "$GITHUB_ACTION_PATH/mpp_ucp_check.py" --from-env

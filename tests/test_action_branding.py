@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marketplace branding lock for the eight public composite actions."""
+"""Marketplace branding lock for the ten public composite actions."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ EXPECTED = {
     "agent-storefront-lint",
     "mcp-registry-lint",
     "mcp-wire-check",
+    "mpp-and-ucp-check",
+    "webmcp-lint",
     "x402-bazaar-check",
     "x402-cors-and-tags-check",
     "x402-wire-watch",

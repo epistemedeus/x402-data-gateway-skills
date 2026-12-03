@@ -1,0 +1,63 @@
+{
+  "capturedAt": "2026-12-03",
+  "method": "unpaid HTTP/1.1 GET, X-Pilot-QA: 1, redirects not followed",
+  "profiles": [
+    {
+      "name": "ikea",
+      "url": "https://www.ikea.com/.well-known/ucp",
+      "status": 200,
+      "bytes": 2719,
+      "sha256": "43db4204eeebc328808e27fb7fbcd68c2e4960d071fe043a54d46014e8411777",
+      "file": "ikea.json",
+      "profileJson": true
+    },
+    {
+      "name": "chewy",
+      "url": "https://www.chewy.com/.well-known/ucp",
+      "status": 200,
+      "bytes": 3290,
+      "sha256": "febf9e21fa1abff81cf5f7a6c56105e2db219309d09ab9ca6c109276f9fedf4b",
+      "file": "chewy.json",
+      "profileJson": true
+    },
+    {
+      "name": "glossier",
+      "url": "https://www.glossier.com/.well-known/ucp",
+      "status": 200,
+      "bytes": 6494,
+      "sha256": "d8152e4d3aee8b048068fe2110d677537d536e624d6cc90854e49f481b2e6224",
+      "file": "glossier.json",
+      "profileJson": true
+    },
+    {
+      "name": "allbirds",
+      "url": "https://www.allbirds.com/.well-known/ucp",
+      "status": 200,
+      "bytes": 6485,
+      "sha256": "5ea803e025185c55778a20e1f018d8221ff20cef581aab8be9bcc85c7f3604ac",
+      "file": "allbirds.json",
+      "profileJson": true
+    },
+    {
+      "name": "sezane",
+      "url": "https://www.sezane.com/.well-known/ucp",
+      "status": 200,
+      "bytes": 691,
+      "sha256": "840351c7793591502012a177b21e622f5fa855a2c3cd116b2a4f338b909317b9",
+      "file": "sezane.json",
+      "profileJson": true
+    },
+    {
+      "name": "arhaus",
+      "url": "https://www.arhaus.com/.well-known/ucp",
+      "status": 430,
+      "bytes": 5248,
+      "sha256": "7dcdc6960b20ec6595f1e078ef4e2b460a09b764c37ad01fae77aa3b9f0053dd",
+      "contentType": "text/html",
+      "file": null,
+      "profileJson": false,
+      "bodyStored": false,
+      "reason": "The live body is an HTML platform block, not a UCP profile. The HTML is not stored. The size and SHA-256 are from the 2026-12-03 capture. A later HTML response can differ."
+    }
+  ]
+}
