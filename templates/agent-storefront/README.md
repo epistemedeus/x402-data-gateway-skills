@@ -10,8 +10,8 @@ This starter does not set a price, a payee, or a payment URL. Contact for the wa
 
 ## CI step
 
-Set the repository variable `WIRE_WATCH_URL` to the HTTPS route you want watched. Set `WIRE_WATCH_REF` to a commit of `epistemedeus/x402-data-gateway-skills` you have reviewed. The workflow then runs on a schedule and on pull requests.
+Before copying the workflow, replace `REPLACE_WITH_REVIEWED_COMMIT_SHA` in its `uses` line with the full SHA of a reviewed `epistemedeus/x402-data-gateway-skills` commit that contains the action. Set the repository variable `WIRE_WATCH_URL` to the HTTPS route to watch. The workflow runs on a schedule and on pull requests.
 
-The watch fails a header line over 8,190 bytes, warns above 6,500 bytes, fails a missing CORS expose list on a challenge, fails `resource.tags` over 5, and compares status with the optional baseline file you commit beside your API.
+The watch fails a header line over 8,190 bytes, warns above 6,500 bytes, fails a missing CORS expose list on a challenge, and fails `resource.tags` over 5. To compare status against a checked-in baseline, add a pinned checkout step before the watch step and set its `baseline` input.
 
 License: `LICENSE` in this directory.

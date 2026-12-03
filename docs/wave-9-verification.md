@@ -89,6 +89,7 @@ Matched catalog records, copied from that file, not invented:
 - `ku_e31c883cc12e7fd084197e86774fed0e` (`cors-payment-headers-not-exposed`)
 
 The header-block finding did not receive a second unit id.
+The snapshot below predates the finding wording update. The 8,190-byte reconstructed line limit is this watch's budget. aiohttp 3.14.5's compiled parser counts the field name and value bytes.
 
 Exact stdout:
 

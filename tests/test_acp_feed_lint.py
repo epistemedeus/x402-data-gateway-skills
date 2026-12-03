@@ -15,6 +15,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTION = ROOT / "actions" / "acp-feed-lint"
@@ -219,6 +220,32 @@ class FeedLintTest(unittest.TestCase):
         code, _stdout, stderr = run_cli([])
         self.assertEqual(code, 2)
         self.assertIn("contact@neomorphic.io", stderr)
+
+    def test_malformed_row_url_is_a_finding_and_ids_stay_private(self):
+        item = sample(url="https://[invalid", item_id="fixture-private-id")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "feed.json"
+            path.write_text(json.dumps([item, item]), encoding="utf-8")
+            args = ["--file", str(path), "--json"]
+            code, stdout, stderr = run_cli(args)
+            self.assertEqual(code, 1)
+            self.assertIn("url_not_https", stdout)
+            self.assertIn("duplicate_item_id", stdout)
+            self.assertNotIn("fixture-private-id", stdout + stderr)
+            path.write_text(json.dumps(sample()), encoding="utf-8")
+            code, stdout, _stderr = run_cli(args)
+            self.assertEqual(code, 0, stdout)
+
+    def test_cli_local_feed_reads_only_the_configured_limit(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "feed.json"
+            path.write_bytes(b" " * 64)
+            with patch.object(Path, "read_bytes", side_effect=AssertionError("unbounded read")), \
+                    patch.object(LINT, "MAX_BODY", 32):
+                code, stdout, stderr = run_cli(["--file", str(path), "--json"])
+            self.assertEqual(code, 2)
+            self.assertEqual(stdout, "")
+            self.assertIn("read limit", stderr)
 
     def test_public_files_avoid_forbidden_marks(self):
         files = [

@@ -7,7 +7,7 @@ Zero-dependency MIT GitHub Action and Python 3 CLI. It sends an unpaid GET and r
 3. `resource.tags` has more than 5 entries.
 4. Against an optional baseline snapshot, the status moves between 402 and 200, becomes 5xx, or otherwise leaves the saved status. A later run that matches the baseline is marked recovered.
 
-The line measurement is `PAYMENT-REQUIRED: <value>` plus CRLF. aiohttp fails a response header line over 8,190 bytes. This program does not run aiohttp. Source: https://github.com/x402-foundation/x402/issues/3803
+The line measurement reconstructs `PAYMENT-REQUIRED: <value>` plus CRLF from the parsed headers. The 8,190-byte limit is this monitor's budget. Client limits can count a different set of bytes, such as field name and value without the delimiter. Background: https://github.com/x402-foundation/x402/issues/3803
 
 nginx documents `large_client_header_buffers 4 8k` for a client request header, with a default buffer of 8K bytes. That directive is not the response-header failure above. Source: https://nginx.org/en/docs/http/ngx_http_core_module.html#large_client_header_buffers
 
@@ -49,12 +49,12 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     steps:
-      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@<ref>
+      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@REPLACE_WITH_REVIEWED_COMMIT_SHA
         with:
           urls: https://example.com/replace-with-your-route
 ```
 
-Replace `<ref>` with a commit you have reviewed. `examples/workflow.yml` is an example for `schedule` or `pull_request`. It is not installed under `.github/workflows` of this repository.
+Replace `REPLACE_WITH_REVIEWED_COMMIT_SHA` with the full SHA of a reviewed commit containing the action. The `examples/workflow.yml` template can run on `schedule` or `pull_request` after this edit.
 
 This commit does not publish the action to GitHub Marketplace. Publish steps: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace
 

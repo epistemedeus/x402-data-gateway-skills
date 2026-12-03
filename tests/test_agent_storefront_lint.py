@@ -369,6 +369,49 @@ class StorefrontLintTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("does not send", stderr)
 
+    def test_malformed_x402_kind_is_a_finding_and_valid_shape_recovers(self):
+        document = {"x402Version": 2, "kind": {"unexpected": True}}
+
+        def routes(path, handler):
+            if path == "/.well-known/x402":
+                return text(json.dumps(document), "application/json")
+            return base_routes({})(path, handler)
+
+        httpd = serve(routes)
+        self.addCleanup(stop, httpd)
+        args = ["--url", httpd.base, "--json", "--no-units", "--strict"]
+        code, stdout, stderr = run_cli(args)
+        self.assertEqual(code, 1)
+        self.assertIn("x402_well_known_shape", stdout)
+        self.assertNotIn("Traceback", stderr)
+        document["kind"] = "resource-server"
+        code, stdout, _stderr = run_cli(args)
+        self.assertEqual(code, 0, stdout)
+
+    def test_discovery_skips_non_get_and_credential_urls(self):
+        def routes(path, handler):
+            base = httpd.base
+            auth = (
+                "# Auth\n\n## Free discovery\n"
+                f"- POST {base}/submit; GET {base}/safe?q=example\n"
+                f"- GET {base}/private?access_token=fixture-credential\n"
+                f"- GET http://user:fixture-credential@{base.split('://')[1]}/private\n"
+            )
+            body = json.dumps({"examples": [{"method": "POST", "url": "/submit"}]})
+            return base_routes({
+                "/auth.md": text(auth), "/AUTH.md": text(auth),
+                "/safe": text(body, "application/json"),
+            })(path, handler)
+
+        httpd = serve(routes)
+        self.addCleanup(stop, httpd)
+        code, stdout, stderr = run_cli(["--url", httpd.base, "--json", "--no-units"])
+        self.assertEqual(code, 0, stdout)
+        self.assertEqual([call["path"] for call in httpd.calls][-1], "/safe")
+        self.assertNotIn("/submit", [call["path"] for call in httpd.calls])
+        self.assertNotIn("/private", [call["path"] for call in httpd.calls])
+        self.assertNotIn("fixture-credential", stdout + stderr)
+
     def test_matching_unit_is_copied_and_unmatched_catalog_invents_nothing(self):
         httpd = serve(base_routes({"/AUTH.md": missing()}))
         self.addCleanup(stop, httpd)

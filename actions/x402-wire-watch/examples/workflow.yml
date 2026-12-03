@@ -12,7 +12,6 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     steps:
-      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@<ref>
+      - uses: epistemedeus/x402-data-gateway-skills/actions/x402-wire-watch@REPLACE_WITH_REVIEWED_COMMIT_SHA
         with:
           urls: https://example.com/replace-with-your-route
-          baseline: baselines/x402-wire-watch.json
