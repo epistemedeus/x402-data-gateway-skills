@@ -1,0 +1,150 @@
+{
+  "schema": "x-research-cohort-v2/cards/1",
+  "generated_at": "2026-12-03T05:36:00Z",
+  "contact": "contact@neomorphic.io",
+  "base_commit": "0c310e8d859ba4e35f5c376c1c8a602bedd95b0e",
+  "lane_frame": "Philosophy Section 10a. Lane A is Validated Core. Lane B is Open Possibilities.",
+  "lane_counts": {
+    "A": 8,
+    "B": 4
+  },
+  "evidence_tier_counts": {
+    "1": 10,
+    "2": 1,
+    "3": 1
+  },
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 2,
+      "title": "CDP lists a resource after settlement, and the live rows carry bazaar info plus schema",
+      "claim": "Tier 2. The foundation bazaar spec (HTTP 200, 25617 bytes, SHA-256 fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373) puts discovery data in extensions.bazaar.info and the JSON Schema for that object in extensions.bazaar.schema. Tier 2. The CDP seller page (HTTP 200, 16949 bytes, SHA-256 933f03c281545f6501c35152089edad1da63286929f2707ac56f4cad4e50752b) says there is no registration form, indexing follows a settled CDP Facilitator call that includes paymentPayload.extensions.bazaar and paymentPayload.resource, descriptions over 500 characters are rejected on verify and settle, and a resource with no settlement for 30 days is removed. The validate route on that page is POST. This run did not call it. Tier 1. Discovery list offset 0 returned pagination.total 92725. Across 1377 unique resource URLs from the sampled pages, every row had bazaar info, bazaar schema, and input type http. Two catalog descriptions were over 500 characters, including api.geoprimitives.dev at 4569. The seller page also says the Bazaar lists more than 23,000 resources. Both figures are what those responses returned.",
+      "pilot_integration_target": "x-twitter-agentic-research v1.4",
+      "concrete_next_build": "When a discovery row is copied into a target list, store whether the fresh 402 still has extensions.bazaar.info and extensions.bazaar.schema. Keep the catalog description length. Leave POST /platform/v2/x402/validate uncalled.",
+      "tangible_72h_feedback_metric": "Re-GET the list URL with limit 100 and offset 0. Record pagination.total next to 92725. Re-GET https://api.geoprimitives.dev/v1/marine/depth and record whether bazaar.schema is still present and whether the payment line is still over 8190."
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "Seven payment lines and nine header blocks exceed 8190 bytes",
+      "claim": "Tier 1. Every selected 402 used CRLF and a single space after the colon, so the reconstructed line length equals the raw line length. Seven reconstructed lines are over 8190: t01 geoprimitives 12656, t16 SolPulse dipscan 11604, t02 onchainpulse 11324, t03 fathom 11228, t04 shopperpulse 9380, t05 jexxa 9016, t06 readfetch 8692. Nine header blocks are over 8190. t22 criptonlabs has line 7468 and header block 8340. t24 vextorium has line 7560 and header block 10045. Seven bodies are the two bytes {} with SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a, so the challenge is the header.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "Add t01, t16, t22, and t24 to the next target list with the three byte counts already stored. Fail a line over 8190 and, separately, a header block over 8190 when the line is at or under 8190.",
+      "tangible_72h_feedback_metric": "Re-GET t01 and t16. Pass if both reconstructed lines are still greater than 8190. Re-GET t22 and t24. Pass if each header block is still greater than 8190 while the payment line stays at or under 8190, or record the new sizes."
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "Eleven selected challenges carry more than 5 resource tags",
+      "claim": "Tier 1. Decoded resource.tag counts on the selected 402s include websearch.use.x402atlas.com/search at 15 (t07), whaletape.xyz/coverage at 12 on Solana (t19), fundamental-scores at 11 (t08), insumermodel and youtube.use.x402atlas.com at 10 (t09, t10), and six more at 9 or 6 (t11, t18, t26, t27, t28, t06). The foundation bazaar text caps resource.tags at 5. These paths are not the atlas and apitoll URLs already in the 186.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "File the eleven URLs from new-targets-50.json whose resource_tag_count is greater than 5. Store the count, the line size, and the body SHA-256.",
+      "tangible_72h_feedback_metric": "Re-GET t07 and t19. Pass if each resource.tag count is still above 5. Publish the new counts next to 15 and 12."
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "The wire showed Solana, Arbitrum, and Base Sepolia, and one catalog Solana row answered on Base",
+      "claim": "Tier 1. The unique discovery sample held 29 Solana resources, 5 on eip155:42161, and 2 on eip155:84532. Selected live rows: t18 cyre.dev, t19 whaletape, t20 piquesignal, t21 surf (literal path segment :ref), t22 criptonlabs, and t25 insider-radar use solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp and mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v. t23 liquidvision is eip155:42161, asset 0xaf88d065e77c8cC2239327C5EDb3A432268e5831, amount 5000. t13 and t14 are eip155:84532 inside the production list. t24 vextorium was taken from a discovery row whose network was Solana and whose amount was 5000. The unpaid 402 was eip155:8453, amount 5000, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. A search with query solana and network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp returned 7 resources, all eip155:8453. glim.sh/api/v1/reddit/search from the Solana catalog sample returned HTTP 404.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "Store the discovery network and the 402 network as two fields. A target is Solana only when the 402 network starts with solana:. Keep the surf path as the literal colon segment that answered.",
+      "tangible_72h_feedback_metric": "Re-GET t19, t23, t13, and t24. Pass if t19 stays on Solana, t23 stays on eip155:42161, t13 stays on eip155:84532, and t24 stays on eip155:8453, or record the new networks."
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "Directory installs attach only when the id or name contains the query token",
+      "claim": "Tier 1. skills.sh search q=x402 returned searchType fuzzy, count 100, and 100 rows. 46 rows have the token x402 in id or name. 54 do not. The largest installs value on the page is 16683 on okx/onchainos-skills/okx-agent-payments-protocol, which does not contain the token. The largest exact row is affaan-m/ecc/agent-payment-x402 at 11362. The same endpoint with q set to x402-cors-and-tags-check, mcp-wire-check, or a2a-card-lint, plus owner=epistemedeus, returned HTTP 200 and zero skill rows. ClawHub search q=x402 returned 10 results, and all 10 contain the token. Slug x402-2 has 1855 downloads. Slug x402 has 1733. The Actions Marketplace HTML contained 20 action slugs, 12 of them containing x402. The repository search total_count 5601 is not an action count.",
+      "pilot_integration_target": "external signal collector",
+      "concrete_next_build": "Keep the collector on q=<skill-name>&owner=epistemedeus for every skills/*/SKILL.md on main. Attach installs only when the returned id or name equals that skill. A fuzzy neighbor, including a default trending row, stays off the scorecard.",
+      "tangible_72h_feedback_metric": "Re-GET the x402 skills.sh search. Pass if the count of rows whose id or name contains the token x402 is published beside the raw count, and if 16683 is absent from the exact-token total."
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "Verified receipts at or above 10 USD: 0",
+      "claim": "Tier 1. No receipt body, invoice document, or chain read in this run showed a settled spend of 10 USD or more. The count is 0, and no row was added to raise it. t15 is HTTP 402, scheme upto, amount 1000000000, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. That amount is a challenge maximum. Cohort v1 read the asset as USDC with 6 decimals. This run did not repeat that lookup. www.api-xpay.com/x402/rewrite and www.api-xpay.com/x402/keywords, both catalog amounts 10000000, returned HTTP 404. The Hivepunk proof JSON (HTTP 200, 824 bytes, SHA-256 7494f26ff0c6ce1f2c5f1885ec3df57653f33b37a9f8fc9490a08b31bf7b7261) has creditsCharged 440 and a BaseScan URL, and no USDC amount. BaseScan and Blockscout returned HTTP 403 for the transaction reads. Tier 3 post figures were not copied in.",
+      "pilot_integration_target": "x-twitter-agentic-research v1.4",
+      "concrete_next_build": "Split the scorecard into listed challenge amounts and verified receipts. Increment the 10 USD counter only from a receipt, an invoice file, or a chain read. A 402 amount stays in the price column.",
+      "tangible_72h_feedback_metric": "The next packet prints verified_receipts_at_or_above_10 as an integer. Pass if that integer is 0 whenever no receipt, invoice, or chain read cleared the bar, including when t15 is still a 402."
+    },
+    {
+      "id": "A7",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "Sibling agent cards and llms.txt answered, and one auth.md did too",
+      "claim": "Tier 1. On the first live host set, 34 of 152 GET /.well-known/agent-card.json calls returned HTTP 200 JSON with a name and a non-empty skills array. A later pass on hosts kept in this packet returned 9 live cards, including anchor-x402 with 18 skills, whaletape with 59 skills and no protocolVersion, and liquidvision with 16 skills. The A2A registry summary (HTTP 200, total 207, online 205, generatedAt 2026-12-02T02:41:09.457Z) had 173 online card URLs absent from the 186. 24 of those were probed and all 24 were live. Six are in the 67. Storefront siblings: 29 of 80 llms.txt reads were live documents, and aptu.dev/auth.md returned HTTP 200, 2156 bytes. SolPulse /.well-known/agent-card.json returned HTTP 403. The 67 contain 15 cards and 8 storefront documents.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "On each new host, GET /.well-known/agent-card.json and /llms.txt. Keep a card only when the body is HTTP 200 JSON with a name and a non-empty skills array. Keep one auth.md slot now that aptu.dev returned a document.",
+      "tangible_72h_feedback_metric": "Re-GET the anchor, whaletape, and aptu.dev auth.md URLs. Pass if the two cards are still HTTP 200 with a non-empty skills array and auth.md is still HTTP 200 with a body over 1000 bytes."
+    },
+    {
+      "id": "A8",
+      "lane": "A",
+      "lane_name": "Validated Core",
+      "evidence_tier": 1,
+      "title": "v1.4 should keep exact tokens, fresh bazaar schema, and the receipt bar",
+      "claim": "Tier 1. Bazaar-sourced probes in the first 180 returned 147 HTTP 402 responses with a decoded payment header. A dedicated pass of 40 registry remotes returned 33 live MCP answers. GitHub release lists for x402-foundation/x402, coinbase/x402, and coinbase/cdp-sdk were empty arrays. Release notes that did contain URLs pointed at Claude artifacts and a Node.js blog, and none of those URLs is in the 67. X search ran after those catalogs. One expanded link became the SolPulse rows. Seven of 30 links in the first t.co batch and 2 of 10 in the transaction batch were dropped because the path contained /photo/ or /video/. The verified 10 USD receipt count is 0.",
+      "pilot_integration_target": "x-twitter-agentic-research v1.4",
+      "concrete_next_build": "Keep the probe order: Bazaar discovery, MCP registry updated_since, GitHub releases, then X. Filter directory rows to an exact token before quoting installs. On each 402, store the three byte counts and whether bazaar.schema is present. Drop pic.x.com, /photo/, and status-media after one t.co hop. Leave the 10 USD counter at the number of verified receipts.",
+      "tangible_72h_feedback_metric": "The next packet names the catalog phase timestamps before the X search timestamp, prints an exact-token installs total that excludes rows whose id and name lack the token, and prints verified_receipts_at_or_above_10 as 0 unless a new receipt or chain read clears the bar."
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "lane_name": "Open Possibilities",
+      "evidence_tier": 3,
+      "title": "Settlement anecdotes stay a lab counter",
+      "claim": "Tier 3. The X search returned posts about settled x402 calls, retries after an error, and one-day totals. The linked photos and the status video were dropped after t.co expansion, and the BaseScan pages returned HTTP 403, so the figures were not read from a table or a transaction. The failure mode, a settled payment followed by an HTTP error, is still worth a sandbox counter. A screen that demands a named buyer does not drop the lab item. The Tier 3 figures are not inputs.",
+      "pilot_integration_target": "EXP-014 Receipt Verifier",
+      "concrete_next_build": "Add a local counter that records the HTTP status seen after a mocked settlement. Statuses to mock: 200, 402, 4xx, and a timeout. The counter must not sign a payment and must not read Tier 3 counts as inputs.",
+      "tangible_72h_feedback_metric": "The counter prints a four-row table from mocks. Zero mainnet payments. The table does not contain a figure copied from an X post."
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "lane_name": "Open Possibilities",
+      "evidence_tier": 1,
+      "title": "Catalog URLs drift, and offset 20 repeated offset 0",
+      "claim": "Tier 1. Discovery list with limit 100 and offset 20 returned the same body SHA-256 as offset 0, 75fef0ae11f23df7684e08240b05cf81fa9b917f1a88e3b557b6d2cdfb61a131, and pagination.offset 0. glim.sh/api/v1/reddit/search returned HTTP 404. www.api-xpay.com/x402/rewrite and /x402/keywords returned HTTP 404 while the catalog still listed them at amount 10000000. api.mekler.ai and ultra-endpoints.com returned HTTP 405 to GET. Those 404 and 405 URLs are not in the 67. The drift is a watch item.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "Add a local diff job that re-GETs a discovery resource URL and records a change from 402 to 404 or from 404 to 402. Request list offsets that the previous response pagination object echoes. The job writes a local diff and opens no issue.",
+      "tangible_72h_feedback_metric": "Re-GET the two api-xpay paths and the glim reddit path. Report the three statuses. A change from the 404s is the result, either way."
+    },
+    {
+      "id": "B3",
+      "lane": "B",
+      "lane_name": "Open Possibilities",
+      "evidence_tier": 1,
+      "title": "SolPulse HTML says Solana and the 402 says Base",
+      "claim": "Tier 1. The expanded page https://solpulsedata.duckdns.org/ says Solana mainnet and lists GET /v1/dipscan at 0.02 USD and GET /v1/levels at 0.01 USD. The unpaid 402s are eip155:8453 with asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Dipscan amount is 20000 and the payment line is 11604. Levels amount is 10000 and the line is 2432. GET /.well-known/agent-card.json returned HTTP 403. GET /llms.txt returned HTTP 200 and is t61. The page and the wire disagree on the network. Both are kept: the page as the discovery text, the 402 as the payable fact.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "When a landing page names a network, store it beside the 402 network. The checker uses the 402 network. The page sentence stays a note.",
+      "tangible_72h_feedback_metric": "Re-GET the SolPulse HTML and the dipscan URL. Pass if the page still says Solana and the 402 network is still eip155:8453, or record the new pair."
+    },
+    {
+      "id": "B4",
+      "lane": "B",
+      "lane_name": "Open Possibilities",
+      "evidence_tier": 1,
+      "title": "Two fresh 402s omit bazaar.schema that a catalog row or an expose list might suggest is present",
+      "claim": "Tier 1. t12 api.anchor-x402.com/v1/price/token returned HTTP 402 with extensions.bazaar present and schema absent. The discovery row for that URL had schema and input.method POST. OPTIONS returned HTTP 200 and allows payment-signature. The 402 expose list is absent. t21 surf.cascade.fyi returned HTTP 402 on Solana with schema absent, and the GET expose list names PAYMENT-REQUIRED, PAYMENT-RESPONSE, and Payment-Receipt. The expose name is not a receipt body. t06 readfetch OPTIONS returned HTTP 402, so the preflight is itself a challenge. These are watch items for the CORS and schema checkers.",
+      "pilot_integration_target": "conformance index, later wave",
+      "concrete_next_build": "Flag a 402 whose extensions.bazaar object has no schema, even when the discovery row has one. Keep Payment-Receipt on an expose list as a header name, not as a settled receipt. Treat an OPTIONS 402 as a failed preflight.",
+      "tangible_72h_feedback_metric": "Re-GET t12 and t21 and re-run OPTIONS on t06. Pass if t12 still has bazaar without schema, t21 still omits schema, and t06 OPTIONS is still HTTP 402, or record the new statuses."
+    }
+  ]
+}
