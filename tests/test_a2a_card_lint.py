@@ -387,6 +387,75 @@ class A2ACardLintTest(unittest.TestCase):
             self.assertNotIn("abuse@", raw.lower(), path)
             self.assertNotIn("Neomorphic LLC", raw, path)
 
+    def test_report_to_commons_is_opt_in_and_skips_known_units(self):
+        def incomplete(path, handler):
+            if path.endswith("/agent-card.json"):
+                card = card_v03()
+                card.pop("name")
+                return json_response(200, card)
+            return json_response(404, "no", "text/plain")
+
+        httpd = serve(incomplete)
+        good = None
+        gone = None
+        try:
+            out = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(io.StringIO()):
+                code = A2A.main([
+                    "--url", httpd.base, "--no-units", "--json", "--timeout", "3", "--report-to-commons",
+                ])
+            report = json.loads(out.getvalue())
+            self.assertEqual(code, 1)
+            envelope = report["commonsCandidates"]
+            self.assertIs(envelope["publish"], False)
+            self.assertIs(envelope["network_write"], False)
+            self.assertEqual(A2A.load_commons_candidate().validate_envelope(envelope), [])
+            codes = {unit["extensions"]["neomorphic:signature"]["code"] for unit in envelope["units"]}
+            self.assertIn("missing_field", codes)
+            self.assertEqual(envelope["units"][0]["extensions"]["neomorphic:escalation"], "mcp-a2a")
+            for unit in envelope["units"]:
+                self.assertNotIn("publish", unit)
+            quiet = io.StringIO()
+            with redirect_stdout(quiet), redirect_stderr(io.StringIO()):
+                A2A.main(["--url", httpd.base, "--no-units", "--json", "--timeout", "3"])
+            self.assertNotIn("commonsCandidates", json.loads(quiet.getvalue()))
+
+            gone = serve(lambda path, handler: json_response(404, "no", "text/plain"))
+            gone_out = io.StringIO()
+            with redirect_stdout(gone_out), redirect_stderr(io.StringIO()):
+                gone_code = A2A.main([
+                    "--url", gone.base, "--no-units", "--json", "--timeout", "3", "--report-to-commons",
+                ])
+            gone_report = json.loads(gone_out.getvalue())
+            self.assertEqual(gone_code, 1)
+            reasons = [row["reason"] for row in gone_report["commonsCandidates"].get("skipped", [])]
+            self.assertIn("known-unit-not-in-catalog", reasons)
+            emitted = {
+                unit["extensions"]["neomorphic:signature"]["code"]
+                for unit in gone_report["commonsCandidates"]["units"]
+            }
+            self.assertNotIn("card_missing", emitted)
+
+            def ok(path, handler):
+                if path.endswith("/agent-card.json"):
+                    return json_response(200, card_v03())
+                return json_response(404, "no", "text/plain")
+
+            good = serve(ok)
+            passed = io.StringIO()
+            with redirect_stdout(passed), redirect_stderr(io.StringIO()):
+                pass_code = A2A.main([
+                    "--url", good.base, "--no-units", "--json", "--timeout", "3", "--report-to-commons",
+                ])
+            self.assertEqual(pass_code, 0)
+            self.assertEqual(json.loads(passed.getvalue())["commonsCandidates"]["units"], [])
+        finally:
+            stop(httpd)
+            if gone is not None:
+                stop(gone)
+            if good is not None:
+                stop(good)
+
 
 if __name__ == "__main__":
     unittest.main()

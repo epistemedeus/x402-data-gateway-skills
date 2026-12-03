@@ -1074,11 +1074,28 @@ def write_github_output(report):
         handle.write("MCP_WIRE_JSON\n")
 
 
+def load_commons_candidate():
+    import importlib.util
+
+    path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tools", "commons_candidate.py"))
+    spec = importlib.util.spec_from_file_location("commons_candidate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def env_enabled(name):
+    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes"}
+
+
 def emit(report, as_json, annotations, github):
     if as_json:
         sys.stdout.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
     else:
         sys.stdout.write(format_human(report))
+        if report.get("commonsCandidates") is not None:
+            sys.stdout.write("\ncommons_candidates publish false\n")
+            sys.stdout.write(json.dumps(report["commonsCandidates"], indent=2, sort_keys=True) + "\n")
     if annotations or github:
         for finding in report["findings"]:
             line = format_annotation(finding) + "\n"
@@ -1103,6 +1120,11 @@ def parse_args(argv):
     parser.add_argument("--units-file", default="")
     parser.add_argument("--no-units", action="store_true")
     parser.add_argument("--allow-http", action="store_true")
+    parser.add_argument(
+        "--report-to-commons",
+        action="store_true",
+        help="Emit a publish false Commons candidate for an unmatched error. No network write.",
+    )
     parser.add_argument("--from-env", action="store_true")
     args = parser.parse_args(argv)
     if args.from_env:
@@ -1114,6 +1136,8 @@ def parse_args(argv):
             args.max_pages = int(os.environ["INPUT_MAX_PAGES"])
         if os.environ.get("INPUT_STRICT", "").strip().lower() in {"1", "true", "yes"}:
             args.strict = True
+        if env_enabled("INPUT_REPORT_TO_COMMONS"):
+            args.report_to_commons = True
         args.units_url = args.units_url or os.environ.get("INPUT_UNITS_URL", "")
         args.annotations = True
     if not args.protocol_version:
@@ -1167,6 +1191,14 @@ def main(argv=None):
         report["warningCount"] = sum(1 for item in report["findings"] if item["severity"] == "warning")
         report["errorCount"] = sum(1 for item in report["findings"] if item["severity"] == "error")
         report["ok"] = report["errorCount"] == 0
+    if args.report_to_commons:
+        load_commons_candidate().attach_report(
+            report,
+            checker=CHECKER,
+            surface="mcp",
+            records=units,
+            spec_urls=[SPEC_TRANSPORT, SPEC_LIFECYCLE, SPEC_TOOLS, SPEC_PAGINATION, SPEC_JSONRPC],
+        )
     github = args.from_env or os.environ.get("GITHUB_ACTIONS") == "true"
     emit(report, args.json, args.annotations or github, github)
     if github:

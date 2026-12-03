@@ -37,6 +37,10 @@ inputs:
     description: When true, warnings fail the job.
     required: false
     default: "false"
+  report_to_commons:
+    description: When true, emit a publish false Commons candidate for an unmatched error. Never writes to the network.
+    required: false
+    default: "false"
 outputs:
   error_count:
     description: Number of error findings.
@@ -62,4 +66,5 @@ runs:
         INPUT_TIMEOUT_MS: ${{ inputs.timeout_ms }}
         INPUT_PREFLIGHT: ${{ inputs.preflight }}
         INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_REPORT_TO_COMMONS: ${{ inputs.report_to_commons }}
       run: node "$GITHUB_ACTION_PATH/bin/check.mjs"

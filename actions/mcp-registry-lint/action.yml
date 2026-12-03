@@ -1,0 +1,82 @@
+name: MCP registry lint
+description: Unpaid read-only lint of server.json, Glama ownership, registry isLatest rows, and optional x402 Bazaar metadata.
+author: SameDayDesk
+branding:
+  icon: search
+  color: blue
+inputs:
+  server_json:
+    description: Path or https URL of server.json. The check sends GET only.
+    required: false
+    default: ""
+  glama:
+    description: Path or URL of glama.json. An origin URL is read as /.well-known/glama.json.
+    required: false
+    default: ""
+  x402_url:
+    description: Optional resource URL. The check sends an unpaid GET and reads a 402 body.
+    required: false
+    default: ""
+  name:
+    description: Registry server name to search. Defaults to the name in server.json.
+    required: false
+    default: ""
+  registry:
+    description: When true, GET /v0/servers?search=<name> and flag isLatest false rows.
+    required: false
+    default: "true"
+  registry_url:
+    description: Official registry list URL.
+    required: false
+    default: https://registry.modelcontextprotocol.io/v0/servers
+  timeout_seconds:
+    description: Per request timeout in seconds.
+    required: false
+    default: "20"
+  strict:
+    description: When true, warnings fail the step.
+    required: false
+    default: "false"
+  allow_http:
+    description: Allow public http URLs. Loopback http is allowed without this.
+    required: false
+    default: "false"
+  units:
+    description: Fetch the Commons catalog. Set false with registry false for local-only manifest lint.
+    required: false
+    default: "true"
+  units_url:
+    description: Commons units.json URL used to attach fix text.
+    required: false
+    default: https://neomorphic.io/commons/units.json
+outputs:
+  ok:
+    description: true when the report has no error findings.
+    value: ${{ steps.check.outputs.ok }}
+  error_count:
+    description: Number of error findings.
+    value: ${{ steps.check.outputs.error_count }}
+  warning_count:
+    description: Number of warning findings.
+    value: ${{ steps.check.outputs.warning_count }}
+  json:
+    description: JSON report.
+    value: ${{ steps.check.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_SERVER_JSON: ${{ inputs.server_json }}
+        INPUT_GLAMA: ${{ inputs.glama }}
+        INPUT_X402_URL: ${{ inputs.x402_url }}
+        INPUT_NAME: ${{ inputs.name }}
+        INPUT_REGISTRY: ${{ inputs.registry }}
+        INPUT_REGISTRY_URL: ${{ inputs.registry_url }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_ALLOW_HTTP: ${{ inputs.allow_http }}
+        INPUT_UNITS: ${{ inputs.units }}
+        INPUT_UNITS_URL: ${{ inputs.units_url }}
+      run: python3 "$GITHUB_ACTION_PATH/mcp_registry_lint.py" --from-env --json

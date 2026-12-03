@@ -530,6 +530,56 @@ class McpWireCheckTest(unittest.TestCase):
             self.assertNotIn("abuse@", raw.lower(), path)
             self.assertNotIn("Neomorphic LLC", raw, path)
 
+    def test_report_to_commons_is_opt_in(self):
+        def failing(body, handler):
+            if body.get("method") == "initialize":
+                return init_result(body, session=None)
+            if body.get("method") == "notifications/initialized":
+                return 202, [], ""
+            return tools_result(body, [{"name": "bare"}])
+
+        def passing(body, handler):
+            if body.get("method") == "initialize":
+                return init_result(body, session=None)
+            if body.get("method") == "notifications/initialized":
+                return 202, [], ""
+            return tools_result(body, [tool()])
+
+        httpd = serve(failing)
+        good = None
+        try:
+            out = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(io.StringIO()):
+                code = MCP.main([
+                    "--url", httpd.base, "--no-units", "--json", "--timeout", "3", "--report-to-commons",
+                ])
+            report = json.loads(out.getvalue())
+            self.assertEqual(code, 1)
+            envelope = report["commonsCandidates"]
+            self.assertIs(envelope["publish"], False)
+            self.assertIs(envelope["network_write"], False)
+            self.assertEqual(MCP.load_commons_candidate().validate_envelope(envelope), [])
+            codes = {unit["extensions"]["neomorphic:signature"]["code"] for unit in envelope["units"]}
+            self.assertIn("missing_input_schema", codes)
+            self.assertEqual(envelope["units"][0]["extensions"]["neomorphic:escalation"], "mcp-a2a")
+            quiet = io.StringIO()
+            with redirect_stdout(quiet), redirect_stderr(io.StringIO()):
+                MCP.main(["--url", httpd.base, "--no-units", "--json", "--timeout", "3"])
+            self.assertNotIn("commonsCandidates", json.loads(quiet.getvalue()))
+
+            good = serve(passing)
+            passed = io.StringIO()
+            with redirect_stdout(passed), redirect_stderr(io.StringIO()):
+                pass_code = MCP.main([
+                    "--url", good.base, "--no-units", "--json", "--timeout", "3", "--report-to-commons",
+                ])
+            self.assertEqual(pass_code, 0)
+            self.assertEqual(json.loads(passed.getvalue())["commonsCandidates"]["units"], [])
+        finally:
+            stop(httpd)
+            if good is not None:
+                stop(good)
+
 
 if __name__ == "__main__":
     unittest.main()

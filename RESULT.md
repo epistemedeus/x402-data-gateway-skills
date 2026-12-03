@@ -1,37 +1,46 @@
-# Wave 9 result
+# Wave 11 result
 
-Branch: `cursor/wave-9-public-storefront-and-acp-lint-plan34-w9-storefront-acp-lint-20261202t2356z-167a`.
+Branch `cursor/wave-11-mcp-registry-writeback-and-signal-plan34-w11-mcp-writeback-signal-20261203t0122z-e74c`.
 
-`git merge-base --is-ancestor origin/main HEAD` is true. Main was not pushed. No pull request was opened. Nothing was paid.
+`origin/main` is `62d9e3f2cab4cb02ade1c216be14ccbd07c56998`. `git merge-base --is-ancestor origin/main HEAD` is true. Main was not pushed. No pull request was opened.
 
-Pull request 41 is applied on top of `origin/main` (`cb1ffc7`, which already contains pull requests 37, 38, and 40). The skill-count conflict is resolved at 27 directories: the 24 from pull requests 38 and 40, plus `x402-wire-watch`, `agent-storefront-lint`, and `acp-feed-lint`. Wave 8 evidence stays in `docs/wave-8-verification.md`.
+## Pull request 46
+
+Applied in full as `6582eb0` and `7e0024a`, with no remaining conflict. The only conflict during cherry-pick was `RESULT.md`, resolved in `7e0024a`.
 
 ## Tests
 
-```
-python3 -m unittest tests.test_agent_storefront_lint tests.test_acp_feed_lint tests.test_x402_wire_watch tests.test_a2a_card_lint tests.test_mcp_wire_check
-```
+`python3 -m unittest discover -s tests -p 'test_*.py'`: Ran 106 tests in 39.127s. OK. Failures 0. Errors 0.
 
-Ran 68 tests. OK. Failures 0. Errors 0. Counts: storefront 14, ACP feed 9, wire watch 24, A2A card 7, MCP wire 14.
+`node --test tests/*.test.mjs`: tests 185, pass 177, fail 0, skipped 8. The 8 skips are pre-existing optional checkouts.
 
-```
-node --test tests/*.test.mjs
-```
+Inventory coverage, rejection, and skills-pin tests: 3 pass, 0 fail. The merchant-pin recipe cases were not run because `S88_MERCHANT_SOURCE_DIR` is unset.
 
-tests 184, pass 176, fail 0, skipped 8. The 8 skips are pre-existing optional checkouts. Exact names are in `docs/wave-9-verification.md`.
+Additional in-repo tests on this tree: 61 Node tests pass, and `consumers/open-webui-documentation` Ran 4 tests OK. `consumers/blockchainiq-vercel` has no `node_modules`.
 
-Also OK: open-webui documentation tool, 4 tests; documentation release check, careers board, and board-notice Node tests, 53 tests, fail 0; recipe inventory coverage, 2 tests, fail 0. The merchant pin checkout is not on this machine, so the merchant recipe cases were not run.
+## Seven actions and seven skills
 
-## Live smoke
+All 7 `action.yml` files have Marketplace `branding.icon` and `branding.color` (`blue`). `tests/test_action_branding.py` locks that.
 
-Unpaid GET only. Header values were not copied.
+- `actions/a2a-card-lint/action.yml` shield, `skills/a2a-card-lint/SKILL.md`
+- `actions/acp-feed-lint/action.yml` list, `skills/acp-feed-lint/SKILL.md`
+- `actions/agent-storefront-lint/action.yml` search, `skills/agent-storefront-lint/SKILL.md`
+- `actions/mcp-registry-lint/action.yml` search, `skills/mcp-registry-lint/SKILL.md`
+- `actions/mcp-wire-check/action.yml` activity, `skills/mcp-wire-check/SKILL.md`
+- `actions/x402-cors-and-tags-check/action.yml` shield, `skills/x402-cors-and-tags-check/SKILL.md`
+- `actions/x402-wire-watch/action.yml` watch, `skills/x402-wire-watch/SKILL.md`
 
-- `https://x402.klimalabs.com/api/catalog` through `x402_wire_watch.py --timeout-seconds 40`: exit 1. HTTP 402. `PAYMENT-REQUIRED` value 11560 bytes, field 11578 bytes, line 11580 bytes, header block 11904 bytes, tags 3, `Access-Control-Expose-Headers` absent. Units catalog 258 records. Matched `ku_9bbb376b6e50f81960441e04b9d6b3c2` and `ku_e31c883cc12e7fd084197e86774fed0e`.
-- `https://apexfaucet.xyz/auth.md` through `agent_storefront_lint.py --timeout 25 --max-probes 40`: exit 1. Errors 3, warnings 25. `/auth.md` and `/AUTH.md` were both HTTP 200 (6532 bytes). Both billing spellings were HTTP 404. `/api/free/web-read` was HTTP 402 with `PAYMENT-REQUIRED` present (6808 bytes), code `free_get_returns_402`. No unit id was invented. Escalation URLs were cited on those errors only.
-- `https://neomorphic.io/llms.txt` through the same storefront lint: exit 0. Errors 0, warnings 2 (`auth_absent`, `billing_absent`). `/llms.txt` HTTP 200, 11062 bytes, no loop finding. `/.well-known/x402` HTTP 200, 217 bytes, legacy `version` 1 and empty `resources`. The passing report did not cite the lab, handoff, or units URLs.
+The new skill is MIT, `metadata.author` is `neomorphic`, and `metadata.internal` is absent. Skill directories: 29.
 
-Locked unpaid GET: `https://samedaydesk.com/start.md` HTTP 200, 2365 bytes; `https://ein.llc/skill.md` HTTP 200, 6525 bytes; `https://neomorphic.io/lab/` HTTP 200, 16701 bytes; `https://neomorphic.io/commons/units.json` HTTP 200, 836524 bytes.
+## Live unpaid reads
 
-Exact commands, probe tables, and wire-watch stdout are in `docs/wave-9-verification.md`.
+Details are in `docs/wave-11-verification.md`.
+
+- skills.sh owner search: HTTP 400, query must be at least 2 characters. Directory HTTP 200, text `8 total installs`. Exact installs: 1 each for 7 skills. `opengraph-image` has no exact hit, so installs stays absent.
+- GitHub repo: HTTP 200, stars 0, forks 0, `open_issues_count` 9 (includes pull requests), watchers 0. Traffic was not requested.
+- Commons: HTTP 200, 849489 bytes, 260 units. Newest `neomorphic:observed_at` is `2026-12-02` with 78 ids. The file has no batch id.
+- Lab telemetry summary: HTTP 404, Experiment Not Found. The scorecard records `deployed` false and continues.
+
+`--report-to-commons` stays off unless passed. A real unmatched error emits `publish` false and `network_write` false. A passing check emits no unit. Nothing was posted.
 
 Contact: contact@neomorphic.io

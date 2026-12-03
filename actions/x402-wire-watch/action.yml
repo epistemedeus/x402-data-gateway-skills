@@ -45,6 +45,10 @@ inputs:
     description: Path for the shields.io endpoint badge JSON.
     required: false
     default: wire-watch-badge.json
+  report_to_commons:
+    description: When true, emit a publish false Commons candidate for an unmatched error. Never writes to the network.
+    required: false
+    default: "false"
 outputs:
   ok:
     description: true when the report has no error findings.
@@ -75,4 +79,5 @@ runs:
         INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_BADGE: ${{ inputs.badge }}
+        INPUT_REPORT_TO_COMMONS: ${{ inputs.report_to_commons }}
       run: python3 "$GITHUB_ACTION_PATH/x402_wire_watch.py" --from-env --json
