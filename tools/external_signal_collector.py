@@ -30,7 +30,15 @@ GITHUB_URL = f"https://api.github.com/repos/{OWNER}/{REPO}"
 UNITS_URL = "https://neomorphic.io/commons/units.json"
 TELEMETRY_URL = "https://api.neomorphic.io/api/lab/v1/telemetry/summary"
 
-SLUG_RE = re.compile(r"/epistemedeus/x402-data-gateway-skills/([a-z0-9][a-z0-9-]*)")
+SLUG_RE = re.compile(r"/epistemedeus/x402-data-gateway-skills/([a-z0-9][a-z0-9-]{0,95})(?![a-z0-9-])")
+SKILL_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,95}")
+UNIT_ID_RE = re.compile(r"ku_[0-9a-f]{32}")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+STAMP_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z")
+MAX_BODY = 4_000_000
+ALLOWED_HOSTS = {urllib.parse.urlsplit(url).hostname for url in (
+    SKILLS_OWNER_URL, DIRECTORY_URL, GITHUB_URL, UNITS_URL, TELEMETRY_URL,
+)}
 TOTAL_RE = re.compile(r"(\d+)\s*(?:<!--\s*-->)?\s*total installs")
 
 
@@ -43,21 +51,75 @@ def decode(body):
 def try_json(text):
     try:
         return json.loads(text)
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
         return None
 
 
-def http_get(url, headers, timeout=30):
-    request = urllib.request.Request(url, headers=headers, method="GET")
+def allowed_host(url):
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            payload = response.read()
-            response_headers = {key.lower(): value for key, value in response.headers.items()}
-            return response.status, payload, response_headers
-    except urllib.error.HTTPError as exc:
-        payload = exc.read()
-        response_headers = {key.lower(): value for key, value in exc.headers.items()}
-        return exc.code, payload, response_headers
+        parts = urllib.parse.urlsplit(url)
+        if (parts.scheme == "https" and parts.port in (None, 443)
+                and parts.username is None and parts.hostname in ALLOWED_HOSTS
+                and not parts.fragment):
+            return parts.hostname
+    except ValueError:
+        pass
+    return None
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def next_url(current, location, headers):
+    try:
+        target_url = urllib.parse.urljoin(current, location)
+        source, target = allowed_host(current), allowed_host(target_url)
+    except ValueError:
+        return None
+    if not source or not target or not location:
+        return None
+    if any(key.lower() == "authorization" for key in headers):
+        return None
+    if source == target or {source, target} <= {"skills.sh", "www.skills.sh"}:
+        return target_url
+    return None
+
+
+def http_get(url, headers, timeout=30):
+    if not allowed_host(url):
+        return None, b"", {}
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+    current = url
+    for _ in range(4):
+        request = urllib.request.Request(current, headers=headers, method="GET")
+        try:
+            with opener.open(request, timeout=timeout) as response:
+                payload = response.read(MAX_BODY + 1)
+                if len(payload) > MAX_BODY:
+                    return response.status, b"", {}
+                response_headers = {key.lower(): value for key, value in response.headers.items()}
+                return response.status, payload, response_headers
+        except urllib.error.HTTPError as exc:
+            response_headers = {key.lower(): value for key, value in exc.headers.items()}
+            exc.close()
+            if exc.code not in {301, 302, 303, 307, 308}:
+                return exc.code, b"", response_headers
+            current = next_url(current, response_headers.get("location", ""), headers)
+            if not current:
+                return exc.code, b"", {}
+        except OSError:
+            return None, b"", {}
+    return None, b"", {}
+
+
+def count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def utc_stamp(value):
+    return value if isinstance(value, str) and STAMP_RE.fullmatch(value) else None
 
 
 def base_headers():
@@ -69,7 +131,7 @@ def directory_slugs(text):
     for slug in SLUG_RE.findall(text):
         if slug not in found:
             found.append(slug)
-    return sorted(found)
+    return sorted(found)[:100]
 
 
 def directory_total(text):
@@ -86,10 +148,10 @@ def exact_rows(items):
         if item.get("source") != SOURCE:
             continue
         skill_id = item.get("skillId") or item.get("name")
-        if not isinstance(skill_id, str) or skill_id in seen:
+        if not isinstance(skill_id, str) or not SKILL_ID_RE.fullmatch(skill_id) or skill_id in seen:
             continue
         seen.add(skill_id)
-        installs = item.get("installs") if isinstance(item.get("installs"), int) else None
+        installs = count(item.get("installs"))
         rows.append({
             "skillId": skill_id,
             "source": SOURCE,
@@ -105,11 +167,10 @@ def collect_skills(fetch, headers):
     result = {"url": SKILLS_OWNER_URL, "status": status, "skills": []}
     if status == 200 and isinstance(document, dict) and isinstance(document.get("skills"), list):
         result["skills"] = exact_rows(document["skills"])
-        result["count"] = document.get("count")
+        result["count"] = count(document.get("count"))
         result["method"] = "The owner search URL returned a skills array."
         return result
-    error = document.get("error") if isinstance(document, dict) and isinstance(document.get("error"), str) else ""
-    result["error"] = error
+    result["error"] = "Owner search did not return a skills array."
     result["method"] = (
         "The owner search URL did not return a skills array. "
         "Skill ids were read from the public directory page, then each id was queried "
@@ -129,22 +190,23 @@ def collect_skills(fetch, headers):
         search_status, search_body, _search_headers = fetch(url, headers)
         search = try_json(decode(search_body))
         match = None
-        count = None
+        search_count = None
         if isinstance(search, dict):
-            count = search.get("count")
-            for item in search.get("skills") or []:
+            search_count = count(search.get("count"))
+            items = search.get("skills")
+            for item in items if isinstance(items, list) else []:
                 if not isinstance(item, dict) or item.get("source") != SOURCE:
                     continue
                 if item.get("skillId") == slug or item.get("name") == slug:
                     match = item
                     break
-        installs = match.get("installs") if isinstance(match, dict) and isinstance(match.get("installs"), int) else None
+        installs = count(match.get("installs")) if isinstance(match, dict) else None
         row = {
             "skillId": slug,
             "source": SOURCE,
             "search_url": url,
             "search_status": search_status,
-            "search_count": count,
+            "search_count": search_count,
             "installs": installs,
         }
         if match is None:
@@ -170,7 +232,7 @@ def push_access(document, response_headers):
 def collect_github(fetch, headers, token, with_traffic):
     github_headers = dict(headers)
     github_headers["Accept"] = "application/vnd.github+json"
-    if token:
+    if token and with_traffic:
         github_headers["Authorization"] = "Bearer " + token
     status, body, response_headers = fetch(GITHUB_URL, github_headers)
     document = try_json(decode(body)) or {}
@@ -181,11 +243,11 @@ def collect_github(fetch, headers, token, with_traffic):
     result = {
         "url": GITHUB_URL,
         "status": status,
-        "stars": document.get("stargazers_count"),
-        "forks": document.get("forks_count"),
-        "open_issues_count": document.get("open_issues_count"),
-        "watchers_count": document.get("watchers_count"),
-        "subscribers_count": document.get("subscribers_count"),
+        "stars": count(document.get("stargazers_count")),
+        "forks": count(document.get("forks_count")),
+        "open_issues_count": count(document.get("open_issues_count")),
+        "watchers_count": count(document.get("watchers_count")),
+        "subscribers_count": count(document.get("subscribers_count")),
         "open_issues_count_includes_pull_requests": True,
         "push_access": has_push,
         "traffic": traffic,
@@ -206,8 +268,10 @@ def collect_github(fetch, headers, token, with_traffic):
     traffic["views_status"] = views_status
     traffic["clones_status"] = clones_status
     traffic["fetched"] = views_status == 200 and clones_status == 200
-    traffic["views"] = try_json(decode(views_body)) if views_status == 200 else None
-    traffic["clones"] = try_json(decode(clones_body)) if clones_status == 200 else None
+    for name, response_status, raw in (("views", views_status, views_body), ("clones", clones_status, clones_body)):
+        parsed = try_json(decode(raw)) if response_status == 200 else None
+        traffic[name] = ({key: count(parsed.get(key)) for key in ("count", "uniques")}
+                         if isinstance(parsed, dict) else None)
     if not traffic["fetched"]:
         traffic["reason"] = "Traffic read did not return HTTP 200."
     return result
@@ -229,14 +293,14 @@ def collect_commons(fetch, headers):
     for record in data:
         extensions = record.get("extensions") if isinstance(record, dict) else {}
         observed = extensions.get("neomorphic:observed_at") if isinstance(extensions, dict) else None
-        if isinstance(observed, str) and observed:
+        if isinstance(observed, str) and DATE_RE.fullmatch(observed):
             dates.append(observed)
     latest = max(dates) if dates else None
     ids = []
     if latest:
         for record in data:
             extensions = record.get("extensions") if isinstance(record, dict) else {}
-            if isinstance(extensions, dict) and extensions.get("neomorphic:observed_at") == latest and isinstance(record.get("id"), str):
+            if isinstance(extensions, dict) and extensions.get("neomorphic:observed_at") == latest and isinstance(record.get("id"), str) and UNIT_ID_RE.fullmatch(record["id"]):
                 ids.append(record["id"])
     return {
         "url": UNITS_URL,
@@ -259,16 +323,19 @@ def collect_telemetry(fetch, headers):
             "fallback": f"The telemetry summary was not reached ({type(exc).__name__}).",
         }
     document = try_json(decode(body))
-    if status != 200:
-        title = document.get("title") if isinstance(document, dict) and isinstance(document.get("title"), str) else ""
+    if status != 200 or not isinstance(document, dict) or document.get("schema") != "neomorphic.lab.demand-telemetry.summary.v1":
         return {
             "url": TELEMETRY_URL,
             "deployed": False,
             "status": status,
-            "fallback": "The telemetry summary is not deployed. The scorecard continues without it.",
-            "title": title,
+            "fallback": "A compatible telemetry summary was not observed.",
         }
-    return {"url": TELEMETRY_URL, "deployed": True, "status": 200, "summary": document}
+    coverage = document.get("coverage")
+    result = {"qaExcludedCount": count(document.get("qaExcludedCount"))}
+    if isinstance(coverage, dict):
+        result["observedSince"] = utc_stamp(coverage.get("observedSince"))
+        result["storage"] = coverage.get("storage") if coverage.get("storage") in ("memory", "sqlite") else None
+    return {"url": TELEMETRY_URL, "deployed": True, "status": 200, "summary": result}
 
 
 def render_markdown(report):

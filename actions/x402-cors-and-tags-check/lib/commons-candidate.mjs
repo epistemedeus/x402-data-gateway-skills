@@ -85,7 +85,15 @@ function httpsUrls(values) {
   const found = [];
   for (const value of values || []) {
     const text = String(value || '');
-    if (text.startsWith('https://') && text.length <= 600 && !found.includes(text)) found.push(text);
+    try {
+      const url = new URL(text);
+      if (url.protocol !== 'https:' || url.username || url.password) continue;
+      url.search = '';
+      url.hash = '';
+      if (url.href.length <= 600 && !found.includes(url.href)) found.push(url.href);
+    } catch {
+      // The local diagnostic retains the original target.
+    }
   }
   return found;
 }
@@ -214,7 +222,7 @@ export function buildEnvelope(report, { checker, surface, records, now, kindByUr
       skipped.push({ code, reason: 'signature-already-in-catalog', key });
       continue;
     }
-    const message = clean(finding.message || code, 2000) || code;
+    const message = 'The checker flagged ' + code + '. Review the local finding for details.';
     const specs = [...(finding.spec || []), ...(specUrls || [])];
     const bucket = groups.get(key);
     if (!bucket) {
@@ -222,7 +230,7 @@ export function buildEnvelope(report, { checker, surface, records, now, kindByUr
         surface: useSurface,
         provider,
         code,
-        url: url || '',
+        url: httpsUrls([url])[0] || '',
         messages: [message],
         specs,
         http: statusOf(finding),

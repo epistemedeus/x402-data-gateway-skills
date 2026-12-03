@@ -30,6 +30,15 @@ def finding(code, message, **extra):
 
 
 class CommonsCandidateTest(unittest.TestCase):
+    def test_dry_run_omits_untrusted_prose_and_url_credentials(self):
+        report = {"findings": [finding("tags_over_cap", "arbitrary-fixture-token",
+                                     url="https://example.com/price?token=private-fixture-query")]}
+        envelope = CANDIDATE.build_envelope(report, "x402-wire-watch", "x402", [], now=NOW)
+        self.assertEqual(CANDIDATE.validate_envelope(envelope), [])
+        self.assertNotIn("arbitrary-fixture-token", str(envelope))
+        self.assertNotIn("private-fixture-query", str(envelope))
+        self.assertIn("https://example.com/price", str(envelope))
+
     def test_unmatched_error_is_a_publish_false_unit(self):
         report = {"findings": [finding("tags_over_cap", "resource.tags has 6 entries. The cap is 5.")]}
         envelope = CANDIDATE.attach_report(

@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import re
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 SCHEMA_SOURCE = "https://neomorphic.io/commons/units.json"
 SURFACES = {
@@ -150,8 +150,15 @@ def https_urls(values):
     found = []
     for value in values or []:
         text = str(value or "")
-        if text.startswith("https://") and len(text) <= 600 and text not in found:
-            found.append(text)
+        try:
+            parts = urlsplit(text)
+            if parts.scheme != "https" or not parts.hostname or parts.username is not None:
+                continue
+        except ValueError:
+            continue
+        safe = urlunsplit(("https", parts.netloc, parts.path, "", ""))
+        if len(safe) <= 600 and safe not in found:
+            found.append(safe)
     return found
 
 
@@ -315,14 +322,14 @@ def build_envelope(report, checker, surface, records, now=None, kind_by_url=None
             skipped.append({"code": code, "reason": "signature-already-in-catalog", "key": key})
             continue
         bucket = groups.get(key)
-        message = clean(finding.get("message") or code, 2000) or code
+        message = f"The checker flagged {code}. Review the local finding for details."
         specs = list(finding.get("spec") or []) + list(spec_urls or [])
         if bucket is None:
             groups[key] = {
                 "surface": use_surface,
                 "provider": provider,
                 "code": code,
-                "url": url or "",
+                "url": next(iter(https_urls([url])), ""),
                 "messages": [message],
                 "specs": specs,
                 "http": status_of(finding),

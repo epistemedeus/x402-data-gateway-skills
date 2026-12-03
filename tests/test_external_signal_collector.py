@@ -68,6 +68,30 @@ def units_body():
 
 
 class ExternalSignalCollectorTest(unittest.TestCase):
+    def test_telemetry_output_only_copies_supported_aggregate_fields(self):
+        def get(_url, _headers):
+            return 200, json.dumps({
+                "schema": "neomorphic.lab.demand-telemetry.summary.v1",
+                "qaExcludedCount": 2,
+                "windows": {"d7": {"knowledgeQueries": [{"query": "fixture-private-query"}]}},
+                "coverage": {"storage": "memory", "observedSince": "2026-12-03T00:00:00Z"},
+            }), {}
+
+        telemetry = COLLECTOR.collect_telemetry(get, {})
+        self.assertTrue(telemetry["deployed"])
+        self.assertEqual(telemetry["summary"], {
+            "qaExcludedCount": 2, "storage": "memory", "observedSince": "2026-12-03T00:00:00Z",
+        })
+        self.assertNotIn("fixture-private-query", json.dumps(telemetry))
+
+    def test_redirect_is_bound_to_the_public_source_and_never_forwards_auth(self):
+        url = COLLECTOR.GITHUB_URL
+        self.assertIsNone(COLLECTOR.next_url(url, "https://skills.sh/elsewhere", {}))
+        self.assertIsNone(COLLECTOR.next_url(url, "/next", {"Authorization": "Bearer fixture"}))
+        self.assertIsNone(COLLECTOR.next_url(url, "https://user@api.github.com/next", {}))
+        self.assertEqual(COLLECTOR.next_url(COLLECTOR.SKILLS_OWNER_URL, "https://www.skills.sh/next", {}),
+                         "https://www.skills.sh/next")
+
     def test_owner_search_fallback_is_read_only_and_exact(self):
         page = (
             '<a href="/epistemedeus/x402-data-gateway-skills/web-extract">web-extract</a>'
@@ -139,7 +163,7 @@ class ExternalSignalCollectorTest(unittest.TestCase):
         self.assertIn("web-extract", report["scorecard_markdown"])
         self.assertIn("contact@neomorphic.io", report["scorecard_markdown"])
         github_calls = [call for call in fetch.calls if "api.github.com" in call["url"]]
-        self.assertEqual(github_calls[0]["headers"].get("Authorization"), "Bearer secret-token")
+        self.assertNotIn("Authorization", github_calls[0]["headers"])
         skill_calls = [call for call in fetch.calls if "skills.sh" in call["url"]]
         self.assertTrue(all("Authorization" not in call["headers"] for call in skill_calls))
 
@@ -165,7 +189,9 @@ class ExternalSignalCollectorTest(unittest.TestCase):
                 200, json.dumps(github_body(push=False)), {"x-oauth-scopes": "public_repo"},
             ),
             "https://neomorphic.io/commons/units.json": (200, json.dumps(units_body()), {}),
-            "https://api.neomorphic.io/api/lab/v1/telemetry/summary": (200, '{"experiments":1}', {}),
+            "https://api.neomorphic.io/api/lab/v1/telemetry/summary": (
+                200, '{"schema":"neomorphic.lab.demand-telemetry.summary.v1","qaExcludedCount":0}', {},
+            ),
         }
         fetch = ScriptedFetch(routes)
         report = COLLECTOR.collect(fetch=fetch, token="token", with_traffic=False, now=NOW)
