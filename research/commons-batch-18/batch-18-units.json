@@ -1,0 +1,1819 @@
+{
+  "publish": false,
+  "schema_source": "https://neomorphic.io/commons/units.json",
+  "network_write": false,
+  "submission": "human-reviewed pull request only",
+  "contact": "contact@neomorphic.io",
+  "research_method": "x-twitter-agentic-research v1.7",
+  "catalog_records_checked": 305,
+  "catalog_bytes": 1096777,
+  "catalog_sha256": "5ae8cbe7b0a2e7bdcf73304e0b9fd652a39eed52ec6d37dc4c4e1eeecb93a098",
+  "batch_17_units_checked": 25,
+  "pipeline_if_batch_17_published": {
+    "from": 330,
+    "to": 355
+  },
+  "verified_receipts_at_or_above_10_usd": 0,
+  "paid": false,
+  "tools_call_sent": 0,
+  "posted": false,
+  "wildcard_star_402_count": 0,
+  "http_402_checked_for_wildcard": 56,
+  "units": [
+    {
+      "id": "ku_1b6a712aa9a3a1e0e29a7120d7707e61",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The hotels search challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit, and the expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://hotels.use.x402atlas.com/search at 2026-12-03T11:07:30Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 11416. payment_required_value_bytes is 11396. full_response_header_bytes is 11665. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 11416, equal to the raw line. resource.tags count is 10. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 405. The body is 2118 bytes, SHA-256 52a8c46653e626e21a428670dae837c87133e522cdfc4d90c84cc6cbf80fe46a. x402Version 2. accepts 4. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:30Z",
+        "last_confirmed": "2026-12-03T11:07:30Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Hotels search 402 line is 11416 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "hotels.use.x402atlas.com",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/hotels.use.x402atlas.com/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://hotels.use.x402atlas.com/search'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://hotels.use.x402atlas.com/search",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:30Z. status 402. raw_payment_required_line_bytes 11416. payment_required_value_bytes 11396. full_response_header_bytes 11665. body_sha256 52a8c46653e626e21a428670dae837c87133e522cdfc4d90c84cc6cbf80fe46a. body_bytes 2118. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_696f8d0363080366a8d8f58ef50d251a",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Fathom assess challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit, and the expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://fathom-api.mioku-fathom.workers.dev/v1/assess at 2026-12-03T11:07:30Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is PAYMENT-REQUIRED. raw_payment_required_line_bytes is 11228. payment_required_value_bytes is 11208. full_response_header_bytes is 11889. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 11228, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 404. The body is 2 bytes, SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. x402Version 2. accepts 1. The unpaid offer amount field is 1000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:30Z",
+        "last_confirmed": "2026-12-03T11:07:30Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Fathom assess 402 line is 11228 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "fathom-api.mioku-fathom.workers.dev",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/fathom-api.mioku-fathom.workers.dev/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://fathom-api.mioku-fathom.workers.dev/v1/assess'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://fathom-api.mioku-fathom.workers.dev/v1/assess",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:30Z. status 402. raw_payment_required_line_bytes 11228. payment_required_value_bytes 11208. full_response_header_bytes 11889. body_sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. body_bytes 2. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_cef66a16793314e9c3d58025b0bc3254",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The shopperpulse merchant challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit. The expose list already names both payment headers.",
+        "detail": "Unpaid HTTP/1.1 GET of https://shopperpulse.theaslangroupllc.com/api/safety/merchant at 2026-12-03T11:07:30Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 9380. payment_required_value_bytes is 9360. full_response_header_bytes is 10005. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 9380, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE. Missing expose names: none. Wildcard star: no. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 204. The body is 908 bytes, SHA-256 88efccdaed4564fb88d7ac7752db3dd8fadd8fa991e395045e6ccfd249f695dd. x402Version 2. accepts 13. The unpaid offer amount field is 20000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:30Z",
+        "last_confirmed": "2026-12-03T11:07:30Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Shopperpulse merchant 402 line is 9380 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "shopperpulse.theaslangroupllc.com",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/shopperpulse.theaslangroupllc.com/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://shopperpulse.theaslangroupllc.com/api/safety/merchant'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://shopperpulse.theaslangroupllc.com/api/safety/merchant",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:30Z. status 402. raw_payment_required_line_bytes 9380. payment_required_value_bytes 9360. full_response_header_bytes 10005. body_sha256 88efccdaed4564fb88d7ac7752db3dd8fadd8fa991e395045e6ccfd249f695dd. body_bytes 908. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_9f6658c5b85f4284d4e80de861531d82",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Jexxa query challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit, and the expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.jexxa.org/v1/query at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is PAYMENT-REQUIRED. raw_payment_required_line_bytes is 9016. payment_required_value_bytes is 8996. full_response_header_bytes is 9587. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 9016, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 404. OPTIONS returned HTTP 404. The body is 2 bytes, SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. x402Version 2. accepts 1. The unpaid offer amount field is 5000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Jexxa query 402 line is 9016 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.jexxa.org",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/api.jexxa.org/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://api.jexxa.org/v1/query'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.jexxa.org/v1/query",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 9016. payment_required_value_bytes 8996. full_response_header_bytes 9587. body_sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. body_bytes 2. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_96f3ced439a6da4c685fb00ba0443ddf",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The readfetch challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit, and the expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://readfetch.com/v1/fetch at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 8692. payment_required_value_bytes is 8672. full_response_header_bytes is 9834. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 8692, equal to the raw line. resource.tags count is 6. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 402. The body is 9281 bytes, SHA-256 482db22c55781d6afe7fee30ee9ae8f206f04ad1430699310364aedf8893fe84. x402Version 2. accepts 1. The unpaid offer amount field is 1500 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Readfetch 402 line is 8692 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "readfetch.com",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/readfetch.com/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://readfetch.com/v1/fetch'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://readfetch.com/v1/fetch",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 8692. payment_required_value_bytes 8672. full_response_header_bytes 9834. body_sha256 482db22c55781d6afe7fee30ee9ae8f206f04ad1430699310364aedf8893fe84. body_bytes 9281. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_3b2ada302471d5bef50f4c971a8f1bfd",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The agents trust recommend challenge sends a PAYMENT-REQUIRED line over the 8190 byte limit. The expose list already names both payment headers.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.agents-trust.com/recommend?need=weather%20forecast&view=compact at 2026-12-03T11:07:30Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is PAYMENT-REQUIRED. raw_payment_required_line_bytes is 8284. payment_required_value_bytes is 8264. full_response_header_bytes is 9250. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 8284, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is PAYMENT-REQUIRED,PAYMENT-RESPONSE,PAYMENT-ERROR,x-at-request-id. Missing expose names: none. Wildcard star: no. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 204. The body is 6196 bytes, SHA-256 c5d92c77a69daa9516e4c481b23d93062617acf328e36a5c5cc4864d74781d87. x402Version 2. accepts 3. The unpaid offer amount field is 10000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is over 8190 bytes.",
+        "action": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:30Z",
+        "last_confirmed": "2026-12-03T11:07:30Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Agents trust recommend 402 line is 8284 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.agents-trust.com",
+          "code": "payment-required-line-over-8190",
+          "key": "x402/api.agents-trust.com/payment-required-line-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://api.agents-trust.com/recommend?need=weather%20forecast&view=compact'",
+            "Shorten the encoded PAYMENT-REQUIRED line, including CRLF, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.agents-trust.com/recommend?need=weather%20forecast&view=compact",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:30Z. status 402. raw_payment_required_line_bytes 8284. payment_required_value_bytes 8264. full_response_header_bytes 9250. body_sha256 c5d92c77a69daa9516e4c481b23d93062617acf328e36a5c5cc4864d74781d87. body_bytes 6196. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_9c4092a4a78b731c7fda21d755b0b27e",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The OneSource backing challenge keeps the PAYMENT-REQUIRED line at or under 8190 bytes and still sends a full header block over 8190. The expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.onesource.io/standard/v1/backing/current at 2026-12-03T11:07:30Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 7312. payment_required_value_bytes is 7292. full_response_header_bytes is 11069. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 7312, equal to the raw line. resource.tags count is absent. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 402. The body is 6334 bytes, SHA-256 72b0c0312498b245333abaf2e6ed2c327ac2c5957990c09c6799a797d7ed7b9d. x402Version 2. accepts 1. The unpaid offer amount field is 20000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is at or under 8190 bytes and the full header block is over 8190 bytes. The line and the full header are different measurements.",
+        "action": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:30Z",
+        "last_confirmed": "2026-12-03T11:07:30Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "OneSource backing full header is 11069 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.onesource.io",
+          "code": "full-response-header-over-8190",
+          "key": "x402/api.onesource.io/full-response-header-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://api.onesource.io/standard/v1/backing/current'",
+            "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.onesource.io/standard/v1/backing/current",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:30Z. status 402. raw_payment_required_line_bytes 7312. payment_required_value_bytes 7292. full_response_header_bytes 11069. body_sha256 72b0c0312498b245333abaf2e6ed2c327ac2c5957990c09c6799a797d7ed7b9d. body_bytes 6334. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_668d996308728c5576f92f8922d86ef0",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Vextorium inspect challenge keeps the PAYMENT-REQUIRED line at or under 8190 bytes and sends a full header block over 8190. The expose list names both payment headers.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.vextorium.com/v1/mcp-inspect at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 7560. payment_required_value_bytes is 7540. full_response_header_bytes is 10229. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 7560, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is PAYMENT-REQUIRED, PAYMENT-RESPONSE, Retry-After, Settlement-Overrides, WWW-Authenticate, Payment-Receipt. Missing expose names: none. Wildcard star: no. HEAD with curl -I returned HTTP 200. OPTIONS returned HTTP 403. The body is 6164 bytes, SHA-256 3d55e043841c083dc572b0942399f559820a3744b3d0361f214483c23c877d07. x402Version 2. accepts 8. The unpaid offer amount field is 5000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is at or under 8190 bytes and the full header block is over 8190 bytes. The line and the full header are different measurements.",
+        "action": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Vextorium inspect full header is 10229 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.vextorium.com",
+          "code": "full-response-header-over-8190",
+          "key": "x402/api.vextorium.com/full-response-header-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://api.vextorium.com/v1/mcp-inspect'",
+            "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.vextorium.com/v1/mcp-inspect",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 7560. payment_required_value_bytes 7540. full_response_header_bytes 10229. body_sha256 3d55e043841c083dc572b0942399f559820a3744b3d0361f214483c23c877d07. body_bytes 6164. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_70341e525c90523e33eb109f4b99ebe3",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Liquidvision pretrade challenge keeps the PAYMENT-REQUIRED line at or under 8190 bytes and sends a full header block over 8190. The expose list names both payment headers.",
+        "detail": "Unpaid HTTP/1.1 GET of https://liquidvision.app/api/v1/pretrade?symbol=BTC&side=long&leverage=20 at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 6148. payment_required_value_bytes is 6128. full_response_header_bytes is 8419. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 6148, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Payment-Price-USD, X-Credits-Remaining, X-Credits-Cost, X-Raw-Quota-Limit, X-Raw-Quota-Remaining, X-RateLimit-Limit, X-RateLimit-Remaining, X-Tier. Missing expose names: none. Wildcard star: no. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 402. The body is 7128 bytes, SHA-256 03f99f9349cd347c39a6f251626e364e6682f5a12eae89d2ff6b818c7326fe09. x402Version 2. accepts 2. The unpaid offer amount field is 50000 on eip155:42161. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is at or under 8190 bytes and the full header block is over 8190 bytes. The line and the full header are different measurements.",
+        "action": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Liquidvision pretrade full header is 8419 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "liquidvision.app",
+          "code": "full-response-header-over-8190",
+          "key": "x402/liquidvision.app/full-response-header-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://liquidvision.app/api/v1/pretrade?symbol=BTC&side=long&leverage=20'",
+            "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://liquidvision.app/api/v1/pretrade?symbol=BTC&side=long&leverage=20",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 6148. payment_required_value_bytes 6128. full_response_header_bytes 8419. body_sha256 03f99f9349cd347c39a6f251626e364e6682f5a12eae89d2ff6b818c7326fe09. body_bytes 7128. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_4157b09d529934d30a8c9b5b40c1269b",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Criptonlabs liquidity challenge keeps the PAYMENT-REQUIRED line at or under 8190 bytes and sends a full header block over 8190. The expose list is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.criptonlabs.com/v1/pro/xrpl/metrics/liquidity-stress at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is PAYMENT-REQUIRED. raw_payment_required_line_bytes is 7468. payment_required_value_bytes is 7448. full_response_header_bytes is 8349. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 7468, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 405. The body is 5832 bytes, SHA-256 f8fde90a55e6dc15b7a870e0d40a5c626c18c91e925e9c3c068bf8476bb6dadd. x402Version 2. accepts 7. The unpaid offer amount field is 43560 on solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line is at or under 8190 bytes and the full header block is over 8190 bytes. The line and the full header are different measurements.",
+        "action": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "header-budget"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Criptonlabs liquidity full header is 8349 bytes",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.criptonlabs.com",
+          "code": "full-response-header-over-8190",
+          "key": "x402/api.criptonlabs.com/full-response-header-over-8190",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer.",
+          "steps": [
+            "curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json 'https://api.criptonlabs.com/v1/pro/xrpl/metrics/liquidity-stress'",
+            "Bring the full response header block, including the status line and the blank line, to 8190 bytes or fewer."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.criptonlabs.com/v1/pro/xrpl/metrics/liquidity-stress",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 7468. payment_required_value_bytes 7448. full_response_header_bytes 8349. body_sha256 f8fde90a55e6dc15b7a870e0d40a5c626c18c91e925e9c3c068bf8476bb6dadd. body_bytes 5832. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110",
+            "observed_at": "2026-12-03",
+            "note": "HTTP field lines and the header block are counted with CRLF. The budget used here is 8190 bytes."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_0f1042981d36c7a53cd5819422168baa",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Bitrefill gift card 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent, so browser script cannot read PAYMENT-REQUIRED.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.bitrefill.com/x402/gift-cards/search at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 5952. payment_required_value_bytes is 5932. full_response_header_bytes is 6448. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 5952, equal to the raw line. resource.tags count is 6. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 200. The body is 4447 bytes, SHA-256 12f3e26be744837a0669b8e8035fce05bd9fc06955c30d3fa65b66656e973945. x402Version 2. accepts 7. The unpaid offer amount field is 2000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Bitrefill gift card search hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.bitrefill.com",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.bitrefill.com/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.bitrefill.com/x402/gift-cards/search' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.bitrefill.com/x402/gift-cards/search",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 5952. payment_required_value_bytes 5932. full_response_header_bytes 6448. body_sha256 12f3e26be744837a0669b8e8035fce05bd9fc06955c30d3fa65b66656e973945. body_bytes 4447. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_19e544c5941ed8ba46231bb7c53c165a",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Financial Datasets prices 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.financialdatasets.ai/prices at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 4032. payment_required_value_bytes is 4012. full_response_header_bytes is 4915. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 4032, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 400. OPTIONS returned HTTP 200. The body is 143 bytes, SHA-256 6630f7960aacb5f11782352f00ed694249ccac9c5ef9e1d232d59a1a0537abc9. x402Version 2. accepts 1. The unpaid offer amount field is 20000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Financial Datasets prices hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.financialdatasets.ai",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.financialdatasets.ai/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.financialdatasets.ai/prices' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.financialdatasets.ai/prices",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 4032. payment_required_value_bytes 4012. full_response_header_bytes 4915. body_sha256 6630f7960aacb5f11782352f00ed694249ccac9c5ef9e1d232d59a1a0537abc9. body_bytes 143. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_56cf5014b41fcb3757b8c129458d5e1c",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Kadec0 startup-domain 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.kadec0.xyz/v1/startup-domain-check at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 2884. payment_required_value_bytes is 2864. full_response_header_bytes is 3244. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 2884, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 405. The body is 2147 bytes, SHA-256 69ce82fe3aafb9fd6e685b38d94e308dc013d4c0c3b84dd2ffe9674fc521765c. x402Version 2. accepts 1. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Kadec0 startup check hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.kadec0.xyz",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.kadec0.xyz/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.kadec0.xyz/v1/startup-domain-check' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.kadec0.xyz/v1/startup-domain-check",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 2884. payment_required_value_bytes 2864. full_response_header_bytes 3244. body_sha256 69ce82fe3aafb9fd6e685b38d94e308dc013d4c0c3b84dd2ffe9674fc521765c. body_bytes 2147. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_810356163b912874109a7ff96c7781c1",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Apify prepaid-token 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://agi.apify.com/protocols/x402/prepaid-tokens at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 4452. payment_required_value_bytes is 4432. full_response_header_bytes is 4706. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 4452, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 200. The body is 3323 bytes, SHA-256 eb62e23c39441d61390cbf06d917d57828f8a27a552927aaf02059129be3fc75. x402Version 2. accepts 3. The unpaid offer amount field is 1000000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Apify prepaid tokens hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "agi.apify.com",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/agi.apify.com/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://agi.apify.com/protocols/x402/prepaid-tokens' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 4452. payment_required_value_bytes 4432. full_response_header_bytes 4706. body_sha256 eb62e23c39441d61390cbf06d917d57828f8a27a552927aaf02059129be3fc75. body_bytes 3323. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_874b3c96bec1ef61eb5228dd51941d1f",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Hyperextend candle 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.hyperextend.xyz/v1/candles/BTC/1m/latest at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 5088. payment_required_value_bytes is 5068. full_response_header_bytes is 5277. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 5088, equal to the raw line. resource.tags count is 8. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 405. The body is 3605 bytes, SHA-256 c74c10c973e9f47c64c81ce12a6a94a73f17da542d67d9836c682a0bdaa5b9f2. x402Version 2. accepts 3. The unpaid offer amount field is 2000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Hyperextend candles hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.hyperextend.xyz",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.hyperextend.xyz/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.hyperextend.xyz/v1/candles/BTC/1m/latest' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.hyperextend.xyz/v1/candles/BTC/1m/latest",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 5088. payment_required_value_bytes 5068. full_response_header_bytes 5277. body_sha256 c74c10c973e9f47c64c81ce12a6a94a73f17da542d67d9836c682a0bdaa5b9f2. body_bytes 3605. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_25c4c2327d5c234fb950d7175e0bce12",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Telemost entities 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.telemost.io/v1/data/entities at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 2644. payment_required_value_bytes is 2624. full_response_header_bytes is 3315. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 2644, equal to the raw line. resource.tags count is 9. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 204. The body is 2 bytes, SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. x402Version 2. accepts 2. The unpaid offer amount field is 16500 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Telemost entities hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.telemost.io",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.telemost.io/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.telemost.io/v1/data/entities' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.telemost.io/v1/data/entities",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 2644. payment_required_value_bytes 2624. full_response_header_bytes 3315. body_sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. body_bytes 2. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_94dbbf83a4987003ede8d54ac3af2e1d",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Lonestar trades 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://capitol.lonestaroracle.xyz/trades at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 5312. payment_required_value_bytes is 5292. full_response_header_bytes is 5611. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 5312, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 204. The body is 1267 bytes, SHA-256 9f5bc93824a1d41dc4fe16b7dadcdfd89754aa4fc3ee2475697b944b42ea962c. x402Version 2. accepts 4. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Lonestar trades hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "capitol.lonestaroracle.xyz",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/capitol.lonestaroracle.xyz/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://capitol.lonestaroracle.xyz/trades' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://capitol.lonestaroracle.xyz/trades",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 5312. payment_required_value_bytes 5292. full_response_header_bytes 5611. body_sha256 9f5bc93824a1d41dc4fe16b7dadcdfd89754aa4fc3ee2475697b944b42ea962c. body_bytes 1267. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_3a7a0f42016351fd1b99f0f99319a283",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The RDX arbitrage 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://dex.rdxdata.xyz/v1/dex/arbitrage at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 6132. payment_required_value_bytes is 6112. full_response_header_bytes is 6456. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 6132, equal to the raw line. resource.tags count is 5. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 405. OPTIONS returned HTTP 405. The body is 4582 bytes, SHA-256 d63b51d8d31000480fc354177f29198b15393f6430ad3217a9b82162ecc6329b. x402Version 2. accepts 1. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "RDX arbitrage hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "dex.rdxdata.xyz",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/dex.rdxdata.xyz/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://dex.rdxdata.xyz/v1/dex/arbitrage' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://dex.rdxdata.xyz/v1/dex/arbitrage",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 6132. payment_required_value_bytes 6112. full_response_header_bytes 6456. body_sha256 d63b51d8d31000480fc354177f29198b15393f6430ad3217a9b82162ecc6329b. body_bytes 4582. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_6364f97488cf7be660f21fab4df6da88",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The Compatify query 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://api.compatify.io/v1/query at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is payment-required. raw_payment_required_line_bytes is 6556. payment_required_value_bytes is 6536. full_response_header_bytes is 7570. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 6556, equal to the raw line. resource.tags count is 7. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 402. OPTIONS returned HTTP 402. The body is 4901 bytes, SHA-256 31441f00797296edeaca80860bb456e9c8e2eeaf56de1178975b31e7784bfbb8. x402Version 2. accepts 1. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Compatify query hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "api.compatify.io",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/api.compatify.io/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://api.compatify.io/v1/query' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://api.compatify.io/v1/query",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 6556. payment_required_value_bytes 6536. full_response_header_bytes 7570. body_sha256 31441f00797296edeaca80860bb456e9c8e2eeaf56de1178975b31e7784bfbb8. body_bytes 4901. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_3cd7467e794b46f9b1281c88b6900dd3",
+      "version": 1,
+      "domains": [
+        "x402",
+        "http-headers"
+      ],
+      "insight": {
+        "summary": "The QuickAI signal 402 is bazaar ready and under the 8190 byte line and header caps. Access-Control-Expose-Headers is absent.",
+        "detail": "Unpaid HTTP/1.1 GET of https://signal.quickai.build/signal at 2026-12-03T11:07:31Z returned HTTP/1.1 402 Payment Required. Redirects were not followed. The on-wire header name is Payment-Required. raw_payment_required_line_bytes is 7552. payment_required_value_bytes is 7532. full_response_header_bytes is 7842. The reconstructed line is the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, and that length is 7552, equal to the raw line. resource.tags count is 4. bazaar_header_ready is true. Access-Control-Expose-Headers is absent. Missing expose names: payment-required, payment-response. A wildcard star was not sent. HEAD with curl -I returned HTTP 400. OPTIONS returned HTTP 404. The body is 2 bytes, SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. x402Version 2. accepts 1. The unpaid offer amount field is 50000 on eip155:8453. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none. The raw line and the full header block are both at or under 8190 bytes, so the failing browser check is the expose list. bazaar_header_ready is true only when extensions.bazaar.info and extensions.bazaar.schema are both objects.",
+        "action": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "x402"
+        ],
+        "pattern": "browser-exposable-bazaar-header"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:07:31Z",
+        "last_confirmed": "2026-12-03T11:07:31Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "QuickAI signal hides PAYMENT-REQUIRED",
+        "neomorphic:signature": {
+          "surface": "x402",
+          "provider": "signal.quickai.build",
+          "code": "browser-exposable-bazaar-header",
+          "key": "x402/signal.quickai.build/browser-exposable-bazaar-header",
+          "http": 402,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them.",
+          "steps": [
+            "node actions/x402-cors-and-tags-check/bin/check.mjs --url 'https://signal.quickai.build/signal' --no-preflight --json",
+            "Name PAYMENT-REQUIRED and PAYMENT-RESPONSE in Access-Control-Expose-Headers. A value of * does not name them."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://signal.quickai.build/signal",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:07:31Z. status 402. raw_payment_required_line_bytes 7552. payment_required_value_bytes 7532. full_response_header_bytes 7842. body_sha256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a. body_bytes 2. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://fetch.spec.whatwg.org/#http-access-control-expose-headers",
+            "observed_at": "2026-12-03",
+            "note": "Access-Control-Expose-Headers must list the header names a browser script may read. A star does not name PAYMENT-REQUIRED."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "seller",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_414bfeeff1f2cc3ceaad2a0993fb2e37",
+      "version": 1,
+      "domains": [
+        "mcp"
+      ],
+      "insight": {
+        "summary": "POST initialize on the 13f MCP endpoint returns HTTP 401 JSON with no jsonrpc field.",
+        "detail": "GET https://13f.ai/api/mcp at 2026-12-03T11:07:32Z returned HTTP/1.1 405 Method Not Allowed. Allow is POST, OPTIONS. body_bytes 177. body_sha256 73bd7e1e06a7a70523e8f804c67f15107e56e23afae05ef85a91935435d87099. full_response_header_bytes 1714. POST initialize protocolVersion 2025-03-26 at 2026-12-03T11:10:03Z returned HTTP/1.1 401 Unauthorized. full_response_header_bytes 1797. body_bytes 308. body_sha256 39fdd46eda3d92226e2a3057aed3280181d70feae8cc45a58ba73b549f1e1bca. Content-Type application/json. The JSON body has an error object whose code is the string missing_api_key. It has no jsonrpc field and no result. This is not a JSON-RPC error envelope. No tools/call was sent. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none.",
+        "action": "Return a JSON-RPC object for initialize, with jsonrpc 2.0, or a result that selects protocolVersion 2025-03-26."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "mcp"
+        ],
+        "pattern": "mcp-initialize"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:10:03Z",
+        "last_confirmed": "2026-12-03T11:10:03Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "13f initialize body is not JSON-RPC",
+        "neomorphic:signature": {
+          "surface": "mcp",
+          "provider": "13f.ai",
+          "code": "initialize-not-jsonrpc",
+          "key": "mcp/13f.ai/initialize-not-jsonrpc",
+          "http": 401,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Return a JSON-RPC object for initialize, with jsonrpc 2.0, or a result that selects protocolVersion 2025-03-26.",
+          "steps": [
+            "python3 actions/mcp-wire-check/mcp_wire_check.py --url 'https://13f.ai/api/mcp' --json",
+            "Return a JSON-RPC object for initialize, with jsonrpc 2.0, or a result that selects protocolVersion 2025-03-26."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://13f.ai/api/mcp",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 POST initialize at 2026-12-03T11:10:03Z. status 401. body_sha256 39fdd46eda3d92226e2a3057aed3280181d70feae8cc45a58ba73b549f1e1bca. body_bytes 308. full_response_header_bytes 1797. dead_host none. GET status 405."
+          },
+          {
+            "kind": "doc",
+            "url": "https://modelcontextprotocol.io/specification/2025-03-26/basic/transports",
+            "observed_at": "2026-12-03",
+            "note": "Streamable HTTP initialize offers protocolVersion 2025-03-26 and expects a JSON-RPC result or error. tools/call was not sent."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "mcp-a2a",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_56a275ba8f89c84b0cd1ab8289e386b7",
+      "version": 1,
+      "domains": [
+        "mcp"
+      ],
+      "insight": {
+        "summary": "POST initialize on the Aunoo MCP endpoint returns HTTP 403 JSON-RPC error -32600, origin not allowed.",
+        "detail": "GET https://agentic.aunoo.ai/mcp at 2026-12-03T11:07:32Z returned HTTP/1.1 405 Method Not Allowed. Allow is POST. body_bytes 0. body_sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. full_response_header_bytes 199. POST initialize protocolVersion 2025-03-26 at 2026-12-03T11:10:04Z returned HTTP/1.1 403 Forbidden. full_response_header_bytes 210. body_bytes 82. body_sha256 b63c1428ce92639232786aaaf4b2428a81a0cdece6834a347f5f22dafdb8c9be. Content-Type application/json. The JSON-RPC error code is -32600 and the message is origin not allowed. The request Origin was https://example.com. jsonrpc is 2.0 and id is null. No tools/call was sent. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none.",
+        "action": "Accept the documented browser Origin on initialize, or return a JSON-RPC result for a public read-only client."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "mcp"
+        ],
+        "pattern": "mcp-initialize"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:10:04Z",
+        "last_confirmed": "2026-12-03T11:10:04Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "Aunoo initialize rejects this Origin",
+        "neomorphic:signature": {
+          "surface": "mcp",
+          "provider": "agentic.aunoo.ai",
+          "code": "initialize-origin-rejected",
+          "key": "mcp/agentic.aunoo.ai/initialize-origin-rejected",
+          "http": 403,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Accept the documented browser Origin on initialize, or return a JSON-RPC result for a public read-only client.",
+          "steps": [
+            "python3 actions/mcp-wire-check/mcp_wire_check.py --url 'https://agentic.aunoo.ai/mcp' --json",
+            "Accept the documented browser Origin on initialize, or return a JSON-RPC result for a public read-only client."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://agentic.aunoo.ai/mcp",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 POST initialize at 2026-12-03T11:10:04Z. status 403. body_sha256 b63c1428ce92639232786aaaf4b2428a81a0cdece6834a347f5f22dafdb8c9be. body_bytes 82. full_response_header_bytes 210. dead_host none. GET status 405."
+          },
+          {
+            "kind": "doc",
+            "url": "https://modelcontextprotocol.io/specification/2025-03-26/basic/transports",
+            "observed_at": "2026-12-03",
+            "note": "Streamable HTTP initialize offers protocolVersion 2025-03-26 and expects a JSON-RPC result or error. tools/call was not sent."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "mcp-a2a",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_909bed56ab6bd185a449e2e64368f41c",
+      "version": 1,
+      "domains": [
+        "mcp"
+      ],
+      "insight": {
+        "summary": "POST initialize on the AnimeAPI MCP endpoint returns HTTP 401 JSON-RPC error -32001, Authentication required.",
+        "detail": "GET https://animeapi.ai/mcp at 2026-12-03T11:07:32Z returned HTTP/1.1 405 Method Not Allowed. Allow is POST, OPTIONS. body_bytes 115. body_sha256 6f290dc853dbb2b80e263e5606a2a20b0818e6196be6070ac437f988e6b8f6ba. full_response_header_bytes 809. POST initialize protocolVersion 2025-03-26 at 2026-12-03T11:10:03Z returned HTTP/1.1 401 Unauthorized. full_response_header_bytes 895. body_bytes 87. body_sha256 d79d67cfb9ba0ae1fbe2f988f7b9248c1276b24fbfbd7b4ab956aec0dcd402f2. Content-Type application/json. The JSON-RPC error code is -32001 and the message is Authentication required. jsonrpc is 2.0 and id is null. There is no result and no protocolVersion. No tools/call was sent. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none.",
+        "action": "Return an initialize result for the unpaid read, or document the auth challenge without dropping the JSON-RPC envelope."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "mcp"
+        ],
+        "pattern": "mcp-initialize"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:10:03Z",
+        "last_confirmed": "2026-12-03T11:10:03Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "AnimeAPI initialize requires auth",
+        "neomorphic:signature": {
+          "surface": "mcp",
+          "provider": "animeapi.ai",
+          "code": "initialize-auth-rejected",
+          "key": "mcp/animeapi.ai/initialize-auth-rejected",
+          "http": 401,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Return an initialize result for the unpaid read, or document the auth challenge without dropping the JSON-RPC envelope.",
+          "steps": [
+            "python3 actions/mcp-wire-check/mcp_wire_check.py --url 'https://animeapi.ai/mcp' --json",
+            "Return an initialize result for the unpaid read, or document the auth challenge without dropping the JSON-RPC envelope."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://animeapi.ai/mcp",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 POST initialize at 2026-12-03T11:10:03Z. status 401. body_sha256 d79d67cfb9ba0ae1fbe2f988f7b9248c1276b24fbfbd7b4ab956aec0dcd402f2. body_bytes 87. full_response_header_bytes 895. dead_host none. GET status 405."
+          },
+          {
+            "kind": "doc",
+            "url": "https://modelcontextprotocol.io/specification/2025-03-26/basic/transports",
+            "observed_at": "2026-12-03",
+            "note": "Streamable HTTP initialize offers protocolVersion 2025-03-26 and expects a JSON-RPC result or error. tools/call was not sent."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "mcp-a2a",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_ec2e8b672ffff5fdfac2a5d07588d32d",
+      "version": 1,
+      "domains": [
+        "a2a"
+      ],
+      "insight": {
+        "summary": "The OKF Index agent card is HTTP 200 JSON and the version string is absent.",
+        "detail": "GET https://okfindex.com/.well-known/agent-card.json at 2026-12-03T11:10:04Z returned HTTP/1.1 200 OK. Content-Type application/json; charset=utf-8. body_bytes 24015. body_sha256 d6c72ec4f94b5be4a81a8dcd08461fe91443db21195eb96cab3d2fce909ef428. full_response_header_bytes 407. name is OKF Index. url is https://okfindex.com. capabilities is an object whose keys include authentication, pushNotifications, and streaming. skills is a list of 24 items. The version field is absent. protocolVersion is absent. supportedInterfaces is absent. interfaces is a list of 1 item whose transport is streamable-http and whose url is https://okfindex.com/mcp. protocol is mcp. signatures is absent. A v0.3 reading requires a version string. No task was posted. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none.",
+        "action": "Add a non-empty version string to /.well-known/agent-card.json."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "a2a"
+        ],
+        "pattern": "agent-card"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:10:04Z",
+        "last_confirmed": "2026-12-03T11:10:04Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "OKF Index card omits version",
+        "neomorphic:signature": {
+          "surface": "a2a",
+          "provider": "okfindex.com",
+          "code": "agent-card-version-missing",
+          "key": "a2a/okfindex.com/agent-card-version-missing",
+          "http": 200,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Add a non-empty version string to /.well-known/agent-card.json.",
+          "steps": [
+            "python3 actions/a2a-card-lint/a2a_card_lint.py --url 'https://okfindex.com' --json",
+            "Add a non-empty version string to /.well-known/agent-card.json."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://okfindex.com/.well-known/agent-card.json",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:10:04Z. status 200. body_sha256 d6c72ec4f94b5be4a81a8dcd08461fe91443db21195eb96cab3d2fce909ef428. body_bytes 24015. full_response_header_bytes 407. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://a2a-protocol.org/latest/specification/",
+            "observed_at": "2026-12-03",
+            "note": "The agent card is the JSON object at /.well-known/agent-card.json. No task was posted."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "mcp-a2a",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    },
+    {
+      "id": "ku_15ee99b4d3241b165e895e3d2ee1dc25",
+      "version": 1,
+      "domains": [
+        "a2a"
+      ],
+      "insight": {
+        "summary": "The A2A Cards registry card is HTTP 200 JSON and the top-level url string is absent.",
+        "detail": "GET https://a2acards.com/.well-known/agent-card.json at 2026-12-03T11:10:03Z returned HTTP/1.1 200 OK. Content-Type application/json; charset=utf-8. body_bytes 1681. body_sha256 386d0c5a9ef97365b17d1f60e8da69aa9402c7a86cee8042b3c9bcb2056bacc0. full_response_header_bytes 809. name is A2A Cards Registry. version is 0.1.0. capabilities is an object. skills is a list of 2 items. The top-level url field is absent. supportedInterfaces has 1 item with protocolBinding HTTP+JSON, protocolVersion 1.0, and url https://a2acards.com/registry/index.json. signatures is absent. A client that reads only the top-level url string does not see an endpoint. No task was posted. No payment was sent. Verified receipts at or above 10 USD: 0. dead_host none.",
+        "action": "Put an https URL on the top-level url field, or keep the supportedInterfaces URL and publish the same URL at the top level."
+      },
+      "context": {
+        "languages": [
+          "http"
+        ],
+        "frameworks": [
+          "a2a"
+        ],
+        "pattern": "agent-card"
+      },
+      "evidence": {
+        "confidence": 1.0,
+        "confirmations": 1,
+        "first_observed": "2026-12-03T11:10:03Z",
+        "last_confirmed": "2026-12-03T11:10:03Z"
+      },
+      "tier": "public",
+      "created_by": "research:commons-batch-18",
+      "flags": [],
+      "extensions": {
+        "neomorphic:title": "A2A Cards card has no top-level url",
+        "neomorphic:signature": {
+          "surface": "a2a",
+          "provider": "a2acards.com",
+          "code": "agent-card-url-not-top-level",
+          "key": "a2a/a2acards.com/agent-card-url-not-top-level",
+          "http": 200,
+          "environment": "unpaid HTTP/1.1, X-Pilot-QA 1, no payment header",
+          "versions": "x-twitter-agentic-research v1.7"
+        },
+        "neomorphic:status": "open",
+        "neomorphic:fix": {
+          "summary": "Put an https URL on the top-level url field, or keep the supportedInterfaces URL and publish the same URL at the top level.",
+          "steps": [
+            "python3 actions/a2a-card-lint/a2a_card_lint.py --url 'https://a2acards.com' --json",
+            "Put an https URL on the top-level url field, or keep the supportedInterfaces URL and publish the same URL at the top level."
+          ]
+        },
+        "neomorphic:sources": [
+          {
+            "kind": "observation",
+            "url": "https://a2acards.com/.well-known/agent-card.json",
+            "observed_at": "2026-12-03",
+            "note": "Unpaid HTTP/1.1 GET at 2026-12-03T11:10:03Z. status 200. body_sha256 386d0c5a9ef97365b17d1f60e8da69aa9402c7a86cee8042b3c9bcb2056bacc0. body_bytes 1681. full_response_header_bytes 809. dead_host none."
+          },
+          {
+            "kind": "doc",
+            "url": "https://a2a-protocol.org/latest/specification/",
+            "observed_at": "2026-12-03",
+            "note": "The agent card is the JSON object at /.well-known/agent-card.json. No task was posted."
+          }
+        ],
+        "neomorphic:author": {
+          "kind": "unsigned"
+        },
+        "neomorphic:escalation": "mcp-a2a",
+        "neomorphic:observed_at": "2026-12-03",
+        "neomorphic:updated_at": "2026-12-03",
+        "neomorphic:stale_after": "2026-12-17"
+      }
+    }
+  ]
+}
