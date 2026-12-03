@@ -8,7 +8,7 @@
     "payment_required_raw_line_bytes": "Bytes of the single PAYMENT-REQUIRED header line as curl wrote it, including the terminating CRLF.",
     "reconstructed_line_bytes": "Byte length of PAYMENT-REQUIRED: plus the header value plus CRLF. This is the line the public checker in actions/x402-cors-and-tags-check measures, and it fails when the value or this line is greater than 8190.",
     "total_response_header_bytes": "Byte length of the curl -D header file, including the status line, every header line, and the blank line. curl size_header matched this length on every probe.",
-    "pr36_correction": "Pull request 36 stored payment_required_line_bytes equal to the raw line with the CRLF removed, while its text said the count included CRLF. Its summary high of 11873 bytes is the klimalabs header block with the status line removed."
+    "pr36_correction": "Pull request 36 stored payment_required_line_bytes equal to the raw line with the CRLF removed, while its text said the count included CRLF. Its summary high of 11873 bytes is PR 36's stored klimalabs header-block count."
   },
   "duplicate_check": {
     "live_unit_count": 258,
@@ -462,8 +462,8 @@
         "http-headers"
       ],
       "insight": {
-        "summary": "The detect-file-type 402 sends a PAYMENT-REQUIRED line of 8604 bytes including CRLF. The header value is 8584 bytes, within 8190.",
-        "detail": "Unpaid HTTP/1.1 GET of https://convert.guru/api/x402/v1/detect-file-type at 2026-12-03T00:05:33Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8604 bytes including its CRLF. The header value is 8584 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8604 bytes. The full response header block, status line included, is 10291 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 12689 bytes, SHA-256 f234c9d506c42a07090d453a771cfe0874f3a0b690e20e7570805d0cc8f9339e. The header is x402Version 2 with 4 accepts (scheme exact, network eip155:8453, amount 2000; scheme exact, network eip155:137, amount 2000; scheme exact, network eip155:42161, amount 2000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 2000). resource.url is https://convert.guru/api/x402/v1/detect-file-type. Access-Control-Expose-Headers names PAYMENT-REQUIRED. resource.tags has 18 entries. A check that looks only at the value length misses this line.",
+        "summary": "The detect-file-type 402 sends a PAYMENT-REQUIRED line of 8604 bytes including CRLF. The header value is 8584 bytes. Both measurements exceed 8190 bytes.",
+        "detail": "Unpaid HTTP/1.1 GET of https://convert.guru/api/x402/v1/detect-file-type at 2026-12-03T00:05:33Z returned HTTP/1.1 402 Payment Required. The on-wire header name is PAYMENT-REQUIRED. The raw PAYMENT-REQUIRED line is 8604 bytes including its CRLF. The header value is 8584 bytes. The reconstructed line, the 18 byte prefix PAYMENT-REQUIRED: plus the value plus CRLF, is 8604 bytes. The full response header block, status line included, is 10291 bytes. The value is over 8190 bytes, and the raw line is over 8190 bytes. The body is 12689 bytes, SHA-256 f234c9d506c42a07090d453a771cfe0874f3a0b690e20e7570805d0cc8f9339e. The header is x402Version 2 with 4 accepts (scheme exact, network eip155:8453, amount 2000; scheme exact, network eip155:137, amount 2000; scheme exact, network eip155:42161, amount 2000; scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 2000). resource.url is https://convert.guru/api/x402/v1/detect-file-type. Access-Control-Expose-Headers names PAYMENT-REQUIRED. resource.tags has 18 entries.",
         "action": "Shorten the raw PAYMENT-REQUIRED line, including the name, colon, space, value, and CRLF, to 8190 bytes or fewer."
       },
       "context": {
@@ -486,7 +486,7 @@
       "created_by": "research:wave-9-commons-batch15",
       "flags": [],
       "extensions": {
-        "neomorphic:title": "PAYMENT-REQUIRED line over 8190 bytes while the value is within 8190",
+        "neomorphic:title": "PAYMENT-REQUIRED value and line both exceed 8190 bytes",
         "neomorphic:signature": {
           "surface": "x402",
           "provider": "x402-http",

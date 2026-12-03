@@ -22,11 +22,11 @@ The other 14 drafts still reproduce. The five-host oversized-header draft is spl
 
 ## Header correction
 
-Pull request 36 stored klimalabs `payment_required_line_bytes` 11578 and `header_block_bytes` 11873, and the summary called 11873 the high PAYMENT-REQUIRED size. This probe measures the raw line at 11580 bytes including CRLF. 11578 is that line with the CRLF removed. 11873 is the earlier header block with the status line removed. The fresh full header file is 11885 bytes. Eighteen of the nineteen payment lines match the stored line once the CRLF is removed. The massive tickers line grew from stored 3146 to fresh 3222 without CRLF, 3224 with CRLF.
+Pull request 36 stored klimalabs `payment_required_line_bytes` 11578 and `header_block_bytes` 11873, and the summary called 11873 the high PAYMENT-REQUIRED size. This probe measures the raw line at 11580 bytes including CRLF. 11578 is that line with the CRLF removed. 11873 is PR 36's stored header-block count. The fresh full header file is 11885 bytes. Eighteen of the nineteen payment lines match the stored line once the CRLF is removed. The massive tickers line grew from stored 3146 to fresh 3222 without CRLF, 3224 with CRLF.
 
 ## skills.sh
 
-`https://www.skills.sh/epistemedeus/x402-data-gateway-skills` lists eight skills and omits `neomorphic-lab-doctor`, `mcp-wire-check`, and `a2a-card-lint`. The public skills CLI indexes a skill after a counted install telemetry event, and a merge does not send that event. The three `SKILL.md` files on `main` already have a string `name` and `description`, and `metadata.internal` is absent. Search at 2026-12-03T00:10:17Z returned count 0 for each of the three names. Their download URLs returned `{"error":"not_found"}`. The next step is a real install by a person, with telemetry enabled, outside CI. This packet sent no install and no telemetry.
+The cached [skills.sh directory page](https://www.skills.sh/epistemedeus/x402-data-gateway-skills) predates the merge. It displayed eight total installs and linked nine skill slugs. Search at 2026-12-03T00:10:17Z returned count 0 for `neomorphic-lab-doctor`, `mcp-wire-check`, and `a2a-card-lint`. Their download endpoints returned HTTP 404. The three `SKILL.md` files on `main` already meet local discovery requirements. The pinned CLI can report an install event for a confirmed public repo when telemetry is enabled. The server indexing trigger remains unverified. This packet ran no install and sent no telemetry. Count any separately authorized owner distribution check as QA and track customer demand independently. [Pinned CLI source](https://github.com/vercel-labs/skills/blob/e097e34892e30a76539f93a228a84a321321c2f7/src/commands/add/add.ts)
 
 ## Duplicates
 
