@@ -227,6 +227,22 @@ class ExternalSignalCollectorTest(unittest.TestCase):
             "web-extract",
         ))
 
+    def test_listing_requires_repository_scope_and_a_usable_response(self):
+        def fetch(url, _headers):
+            name = COLLECTOR.query_token(url)
+            if name == "unscoped":
+                return 200, json.dumps({"skills": [{"name": name, "installs": 42}]}), {}
+            if name == "conflicting":
+                return 200, json.dumps({"skills": [{"name": name, "skillId": "other", "source": SOURCE}]}), {}
+            if name == "unavailable":
+                return 503, json.dumps({"skills": [{"skillId": name, "source": SOURCE}]}), {}
+            return 200, json.dumps({"skills": [{"skillId": name, "source": SOURCE}]}), {}
+
+        names = ["unscoped", "conflicting", "unavailable", "valid"]
+        rows = COLLECTOR.collect_skills(fetch, {}, names)["skills"]
+        self.assertEqual([row["listing_status"] for row in rows], ["unlisted", "unlisted", "unknown", "listed"])
+        self.assertTrue(all(row["installs"] is None for row in rows))
+
     def test_dynamic_discovery_reads_main_skill_md_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

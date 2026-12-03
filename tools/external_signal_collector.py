@@ -197,29 +197,36 @@ def row_matches_skill(item, skill_name):
     if not isinstance(item, dict) or not SKILL_ID_RE.fullmatch(skill_name):
         return False
     source = item.get("source")
-    if source is not None and source != SOURCE:
+    if source != SOURCE:
         return False
     expected = {
         skill_name,
         f"{SOURCE}/{skill_name}",
     }
-    for key in ("id", "skillId", "name"):
+    if "skillId" in item:
+        return isinstance(item["skillId"], str) and item["skillId"] in expected
+    for key in ("id", "name"):
         value = item.get(key)
         if isinstance(value, str) and value in expected:
             return True
     return False
 
 
-def installs_for_query(url, skill_name, document):
-    """Return installs only for an exact id or name on a q=<skill-name> search."""
+def matching_search_row(url, skill_name, document):
     if query_token(url) != skill_name:
         return None
     if not isinstance(document, dict) or not isinstance(document.get("skills"), list):
         return None
     for item in document["skills"]:
         if row_matches_skill(item, skill_name):
-            return count(item.get("installs"))
+            return item
     return None
+
+
+def installs_for_query(url, skill_name, document):
+    """Return installs only for an exact, repository-scoped skill match."""
+    row = matching_search_row(url, skill_name, document)
+    return count(row.get("installs")) if row is not None else None
 
 
 def collect_skills(fetch, headers, skill_names):
@@ -236,7 +243,7 @@ def collect_skills(fetch, headers, skill_names):
         "method": (
             "Skill names were read from skills/*/SKILL.md on main. "
             "Each name was queried as https://skills.sh/api/search?q=<skill-name>&owner=epistemedeus. "
-            "installs is set only when a returned row id or name equals that skill name. "
+            "An exact match requires this repository as source and the queried skill identity. "
             "A response that omits q= is not used. "
             "Unrelated rows, including default trending rows, are not attached."
         ),
@@ -250,7 +257,9 @@ def collect_skills(fetch, headers, skill_names):
         search_status, search_body, _search_headers = fetch(url, headers)
         search = try_json(decode(search_body))
         search_count = count(search.get("count")) if isinstance(search, dict) else None
-        installs = installs_for_query(url, skill_name, search)
+        usable = search_status == 200 and isinstance(search, dict) and isinstance(search.get("skills"), list)
+        matched = matching_search_row(url, skill_name, search) if usable else None
+        installs = count(matched.get("installs")) if matched is not None else None
         row = {
             "skillId": skill_name,
             "source": SOURCE,
@@ -258,8 +267,11 @@ def collect_skills(fetch, headers, skill_names):
             "search_status": search_status,
             "search_count": search_count,
             "installs": installs,
+            "listing_status": "listed" if matched is not None else "unlisted" if usable else "unknown",
         }
-        if installs is None:
+        if not usable:
+            row["note"] = "The search result could not establish listing status."
+        elif matched is None:
             row["note"] = "No returned row has an id or name that matches this skill."
         skills.append(row)
     result["skills"] = skills
