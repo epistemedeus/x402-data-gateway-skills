@@ -1,5 +1,5 @@
 name: WebMCP lint
-description: Unpaid read-only lint of document.modelContext.registerTool and legacy navigator.modelContext.
+description: Unpaid read-only lint of canonical document.modelContext.registerTool, removed navigator.modelContext, and emerging window.toolManager.
 author: SameDayDesk
 branding:
   icon: cpu
@@ -35,6 +35,9 @@ outputs:
   warning_count:
     description: Number of warning findings.
     value: ${{ steps.check.outputs.warning_count }}
+  info_count:
+    description: Number of informational findings. Info does not fail the step, including when strict is true.
+    value: ${{ steps.check.outputs.info_count }}
   json:
     description: JSON report. A migration or starter snippet is present only on the finding that needs it.
     value: ${{ steps.check.outputs.json }}

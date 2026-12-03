@@ -1,17 +1,26 @@
 # WebMCP lint
 
-Zero-dependency MIT GitHub Action and Python 3 CLI. It scans local HTML, JavaScript, and TypeScript, or it GETs one public page, for the published WebMCP registration shape.
+Zero-dependency MIT GitHub Action and Python 3 CLI, version 2.0.0. It scans local HTML, JavaScript, and TypeScript, or it GETs one public page, for the published WebMCP registration shape.
 
 The Web Machine Learning Community Group report is https://webmachinelearning.github.io/webmcp/ . That report's call shape is `document.modelContext.registerTool(tool, options)`. The tool object carries `name`, `description`, `inputSchema`, `annotations`, and `execute`. The options object carries `signal`, an `AbortSignal` that unregisters the tool when aborted. The report is a Community Group draft. It is not a W3C Recommendation. This checker follows that call shape.
 
-Chrome documents `navigator.modelContext` as deprecated, along with `unregisterTool()`: https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/agentic-javascript-tools
+The checker sends HTTP GET only. It does not submit a form, pay, or send usage telemetry. A live page request uses `X-Pilot-QA: 1` and a User-Agent that cites contact@neomorphic.io. `X-Pilot-QA: 1` marks a synthetic read-only probe. Do not count it as customer revenue, and do not count it as traffic from outside an agent. `--url` also GETs up to 6 script URLs from that page, same host first, and skips common analytics hosts. `--path` scans the files you pass and does not fetch their script tags.
 
-The checker sends HTTP GET only. It does not submit a form, pay, or send usage telemetry. A live page request uses `X-Pilot-QA: 1` and a User-Agent that cites contact@neomorphic.io. `--url` also GETs up to 6 script URLs from that page, same host first, and skips common analytics hosts. `--path` scans the files you pass and does not fetch their script tags.
+## Three surfaces
+
+1. Canonical `document.modelContext.registerTool(tool, { signal })`.
+2. `navigator.modelContext`. Error. Deprecated in Chrome 150 and removed in Chrome 152.0.7943.0. See https://developer.chrome.com/docs/ai/webmcp/updates .
+3. `window.toolManager` (also `globalThis.toolManager` and `self.toolManager`). Informational. Chromium CL 8806158 adds this experimental WebMCPv2 facade: https://chromium-review.googlesource.com/c/chromium/src/+/8806158 . It is distinct from canonical `document.modelContext`. The report field `surface` is `document.modelContext`, `navigator.modelContext`, `window.toolManager`, or `absent`. `surfaces` lists every executable surface on that target.
+
+## Real script versus docs mention (v1.6)
+
+`registerTool(` inside an inline or bundled JavaScript `<script>` is a real registration. The same text in HTML documentation, a blog, or spec prose is a docs mention. `<pre>`, `<code>`, and non-JavaScript `<script>` blocks (for example `type="text/plain"`) are prose. Docs mentions do not produce registration findings, and a docs-only page does not get `webmcp.missing_declaration`. A product page that names `x402`, `llms.txt`, `agent-card.json`, `mcp.json`, or `/.well-known/mcp` still gets that warning when no real script registers a tool. The report field `mentionFilter` is `v1.6`. `docsMentionOnly` is true when the filter kept the page out of the registration buckets.
 
 ## What it checks
 
-1. Each `document.modelContext.registerTool` call. A tool object literal, or a local `const` / `let` / `var` object, must include `name`, `description`, `inputSchema`, `execute`, and `annotations.readOnlyHint` plus `annotations.consequentialHint` as boolean literals. An object-literal `inputSchema` without `type` is a warning. The second argument must be an object with `signal`.
-2. `navigator.modelContext`. Warning, with this migration:
+1. Each canonical `document.modelContext.registerTool` call, and each `window.toolManager.registerTool` call. A tool object literal, or a local `const` / `let` / `var` object, must include `name`, `description`, `inputSchema`, `execute`, and `annotations.readOnlyHint` plus `annotations.consequentialHint` as boolean literals. An omitted hint is not the same as false (WebMCP #358). An object-literal `inputSchema` without `type` is a warning. The second argument must be an object with `signal`.
+2. Missing AbortSignal cleanup (WebMCP #346). If the signal expression is `controller.signal`, the same script must call `controller.abort()`. The starter and the migration do this on `pagehide`. Aborting the signal unregisters the tool. There is no `unregisterTool` method. A missing signal is an error. A signal whose controller is never aborted is a warning.
+3. `navigator.modelContext`. Error, with this migration:
 
 ```javascript
 const controller = new AbortController();
@@ -22,11 +31,20 @@ await document.modelContext.registerTool({
   annotations: { readOnlyHint: true, consequentialHint: false },
   execute: async (input, { signal }) => ({ query: input.query, aborted: signal.aborted })
 }, { signal: controller.signal });
+window.addEventListener("pagehide", () => controller.abort());
 ```
 
-3. An agentic or MCP page with no `document.modelContext.registerTool` call and no legacy `navigator.modelContext` use. Warning, with a 15 line starter. The finding also names https://neomorphic.io/lab/conformance-index/ as optional reading. The checker does not fetch that index.
+4. `window.toolManager`. Info. The finding cites CL 8806158. It does not by itself fail the run.
+5. An agentic or MCP page with no executable `document.modelContext`, `navigator.modelContext`, or `window.toolManager`. Warning, with a 15 line starter, unless the v1.6 filter classifies the page as docs-only prose. The finding also names https://neomorphic.io/lab/conformance-index/ as optional reading. The checker does not fetch that index.
+6. CSP or iframe sandbox warnings (WebMCP #389):
+   - `webmcp.csp_blocks_inline_tool` when `script-src` or `default-src` blocks the inline script that registers a tool. A matching nonce or `sha256` hash is accepted. `unsafe-inline` is accepted only when the policy has no nonce or hash source.
+   - `webmcp.csp_sandbox` when CSP `sandbox` omits `allow-scripts` on a page that has a real registration.
+   - `webmcp.iframe_sandbox` when an iframe `sandbox` omits `allow-scripts` and the frame has `allow="tools"` or a `srcdoc` that names a tool API.
+   - `webmcp.iframe_tool_exposure` when `allow="tools"` is delegated to a cross-origin or sandboxed iframe and CSP `frame-ancestors` is absent.
 
-Agentic detection matches the page text or URL against `modelcontextprotocol`, `llms.txt`, `agent-card.json`, `webmcp`, `x402`, `mcp.json`, and `/.well-known/mcp`. `--agentic` forces the check. `--no-agentic` skips it. Comments and string literals are not treated as executable calls. A sample inside `<pre>` is a markup mention, not a registration.
+   A sample inside `<pre>` or `<code>` is not treated as a live iframe or a live CSP meta tag.
+
+Agentic detection matches the page text or URL against `modelcontextprotocol`, `llms.txt`, `agent-card.json`, `webmcp`, `x402`, `mcp.json`, and `/.well-known/mcp`. `--agentic` forces the missing-declaration check. `--no-agentic` skips it. Comments and string literals are not treated as executable calls.
 
 `tool.name`, when it is a string literal, must be 1 to 128 characters from ASCII letters, digits, underscore, hyphen, and dot.
 
@@ -39,7 +57,7 @@ python3 actions/webmcp-lint/webmcp_lint.py --url https://example.com --json
 
 `https://example.com` is a placeholder, not a claim that this host publishes WebMCP tools.
 
-`--json` prints the report. `--annotations` prints GitHub `::error::` and `::warning::` lines. `--strict` makes warnings fail. Exit 0 means no errors. Exit 1 means a failed check, or a warning when `--strict` is set. Exit 2 means the arguments were not usable.
+`--json` prints the report. `--annotations` prints GitHub `::error::`, `::warning::`, and `::notice::` lines. Info findings use `::notice::`. `--strict` makes warnings fail. Exit 0 means no errors. Exit 1 means a failed check, or a warning when `--strict` is set. Exit 2 means the arguments were not usable. Info does not fail the process.
 
 Public HTTP is refused. Loopback HTTP is allowed so a local fixture can run.
 
