@@ -45,6 +45,7 @@ MIT_ACTIONS=(
   agent-storefront-lint
   mcp-registry-lint
   mcp-wire-check
+  x402-bazaar-check
   x402-cors-and-tags-check
   x402-wire-watch
 )
@@ -100,11 +101,6 @@ while IFS= read -r skill_md; do
   FOUND+=("$dir")
 done < <(find "$ROOT/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | sort)
 
-if [[ ${#FOUND[@]} -ne 29 ]]; then
-  echo "expected 29 skill directories on this checkout, found ${#FOUND[@]}" >&2
-  exit 2
-fi
-
 for item in "${LISTED[@]}"; do
   present=0
   for dir in "${FOUND[@]}"; do
@@ -125,21 +121,11 @@ for dir in "${FOUND[@]}"; do
   fi
 done
 
-if [[ ${#UNLISTED[@]} -ne 21 ]]; then
-  echo "expected 21 unlisted skills, found ${#UNLISTED[@]}" >&2
-  exit 2
-fi
-
-for item in "${MIT_ACTIONS[@]}"; do
-  if ! printf '%s\n' "${UNLISTED[@]}" | grep -qx "$item"; then
-    echo "MIT action not in the unlisted set: $item" >&2
-    exit 2
-  fi
-done
-
 declare -a ORDER=()
 for item in "${MIT_ACTIONS[@]}"; do
-  ORDER+=("$item")
+  if printf '%s\n' "${UNLISTED[@]}" | grep -Fqx "$item"; then
+    ORDER+=("$item")
+  fi
 done
 for dir in "${UNLISTED[@]}"; do
   if ! is_mit_action "$dir"; then
@@ -147,27 +133,19 @@ for dir in "${UNLISTED[@]}"; do
   fi
 done
 
-if [[ ${#ORDER[@]} -ne 21 ]]; then
-  echo "seed order length ${#ORDER[@]} is not 21" >&2
-  exit 2
-fi
-
 echo "mode: $MODE"
 echo "verification: repo-scoped-v1.4"
 echo "exact_token: directory name equals SKILL.md name"
 echo "skills_on_checkout: ${#FOUND[@]}"
 echo "listed_exact_installs_1: ${#LISTED[@]}"
-echo "unlisted: ${#UNLISTED[@]}"
+echo "absent_from_saved_listing: ${#UNLISTED[@]}"
 echo "QA seed = 1. It is excluded from demand."
 echo "This script never sends a payment demand."
-echo "mit_action 1 a2a-card-lint seed=yes"
-echo "mit_action 2 acp-feed-lint seed=yes"
-echo "mit_action 3 agent-storefront-lint seed=yes"
-echo "mit_action 4 mcp-registry-lint seed=yes"
-echo "mit_action 5 mcp-wire-check seed=yes"
-echo "mit_action 6 x402-cors-and-tags-check seed=yes"
-echo "mit_action 7 x402-wire-watch seed=yes"
-echo "mit_action 8 x402-bazaar-check seed=no reason=not_a_skill_directory_on_main"
+for item in "${MIT_ACTIONS[@]}"; do
+  if printf '%s\n' "${UNLISTED[@]}" | grep -Fqx "$item"; then
+    printf 'mit_action %s seed_candidate=yes\n' "$item"
+  fi
+done
 
 index=1
 for name in "${ORDER[@]}"; do

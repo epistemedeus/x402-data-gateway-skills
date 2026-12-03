@@ -6,17 +6,17 @@ Status: ready to approve. Not posted. This file performs no network write. Figur
 
 ## Show HN title
 
-Show HN: 254 live agent endpoints, 87.5% of x402 APIs fail unpaid wire checks
+Show HN: 254 agent endpoints probed, 87.5% of x402 APIs fail unpaid wire checks
 
 ## Opening paragraphs
 
 ### Paragraph 1
 
-On 2026-12-03 an unpaid probe used GET, HEAD, and OPTIONS only. No payment was sent and no POST was sent. Three saved runs count a URL only when that run recorded an HTTP status and the dead-host filter kept it. Dead hosts filtered in the v3 run: 0. The target counts are 140 on 2026-12-02, 186 on 2026-12-03, and 254 on 2026-12-03-v3. The v3 probe started at 2026-12-03T06:15:59Z and finished at 2026-12-03T06:16:23Z. On 254 targets the verdicts are PASS 50 (19.7%), WARN 95 (37.4%), and FAIL 109 (42.9%).
+On 2026-12-03 an unpaid probe used GET, HEAD, and OPTIONS only. No payment was sent and no POST was sent. The three saved runs report retained targets, including transport failures without an HTTP status. Dead hosts filtered in the v3 run: 0. The target counts are 140, 186, and 254. The runs observed HTTP status on 139, 185, and 253 targets respectively. The v3 probe started at 2026-12-03T06:15:59Z and finished at 2026-12-03T06:16:23Z. On 254 targets the verdicts are PASS 50 (19.7%), WARN 95 (37.4%), and FAIL 109 (42.9%).
 
 ### Paragraph 2
 
-The v3 x402 row is 88 targets, 10 PASS, 1 WARN, and 77 FAIL, which is 87.5% FAIL. Among 82 live HTTP 402 x402 endpoints, 76 (92.7%) have extensions.bazaar with both an info object and a schema object inside the PAYMENT-REQUIRED header. A 402 body does not count, and that percentage does not change PASS, WARN, or FAIL. MCP is 79 targets and 74 WARN (93.7%). A2A is 61 targets and 16 FAIL (26.2%). Storefronts are 26 targets and 12 FAIL (46.2%). The unpaid x402 check is `curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json <URL>`. The v3 index names eight MIT actions: a2a-card-lint, acp-feed-lint, agent-storefront-lint, mcp-registry-lint, mcp-wire-check, x402-bazaar-check, x402-cors-and-tags-check, and x402-wire-watch. x402-bazaar-check reads the unpaid 402 header and does not settle a payment. That action directory is not on main at 0c310e8d859ba4e35f5c376c1c8a602bedd95b0e.
+The v3 x402 row is 88 targets, 10 PASS, 1 WARN, and 77 FAIL, which is 87.5% FAIL. Among 82 live HTTP 402 x402 endpoints, 76 (92.7%) have extensions.bazaar with both an info object and a schema object inside the PAYMENT-REQUIRED header. A 402 body does not count, and that percentage does not change PASS, WARN, or FAIL. MCP is 79 targets and 74 WARN (93.7%). A2A is 61 targets and 16 FAIL (26.2%). Storefronts are 26 targets and 12 FAIL (46.2%). The unpaid x402 check is `curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json <URL>`. The v3 index names eight MIT actions: a2a-card-lint, acp-feed-lint, agent-storefront-lint, mcp-registry-lint, mcp-wire-check, x402-bazaar-check, x402-cors-and-tags-check, and x402-wire-watch. x402-bazaar-check reads the unpaid 402 header and does not settle a payment. That action directory was absent at the historical source pin 0c310e8d859ba4e35f5c376c1c8a602bedd95b0e.
 
 ### Paragraph 3
 
@@ -28,11 +28,11 @@ Status: not posted. Three posts. Each post is one block under its heading.
 
 ### Post 1
 
-254 live agent endpoints, unpaid GET/HEAD/OPTIONS, finished 2026-12-03T06:16:23Z. Saved runs: 140, then 186, then 254. x402: 88 live, 77 FAIL (87.5%). bazaar header: 76 of 82 HTTP 402 (92.7%). A 402 body does not count.
+254 agent endpoints probed, unpaid GET/HEAD/OPTIONS, finished 2026-12-03T06:16:23Z. HTTP status observed on 253 targets. x402: 88 live, 77 FAIL (87.5%). bazaar header: 76 of 82 HTTP 402 (92.7%). A 402 body does not count.
 
 ### Post 2
 
-MCP: 79 live, 74 WARN (93.7%). A2A: 61 live, 16 FAIL (26.2%). Storefronts: 26 live, 12 FAIL (46.2%). Eight MIT actions include x402-bazaar-check. Unpaid check: curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json URL
+MCP: 79 probed, 74 WARN (93.7%). A2A: 61 targets, 16 FAIL (26.2%). Storefronts: 26 targets, 12 FAIL (46.2%). Eight MIT actions include x402-bazaar-check. Unpaid check: curl -fsSL https://neomorphic.io/lab/shims/x402-doctor.py -o x402-doctor.py && python3 x402-doctor.py --json URL
 
 ### Post 3
 
