@@ -1,0 +1,299 @@
+{
+  "schema": "pilot.directory-receipts.v1",
+  "observedAt": "2026-12-03T08:42:21.911634+00:00",
+  "source": {
+    "repo": "epistemedeus/x402-data-gateway-skills",
+    "head": "eede53366aaac74778debcd6916e22c6db1dab08",
+    "tree": "f49a7a3204b8067bc4d7731c6057ed6304b578e3",
+    "packPullRequest": "https://github.com/epistemedeus/x402-data-gateway-skills/pull/60",
+    "packMergeCommit": "a9a5cc2b6e0cb1bcc33e066d525ad615b8eabd04"
+  },
+  "glama": {
+    "officialIntake": "https://glama.ai/mcp/faq",
+    "entries": [
+      {
+        "brand": "EIN.LLC",
+        "listing": "https://glama.ai/mcp/connectors/io.github.epistemedeus/ein-llc",
+        "connectorSlug": "io.github.epistemedeus/ein-llc",
+        "state": "existing-public-healthy",
+        "transport": "streamable-http",
+        "remote": "https://ein.llc/mcp",
+        "officialRegistry": {
+          "name": "io.github.epistemedeus/ein-llc",
+          "version": "2026.11.24",
+          "status": "active",
+          "latest": true
+        },
+        "publicReadStatus": 200,
+        "listingResponseBytes": {
+          "bytes": 117400,
+          "sha256": "e399a6437176b20be5b446c0e4927a06269f763fd7d118c3b0c9feb803cce921"
+        },
+        "metadataRead": {
+          "protocolVersion": "2025-11-25",
+          "toolCount": 9,
+          "malformedRefusedRecovered": true
+        }
+      },
+      {
+        "brand": "SameDayDesk",
+        "listing": "https://glama.ai/mcp/connectors/com.samedaydesk/task-evidence",
+        "connectorSlug": "com.samedaydesk/task-evidence",
+        "state": "existing-public-healthy",
+        "transport": "streamable-http",
+        "remote": "https://samedaydesk.com/mcp",
+        "officialRegistry": {
+          "name": "com.samedaydesk/task-evidence",
+          "version": "1.2.0",
+          "status": "active",
+          "latest": true
+        },
+        "publicReadStatus": 200,
+        "listingResponseBytes": {
+          "bytes": 121241,
+          "sha256": "c9dc8b1bd77d627d1c5f27c13db355c7a949c2fb34690dbb0d63296db4e8be9a"
+        },
+        "metadataRead": {
+          "protocolVersion": "2025-11-25",
+          "toolCount": 7,
+          "malformedRefusedRecovered": true
+        }
+      }
+    ],
+    "newSubmissions": 0
+  },
+  "awesomeMcpServers": {
+    "state": "existing-pr-open",
+    "pullRequest": "https://github.com/punkpeye/awesome-mcp-servers/pull/20726",
+    "head": "b590d73cf7d1993955a0149072b0b77ec1b0300c",
+    "tree": "f1909f89191bc569fb51afe95342f868b3f7c386",
+    "checks": [
+      {
+        "name": "welcome",
+        "conclusion": "SKIPPED",
+        "status": "COMPLETED",
+        "detailsUrl": "https://github.com/punkpeye/awesome-mcp-servers/actions/runs/45662675102/job/139376420417"
+      },
+      {
+        "name": "check-submission",
+        "conclusion": "SUCCESS",
+        "status": "COMPLETED",
+        "detailsUrl": "https://github.com/punkpeye/awesome-mcp-servers/actions/runs/45662675102/job/139376420104"
+      }
+    ],
+    "newSubmissions": 0,
+    "glamaSourceListing": "https://glama.ai/mcp/servers/epistemedeus/ein-llc"
+  },
+  "a2aDirectory": {
+    "officialForm": "https://a2a.directory/submit/",
+    "entries": [
+      {
+        "brand": "EIN.LLC",
+        "listing": "https://a2a.directory/agents/ein-llc",
+        "slug": "ein-llc",
+        "directoryId": 25305,
+        "state": "approved-public",
+        "category": "development",
+        "submittedStatus": 201,
+        "directoryApprovedAt": "2026-12-03T08:38:59.536Z",
+        "publicReadStatus": 200,
+        "publicCard": "https://ein.llc/.well-known/agent-card.json",
+        "cardVersion": "2026-11-23",
+        "wireInterfaces": [
+          {
+            "version": "1.0",
+            "binding": "JSONRPC"
+          },
+          {
+            "version": "1.0",
+            "binding": "HTTP+JSON"
+          }
+        ],
+        "cardBytes": {
+          "bytes": 4558,
+          "sha256": "cfa0371cc39c7626d944008fe5b6b280c3edc1e8f7f5f3dd85224a8330fe2b81"
+        },
+        "submissionResponseBytes": {
+          "bytes": 109,
+          "sha256": "8c0b33cacd2c9727b07838df22f7bbce1bcc86ac2d00a38f24c2556684dc3ffb"
+        },
+        "listingResponseBytes": {
+          "bytes": 14961,
+          "sha256": "178362042a1e065bebe175ee9e212c4b947dd6801893ba8dc432e9114d8bd5c6"
+        }
+      },
+      {
+        "brand": "SameDayDesk",
+        "listing": "https://a2a.directory/agents/samedaydesk",
+        "slug": "samedaydesk",
+        "directoryId": 25306,
+        "state": "approved-public",
+        "category": "data",
+        "submittedStatus": 201,
+        "directoryApprovedAt": "2026-12-03T08:39:02.010Z",
+        "publicReadStatus": 200,
+        "publicCard": "https://samedaydesk.com/.well-known/agent-card.json",
+        "cardVersion": "1.2.0",
+        "wireInterfaces": [
+          {
+            "version": "1.0",
+            "binding": "HTTP+JSON"
+          }
+        ],
+        "cardBytes": {
+          "bytes": 5713,
+          "sha256": "f81fa3aea27603f963f0b4321818e1aae7439cd86819b0d56d42e2b2ae19932e"
+        },
+        "submissionResponseBytes": {
+          "bytes": 106,
+          "sha256": "d01ae7917ec9026f34ffe7aac98a52fdb902382905890efac5f85d1c75da6314"
+        },
+        "listingResponseBytes": {
+          "bytes": 14920,
+          "sha256": "5d6b9bd37e0275f5753a765a6068c1664a64a7438312ae69f62dd5381ed7f252"
+        }
+      }
+    ],
+    "newSubmissions": 2,
+    "preSubmitSearchPositiveControl": true,
+    "beforeSubmitExactMatches": 0,
+    "unknownListingStatus": 404,
+    "postNegativeRecoveryStatus": 200
+  },
+  "clawHub": {
+    "state": "existing-listings-verified-new-publishes-pending-rights",
+    "docs": "https://github.com/openclaw/clawhub/blob/main/docs/cli.md",
+    "cliVersion": "0.27.0",
+    "publisher": "epistemedeus",
+    "existing": [
+      {
+        "slug": "samedaydesk-machine-commerce",
+        "publisher": "epistemedeus",
+        "version": "1.0.0",
+        "publicReadback": true,
+        "listing": "https://clawhub.ai/epistemedeus/samedaydesk-machine-commerce"
+      },
+      {
+        "slug": "agent-payment-policy",
+        "publisher": "epistemedeus",
+        "version": "0.15.0",
+        "publicReadback": true,
+        "listing": "https://clawhub.ai/epistemedeus/agent-payment-policy"
+      },
+      {
+        "slug": "received-useful-work",
+        "publisher": "epistemedeus",
+        "version": "0.1.1",
+        "publicReadback": true,
+        "listing": "https://clawhub.ai/epistemedeus/received-useful-work"
+      },
+      {
+        "slug": "public-careers-board",
+        "publisher": "epistemedeus",
+        "version": "0.1.3",
+        "publicReadback": true,
+        "listing": "https://clawhub.ai/epistemedeus/public-careers-board"
+      }
+    ],
+    "dryRuns": [
+      {
+        "slug": "a2a-card-lint",
+        "path": "skills/a2a-card-lint",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "3f8880009c101f7eacc23a3fde2eed1192b1ebdd372e8bc3fbc6dccf37e8c6da",
+        "manifestSha256": "4950abc0a52e6e19b73166d6f3833f0ee2852d80c88db0c71d533928bea257a3",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "acp-feed-lint",
+        "path": "skills/acp-feed-lint",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "c011e883277d7b58f6d7ae7ee31b42fe5bf6fe02a50a4842d0133521a0c6b73c",
+        "manifestSha256": "f3a7340e9ac4f7d2c7dbae3ec1bc9f5529f5de0ac8bd19f87429678562fc776c",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "agent-storefront-lint",
+        "path": "skills/agent-storefront-lint",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "e25fb9326301a544fe8482990eaf963ac3061aa1707ae4578c8a97c29ff16d81",
+        "manifestSha256": "4f792f55d1125fd4afd5c8c9dcdc9c728cc649d24eb7aaeb1ad1c516828dd8e5",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "mcp-registry-lint",
+        "path": "skills/mcp-registry-lint",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "d79fda24562dbfb485c2341156ccb2069cc0754e75d08b694e6065741799720e",
+        "manifestSha256": "546ac3295a90233c09442a110d8399c57b44bd406d2f60e07c9e4b77b87603f5",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "mcp-wire-check",
+        "path": "skills/mcp-wire-check",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "0c70b5f87b0a5435e760337a8a32b1e497a68458b995d54c73a3cf31964cc3ac",
+        "manifestSha256": "1e0c10964618b98c35974817203f4487fa27ee9424c362d4dbb449a5dafc7000",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "x402-bazaar-check",
+        "path": "skills/x402-bazaar-check",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "b429125b2a2ba899c29b0fda55bb43d46fc5d89564e824d05a35f590fd6dc6f0",
+        "manifestSha256": "770e3f8070bed562ac5403e23dcfbc337eb885ba3cbf1485e1f731da4cfd5662",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "x402-cors-and-tags-check",
+        "path": "skills/x402-cors-and-tags-check",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "abbf70730ebeeff7d7d81a78190c6b93c1acf841555e3cc0bf36a6f40120cc20",
+        "manifestSha256": "3f53efaa283425b47bd25462dc6869f4d230b0090897bf599ac9e79f06a21363",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      },
+      {
+        "slug": "x402-wire-watch",
+        "path": "skills/x402-wire-watch",
+        "previewVersion": "1.0.0",
+        "fileCount": 1,
+        "fingerprint": "bfabdfd493522447433273822eaabfd6742d78dfc55ce91dc915abe1b1166c68",
+        "manifestSha256": "725329b05ee6eeb0c4bb90fbf3f13d32314320824030a62826f0b096c7963d77",
+        "sourceLicense": "MIT",
+        "publicInspect": "not-visible-to-anonymous-cli",
+        "dryRunExit": 0
+      }
+    ],
+    "newSubmissions": 0,
+    "publisherTerms": "MIT-0",
+    "preservedSourceLicense": "MIT"
+  },
+  "measurement": {
+    "paidCallsMade": 0,
+    "independentReuseObserved": null,
+    "externalReferralTrafficObserved": null,
+    "settledRevenueObserved": null,
+    "nextIndependentSignal": "An unrelated publisher links to one of the public directory listings, or the existing privacy-safe attribution system records a non-QA directory referral. Report the dated source category with its coverage."
+  }
+}
