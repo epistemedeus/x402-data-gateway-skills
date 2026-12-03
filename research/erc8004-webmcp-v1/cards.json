@@ -1,0 +1,101 @@
+{
+  "schema": "erc8004-webmcp-v1/cards/1",
+  "generated_at": "2026-12-03T07:21:31Z",
+  "contact": "contact@neomorphic.io",
+  "base_commit": "0c310e8d859ba4e35f5c376c1c8a602bedd95b0e",
+  "x_posts_read": 0,
+  "tco_inputs": 0,
+  "settlement_receipts_read": 0,
+  "receipt_bar_usd": 0,
+  "lane_counts": {
+    "A": 6,
+    "B": 2
+  },
+  "evidence_tier_counts": {
+    "1": 5,
+    "2": 3,
+    "3": 0
+  },
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "evidence_tier": 2,
+      "title": "WebMCP call shape is a Community Group draft",
+      "claim": "Tier 2. GET https://webmachinelearning.github.io/webmcp/ returned HTTP 200, 600190 bytes, SHA-256 5552b0f40c4ea4e353639eda71516510661858a3bfc09429f39278f7d54b77c9. The page says Draft Community Group Report, 2 December 2026, and It is not a W3C Standard. The rendered HTML has 0 contiguous document.modelContext strings. GET https://raw.githubusercontent.com/webmachinelearning/webmcp/main/index.bs returned HTTP 200, 110959 bytes, SHA-256 08d7a09ce2e4b04a9cb8243fdcaf21bcd50c7d8da0575e7394642de67661a1e3, with the line Status: CG-DRAFT and 17 exact document.modelContext strings, 0 navigator.modelContext. A saved GET of the Chrome agentic-javascript-tools guide (HTTP 200, 294275 bytes, SHA-256 f4290bc6e9c766d23e80eb9033e794e7d3ec0de495783b18783e06f8dafcade2) contains the sentence that navigator.modelContext is deprecated in Chromium 150 and that unregisterTool(), provideContext(), and clearContext() are no longer supported. The call the checker implements is document.modelContext.registerTool with name, description, inputSchema, annotations, execute, and a second argument that carries signal.",
+      "pilot_integration_target": "actions/webmcp-lint",
+      "concrete_next_build": "Keep the checker on document.modelContext.registerTool and treat navigator.modelContext as a warning with the migration snippet. Do not describe the report as a W3C Recommendation.",
+      "tangible_72h_feedback_metric": "Re-GET index.bs. Pass if Status: CG-DRAFT is still the status line and document.modelContext still occurs. Re-GET the Chrome guide. Pass if the deprecated navigator.modelContext sentence is still present."
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "First 30 MCP registry websites had no WebMCP call in the fetched bytes",
+      "claim": "Tier 1. GET https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100 returned HTTP 200, 74872 bytes, SHA-256 f1aad41d913fd1393c135e6fbd01d33754503c0d30aa0698b054ba98cab37f0b, with 87 https websiteUrl values. The first 30 unique URLs in that order all returned HTTP 200 HTML of at least 200 bytes. webmcp-lint 0.1.0 fetched each page and up to 6 scripts, GET only, X-Pilot-QA: 1, and did not execute JavaScript. Classification counts are document.modelContext 0, navigator.modelContext 0, absent 30. Markup mentions were also 0. 11 pages hit the 6 script cap. 3 pages followed one redirect. 17 pages matched the checker agentic markers and raised webmcp.missing_declaration. A separate lint of the Chrome guide on a later body (HTTP 200, 294279 bytes, SHA-256 1ebde8ad2ff1abf78babc4d47cd0cec3905ec00458893f809ef70a0f9c7d8bdf) found 13 markup document mentions and 1 markup legacy mention, so the scanner records the strings when they are contiguous.",
+      "pilot_integration_target": "research/erc8004-webmcp-v1/webmcp-survey.json",
+      "concrete_next_build": "Publish the 15 line starter from the checker as the patch for a registry website that wants a declaration. Do not read the 0 count as a statement about scripts the fetch did not request.",
+      "tangible_72h_feedback_metric": "Re-GET the same 30 URLs with the same checker. Pass if each final response is still HTTP 200 HTML and the absent count is reported from the new bytes, not copied from this file."
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "evidence_tier": 2,
+      "title": "ERC-8004 field map for a future attestation preview",
+      "claim": "Tier 2. GET https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md returned HTTP 200, 24470 bytes, SHA-256 249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9. The registration file type is https://eips.ethereum.org/EIPS/eip-8004#registration-v1. The example includes name, description, image, services (name, endpoint, version as SHOULD, OASF skills and domains optional), x402Support, active, registrations (agentId and agentRegistry mandatory), and supportedTrust (optional; example values reputation, crypto-economic, tee-attestation). giveFeedback stores value, valueDecimals, tag1, tag2, and isRevoked. endpoint, feedbackURI, and feedbackHash are emitted and not stored. The off-chain feedback file MUST fields are agentRegistry, agentId, clientAddress, createdAt, value, and valueDecimals. proofOfPayment is optional and has fromAddress, toAddress, chainId, and txHash. The chainId example is the string 1. validationRequest takes validatorAddress, agentId, requestURI, and requestHash. validationResponse takes requestHash, a uint8 response from 0 to 100, responseURI, responseHash, and tag. Stored validation fields are requestHash, validatorAddress, agentId, response, responseHash, lastUpdate, and tag. The same file says payments are orthogonal to this protocol. Tier 2. The contracts README (HTTP 200, 24943 bytes, SHA-256 0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb) says the Validation Registry portion is still under active update and discussion with the TEE community.",
+      "pilot_integration_target": "/api/lab/v1/attestation/preview",
+      "concrete_next_build": "Shape the preview JSON from the registration file and an optional proofOfPayment object. Use agentRegistry plus agentId on every registration entry. Do not add a payment field to the on-chain validation response.",
+      "tangible_72h_feedback_metric": "A fixture decoder accepts the registration example and the proofOfPayment example from the raw ERC and rejects a preview that omits agentRegistry or agentId."
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Ethereum identity and reputation proxies are named by Blockscout",
+      "claim": "Tier 1. GET https://eth.blockscout.com/api/v2/addresses/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 returned HTTP 200, 1216 bytes, SHA-256 b95cdd95e936311092a7d242581ba168c1c849eb71f23198a69c7a412ede7334. name AgentIdentity, proxy_type eip1967, implementation name IdentityRegistryUpgradeable, implementation 0x7274e874CA62410a93Bd8bf61c69d8045E399c02, creation transaction 0xd0adc6f92123673d7e0b9132d160cf73f11df11bf8e1a253d8b73ebedc726cf3, creator 0x914d7Fec6aaC8cd542e72Bca78B30650d45643d7. GET https://eth.blockscout.com/api/v2/addresses/0x8004BAa17C55a88189AE136b182e5fdA19dE9b63 returned HTTP 200, 834 bytes, SHA-256 bd82607bedf9a7f22a2f6d24fff70fb57dc1889349998a84dc2aef721b420587. name ERC1967Proxy, proxy_type eip1967, implementation name ReputationRegistryUpgradeable, implementation 0x16e0FA7f7C56B9a767E34B192B51f921BE31dA34, creation transaction 0x8391a493cbf4f4d27e1fed668d7f0e9bb704a38523106e6602bd5ca28117991b. Sourcify v2 on chain 1 returned runtimeMatch match for both, creationMatch null, verifiedAt 2026-01-29T10:26:50Z, matchId 15589831 and 15589832. eth_getCode through Routescan for those two addresses and for 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58 returned the same JSON (SHA-256 a460c162ed22a2d7a1cfc8f87a158b4a5bb27252359177b29ad76dc91ba54c7a, 298 bytes). The code is 130 bytes, SHA-256 e3b1c1b4c04b34f90557a867aaef6bf2d57c5674e7a9f24994ae498ffd0f6f85, and the metadata tail contains the solc 0.8.24 marker. The contracts README contains the identity and reputation addresses and contains zero occurrences of 0x8004Cc. This card does not name the third address as a Validation Registry.",
+      "pilot_integration_target": "ERC-8004 agentRegistry strings",
+      "concrete_next_build": "For Ethereum, set agentRegistry to eip155:1:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 when the identity registry is the intended registry. Read reputation from 0x8004BAa17C55a88189AE136b182e5fdA19dE9b63. Leave the validation contract address unset until a saved document names it.",
+      "tangible_72h_feedback_metric": "Re-GET both Blockscout address URLs. Pass if the identity name is still AgentIdentity and the reputation implementation name is still ReputationRegistryUpgradeable."
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Nine unpaid GETs returned a 402 with bazaar info and schema",
+      "claim": "Tier 1. Search GETs against https://api.cdp.coinbase.com/platform/v2/x402/discovery/search returned partialResults false and searchMethod hybrid. Token containment in the row JSON was kya 8 of 8, attestation 12 of 12, erc-8004 19 of 19, 8004 12 of 12, compliance 6 of 6, reputation 17 of 17, and validation 5 of 5. The buyer doc says a search returns at most 20, so these are query results, not a census. Compliance and validation hits include banking rules, SOC 2 mapping, email checks, and e-invoice checks. Those rows match the query token and are not ERC-8004 registry reads. This run then sent unpaid GET, with no redirect follow, to 8 kya resources and 6 erc-8004 resources whose catalog input method was GET. 9 of those 14 responses were HTTP 402. Each of the 9 had extensions.bazaar info and schema, x402Version 2, scheme exact, network eip155:8453, and asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. The fresh amount string matched the catalog amount string on each of the 9. The raw payment-required line lengths were 2036, 3004, 3536, 3732, 3892, 4520, 5676, 5912, and 6888 bytes. 4 catalog POST urls returned HTTP 405 to GET and had no payment-required header. GET https://relay.imagiolabs.com/kya-check returned HTTP 403, 5448 body bytes, and no payment-required header. Catalog quality fields are l30DaysTotalCalls, l30DaysUniquePayers, and lastCalledAt. This run did not treat them as settlement receipts. The list response pagination.total was 92910. The word settled in that list body is inside a schema description, twice, and is not a call count.",
+      "pilot_integration_target": "x402 Bazaar discovery client",
+      "concrete_next_build": "Score bazaar info and schema from the fresh 402 header, and keep the catalog row beside it. Record the three header sizes from the raw header bytes. Do not POST the paid route and do not POST /platform/v2/x402/validate.",
+      "tangible_72h_feedback_metric": "Re-GET https://trust-agent.io/v1/reputation and https://agentrxi.com/v1/kya. Pass if both stay HTTP 402, both still decode bazaar info and schema, and the amounts stay 2006 and 9000."
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "evidence_tier": 2,
+      "title": "A Bazaar route with no settlement for 30 days is removed",
+      "claim": "Tier 2. GET https://docs.cdp.coinbase.com/x402/seller/get-discovered.md returned HTTP 200, 16949 bytes, SHA-256 933f03c281545f6501c35152089edad1da63286929f2707ac56f4cad4e50752b. The page says: Resources that go 30 days without a settlement are removed from both the catalog and search results, so a listed route needs ongoing traffic to stay listed. The same page separates availability: a 30-day platform-measured availability of at least 99 percent, and quality metrics recomputed on a six-hour schedule. Tier 2. GET https://docs.cdp.coinbase.com/x402/buyer/discover-services.md returned HTTP 200, 6174 bytes, SHA-256 600221a75d8b5c16a61d5b8cb7c53029f79ce0a37f4fb4015ef1bbc92a0530d2. It says the quality field reports its call count and unique payer count over the last 30 days, plus when it was last called. Tier 1. This run read 0 settlement receipts. The 10 USD receipt bar is 0. A 402 amount does not increment it. No X post was read.",
+      "pilot_integration_target": "a future low-ticket Bazaar route",
+      "concrete_next_build": "Do not list a new route until something in the product can settle it. Use the seller sentence as the listing rule. Do not describe l30DaysTotalCalls as a settled-call count.",
+      "tangible_72h_feedback_metric": "Re-GET the seller doc. Pass if the 30 days without a settlement sentence is still present and this packet still has zero receipt bodies."
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "The attestation preview route is not live",
+      "claim": "Tier 1. GET https://neomorphic.io/api/lab/v1/attestation/preview returned HTTP 404, 12640 bytes, SHA-256 7e402ef398b895a0393d20d103ff8e1c88aee32535ba078a764d425f9e679859, HTML, title text No Record Found. GET https://agents.samedaydesk.com/api/lab/v1/attestation/preview returned HTTP 404, 64 bytes, SHA-256 2dbccca846503c93014d67078cb4ac5938feafee7e9d76525613bb57019c8b22, body {\"error\":\"not_found\",\"next\":\"/.well-known/x402\",\"charged\":false}. GET https://samedaydesk.com/api/lab/v1/attestation/preview returned HTTP 404, 21 bytes, SHA-256 c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f, body {\"error\":\"Not found\"}. Lane B. A later preview can return the registration-file fields and an optional proofOfPayment object from card A3. This packet does not choose an amount. The smallest fresh 402 amount in the probed set was the string 2006, on https://trust-agent.io/v1/reputation, and that string is a catalog and challenge amount, not a price this packet adopts.",
+      "pilot_integration_target": "/api/lab/v1/attestation/preview",
+      "concrete_next_build": "Add the preview as a GET that returns charged false and a registration-shaped object with agentRegistry, agentId, and an optional proofOfPayment slot. Point a Bazaar route at it only after a settlement path exists.",
+      "tangible_72h_feedback_metric": "Re-GET the three preview URLs. Pass if they still 404, or, if one starts returning JSON, pass only when agentRegistry and agentId are present and charged is false on the unpaid GET."
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "No saved document names a Validation Registry address",
+      "claim": "Tier 2. The contracts README has 0 occurrences of 0x8004Cc and says the Validation Registry portion of the spec is still under active update. Tier 1. This run still fetched Sourcify v2 for 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58 on chain 1 (HTTP 200, 187 bytes, SHA-256 3e62c6e7b5f5afda8e2c1d7fde3580b21780d22fd901d85a593090f39a1ae711, runtimeMatch match, matchId 15589833, verifiedAt 2026-01-29T10:26:50Z, no contract name in that JSON) and on chain 8453 (HTTP 200, matchId 16514184, verifiedAt 2026-02-03T11:14:29Z). eth_getCode on Ethereum returned the same 130 byte proxy as the named identity and reputation proxies. GET https://eth.blockscout.com/api/v2/addresses/0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58 timed out, so this run has no explorer name. GET https://repo.sourcify.dev/contracts/full_match/1/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/metadata.json returned HTTP 307 to the v1 metadata path. A later GET of that location returned HTTP 404, API v1 is removed. Lane B is to leave the validation address empty until a fetched document names the contract.",
+      "pilot_integration_target": "validation registry client",
+      "concrete_next_build": "Ship identity and reputation addresses from the README and from Blockscout. Do not ship 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58 as the Validation Registry.",
+      "tangible_72h_feedback_metric": "Re-GET the Blockscout URL for 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58. Pass by recording the name field if the body is JSON, and pass by keeping the address unlabeled if the read times out or the name is absent."
+    }
+  ]
+}
