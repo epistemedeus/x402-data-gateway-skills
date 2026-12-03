@@ -1,7 +1,7 @@
 {
   "name": "be-delusional-live-public-agent-protocol-conformance-index",
   "contact": "contact@neomorphic.io",
-  "assembled_at": "2026-12-03T03:54:19Z",
+  "assembled_at": "2026-12-03T06:15:07Z",
   "rules": {
     "methods": [
       "GET",
@@ -78,14 +78,19 @@
       "protocol": "a2a",
       "source": "sibling /.well-known/agent-card.json",
       "note": "x-twitter-agentic-research v1.2. One GET per new Run 22 host. Kept only when the body was HTTP 200 JSON with a name and a non-empty skills array."
+    },
+    {
+      "protocol": "x402",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "note": "Cohort v2 verified live endpoints merged on 2026-12-03. 28 x402, 16 MCP, 15 A2A, and 8 storefront URLs. URLs already in this file were not copied. New hosts without /.well-known/agent-card.json gained one sibling check flag. MCP rows from this file do not copy isLatest because the cohort file did not include it. Research method: x-twitter-agentic-research v1.4."
     }
   ],
   "counts": {
-    "x402": 60,
-    "mcp": 63,
-    "a2a": 45,
-    "storefront": 18,
-    "total": 186
+    "x402": 88,
+    "mcp": 79,
+    "a2a": 60,
+    "storefront": 26,
+    "total": 253
   },
   "targets": [
     {
@@ -2258,6 +2263,648 @@
       "registry": null,
       "id": "a2a-045",
       "cohort": "x-research-cohort-v1"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.geoprimitives.dev/v1/marine/depth",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t01. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-063",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://onchainpulse.theaslangroupllc.com/api/facet/honeypot",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t02. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-064",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://fathom-api.mioku-fathom.workers.dev/v1/assess",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t03. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-065",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://shopperpulse.theaslangroupllc.com/api/safety/merchant",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t04. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-066",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.jexxa.org/v1/query",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t05. Discovery source bazaar_list_offset_500. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-067",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://readfetch.com/v1/fetch",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t06. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-068",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://websearch.use.x402atlas.com/search",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t07. Discovery source bazaar_list_offset_0. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-069",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://fundamental-scores-x402.onrender.com/v1/sample",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t08. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-070",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.insumermodel.com/v1/attest",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t09. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-071",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://youtube.use.x402atlas.com/transcript",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t10. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-072",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://crypto.apitoll.cloud/v1/crypto/perps",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t11. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-073",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.anchor-x402.com/v1/price/token",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t12. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-074",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://omniterminal.app/api/x402/v1/news",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t13. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-075",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://wallets-demo-seller-server.calebgcarithers.workers.dev/weather",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t14. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-076",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.bitrefill.com/x402/invoice/pay",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t15. Discovery source bazaar_listed_price. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-077",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://solpulsedata.duckdns.org/v1/dipscan?min_score=60",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t16. Discovery source x_expanded_solpulse. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-078",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://solpulsedata.duckdns.org/v1/levels?symbol=SOL",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t17. Discovery source x_expanded_solpulse. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-079",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://cyre.dev/api/route",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t18. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-080",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://whaletape.xyz/coverage",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t19. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-081",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://piquesignal.xyz/api/x402/feed",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t20. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-082",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://surf.cascade.fyi/api/v1/twitter/users/:ref/followers",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t21. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-083",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.criptonlabs.com/v1/pro/xrpl/metrics/liquidity-stress",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t22. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-084",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://liquidvision.app/api/v1/hl/whales",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t23. Discovery source bazaar_list_network:eip155:42161. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-085",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.vextorium.com/v1/mcp-inspect",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t24. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-086",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://insider-radar-agent.insider-radar-agent.workers.dev/v1/kol_signals_delayed",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t25. Discovery source bazaar_list_network:solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-087",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.telemost.io/v1/data/entities",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t26. Discovery source bazaar_list_offset_100. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-088",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "x402",
+      "url": "https://agent-reader.agent-reader.workers.dev/dns",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t27. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-089",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "x402",
+      "url": "https://api.n0brains.com/x402/macro",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t28. Discovery source bazaar_list_offset_200. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "x402-090",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://4ai.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t29. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-064",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.bev-buyer.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t30. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-065",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://achromat.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t31. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-066",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://13f.ai/api/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t32. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-067",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://achurch.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t33. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-068",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.admanage.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t34. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-069",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.affogato.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t35. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-070",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://mcp.lona.agency/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t36. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-071",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://begad.ae/api/agent/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t37. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-072",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://a1lane.ai/mcp/v1",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t38. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-073",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.adlab.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t39. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-074",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://adlio.ai/api/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t40. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-075",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.acquisity.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t41. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-076",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://agenticcart.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t42. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-077",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://animeapi.ai/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t43. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-078",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "mcp",
+      "url": "https://api.alexein.ai/v1/mcp",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t44. Discovery source mcp_registry_updated_since. The URL was not in the 186 endpoint index. The cohort file did not include a registry isLatest flag, so none is copied here.",
+      "registry": null,
+      "id": "mcp-079",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://onchainpulse.theaslangroupllc.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t45. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-046",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://shopperpulse.theaslangroupllc.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t46. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-047",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://readfetch.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t47. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-048",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.anchor-x402.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t48. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-049",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://agent-reader.agent-reader.workers.dev/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t49. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-050",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.criptonlabs.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t50. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-051",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://mcp.bev-buyer.ai/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t51. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-052",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://liquidvision.app/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t52. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-053",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://whaletape.xyz/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t53. Discovery source sibling_agent_card. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-054",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://aplaceforagents.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t54. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-055",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.duoleads.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t55. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-056",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://derivs.duoleads.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t56. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-057",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://heyresearch.xyz/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t57. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-058",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://api.checkpoint402.com/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t58. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-059",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "a2a",
+      "url": "https://duami.ai/.well-known/agent-card.json",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t59. Discovery source a2a_registry. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "a2a-060",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://aptu.dev/auth.md",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t60. Discovery source sibling_auth.md. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-019",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://solpulsedata.duckdns.org/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t61. Discovery source x_expanded_solpulse. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-020",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://websearch.use.x402atlas.com/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t62. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-021",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://api.anchor-x402.com/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t63. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-022",
+      "cohort": "x-research-cohort-v2"
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://agent.pocket.network/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t64. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-023",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://theartillerist.com/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t65. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-024",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://minifetch.com/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t66. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-025",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
+    },
+    {
+      "protocol": "storefront",
+      "url": "https://data.tollkit.dev/llms.txt",
+      "source": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/cursor/wave-15-x-cohort-v2-and-signal-fix-plan34-w15-x-cohort-v2-and-signal-fix-20261203t0454z-fc08/research/x-cohort-v2/new-targets-50.json",
+      "source_detail": "Cohort v2 endpoint t67. Discovery source sibling_llms.txt. The URL was not in the 186 endpoint index.",
+      "registry": null,
+      "id": "storefront-026",
+      "cohort": "x-research-cohort-v2",
+      "check_sibling_card": true
     }
   ]
 }
