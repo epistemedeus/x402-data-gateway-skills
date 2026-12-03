@@ -223,6 +223,28 @@ def run_cli(args, env=None):
 
 
 class DocumentTests(unittest.TestCase):
+    def test_malformed_input_types_produce_findings_and_a_fix(self):
+        for payload in (
+            {"type": []},
+            {"type": "http", "method": {}},
+            {"type": "http", "method": "POST", "body": {}, "bodyType": []},
+            {"type": "mcp", "toolName": "ok", "inputSchema": {}, "transport": {}},
+        ):
+            with self.subTest(payload=payload):
+                document = valid_document()
+                document["extensions"]["bazaar"]["info"]["input"] = payload
+                findings = []
+                MOD.lint_document(document, "https://example.com/resource", findings)
+                self.assertTrue(any(row["severity"] == "error" for row in findings))
+                self.assertIsInstance(MOD.document_summary(document), dict)
+                self.assertIsInstance(MOD.build_fix_snippet(document, "https://example.com/resource"), dict)
+
+    def test_credential_refusal_has_no_raw_query_or_userinfo(self):
+        report = MOD.check_one("https://example.com/resource?token=fixture-secret", 2, False)
+        self.assertFalse(report["ok"])
+        self.assertFalse(report["probes"])
+        self.assertNotIn("fixture-secret", json.dumps(report))
+
     def test_valid_http_get_has_no_findings(self):
         url = "https://example.com/resource"
         result = []
