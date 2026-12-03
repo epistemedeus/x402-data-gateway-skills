@@ -1,0 +1,64 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 680
+# curl_exit: 0
+# curl_writeout: 200 1251
+# url: https://prices.brainy.ae/mcp/v2
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp/v2 HTTP/1.1
+Host: prices.brainy.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Connection: close
+Content-Length: 1251
+Access-Control-Allow-Headers: Content-Type, Accept, Accept-Language, MCP-Protocol-Version, X-API-Key
+Access-Control-Allow-Methods: POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: RateLimit, RateLimit-Policy, Retry-After, X-Request-Id, Content-Language, MCP-Protocol-Version
+Cache-Control: no-store
+Content-Language: en
+Content-Type: application/json; charset=utf-8
+Mcp-Protocol-Version: 2025-03-26
+Ratelimit: "anon-minute";r=29;t=2, "anon-day";r=9007199254740990;t=12962
+Ratelimit-Policy: "anon-minute";q=30;w=60, "anon-day";q=9007199254740991;w=86400
+Server: Google Frontend
+Strict-Transport-Security: max-age=31556926
+X-Content-Type-Options: nosniff
+X-Country-Code: US
+X-Request-Id: 3c69f54a-c4ce-47cf-9ef8-d09614a4dea8
+Accept-Ranges: bytes
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+X-Served-By: cache-cmh1290071-CMH
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1796243039.811038,VS0,VE617
+Vary: Accept, Accept-Language,cookie,authorization, x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"prompts":{"listChanged":false}},"serverInfo":{"name":"brainy-prices","title":"Brainy Prices","version":"2.0.0"},"instructions":"Source-backed figures for cost of living, rents, schools, supermarkets, fuel, labour law and moving to Dubai and the UAE. For a direct question, call the matching tool (e.g. housing_rents, schools, grocery_products or fuel_prices). Use start_here only if unsure which tool to use. Cite source, licence, date and open_in_browser. Preserve historical periods and original labels. Paused sources must not be retried. Unknown values stay null; a partial subtotal is not a complete budget. Separate observed groceries, ministry_shop_prices MOET references, community reports and estimates. Tools are read-only: no purchases, accounts, enrollment or contact. Ask for missing personal assumptions; For end_of_service_gratuity and labour_calculator, supply basic wage and employment dates privately; estimate, not legal advice. Do not put salary or employment dates in URLs or logs. Request data pages only when needed for the user question; never export datasets."}}
+
+##### BODY_SHA256
+63c93d251af507558e2c3422c31bcfcd6751fa2b7a6a4433cacc6abc54e29dd5
+##### BODY_BYTES
+1251
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

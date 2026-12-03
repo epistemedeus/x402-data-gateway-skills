@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:29:12Z",
+  "elapsed_ms": 438,
+  "curl_exit": 0,
+  "curl_writeout": "402 217",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 5169,
+  "body_bytes": 217,
+  "body_sha256": "f5da3d8f44f42b0a8590ebefa237c078dc3f56a1a19b25e0eb59895e9dfe65f9",
+  "content_type": "application/json; charset=utf-8"
+}

@@ -1,0 +1,220 @@
+== Info: Host app.inside.ad:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 188.40.129.146
+== Info:   Trying 188.40.129.146:443...
+== Info: Connected to app.inside.ad (188.40.129.146) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......tG.-W...5fy...(.I...I...}..vA!. ..7.P.].6-.S=.u),..-.v...
+0040: .S... t.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........app.inside.ad...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... ..hY.V..N...VY!.-.'...X2.dl
+0140: ...us...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..c'...}..|.......^u}/9...*...0.t. ..7.P.].6-.S=.u),..-.v...
+0040: .S... t......+.....3.$... ;.ue..[.....-.4...*....}..7..U..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3478 bytes (0xd96)
+0000: ...........0...0..O........xY.1g.JD...vM..};0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE10...261019154909Z..
+0080: 270117154908Z0.1.0...U....app.insideads.net0Y0...*.H.=....*.H.=.
+00c0: ...B..=.........:.,..^....'.UW......6#.......!;..]..........c...
+0100: e...P....X0..T0...U...........0...U.%..0...+.......0...U.......0
+0140: .0...U........c>..).f,....).....0...U.#..0.... .G........*..7E..
+0180: .03..+........'0%0#..+.....0...http://ye1.i.lencr.org/0U..U...N0
+01c0: L..app-eu.inside.ad..app-fast.insideads.net..app.inside.ad..app.
+0200: insideads.net0...U. ..0.0...g.....0...U...'0%0#.!....http://ye1.
+0240: c.lencr.org/60.crl0.....+.....y............u.F.9g...F..o=...v...
+0280: . .W.U......F....U........F0D. Pdg9...3......W#.4..p..z....0....
+02c0:  7D$....h.w.vc.o]z........*.D.8G(...D.".+.........d`'v..`.....#.
+0300: .?......U...........a#...H0F.!...1.C......fX).....(....z..(...U.
+0340: !.....C.[b.&3........y.J8....t.J..0...*.H.=....h.0e.0.,Ql.W1`...
+0380: ..l.{..Y.d..{&%p%.yZx....KV(&.}..ul...1..3...l,Z.;.@..z..POVO-..
+03c0: ..Z... ..............].......0...0..........].p.1...\.jz....0...
+0400: *.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...2509
+0440: 03000000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt1
+0480: .0...U....YE10v0...*.H.=....+...".b...ePu.h....}+..T....h.W/?...
+04c0: 6.)f.`..OBr...$"....bcHi%.?_t.|... .#.G......R....f.3..p6...q..&
+0500: ........0..0...U...........0...U.%..0...+.......0...U.......0...
+0540: ....0...U....... .G........*..7E...0...U.#..0.....&Z..L.5c..#.:.
+0580: V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U. .
+05c0: .0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H.=.
+0600: ...h.0e.1...A..T..p.jJ.=.K...g.-...8...{.._7x..r.x.)woBu6}.0.X.D
+0640: .o.....9..F..T......L.#.. .|....wf.Q...Y.jF......0...0..+.......
+0680: ..!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Internet 
+06c0: Security Research Group1.0...U....ISRG Root X20...260513000000Z.
+0700: .320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0v
+0740: 0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D.1..
+0780: N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..0...
+07c0: U...........0...U.%..0...+.......0...U.......0....0...U........&
+0800: Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+........&
+0840: 0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0'..U
+0880: ... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`...M
+08c0: .....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H.....$.L
+0900: _.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:....0
+0940: ...*.H........0O1.0...U....US1)0'..U... Internet Security Resear
+0980: ch Group1.0...U....ISRG Root X10...260513000000Z..320902235959Z0
+09c0: O1.0...U....US1)0'..U... Internet Security Research Group1.0...U
+0a00: ....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g....
+0a40: ....Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w...A.9
+0a80: .u.h.......0..0...U...........0...U.%..0...+.........+.......0..
+0ac0: .U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.Y.{.
+0b00: ...s.....X...n02..+........&0$0"..+.....0...http://x1.i.lencr.or
+0b40: g/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.org/
+0b80: 0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a.uM^
+0bc0: ....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4.%.L
+0c00: ...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.t...
+0c40: ...F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...n.R.
+0c80: .Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^.......K
+0cc0: .....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U....
+0d00: .0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.H..Y
+0d40: pF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"i..\
+0d80: ...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....`
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!..[...$..F.!.....<. .$2y.'..Vx2(.. p.q..gw8.......S.
+0040: .3...$.Y....e..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.Z;v.......v.......3.\.4......i;...d.........xk3
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.l.....w.?....{dU.}.&..jft=.8....|7k...=M.TX..`F
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=app.insideads.net
+== Info:  start date: Oct 19 15:49:09 2026 GMT
+== Info:  expire date: Jan 17 15:49:08 2027 GMT
+== Info:  subjectAltName: host "app.inside.ad" matched cert's "app.inside.ad"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 270 bytes (0x10e)
+0000: POST /api/mcp HTTP/1.1
+0018: Host: app.inside.ad
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 172
+010c: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q..]............ .`Fb.ZO.j4~.......&.Y....E..O..v..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q...E........... ..6r.....&.SL.zR.mJ.pn.Cg...U[....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....k
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 22 bytes (0x16)
+0000: Server: Angie/1.12.4
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 166
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 14 bytes (0xe)
+0000: vary: Origin
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=63072000
+<= Recv header, 63 bytes (0x3f)
+0000: Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE
+<= Recv header, 135 bytes (0x87)
+0000: Access-Control-Allow-Headers: Origin, Content-Type, Accept, Auth
+0040: orization, Referrer, languageCode, Version-Api, Environment, Pla
+0080: tform
+<= Recv header, 14 bytes (0xe)
+0000: Vary: Origin
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 166 bytes (0xa6)
+0000: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26"
+0040: ,"capabilities":{"tools":{"listChanged":false}},"serverInfo":{"n
+0080: ame":"inside-ads","version":"1.0.0"}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

@@ -1,0 +1,326 @@
+== Info: Host agi.apify.com:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 184.192.62.253, 184.193.132.116, 52.203.30.53
+== Info:   Trying 184.192.62.253:443...
+== Info: Connected to agi.apify.com (184.192.62.253) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......?U.......#..t..%[.g...&O..X.t}.. ....n...V...X"*s......\N.
+0040: ....-...>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........agi.apify.com...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... .>...0?....1.u,@y.Y..]..(`.
+0140: \...>...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..X.V..^.9....wK..Gk..e..>+..]}g4. ....n...V...X"*s......\N.
+0040: ....-........+.....3.$... !..(i*..|al..b....d.......wp....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3826 bytes (0xef2)
+0000: ...........0...0...........9G..)4_.yS|..8.0...*.H........0<1.0..
+0040: .U....US1.0...U....Amazon1.0...U....Amazon RSA 2048 M040...26070
+0080: 3000000Z..270116235959Z0.1.0...U....*.apify.com0.."0...*.H......
+00c0: .......0.........zj....^..2..jp.s......g.#.....ZS..j..9n.....}".
+0100: }..L.......<E..2........iu.....=...?.....]Q-#...p..S.~.w.D....}c
+0140: .....~<..*.C..u....G../3..*....w."`.%..Y-...O...p-.i.v!.*....J..
+0180: Y...^j|0..8_.......\..'i....H..GF..{G./../^........).1.3....!..X
+01c0: AY.........1.S...........0...0...U.#..0....R.aV.T..f..=..2\...0.
+0200: ..U......._aR......U.L.......0=..U...604..*.apify.com..apifier.c
+0240: om..*.apifier.com..apify.com0...U. ..0.0...g.....0...U..........
+0280: .0...U.%..0...+.......0;..U...40200...,.*http://crl.r2m04.amazon
+02c0: trust.com/r2m04.crl0u..+........i0g0-..+.....0..!http://ocsp.r2m
+0300: 04.amazontrust.com06..+.....0..*http://crt.r2m04.amazontrust.com
+0340: /r2m04.cer0...U.......0.0..~..+.....y......n...j.h.w.Lc.........
+0380: .=....D.7{_.........&....&1.l.....H0F.!...3z ...y....C$......Q..
+03c0: pT.....Y.!...8....*I.OXf.5*^.W..{+"2...H....u.......S.jJ..WI....
+0400: .,....d...........&1.......F0D. 5;:...;U...|#....p.0q:.#....I...
+0440: . |e..m....v_h..eA...j........y'Q..v...h,...EiP.......2..L.....R
+0480: J..Y.....&1.......G0E.!...@...T......N_.&.|......YP.>..B. R.z_..
+04c0: ..c...%..eNZ........K..Y..0...*.H....................1.n...Y.L..
+0500: .^....w...eQo..KC...k+.^#p.|..<JO..[.ah.=>-....uSdc....".+....c.
+0540: 61...a.I@3N.|.F....td.r.#...W..h......K,J.....{.#....@....E[..+.
+0580: .....?...e*7vi.....b.v......9....4>..|.6Jn".G...0...a.).......Z.
+05c0: ....1.4. mQreO...`.a;2S..Qk.m.iW...T..ok..r.......b0..^0..F.....
+0600: ...s.O*..>..X..]..._'0...*.H........091.0...U....US1.0...U....Am
+0640: azon1.0...U....Amazon Root CA 10...220823222635Z..300823222635Z0
+0680: <1.0...U....US1.0...U....Amazon1.0...U....Amazon RSA 2048 M040..
+06c0: "0...*.H.............0..........U..........]x..z8.....Z.....^.~.
+0700: ...J..X...@q.k%.%.g......D..R.l..I.T.gr.8...j..Z....9..'g.....x-
+0740: '....h..X.&`....._..m7,D..&.{.....'..[K`......t.Y...............
+0780: ..~.....3Hp...A. .......R..:b....>....'..|...d.6.N..'...&.h.....
+07c0: ]......0.4.o. ..k}..o......m.Y........Z0..V0...U.......0.......0
+0800: ...U...........0...U.%..0...+.........+.......0...U.......R.aV.T
+0840: ..f..=..2\...0...U.#..0.......4.......Y....N..0{..+........o0m0/
+0880: ..+.....0..#http://ocsp.rootca1.amazontrust.com0:..+.....0...htt
+08c0: p://crt.rootca1.amazontrust.com/rootca1.cer0?..U...80604.2.0..ht
+0900: tp://crl.rootca1.amazontrust.com/rootca1.crl0...U. ..0.0...g....
+0940: .0...*.H.............>..T....m..2m....v].....i...i^*...K....O.'.
+0980: a)Cd^r.S......n$v?..uo.H.a.........LZ...P.&1q..L...|..#.Vw......
+09c0: .....H.......4$......5jj..d..2..v=.cm........A.......[..l...uY..
+0a00: Y....o[.tw|....>.>....#z.8X........>.;.%+........Z<..3..;,......
+0a40: ..........>i.r[....)......0...0..z..........J*'.....+.......0...
+0a80: *.H........0..1.0...U....US1.0...U....Arizona1.0...U....Scottsda
+0ac0: le1%0#..U....Starfield Technologies, Inc.1;09..U...2Starfield Se
+0b00: rvices Root Certificate Authority - G20...150525120000Z..3712310
+0b40: 10000Z091.0...U....US1.0...U....Amazon1.0...U....Amazon Root CA 
+0b80: 10.."0...*.H.............0.........x.q.x..q.G.Pt}n...v..h.X!`.t.
+0bc0: ./..-...CzN...6.....H...6L...#.>.7....Ih....v8.a....6..JV.E.....
+0c00: .t...59/.. P.lz.......G..P8....9X.....Hg0...x^o..Q.0.f.Ef.T.....
+0c40: H....0-}-tp5..$...Yn.s...2F(.C........$.-K.q\^i.....8..P8o..-b..
+0c80: ..T.w.g....#.?@ . ...L>;$&...l............10..-0...U.......0....
+0cc0: 0...U...........0...U..........4.......Y....N..0...U.#..0...._..
+0d00: ...0+8...mJ.....0x..+........l0j0...+.....0.."http://ocsp.rootg2
+0d40: .amazontrust.com08..+.....0..,http://crt.rootg2.amazontrust.com/
+0d80: rootg2.cer0=..U...60402.0...,http://crl.rootg2.amazontrust.com/r
+0dc0: ootg2.crl0...U. ..0.0...U. .0...*.H.............b7B\...>.,...lE.
+0e00: ..z..X....>..%<.oP..5j..4.2!.HD...=..sm.....l.(...Gy..~0[.;.`.w.
+0e40: ....|^....{"....~.F....&W.09b.........>.ChlW.... ....j]..Jm.X...
+0e80: 91_|s...j...'....F.~.r..R>...cw.i..9....EM.Q:.]]7dL~0.U$B.6.]...
+0ec0: a.....$...t..{E)P9....5%..jG#1/\.....bQ.*...4.!...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: .........U>=..8.J..,...l...'l...|.n..P......J..c........b.9..gg.
+0040: ....m.5...........^0.H..{...dM)...>n....<..n0...s...5>..j.g...=u
+0080: ...k..E...J6...".).C....2..t..!....o....9;2.....l..e.um....0p.\.
+00c0: a_..p*.....r.h.*..:..............)...(<k..m......_).?....9..h..@
+0100: i.......
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ..J....V..&.Q.`...G.<-B..&.{)..`
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... ...!....w........b.....YL..nE..=
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=*.apify.com
+== Info:  start date: Jul  3 00:00:00 2026 GMT
+== Info:  expire date: Jan 16 23:59:59 2027 GMT
+== Info:  subjectAltName: host "agi.apify.com" matched cert's "*.apify.com"
+== Info:  issuer: C=US; O=Amazon; CN=Amazon RSA 2048 M04
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 185 bytes (0xb9)
+0000: GET /protocols/x402/prepaid-tokens HTTP/1.1
+002d: Host: agi.apify.com
+0042: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0082: ic.io)
+008a: Connection: close
+009d: Accept: application/json
+00b7: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 157 bytes (0x9d)
+0000: ......HQ[.id...........U.u2!.....r..j"...4].V(.H.y....EX9.m...[g
+0040: ..#-`5..d.s.(..b...q.e.1.........ol|..\).o? .....8..8.J]..b..po>
+0080: TR.d.w...).....*..d.7yn...9..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....i
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 3323
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 23 bytes (0x17)
+0000: X-Powered-By: Express
+<= Recv header, 4452 bytes (0x1164)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULV
+0040: NJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQuIiwicmVzb3VyY2UiOnsiZGVzY3
+0080: JpcHRpb24iOiJBcGlmeSBpcyB0aGUgbGFyZ2VzdCBhbmQgbW9zdCB0cnVzdGVkIG
+00c0: 1hcmtldHBsYWNlIG9mIHRvb2xzIGZvciB3ZWIgc2NyYXBpbmcsIGNyYXdsaW5nLC
+0100: BkYXRhIGV4dHJhY3Rpb24sIGFuZCBhdXRvbWF0aW9uLiBVc2UgdGhlc2UgdG9vbH
+0140: MsIGNhbGxlZCBBY3RvcnMsIHRvIGV4dHJhY3Qgc3RydWN0dXJlZCBkYXRhIGZyb2
+0180: 0gc29jaWFsIG1lZGlhLCBlLWNvbW1lcmNlIHNpdGVzLCBzZWFyY2ggZW5naW5lcy
+01c0: wgbWFwcywgdHJhdmVsIHNpdGVzLCBvciBhbnkgb3RoZXIgd2Vic2l0ZS4gVHVybi
+0200: B0aGUgb3BlbiB3ZWIgaW50byBhIHJlYWwtdGltZSBkYXRhIHNvdXJjZSBmb3IgeW
+0240: 91ciByZXNlYXJjaCwgbGVhZCBnZW5lcmF0aW9uLCBhbmQgbW9uaXRvcmluZy4iLC
+0280: JtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6IkFwaW
+02c0: Z5IiwidGFncyI6WyJhdXRvbWF0aW9uIiwid2ViLWRhdGEiLCJjcmF3bGluZyIsIm
+0300: NvbnRleHQiLCJzY3JhcGluZyJdLCJpY29uVXJsIjoiaHR0cHM6Ly9hcGlmeS5jb2
+0340: 0vaWNvbjYucG5nIiwidXJsIjoiaHR0cHM6Ly9hZ2kuYXBpZnkuY29tL3Byb3RvY2
+0380: 9scy94NDAyL3ByZXBhaWQtdG9rZW5zIiwiYXBpZnlSZXN1bWVLZXkiOiJhZjMtSD
+03c0: VyMzh6ZU5oNVJCNEFKUkFmY3FGYXdhMXNvbXBxN0tpeWNDeFJzIn0sImFjY2VwdH
+0400: MiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYX
+0440: NzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MT
+0480: MiLCJhbW91bnQiOiIxMDAwMDAwIiwicGF5VG8iOiIweDRhQWJFMTdDMjM5ZUY3MW
+04c0: MzQTI2YkE3QzJiM2UwQWVCYmZDMURGMjYiLCJtYXhUaW1lb3V0U2Vjb25kcyI6Nj
+0500: AsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIiwiYXBpZn
+0540: lSZXN1bWVLZXkiOiJhZjMtSDVyMzh6ZU5oNVJCNEFKUkFmY3FGYXdhMXNvbXBxN0
+0580: tpeWNDeFJzIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoic29sYW5hOj
+05c0: VleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIiwiYXNzZXQiOiJFUGpGV2
+0600: RkNUF1ZnFTU3FlTTJxTjF4enliYXBDOEc0d0VHR2tad3lURHQxdiIsImFtb3VudC
+0640: I6IjEwMDAwMDAiLCJwYXlUbyI6IkVDVVBrcTZEUDhWVVNFdWVMNHFOem55TkRKTH
+0680: d1NlBRaG5NUTVjdVpzVExIIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJleHRyYS
+06c0: I6eyJmZWVQYXllciI6IkJFTnJMb1VibmR4b05NVVM1SlhBcEdNdE55a0xqRlhYaX
+0700: hNdHBEd0RSOVNQIiwiYXBpZnlSZXN1bWVLZXkiOiJhZjMtSDVyMzh6ZU5oNVJCNE
+0740: FKUkFmY3FGYXdhMXNvbXBxN0tpeWNDeFJzIn19LHsic2NoZW1lIjoiZXhhY3QiLC
+0780: JuZXR3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdm
+07c0: RwIiwiYXNzZXQiOiJFczl2TUZyemFDRVJtSmZyRjRIMkZZRDRLQ29Oa1kxMU1jQ2
+0800: U4QmVud05ZQiIsImFtb3VudCI6IjEwMDAwMDAiLCJwYXlUbyI6IkVDVVBrcTZEUD
+0840: hWVVNFdWVMNHFOem55TkRKTHd1NlBRaG5NUTVjdVpzVExIIiwibWF4VGltZW91dF
+0880: NlY29uZHMiOjYwLCJleHRyYSI6eyJmZWVQYXllciI6IkJFTnJMb1VibmR4b05NVV
+08c0: M1SlhBcEdNdE55a0xqRlhYaXhNdHBEd0RSOVNQIiwiYXBpZnlSZXN1bWVLZXkiOi
+0900: JhZjMtSDVyMzh6ZU5oNVJCNEFKUkFmY3FGYXdhMXNvbXBxN0tpeWNDeFJzIn19XS
+0940: wiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiZGlzY292ZXJhYmxlIjp0cnVlLCJjYX
+0980: RlZ29yeSI6IkRhdGEiLCJ0YWdzIjpbImF1dG9tYXRpb24iLCJ3ZWItZGF0YSIsIm
+09c0: NyYXdsaW5nIiwiY29udGV4dCIsInNjcmFwaW5nIl0sImluZm8iOnsiaW5wdXQiOn
+0a00: sidHlwZSI6Imh0dHAiLCJtZXRob2QiOiJHRVQiLCJxdWVyeVBhcmFtcyI6eyJhbW
+0a40: 91bnQiOiIyIiwiY3VycmVuY3kiOiJ1c2QifX0sIm91dHB1dCI6eyJ0eXBlIjoian
+0a80: NvbiIsImV4YW1wbGUiOnsidG9rZW4iOiJhcGlmeV9hcGlfeHh4eHh4eHh4eHh4eH
+0ac0: h4eHh4eHh4eHh4IiwicmVtYWluaW5nQmFsYW5jZVVzZCI6MiwiZXhwaXJlc0F0Ij
+0b00: oiMjAyNy0wMS0wMVQwMDowMDowMC4wMDBaIn19fSwic2NoZW1hIjp7IiRzY2hlbW
+0b40: EiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYS
+0b80: IsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOi
+0bc0: JvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsIm
+0c00: NvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOl
+0c40: siR0VUIiwiSEVBRCIsIkRFTEVURSJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im
+0c80: 9iamVjdCIsInByb3BlcnRpZXMiOnsiYW1vdW50Ijp7InR5cGUiOiJzdHJpbmciLC
+0cc0: JwYXR0ZXJuIjoiXlxcZCsoXFwuXFxkezEsMn0pPyQiLCJkZXNjcmlwdGlvbiI6Il
+0d00: ByZXBhaWQgYW1vdW50IGluIFVTRCAoZS5nLiBcIjVcIiBvciBcIjEuNTBcIikuIE
+0d40: 1pbmltdW0gJDEuIn0sImN1cnJlbmN5Ijp7InR5cGUiOiJzdHJpbmciLCJlbnVtIj
+0d80: pbInVzZCJdLCJkZXNjcmlwdGlvbiI6IlBheW1lbnQgY3VycmVuY3kuIE9ubHkgXC
+0dc0: J1c2RcIiBpcyBzdXBwb3J0ZWQuIn19LCJyZXF1aXJlZCI6WyJhbW91bnQiLCJjdX
+0e00: JyZW5jeSJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJoZWFkZXJzIj
+0e40: p7InR5cGUiOiJvYmplY3QiLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6eyJ0eXBlIj
+0e80: oic3RyaW5nIn19fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdG
+0ec0: lvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdC
+0f00: IsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOi
+0f40: Jqc29uIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOn
+0f80: sidG9rZW4iOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiQXBpZnkgQV
+0fc0: BJIHRva2VuOyB1c2UgYXMgQXV0aG9yaXphdGlvbjogQmVhcmVyIDx0b2tlbj4uIn
+1000: 0sInJlbWFpbmluZ0JhbGFuY2VVc2QiOnsidHlwZSI6Im51bWJlciJ9LCJleHBpcm
+1040: VzQXQiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9fSwicm
+1080: VxdWlyZWQiOlsidG9rZW4iLCJyZW1haW5pbmdCYWxhbmNlVXNkIiwiZXhwaXJlc0
+10c0: F0Il0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJyZXF1aXJlZCI6Wy
+1100: J0eXBlIiwiZXhhbXBsZSJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fS
+1140: wicmVxdWlyZWQiOlsiaW5wdXQiXX19fX0=
+<= Recv header, 25 bytes (0x19)
+0000: cache-control: no-store
+<= Recv header, 43 bytes (0x2b)
+0000: ETag: W/"cfb-j3LWD/r+KIq/mKtoGjxl/bqqo7A"
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 3323 bytes (0xcfb)
+0000: {"x402Version":2,"error":"PAYMENT-SIGNATURE header is required."
+0040: ,"resource":{"description":"Apify is the largest and most truste
+0080: d marketplace of tools for web scraping, crawling, data extracti
+00c0: on, and automation. Use these tools, called Actors, to extract s
+0100: tructured data from social media, e-commerce sites, search engin
+0140: es, maps, travel sites, or any other website. Turn the open web 
+0180: into a real-time data source for your research, lead generation,
+01c0:  and monitoring.","mimeType":"application/json","serviceName":"A
+0200: pify","tags":["automation","web-data","crawling","context","scra
+0240: ping"],"iconUrl":"https://apify.com/icon6.png","url":"https://ag
+0280: i.apify.com/protocols/x402/prepaid-tokens","apifyResumeKey":"af3
+02c0: -H5r38zeNh5RB4AJRAfcqFawa1sompq7KiycCxRs"},"accepts":[{"scheme":
+0300: "exact","network":"eip155:8453","asset":"0x833589fCD6eDb6E08f4c7
+0340: C32D4f71b54bdA02913","amount":"1000000","payTo":"0x4aAbE17C239eF
+0380: 71c3A26bA7C2b3e0AeBbfC1DF26","maxTimeoutSeconds":60,"extra":{"na
+03c0: me":"USD Coin","version":"2","apifyResumeKey":"af3-H5r38zeNh5RB4
+0400: AJRAfcqFawa1sompq7KiycCxRs"}},{"scheme":"exact","network":"solan
+0440: a:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp","asset":"EPjFWdd5AufqSSqeM2q
+0480: N1xzybapC8G4wEGGkZwyTDt1v","amount":"1000000","payTo":"ECUPkq6DP
+04c0: 8VUSEueL4qNznyNDJLwu6PQhnMQ5cuZsTLH","maxTimeoutSeconds":60,"ext
+0500: ra":{"feePayer":"BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP","
+0540: apifyResumeKey":"af3-H5r38zeNh5RB4AJRAfcqFawa1sompq7KiycCxRs"}},
+0580: {"scheme":"exact","network":"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZ
+05c0: Kvdp","asset":"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB","am
+0600: ount":"1000000","payTo":"ECUPkq6DP8VUSEueL4qNznyNDJLwu6PQhnMQ5cu
+0640: ZsTLH","maxTimeoutSeconds":60,"extra":{"feePayer":"BENrLoUbndxoN
+0680: MUS5JXApGMtNykLjFXXixMtpDwDR9SP","apifyResumeKey":"af3-H5r38zeNh
+06c0: 5RB4AJRAfcqFawa1sompq7KiycCxRs"}}],"extensions":{"bazaar":{"disc
+0700: overable":true,"category":"Data","tags":["automation","web-data"
+0740: ,"crawling","context","scraping"],"info":{"input":{"type":"http"
+0780: ,"method":"GET","queryParams":{"amount":"2","currency":"usd"}},"
+07c0: output":{"type":"json","example":{"token":"apify_api_xxxxxxxxxxx
+0800: xxxxxxxxxxxxx","remainingBalanceUsd":2,"expiresAt":"2027-01-01T0
+0840: 0:00:00.000Z"}}},"schema":{"$schema":"https://json-schema.org/dr
+0880: aft/2020-12/schema","type":"object","properties":{"input":{"type
+08c0: ":"object","properties":{"type":{"type":"string","const":"http"}
+0900: ,"method":{"type":"string","enum":["GET","HEAD","DELETE"]},"quer
+0940: yParams":{"type":"object","properties":{"amount":{"type":"string
+0980: ","pattern":"^\\d+(\\.\\d{1,2})?$","description":"Prepaid amount
+09c0:  in USD (e.g. \"5\" or \"1.50\"). Minimum $1."},"currency":{"typ
+0a00: e":"string","enum":["usd"],"description":"Payment currency. Only
+0a40:  \"usd\" is supported."}},"required":["amount","currency"],"addi
+0a80: tionalProperties":false},"headers":{"type":"object","additionalP
+0ac0: roperties":{"type":"string"}}},"required":["type","method"],"add
+0b00: itionalProperties":false},"output":{"type":"object","properties"
+0b40: :{"type":{"type":"string","const":"json"},"example":{"type":"obj
+0b80: ect","properties":{"token":{"type":"string","description":"Apify
+0bc0:  API token; use as Authorization: Bearer <token>."},"remainingBa
+0c00: lanceUsd":{"type":"number"},"expiresAt":{"type":"string","format
+0c40: ":"date-time"}},"required":["token","remainingBalanceUsd","expir
+0c80: esAt"],"additionalProperties":false}},"required":["type","exampl
+0cc0: e"],"additionalProperties":false}},"required":["input"]}}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

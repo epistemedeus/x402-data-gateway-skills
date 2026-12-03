@@ -1,0 +1,215 @@
+== Info: Host tandem.ac:443 was resolved.
+== Info: IPv6: 2606:4700:3032::6815:4e48, 2606:4700:3035::ac43:d9dc
+== Info: IPv4: 172.67.217.220, 104.21.78.72
+== Info:   Trying 172.67.217.220:443...
+== Info: Connected to tandem.ac (172.67.217.220) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .........).t......S_..&V.O...ex....... '.b.h.....o:..?:..^u..P|.
+0040: .Z...C..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........tandem.ac...................................
+00c0: ......http/1.1.........1.....*.(................................
+0100: .........+........-.....3.&.$... G%.?.b....['.J~...3....y.....<<
+0140: I...............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v......8..B.f:..M.....G%..+...U...y '.b.h.....o:..?:..^u..P|.
+0040: .Z...C.......3.$... &.6BC,.p...f7M....z.8T5[......<r.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3418 bytes (0xd5a)
+0000: ...V...R...0...0................^.)@......6?0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE20...261117234958Z..
+0080: 270215234957Z0.1.0...U....tandem.ac0Y0...*.H.=....*.H.=....B..:.
+00c0: 1,i.'..T.2.4....st..S.yU%...>.-..lB..........n...T^.&..{....}...
+0100: .#0...0...U...........0...U.%..0...+.......0...U.......0.0...U..
+0140: ......~\.m..5.O.....MV.b0...U.#..0....Y..."...7H.v.....U.03..+..
+0180: ......'0%0#..+.....0...http://ye2.i.lencr.org/0!..U....0...*.tan
+01c0: dem.ac..tandem.ac0...U. ..0.0...g.....0...U...'0%0#.!....http://
+0200: ye2.c.lencr.org/64.crl0.....+.....y............u.Lc..........=..
+0240: ..D.7{_.........&..... o......F0D. G|..2...+.V.-9." .R........s.
+0280: .d1. ..b...Y-eZ.&."y./..ib..{4M._.4{=.~.D.".+.........d`'v..`...
+02c0: ..#..?....... he......!".p...G0E.!..)....D......l.~....jN..5..ul
+0300: .... l...gN...P.........a..=:=S..q..B0...*.H.=....h.0e.0...3.h..
+0340: ....L'c..[.......R....F.rvq..F...-../`...1....a(....X........i.c
+0380: ..Y.[...{..eD..y./.m...BV./.....0...0..........M..]..xLP|.{X...0
+03c0: ...*.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...2
+0400: 50903000000Z..280902235959Z031.0...U....US1.0...U....Let's Encry
+0440: pt1.0...U....YE20v0...*.H.=....+...".b..q..3.......{wt.-..8..dt4
+0480: ...S>.6.....&.E..U..yo.......[.!..........4..v...]...U.....b..W.
+04c0: ..=>.......0..0...U...........0...U.%..0...+.......0...U.......0
+0500: .......0...U.......Y..."...7H.v.....U.0...U.#..0.....&Z..L.5c..#
+0540: .:.V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U
+0580: . ..0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H
+05c0: .=....i.0f.1..r|9u.K7...u..B..+R$L.$....3z.h..{.......sg.8}.'.1.
+0600: .3........a.mT.....oa...i:.:.{mA.U.x"..e.'?..p.(.....0...0..+...
+0640: ......!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Inter
+0680: net Security Research Group1.0...U....ISRG Root X20...2605130000
+06c0: 00Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root 
+0700: YE0v0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D
+0740: .1..N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..
+0780: 0...U...........0...U.%..0...+.......0...U.......0....0...U.....
+07c0: ...&Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+.....
+0800: ...&0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0
+0840: '..U... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`
+0880: ...M.....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H....
+08c0: .$.L_.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:.
+0900: ...0...*.H........0O1.0...U....US1)0'..U... Internet Security Re
+0940: search Group1.0...U....ISRG Root X10...260513000000Z..3209022359
+0980: 59Z0O1.0...U....US1)0'..U... Internet Security Research Group1.0
+09c0: ...U....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g
+0a00: ........Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w..
+0a40: .A.9.u.h.......0..0...U...........0...U.%..0...+.........+......
+0a80: .0...U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.
+0ac0: Y.{....s.....X...n02..+........&0$0"..+.....0...http://x1.i.lenc
+0b00: r.org/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.
+0b40: org/0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a
+0b80: .uM^....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4
+0bc0: .%.L...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.
+0c00: t......F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...
+0c40: n.R..Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^....
+0c80: ...K.....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U
+0cc0: .....0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.
+0d00: H..YpF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"
+0d40: i..\...De.g\.l*'..........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E. p+...i.T.6Q.Pn..h$....c}.;.x.....!..*.]m...........D
+0040: a.2.e....=....y
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..]}.e..,...R..Q....Sc.R. ;^.U....NXB..&L...+hfR
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0]....3....Ok...)..=.*>...f.%7....> .\...Hk..H...
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=tandem.ac
+== Info:  start date: Nov 17 23:49:58 2026 GMT
+== Info:  expire date: Feb 15 23:49:57 2027 GMT
+== Info:  subjectAltName: host "tandem.ac" matched cert's "tandem.ac"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 262 bytes (0x106)
+0000: POST /mcp HTTP/1.1
+0014: Host: tandem.ac
+0025: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0065: ic.io)
+006d: Connection: close
+0080: Content-Type: application/json
+00a0: Accept: application/json, text/event-stream
+00cd: MCP-Protocol-Version: 2025-06-18
+00ef: Content-Length: 172
+0104: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... r.z.......Y.[....S+....kX.o....+.e...(.f3x...Q.UC..Y8.7`
+0040: 8...>W..sl..P.i.h.kN........\._...../.t.F.x..3...,.Q.t.H..5..nq.
+0080: ..$.......{.......'.....S..p.}..:.g..q$_.d..3..S.$.'.l..k...g..J
+00c0: UZ%:.~...\@..)*......AY..(..._.7......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... )..l......Y.[....S+....k..q....._.>.+......B..;8K.....l.
+0040: ,.p:.O|...(Zp5V.LQ....R. ......F...z...+...m1!.....V..f..u..C.;1
+0080: u.....u.,..V.[....=........I.V.......e..}.....mI.. .E."./^.aWJ%.
+00c0: $W..v ...$T.n..=R.i....&..6.k05.......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....q
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 299
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 16 bytes (0x10)
+0000: via: 1.1 Caddy
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 246 bytes (0xf6)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=mQXRU0nFdeuh55IUKYNH
+0080: nV%2FXLAd7DT32c6hD152z7mCO0FcU%2FQoaSgQLBcOAnKCgTE%2FL49mPtBNoRT
+00c0: zXpQlHkZ0VDXEnulJWnzdwhdiMfXCucbL5fw9Y46tKKBA%3D"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d665a8da594-CMH
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 299 bytes (0x12b)
+0000: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18"
+0040: ,"capabilities":{"tools":{},"resources":{},"prompts":{}},"server
+0080: Info":{"name":"ac.tandem/docs-mcp","title":"Tandem Docs MCP","ve
+00c0: rsion":"0.3.2"},"instructions":"Use tools/list and tools/call to
+0100:  retrieve Tandem documentation guidance."}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

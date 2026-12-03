@@ -1,0 +1,50 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 556
+# curl_exit: 0
+# curl_writeout: 200 299
+# url: https://tandem.ac/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: tandem.ac
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-06-18
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: application/json
+Content-Length: 299
+Connection: close
+alt-svc: h3=":443"; ma=86400
+Server: cloudflare
+via: 1.1 Caddy
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=mQXRU0nFdeuh55IUKYNHnV%2FXLAd7DT32c6hD152z7mCO0FcU%2FQoaSgQLBcOAnKCgTE%2FL49mPtBNoRTzXpQlHkZ0VDXEnulJWnzdwhdiMfXCucbL5fw9Y46tKKBA%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a63d0d665a8da594-CMH
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{},"resources":{},"prompts":{}},"serverInfo":{"name":"ac.tandem/docs-mcp","title":"Tandem Docs MCP","version":"0.3.2"},"instructions":"Use tools/list and tools/call to retrieve Tandem documentation guidance."}}
+
+##### BODY_SHA256
+8c5f6eab84eeeeb6615007632cf34ce2fc64474803f083931b730b75a2138224
+##### BODY_BYTES
+299
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

@@ -1,0 +1,238 @@
+== Info: Host tax.brainy.ae:443 was resolved.
+== Info: IPv6: 2607:f8b0:4023:1429::79
+== Info: IPv4: 173.194.46.121
+== Info:   Trying 173.194.46.121:443...
+== Info: Connected to tax.brainy.ae (173.194.46.121) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ..........C...~.z.......vJCN.....,.9.. .......2.9....w7.])....(.
+0040: .X....4.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........tax.brainy.ae...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... 3.]S/ZC........"...&Q.H....
+0140: ..\.............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..q..T?..@.hM..4+.A......h;{..uW.. .......2.9....w7.])....(.
+0040: .X....4......3.$... ......ow._.o.c....a..--...-u...z.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 21 bytes (0x15)
+0000: .............http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3987 bytes (0xf93)
+0000: ...........0...0.................g..sW..@..0...*.H........0;1.0.
+0040: ..U....US1.0...U....Google Trust Services1.0...U....WR30...26102
+0080: 5100652Z..270123105744Z0.1.0...U....tax.brainy.ae0.."0...*.H....
+00c0: .........0..........s.B...I.'!-........T...R.X..&..."z.....M../.
+0100: ..Xl..x~hM.#p.zTjZ.Qh.Af.`9.....8....A.v..uZ......`....|.A.A....
+0140: W.....C..m...S...?...;N...._.#.=...q.@.r..,.f..z....487.l..Pt...
+0180: ..k.M..."..R.....pK~@..o.'..?.........|.9..u5{6...n...oaOCc<..4.
+01c0: ...<FS].......|:..........#0...0...U...........0...U.%..0...+...
+0200: ....0...U.......0.0...U.......t.W...3.k..|.z.....0...U.#..0.....
+0240: ......<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pki.goo
+0280: g/wr3.crt0...U....0...tax.brainy.ae0...U. ..0.0...g.....06..U...
+02c0: /0-0+.).'.%http://c.pki.goog/wr3/1g73fxQ7SNA.crl0.....+.....y...
+0300: .........u...]..-.u.HUx./q..n.9})|...{.........r........F0D. zJh
+0340: h"K=.-6......b.Q.........y..`. h.'.H..P..J.l.\#.+..4..|\.@}..e..
+0380: }....k......I...U...O.0.q.x...........r..........N<'...F0D. .R..
+03c0: 7Pd....[....~......ii8.9.W... f..6..@...F.../".../..~....;.\.~0.
+0400: ..*.H.............z.S.35.........hcs.Az....d...l.e].G.h.....l...
+0440: H.C.......j..on....L...Q...Ag!..[D.......B.&.U?.`.zb..U8..B[".W.
+0480: ...J\.'..`......Y..e-.."...0q..W.y.h.........Z....Pv/f..n....W..
+04c0: vX$<...w...[.).o3..._IS....<.}.c....!...u.......S`.........ui...
+0500: C...},.K...?.]9I.C.....0...0...............h.:."....KZ0...*.H...
+0540: .....0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U.
+0580: ...GTS Root R10...231213090000Z..290220140000Z0;1.0...U....US1.0
+05c0: ...U....Google Trust Services1.0...U....WR30.."0...*.H..........
+0600: ...0.........4u...r.....o.....5......4l..z.......|.T..y.....|...
+0640: 8..^.3.F.oF..7c.....N2.{.#...{IC...W.Sx....T.|...TE....Y.......O
+0680: F+b^.:.*.#......^.q.}..#}.R.4......LY_..O.u...0F.......g.?T.'e..
+06c0: .J,./e_..\...A[.L?...}..<S*....w.CJ...H...c.%k.r..Eo.i...xL1....
+0700: .s.....r............0..0...U...........0...U.%..0...+.........+.
+0740: ......0...U.......0.......0...U..............<Mc.P1$..#.#0...U.#
+0780: ..0.....+&q.+H'./Rf,....q>04..+........(0&0$..+.....0...http://i
+07c0: .pki.goog/r1.crt0+..U...$0"0 ......http://c.pki.goog/r/r1.crl0..
+0800: .U. ..0.0...g.....0...*.H...............C..3H..o%......(....3*..
+0840: .....U...v...o.,8.<.S.j\):..=.y......U...=.....7..d...,.`I..6.>.
+0880: Z.j..^..'&hv.o|k.....85....a.=...?.Lf...o..z._bah...^../....p.*3
+08c0: SE+.8...DX.....~.I.[H.O..n..kS.n~.jF..C...@2.:2..._2SZ.F.U`.@=..
+0900: .....m.........:2...J...f..s.g/..1M.\.m....,R...r.......<...ZZ..
+0940: ...2Ty.\.......O.......a2.S..&.....-..Uk[KR\..2.u...0.g...kvl.J.
+0980: ...72....Ag5p...v.a......b.C..r.PH.5.p...y...p......6.hq.g..Ph:.
+09c0: 9..?6z.....2..5.n1..yK...9....^L..........._)Y.........VpZk."..g
+0a00: ..n....U3~..Nm'.o.%..Kc*...6...xe.........f0..b0..J.......w..l.6
+0a40: ...!...X..0...*.H........0W1.0...U....BE1.0...U....GlobalSign nv
+0a80: -sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...2006190000
+0ac0: 42Z..280128000042Z0G1.0...U....US1"0 ..U....Google Trust Service
+0b00: s LLC1.0...U....GTS Root R10.."0...*.H.............0............
+0b40: ...w.;...>...@<....}2..q........j.....K.+...................^..R
+0b80: ..#'....c...~..^.h...ZG.M.3.N.....lK......d)%#....=.`.......H.M.
+0bc0: .z.....Y........1.......ml....~&.E.=.y..(...&......<h.S..:.+....
+0c00: .z..u....Vd..Oh.=......@..\....5l..P...L... .3.R..2.).%*.H.r..d.
+0c40: ..........8f..c...x.{\w.v......y.W..&..............U.....K)...2%
+0c80: N*.eD.....I...|..@{.C..l..}...L......K.....E.v..@+.S....;......1
+0cc0: ..w.o{>...".....2..c.Qr.]....)h3.:f...&...Wex'.^I.......!.......
+0d00: .....lH<@.~.Z.V<.....K.9K..?.U.n$..q..........A...=:..z.7.......
+0d40: ....80..40...U...........0...U.......0....0...U........+&q.+H'./
+0d80: Rf,....q>0...U.#..0...`{f.E....P/}..4....K0`..+........T0R0%..+.
+0dc0: ....0...http://ocsp.pki.goog/gsr10)..+.....0...http://pki.goog/g
+0e00: sr1/gsr1.crt02..U...+0)0'.%.#.!http://crl.pki.goog/gsr1/gsr1.crl
+0e40: 0;..U. .4020...g.....0...g.....0...+.....y....0...+.....y....0..
+0e80: .*.H.............4...(...v..1z!..R>..t.A..=5......\_...|......W.
+0ec0: &o[..Fh.7okz...7.%Q..h...I.Z...#...+.....Ij.u.......XHW.5.....o.
+0f00: .o.......*..Ni..-.h..+s....".7..f.I..U.g.2..&.p.=.gm=|.4..2..n.j
+0f40: o.....K.;..7..D.~.l..F.....!.f...Ul.)...f[.wIH(....3rS..5.b..$..
+0f80: .9..~*A.R.......?..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: .........F:.....E........]..J..LNih...=..I..Z.Y[.K:.Y........9.v
+0040: E.)-.i..&:P!p.-.E.a7M.- .g...j.BE.z...*(...o.^.r.......n.`......
+0080: .Y.....x..H....."..Z:..........s.~......$...[W...fA......{..,..?
+00c0: .[<..k6.._....J..P....vn...B.<p..t..n8VN.H.C...nZ$t.Gap.j}..4A..
+0100: C.u..t..
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.....v9.#h.'O...:.S....hX.......h...L......2..xm
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0C..G......x"..M..._b.u...7n.((....}{06..+$y...\.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=tax.brainy.ae
+== Info:  start date: Oct 25 10:06:52 2026 GMT
+== Info:  expire date: Jan 23 10:57:44 2027 GMT
+== Info:  subjectAltName: host "tax.brainy.ae" matched cert's "tax.brainy.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 266 bytes (0x10a)
+0000: POST /mcp HTTP/1.1
+0014: Host: tax.brainy.ae
+0029: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0069: ic.io)
+0071: Connection: close
+0084: Content-Type: application/json
+00a4: Accept: application/json, text/event-stream
+00d1: MCP-Protocol-Version: 2025-03-26
+00f3: Content-Length: 172
+0108: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 2045 bytes (0x7fd)
+0000: content-security-policy: default-src 'self'; script-src 'self' '
+0040: sha256-UZG18cSey6uJZBoMaAVfZatzRBBnazzK+lL2nHHASaI=' 'sha256-40d
+0080: 9M9ES7tykIDykkv9Z21+3LSKHdFiSqwj2B4c1nDs=' 'sha256-ViM3waaXjJcTo
+00c0: dYFmYe+Q1umkLE5x0uFgpr51CPe5lI=' 'sha256-d8I1YyPo0pQJBT0ON5qKzpf
+0100: aBMcY0B4dZA3V7LA4A3w=' 'sha256-EH6zHn7Ce4VgmWmxJFLADjBazDE0baLAA
+0140: l4QlRs7YLs=' 'sha256-6GFMzKJ/c1FBEMTI1gvKlAUWibipCWqWDspwE9N48kI
+0180: =' 'sha256-6ai8xBMAdZ3RPNPs2tUXZ9kKZc45F7TEEoT82gMJB9M=' 'sha256
+01c0: -uB4TZtoa0hOVWT94cWpvYXnGWecWMGVLAWczwnPAnh0=' 'sha256-tJyKFR7xw
+0200: 91nD91Mnun14wvmh7WW95DrRzMgo3/epW8=' 'sha256-RIYyVmEH/qoqvTTw1J3
+0240: eak+Y2SgBQVnfmNtJUoQ/wCE=' 'sha256-l1S/YbQHaNXAnIqwgBf6NnBllro5L
+0280: RfHK5J4HVDDUcE=' 'sha256-ko6FgDlbPBokVOIwfTNUvZJ1yZtflLA0wbreOcb
+02c0: t8jw=' 'sha256-cwK7NkyyePrpAHs2UgALLdS8/pu4ZK60csiR7wDKM0U=' 'sh
+0300: a256-abFzBToI0r6mZlgwV7x/HGwooCus4WAW+pw9hQDrmQk=' 'sha256-9VQNU
+0340: f3VedAV4pjuc6+QYX4kMhBuJrcX/41OrUV9FuA=' 'sha256-Bn390scMuYv5Bi5
+0380: g5iXvLEqyefcvctCGDexlmSLzlmg=' 'sha256-NlNzEEPQ/SdnL9lgHpbeF1LTi
+03c0: lGrcX9U1Q/ArmXlAys=' 'sha256-QYTLhJfBs+Zc7PsoaSj4HSmj9cI9AyF0G3X
+0400: 9QZBJFKA=' 'sha256-Jb2+auV8ziKKhCJz7MaZiSVGTpZNCTo47xpUfHnHrbM='
+0440:  'sha256-gGm2E6jBamNGu7UXHOSjpPha2QnVooLfpaftJ/tTqdo=' 'sha256-Z
+0480: 0uGUL0tx0p1SCT33JraDUF1xxSs+YnubqWN6xiGkFU=' 'sha256-0Iw+hWQPlal
+04c0: kEl6ZpcxIPznohJ5TnyvQUQypSDcJEMQ=' 'sha256-Q/RPb9Baw+KFA20I5ojPJ
+0500: tbgdw2CxmlyvwG46UxO2OA=' 'sha256-HukSLZNXsL8iEunaxIJpAdO60E7giOU
+0540: 7PjY1lRFw6Ks=' 'sha256-eCx+mbl8oZHPH1oaT4bJoS7XMPm+/FeUzr3gUTEKC
+0580: Y8=' 'sha256-hjWSmRpy1vQxFfHw5KAngQ5vdgmBANekAwmdYjQJSXM=' 'sha2
+05c0: 56-oTbi45Hhft5DZHqY1hw8hXuTG5RvzdrMIKySmk5UmTU=' 'sha256-+fw9/w8
+0600: bfneS40i4oIikQBnd9DJjizFnZUOTUCUills=' 'sha256-ycf7SWG5YBXYblXwH
+0640: L50vS/Xkn3/vhqgLhUPzgHmOeA=' 'sha256-htnxyI6Jv5ZI6p1eqLVk6dKUnYR
+0680: OvPmCLxMC+i7RYAw=' 'sha256-6TH9+wTmYIv2KF97A/BAV1Kta5PtR97QsUClH
+06c0: DED4eM=' 'sha256-pkZdxGX76txkXBRHL5ZlxbnnPW0LSQrDCCL44TgNWhQ=' '
+0700: sha256-gK39qISdyePL4CmlPz7g84VrHIGnOGcm9nFql63o9Uc='; style-src 
+0740: 'self'; connect-src 'self'; frame-src 'self' blob:; img-src 'sel
+0780: f' data:; media-src 'self'; font-src 'self'; object-src 'none'; 
+07c0: base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 30 bytes (0x1e)
+0000: referrer-policy: same-origin
+<= Recv header, 74 bytes (0x4a)
+0000: permissions-policy: camera=(), microphone=(), geolocation=(), pa
+0040: yment=()
+<= Recv header, 23 bytes (0x17)
+0000: x-frame-options: DENY
+<= Recv header, 64 bytes (0x40)
+0000: strict-transport-security: max-age=31536000; includeSubDomains
+<= Recv header, 33 bytes (0x21)
+0000: x-robots-tag: noindex, nofollow
+<= Recv header, 25 bytes (0x19)
+0000: cache-control: no-store
+<= Recv header, 32 bytes (0x20)
+0000: content-type: application/json
+<= Recv header, 57 bytes (0x39)
+0000: x-cloud-trace-context: 5b6957a0fcb4bf78a300c88635df4e8d
+<= Recv header, 37 bytes (0x25)
+0000: date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 25 bytes (0x19)
+0000: server: Google Frontend
+<= Recv header, 21 bytes (0x15)
+0000: Content-Length: 175
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 175 bytes (0xaf)
+0000: {"result":{"protocolVersion":"2025-03-26","capabilities":{"tools
+0040: ":{"listChanged":true}},"serverInfo":{"name":"brainy-tax-uae-rul
+0080: es","version":"0.1.0"}},"jsonrpc":"2.0","id":1}
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

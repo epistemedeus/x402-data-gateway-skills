@@ -1,0 +1,55 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 125
+# curl_exit: 0
+# curl_writeout: 200 651
+# url: https://mrk.ae/api/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /api/mcp HTTP/1.1
+Host: mrk.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Version
+Access-Control-Max-Age: 86400
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Mcp-Protocol-Version: 2025-06-18
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Matched-Path: /api/mcp
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::iad1::sckhm-1796243039805-e88505fb8f0b
+Connection: close
+Transfer-Encoding: chunked
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"prompts":{"listChanged":false}},"serverInfo":{"name":"mrk-dubai-property","title":"MRK Real Estate — Dubai property data","version":"2.0.0"},"instructions":"Dubai real estate data from MRK Real Estate (RERA ORN 17024). Start with `ask` for free-text questions or `search_projects` for filters. Every result carries a canonical https://mrk.ae URL and sources: cite them. Prices are developer starting prices, not valuations. Only call submit_enquiry with the user's explicit consent."}}
+
+##### BODY_SHA256
+c28dc99d964252388e028d296ee204d52581c976a2f74f573a6e755789718da7
+##### BODY_BYTES
+651
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

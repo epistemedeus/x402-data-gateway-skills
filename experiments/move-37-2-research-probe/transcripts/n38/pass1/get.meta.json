@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 83,
+  "curl_exit": 0,
+  "curl_writeout": "402 3323",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 4691,
+  "body_bytes": 3323,
+  "body_sha256": "524eee3b2218dfffee1fa64a22b632c55c58031af1e2a1ef32cfb3817458fad4",
+  "content_type": "application/json; charset=utf-8"
+}

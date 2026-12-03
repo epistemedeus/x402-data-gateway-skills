@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://api.agents-trust.com/recommend",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 281,
+  "curl_exit": 0,
+  "curl_writeout": "402 5460",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 8085,
+  "body_bytes": 5460,
+  "body_sha256": "3b4d9fa74a5aa2503f6082cd6e53fe7c90d11275e6030405ad5411c2acf417d6",
+  "content_type": "application/json; charset=utf-8"
+}

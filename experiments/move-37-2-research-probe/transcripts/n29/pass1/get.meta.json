@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://keyring-agent.blockchhub.link/api/send-native",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:00Z",
+  "elapsed_ms": 415,
+  "curl_exit": 0,
+  "curl_writeout": "402 2",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 2737,
+  "body_bytes": 2,
+  "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "content_type": "application/json"
+}

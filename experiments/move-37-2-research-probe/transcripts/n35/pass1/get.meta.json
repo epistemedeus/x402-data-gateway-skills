@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://blockrun.ai/api/v1/chat/completions",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 185,
+  "curl_exit": 0,
+  "curl_writeout": "402 549",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 7714,
+  "body_bytes": 549,
+  "body_sha256": "37aec726f94bf0e2054a3a2c67ede532ffe9b47b25ceb8a75f473615921f6819",
+  "content_type": "application/json"
+}

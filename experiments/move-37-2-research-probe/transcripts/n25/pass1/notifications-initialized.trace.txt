@@ -1,0 +1,204 @@
+== Info: Host plantguide.ae:443 was resolved.
+== Info: IPv6: 2606:4700:3035::ac43:aaed, 2606:4700:3031::6815:1ca1
+== Info: IPv4: 104.21.28.161, 172.67.170.237
+== Info:   Trying 104.21.28.161:443...
+== Info: Connected to plantguide.ae (104.21.28.161) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......O'...B.Z...o..(..s9+..O..@.w..h. u@...z.".....`21....p#R..
+0040: .&Qv.(..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........plantguide.ae...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... .7.........S.(.W...=.Qk~..$
+0140: ..../...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..4........c..C..g.n.7+f....)0(v^. u@...z.".....`21....p#R..
+0040: .&Qv.(.......3.$... .....\&#..j:.w...e........!...hw.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2525 bytes (0x9dd)
+0000: ...........0...0..G.........c.dsB.T.c....O70...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26112608
+0080: 1310Z..270224091306Z0.1.0...U....plantguide.ae0Y0...*.H.=....*.H
+00c0: .=....B..s...s.`.2.|...;..)...{...D.=,..$...@q.....T.....\.F...4
+0100: kUk..).D....M0..I0...U...........0...U.%..0...+.......0...U.....
+0140: ..0.0...U.........;.....;an.E.m....0...U.#..0....w.5g......{..y{
+0180: ...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0@..U
+01c0: ...907..plantguide.ae..www.plantguide.ae..*.www.plantguide.ae0..
+0200: .U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/uJ_qN
+0240: DVbVqs.crl0.....+.....y............v...]..-.u.HUx./q..n.9})|...{
+0280: ..........!W......G0E. O0..C...........0..J.c.H_...z.e+.!.....e.
+02c0: x7.V@.?.B5...Y}.......R.pA.~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y...
+0300: ..!W.......1Y1....G0E. @..r.Ul.D..F..q.|..Yd..._}D.xr...!...3i..
+0340: ....JWO....F<..Z.b;.;.Y..v0...*.H.=....H.0E.!..:Z./..b..Q.}..gr7
+0380: .......Kx....E. lw...$Y.vY....D..p...}...V.z6..v.....0...0..%...
+03c0: .......w.,"Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....Google
+0400:  Trust Services LLC1.0...U....GTS Root R40...231213090000Z..2902
+0440: 20140000Z0;1.0...U....US1.0...U....Google Trust Services1.0...U.
+0480: ...WE10Y0...*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|.
+04c0: .K.................Y.,&...&%....V...0..0...U...........0...U.%..
+0500: 0...+.........+.......0...U.......0.......0...U.......w.5g......
+0540: {..y{...80...U.#..0....L..t.I6.....>.j....04..+........(0&0$..+.
+0580: ....0...http://i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.
+05c0: goog/r/r4.crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u
+0600: ......@Az&....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b
+0640: 4...~:..P.....}s..RAM..V....~0..z0..b.........0.3.C.....I=..0...
+0680: *.H........0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....
+06c0: Root CA1.0...U....GlobalSign Root CA0...231115034321Z..280128000
+0700: 042Z0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U..
+0740: ..GTS Root R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k
+0780: .a.5.@.s...0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/.
+07c0: ........0..0...U...........0...U.%..0...+.........+.......0...U.
+0800: ......0....0...U.......L..t.I6.....>.j....0...U.#..0...`{f.E....
+0840: P/}..4....K06..+........*0(0&..+.....0...http://i.pki.goog/gsr1.
+0880: crt0-..U...&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0..
+08c0: .g.....0...*.H..............B........?c.....hH.9"s...N-.1......6
+0900: ...y.....j.{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U
+0940: .yu5,1[?e....B.....^.....-G...c~....k.......gX......I.P[?:.%....
+0980: \.yW.6...&.........>..n..<..8.A..^S.>. W...?H......j#....?/....n
+09c0: ..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!...J[Z..Y.u..o..m..}5j.o.....0bU;. )....$9.V.......!
+0040: .9.[.Y....S....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0u.....T..o.^.3{.0...+....j\\..#....Q.U...?...O@.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..._jk..+.;..MmC..pD..6L.^f....C.....1........sM
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=plantguide.ae
+== Info:  start date: Nov 26 08:13:10 2026 GMT
+== Info:  expire date: Feb 24 09:13:06 2027 GMT
+== Info:  subjectAltName: host "plantguide.ae" matched cert's "plantguide.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....P
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 265 bytes (0x109)
+0000: POST /mcp HTTP/1.1
+0014: Host: plantguide.ae
+0029: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0069: ic.io)
+0071: Connection: close
+0084: Content-Type: application/json
+00a4: Accept: application/json, text/event-stream
+00d1: MCP-Protocol-Version: 2025-03-26
+00f3: Content-Length: 54
+0107: 
+=> Send data, 54 bytes (0x36)
+0000: {"jsonrpc":"2.0","method":"notifications/initialized"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....k.. Vpm`Q..X@..R.+...`t.X0.#l..p.
+0040: ..S...t.WZ..3../..cq...L.e.U.....Z\......z... .!.)..../..a.d..@.
+0080: `.j._....Q.%.6&-k.....v!....#..,+5,.^.k....~.S....._q..+"...fM..
+00c0: ....X.d{.....D..../.......%..S.[......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..) ......Y.[....S+....k....n"2...d*....y.)IO..e.......U
+0040: C....../...0...-....J\v.+.b.7.....i.kR.. uk?....>i/eg...QR`_;..x
+0080: .+..7.......o..L.z..:x~..H{R.....:.hl.K.rzG..->...{..x.G.c.D^...
+00c0: .l..UC.&Uh1..m8a..,vK.sCKG.r..........
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 23 bytes (0x17)
+0000: HTTP/1.1 202 Accepted
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 87 bytes (0x57)
+0000: Vary: rsc, next-router-state-tree, next-router-prefetch, next-ro
+0040: uter-segment-prefetch
+<= Recv header, 142 bytes (0x8e)
+0000: access-control-allow-headers: Content-Type, Accept, Authorizatio
+0040: n, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID, Mcp-Meth
+0080: od, Mcp-Name
+<= Recv header, 58 bytes (0x3a)
+0000: access-control-allow-methods: GET, POST, DELETE, OPTIONS
+<= Recv header, 95 bytes (0x5f)
+0000: access-control-expose-headers: Mcp-Session-Id, MCP-Protocol-Vers
+0040: ion, Content-Type, Link, Vary
+<= Recv header, 31 bytes (0x1f)
+0000: access-control-max-age: 86400
+<= Recv header, 15 bytes (0xf)
+0000: x-opennext: 1
+<= Recv header, 246 bytes (0xf6)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=rt0g3aBcC1sdDqTcpDiQ
+0080: IC2HqbehBYJBJnm3mCjTUFRtEwQgH6CCtLD%2BOGmm6zHNew4o9VH6CmfsMFEIAY
+00c0: LKWIGLAu7RtUtzGpn01ZtptPufbuiEeqs9w8Vxer%2F1mtlg"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d788f573401-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

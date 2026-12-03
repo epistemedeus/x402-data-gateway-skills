@@ -1,0 +1,946 @@
+== Info: Host api.tide.ad:443 was resolved.
+== Info: IPv6: 2606:4700:3032::6815:37a, 2606:4700:3032::ac43:82b0
+== Info: IPv4: 104.21.3.122, 172.67.130.176
+== Info:   Trying 104.21.3.122:443...
+== Info: Connected to api.tide.ad (104.21.3.122) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......d...p...s.P...~....:xgMwrek...b, |L.'...P..H..E....Z..vc..
+0040: .sZ.pv..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........api.tide.ad.................................
+00c0: ........http/1.1.........1.....*.(..............................
+0100: ...........+........-.....3.&.$... L-..g...2..nw...R.....pH..r..
+0140: _S..............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v....2)M..{......@.....7@I.D.z.r1.. |L.'...P..H..E....Z..vc..
+0040: .sZ.pv.......3.$... ..0..h.....:.6.o.+..r.v.r+...R]..+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3414 bytes (0xd56)
+0000: ...R...N...0...0...........f^n!...1/IU...Z?.0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE20...261103175819Z..
+0080: 270201175818Z0.1.0...U....tide.ad0Y0...*.H.=....*.H.=....B...d..
+00c0: ...aK\?..^.%afK.7..KsMV...5<k5...tM.;NOJ~$.8.[i..GV{...~Rn.....!
+0100: 0...0...U...........0...U.%..0...+.......0...U.......0.0...U....
+0140: ..c.v8.jFJb.....0..(..0...U.#..0....Y..."...7H.v.....U.03..+....
+0180: ....'0%0#..+.....0...http://ye2.i.lencr.org/0...U....0...*.tide.
+01c0: ad..tide.ad0...U. ..0.0...g.....0/..U...(0&0$.". ..http://ye2.c.
+0200: lencr.org/120.crl0.....+.....y............~.Ynl3...Yr.V.....Jv..
+0240: =..;..8(.<.Y......l..............G0E. O.e..r...q>.....+...8.C..]
+0280: .X.....!.........8.1..5...x.9.].m<.J..{.r.v.`L..z.w_...........}
+02c0: ..R....w;.........l......G0E. /1.I....F>...[.M~:.N.d.....X..W..!
+0300: ..#..W....L>.....i.p..h...V.....10...*.H.=....h.0e.1...q..:.g.Q.
+0340: 0...)y....y.`3@..)....d..2-<d..D...S..09k.Of....F...Ro..........
+0380: .....}........8l{n3i.B......0...0..........M..]..xLP|.{X...0...*
+03c0: .H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...25090
+0400: 3000000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt1.
+0440: 0...U....YE20v0...*.H.=....+...".b..q..3.......{wt.-..8..dt4...S
+0480: >.6.....&.E..U..yo.......[.!..........4..v...]...U.....b..W...=>
+04c0: .......0..0...U...........0...U.%..0...+.......0...U.......0....
+0500: ...0...U.......Y..."...7H.v.....U.0...U.#..0.....&Z..L.5c..#.:.V
+0540: .OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U. ..
+0580: 0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H.=..
+05c0: ..i.0f.1..r|9u.K7...u..B..+R$L.$....3z.h..{.......sg.8}.'.1..3..
+0600: ......a.mT.....oa...i:.:.{mA.U.x"..e.'?..p.(.....0...0..+.......
+0640: ..!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Internet 
+0680: Security Research Group1.0...U....ISRG Root X20...260513000000Z.
+06c0: .320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0v
+0700: 0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D.1..
+0740: N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..0...
+0780: U...........0...U.%..0...+.......0...U.......0....0...U........&
+07c0: Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+........&
+0800: 0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0'..U
+0840: ... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`...M
+0880: .....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H.....$.L
+08c0: _.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:....0
+0900: ...*.H........0O1.0...U....US1)0'..U... Internet Security Resear
+0940: ch Group1.0...U....ISRG Root X10...260513000000Z..320902235959Z0
+0980: O1.0...U....US1)0'..U... Internet Security Research Group1.0...U
+09c0: ....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g....
+0a00: ....Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w...A.9
+0a40: .u.h.......0..0...U...........0...U.%..0...+.........+.......0..
+0a80: .U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.Y.{.
+0ac0: ...s.....X...n02..+........&0$0"..+.....0...http://x1.i.lencr.or
+0b00: g/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.org/
+0b40: 0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a.uM^
+0b80: ....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4.%.L
+0bc0: ...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.t...
+0c00: ...F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...n.R.
+0c40: .Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^.......K
+0c80: .....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U....
+0cc0: .0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.H..Y
+0d00: pF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"i..\
+0d40: ...De.g\.l*'..........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..Sp....x..(.gj5.+r......Q.m.[.T+.!...{...A.!.A..Z..
+0040: ..%..c..W....E..
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0v......=...oY..N....~....@6\..Z...1D..$.E.z4B~l.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0...{...$m.y.Y-t....YQ...T.........Hd`....H..m..W
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=tide.ad
+== Info:  start date: Nov  3 17:58:19 2026 GMT
+== Info:  expire date: Feb  1 17:58:18 2027 GMT
+== Info:  subjectAltName: host "api.tide.ad" matched cert's "*.tide.ad"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....R
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 263 bytes (0x107)
+0000: POST /mcp HTTP/1.1
+0014: Host: api.tide.ad
+0027: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0067: ic.io)
+006f: Connection: close
+0082: Content-Type: application/json
+00a2: Accept: application/json, text/event-stream
+00cf: MCP-Protocol-Version: 2025-03-26
+00f1: Content-Length: 58
+0105: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... M.........Y.[....S+....k~.\.2'z...,.v..ir.N.4_...m.....N
+0040: .Z.......{..\t[.PQ`m&....E[..r.%7q.?...;.\...M-zcC..z t.d..[.r..
+0080: ..j.dY......m....d"t..K>...'.7E..[K.l$.V/7.;f.v.9Rq....s.....|..
+00c0: .*.T.po.R..<..p4.o:k...U.......n...*....8.....
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... .QA.......Y.[....S+....k.V.6%....hK..|..............M.S.
+0040: .x>..L&......Bh....W..`.5....,@...O.....7...VVjkp^.e/pq..&>L0.Z.
+0080: ...7Ty..=..p.W......:...gT.;......./-..%o.HXP8.VO.\...;<...Sq...
+00c0: d.......uV.../.R[*.'`.\.-y.........*....8.....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 32 bytes (0x20)
+0000: access-control-allow-origin: *
+<= Recv header, 83 bytes (0x53)
+0000: access-control-expose-headers: mcp-session-id, mcp-protocol-vers
+0040: ion, x-request-id
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 23 bytes (0x17)
+0000: vary: Accept-Encoding
+<= Recv header, 52 bytes (0x34)
+0000: x-request-id: 8abf466c-22b3-4fa5-9749-324d667b3fe3
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=15552000; includeSubDomains
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 256 bytes (0x100)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=kNDo5iex6xk9mmjP8C4R
+0080: ziaEXZcUL%2FtAjMog%2BuIE2Y5qLGE%2Bgahqvy6xfVmYQKq8F7J7Ijs6%2BDHw
+00c0: XRuSNUazB915dEFckt13i2YOGdxU6fVwmW%2Bjsw8geRIQDXZZYA%3D%3D"}]}
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d6e2ea6e9de-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 485 bytes (0x1e5)
+0000: {"result":{"tools":[{"name":"explain_transaction","title":"Expla
+0040: in a transaction","description":"Explain one Sui transaction in 
+0080: plain English: what happened, the steps, who gained or lost whic
+00c0: h coins (with USD), the fee and the status. Use it whenever you 
+0100: have a transaction digest. Example: { digest: \"5ajkuHAnivMiKRne
+0140: 6EYS2bzvHpCHWYx849cmoSHN89Vm\" }.","inputSchema":{"type":"object
+0180: ","properties":{"digest":{"type":"string","description":"Transac
+01c0: tion digest, base58 (43 or 44 charact
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ers)."}},"required":["digest"],"additionalProperties":false},"an
+0040: notations":{"title":"Explain a transaction","readOnlyHint":true,
+0080: "destructiveHint":false,"idempotentHint":true,"openWorldHint":fa
+00c0: lse}},{"name":"wallet_profile","title":"Profile a wallet","descr
+0100: iption":"Everything about a wallet in one call: total value with
+0140:  price status, top coins, DeFi and launchpad positions, SuiNS na
+0180: mes and labels, who first funded it, its trading record and its 
+01c0: latest transactions. Use it first for any question about an addr
+0200: ess or a .sui name. Example: { address: \"example.sui\" }.","inp
+0240: utSchema":{"type":"object","properties":{"address":{"type":"stri
+0280: ng","description":"A Sui address (0x...), a SuiNS name like exam
+02c0: ple.sui, or @example."}},"required":["address"],"additionalPrope
+0300: rties":false},"annotations":{"title":"Profile a wallet","readOnl
+0340: yHint":true,"destructiveHint":false,"idempotentHint":true,"openW
+0380: orldHint":false}},{"name":"wallet_history","title":"A wallet's t
+03c0: ransactions","description":"A wallet's transactions since genesi
+0400: s, newest first, each as one decoded sentence with the coins in 
+0440: and out. Filter by coin, direction (in or out) and days. Page wi
+0480: th cursor. Spam airdrops are left out. Example: { address: \"0x.
+04c0: ..\", limit: 10 }.","inputSchema":{"type":"object","properties":
+0500: {"address":{"type":"string","description":"A Sui address (0x...)
+0540: , a SuiNS name like examp
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: le.sui, or @example."},"limit":{"type":"integer","description":"
+0040: Rows per page, 1 to 25. Default 10.","minimum":1,"maximum":25},"
+0080: cursor":{"type":"string","description":"The cursor from the prev
+00c0: ious result, for the next page."},"coin":{"type":"string","descr
+0100: iption":"Only transactions that moved this coin (coin type or sy
+0140: mbol)."},"direction":{"type":"string","description":"Only coins 
+0180: coming in, or going out.","enum":["in","out"]},"from":{"type":"s
+01c0: tring","description":"First day to include, like 2025-06-01 (UTC
+0200: )."},"to":{"type":"string","description":"Last day to include, l
+0240: ike 2025-06-30 (UTC)."}},"required":["address"],"additionalPrope
+0280: rties":false},"annotations":{"title":"A wallet's transactions","
+02c0: readOnlyHint":true,"destructiveHint":false,"idempotentHint":true
+0300: ,"openWorldHint":false}},{"name":"balance_at","title":"Balance a
+0340: t a past time","description":"The exact balance a wallet held at
+0380:  a past time or checkpoint, read from full history. With coin, t
+03c0: hat coin's balance and the transaction that last changed it. Wit
+0400: hout coin, every coin it held then, valued at that time's prices
+0440: . Example: { address: \"example.sui\", coin: \"SUI\", time: \"20
+0480: 25-06-01T00:00:00Z\" }.","inputSchema":{"type":"object","propert
+04c0: ies":{"address":{"type":"string","description":"A Sui address (0
+0500: x...), a SuiNS name like example.sui, or @example."},"coin":{"ty
+0540: pe":"string","description
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ":"Coin type or symbol. Leave it out for all coins."},"time":{"t
+0040: ype":["string","integer"],"description":"A past time: ISO 8601 l
+0080: ike 2025-06-01T00:00:00Z (UTC), or unix seconds."},"checkpoint":
+00c0: {"type":"integer","description":"A checkpoint sequence number, i
+0100: nstead of time.","minimum":0}},"required":["address"],"additiona
+0140: lProperties":false},"annotations":{"title":"Balance at a past ti
+0180: me","readOnlyHint":true,"destructiveHint":false,"idempotentHint"
+01c0: :true,"openWorldHint":false}},{"name":"token_info","title":"Chec
+0200: k a coin","description":"A coin's price, market cap, liquidity, 
+0240: volume and holder count, its safety checks (mint authority, deny
+0280:  list, concentration), its top 10 holders with linked-wallet clu
+02c0: sters, and a report on its creator's past launches. Use it to ju
+0300: dge a coin. Example: { coin: \"DEEP\" }.","inputSchema":{"type":
+0340: "object","properties":{"coin":{"type":"string","description":"A 
+0380: coin type like 0x2::sui::SUI, or a symbol like DEEP (verified co
+03c0: ins win ties)."}},"required":["coin"],"additionalProperties":fal
+0400: se},"annotations":{"title":"Check a coin","readOnlyHint":true,"d
+0440: estructiveHint":false,"idempotentHint":true,"openWorldHint":fals
+0480: e}},{"name":"trace_funds","title":"Trace where money came from o
+04c0: r went","description":"Follow money between addresses. direction
+0500:  in: who sent funds to this address, hop by hop back, plus who f
+0540: irst funded it. out: wher
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: e its funds went, hop by hop forward. both: its largest counterp
+0040: arties either way. Exchanges and protocols end a path. Returns t
+0080: he 15 largest flows. Example: { address: \"0x...\", direction: \
+00c0: "in\", depth: 2 }.","inputSchema":{"type":"object","properties":
+0100: {"address":{"type":"string","description":"A Sui address (0x...)
+0140: , a SuiNS name like example.sui, or @example."},"direction":{"ty
+0180: pe":"string","description":"in (sources), out (destinations) or 
+01c0: both (top counterparties). Default in.","enum":["in","out","both
+0200: "]},"depth":{"type":"integer","description":"Hops to follow, 1 t
+0240: o 3. Default 2.","minimum":1,"maximum":3},"coin":{"type":"string
+0280: ","description":"Only this coin (coin type or symbol)."},"minUsd
+02c0: ":{"type":"number","description":"Skip flows smaller than this m
+0300: any USD. Default 10."}},"required":["address"],"additionalProper
+0340: ties":false},"annotations":{"title":"Trace where money came from
+0380:  or went","readOnlyHint":true,"destructiveHint":false,"idempoten
+03c0: tHint":true,"openWorldHint":false}},{"name":"search","title":"Se
+0400: arch Sui","description":"Find anything on Sui by text: coins by 
+0440: symbol or name, SuiNS names, perps markets, pools, packages, add
+0480: resses, objects and digests. Returns ids to pass to the other to
+04c0: ols. Example: { query: \"deep\" }.","inputSchema":{"type":"objec
+0500: t","properties":{"query":{"type":"string","description":"Search 
+0540: text, a symbol, a name.su
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: i, an id or a digest."},"limit":{"type":"integer","description":
+0040: "Matches to return, 1 to 15. Default 8.","minimum":1,"maximum":1
+0080: 5}},"required":["query"],"additionalProperties":false},"annotati
+00c0: ons":{"title":"Search Sui","readOnlyHint":true,"destructiveHint"
+0100: :false,"idempotentHint":true,"openWorldHint":false}},{"name":"pe
+0140: rp_market","title":"A perps market","description":"One perpetual
+0180:  futures market on Sui (Aftermath, Bluefin or Parchment): mark a
+01c0: nd index price, 24h change and volume, open interest, funding (l
+0200: ast, estimated next, when), max leverage, fees, the latest trade
+0240: s and pools it backs. Pass a symbol; venue is optional (the busi
+0280: est market wins). Example: { market: \"BTC\", venue: \"aftermath
+02c0: \" }.","inputSchema":{"type":"object","properties":{"market":{"t
+0300: ype":"string","description":"Market symbol like BTC, META or SUI
+0340: -PERP."},"venue":{"type":"string","description":"aftermath, blue
+0380: fin or parchment. Leave it out for the busiest.","enum":["afterm
+03c0: ath","bluefin","parchment"]}},"required":["market"],"additionalP
+0400: roperties":false},"annotations":{"title":"A perps market","readO
+0440: nlyHint":true,"destructiveHint":false,"idempotentHint":true,"ope
+0480: nWorldHint":false}},{"name":"price","title":"Coin prices","descr
+04c0: iption":"USD prices for up to 50 coins, now or at a past time. P
+0500: ass coin types or symbols. Example: { coins: [\"SUI\", \"DEEP\"]
+0540:  }.","inputSchema":{"type
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ":"object","properties":{"coins":{"type":"array","items":{"type"
+0040: :"string"},"description":"Coin types or symbols, up to 50 (up to
+0080:  10 symbols).","minItems":1,"maxItems":50},"at":{"type":"string"
+00c0: ,"description":"Optional past time: ISO 8601 or unix seconds."}}
+0100: ,"required":["coins"],"additionalProperties":false},"annotations
+0140: ":{"title":"Coin prices","readOnlyHint":true,"destructiveHint":f
+0180: alse,"idempotentHint":true,"openWorldHint":false}},{"name":"sql"
+01c0: ,"title":"Run SQL over all of Sui","description":"Run one SQL SE
+0200: LECT over every Sui transaction, event, object version and balan
+0240: ce change since genesis. Needs an API key. Returns up to 100 row
+0280: s; page with execution_id and offset. If it is still running, ca
+02c0: ll again with execution_id. Tables and columns: https://api.tide
+0300: .ad/v1/sql/schema. Example: { query: \"SELECT sequence_number, t
+0340: otal_transaction_blocks FROM sui.checkpoints ORDER BY sequence_n
+0380: umber DESC LIMIT 5\" }. Needs an API key.","inputSchema":{"type"
+03c0: :"object","properties":{"query":{"type":"string","description":"
+0400: One SQL SELECT statement."},"execution_id":{"type":"string","des
+0440: cription":"The execution_id of an earlier run, to get its rows o
+0480: r more of them."},"limit":{"type":"integer","description":"Rows 
+04c0: to return, 1 to 100. Default 50.","minimum":1,"maximum":100},"of
+0500: fset":{"type":"integer","description":"Rows to skip, for the nex
+0540: t page.","minimum":0}},"a
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: dditionalProperties":false},"annotations":{"title":"Run SQL over
+0040:  all of Sui","readOnlyHint":true,"destructiveHint":false,"idempo
+0080: tentHint":true,"openWorldHint":false}},{"name":"explain_unsigned
+00c0: ","title":"Check a transaction before signing","description":"Ch
+0100: eck a Sui transaction before signing it: tide simulates it, expl
+0140: ains what it would do in plain words, and checks every recipient
+0180: , coin and package against full history. Returns safe, caution o
+01c0: r danger with findings and evidence links. Block on danger. Pass
+0200:  tx_bytes (base64 TransactionData, or TransactionKind bytes with
+0240:  sender). Example: { tx_bytes: \"AAAC...\" }.","inputSchema":{"t
+0280: ype":"object","properties":{"tx_bytes":{"type":"string","descrip
+02c0: tion":"The unsigned transaction as base64: TransactionData, or T
+0300: ransactionKind bytes with sender."},"sender":{"type":"string","d
+0340: escription":"The signer. Required with TransactionKind bytes; wi
+0380: th TransactionData it runs the check as this address."}},"requir
+03c0: ed":["tx_bytes"],"additionalProperties":false},"annotations":{"t
+0400: itle":"Check a transaction before signing","readOnlyHint":true,"
+0440: destructiveHint":false,"idempotentHint":true,"openWorldHint":fal
+0480: se}},{"name":"yield_options","title":"Where to earn yield on Sui
+04c0: ","description":"Every place on Sui to earn yield (lending, pool
+0500: s, liquid staking, native staking) with the APY each actually pa
+0540: id over 7 and 30 days, de
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: posits, exit liquidity and a risk tier from 1 (lowest) to 5 with
+0040:  reasons. Filter by asset, kind, protocol, max_tier, min_apy; so
+0080: rt by tvl, apy, tier or exit. Example: { asset: \"USDC\", max_ti
+00c0: er: 2, sort: \"apy\" }.","inputSchema":{"type":"object","propert
+0100: ies":{"asset":{"type":"string","description":"A coin symbol (USD
+0140: C, SUI) or coin type. USDC and SUI mean the native coins."},"kin
+0180: d":{"type":"string","description":"lending, lp, liquid_staking, 
+01c0: staking or vault.","enum":["lending","lp","liquid_staking","stak
+0200: ing","vault"]},"protocol":{"type":"string","description":"A prot
+0240: ocol id or name, like navi, suilend, scallop or cetus."},"max_ti
+0280: er":{"type":"integer","description":"Highest risk tier to includ
+02c0: e, 1 to 5.","minimum":1,"maximum":5},"min_apy":{"type":"number",
+0300: "description":"Lowest realized APY plus rewards, in percent."},"
+0340: sort":{"type":"string","description":"tvl (default), apy, tier o
+0380: r exit.","enum":["tvl","apy","tier","exit"]},"limit":{"type":"in
+03c0: teger","description":"Rows, default 15, at most 50.","minimum":1
+0400: ,"maximum":50}},"additionalProperties":false},"annotations":{"ti
+0440: tle":"Where to earn yield on Sui","readOnlyHint":true,"destructi
+0480: veHint":false,"idempotentHint":true,"openWorldHint":false}},{"na
+04c0: me":"yield_plan","title":"Plan where to put an amount","descript
+0500: ion":"A ranked menu of 3 to 6 yield options on Sui for an amount
+0540: : the realized APY used (
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: never the advertised one), expected USD over the horizon, cost t
+0040: o get in and out at that size, risk tier with reasons, plain ste
+0080: ps and links. Ranks options that reach target_apy first, then lo
+00c0: west risk. With build: true and sender it also returns the unsig
+0100: ned transaction for the top option, already dry-run and checked,
+0140:  ready for the wallet to sign. Example: { amount_usd: 5000, asse
+0180: t: \"USDC\", target_apy: 6, max_risk_tier: 2, build: true, sende
+01c0: r: \"0x...\" }.","inputSchema":{"type":"object","properties":{"a
+0200: mount_usd":{"type":"number","minimum":1,"description":"Amount in
+0240:  USD."},"asset":{"type":"string","description":"The coin held: a
+0280:  symbol (USDC, SUI) or coin type."},"target_apy":{"type":"number
+02c0: ","minimum":0,"description":"Target APY in percent."},"max_risk_
+0300: tier":{"type":"integer","description":"Highest risk tier to acce
+0340: pt, 1 (lowest) to 5. For the lowest risk, pass 1 or 2.","minimum
+0380: ":1,"maximum":5},"horizon_days":{"type":"integer","description":
+03c0: "Days you plan to stay, default 365.","minimum":1,"maximum":3650
+0400: },"build":{"type":"boolean","description":"Also build the unsign
+0440: ed transaction for the top option (or build_ranks), checked on c
+0480: urrent mainnet state. Needs sender."},"sender":{"type":"string",
+04c0: "description":"With build: the wallet that holds asset and will 
+0500: sign."},"pass":{"type":"string","description":"With build: an Ag
+0540: ent Pass id instead of se
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: nder; builds for the pass's agent within the owner's rules, with
+0040:  a signed receipt."},"amount":{"type":["number","string"],"descr
+0080: iption":"With build: amount of asset in whole coins. Default amo
+00c0: unt_usd at today's price."},"build_ranks":{"type":"array","items
+0100: ":{"type":"integer","minimum":1,"maximum":6},"description":"With
+0140:  build: option ranks to build, default [1], at most 3."},"slippa
+0180: ge_pct":{"type":"number","description":"With build: slippage for
+01c0:  a swap into the option's coin, percent, default 0.5."}},"requir
+0200: ed":["amount_usd"],"additionalProperties":false},"annotations":{
+0240: "title":"Plan where to put an amount","readOnlyHint":true,"destr
+0280: uctiveHint":false,"idempotentHint":true,"openWorldHint":false}},
+02c0: {"name":"build_transaction","title":"Build a transaction to sign
+0300: ","description":"Build an unsigned Sui transaction for an action
+0340:  and get it back already checked: tide adds the protocol's own c
+0380: alls, picks the sender's gas coins, sets the budget, dry-runs th
+03c0: e exact bytes on current mainnet state and runs the pre-sign che
+0400: ck. Returns tx_bytes, a plain description, what leaves and enter
+0440: s the wallet, gas and the verdict. If it would fail or the check
+0480:  says danger you get the reason and no bytes. Amounts are whole 
+04c0: coins. Actions: stake {amount, validator}; unstake {staked_sui_i
+0500: d, validator, amount}; lst_mint {lst, amount}; lst_redeem {lst, 
+0540: amount}; swap {from, to, 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: amount, slippage_pct}; supply {protocol, asset, amount}; withdra
+0040: w {protocol, asset, amount}. Lending protocols: suilend, navi, s
+0080: callop. Swaps use the Aftermath router with slippage_pct (defaul
+00c0: t 0.5) enforced on chain. steps runs several actions in one tran
+0100: saction; a step without amount takes the previous output. tide n
+0140: ever signs: sign tx_bytes with your own wallet. Example: { sende
+0180: r: \"0x...\", action: \"supply\", protocol: \"navi\", asset: \"U
+01c0: SDC\", amount: 100 }.","inputSchema":{"type":"object","additiona
+0200: lProperties":true,"properties":{"sender":{"type":"string","descr
+0240: iption":"The wallet that will sign (0x address). Not needed with
+0280:  pass."},"pass":{"type":"string","description":"Agent Pass id: b
+02c0: uild for the pass's agent within the owner's rules (allowance, v
+0300: enues, caps, price floor), prechecked, with a signed receipt. Ac
+0340: tions: swap, supply (NAVI), stake (validator address), transfer 
+0380: (listed recipient name); each step needs an amount."},"action":{
+03c0: "type":"string","enum":["stake","unstake","lst_mint","lst_redeem
+0400: ","swap","supply","withdraw"],"description":"What to do."},"amou
+0440: nt":{"type":["number","string"],"description":"Whole coins, or \
+0480: "all\" where allowed."},"asset":{"type":"string","description":"
+04c0: supply / withdraw: the coin (USDC, SUI or a coin type)."},"proto
+0500: col":{"type":"string","description":"supply / withdraw: suilend,
+0540:  navi or scallop."},"lst"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: :{"type":"string","description":"lst_mint / lst_redeem: afSUI, h
+0040: aSUI, vSUI, sSUI, stSUI."},"from":{"type":"string","description"
+0080: :"swap: coin to sell."},"to":{"type":"string","description":"swa
+00c0: p: coin to buy."},"slippage_pct":{"type":"number","description":
+0100: "swap: percent, default 0.5."},"validator":{"type":"string","des
+0140: cription":"stake / unstake: validator address or name (stake pic
+0180: ks one when left out)."},"staked_sui_id":{"type":"string","descr
+01c0: iption":"unstake: one StakedSui object id."},"steps":{"type":"ar
+0200: ray","items":{"type":"object"},"description":"Instead of action:
+0240:  [{ action, ...fields }, ...] in one transaction."}}},"annotatio
+0280: ns":{"title":"Build a transaction to sign","readOnlyHint":true,"
+02c0: destructiveHint":false,"idempotentHint":true,"openWorldHint":fal
+0300: se}},{"name":"withdraw_plan","title":"Exit a wallet's positions"
+0340: ,"description":"List a wallet's staking, liquid staking and lend
+0380: ing positions (native stakes, afSUI, haSUI, vSUI, sSUI, stSUI, S
+03c0: uilend, NAVI, Scallop), each with an id and the step that exits 
+0400: it, and with exit build the exit transactions: unsigned, gassed 
+0440: and checked on current mainnet state, or the reason one would fa
+0480: il. to swaps the proceeds into one coin in the same transaction.
+04c0:  Example: { wallet: \"0x...\", exit: \"all\", to: \"USDC\" }.","
+0500: inputSchema":{"type":"object","required":["wallet"],"additionalP
+0540: roperties":false,"propert
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ies":{"wallet":{"type":"string","description":"The wallet that h
+0040: olds the positions and will sign (0x address)."},"exit":{"type":
+0080: ["array","string"],"items":{"type":"string"},"description":"Posi
+00c0: tion ids to build exits for, or \"all\". Left out: only the list
+0100: ."},"to":{"type":"string","description":"Swap each exit's procee
+0140: ds into this coin."},"slippage_pct":{"type":"number","descriptio
+0180: n":"For that swap, percent, default 0.5."}}},"annotations":{"tit
+01c0: le":"Exit a wallet's positions","readOnlyHint":true,"destructive
+0200: Hint":false,"idempotentHint":true,"openWorldHint":false}},{"name
+0240: ":"receipt_for_transaction","title":"Signed receipt before signi
+0280: ng","description":"Before you sign: send the exact unsigned byte
+02c0: s and your intent; tide dry-runs them on mainnet and returns a r
+0300: eceipt signed by tide (ed25519) with the digest Sui will give th
+0340: em, every simulated balance change, object and event, what Sui i
+0380: tself enforces (Agent Pass caps, listed pools, price floor, budg
+03c0: et), checks of your intent (max_spend, min_receive, nothing else
+0400:  leaves the wallet) and a verdict. Give your human the url. Afte
+0440: r sending, call confirm_execution. Example: { tx_bytes: \"AAAC..
+0480: .\", intent: { action: \"swap\", max_spend: { USDC: \"5\" }, min
+04c0: _receive: { SUI: \"4.9\" } } }.","inputSchema":{"type":"object",
+0500: "properties":{"tx_bytes":{"type":"string","description":"Full un
+0540: signed TransactionData, b
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ase64 (sender, gas and budget set)."},"intent":{"type":"object",
+0040: "description":"What you mean to do. Optional fields: action, pas
+0080: s (Agent Pass id), wallet, max_spend { coin: amount }, min_recei
+00c0: ve { coin: amount }, deadline_ms. Amounts in whole coins."}},"re
+0100: quired":["tx_bytes"],"additionalProperties":false},"annotations"
+0140: :{"title":"Signed receipt before signing","readOnlyHint":true,"d
+0180: estructiveHint":false,"idempotentHint":true,"openWorldHint":fals
+01c0: e}},{"name":"confirm_execution","title":"Did it do what the rece
+0200: ipt said?","description":"After execution: give the executed dig
+0240: est and the receipt (its id, or the receipt object). tide reads 
+0280: the transaction from the chain and compares status, balance chan
+02c0: ges, objects and events with the receipt. Returns match, or each
+0300:  difference in one plain sentence to report to your human (also 
+0340: not_executed, or other_transaction when the signed bytes were no
+0380: t the receipt's). Example: { digest: \"CRDt...\", receipt: \"8e5
+03c0: 6072be767fadb73a18169d8dcfc3c\" }.","inputSchema":{"type":"objec
+0400: t","properties":{"digest":{"type":"string","description":"Execut
+0440: ed transaction digest."},"receipt":{"type":["string","object"],"
+0480: description":"Receipt id, or the receipt object."}},"required":[
+04c0: "digest","receipt"],"additionalProperties":false},"annotations":
+0500: {"title":"Did it do what the receipt said?","readOnlyHint":true,
+0540: "destructiveHint":false,"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: idempotentHint":true,"openWorldHint":false}},{"name":"verify_rec
+0040: eipt","title":"Verify a tide receipt","description":"Check a rec
+0080: eipt's ed25519 signature against tide's published key (https://a
+00c0: pi.tide.ad/.well-known/tide-attest.json), that its id matches it
+0100: s content, and that its digest is the blake2b digest of the byte
+0140: s inside it. Pass the receipt id or the receipt object with its 
+0180: signature. Example: { receipt: \"8e56072be767fadb73a18169d8dcfc3
+01c0: c\" }.","inputSchema":{"type":"object","properties":{"receipt":{
+0200: "type":["string","object"],"description":"Receipt id, or the rec
+0240: eipt object (or the whole answer of receipt_for_transaction)."},
+0280: "signature":{"type":"object","description":"The signature object
+02c0: , when the receipt object is passed alone."},"public_key":{"type
+0300: ":"string","description":"Check against this ed25519 public key 
+0340: (base64) instead of tide's."}},"required":["receipt"],"additiona
+0380: lProperties":false},"annotations":{"title":"Verify a tide receip
+03c0: t","readOnlyHint":true,"destructiveHint":false,"idempotentHint":
+0400: true,"openWorldHint":false}},{"name":"agent_pass_report","title"
+0440: :"What agents did under Agent Passes","description":"A report fo
+0480: r a human on Agent Pass (Sui's on-chain agent authorization): fo
+04c0: r an owner, an agent or one pass, each pass's status, its rules 
+0500: in plain words (pools, caps, price floor, recipients), budgets l
+0540: eft, today's usage and ev
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ery transaction signed under it, including what Sui refused and 
+0040: why. Example: { owner: \"0x1eb7...e0b1\" } or { pass: \"0x03c7..
+0080: .7bac\" }.","inputSchema":{"type":"object","properties":{"owner"
+00c0: :{"type":"string","description":"Owner or agent address."},"pass
+0100: ":{"type":"string","description":"Pass object id."},"limit":{"ty
+0140: pe":"integer","description":"Transactions per pass, 1 to 100. De
+0180: fault 15.","minimum":1,"maximum":100}},"additionalProperties":fa
+01c0: lse},"annotations":{"title":"What agents did under Agent Passes"
+0200: ,"readOnlyHint":true,"destructiveHint":false,"idempotentHint":tr
+0240: ue,"openWorldHint":false}},{"name":"agent_pass_precheck","title"
+0280: :"Will the pass accept this?","description":"Before building: ch
+02c0: eck one action against an Agent Pass's rules as they stand now (
+0300: active, signer is the agent, rule for the coin or pair, per-acti
+0340: on and daily limits, listed pools, price floor, named recipient,
+0380:  budget left). Returns accept or the rule that would refuse it. 
+03c0: Example: { pass: \"0x03c7...7bac\", step: { action: \"swap\", co
+0400: in_in: \"USDC\", coin_out: \"SUI\", amount: \"0.2\" } }.","input
+0440: Schema":{"type":"object","properties":{"pass":{"type":"string","
+0480: description":"Pass object id."},"sender":{"type":"string","descr
+04c0: iption":"Your agent address."},"step":{"type":"object","descript
+0500: ion":"{ action: swap|transfer|stake|supply, coin_in, coin_out, c
+0540: oin, amount, min_out, rec
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ipient (a name the owner listed), validator }"}},"required":["pa
+0040: ss","step"],"additionalProperties":false},"annotations":{"title"
+0080: :"Will the pass accept this?","readOnlyHint":true,"destructiveHi
+00c0: nt":false,"idempotentHint":true,"openWorldHint":false}},{"name":
+0100: "agents_overview","title":"What AI agents do on Sui now","descri
+0140: ption":"The agent world on Sui: agent wallets active in 24 hours
+0180: , their transactions and volume, Agent Passes, sui::allowance sp
+01c0: end, Sui Agent Payments (testnet, mainnet when live), gasless an
+0200: d sponsored transactions, every agent product with its status (m
+0240: ainnet, testnet, announced), the latest agent actions in plain E
+0280: nglish and the most active agents this week. Example: {}.","inpu
+02c0: tSchema":{"type":"object","properties":{},"additionalProperties"
+0300: :false},"annotations":{"title":"What AI agents do on Sui now","r
+0340: eadOnlyHint":true,"destructiveHint":false,"idempotentHint":true,
+0380: "openWorldHint":false}},{"name":"agent_wallet","title":"One AI a
+03c0: gent wallet","description":"Is this address an AI agent, who doe
+0400: s it act for and under what limits (Agent Pass, sui::allowance, 
+0440: Sui Agent Payments grant, t2000, Talus), how much of each limit 
+0480: is used, who pays its gas, and what it did lately in plain Engli
+04c0: sh. Example: { address: \"0xb569f5371380e339038c0cdce2729621d36b
+0500: fc89e740c28e3976bf04357edab6\" }.","inputSchema":{"type":"object
+0540: ","properties":{"address"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: :{"type":"string","description":"A 0x Sui address or a .sui name
+0040: ."}},"required":["address"],"additionalProperties":false},"annot
+0080: ations":{"title":"One AI agent wallet","readOnlyHint":true,"dest
+00c0: ructiveHint":false,"idempotentHint":true,"openWorldHint":false}}
+0100: ,{"name":"owner_agents","title":"Agents an address runs","descri
+0140: ption":"The AI agents one address runs on Sui: Agent Passes, all
+0180: owances it granted, Sui Agent Payments grants, t2000 wallets it 
+01c0: funded and agent wallets it pays gas for; per agent the limits i
+0200: n words, how much is used, payments refused on chain, and their 
+0240: latest actions. Example: { address: \"adeniyi.sui\" }.","inputSc
+0280: hema":{"type":"object","properties":{"address":{"type":"string",
+02c0: "description":"A 0x Sui address or a .sui name."}},"required":["
+0300: address"],"additionalProperties":false},"annotations":{"title":"
+0340: Agents an address runs","readOnlyHint":true,"destructiveHint":fa
+0380: lse,"idempotentHint":true,"openWorldHint":false}},{"name":"billi
+03c0: ng_status","title":"Credits left and USDC top-ups","description"
+0400: :"Your credits: what the plan has left this month, prepaid credi
+0440: ts bought with USDC, the rate ($3 per million credits, so 1 USDC
+0480:  buys 333,333 credits), auto top-up settings and the latest paym
+04c0: ents. Needs an API key. Free. Example: {}. Needs an API key.","i
+0500: nputSchema":{"type":"object","properties":{},"additionalProperti
+0540: es":false},"annotations":
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: {"title":"Credits left and USDC top-ups","readOnlyHint":true,"de
+0040: structiveHint":false,"idempotentHint":true,"openWorldHint":false
+0080: }},{"name":"billing_topup","title":"Buy credits with USDC","desc
+00c0: ription":"Build an unsigned transaction that pays USDC on Sui to
+0100:  tide's treasury for credits ($3 per million credits; 1 USDC buy
+0140: s 333,333). Returns base64 tx_bytes that need no SUI for gas (un
+0180: less gas: true). Sign them with the paying address and send them
+01c0: , or POST them with the signature to https://api.tide.ad/v1/bill
+0200: ing/topup/submit. Credits land on the paying address's account a
+0240: bout a second after the transaction is final. With an API key th
+0280: e key's account pays; without one pass address. Free. Example: {
+02c0:  usd: \"10\" }.","inputSchema":{"type":"object","properties":{"u
+0300: sd":{"type":"string","description":"USD of USDC to pay, at least
+0340:  1, like \"10\" or \"25.50\"."},"address":{"type":"string","desc
+0380: ription":"The paying Sui address, when you have no API key."},"g
+03c0: as":{"type":"boolean","description":"true to pay gas in SUI inst
+0400: ead of building a gasless transaction."}},"required":["usd"],"ad
+0440: ditionalProperties":false},"annotations":{"title":"Buy credits w
+0480: ith USDC","readOnlyHint":true,"destructiveHint":false,"idempoten
+04c0: tHint":true,"openWorldHint":false}},{"name":"get_object","title"
+0500: :"Read an object","description":"Read any Sui object by id: type
+0540: , owner, version and fiel
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ds, with its recent change history (which transactions changed i
+0040: t). Example: { id: \"0x...\" }.","inputSchema":{"type":"object",
+0080: "properties":{"id":{"type":"string","description":"Object id."}}
+00c0: ,"required":["id"],"additionalProperties":false},"annotations":{
+0100: "title":"Read an object","readOnlyHint":true,"destructiveHint":f
+0140: alse,"idempotentHint":true,"openWorldHint":false}},{"name":"get_
+0180: object_at","title":"Read an object at a past time","description"
+01c0: :"Read a Sui object as it was at a version, checkpoint or time: 
+0200: its fields and owner then, or whether it was deleted or wrapped.
+0240:  Use it for what a pool, vault or position looked like before a 
+0280: change. Example: { id: \"0x...\", time: \"2026-10-30T00:00:00Z\"
+02c0:  }.","inputSchema":{"type":"object","properties":{"id":{"type":"
+0300: string","description":"Object id."},"version":{"type":"integer",
+0340: "description":"Object version."},"time":{"type":["string","integ
+0380: er"],"description":"A past time: ISO 8601 like 2025-06-01T00:00:
+03c0: 00Z (UTC), or unix seconds."},"checkpoint":{"type":"integer","de
+0400: scription":"A checkpoint sequence number, instead of time.","min
+0440: imum":0}},"required":["id"],"additionalProperties":false},"annot
+0480: ations":{"title":"Read an object at a past time","readOnlyHint":
+04c0: true,"destructiveHint":false,"idempotentHint":true,"openWorldHin
+0500: t":false}},{"name":"object_children","title":"List an object's d
+0540: ynamic fields","descripti
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: on":"List the dynamic fields of an object with decoded names and
+0040:  values (tables, bags, kiosks, pools, registries), or with depth
+0080:  1 to 3, its tree of children. Page with cursor. Example: { id: 
+00c0: \"0x...\" }.","inputSchema":{"type":"object","properties":{"id":
+0100: {"type":"string","description":"Parent object id."},"depth":{"ty
+0140: pe":"integer","description":"1 to 3 for the tree of children ins
+0180: tead of one page of fields.","minimum":1,"maximum":3},"cursor":{
+01c0: "type":"string","description":"The cursor from the previous resu
+0200: lt, for the next page."},"limit":{"type":"integer","description"
+0240: :"Fields per page, up to 50."}},"required":["id"],"additionalPro
+0280: perties":false},"annotations":{"title":"List an object's dynamic
+02c0:  fields","readOnlyHint":true,"destructiveHint":false,"idempotent
+0300: Hint":true,"openWorldHint":false}},{"name":"package_info","title
+0340: ":"Read a Move package","description":"A Move package. With only
+0380:  id: its modules, functions and upgrade history. With module and
+03c0:  function: how to call it, each parameter explained, with a Type
+0400: Script snippet. With window (24h, 7d or 30d): calls per day and 
+0440: per function, failures and top callers. Example: { id: \"0x2\", 
+0480: module: \"coin\", function: \"split\" }.","inputSchema":{"type":
+04c0: "object","properties":{"id":{"type":"string","description":"Pack
+0500: age id."},"module":{"type":"string","description":"Module name, 
+0540: with function."},"functio
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: n":{"type":"string","description":"Function name, with module."}
+0040: ,"window":{"type":"string","description":"24h, 7d or 30d, for us
+0080: age.","enum":["24h","7d","30d"]}},"required":["id"],"additionalP
+00c0: roperties":false},"annotations":{"title":"Read a Move package","
+0100: readOnlyHint":true,"destructiveHint":false,"idempotentHint":true
+0140: ,"openWorldHint":false}},{"name":"events","title":"List events",
+0180: "description":"List on-chain events by Move event type or by pac
+01c0: kage, newest first, with an optional time or checkpoint range. P
+0200: age with cursor. Example: { type: \"0x...::pool::SwapEvent\", li
+0240: mit: 10 }.","inputSchema":{"type":"object","properties":{"type":
+0280: {"type":"string","description":"Full Move event type."},"package
+02c0: ":{"type":"string","description":"Package id, instead of type."}
+0300: ,"limit":{"type":"integer","description":"Rows per page, up to 5
+0340: 0. Default 10."},"cursor":{"type":"string","description":"The cu
+0380: rsor from the previous result, for the next page."},"fromTime":{
+03c0: "type":"string","description":"Start time, ISO 8601."},"toTime":
+0400: {"type":"string","description":"End time, ISO 8601."}},"addition
+0440: alProperties":false},"annotations":{"title":"List events","readO
+0480: nlyHint":true,"destructiveHint":false,"idempotentHint":true,"ope
+04c0: nWorldHint":false}},{"name":"checkpoint","title":"Read a checkpo
+0500: int","description":"One checkpoint by sequence number, or the ne
+0540: west with seq \"latest\":
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  time, epoch, gas totals and its transactions as one-line senten
+0040: ces. Use it to see what is happening on chain right now. Example
+0080: : { seq: \"latest\" }.","inputSchema":{"type":"object","properti
+00c0: es":{"seq":{"type":"string","description":"Checkpoint sequence n
+0100: umber, or latest."}},"additionalProperties":false},"annotations"
+0140: :{"title":"Read a checkpoint","readOnlyHint":true,"destructiveHi
+0180: nt":false,"idempotentHint":true,"openWorldHint":false}},{"name":
+01c0: "candles","title":"Price candles","description":"OHLCV price can
+0200: dles for a coin, in USD. Pick interval and an optional from and 
+0240: to. Example: { coin: \"SUI\", interval: \"1h\" }.","inputSchema"
+0280: :{"type":"object","properties":{"coin":{"type":"string","descrip
+02c0: tion":"A coin type like 0x2::sui::SUI, or a symbol like DEEP (ve
+0300: rified coins win ties)."},"interval":{"type":"string","descripti
+0340: on":"Candle size: 1m, 5m, 15m, 1h, 4h or 1d. Default 1h."},"from
+0380: ":{"type":"string","description":"Start time, ISO 8601 or unix s
+03c0: econds."},"to":{"type":"string","description":"End time."}},"req
+0400: uired":["coin"],"additionalProperties":false},"annotations":{"ti
+0440: tle":"Price candles","readOnlyHint":true,"destructiveHint":false
+0480: ,"idempotentHint":true,"openWorldHint":false}},{"name":"nfts","t
+04c0: itle":"NFTs a wallet owns","description":"The NFTs and kiosk ite
+0500: ms an address owns: name, collection, image and listing state. P
+0540: age with cursor. Example:
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  { address: \"example.sui\" }.","inputSchema":{"type":"object","
+0040: properties":{"address":{"type":"string","description":"A Sui add
+0080: ress (0x...), a SuiNS name like example.sui, or @example."},"lim
+00c0: it":{"type":"integer","description":"Items per page, up to 50. D
+0100: efault 10."},"cursor":{"type":"string","description":"The cursor
+0140:  from the previous result, for the next page."}},"required":["ad
+0180: dress"],"additionalProperties":false},"annotations":{"title":"NF
+01c0: Ts a wallet owns","readOnlyHint":true,"destructiveHint":false,"i
+0200: dempotentHint":true,"openWorldHint":false}},{"name":"staking","t
+0240: itle":"Stakes and validators","description":"With address: the w
+0280: allet's staked SUI, per stake its validator, principal, rewards 
+02c0: and status. With validator: that validator's stake, commission a
+0300: nd APY per epoch. Example: { address: \"example.sui\" }.","input
+0340: Schema":{"type":"object","properties":{"address":{"type":"string
+0380: ","description":"A Sui address (0x...), a SuiNS name like exampl
+03c0: e.sui, or @example."},"validator":{"type":"string","description"
+0400: :"Validator address, for its history."}},"additionalProperties":
+0440: false},"annotations":{"title":"Stakes and validators","readOnlyH
+0480: int":true,"destructiveHint":false,"idempotentHint":true,"openWor
+04c0: ldHint":false}},{"name":"order_book","title":"DeepBook order boo
+0500: ks","description":"DeepBook order books. With nothing: every poo
+0540: l with best bid, ask and 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: 24h volume. With pool: its depth and latest trades. With address
+0040: : the wallet's open orders and recent fills. Example: { pool: \"
+0080: 0x...\" }.","inputSchema":{"type":"object","properties":{"pool":
+00c0: {"type":"string","description":"Pool object id."},"address":{"ty
+0100: pe":"string","description":"A Sui address (0x...), a SuiNS name 
+0140: like example.sui, or @example."},"levels":{"type":"integer","des
+0180: cription":"Price levels per side for depth. Default 10."}},"addi
+01c0: tionalProperties":false},"annotations":{"title":"DeepBook order 
+0200: books","readOnlyHint":true,"destructiveHint":false,"idempotentHi
+0240: nt":true,"openWorldHint":false}},{"name":"walrus_blob","title":"
+0280: Read a Walrus blob","description":"Everything about one Walrus b
+02c0: lob: status (registered, certified, expired, deleted), owner and
+0300:  uploader, size, the register and certify transactions, start an
+0340: d end epoch with an estimated end date, deletable or permanent, 
+0380: shared blob funds, extensions, WAL paid, attributes, and what th
+03c0: e content is (image, video, audio, pdf, json, markdown, csv, cod
+0400: e, text, html, quilt with its patches, Seal encrypted with its p
+0440: olicy package, binary), with a preview URL. Takes a blob id, a q
+0480: uilt patch id, the u256 or a Blob object id. Example: { id: \"FH
+04c0: Ql1gK7Rb5X5X3Q-DiNe4qvyTojL262p0JUn-ijQkQ\" }.","inputSchema":{"
+0500: type":"object","properties":{"id":{"type":"string","description"
+0540: :"Blob id (43 characters)
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: , quilt patch id (50 characters), u256 in decimal or 0x hex, or 
+0040: a Blob object id."}},"required":["id"],"additionalProperties":fa
+0080: lse},"annotations":{"title":"Read a Walrus blob","readOnlyHint":
+00c0: true,"destructiveHint":false,"idempotentHint":true,"openWorldHin
+0100: t":false}},{"name":"address_kind","title":"What kind of address"
+0140: ,"description":"Tell what an address is: a plain key (ed25519, s
+0180: ecp256k1, secp256r1), a passkey, a zkLogin address (with its pro
+01c0: vider), a multisig (members and threshold), an object, a package
+0200: , or an address that never signed. Example: { address: \"0x...\"
+0240:  }.","inputSchema":{"type":"object","properties":{"address":{"ty
+0280: pe":"string","description":"A Sui address (0x...), a SuiNS name 
+02c0: like example.sui, or @example."}},"required":["address"],"additi
+0300: onalProperties":false},"annotations":{"title":"What kind of addr
+0340: ess","readOnlyHint":true,"destructiveHint":false,"idempotentHint
+0380: ":true,"openWorldHint":false}},{"name":"docs","title":"Find the 
+03c0: right tide API method","description":"Search the tide API docs f
+0400: or the method that answers a question, with its parameters, cred
+0440: its and a curl example. Use it when no other tool fits; then cal
+0480: l the method over REST at https://api.tide.ad. Example: { questi
+04c0: on: \"transfers of a coin between two times\" }.","inputSchema":
+0500: {"type":"object","properties":{"question":{"type":"string","desc
+0540: ription":"What you want t
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....l
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 345 bytes (0x159)
+0000: o do, in plain words."},"limit":{"type":"integer","description":
+0040: "Matches, 1 to 8. Default 3.","minimum":1,"maximum":8}},"require
+0080: d":["question"],"additionalProperties":false},"annotations":{"ti
+00c0: tle":"Find the right tide API method","readOnlyHint":true,"destr
+0100: uctiveHint":false,"idempotentHint":true,"openWorldHint":false}}]
+0140: },"jsonrpc":"2.0","id":2}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

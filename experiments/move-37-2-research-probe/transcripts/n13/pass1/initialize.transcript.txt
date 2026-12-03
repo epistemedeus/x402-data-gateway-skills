@@ -1,0 +1,67 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 114
+# curl_exit: 0
+# curl_writeout: 200 850
+# url: https://begad.ae/api/agent/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /api/agent/mcp HTTP/1.1
+Host: begad.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: close
+Date: Wed, 02 Dec 2026 20:23:58 GMT
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://support.begad.ae https://stats.begad.ae https://www.clarity.ms https://*.clarity.ms https://call.begad.ae https://js.stripe.com https://checkout.tabby.ai https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://analytics.tiktok.com https://cdn.jsdelivr.net https://maps.googleapis.com https://*.googleapis.com https://cdn.apple-mapkit.com https://*.apple-mapkit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdn.apple-mapkit.com; font-src 'self' https://fonts.gstatic.com https://cdn.tabby.ai data:; media-src 'self' blob:; img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https://support.begad.ae wss://support.begad.ae https://stats.begad.ae https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://call.begad.ae wss://call.begad.ae https://*.stripe.com https://*.stripe.network https://checkout.tabby.ai https://api.tabby.ai https://translate.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com https://www.google.ae https://ad.doubleclick.net https://connect.facebook.net https://www.facebook.com https://analytics.tiktok.com https://*.tiktok.com https://*.tiktokw.us https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://maps.googleapis.com https://*.googleapis.com https://*.apple-mapkit.com https://*.apple.com; worker-src 'self' blob:; frame-src 'self' https://support.begad.ae https://call.begad.ae https://begad.ae https://js.stripe.com https://*.stripe.com https://checkout.tabby.ai https://td.doubleclick.net; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://admin.begad.ae
+Vary: Accept-Encoding
+Set-Cookie: AWSALB=V2MfRw8B6YBNk4wuiPXEzeDDRKyB/gfOgo5lUflSzTg1HjMJBy7gsVHgyUsXQCz+B9whIFUKGpcobFtyhA/jP/qXh9ayvm1OClOLzt+hFlY7dxFmpJxALsnWBSH4; Expires=Wed, 09 Dec 2026 20:23:58 GMT; Path=/
+Set-Cookie: AWSALBCORS=V2MfRw8B6YBNk4wuiPXEzeDDRKyB/gfOgo5lUflSzTg1HjMJBy7gsVHgyUsXQCz+B9whIFUKGpcobFtyhA/jP/qXh9ayvm1OClOLzt+hFlY7dxFmpJxALsnWBSH4; Expires=Wed, 09 Dec 2026 20:23:58 GMT; Path=/; SameSite=None; Secure
+Set-Cookie: PHPSESSID=a2stjsg66l9h02mti0f45j8kfu; path=/; secure; HttpOnly; SameSite=Lax
+Server: Apache/2.4.71 (Amazon Linux)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Pragma: no-cache
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(self "https://call.begad.ae"), microphone=(self "https://call.begad.ae"), geolocation=(self)
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type, Authorization, Mcp-Protocol-Version, Mcp-Session-Id
+Access-Control-Expose-Headers: WWW-Authenticate
+Cache-Control: no-store
+X-Robots-Tag: noindex
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Cache: Miss from cloudfront
+Via: 1.1 9731114c592d557eb8c861bd3ffa9908.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: CMH68-P2
+Alt-Svc: h3=":443"; ma=86400
+X-Amz-Cf-Id: vsf1ynHjtCXzU8zG7qtKfZLR0bW9IZpQCRF-0Wcd62FgCTWULV1SVQ==
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"begad","title":"Begad","version":"2.0.0","websiteUrl":"https://begad.ae/agents"},"instructions":"Begad is an online marketplace in the UAE. Prices are in AED and include VAT.\n- Search with search_products (English or Arabic). Prefer the filters (category, brand, max_price, on_sale) over long queries.\n- Before recommending, check stock and price; show the product URL so the person can look.\n- To buy, call create_cart and give the person the cart_link. You never place orders or pay; the person checks out on Begad.\n- Use get_delivery_options for delivery fees to their emirate, track_shipment for SHP-... numbers.\n- If nothing matches, say so and offer Begad's product request link from the search result."}}
+
+##### BODY_SHA256
+c3b00e5d58316053dd96c85725f095935896f3fc1732a6acc86e453eeef3f343
+##### BODY_BYTES
+850
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

@@ -1,0 +1,219 @@
+== Info: Host mizan.ac:443 was resolved.
+== Info: IPv6: 2606:4700::6812:1bd3, 2606:4700::6812:1ad3
+== Info: IPv4: 104.18.26.211, 104.18.27.211
+== Info:   Trying 104.18.26.211:443...
+== Info: Connected to mizan.ac (104.18.26.211) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......3>......`..F.3.-......+..'..j.H }.o=z.H.J.;R._.H.k;...z.0
+0040: q.y...U.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mizan.ac....................................
+00c0: .....http/1.1.........1.....*.(.................................
+0100: ........+........-.....3.&.$... x.{..]..]h@....g.C.qQ.o..M.<.;.I
+0140: ................................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..$+"x.u..z....k/..w..t..35W...8$> }.o=z.H.J.;R._.H.k;...z.0
+0040: q.y...U......3.$... ..5s.=i.b.J....#.4..l...\.....(c.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2515 bytes (0x9d3)
+0000: ...........0...0..=.........{...x.8.e....R.0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26102921
+0080: 4255Z..270127224252Z0.1.0...U....mizan.ac0Y0...*.H.=....*.H.=...
+00c0: .B..b..$}.K.....va...&L.]K@...5..K..,.....P.......Uw.~....[X..]w
+0100: .......H0..D0...U...........0...U.%..0...+.......0...U.......0.0
+0140: ...U............SSz{......f5.:0...U.#..0....w.5g......{..y{...80
+0180: 5..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0;..U...40
+01c0: 2..mizan.ac..api-next.mizan.ac..*.api-next.mizan.ac0...U. ..0.0.
+0200: ..g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/l3M3TJ_sWIo.crl
+0240: 0.....+.....y............v...h,...EiP.......2..L.....RJ..Y......
+0280: ........G0E. ].[m%.I..Z`n...%...k.5[...9.6h.1.!..lF.v.9...Y.ah.R
+02c0: ..5{.B......>..g.~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y.............
+0300: ....k...G0E.!..P..M....m3..y-.a......evA.....r. o...`<.+...0.N..
+0340: ..GiJ..D..DMp.G"0...*.H.=....H.0E. 1.v.x..s...\....C....$....6u(
+0380: ....!......3......Q|.... M*...cM..X........0...0..%..........w.,
+03c0: "Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....Google Trust Ser
+0400: vices LLC1.0...U....GTS Root R40...231213090000Z..290220140000Z0
+0440: ;1.0...U....US1.0...U....Google Trust Services1.0...U....WE10Y0.
+0480: ..*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|..K........
+04c0: .........Y.,&...&%....V...0..0...U...........0...U.%..0...+.....
+0500: ....+.......0...U.......0.......0...U.......w.5g......{..y{...80
+0540: ...U.#..0....L..t.I6.....>.j....04..+........(0&0$..+.....0...ht
+0580: tp://i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.goog/r/r4.
+05c0: crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u......@Az&
+0600: ....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.
+0640: ....}s..RAM..V....~0..z0..b.........0.3.C.....I=..0...*.H.......
+0680: .0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0
+06c0: ...U....GlobalSign Root CA0...231115034321Z..280128000042Z0G1.0.
+0700: ..U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root
+0740:  R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s..
+0780: .0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/.........0.
+07c0: .0...U...........0...U.%..0...+.........+.......0...U.......0...
+0800: .0...U.......L..t.I6.....>.j....0...U.#..0...`{f.E....P/}..4....
+0840: K06..+........*0(0&..+.....0...http://i.pki.goog/gsr1.crt0-..U..
+0880: .&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0...g.....0..
+08c0: .*.H..............B........?c.....hH.9"s...N-.1......6...y.....j
+0900: .{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U.yu5,1[?e.
+0940: ...B.....^.....-G...c~....k.......gX......I.P[?:.%....\.yW.6...&
+0980: .........>..n..<..8.A..^S.>. W...?H......j#....?/....n..F...g.3&
+09c0: ...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E. |.}. LM...u3W...7......;.Y..c4. .!.......y..?...5.ss
+0040: $.....GV..X..ft
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.R5.nA7'a.z.w...M34.....5..3.......[..3.'R....4L
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..P..Gt..Hxf.v.f.....e.:..??{.a...H...R`.A.G....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=mizan.ac
+== Info:  start date: Oct 29 21:42:55 2026 GMT
+== Info:  expire date: Jan 27 22:42:52 2027 GMT
+== Info:  subjectAltName: host "mizan.ac" matched cert's "mizan.ac"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 261 bytes (0x105)
+0000: POST /mcp HTTP/1.1
+0014: Host: mizan.ac
+0024: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0064: ic.io)
+006c: Connection: close
+007f: Content-Type: application/json
+009f: Accept: application/json, text/event-stream
+00cc: MCP-Protocol-Version: 2025-03-26
+00ee: Content-Length: 172
+0103: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... 2C........Y.[....S+....k/.o.....L.;2.%..%Q@#..R..(J|q{$.
+0040: .....'Z.L...B..0.......?...G...]".~>2..P..sA.7.........#..M..&H.
+0080: .$.F.....:U4%.:.........U..ms.$.I.,........X$w.]..{rA..........:
+00c0: `....5..:.p....".>b...V........d...*....8.....
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... ..3:......Y.[....S+....kOPP..5...P....Pl...9....J..._...
+0040: W5.v.......A..[..r......J.1...uY....OY........4i..4..'&:...#.J.z
+0080: ...).H..;;`......D.B.hRK.. ..8....R.n........s..D...........l.5.
+00c0: ..h.,.ct.."$.L..l....?....2....6...*....8.....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 26 bytes (0x1a)
+0000: Cf-Placement: remote-FRA
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=15552000; includeSubDomains; 
+0040: preload
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: Vary: accept-encoding
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d662bd7f557-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 27 bytes (0x1b)
+0000: event: message.data: {"resu
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 908 bytes (0x38c)
+0000: lt":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"li
+0040: stChanged":true}},"serverInfo":{"name":"mizan","title":"Mizan","
+0080: version":"1.3.0","websiteUrl":"https://mizan.ac/capabilities"},"
+00c0: instructions":"Mizan reads the public ban lists of game communit
+0100: ies and files each ban under the account it names. A ban is the 
+0140: claim of the list that made it: quote a record's `verdict.text` 
+0180: as it stands, credit each ban to its list, and never call a play
+01c0: er a cheater or clean. No bans found means none on the lists Miz
+0200: an reads, nothing more. `verdict.mizanBan` is true only for a ba
+0240: n by Mizan's own anti-cheat. Ban reasons are each community's ow
+0280: n text. Checking several Steam accounts? Use one check_players c
+02c0: all, not a loop of lookup_player. For how Mizan itself works (se
+0300: tup, pricing, the API, disputes), search_docs returns passages f
+0340: rom mizan.ac, each with its page's link to cite."},"jsonrpc":"2.
+0380: 0","id":1}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..
