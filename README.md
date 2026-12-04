@@ -23,7 +23,7 @@ npx skills add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
 
 ## Connect to hosted MCP
 
-SameDayDesk Task Evidence and Neomorphic Commons each have their own hosted MCP endpoint.
+SameDayDesk Task Evidence, Neomorphic Commons, and EIN.LLC have separate hosted MCP endpoints.
 
 ### Claude Code
 
@@ -78,6 +78,25 @@ npx --yes smithery@1.2.0 --json mcp add https://api.neomorphic.io/commons/mcp --
 ```
 
 These commands save configuration. Use the client to connect and review each tool’s inputs and approval requirements. Smithery Registry publication is a separate service and was unverified.
+
+### Codex and ChatGPT
+
+Add one or more hosted servers to Codex CLI and review the exposed tools before calling them.
+
+```sh
+codex mcp add samedaydesk --url https://samedaydesk.com/mcp
+codex mcp add neomorphic-commons --url https://api.neomorphic.io/commons/mcp
+codex mcp add ein-llc --url https://ein.llc/mcp
+codex mcp list
+```
+
+[Codex MCP configuration](https://developers.openai.com/codex/mcp)
+
+In an eligible ChatGPT web workspace with permission to create MCP plugins, open **Plugins**, select **+**, and choose **Add custom MCP server**. Enter one URL from the commands above. Tool discovery on these URLs uses a public connection. Review the server and its tool permissions, acknowledge the warning, then select **Create as a plugin** and inspect the discovered tools. [ChatGPT custom MCP setup](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
+Public directory review is separate from a workspace connection. Start a **With MCP** submission in the OpenAI Plugins portal using the verified publisher identity and the public HTTPS MCP URL. The portal supplies the domain verification challenge and scans the selected server before submission. [OpenAI plugin submission](https://developers.openai.com/plugins/deploy/submission)
+
+For an AgentCore client using the negotiated MCP `2025-11-25` revision, send Streamable HTTP POST requests with `Content-Type: application/json` and `Accept: application/json, text/event-stream`. After initialization, send the negotiated `MCP-Protocol-Version` and echo `Mcp-Session-Id` only if the server issued it. [MCP transport specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and [AgentCore MCP protocol contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp-protocol-contract.html).
 
 ## Antigravity
 
