@@ -1,0 +1,794 @@
+{
+  "schema": "x-twitter-agentic-research/1.8",
+  "packet": "agent-trust-receipt-graph-20261204",
+  "generated_at": "2026-12-04T14:00:37Z",
+  "posted": false,
+  "paid": false,
+  "x_posts_used_as_counts": 0,
+  "settlement_receipts": 0,
+  "contact": "contact@neomorphic.io",
+  "base_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "ledger_schema_found": "agentic-traffic-attribution/1",
+  "ledger_schema_requested": "pilot.attribution-event.v1",
+  "ledger_schema_requested_present": false,
+  "legend": {
+    "evidence_tier": {
+      "1": "Primary body or RPC result fetched this run, with the HTTP status recorded on the source.",
+      "2": "Reputable secondary body fetched this run, with the HTTP status recorded on the source.",
+      "3": "Inference, limit, or synthesis. Not upgraded without a fetch."
+    },
+    "lane": {
+      "A": "Validated Core. The fetched document or chain read supports building this now.",
+      "B": "Open Possibilities. A lab composition. A missing paid receipt does not drop it."
+    }
+  },
+  "repos_active_2026_license_http_200": 19,
+  "repos_inspected": 22,
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Requested ledger name is absent",
+      "claim": "The public measurement packet at commit b61fd02b16cae9d9495b5d8b68a2f5ccf826e90c uses schema agentic-traffic-attribution/1. The string pilot.attribution-event.v1 does not occur in that REPORT.md. Stages in that packet are crawl, citation_gsc, discovery, quote_402, settlement, and ltv. journey_id is a collector UUID.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/b61fd02b16cae9d9495b5d8b68a2f5ccf826e90c/research/agentic-traffic-attribution-20261204/REPORT.md",
+          "http_status": 200,
+          "bytes": 47684,
+          "sha256": "5daf46cebabda55c15385d05fc4b8dc65431a6c2e60426b91169c7f976fb3ba7",
+          "note": "contains_pilot_attribution_event_v1 false; contains_agentic_traffic_attribution_1 true; schema mentions 1"
+        }
+      ],
+      "integration_hook": "Set pilot.graph-signal.v1 ledger.schema to agentic-traffic-attribution/1 and ledger.requested_name_present to false. Join on journey_id. Do not add a stage."
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "ERC-8004 identity fields",
+      "claim": "Draft ERC created 2025-08-13, requires EIP-155, EIP-712, EIP-721, and EIP-1271. agentId is the ERC-721 token id. agentRegistry is {namespace}:{chainId}:{identityRegistry}. agentURI is the token URI and must resolve to the registration file. Registration type is https://eips.ethereum.org/EIPS/eip-8004#registration-v1. Example keys include type, name, description, image, services (name, endpoint, version), x402Support, active, registrations (agentId and agentRegistry mandatory), and optional supportedTrust. Empty supportedTrust means discovery only. Optional domain proof is https://{endpoint-domain}/.well-known/agent-registration.json.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+          "http_status": 200,
+          "bytes": 24470,
+          "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+          "note": "primary markdown"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-8004",
+          "http_status": 200,
+          "bytes": 74013,
+          "sha256": "8f293d534475249fab246624438a2650ce19e2d56b7706ae7977180463f70e17",
+          "note": "HTML rendering of the same EIP"
+        }
+      ],
+      "integration_hook": "Buyer reads agentURI, then the registration file, and checks supportedTrust before treating the agent as validated. Node kind erc8004_agent stores chain_id, registry, and agent_id only."
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Reputation feedback and proofOfPayment",
+      "claim": "giveFeedback stores value, valueDecimals (0 through 18), tag1, tag2, and isRevoked, plus a 1-indexed per-client feedbackIndex. endpoint, feedbackURI, and feedbackHash are emitted and not stored. The submitter must not be the owner or an approved operator. Off-chain feedback may include proofOfPayment with example fields fromAddress, toAddress, chainId string 1, and txHash. The same ERC says payments are orthogonal and are not specified by the registry.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+          "http_status": 200,
+          "bytes": 24470,
+          "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+          "note": "giveFeedback and proofOfPayment example"
+        }
+      ],
+      "integration_hook": "Do not copy fromAddress or toAddress into the graph signal. A public tx hash is optional and requires tx_stored true. getSummary requires a non-empty clientAddresses list."
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Validation registry is the third-party receipt",
+      "claim": "validationRequest must be called by the owner or operator and commits requestHash as keccak256 of the payload. validationResponse must be called by that validatorAddress. response is an integer 0 through 100. responseURI, responseHash, and tag are optional. The same requestHash may be answered more than once. Reads are getValidationStatus, getSummary, getAgentValidations, and getValidatorRequests. Incentives and slashing are outside the registry. The contracts README warns that the validation section is still under revision and does not publish a 0x8004Cc address.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+          "http_status": 200,
+          "bytes": 24470,
+          "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+          "note": "validationRequest and validationResponse"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/master/README.md",
+          "http_status": 200,
+          "bytes": 24943,
+          "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb",
+          "note": "names identity and reputation only; validation text still under update; zero 0x8004Cc occurrences"
+        }
+      ],
+      "integration_hook": "Verifier calls validationResponse with an https responseURI. Buyer calls getValidationStatus or getSummary, then GETs responseURI, before paying. Record stage discovery on the same journey_id."
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Identity and reputation proxies on Ethereum and Base",
+      "claim": "Identity 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 and reputation 0x8004BAa17C55a88189AE136b182e5fdA19dE9b63 are the README mainnet addresses. On chain ids 1 and 8453 both proxies have the same 130-byte code sha256 e3b1c1b4c04b34f90557a867aaef6bf2d57c5674e7a9f24994ae498ffd0f6f85. Identity implementation slot is 0x7274e874ca62410a93bd8bf61c69d8045e399c02. Reputation implementation slot is 0x16e0fa7f7c56b9a767e34b192b51f921be31da34. name() returns AgentIdentity. totalSupply() reverted. Reputation getIdentityRegistry() returns the identity proxy. Blockscout names the identity implementation IdentityRegistryUpgradeable. Reputation Blockscout GET returned HTTP 500.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/master/README.md",
+          "http_status": 200,
+          "bytes": 24943,
+          "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb",
+          "note": "address table"
+        },
+        {
+          "url": "https://ethereum.publicnode.com",
+          "http_status": 200,
+          "bytes": null,
+          "sha256": null,
+          "note": "eth_getCode, eth_getStorageAt slot 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc, eth_call name 0x06fdde03, totalSupply 0x18160ddd reverted, getIdentityRegistry 0xbc4d861b"
+        },
+        {
+          "url": "https://mainnet.base.org",
+          "http_status": 200,
+          "bytes": null,
+          "sha256": null,
+          "note": "same three calls on chain id 8453; implementation slots match Ethereum"
+        },
+        {
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+          "http_status": 200,
+          "bytes": 1217,
+          "sha256": "4e91370fe99b51abc7a844020046af49ec3520d411ae85d2bfd07d265d521ee9",
+          "note": "name AgentIdentity, proxy_type eip1967, implementation name IdentityRegistryUpgradeable"
+        },
+        {
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
+          "http_status": 500,
+          "bytes": 23,
+          "sha256": "002daad979c11a92a893da4185124693c96b290f1162d89eb88e9bb48d125e24",
+          "note": "body is the JSON string Internal server error"
+        },
+        {
+          "url": "https://sourcify.dev/server/v2/contract/1/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+          "http_status": 200,
+          "bytes": 187,
+          "sha256": "10bdfda8644794f306dd4cfbb0e1aca5813b6fee6a016328c993f9424aa7d40a",
+          "note": "matchId 15589831, runtimeMatch match, creationMatch null, verifiedAt 2026-01-29T10:26:50Z, no contract name"
+        }
+      ],
+      "integration_hook": "Hard-code the two README addresses for Ethereum and Base. Do not publish an agent count. totalSupply reverted, so a census is not available from that selector."
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "0x8004Cc points at the identity registry",
+      "claim": "On chain ids 1 and 8453, 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58 has the same 130-byte proxy code as the identity and reputation proxies. Its EIP-1967 implementation is 0xdb31f5d9167f8ebc8b30fbbf814c4d297c2d7f99. name() reverts. getIdentityRegistry() returns 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432. Sourcify runtimeMatch is match and the JSON has no contract name. Blockscout returned HTTP 500 with an empty body. This run does not name the contract ValidationRegistry from a primary source.",
+      "sources": [
+        {
+          "url": "https://ethereum.publicnode.com",
+          "http_status": 200,
+          "bytes": null,
+          "sha256": "e3b1c1b4c04b34f90557a867aaef6bf2d57c5674e7a9f24994ae498ffd0f6f85",
+          "note": "code sha256 shared by all six proxies; getIdentityRegistry selector 0xbc4d861b"
+        },
+        {
+          "url": "https://mainnet.base.org",
+          "http_status": 200,
+          "bytes": null,
+          "sha256": null,
+          "note": "same getIdentityRegistry result on chain id 8453"
+        },
+        {
+          "url": "https://sourcify.dev/server/v2/contract/1/0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58",
+          "http_status": 200,
+          "bytes": 187,
+          "sha256": "3e62c6e7b5f5afda8e2c1d7fde3580b21780d22fd901d85a593090f39a1ae711",
+          "note": "matchId 15589833, verifiedAt 2026-01-29T10:26:50Z"
+        },
+        {
+          "url": "https://sourcify.dev/server/v2/contract/8453/0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58",
+          "http_status": 200,
+          "bytes": 190,
+          "sha256": "9b342ce1ad137f8ec0d4e801ec13372de58d7c73db8797d09269bf6d839132c2",
+          "note": "matchId 16514184, verifiedAt 2026-02-03T11:14:29Z"
+        },
+        {
+          "url": "https://eth.blockscout.com/api/v2/addresses/0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58",
+          "http_status": 500,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "note": "empty body"
+        }
+      ],
+      "integration_hook": "A buyer may call getIdentityRegistry() on this address. Do not label it Validation Registry in Lane A until a primary source names it. Store addresses_stored false."
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "evidence_tier": 2,
+      "title": "QuickNode labels 0x8004Cc as Validation Registry",
+      "claim": "The QuickNode contracts page table headers are Chain, Identity Registry, Reputation Registry, Validation Registry, and Identity deploy block. The first data row links Identity 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432, Reputation 0x8004BAa17C55a88189AE136b182e5fdA19dE9b63, and Validation Registry 0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58. The fetched ERC-8004 contracts README does not contain 0x8004Cc.",
+      "sources": [
+        {
+          "url": "https://erc-8004.quicknode.com/docs/contracts",
+          "http_status": 200,
+          "bytes": 203812,
+          "sha256": "15f7563111f9cfe8b88d691e3f819295c6d2147d3973cc8ca73b184706ffd0a1",
+          "note": "tier 2 secondary; first tbody address hrefs in column order"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/master/README.md",
+          "http_status": 200,
+          "bytes": 24943,
+          "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb",
+          "note": "primary README has zero 0x8004Cc occurrences"
+        }
+      ],
+      "integration_hook": "Show the QuickNode label as a secondary hint next to card A6. Do not write the name into a conformance verdict."
+    },
+    {
+      "id": "A7",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Solana 8004 port account exists; ELF hash not recomputed",
+      "claim": "ERC-8004 as fetched does not define Solana. The QuantuLabs README names devnet 8oo4J9tBB3Hna1jRQ3rWvJjojqM5DYTDJo5cejUuJy3C and mainnet 8oo4dC4JvBLwy5tGgiH3WwK4B9PWxL9Z4XjA2jzkQMbQ. Mainnet getAccountInfo shows an executable upgradeable-loader account, 36 bytes, lamports 8651440. The same README leaves the mainnet deployment roadmap item unchecked and states ELF hash 5aeae715714861fd43ac09d80bc51f70836b27a325a2c2131374121c6c05a5c8 as of 2026-03-04. This run did not dump the ELF, so the hash match is not verified. feedback_index in the port is a global 0-based counter, not the ERC per-client 1-based index. The validation module is archived in that README.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/QuantuLabs/8004-solana/main/README.md",
+          "http_status": 200,
+          "bytes": 10283,
+          "sha256": "ad5f5149356211710c889de0cb79b73e4915a62d35c25c60206147c2f7d2f17c",
+          "note": "addresses, unchecked mainnet roadmap item, expected ELF hash, archived validation module"
+        },
+        {
+          "url": "https://api.mainnet-beta.solana.com",
+          "http_status": 200,
+          "bytes": null,
+          "sha256": null,
+          "note": "getAccountInfo 8oo4dC4JvBLwy5tGgiH3WwK4B9PWxL9Z4XjA2jzkQMbQ executable true, owner BPFLoaderUpgradeab1e11111111111111111111111, lamports 8651440, space 36"
+        }
+      ],
+      "integration_hook": "Do not treat the Solana program as the ERC validation registry. A graph node for this port may store the program id only. Do not copy the ELF hash into a verdict until the ELF is hashed."
+    },
+    {
+      "id": "A8",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "RFC 9421 does not define Signature-Agent",
+      "claim": "The RFC 9421 text contains zero occurrences of Signature-Agent and zero occurrences of web-bot-auth. The HTML URL returns HTTP 301 to https://www.rfc-editor.org/info/rfc9421/ and that Location was not followed.",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9421.txt",
+          "http_status": 200,
+          "bytes": 241160,
+          "sha256": "612655786bf4293bfc486e4177571467fbb3de6e6f0eea90cb74c346a34fdf3c",
+          "note": "primary text"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9421",
+          "http_status": 301,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "note": "Location https://www.rfc-editor.org/info/rfc9421/ not followed"
+        }
+      ],
+      "integration_hook": "Use RFC 9421 as the signature primitive only. Agent identity comes from the Web Bot Auth draft, not from this RFC."
+    },
+    {
+      "id": "A9",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Web Bot Auth draft-01 Signature-Agent",
+      "claim": "draft-ietf-webbotauth-httpsig-protocol-01 is the current text. draft-02 archive returned HTTP 404. The unversioned datatracker page lists revision -01 only. Signature-Agent is an RFC 8941 Dictionary of absolute https URIs with no parameters. Signers must send the dictionary. Verifiers may accept a legacy bare quoted string. tag must be web-bot-auth. created and expires are required, and expires should be at most 24 hours after created. A signature covering only @authority is replayable until expires. Section 5.2.2 allows one request to carry more than one signature and allows a signer to cover another signer's signature members. That is same-request evidence, not an automatic two-hop referral. Directories must not be followed on redirect. The directory path is /.well-known/http-message-signatures-directory.",
+      "sources": [
+        {
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt",
+          "http_status": 200,
+          "bytes": 94987,
+          "sha256": "28d85996810063563cd3fd65611275b2b118d7dbc68d380bc51c24b180ba1193",
+          "note": "29 October 2026, expires 2 May 2027, Meunier and Major"
+        },
+        {
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-02.txt",
+          "http_status": 404,
+          "bytes": 77424,
+          "sha256": "a773549b412260a591a1392095f6bf29c4f3cbf441e801abccf6ada95111c273",
+          "note": "not a current revision"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
+          "http_status": 200,
+          "bytes": 138337,
+          "sha256": "f05aa3533a2e858744984a4a37d0d464b4542d5e9a13b666909f526c17b673de",
+          "note": "lists -01 only"
+        }
+      ],
+      "integration_hook": "Store signature_agent_uri as the https directory URL only. Do not store client IP, signature bytes, or a redirect target. hop_ref is a new UUID, not a signature input."
+    },
+    {
+      "id": "A10",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Cloudflare and Google disagree on the header form",
+      "claim": "The Cloudflare web-bot-auth page still documents a quoted-string Signature-Agent and says it does not accept the dictionary form. The Google page says participating requests set Signature-Agent to g=\"https://agent.bot.goog\" and tells verifiers to use the Signature and Signature-Input labels g. Google also says to fall back to IP verification because not every request is signed.",
+      "sources": [
+        {
+          "url": "https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/",
+          "http_status": 200,
+          "bytes": 157001,
+          "sha256": "bb06f8327f245e09678c1954b7f9a5b621f32d27e81e8a2dbccf0524cc91cad4",
+          "note": "legacy quoted string"
+        },
+        {
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth",
+          "http_status": 200,
+          "bytes": 72240,
+          "sha256": "d1a06e6ab623195d1151ec54f387ff5b88b1a4331e96a41122e340ffe43a67ee",
+          "note": "dictionary member g"
+        }
+      ],
+      "integration_hook": "Accept either form when verifying, matching draft-01. Never store the IP used for the Google fallback."
+    },
+    {
+      "id": "A11",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "SEP-2127 card path is not /.well-known/mcp/server-card.json",
+      "claim": "SEP-2127 is Final, Extensions Track, created 2026-01-21, extension id io.modelcontextprotocol/server-card. The recommended card is GET <streamable-http-url>/server-card. The domain catalog is /.well-known/ai-catalog.json. Media type is application/mcp-server-card+json. The extension discovery document says a .well-known URI such as /.well-known/mcp/server-card was considered and is not recommended. That path string occurs once in the pinned discovery file.",
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+          "http_status": 200,
+          "bytes": 235556,
+          "sha256": "86b5cbae3f2666517eb2dd657830a73a01a3e6143947abb075a30598fcb50591",
+          "note": "SEP HTML"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/e1effa02221f6406a7ae04940df16801c9e16351/seps/2127-mcp-server-cards.md",
+          "http_status": 200,
+          "bytes": 17425,
+          "sha256": "b7691eee6daa21f0b556e48f83b73f9cc8e61e9ea2da17c1aaf3aa169b348461",
+          "note": "pinned SEP markdown"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/28db12c9b4a379489d46e49bf1bd4a991f05c9b7/docs/discovery.md",
+          "http_status": 200,
+          "bytes": 13590,
+          "sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18",
+          "note": "same sha256 as the main-branch GET; not-recommended well-known path"
+        }
+      ],
+      "integration_hook": "node.kind mcp_server_card stores card_url as the /server-card URL or an ai-catalog entry. Do not request /.well-known/mcp/server-card.json."
+    },
+    {
+      "id": "A12",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "MCP resource_link and unprefixed _meta",
+      "claim": "The 2026-07-28 tools spec resource_link example fields are type, uri, name, description, and mimeType. A tool may return a URI the client fetches. Resource links are not guaranteed to appear in resources/list. MCP has no protocol-level session. SEP-414, status Final, puts traceparent, tracestate, and baggage in params._meta without a DNS prefix. Servers should not mark passwords, API keys, tokens, or PII with x-mcp-header.",
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+          "http_status": 200,
+          "bytes": 511026,
+          "sha256": "015691f824692a6cb3f44271cfd5bee9de8be45fbe496941855afe8cfc0651ee",
+          "note": "resource_link and x-mcp-header warning"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/seps/414-request-meta",
+          "http_status": 200,
+          "bytes": 207351,
+          "sha256": "e7fb7116a5b2c15e924ae28d1299fbef3f4935fcde4b1df6ca210988c84d5083",
+          "note": "unprefixed traceparent, tracestate, baggage"
+        }
+      ],
+      "integration_hook": "Hop carrier mcp_meta writes baggage keys hop and ref only. A resource_link uri may be the verifier https receipt. Do not put PII in x-mcp-header."
+    },
+    {
+      "id": "A13",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "A2A agent card and metadata map",
+      "claim": "Servers must publish an Agent Card at https://{server_domain}/.well-known/agent-card.json. Cards should not include sensitive credentials. Message and task metadata is a string-key map. Section 7.6 says in-band credential exchange can pass credentials across a chain of A2A agents, and sensitive credentials should be readable only by the originating agent. The spec does not define an automatic referral header.",
+      "sources": [
+        {
+          "url": "https://a2a-protocol.org/latest/specification/",
+          "http_status": 200,
+          "bytes": 625404,
+          "sha256": "8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267",
+          "note": "Agent Card well-known URI and section 7.6"
+        }
+      ],
+      "integration_hook": "node.kind a2a_card stores card_url. Carrier a2a_metadata may copy hop and hop_ref. Do not forward credentials."
+    },
+    {
+      "id": "A14",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Visa TAP signature table",
+      "claim": "The Visa specifications page spells RCF 9421 and says the protocol is aligned with web-bot-auth. Required Signature-Input fields on that page are @authority, @path, created, keyid, expires, tag (agent-browser-auth or agent-payer-auth), alg, and nonce. The verification bullet says created and expired timestamps should be within 8 minutes, while the table field is expires. The API markdown is Version 1 on sandbox.api.visa.com and does not contain that field table. The README says query parameters can carry consumer identifiers, PARs, emails, and phone numbers. The default-branch commit is dated 2025-10-28. The LICENSE file is a custom agreement, API SPDX NOASSERTION.",
+      "sources": [
+        {
+          "url": "https://developer.visa.com/docs/trusted-agent-protocol/trusted-agent-protocol-specifications",
+          "http_status": 200,
+          "bytes": 710898,
+          "sha256": "4a9fd08d5286fa8d677a1674cd1e31f3eae9b2ba44083614c92e207fb15231d4",
+          "note": "signature field table"
+        },
+        {
+          "url": "https://developer.visa.com/api-reference/trusted-agent-protocol.md",
+          "http_status": 200,
+          "bytes": 27721,
+          "sha256": "580ab35d5000c96939d6b780ed637e46dd42d99cb32bf69bad9cc133dd4dde99",
+          "note": "sandbox.api.visa.com key CRUD, no signature table"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/visa/trusted-agent-protocol/16d59bdf3f8a542bc538d0962edbb80ea30a02af/LICENSE.md",
+          "http_status": 200,
+          "bytes": 398,
+          "sha256": "cee4d635152396de86001f9c77f80142ec166c7a751c7f64c3bcae97ce7b91a5",
+          "note": "custom terms, not an OSI grant; commit date 2025-10-28T22:43:43Z"
+        }
+      ],
+      "integration_hook": "If a Visa tag is present, store only the public key id reference the operator already logs, not the nonce and not query-string consumer data. nonce_stored is false."
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Mastercard Agent Pay signature fields were not fetched",
+      "claim": "Two Mastercard news and product URLs returned HTTP 403. developer.mastercard.com and the agent-pay documentation URL returned the same 3554-byte shell titled Mastercard Developers. No Agent Pay signature tag or field list was read from a Mastercard host. The developers-agent-toolkit repo has a 2026 commit and an MIT license file, and its README was not fetched.",
+      "sources": [
+        {
+          "url": "https://www.mastercard.com/us/en/news-and-trends/stories/2025/agentic-commerce-framework.html",
+          "http_status": 403,
+          "bytes": 476,
+          "sha256": "caa6b8366c1ed932d654a7b83b33a32cbe26bb2abf677f3878904fe042203cde",
+          "note": "Access Denied"
+        },
+        {
+          "url": "https://www.mastercard.com/global/en/business/artificial-intelligence/mastercard-agent-pay.html",
+          "http_status": 403,
+          "bytes": 470,
+          "sha256": "e7272a451f55293521be3156ad58a6c834a001e9bdd94465b903f17941a88551",
+          "note": "Access Denied"
+        },
+        {
+          "url": "https://developer.mastercard.com/agent-pay/documentation/",
+          "http_status": 200,
+          "bytes": 3554,
+          "sha256": "cbc0092e94572ec07e0ab95662efe79b40350f4db440034817738034684e78f1",
+          "note": "title Mastercard Developers; not a spec"
+        }
+      ],
+      "integration_hook": "Do not emit an Agent Pay header name or DTVC field. Leave carrier none until a Mastercard spec body is fetched."
+    },
+    {
+      "id": "A15",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "KYA pairwise subject and personal-data IPs",
+      "claim": "draft-skyfire-oauth-kyapay-token-04 sets typ to kya+jwt. sub must be pairwise, must not be a directly identifying attribute, and must not be linkable across targets without the issuer. hid, apd, and aid are required. aid.creation_ip is optional and the draft says it is personal data and must not be treated as sufficient for access control. aid.source_ips is an optional list of public IPs, ranges, or DNS names. The informative example contains email, phone, and IPs, which this packet does not copy.",
+      "sources": [
+        {
+          "url": "https://www.ietf.org/archive/id/draft-skyfire-oauth-kyapay-token-04.txt",
+          "http_status": 200,
+          "bytes": 103275,
+          "sha256": "50c571133570cf2dd479e81157a243a96016486b42ba6513f6ee44bfddb21026",
+          "note": "16 November 2026, expires 20 May 2027"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-skyfire-oauth-kyapay-token",
+          "http_status": 200,
+          "bytes": 256762,
+          "sha256": "e475c562c7c3b4f74ac937f78abce1b1b8f7f581a19b4d9655265310b488f75e",
+          "note": "HTML of the draft"
+        }
+      ],
+      "integration_hook": "Do not use a KYA token as a hop carrier. Forbidden keys include creation_ip, source_ips, kya_sub, kya_hid, email, and phone."
+    },
+    {
+      "id": "A16",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "OTel MCP propagators and baggage privacy",
+      "claim": "The gen-ai MCP semantic conventions say instrumentations should inject propagators into params._meta and that traceparent, tracestate, and baggage should be unprefixed, citing SEP-414. The baggage example on that page includes userId. The W3C baggage recommendation says baggage may carry sensitive information and that systems may remove sensitive fields before propagating.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/mcp.md",
+          "http_status": 200,
+          "bytes": 113764,
+          "sha256": "063f68c0894de4fbc3bfbfba05ec3f6d9e0095e19d6df5c61f86a4b86cb2c2a1",
+          "note": "params._meta injection"
+        },
+        {
+          "url": "https://www.w3.org/TR/baggage/",
+          "http_status": 200,
+          "bytes": 55059,
+          "sha256": "ff08151d54f98654d94a9ea9339685dde7edda9b3fd1071ada3ce999ba5e9356",
+          "note": "sensitive-field removal"
+        },
+        {
+          "url": "https://www.w3.org/TR/trace-context/",
+          "http_status": 200,
+          "bytes": 100612,
+          "sha256": "9e7228d2a91c5aa4bef6e7f610366a2000274ee51699053e10c8ac3f0b8965be",
+          "note": "traceparent definition; value is not stored"
+        }
+      ],
+      "integration_hook": "baggage_keys are hop and ref only. traceparent_present may be true. traceparent_stored is false. userId is forbidden."
+    },
+    {
+      "id": "A17",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "skills-lock.json version 2",
+      "claim": "https://skills.sh/ returns HTTP 308 to https://www.skills.sh/. The www HTML contains zero occurrences of skills-lock and computedHash. At vercel-labs/skills commit 71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862 the README specifies skills-lock.json version 2. computedHash is SHA-256 over files under .agents/skills/<name>, excluding metadata.json, .git, __pycache__, and __pypackages__, with CRLF normalized to LF, paths sorted by UTF-8 bytes, and each record fed as path, NUL, decimal length, NUL, content. Git entries record a commit. Frozen install fetches that commit. src/skill-lock.ts at that SHA returned HTTP 404. A global lock version 3 was not fetched. docs/agents.md at that commit says Cursor project skills live in .agents/skills/ and global skills live in ~/.cursor/skills/.",
+      "sources": [
+        {
+          "url": "https://skills.sh/",
+          "http_status": 308,
+          "bytes": 15,
+          "sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+          "note": "Location https://www.skills.sh/"
+        },
+        {
+          "url": "https://www.skills.sh/",
+          "http_status": 200,
+          "bytes": 914839,
+          "sha256": "e7a8c7ffab3a765bc162664e724adaa3cd4aed2014904d88c97aefb913827b5e",
+          "note": "zero skills-lock and computedHash occurrences"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vercel-labs/skills/71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862/README.md",
+          "http_status": 200,
+          "bytes": 8405,
+          "sha256": "a0239a7246a211c5890db227b5f1306a00fae07296c0682b8c091490c6e0d09b",
+          "note": "version 2 hash and frozen install"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vercel-labs/skills/71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862/docs/agents.md",
+          "http_status": 200,
+          "bytes": 9571,
+          "sha256": "4f8a95fe07798086fd387113aac167e357c000270f9c285e37545aa5c178484a",
+          "note": "Cursor install paths"
+        }
+      ],
+      "integration_hook": "node.kind skill_lock stores repo vercel-labs/skills, the pinned commit, and computedHash. Empty-folder hash is e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855."
+    },
+    {
+      "id": "A18",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "ClawHub lock path and pin behavior",
+      "claim": "The pinned clawhub docs/cli.md says install writes <workdir>/.clawhub/lock.json (legacy .clawdhub) and <skill>/.clawhub/origin.json, downloads a zip via /api/v1/download, and that update refuses a fingerprint mismatch unless --force. Pinned skills are never force-updated. update --all skips pinned slugs. uninstall deletes the lock entry and does not send uninstall telemetry. A GitHub code search for LockfileSchema returned HTTP 429. JSON field names of the lock file are not claimed.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openclaw/clawhub/eadedbffca484d2a9efba7753a2cb3d8c51d3a65/docs/cli.md",
+          "http_status": 200,
+          "bytes": 46004,
+          "sha256": "eab5e5c22575338808fb7d181f61f650d573a180ab8ad212317aa2f886bfa31d",
+          "note": "lock path and pin rules"
+        },
+        {
+          "url": "https://docs.openclaw.ai/clawhub/cli",
+          "http_status": 200,
+          "bytes": 440152,
+          "sha256": "81b40dcfd1aede7319fba86bbf7d089a03f7718066e354a9ae90bf2f5fdd9022",
+          "note": "HTML of the CLI doc"
+        },
+        {
+          "url": "https://docs.openclaw.ai/clawhub/skill-format",
+          "http_status": 200,
+          "bytes": 277802,
+          "sha256": "26eb186f89fd7ad6c75620aaa84a3f83f3315ffdece101bf41d6c92d026b31a7",
+          "note": "skill format page; lock JSON schema not extracted"
+        }
+      ],
+      "integration_hook": "Record the lock path and whether the skill is pinned. Do not invent installedAt, ownerHandle, sourceKind, or trustLabel."
+    },
+    {
+      "id": "A19",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "AGENTS.md and .cursor/rules",
+      "claim": "agents.md describes AGENTS.md as a markdown guidance file and states a 60k-project figure this run did not recount. The agentsmd README example is markdown sections, not a JSON schema. cursor.com/docs/rules and cursor.com/docs/context/rules return HTTP 308 to https://docs.grok.com/build/agents-window/rules. That page says project rules live in .cursor/rules as .mdc files and are version-controlled. Skills install paths and .cursor/rules are different directories.",
+      "sources": [
+        {
+          "url": "https://agents.md/",
+          "http_status": 200,
+          "bytes": 81690,
+          "sha256": "396050f5386c4a5d859399b2a29802ec2d7466baabf15891a8e361d5ac870f64",
+          "note": "marketing page; 60k is the page claim"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/README.md",
+          "http_status": 200,
+          "bytes": 2015,
+          "sha256": "60ec51c226560aaf2c49a0b8a2452c8cf24459c37a816764979dc917076c7afb",
+          "note": "markdown example"
+        },
+        {
+          "url": "https://cursor.com/docs/rules",
+          "http_status": 308,
+          "bytes": 15,
+          "sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+          "note": "Location https://docs.grok.com/build/agents-window/rules"
+        },
+        {
+          "url": "https://docs.grok.com/build/agents-window/rules",
+          "http_status": 200,
+          "bytes": 405425,
+          "sha256": "2e353c40b52e0d825410d202cda073fad8d273b536b7aad8b0622741a39de91e",
+          "note": "sentence: Project rules live in .cursor/rules as .mdc files and are version-controlled."
+        }
+      ],
+      "integration_hook": "Instructions in AGENTS.md or .cursor/rules may name a receipt URL. They are not a signature. The receipt is still the validation responseURI or the live index."
+    },
+    {
+      "id": "A20",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Git badge snapshot does not match the live index",
+      "claim": "The git badge at commit 1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a is a four-field shields object: schemaVersion 1, label agent conformance, message 50 pass, 95 warn, 109 fail, color red. The live index schema is neomorphic.lab.conformance-index.v1, artifact 2026-12-03-v4, generatedAt 2026-12-03T08:46:20Z, totals measured 386, pass 117, warn 112, fail 157, unmeasured 0. entries is a list and was not copied.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a/conformance-index/badges/index.json",
+          "http_status": 200,
+          "bytes": 118,
+          "sha256": "3b8c4799c5d5fa16f2df22c7e7a406fbcf6b8b2a4d1953bd61896bd05380647c",
+          "note": "static snapshot"
+        },
+        {
+          "url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
+          "http_status": 200,
+          "bytes": 28254,
+          "sha256": "427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297",
+          "note": "live JSON; entry URLs not copied"
+        }
+      ],
+      "integration_hook": "node.kind conformance_badge should point response_uri at the live index URL. Do not copy the git message string into a live verdict."
+    },
+    {
+      "id": "A21",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Nineteen repos have a 2026 commit and a raw LICENSE 200",
+      "claim": "Twenty-two GitHub repos were inspected with the API default-branch commit and a raw license-file GET that did not follow redirects. Nineteen have a commit date starting with 2026 and HTTP 200 on LICENSE or LICENSE.md. erc-8004/erc-8004-contracts and QuantuLabs/8004-atom have 2026 commits and LICENSE HTTP 404. visa/trusted-agent-protocol has LICENSE HTTP 200 and a 2025-10-28 commit. API SPDX NOASSERTION is not upgraded. The two MCP license files that start with a licensing-transition sentence share sha256 0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/ERCs/66b0eef7400a23f98a644a89de34e36c247e1a1c/LICENSE.md",
+          "http_status": 200,
+          "bytes": 7048,
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "note": "CC0-1.0, stars 780, commit 2026-12-04T10:50:12Z"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/a2aproject/A2A/33e0c1a62d5d660673b98b73e6ec81ddd73e287d/LICENSE",
+          "http_status": 200,
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "note": "Apache-2.0, stars 26821, commit 2026-12-04T06:48:10Z"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vercel-labs/skills/71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862/LICENSE",
+          "http_status": 200,
+          "bytes": 1069,
+          "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+          "note": "MIT, stars 42313, commit 2026-12-04T03:27:36Z"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/LICENSE",
+          "http_status": 200,
+          "bytes": 11324,
+          "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+          "note": "Apache-2.0, stars 6848, commit 2026-12-04T13:29:12Z; protocol README not fetched"
+        }
+      ],
+      "repos": [
+        {"repo": "ethereum/ERCs", "stars": 780, "commit": "66b0eef7400a23f98a644a89de34e36c247e1a1c", "commit_date": "2026-12-04T10:50:12Z", "api_spdx": "CC0-1.0", "license_http": 200, "license_bytes": 7048, "license_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"},
+        {"repo": "QuantuLabs/8004-solana", "stars": 13, "commit": "6b344c9c71871daa35f649a6260e180be33c6810", "commit_date": "2026-09-10T16:19:21Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1072, "license_sha256": "7e04695c76c8a10b9fc14cd16910cf90b6825236a0d85dc5a012803a656fce6a"},
+        {"repo": "modelcontextprotocol/modelcontextprotocol", "stars": 9838, "commit": "e1effa02221f6406a7ae04940df16801c9e16351", "commit_date": "2026-12-03T17:43:05Z", "api_spdx": "NOASSERTION", "license_http": 200, "license_bytes": 12227, "license_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"},
+        {"repo": "modelcontextprotocol/ext-server-card", "stars": 26, "commit": "28db12c9b4a379489d46e49bf1bd4a991f05c9b7", "commit_date": "2026-11-19T00:11:33Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11357, "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"},
+        {"repo": "a2aproject/A2A", "stars": 26821, "commit": "33e0c1a62d5d660673b98b73e6ec81ddd73e287d", "commit_date": "2026-12-04T06:48:10Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11358, "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"},
+        {"repo": "cloudflare/web-bot-auth", "stars": 194, "commit": "6762be269d528d9342c6bdd12667fe967c10f8ae", "commit_date": "2026-12-02T15:41:27Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11346, "license_sha256": "c442cd87211d2bab6c01bce90efc4e8509db3dc712eebf377e44e47f4e1ffded"},
+        {"repo": "open-telemetry/semantic-conventions", "stars": 702, "commit": "c5d086c70a51511cc290d562e1fb884a4cad9696", "commit_date": "2026-12-04T05:27:47Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11357, "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"},
+        {"repo": "open-telemetry/semantic-conventions-genai", "stars": 583, "commit": "8fbc6e78211c971c52dc14057eb195eeb33b24f1", "commit_date": "2026-12-04T04:40:52Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11357, "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"},
+        {"repo": "vercel-labs/skills", "stars": 42313, "commit": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862", "commit_date": "2026-12-04T03:27:36Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1069, "license_sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"},
+        {"repo": "openclaw/clawhub", "stars": 9573, "commit": "eadedbffca484d2a9efba7753a2cb3d8c51d3a65", "commit_date": "2026-12-04T02:31:20Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1074, "license_sha256": "14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe"},
+        {"repo": "x402-foundation/x402", "stars": 6848, "commit": "ab40a491a32de8378f86017e680190c52ebb6bfb", "commit_date": "2026-12-04T13:29:12Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11324, "license_sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"},
+        {"repo": "Mastercard/developers-agent-toolkit", "stars": 60, "commit": "2c6781ce476a222faf93862a735ced7777aa02ae", "commit_date": "2026-10-01T00:52:35Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1067, "license_sha256": "3cbce2f90e6111b033e07ccf5b34dbc58addd06e8a151526a509e6b98062f45b"},
+        {"repo": "modelcontextprotocol/python-sdk", "stars": 25055, "commit": "77001c96f9507be0f4d009b83210a384a5e08bda", "commit_date": "2026-11-05T10:45:39Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1071, "license_sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"},
+        {"repo": "open-telemetry/opentelemetry-specification", "stars": 4413, "commit": "4e6e200fe911984d81c8fa15b12b06a83d631e93", "commit_date": "2026-12-03T16:46:28Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11357, "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"},
+        {"repo": "agentsmd/agents.md", "stars": 25853, "commit": "d001185d792eb6402a58e4cbef1c228b309ec25d", "commit_date": "2026-09-10T18:46:16Z", "api_spdx": "MIT", "license_http": 200, "license_bytes": 1063, "license_sha256": "13df7812ca53ecaae1cb4a868844bb598373047ae1d580e4debfbef1dd5b6915"},
+        {"repo": "Agent-Card/ai-catalog", "stars": 253, "commit": "08692c41e6760d8e57279c98315079c6b4c369d6", "commit_date": "2026-11-26T19:47:52Z", "api_spdx": "NOASSERTION", "license_http": 200, "license_bytes": 1616, "license_sha256": "cf0a4c5523a74f989780b3ebb84372bc7d6343a9baef68175c3bca2bb1c5dc97"},
+        {"repo": "agntcy/oasf", "stars": 348, "commit": "5d51995762fcb56d14360e3ea80a06fbeb31869b", "commit_date": "2026-12-02T14:22:52Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 9801, "license_sha256": "94b4e826a54f5e12ac1b1df992642cdde5e2aac2027333588dec11ebcb367910"},
+        {"repo": "modelcontextprotocol/typescript-sdk", "stars": 13865, "commit": "5ee54ee30ddc00a914a3d981880f87fdce0e6246", "commit_date": "2026-11-18T17:31:43Z", "api_spdx": "NOASSERTION", "license_http": 200, "license_bytes": 12227, "license_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"},
+        {"repo": "open-telemetry/opentelemetry-js", "stars": 3550, "commit": "e560e902af83c2a240461818e241199546d14a6b", "commit_date": "2026-12-03T22:55:03Z", "api_spdx": "Apache-2.0", "license_http": 200, "license_bytes": 11357, "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"}
+      ],
+      "integration_hook": "Pin graph-signal skill_lock and verifier code to these commits. Do not treat NOASSERTION as Apache-2.0. Do not count the two LICENSE 404 repos or the 2025 Visa commit."
+    },
+    {
+      "id": "B3",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Two-hop referral with zero PII",
+      "claim": "A two-hop referral can be composed from tier 1 carriers without storing an IP or a wallet. Hop 0 mints hop_ref as a UUID. Each hop signs its own request. If both signatures are on one request, draft-01 section 5.2.2 lets the second signer cover the first. Across a process boundary, only baggage keys hop and ref move through MCP params._meta or A2A metadata. A resource_link uri may be the verifier https receipt. KYA tokens, creation_ip, source_ips, A2A credentials, Visa nonces, and traceparent values are not forwarded. This composition was not executed on a live agent chain.",
+      "sources": [
+        {
+          "url": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-01.txt",
+          "http_status": 200,
+          "bytes": 94987,
+          "sha256": "28d85996810063563cd3fd65611275b2b118d7dbc68d380bc51c24b180ba1193",
+          "note": "section 5.2.2 multi-signer, same request"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/seps/414-request-meta",
+          "http_status": 200,
+          "bytes": 207351,
+          "sha256": "e7fb7116a5b2c15e924ae28d1299fbef3f4935fcde4b1df6ca210988c84d5083",
+          "note": "baggage key is legal in _meta"
+        },
+        {
+          "url": "https://a2a-protocol.org/latest/specification/",
+          "http_status": 200,
+          "bytes": 625404,
+          "sha256": "8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267",
+          "note": "metadata map; do not forward credentials"
+        }
+      ],
+      "integration_hook": "propagation.hop is 0, 1, or 2. propagation.hop_ref is the UUID. propagation.traceparent_stored is false. A longer chain starts a new signal_id."
+    },
+    {
+      "id": "B4",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Seller pulls the verifier URL instead of copying a badge",
+      "claim": "A seller can reference the verifier https URL from an ERC-8004 registration service, agent-registration.json, an A2A card, an MCP server card, or a resource_link. The git badge is a stale snapshot relative to the live index fetched this run. This run did not find a per-host receipt URL that sellers already embed. The pull design is a proposal.",
+      "sources": [
+        {
+          "url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
+          "http_status": 200,
+          "bytes": 28254,
+          "sha256": "427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297",
+          "note": "live document a seller can link"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a/conformance-index/badges/index.json",
+          "http_status": 200,
+          "bytes": 118,
+          "sha256": "3b8c4799c5d5fa16f2df22c7e7a406fbcf6b8b2a4d1953bd61896bd05380647c",
+          "note": "snapshot with different totals"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+          "http_status": 200,
+          "bytes": 24470,
+          "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+          "note": "responseURI is the receipt pointer"
+        }
+      ],
+      "integration_hook": "Seller endpoint returns the URL. Buyer GET is a graph signal with direction graph_to_ledger and stage discovery."
+    },
+    {
+      "id": "B5",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "pilot.graph-signal.v1 closed join",
+      "claim": "pilot.graph-signal.v1 is a proposed zero-PII object. pii_profile is none. signal_id and hop_ref are collector UUIDs. direction is ledger_to_graph or graph_to_ledger. ledger.schema is agentic-traffic-attribution/1. requested_name pilot.attribution-event.v1 is recorded as absent. node.kind is one of erc8004_agent, a2a_card, mcp_server_card, validation_response, conformance_badge, signature_agent, skill_lock. addresses_stored is false. tx_stored defaults false. Forbidden keys include ip, email, phone, wallet, payer, payTo, fromAddress, toAddress, source_ips, creation_ip, user_agent, raw_query, kya_sub, kya_hid, traceparent, nonce, and userId. The join key is journey_id on the signal. A future ledger field graph_signal_id is proposed here and is not patched into the other research folder. No graph signal was observed on a wire this run. Paid is false and settlement receipts are 0.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/b61fd02b16cae9d9495b5d8b68a2f5ccf826e90c/research/agentic-traffic-attribution-20261204/REPORT.md",
+          "http_status": 200,
+          "bytes": 47684,
+          "sha256": "5daf46cebabda55c15385d05fc4b8dc65431a6c2e60426b91169c7f976fb3ba7",
+          "note": "ledger side of the join; schema id verified"
+        }
+      ],
+      "integration_hook": "Write one signal when a buyer reads responseURI or the live index before paying, and a second signal with direction ledger_to_graph if the same journey_id later reaches quote_402 or settlement. Do not store payer or payTo. Example UUIDs in REPORT.md section 7.4 are placeholders, not events.",
+      "schema_const": "pilot.graph-signal.v1"
+    }
+  ]
+}
