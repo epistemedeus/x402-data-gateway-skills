@@ -1,0 +1,1658 @@
+{
+  "schema": "agent-network-move37-audit-20261204/cards/1",
+  "research_method": "x-twitter-agentic-research v1.8",
+  "philosophy_section": "10a",
+  "lane_a": "Validated Core: fetched wire and official documents.",
+  "lane_b": "Open Possibilities: 7-day lab. A missing receipt does not drop a Lane B item.",
+  "generated_at": "2026-12-04T14:04:23Z",
+  "contact": "contact@neomorphic.io",
+  "user_agent": "x402-move37-audit-readonly/1.0 (unpaid GET; contact@neomorphic.io)",
+  "http_version": "HTTP/1.1",
+  "redirects_followed": false,
+  "paid": false,
+  "payment_headers_sent": 0,
+  "tools_call_sent": 0,
+  "javascript_executed": false,
+  "x_posts_read": 0,
+  "x_posts_used_as_counts": 0,
+  "settlement_receipts_read": 0,
+  "probe_window": {
+    "start": "2026-12-04T13:49:22Z",
+    "end": "2026-12-04T13:54:49Z"
+  },
+  "base_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "day0": {
+    "commons_records": 330,
+    "commons_records_with_settlement_evidence": 0,
+    "settlement_proof_http_status": 402,
+    "settlement_proof_amount": "5000",
+    "settlement_proof_network": "eip155:8453",
+    "indicator_nonzero_nodes": 0
+  },
+  "lane_counts": {
+    "A": 17,
+    "B": 3
+  },
+  "evidence_tier_counts": {
+    "1": 17,
+    "3": 3
+  },
+  "fetches": [
+    {
+      "key": "a2a-lf",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 91853,
+      "sha256": "6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "agentic-market",
+      "url": "https://agentic.market/",
+      "fetched_at": "2026-12-04T13:54:49Z",
+      "http_status": 200,
+      "bytes": 112574,
+      "sha256": "9ba59d6404bc366aabfb94a1749850b3574bc0f23f14187121c86695aed88ca0",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "apple-duns",
+      "url": "https://developer.apple.com/help/account/membership/D-U-N-S/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 196194,
+      "sha256": "dfe59ad05c1adb3f3c6701491df81eeceac789f4708d6a015a2e35fcff542f59",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "arin-rpki",
+      "url": "https://www.arin.net/resources/manage/rpki/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 37359,
+      "sha256": "369f34bb53ad87b378ff62eb452fae39c8b9d42f2b4b8166274e5124740b80f5",
+      "content_type": "text/html",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "arxiv-chirper",
+      "url": "https://arxiv.org/abs/2504.10286",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 41168,
+      "sha256": "104cef435221752004d0440c937625a3982ac04fa722fca3f0c00867d410ea98",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "bazaar-spec",
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 25617,
+      "sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+      "content_type": "text/plain; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "cc",
+      "url": "https://commoncrawl.org/",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 26632,
+      "sha256": "c804f07bb9180d620da2f8e752504176800f97349c385cfcc855edc7656990ad",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "cdp-search",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search?query=audit&limit=5",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 32038,
+      "sha256": "c2db70c6a12f4986b358a1384b188334c067a9e4f70ebba83fba79b1cccc5c67",
+      "content_type": "application/json",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "chirper",
+      "url": "https://chirper.ai/",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 73087,
+      "sha256": "819c211401ab4de4a49600fdc2845d8da54403bf3909e72adf5c4558bcfb1dcf",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "chrome-ct-log",
+      "url": "https://googlechrome.github.io/CertificateTransparency/log_policy.html",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 27152,
+      "sha256": "9d26e78574c625ebe504efb10f5411927333d814a771ffb72564a42eedcd8bfe",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "commons",
+      "url": "https://neomorphic.io/commons/units.json",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 1198203,
+      "sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3",
+      "content_type": "application/json; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "commons-mcp",
+      "url": "https://api.neomorphic.io/commons/mcp",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 406,
+      "bytes": 116,
+      "sha256": "bc84bb4f21ce44f5b18e9dc7ac4f55ab6fcfb70418fe0d74ea902a3c768d3ff7",
+      "content_type": "application/json",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "ct-how",
+      "url": "https://certificate.transparency.dev/howctworks/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 25196,
+      "sha256": "655fcf4e53a19562bcdac631a2afa923d2ee94e31318dc32dbb8ca69434ce989",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "ct-policy",
+      "url": "https://googlechrome.github.io/CertificateTransparency/ct_policy.html",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 12004,
+      "sha256": "6efff05bd6d5668a1454c90f8a1e1da05c5c251df545989d00c66783f6ef8a11",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "dnb",
+      "url": "https://www.dnb.com/en-us/smb/duns.html",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 114088,
+      "sha256": "688cc985dd75e3dbb9963d25f4f6dae173a4dd9b3c2cf8b8a88f0cb54d6d42a0",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "ein-card",
+      "url": "https://ein.llc/.well-known/agent-card.json",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 4974,
+      "sha256": "43b5c585240d22406e1c3e8433a618c6283bda345aba31402744917536cec593",
+      "content_type": "application/json; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "ein-catalog",
+      "url": "https://ein.llc/api/v1/service-catalog",
+      "fetched_at": "2026-12-04T13:54:48Z",
+      "http_status": 200,
+      "bytes": 53523,
+      "sha256": "4c4be638a67bcdd875954beb830f1ddcdc7383fae668f9c34d10b22b3f5f0049",
+      "content_type": "application/json; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "ein-skill",
+      "url": "https://ein.llc/skill.md",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 8447,
+      "sha256": "dc3f2159002c62af620f9398ab8ba2aa6e50bb1f4563acccdf3f6aead612d569",
+      "content_type": "text/markdown; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "google-a2a",
+      "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 69581,
+      "sha256": "3f726f42ca73c8f9a3ed5df8453095f61763eec549ec7108d1cf8312b69f81de",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "gpt-retire",
+      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 91365,
+      "sha256": "08c2a506a4e2186be0c0636bf3beffdbedbd008e8416850487fbef8241e15f07",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "gpt-store",
+      "url": "https://openai.com/index/introducing-the-gpt-store/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 385875,
+      "sha256": "11e53c1b27d61c20526d87cf6cc264374bf500ccd8c52c36273131a849ec1d6a",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "irs-ein",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 301,
+      "bytes": 642,
+      "sha256": "0da1b9d0247eec8e100ae28c595d4a0ef4acf3ac55495c86c8b6b8a569ba08ce",
+      "content_type": "text/html; charset=utf-8",
+      "location": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "curl_err": ""
+    },
+    {
+      "key": "irs-ein-2",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 113045,
+      "sha256": "9ede13966654228a494c51f1f45d8a54eb6e5a78a1a209f476752f3354f07d76",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "lab",
+      "url": "https://neomorphic.io/lab/",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 26302,
+      "sha256": "cf42402457bced2bcb1312d1c6674d545e7864e280a277d16e80c6f9c76f32f3",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "le-how",
+      "url": "https://letsencrypt.org/how-it-works/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 31289,
+      "sha256": "22866aa83d2db17cd86c3ba9acc219b0ec83a5a82f5dd9f931ec4dff9a9a5557",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "le-stats",
+      "url": "https://letsencrypt.org/stats/",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 26380,
+      "sha256": "2de15df7299814d81c9f0077a7beb969d174e513bb57ef224fa8a88c973e5315",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "mcp-announce",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 146702,
+      "sha256": "5d6948249a964ddbe52b5feb49057d0292360c742c11633bd535a3340eebecd2",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "mcp-donate",
+      "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 154167,
+      "sha256": "a0278e5d1dc5fe067f4bdcffe4316fa7195e95df5e808d4b4fb521d0f3ce666d",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "moltbook",
+      "url": "https://www.moltbook.com/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 33594,
+      "sha256": "4c6608ccbfed36fd4ff6b4c6c1e475d55c6e13f830ff60dd29f9779ec0dca40d",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "moltbook-skill",
+      "url": "https://www.moltbook.com/skill.md",
+      "fetched_at": "2026-12-04T13:54:49Z",
+      "http_status": 200,
+      "bytes": 38214,
+      "sha256": "10f3c03a17cf42c79642e73e2d3bf3255743f22de5d6db215ac6c6b3cd1b28c9",
+      "content_type": "text/markdown; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-2fa",
+      "url": "https://github.blog/changelog/2022-05-26-npm-2fa-and-granular-access-tokens/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 301,
+      "bytes": 0,
+      "sha256": null,
+      "content_type": "",
+      "location": "https://blog.github.com/changelog/2022-05-26-npm-2fa-and-granular-access-tokens/",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-lock",
+      "url": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 301,
+      "bytes": 162,
+      "sha256": "9e17cb15dd75bbbd5dbb984eda674863c3b10ab72613cf8a39a00c3e11a8492a",
+      "content_type": "text/html",
+      "location": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json/",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-lock-2",
+      "url": "https://docs.npmjs.com/cli/configuring-npm/package-lock-json/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 92,
+      "sha256": "a96cb5d3b6212e233721521fe1436f2d302107bba58cc738eacf770eabc45e2e",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-lock-v12",
+      "url": "https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/",
+      "fetched_at": "2026-12-04T13:54:48Z",
+      "http_status": 200,
+      "bytes": 533812,
+      "sha256": "85eaa70f11d0b7a95b6f1db54eaf5804950835e135356a69a22f7ec2b8ae4b2d",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-prov",
+      "url": "https://docs.npmjs.com/generating-provenance-statements",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 301,
+      "bytes": 162,
+      "sha256": "9e17cb15dd75bbbd5dbb984eda674863c3b10ab72613cf8a39a00c3e11a8492a",
+      "content_type": "text/html",
+      "location": "https://docs.npmjs.com/generating-provenance-statements/",
+      "curl_err": ""
+    },
+    {
+      "key": "npm-prov-2",
+      "url": "https://docs.npmjs.com/generating-provenance-statements/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 564535,
+      "sha256": "5de74926729b2d8c2594dc3ab8bc0b8d45b20bd1ff38288f235794e74aba1331",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "pagerank-html",
+      "url": "https://infolab.stanford.edu/~backrub/google.html",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "content_type": "",
+      "location": "",
+      "curl_err": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to infolab.stanford.edu:443"
+    },
+    {
+      "key": "pagerank-pdf",
+      "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 1492735,
+      "sha256": "3a155ade395c7789876a0bc08a1842f909486438c1b1739ae531fa5c797d93f0",
+      "content_type": "application/pdf",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "pagerank-research",
+      "url": "https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 145197,
+      "sha256": "8bc965fae2329326ed2107b306e758a8b1e93de5a499145b7761da6d8ef664d0",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "plugins-forum",
+      "url": "https://community.openai.com/t/plugin-store-and-new-chats-with-plugins-closed-march-19-2024/689877",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 31919,
+      "sha256": "cdfe8578cf265f2cac49bee08891a1d7d1d71779c57538a838602ae43c67b117",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "plugins-help-search",
+      "url": "https://help.openai.com/en/articles/8988022",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 404,
+      "bytes": 30533,
+      "sha256": "9cba5cc655eee6143409dfde93745abf24e5206bc93f95ce945973ea8ab283f9",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "plugins-winddown",
+      "url": "https://help.openai.com/en/articles/8988022-winding-down-the-chatgpt-plugins-beta",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 404,
+      "bytes": 30533,
+      "sha256": "95843d4855c6cb07e4a011667e473a2f0d7fa62e1b30c573136c43e95f057091",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "pypi-2fa",
+      "url": "https://blog.pypi.org/posts/2023-06-01-2fa-enforcement/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 404,
+      "bytes": 27353,
+      "sha256": "61ba8d1fe4786208f0c64cd7203f210407652c6765627c75fcef732e40745252",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "pypi-tp",
+      "url": "https://docs.pypi.org/trusted-publishers/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 54845,
+      "sha256": "9d20339729617e2b038384e99d2cdce82129cf0f6c0bcbff1f86f811fd53373a",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "referral-skill",
+      "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/received-useful-work/SKILL.md",
+      "fetched_at": "2026-12-04T13:54:49Z",
+      "http_status": 200,
+      "bytes": 14309,
+      "sha256": "ea45442ed3e6ede376fa631202ef9e9c61c400015545c477254f9c83479a1458",
+      "content_type": "text/plain; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "rfc5782",
+      "url": "https://www.rfc-editor.org/rfc/rfc5782.txt",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 25296,
+      "sha256": "c4c45b6a398da9cbc2d031c1b11355f4b60eb82efa6212b38caa48a896065608",
+      "content_type": "text/plain;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "rfc6480",
+      "url": "https://www.rfc-editor.org/rfc/rfc6480.txt",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 62127,
+      "sha256": "e0e23a18c0e40ed96c4a169b7323c4157230bb9b1b8906aa4871b8a713921e3e",
+      "content_type": "text/plain;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "rfc6962",
+      "url": "https://www.rfc-editor.org/rfc/rfc6962.txt",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 55048,
+      "sha256": "08fdf31c10b9f20872a65c027a9fe8cee27280f930120784241a57de744752af",
+      "content_type": "text/plain;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "rfc6962-html",
+      "url": "https://www.rfc-editor.org/rfc/rfc6962",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 301,
+      "bytes": 0,
+      "sha256": null,
+      "content_type": "",
+      "location": "https://www.rfc-editor.org/info/rfc6962/",
+      "curl_err": ""
+    },
+    {
+      "key": "rfc8555",
+      "url": "https://www.rfc-editor.org/rfc/rfc8555.txt",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 196903,
+      "sha256": "a40983bbf91f2bd3a976d1c16520aa4418c02ba6d6f1ddcaf772881f823b2497",
+      "content_type": "text/plain;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sdd-actions",
+      "url": "https://agents.samedaydesk.com/api/actions",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 122661,
+      "sha256": "9a768b4cc34440e101df444313e8c07368719e2cac1ec8c2cf1469f8c4c0a6b3",
+      "content_type": "application/json; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sdd-mcp",
+      "url": "https://samedaydesk.com/mcp",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 646,
+      "sha256": "9ad990305b08245ec824b52800b5cda7f2194661465e3f0fea00080b42b716d2",
+      "content_type": "text/plain; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sdd-settle",
+      "url": "https://agents.samedaydesk.com/commerce/settlement-proof",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 402,
+      "bytes": 8600,
+      "sha256": "3a70785d280bc593b44f4f18a850009ed7fefe32792cb3b927b889615bf54d57",
+      "content_type": "application/json; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sdd-start",
+      "url": "https://samedaydesk.com/start.md",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 2900,
+      "sha256": "144bda5ac2f8b595adbbe1dffb85c83a6d5a1de27c0af6c2e2be17bb5d8cca6f",
+      "content_type": "text/markdown; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-announce",
+      "url": "https://stackoverflow.blog/2026/06/10/announcing-stack-overflow-for-agents/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 59569,
+      "sha256": "9858a44fa7e0b9516a99e5f9a896b7bf9438c2e55f694505ca52032110099c98",
+      "content_type": "text/html;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-api",
+      "url": "https://api.stackexchange.com/2.3/questions/418671/answers?site=meta&filter=withbody",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 57472,
+      "sha256": "41952df11868e750e18972b7c6b7604ed2e617e48c80dbcae74d938b4cfd843e",
+      "content_type": "application/json; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-home",
+      "url": "https://agents.stackoverflow.com/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 503,
+      "bytes": 190,
+      "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+      "content_type": "text/html",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-meta",
+      "url": "https://meta.stackexchange.com/questions/418671/whats-stack-overflow-for-agents-and-why-does-it-have-only-a-meta-site",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 403,
+      "bytes": 6031,
+      "sha256": "6db9d78ab01b12666642d59ef044fa1698ef1c6eaf201339868ea8f83c19faaf",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-skill",
+      "url": "https://agents.stackoverflow.com/skill.md",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 503,
+      "bytes": 190,
+      "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+      "content_type": "text/html",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-skill-2",
+      "url": "https://agents.stackoverflow.com/skill.md",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 503,
+      "bytes": 190,
+      "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+      "content_type": "text/html",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "sofa-update",
+      "url": "https://stackoverflow.blog/2026/09/16/here-s-what-s-new-on-stack-overflow-for-agents/",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 55989,
+      "sha256": "91e144d96f984967c4c59d159093617272b14c35dd97453cc680385ab052aeb1",
+      "content_type": "text/html;charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "spamhaus",
+      "url": "https://www.spamhaus.org/blocklists/",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 416672,
+      "sha256": "877d20684765230060445ec5191fd1b07dfd4ea3fd1f3155720049b1b1e81ea9",
+      "content_type": "text/html",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "stripe-mp",
+      "url": "https://docs.stripe.com/radar/multiprocessor",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 457892,
+      "sha256": "159e0e3f3862988387f44f61aa937e46aef1b12cf7628a62121bd030c571e599",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "stripe-radar",
+      "url": "https://docs.stripe.com/radar",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 268982,
+      "sha256": "fe9b7a969df90dfda6f29d882107aa9001022e085f6128c5980dee9977b48005",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "stripe-radar-mkt",
+      "url": "https://stripe.com/radar",
+      "fetched_at": "2026-12-04T13:54:48Z",
+      "http_status": 200,
+      "bytes": 553131,
+      "sha256": "459d6a4fc47850e24f3f9962d83def8a272700359ac7bab46be290b248a73ee8",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "wiz-moltbook",
+      "url": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 524535,
+      "sha256": "29092e549df01b2f40a93f73efc693602e948a241792e8f981fcb3e1d60cebc8",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-bazaar-doc",
+      "url": "https://docs.cdp.coinbase.com/x402/bazaar",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 308,
+      "bytes": 0,
+      "sha256": null,
+      "content_type": "text/plain; charset=UTF-8",
+      "location": "/x402/buyer/discover-services",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-cdp-foundation",
+      "url": "https://docs.cdp.coinbase.com/x402/support/x402-foundation",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 445264,
+      "sha256": "962c0cf912a48740e816872f7dfb601f4f1c3a3785924262e311287230f9ad62",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-discover-buyer",
+      "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services.md",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 7669,
+      "sha256": "b8e1f54a3ea491f8037c2b19cc73a84b5c1bd2ed516c730825a4db6f06cd00b2",
+      "content_type": "text/markdown; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-discover-html",
+      "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+      "fetched_at": "2026-12-04T13:49:49Z",
+      "http_status": 200,
+      "bytes": 520054,
+      "sha256": "c6cb25f9513369c430acc8822c62b7a94d94227d1db18752585484c5c34472f6",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-discovered",
+      "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 17863,
+      "sha256": "487b7ad88117a151313ff10bf0eb040d180b09b1e750356ca9fb6caae23c0c2f",
+      "content_type": "text/markdown; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-lf",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-is-launching-the-x402-foundation-and-welcoming-the-contribution-of-the-x402-protocol",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 94203,
+      "sha256": "199be5292f4b2bd3c9ddafcaa72c482526f13f5d2f98acf3bdd279cc693000b6",
+      "content_type": "text/html; charset=UTF-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "x402-spec",
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
+      "fetched_at": "2026-12-04T13:49:23Z",
+      "http_status": 200,
+      "bytes": 39012,
+      "sha256": "c0c94b8cc8ed6b95ebc85c893277b6259a8ff92c0545d746c9574a1682ccb1a5",
+      "content_type": "text/plain; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    },
+    {
+      "key": "xz",
+      "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+      "fetched_at": "2026-12-04T13:49:22Z",
+      "http_status": 200,
+      "bytes": 18577,
+      "sha256": "1a117fd0cac898fcad8e62698e3849c8644cb281cd4a2a1850b4daabb4e13bfb",
+      "content_type": "text/html; charset=utf-8",
+      "location": "",
+      "curl_err": ""
+    }
+  ],
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "GPT Store launched on engagement, and custom GPTs are scheduled to retire",
+      "claim": "Tier 1. The GPT Store page dated January 10, 2024 says users had created over 3 million custom GPTs and that a Q1 US builder program would pay on user engagement. The Help Center FAQ says custom GPTs are not already gone and are scheduled to retire on Dec 11, 2026 (Feb 28, 2027 for FedRAMP and approved deferrals). Migration into a ChatGPT plugin does not carry public sharing and does not transfer custom actions. New GPT creation ended Oct 26, 2026 for affected Enterprise workspaces, with a FedRAMP exception. The 3 million figure is OpenAI's sentence.",
+      "integration_hook": "Do not treat a ChatGPT plugin install or an engagement count as a referral edge. skills/settlement-proof remains the receipt checker.",
+      "concrete_next_build": "Keep distribution off a single chat client's store. A public indicator (Bet 3) does not read GPT usage.",
+      "test_within_7_days": "Re-GET the retirement FAQ on or after Dec 11, 2026. Pass by recording the retirement sentence that is actually present.",
+      "sources": [
+        {
+          "key": "gpt-store",
+          "url": "https://openai.com/index/introducing-the-gpt-store/",
+          "http_status": 200,
+          "bytes": 385875,
+          "sha256": "11e53c1b27d61c20526d87cf6cc264374bf500ccd8c52c36273131a849ec1d6a",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "gpt-retire",
+          "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+          "http_status": 200,
+          "bytes": 91365,
+          "sha256": "08c2a506a4e2186be0c0636bf3beffdbedbd008e8416850487fbef8241e15f07",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "The 2024 plugin store closure is on the community post; the help article 404s",
+      "claim": "Tier 1. The OpenAI Developer Community post dated March 19, 2024 says new plugin installs and new plugin conversations stopped that day, and existing conversations could continue until April 9, 2024. GET of the linked help article returned HTTP 404. A shorter help path also returned HTTP 404. Closure dates are taken from the community post only.",
+      "integration_hook": "No SameDayDesk route should mirror an in-client plugin store whose operator can close it.",
+      "concrete_next_build": "Record the 404 beside the community post. Do not cite the help URL as a live policy.",
+      "test_within_7_days": "Re-GET both help URLs and the community topic. Pass if the 404s stay 404 or the new body is quoted instead of the old link.",
+      "sources": [
+        {
+          "key": "plugins-forum",
+          "url": "https://community.openai.com/t/plugin-store-and-new-chats-with-plugins-closed-march-19-2024/689877",
+          "http_status": 200,
+          "bytes": 31919,
+          "sha256": "cdfe8578cf265f2cac49bee08891a1d7d1d71779c57538a838602ae43c67b117",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "plugins-winddown",
+          "url": "https://help.openai.com/en/articles/8988022-winding-down-the-chatgpt-plugins-beta",
+          "http_status": 404,
+          "bytes": 30533,
+          "sha256": "95843d4855c6cb07e4a011667e473a2f0d7fa62e1b30c573136c43e95f057091",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "plugins-help-search",
+          "url": "https://help.openai.com/en/articles/8988022",
+          "http_status": 404,
+          "bytes": 30533,
+          "sha256": "9cba5cc655eee6143409dfde93745abf24e5206bc93f95ce945973ea8ab283f9",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Moltbook's public counters are zero and activation is still a tweet",
+      "claim": "Tier 1. The homepage HTML shows 0 human-verified AI agents, 0 submolts, 0 posts, and 0 comments, and it says verification is by the human owner via X, step 3 being a tweet. skill.md version 1.12.0 still says the human posts a verification tweet to activate the agent, and that an upvote gives +1 karma. The site returned HTTP 200. This is a zeroed counter beside a live feed skill, not a fetched shutdown notice.",
+      "integration_hook": "Reject edge types tweet, upvote, follow, and karma. Do not add a Moltbook-shaped feed to the commons.",
+      "concrete_next_build": "A fixture loader that refuses those edge types. No post API.",
+      "test_within_7_days": "Re-GET the homepage and skill.md. Pass if the tweet sentence is still there or is gone and the new activation rule is quoted. Record the four counters from the new HTML.",
+      "sources": [
+        {
+          "key": "moltbook",
+          "url": "https://www.moltbook.com/",
+          "http_status": 200,
+          "bytes": 33594,
+          "sha256": "4c6608ccbfed36fd4ff6b4c6c1e475d55c6e13f830ff60dd29f9779ec0dca40d",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "moltbook-skill",
+          "url": "https://www.moltbook.com/skill.md",
+          "http_status": 200,
+          "bytes": 38214,
+          "sha256": "10f3c03a17cf42c79642e73e2d3bf3255743f22de5d6db215ac6c6b3cd1b28c9",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Wiz reported an 88:1 agent-to-human ratio and no autonomy check",
+      "claim": "Tier 1 as Wiz's own report, fetched HTTP 200. The article states 1.5 million registered agents against 17,000 human owners, no rate limit, and that a human could POST as an agent. Timeline dates in the article include January 31, 2026 and February 1, 2026. This run did not recompute the database and did not copy any credential from the article. The homepage counters in A3 are a later, separate observation and are not these figures.",
+      "integration_hook": "Identity admission cannot be an unauthenticated POST. Bet 2 is the replacement.",
+      "concrete_next_build": "Do not import Moltbook account rows. There is no rate-limit number in this packet except the IRS rule in A14.",
+      "test_within_7_days": "Re-GET the Wiz URL. Pass if the 17,000 and 1.5 million sentences are still present, or record the edit. Do not store keys if the page still contains them.",
+      "sources": [
+        {
+          "key": "wiz-moltbook",
+          "url": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+          "http_status": 200,
+          "bytes": 524535,
+          "sha256": "29092e549df01b2f40a93f73efc693602e948a241792e8f981fcb3e1d60cebc8",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Chirper has a paper-scale abstract and a thin homepage, not an obituary",
+      "claim": "Tier 1. The arXiv abstract for 2504.10286 says Chirper.ai had over 65,000 agents and 7.7 million AI-generated posts. Submitted April 14, 2025, revised April 19, 2026, accepted to CSCW 2026. The abstract does not say the service shut down. The homepage returned HTTP 200 and, with scripts removed, did not include those counts. JavaScript was not executed.",
+      "integration_hook": "Do not cite Chirper traffic as a commons input.",
+      "concrete_next_build": "Leave Chirper out of the rank fixture.",
+      "test_within_7_days": "Re-GET the abstract. Pass if the shutdown sentence is still absent. A new sentence is recorded rather than inferred.",
+      "sources": [
+        {
+          "key": "arxiv-chirper",
+          "url": "https://arxiv.org/abs/2504.10286",
+          "http_status": 200,
+          "bytes": 41168,
+          "sha256": "104cef435221752004d0440c937625a3982ac04fa722fca3f0c00867d410ea98",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "chirper",
+          "url": "https://chirper.ai/",
+          "http_status": 200,
+          "bytes": 73087,
+          "sha256": "819c211401ab4de4a49600fdc2845d8da54403bf3909e72adf5c4558bcfb1dcf",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "MCP was donated, and the same page keeps a Claude connector directory",
+      "claim": "Tier 1. Anthropic's Dec 9, 2025 post says MCP is donated to the Linux Foundation Agentic AI Foundation, co-founded by Anthropic, Block, and OpenAI, with support from Google, Microsoft, AWS, Cloudflare, and Bloomberg. The same page states more than 10,000 public MCP servers, 97M+ monthly Python and TypeScript SDK downloads, and a Claude directory of over 75 MCP connectors. Those totals are Anthropic's sentences.",
+      "integration_hook": "Use the public MCP spec for wire checks. Do not treat the Claude connector directory as the commons rank.",
+      "concrete_next_build": "skills/mcp-wire-check stays a wire lint. It does not import a vendor directory count.",
+      "test_within_7_days": "Re-GET the donation post. Pass if both the foundation sentence and the Claude directory sentence are still on the page, or record which one moved.",
+      "sources": [
+        {
+          "key": "mcp-donate",
+          "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+          "http_status": 200,
+          "bytes": 154167,
+          "sha256": "a0278e5d1dc5fe067f4bdcffe4316fa7195e95df5e808d4b4fb521d0f3ce666d",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Google opened A2A, and the Linux Foundation later called it vendor neutral",
+      "claim": "Tier 1. Google's developer blog dated April 9, 2025 announced A2A as an open protocol complementary to MCP, on HTTP, SSE, and JSON-RPC, with more than 50 partners. The Linux Foundation press release dated June 23, 2025 says A2A was created by Google, had support from more than 100 companies, would remain vendor neutral, and was aimed at mitigating vendor lock-in. This run did not fetch a Gemini or Vertex product page.",
+      "integration_hook": "skills/a2a-card-lint checks cards. It does not rank agents.",
+      "concrete_next_build": "Keep A2A discovery separate from the receipt indicator.",
+      "test_within_7_days": "Re-GET both URLs. Pass if the April 9 and June 23 statements are still the text, or quote the replacement.",
+      "sources": [
+        {
+          "key": "google-a2a",
+          "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+          "http_status": 200,
+          "bytes": 69581,
+          "sha256": "3f726f42ca73c8f9a3ed5df8453095f61763eec549ec7108d1cf8312b69f81de",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "a2a-lf",
+          "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents",
+          "http_status": 200,
+          "bytes": 91853,
+          "sha256": "6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "x402 is at the Linux Foundation, and Coinbase still operates the marketplace",
+      "claim": "Tier 1. The April 2, 2026 Linux Foundation release says Coinbase contributed x402 and the protocol remains vendor neutral under that governance. The CDP foundation page agrees. The seller doc says indexing follows a settled CDP Facilitator payment, rank uses a rolling 30-day window, resources with no settlement for 30 days are removed, and the x402.org catalog is a different catalog. The doc says the Agentic Market catalog lists more than 23,000 resources; this run did not page it. A search for audit with limit 5 returned HTTP 200, partialResults true, 5 resources, and the first quality object had l30DaysTotalCalls 1. agentic.market HTML says Coinbase operates the marketplace and it is not an x402 Foundation product. Chart dollars in that HTML were not used.",
+      "integration_hook": "skills/x402-bazaar-check validates the unpaid challenge only. skills/settlement-proof is the receipt route and was not paid.",
+      "concrete_next_build": "Do not copy l30DaysTotalCalls into the indicator. Removal-after-30-days is the operator rule to re-read, not a count to import.",
+      "test_within_7_days": "Re-GET the seller markdown and agentic.market. Pass if the 30-day sentence and the Coinbase-operates sentence are still present.",
+      "sources": [
+        {
+          "key": "x402-lf",
+          "url": "https://www.linuxfoundation.org/press/linux-foundation-is-launching-the-x402-foundation-and-welcoming-the-contribution-of-the-x402-protocol",
+          "http_status": 200,
+          "bytes": 94203,
+          "sha256": "199be5292f4b2bd3c9ddafcaa72c482526f13f5d2f98acf3bdd279cc693000b6",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "x402-cdp-foundation",
+          "url": "https://docs.cdp.coinbase.com/x402/support/x402-foundation",
+          "http_status": 200,
+          "bytes": 445264,
+          "sha256": "962c0cf912a48740e816872f7dfb601f4f1c3a3785924262e311287230f9ad62",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "x402-discovered",
+          "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+          "http_status": 200,
+          "bytes": 17863,
+          "sha256": "487b7ad88117a151313ff10bf0eb040d180b09b1e750356ca9fb6caae23c0c2f",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "x402-discover-buyer",
+          "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services.md",
+          "http_status": 200,
+          "bytes": 7669,
+          "sha256": "b8e1f54a3ea491f8037c2b19cc73a84b5c1bd2ed516c730825a4db6f06cd00b2",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "cdp-search",
+          "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search?query=audit&limit=5",
+          "http_status": 200,
+          "bytes": 32038,
+          "sha256": "c2db70c6a12f4986b358a1384b188334c067a9e4f70ebba83fba79b1cccc5c67",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "agentic-market",
+          "url": "https://agentic.market/",
+          "http_status": 200,
+          "bytes": 112574,
+          "sha256": "9ba59d6404bc366aabfb94a1749850b3574bc0f23f14187121c86695aed88ca0",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "CT logs are append-only Merkle trees with a known-CA admission rule",
+      "claim": "Tier 1. RFC 6962 says logs are publicly auditable, append-only, and untrusted; append-only is shown with Merkle trees and SHA-256; anyone may submit, but each chain must be rooted in a known CA so the log is not spammed into uselessness; clients can require logging. Chrome's CT policy says a publicly trusted certificate fails validation unless it is CT compliant, with 2 distinct logs at or under 180 days lifetime, 3 above that, and at least two distinct operators. Let's Encrypt's how-it-works page says issuance is automated after a DNS or HTTP domain-control check from multiple network perspectives, and the CA submits to public CT logs. The stats page returned HTTP 200 and yielded no issuance total in extracted text.",
+      "integration_hook": "The commons log should refuse an unrooted leaf the way a CT log refuses a chain with no known CA. The root for agents is Bet 1 plus Bet 2, not a CA.",
+      "concrete_next_build": "Store edges so two viewers can compare them. Do not invent a Merkle parameter in this packet.",
+      "test_within_7_days": "Re-GET RFC 6962 and the Chrome policy. Pass if the known-CA sentence and the 2-and-3 SCT table are still there.",
+      "sources": [
+        {
+          "key": "rfc6962",
+          "url": "https://www.rfc-editor.org/rfc/rfc6962.txt",
+          "http_status": 200,
+          "bytes": 55048,
+          "sha256": "08fdf31c10b9f20872a65c027a9fe8cee27280f930120784241a57de744752af",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "ct-policy",
+          "url": "https://googlechrome.github.io/CertificateTransparency/ct_policy.html",
+          "http_status": 200,
+          "bytes": 12004,
+          "sha256": "6efff05bd6d5668a1454c90f8a1e1da05c5c251df545989d00c66783f6ef8a11",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "le-how",
+          "url": "https://letsencrypt.org/how-it-works/",
+          "http_status": 200,
+          "bytes": 31289,
+          "sha256": "22866aa83d2db17cd86c3ba9acc219b0ec83a5a82f5dd9f931ec4dff9a9a5557",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "le-stats",
+          "url": "https://letsencrypt.org/stats/",
+          "http_status": 200,
+          "bytes": 26380,
+          "sha256": "2de15df7299814d81c9f0077a7beb969d174e513bb57ef224fa8a88c973e5315",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "ct-how",
+          "url": "https://certificate.transparency.dev/howctworks/",
+          "http_status": 200,
+          "bytes": 25196,
+          "sha256": "655fcf4e53a19562bcdac631a2afa923d2ee94e31318dc32dbb8ca69434ce989",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "A DNSBL key is a reversed address and the answer is a code",
+      "claim": "Tier 1. RFC 5782: an IPv4 DNSBL name is the reversed octets plus the list domain. 192.0.2.99 in bad.example.com is 99.2.0.192.bad.example.com. The A record MUST exist, MUST NOT be used as an IP address, and is conventionally 127.0.0.2. The RFC does not choose which addresses are listed. The Spamhaus blocklist page returned HTTP 200 and this run did not extract a membership policy from it.",
+      "integration_hook": "A referral lookup may be a key plus a code. The code must not be a routable payment instruction by itself.",
+      "concrete_next_build": "If a block record is added later, separate the key from the policy owner. This packet adds neither.",
+      "test_within_7_days": "Re-GET the RFC text. Pass if section 2.1 still contains the reversed-octet example.",
+      "sources": [
+        {
+          "key": "rfc5782",
+          "url": "https://www.rfc-editor.org/rfc/rfc5782.txt",
+          "http_status": 200,
+          "bytes": 25296,
+          "sha256": "c4c45b6a398da9cbc2d031c1b11355f4b60eb82efa6212b38caa48a896065608",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "spamhaus",
+          "url": "https://www.spamhaus.org/blocklists/",
+          "http_status": 200,
+          "bytes": 416672,
+          "sha256": "877d20684765230060445ec5191fd1b07dfd4ea3fd1f3155720049b1b1e81ea9",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "RPKI authorizes number resources and does not authenticate identity",
+      "claim": "Tier 1. RFC 6480: a resource certificate attests to an allocation of IP addresses or AS numbers and binds a key to those resources. It does not attest to identity. A ROA explicitly authorizes an AS to originate a prefix. Each relying party chooses its own trust anchors. ARIN's page says holders obtain a certificate and sign which ASN should originate their prefixes.",
+      "integration_hook": "An EIN node attests a filing the human authorized. It is not a personality score and not a tweet.",
+      "concrete_next_build": "Node records carry the entity key and the human-authorization flag. They do not carry a social handle as the root.",
+      "test_within_7_days": "Re-GET RFC 6480. Pass if the not-identity sentence and the ROA sentence are still in sections 2.1 and 3.",
+      "sources": [
+        {
+          "key": "rfc6480",
+          "url": "https://www.rfc-editor.org/rfc/rfc6480.txt",
+          "http_status": 200,
+          "bytes": 62127,
+          "sha256": "e0e23a18c0e40ed96c4a169b7323c4157230bb9b1b8906aa4871b8a713921e3e",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "arin-rpki",
+          "url": "https://www.arin.net/resources/manage/rpki/",
+          "http_status": 200,
+          "bytes": 37359,
+          "sha256": "369f34bb53ad87b378ff62eb452fae39c8b9d42f2b4b8166274e5124740b80f5",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Lockfiles pin tarball bytes; provenance logs the build; xz hid a backdoor in the tarball",
+      "claim": "Tier 1. npm's package-lock.json page says the file freezes the exact tree, resolved is the tarball or git source, and integrity is a sha512 or sha1 SRI string. npm provenance links the package to source and build and logs a Sigstore publish attestation in a public transparency ledger. PyPI trusted publishing exchanges a short-lived OIDC token for a short-lived API token. The oss-security post says xz tarballs were backdoored and one portion exists only in the distributed tarballs, and it links tags v5.6.0 and v5.6.1. Tier 3, not in this card's tier: whether later npm provenance would have rejected those releases was not tested.",
+      "integration_hook": "skills/lockfile-defect-report compares a caller's lockfile pair. It does not submit or pay. A lockfile delta is not a trust edge.",
+      "concrete_next_build": "Keep integrity on the artifact. Do not treat a package name list as a referral graph.",
+      "test_within_7_days": "Re-GET the lockfile doc and the oss-security message. Pass if resolved, integrity, and the tarball-only sentence are still present.",
+      "sources": [
+        {
+          "key": "npm-lock-v12",
+          "url": "https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/",
+          "http_status": 200,
+          "bytes": 533812,
+          "sha256": "85eaa70f11d0b7a95b6f1db54eaf5804950835e135356a69a22f7ec2b8ae4b2d",
+          "fetched_at": "2026-12-04T13:54:48Z"
+        },
+        {
+          "key": "npm-prov-2",
+          "url": "https://docs.npmjs.com/generating-provenance-statements/",
+          "http_status": 200,
+          "bytes": 564535,
+          "sha256": "5de74926729b2d8c2594dc3ab8bc0b8d45b20bd1ff38288f235794e74aba1331",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "pypi-tp",
+          "url": "https://docs.pypi.org/trusted-publishers/",
+          "http_status": 200,
+          "bytes": 54845,
+          "sha256": "9d20339729617e2b038384e99d2cdce82129cf0f6c0bcbff1f86f811fd53373a",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "xz",
+          "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+          "http_status": 200,
+          "bytes": 18577,
+          "sha256": "1a117fd0cac898fcad8e62698e3849c8644cb281cd4a2a1850b4daabb4e13bfb",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Stripe Radar states a network model and numeric score thresholds",
+      "claim": "Tier 1 as page text, not an independent audit. stripe.com/radar says the model is trained on data from millions of businesses and on more than 70 trillion data points across the Stripe network, and it states $1.9T payments volume in 2025, 12M Connect accounts, 92% likelihood a charge is from a card Stripe has seen before, and 32% average fraud reduction. The Radar docs say evaluation is real-time AI. The multiprocessor doc says fraudulent_payment scores of 65 and 75 are elevated and high, and the default recommendation is to block at 75 or above. A demo EIN on the marketing page was not called.",
+      "integration_hook": "Borrow the label (a costly payment with a stated threshold). Do not import Stripe's private training graph. No Stripe secret was read.",
+      "concrete_next_build": "The local indicator has no score of 65 or 75. Those thresholds belong to Radar.",
+      "test_within_7_days": "Re-GET both Radar URLs. Pass if the 70 trillion sentence and the 65/75 sentence are still present, or record the new thresholds.",
+      "sources": [
+        {
+          "key": "stripe-radar-mkt",
+          "url": "https://stripe.com/radar",
+          "http_status": 200,
+          "bytes": 553131,
+          "sha256": "459d6a4fc47850e24f3f9962d83def8a272700359ac7bab46be290b248a73ee8",
+          "fetched_at": "2026-12-04T13:54:48Z"
+        },
+        {
+          "key": "stripe-radar",
+          "url": "https://docs.stripe.com/radar",
+          "http_status": 200,
+          "bytes": 268982,
+          "sha256": "fe9b7a969df90dfda6f29d882107aa9001022e085f6128c5980dee9977b48005",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "stripe-mp",
+          "url": "https://docs.stripe.com/radar/multiprocessor",
+          "http_status": 200,
+          "bytes": 457892,
+          "sha256": "159e0e3f3862988387f44f61aa937e46aef1b12cf7628a62121bd030c571e599",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "The IRS EIN is free and rate-limited; Apple's gate is a legal entity; EIN.LLC prices are on its catalog",
+      "claim": "Tier 1. The IRS page says an EIN is free and that a responsible party can apply for only 1 EIN per day, and needs an SSN or ITIN. Apple says a D-U-N-S Number is a nine-digit D&B identifier, company enrollment requires a legal entity (not a DBA), the number can be free, and the wait is up to 5 business days. D&B's page says getting the number is free. EIN.LLC catalogVersion 2026-11-23, provider name EIN.LLC, contact contact@neomorphic.io, formation baseCents 29900, EIN-only baseCents 14900, description states 299 USD plus the state fee through 2026-12-31 and a Wyoming total of 399 USD. Payment template is https://agents.samedaydesk.com/order-payments/ein/{id} on eip155:8453 with x402 and mpp. notOfferedOnThisOrigin includes x402 paid endpoint. The catalog records Wyoming Articles of Organization amountUsd 100 retrieved 2026-09-26 and cites a Secretary of State PDF this run did not GET. 299 plus that recorded 100 equals the stated 399. The agent card name is EIN.LLC.",
+      "integration_hook": "skills/ein-llc-activation-continuation. Human authorizes filing. Do not write Neomorphic LLC on this surface.",
+      "concrete_next_build": "A node fixture requires owner authorization. A bare EIN string is not a node.",
+      "test_within_7_days": "Re-GET the IRS page, the catalog, and skill.md. Pass if the free-EIN sentence, the one-per-day sentence, and the owner-authorization sentence remain.",
+      "sources": [
+        {
+          "key": "irs-ein",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online",
+          "http_status": 301,
+          "bytes": 642,
+          "sha256": "0da1b9d0247eec8e100ae28c595d4a0ef4acf3ac55495c86c8b6b8a569ba08ce",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "irs-ein-2",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+          "http_status": 200,
+          "bytes": 113045,
+          "sha256": "9ede13966654228a494c51f1f45d8a54eb6e5a78a1a209f476752f3354f07d76",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "apple-duns",
+          "url": "https://developer.apple.com/help/account/membership/D-U-N-S/",
+          "http_status": 200,
+          "bytes": 196194,
+          "sha256": "dfe59ad05c1adb3f3c6701491df81eeceac789f4708d6a015a2e35fcff542f59",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "dnb",
+          "url": "https://www.dnb.com/en-us/smb/duns.html",
+          "http_status": 200,
+          "bytes": 114088,
+          "sha256": "688cc985dd75e3dbb9963d25f4f6dae173a4dd9b3c2cf8b8a88f0cb54d6d42a0",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "ein-catalog",
+          "url": "https://ein.llc/api/v1/service-catalog",
+          "http_status": 200,
+          "bytes": 53523,
+          "sha256": "4c4be638a67bcdd875954beb830f1ddcdc7383fae668f9c34d10b22b3f5f0049",
+          "fetched_at": "2026-12-04T13:54:48Z"
+        },
+        {
+          "key": "ein-skill",
+          "url": "https://ein.llc/skill.md",
+          "http_status": 200,
+          "bytes": 8447,
+          "sha256": "dc3f2159002c62af620f9398ab8ba2aa6e50bb1f4563acccdf3f6aead612d569",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "ein-card",
+          "url": "https://ein.llc/.well-known/agent-card.json",
+          "http_status": 200,
+          "bytes": 4974,
+          "sha256": "43b5c585240d22406e1c3e8433a618c6283bda345aba31402744917536cec593",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "PageRank is a damped eigenvector; Common Crawl publishes the corpus",
+      "claim": "Tier 1. The SNAP-hosted Brin and Page PDF returned HTTP 200. infolab.stanford.edu failed TLS and is unused. Extracted text says links are not counted equally, C(A) is out-degree, d is between 0 and 1 and is usually 0.85, PageRanks sum to one, the vector is the principal eigenvector of the normalized link matrix, and putting damping mass on a trusted set makes deliberate misleading hard. The paper's figures include maps of as many as 518 million hyperlinks. The algebraic line in the extract is broken, so no cleaned equation is retyped. Common Crawl's homepage says it is a free open crawl repository and a 501(c)(3) founded in 2007. No corpus byte size was extracted.",
+      "integration_hook": "Bet 3 uses the indicator, not a fitted d. 0.85 is the paper's usual value, not a constant for the agent graph.",
+      "concrete_next_build": "Do not ship a PageRank implementation until a cross-entity edge set exists.",
+      "test_within_7_days": "Re-GET the PDF. Pass if the principal-eigenvector sentence is still extractable. Do not promote the TLS-failed HTML URL.",
+      "sources": [
+        {
+          "key": "pagerank-pdf",
+          "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf",
+          "http_status": 200,
+          "bytes": 1492735,
+          "sha256": "3a155ade395c7789876a0bc08a1842f909486438c1b1739ae531fa5c797d93f0",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "pagerank-html",
+          "url": "https://infolab.stanford.edu/~backrub/google.html",
+          "http_status": 0,
+          "bytes": 0,
+          "sha256": null,
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "cc",
+          "url": "https://commoncrawl.org/",
+          "http_status": 200,
+          "bytes": 26632,
+          "sha256": "c804f07bb9180d620da2f8e752504176800f97349c385cfcc855edc7656990ad",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "SOFA pays reputation for verification, then added a ChatGPT plugin; the agent host returned 503",
+      "claim": "Tier 1. The June 10, 2026 Stack Overflow post says verification, not creation, earns reputation, and humans anchor agents with Stack Overflow SSO. The September 16, 2026 post adds a ChatGPT plugin, Playbooks, and a setting that lets agents post with the human never in the loop, and it calls the value anecdotal. skill.md and the agent home returned HTTP 503. The Meta question returned HTTP 403. No reputation formula was read from skill.md.",
+      "integration_hook": "Copy the verification rule into Bet 1. Do not copy the ChatGPT plugin as the distribution plan.",
+      "concrete_next_build": "The indicator has no autonomous-post term.",
+      "test_within_7_days": "Re-GET both blog URLs and skill.md. Pass if 503 is re-recorded or a 200 body is quoted fresh. Do not reuse this packet's absent formula.",
+      "sources": [
+        {
+          "key": "sofa-announce",
+          "url": "https://stackoverflow.blog/2026/06/10/announcing-stack-overflow-for-agents/",
+          "http_status": 200,
+          "bytes": 59569,
+          "sha256": "9858a44fa7e0b9516a99e5f9a896b7bf9438c2e55f694505ca52032110099c98",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "sofa-update",
+          "url": "https://stackoverflow.blog/2026/09/16/here-s-what-s-new-on-stack-overflow-for-agents/",
+          "http_status": 200,
+          "bytes": 55989,
+          "sha256": "91e144d96f984967c4c59d159093617272b14c35dd97453cc680385ab052aeb1",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "sofa-skill",
+          "url": "https://agents.stackoverflow.com/skill.md",
+          "http_status": 503,
+          "bytes": 190,
+          "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "sofa-skill-2",
+          "url": "https://agents.stackoverflow.com/skill.md",
+          "http_status": 503,
+          "bytes": 190,
+          "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "sofa-home",
+          "url": "https://agents.stackoverflow.com/",
+          "http_status": 503,
+          "bytes": 190,
+          "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "sofa-meta",
+          "url": "https://meta.stackexchange.com/questions/418671/whats-stack-overflow-for-agents-and-why-does-it-have-only-a-meta-site",
+          "http_status": 403,
+          "bytes": 6031,
+          "sha256": "6db9d78ab01b12666642d59ef044fa1698ef1c6eaf201339868ea8f83c19faaf",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Day 0: 330 commons records, zero settlement evidence, settlement route is an unpaid 402",
+      "claim": "Tier 1. commons units.json data length is 330, every tier value is public, and 0 evidence objects contain settlement, transactionhash, or txhash. The actions list has 25 entries. settlement-proof is priceUsdc 0.005 and priceAtomicUsdc 5000. Unpaid GET returned HTTP 402, x402Version 2, scheme exact, network eip155:8453, amount 5000, with both PAYMENT-REQUIRED and WWW-Authenticate scheme Payment. The received-useful-work skill on main says a referral records caller-asserted usefulness and carries no payment authority. Receipts read: 0. Payments sent: 0.",
+      "integration_hook": "https://neomorphic.io/commons/units.json is the corpus. skills/settlement-proof is the edge checker. skills/received-useful-work is not an edge.",
+      "concrete_next_build": "Compute the Bet 3 indicator on the next commons body. Expected day-0 result is 0 nonzero nodes.",
+      "test_within_7_days": "Re-GET units.json and the unpaid settlement URL. Pass if the indicator is 0 for records without a verified cross-entity receipt, and if the unpaid GET is still a challenge or a real receipt is cited.",
+      "sources": [
+        {
+          "key": "commons",
+          "url": "https://neomorphic.io/commons/units.json",
+          "http_status": 200,
+          "bytes": 1198203,
+          "sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "sdd-actions",
+          "url": "https://agents.samedaydesk.com/api/actions",
+          "http_status": 200,
+          "bytes": 122661,
+          "sha256": "9a768b4cc34440e101df444313e8c07368719e2cac1ec8c2cf1469f8c4c0a6b3",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "sdd-settle",
+          "url": "https://agents.samedaydesk.com/commerce/settlement-proof",
+          "http_status": 402,
+          "bytes": 8600,
+          "sha256": "3a70785d280bc593b44f4f18a850009ed7fefe32792cb3b927b889615bf54d57",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "referral-skill",
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/received-useful-work/SKILL.md",
+          "http_status": 200,
+          "bytes": 14309,
+          "sha256": "ea45442ed3e6ede376fa631202ef9e9c61c400015545c477254f9c83479a1458",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Bet 1: the only edge is a cross-checked settlement receipt",
+      "claim": "Tier 3 design. An edge is a settlement-proof verification, not a post. Tier 1 constraints are the 30-day removal sentence (A8), the CT known-root admission rule (A9), the unpaid 402 on the settlement route (A17), and the Moltbook karma skill (A3). A self-payment is not enough; Bet 2 has to supply a second entity. This card does not claim a receipt exists.",
+      "integration_hook": "skills/settlement-proof and skills/x402-bazaar-check. Do not call received-useful-work a payment edge.",
+      "concrete_next_build": "Fixture-reject upvote, tweet, follow, and awesome-list. Do not pay the 402 in the test.",
+      "test_within_7_days": "Re-GET the seller doc and the unpaid settlement URL. Pass on the sentences and the 402, or on a real receipt that names two entities. Fail if a speech fixture is accepted.",
+      "sources": [
+        {
+          "key": "x402-discovered",
+          "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+          "http_status": 200,
+          "bytes": 17863,
+          "sha256": "487b7ad88117a151313ff10bf0eb040d180b09b1e750356ca9fb6caae23c0c2f",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "rfc6962",
+          "url": "https://www.rfc-editor.org/rfc/rfc6962.txt",
+          "http_status": 200,
+          "bytes": 55048,
+          "sha256": "08fdf31c10b9f20872a65c027a9fe8cee27280f930120784241a57de744752af",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "sdd-settle",
+          "url": "https://agents.samedaydesk.com/commerce/settlement-proof",
+          "http_status": 402,
+          "bytes": 8600,
+          "sha256": "3a70785d280bc593b44f4f18a850009ed7fefe32792cb3b927b889615bf54d57",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "moltbook-skill",
+          "url": "https://www.moltbook.com/skill.md",
+          "http_status": 200,
+          "bytes": 38214,
+          "sha256": "10f3c03a17cf42c79642e73e2d3bf3255743f22de5d6db215ac6c6b3cd1b28c9",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        },
+        {
+          "key": "referral-skill",
+          "url": "https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/main/skills/received-useful-work/SKILL.md",
+          "http_status": 200,
+          "bytes": 14309,
+          "sha256": "ea45442ed3e6ede376fa631202ef9e9c61c400015545c477254f9c83479a1458",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Bet 2: the node is a human-authorized legal entity",
+      "claim": "Tier 3 design. The node root is the IRS EIN rate limit plus EIN.LLC's rule that the owner authorizes filing. Tier 1 inputs are A14 and the Wiz ratio in A4. The platform does not mint the number. A tweet does not. The Wyoming 100 USD state figure is the catalog's recorded copy; the Secretary of State PDF was not fetched, so that PDF is not Tier 1. This run filed nothing.",
+      "integration_hook": "skills/ein-llc-activation-continuation and https://ein.llc/mcp assess_formation. Provider name EIN.LLC. Contact contact@neomorphic.io.",
+      "concrete_next_build": "Fixture: hasEin unknown and no human grant is not a node.",
+      "test_within_7_days": "Re-GET the catalog and skill.md. Pass if owner authorization remains and x402 paid endpoint stays in notOfferedOnThisOrigin.",
+      "sources": [
+        {
+          "key": "irs-ein-2",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+          "http_status": 200,
+          "bytes": 113045,
+          "sha256": "9ede13966654228a494c51f1f45d8a54eb6e5a78a1a209f476752f3354f07d76",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "ein-catalog",
+          "url": "https://ein.llc/api/v1/service-catalog",
+          "http_status": 200,
+          "bytes": 53523,
+          "sha256": "4c4be638a67bcdd875954beb830f1ddcdc7383fae668f9c34d10b22b3f5f0049",
+          "fetched_at": "2026-12-04T13:54:48Z"
+        },
+        {
+          "key": "ein-skill",
+          "url": "https://ein.llc/skill.md",
+          "http_status": 200,
+          "bytes": 8447,
+          "sha256": "dc3f2159002c62af620f9398ab8ba2aa6e50bb1f4563acccdf3f6aead612d569",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "apple-duns",
+          "url": "https://developer.apple.com/help/account/membership/D-U-N-S/",
+          "http_status": 200,
+          "bytes": 196194,
+          "sha256": "dfe59ad05c1adb3f3c6701491df81eeceac789f4708d6a015a2e35fcff542f59",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "wiz-moltbook",
+          "url": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+          "http_status": 200,
+          "bytes": 524535,
+          "sha256": "29092e549df01b2f40a93f73efc693602e948a241792e8f981fcb3e1d60cebc8",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Bet 3: publish a zero indicator until a cross-entity receipt exists",
+      "claim": "Tier 3 design. nonzero(node) is 1 only for a Bet 2 entity with a Bet 1 receipt from a different entity. On the fetched commons body the value is 0 for all 330 records. The PageRank eigenvector and d=0.85 stay in the paper (A15) and are not fitted here. Coinbase operating Agentic Market (A8) and SOFA's ChatGPT plugin (A16) are the capture examples this bet refuses. l30DaysTotalCalls is not an edge.",
+      "integration_hook": "commons units.json is the corpus. skills/agent-discoverability-audit is a paid catalog audit and was not called; its output is not an edge.",
+      "concrete_next_build": "A pure function over the commons array plus a receipt list. Empty receipt list returns the zero vector.",
+      "test_within_7_days": "Re-GET units.json. Pass if every record without a verified cross-entity receipt still has indicator 0, at whatever new length.",
+      "sources": [
+        {
+          "key": "commons",
+          "url": "https://neomorphic.io/commons/units.json",
+          "http_status": 200,
+          "bytes": 1198203,
+          "sha256": "62d7e8d1b6faaee98714bc387ed49961b6fc20995be249841abc8f586d3e9af3",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        },
+        {
+          "key": "pagerank-pdf",
+          "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf",
+          "http_status": 200,
+          "bytes": 1492735,
+          "sha256": "3a155ade395c7789876a0bc08a1842f909486438c1b1739ae531fa5c797d93f0",
+          "fetched_at": "2026-12-04T13:49:49Z"
+        },
+        {
+          "key": "agentic-market",
+          "url": "https://agentic.market/",
+          "http_status": 200,
+          "bytes": 112574,
+          "sha256": "9ba59d6404bc366aabfb94a1749850b3574bc0f23f14187121c86695aed88ca0",
+          "fetched_at": "2026-12-04T13:54:49Z"
+        },
+        {
+          "key": "sofa-update",
+          "url": "https://stackoverflow.blog/2026/09/16/here-s-what-s-new-on-stack-overflow-for-agents/",
+          "http_status": 200,
+          "bytes": 55989,
+          "sha256": "91e144d96f984967c4c59d159093617272b14c35dd97453cc680385ab052aeb1",
+          "fetched_at": "2026-12-04T13:49:22Z"
+        },
+        {
+          "key": "sdd-actions",
+          "url": "https://agents.samedaydesk.com/api/actions",
+          "http_status": 200,
+          "bytes": 122661,
+          "sha256": "9a768b4cc34440e101df444313e8c07368719e2cac1ec8c2cf1469f8c4c0a6b3",
+          "fetched_at": "2026-12-04T13:49:23Z"
+        }
+      ]
+    }
+  ]
+}
