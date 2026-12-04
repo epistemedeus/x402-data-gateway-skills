@@ -1,0 +1,691 @@
+{
+  "schema": "x-twitter-agentic-research/1.8",
+  "packet": "agentic-traffic-attribution-20261204",
+  "generated_at": "2026-12-04T09:39:35Z",
+  "posted": false,
+  "paid": false,
+  "x_posts_used_as_counts": 0,
+  "settlement_receipts_read": 0,
+  "lanes": {
+    "A": "measurement and identity",
+    "B": "ecosystem reuse and attribution hooks"
+  },
+  "evidence_tier_legend": {
+    "1": "Primary official source fetched in this run, with the HTTP status on the card.",
+    "2": "Reputable secondary page fetched in this run. No card uses tier 2. Unfetched blogs were not upgraded.",
+    "3": "Inference, a limit of what was not queried, or a synthesis."
+  },
+  "cards": [
+    {
+      "id": "A1",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Search and Discover generative AI clicks and CTR",
+      "claim": "On 2026-12-01 the Google Search Central blog said clicks and average CTR were added that day to the generative AI performance reports for Search (AI Overviews and AI Mode) and Discover, after an impressions-only launch. Help answer 16984139 lists metrics clicks, impressions, and CTR; dimensions pages, countries, dates in Pacific Time, and devices; a search-type filter of Web text-based versus Web multimodal (Lens, Circle to Search, uploaded images, Chrome image search); an export button that turns a tilde or a dash into zero; a 1,000-row table cap; and a sentence that the report includes data from the Web search type of the Performance report. It excludes Search Labs and the Gemini app. Help answer 16983858 lists the same three metrics for Discover generative AI, dimensions pages, countries, and dates in Pacific Time, one impression per result per session, the canonical URL, the same export rule, and no device dimension in the fetched text. Answer 7042828 says an AI Mode click is an external link, standard impression rules apply, a follow-up is a new query, an AI Overview click is an external link, and every link in one overview shares one position. Answer 16908024 says include is the default, the control does not change ranking, training opt-out is Google-Extended, and exclusion generally takes a few days, with content excluded within 1-2 days and some content longer. The August 31, 2026 worldwide sentence sits on the help page that now also documents clicks. The December 1 blog is the page that dates the click metric. blog.google published the same click addition the same day.",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+          "http_status": 200,
+          "bytes": 632158,
+          "sha256": "709692e902ca79de4bed23c65dc1dd6a865eb8b55d821faee95f3830b03a5d51"
+        },
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+          "http_status": 200,
+          "bytes": 458558,
+          "sha256": "71d69ce8cc9bf25ea31567de93c76fb8df9876d05b10512fb99d1802f9739b0d"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16984139?hl=en",
+          "http_status": 200,
+          "bytes": 1650870,
+          "sha256": "67781168b0027290aeceb8c46cd000a14c516cf25fc9c96123c3f1cd22bbb563"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16983858?hl=en",
+          "http_status": 200,
+          "bytes": 1648665,
+          "sha256": "6aa553d0d490a54049671cbb7dde4830b2ee4f27443e5806412ebe0ac04ac76d"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/7042828?hl=en",
+          "http_status": 200,
+          "bytes": 1699269,
+          "sha256": "ce6ab33a39d05f1f1f08c8fad2feea5ad12e2ea60a4ab13b5d34579b3176cd7b"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16908024?hl=en",
+          "http_status": 200,
+          "bytes": 1673825,
+          "sha256": "4fc0a928225760d2e140a9a40508e168e8408a4158a95a2a9f35e2f4e37800c1"
+        }
+      ],
+      "integration_hook": "Ingest the UI export. Store surface ai_overviews_and_ai_mode or discover_generative_ai, metrics clicks, impressions, and ctr, timezone PT, source ui_export. Leave api_split false. The Web multimodal filter is image search inside this report."
+    },
+    {
+      "id": "A2",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Query groups and five-band impression share",
+      "claim": "The 2026-12-01 Search blog says individual AI queries are too unique to expose under Google's privacy standard, so Insights shows query groups. Impression share is a five-segment range, 0-20%, 20-40%, 40-60%, 60-80%, and 80-100%, for groups with more than 100 impressions. It is the share of Search generative AI responses for that group that included at least one link to the property. Help answer 16308503 says the same ranges and says the range appears for groups with at least 100 impressions. That page also says a generative AI group shows the largest query at the top, a few top examples, a count of additional queries, and that clicking the group shows the full list of related queries. Both pages were fetched. This run did not click a group. Rollout of the card is gradual to a global subset. blog.google published three census sentences this run did not remeasure: nearly a third of clicks from Search AI features go to a site the person has not visited from Search in the past year; those features send billions of clicks to the web every week; among sites that get daily impressions in Search AI features, 50% see a higher CTR from those features than from Search overall.",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+          "http_status": 200,
+          "bytes": 632158,
+          "sha256": "709692e902ca79de4bed23c65dc1dd6a865eb8b55d821faee95f3830b03a5d51"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16308503?hl=en",
+          "http_status": 200,
+          "bytes": 1660778,
+          "sha256": "92ce806564dc9c62b5e097261d1609708d268cd6ced47646d1679da0615f7fca"
+        },
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+          "http_status": 200,
+          "bytes": 458558,
+          "sha256": "71d69ce8cc9bf25ea31567de93c76fb8df9876d05b10512fb99d1802f9739b0d"
+        }
+      ],
+      "integration_hook": "Store impression_share_range as 0-20, 20-40, 40-60, 60-80, 80-100, or null. Leave query_group_label null under pii_profile none. Do not store a float."
+    },
+    {
+      "id": "A3",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Platform properties and property groups",
+      "claim": "Help answer 17148418 names Instagram, TikTok, X, and YouTube. Platform properties measure Google Search performance and do not measure in-app views. The 2026-12-01 blog says verified platform properties get generative AI performance reports including clicks, impressions, and CTR across Search and Discover, plus query groups and impression share as Insights rolls out. The social and video guide says the same clicks, impressions, and CTR, and names query groups, impressions, and impression share for AI Overviews and AI Mode. The platform-properties help bullet for the generative AI performance report says to view impressions and does not repeat clicks or CTR in that bullet. Help answer 18965102 says a property group combines web and platform properties and gives YouTube, Instagram, or X as the examples in that sentence. The blog says groups are automatic for accounts with at least two related verified properties, including at least one platform property, with a gradual rollout. The group view has total clicks and impressions across Search, Discover, and Google News, plus a Search generative AI view with per-property clicks and impressions.",
+      "sources": [
+        {
+          "url": "https://support.google.com/webmasters/answer/17148418?hl=en",
+          "http_status": 200,
+          "bytes": 1642549,
+          "sha256": "a7654795f8d1c3671e8f40c107867567d972e30a120a9c47a0623b1282a77b1d"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content",
+          "http_status": 200,
+          "bytes": 190998,
+          "sha256": "bbc48bd8e577fd7aec3569a627483d56b0fcde68cfd84066c3577e5db8eff888"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/18965102?hl=en",
+          "http_status": 200,
+          "bytes": 1649848,
+          "sha256": "dc477bc9fc0f48cc8a931141231ce6d45ecd64a26e00781ca44cec79a79b47c4"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+          "http_status": 200,
+          "bytes": 632158,
+          "sha256": "709692e902ca79de4bed23c65dc1dd6a865eb8b55d821faee95f3830b03a5d51"
+        }
+      ],
+      "integration_hook": "discovery.platform is instagram, tiktok, x, youtube, or web. Leave in-app view counts unset. Record both the December 1 click sentence and the platform-properties help bullet that names impressions."
+    },
+    {
+      "id": "A4",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Search Analytics API and published BigQuery schema versus the UI",
+      "claim": "The Search Analytics query reference lists type values discover, googleNews, news, image, video, web, and webMultimodal. web is the combined All tab and excludes Discover and Google News. On that page webMultimodal is Google Lens, Circle to Search, and image uploads. Response fields are keys, clicks, impressions, ctr from 0 to 1, and position. The fetched page has zero occurrences of the strings AI Overview, AI Mode, and impression share. The sequence query group occurs once inside the phrase query grouped by searchAppearance, which is the searchAppearance dimension. Help answer 17011259 lists search appearance API values and BigQuery booleans from AMP_TOP_STORIES and is_amp_top_stories through VIDEO and is_video. That page has zero occurrences of AI Overview, AI Mode, AI_OVERVIEW, and webMultimodal. BigQuery help 12917991 lists search_type web, image, video, news, discover, and googleNews, and describes is_[search_appearance_type] with examples is_amp_top_stories, is_job_listing, and is_job_details. It does not list webMultimodal or an AI Overview column. The 2026-11-16 API blog says webMultimodal will also be available in BigQuery for properties with an active bulk export. Help 12918484 says the bulk export is all performance data available to Search Console except anonymized queries, and does not name the December generative AI fields. Help 16984139 says the Search generative AI report includes data from the Web search type. The string Generative AI on the schema and appearance HTML is the help-center footer, Generative AI Additional Terms of Service.",
+      "sources": [
+        {
+          "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+          "http_status": 200,
+          "bytes": 103017,
+          "sha256": "e8ec36012b28ba4b985ec548d4dbecbb3211c5bc4e3f819308b14feb1862a61f"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2026/11/search-analytics-api-update",
+          "http_status": 200,
+          "bytes": 626361,
+          "sha256": "cca632650d6a9b51957e9921585f0bdc52d77c41602bc39bc4bf5f53f2595bc2"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/12917991?hl=en",
+          "http_status": 200,
+          "bytes": 1660318,
+          "sha256": "ee221070507d66dc3d21878931958b2e1dd81ad76e10af371407931f9d5daea9"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/12918484?hl=en",
+          "http_status": 200,
+          "bytes": 1640218,
+          "sha256": "3e1c062c95adb4f41deb600ae799ba0101a190555216c3398606ecd52da49fe5"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/17011259?hl=en",
+          "http_status": 200,
+          "bytes": 1672864,
+          "sha256": "472fbe534fdfecad7b619d64a8b41e4fbbe310f7f8a4450cee3c6ad54b736276"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16984139?hl=en",
+          "http_status": 200,
+          "bytes": 1650870,
+          "sha256": "67781168b0027290aeceb8c46cd000a14c516cf25fc9c96123c3f1cd22bbb563"
+        }
+      ],
+      "integration_hook": "Set citation_gsc.api_split to false. Use type=web as blended Web performance. Do not map webMultimodal or searchAppearance to AI Overviews or AI Mode. The documented machine path for the dedicated report is the UI export button."
+    },
+    {
+      "id": "A5",
+      "lane": "A",
+      "evidence_tier": 3,
+      "title": "No live BigQuery table was queried",
+      "claim": "This run had no BigQuery credentials and did not query a property export. The published schema page is the tier 1 description of columns. A claim that no exported table contains an undocumented column is not established. The November 16 statement that webMultimodal will be in BigQuery was fetched as an announcement, and a live table was not queried.",
+      "sources": [
+        {
+          "url": "https://support.google.com/webmasters/answer/12917991?hl=en",
+          "http_status": 200,
+          "bytes": 1660318,
+          "sha256": "ee221070507d66dc3d21878931958b2e1dd81ad76e10af371407931f9d5daea9"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2026/11/search-analytics-api-update",
+          "http_status": 200,
+          "bytes": 626361,
+          "sha256": "cca632650d6a9b51957e9921585f0bdc52d77c41602bc39bc4bf5f53f2595bc2"
+        }
+      ],
+      "integration_hook": "Gate any BigQuery column name on the published schema or on a later query of a real export. Until then keep api_split false."
+    },
+    {
+      "id": "A6",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "RFC 9421 is the signature base; Web Bot Auth is draft -01",
+      "claim": "RFC 9421 txt returned HTTP 200. It is Standards Track, February 2024, and it defines HTTP message signatures. The fetched text has zero occurrences of Signature-Agent and zero occurrences of web-bot-auth. The HTML URL returned HTTP 301 to https://www.rfc-editor.org/info/rfc9421/ with an empty body. Redirects were not followed. draft-ietf-webbotauth-httpsig-protocol-01 returned HTTP 200. It was published 29 October 2026, expires 2 May 2027, and the authors are Meunier (Cloudflare) and Major (Google). It defines Signature-Agent as a Dictionary of absolute https URIs, requires tag web-bot-auth, requires keyid to be the JWK SHA-256 thumbprint, requires created and expires, says expires SHOULD be no more than 24 hours after created, requires coverage of @authority or @target-uri, forbids automatic redirects on directory fetch, and requires media type application/http-message-signatures-directory+json at /.well-known/http-message-signatures-directory. A valid signature proves a published key signed the covered components. It does not by itself prove the request is authorized. An unresolved Signature-Agent is a claim. RFC 7638 was not fetched. RFC 7517 txt and RFC 8941 txt were fetched at HTTP 200.",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9421.txt",
+          "http_status": 200,
+          "bytes": 241160,
+          "sha256": "612655786bf4293bfc486e4177571467fbb3de6e6f0eea90cb74c346a34fdf3c"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9421",
+          "http_status": 301,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-01",
+          "http_status": 200,
+          "bytes": 251042,
+          "sha256": "f474e37b25ea5443b81a2f28538e6f79868049ea11bd5c09e399f98681d689cf"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc7517.txt",
+          "http_status": 200,
+          "bytes": 93906,
+          "sha256": "681c19b92a85068716b7e89c5815aa821bd3f11c755ff1c641b40ae9851bb33c"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8941.txt",
+          "http_status": 200,
+          "bytes": 60854,
+          "sha256": "92e07becbe27974319d79de6195e72e25062b4193f68623e90ea4f7deaf33bb9"
+        }
+      ],
+      "integration_hook": "Verify with the draft directory rules and the RFC 9421 signature base. Store signature_verified as not_checked until a verifier runs. Key the allow decision on the pair of Signature-Agent URL and key. Do not follow redirects."
+    },
+    {
+      "id": "A7",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Live directories and the Signature-Agent header-form split",
+      "claim": "On 2026-12-04, https://agent.bot.goog/.well-known/http-message-signatures-directory returned HTTP 200, 754 bytes, Content-Type application/http-message-signatures-directory+json, five OKP Ed25519 keys, and short kid values mhxuPw, cYSMkA, bUCe2A, DYiMjA, and Ggh50g. The response was signed with label g, tag http-message-signatures-directory, keyid DYiMjA, created 2026-12-04T09:34:34Z, expires 300 seconds later. A local SHA-256 over lexicographic JSON of crv, kty, and x did not match those short kids. https://chatgpt.com/.well-known/http-message-signatures-directory returned HTTP 200, 599 bytes, the same media type, three OKP Ed25519 keys whose kid values matched that same local computation, plus top-level signature_agent https://chatgpt.com and purpose ai. Its directory signature window was 86400 seconds. The well-known URLs on openai.com, claude.ai, www.anthropic.com, and www.perplexity.ai returned HTTP 404. Google's Web Bot Auth page documents dictionary form g=\"https://agent.bot.goog\" and says not every request is signed. OpenAI's agent-access page documents the cloud browser header as the quoted string \"https://chatgpt.com\". Cloudflare's current doc says Signature-Agent is a quoted string and not a dictionary, and it cites the older individual drafts. Signatures were not cryptographically verified. The help.openai.com allowlisting article returned HTTP 302 with an empty body to the agent-access URL.",
+      "sources": [
+        {
+          "url": "https://agent.bot.goog/.well-known/http-message-signatures-directory",
+          "http_status": 200,
+          "bytes": 754,
+          "sha256": "08095f31e98408ac3aa7135f9550cd8be6959b2e85b13bc072bef2ad921c1752"
+        },
+        {
+          "url": "https://chatgpt.com/.well-known/http-message-signatures-directory",
+          "http_status": 200,
+          "bytes": 599,
+          "sha256": "60197bf77d6e94aaddb621232135ef8924e6619c7fa29e2c4c407a70cb466297"
+        },
+        {
+          "url": "https://openai.com/.well-known/http-message-signatures-directory",
+          "http_status": 404,
+          "bytes": 166523,
+          "sha256": "3e4174c4c2a047a7e9015cf8deb92331a41e1e8e3d3d93a16dd144920366a215"
+        },
+        {
+          "url": "https://claude.ai/.well-known/http-message-signatures-directory",
+          "http_status": 404,
+          "bytes": 9,
+          "sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+        },
+        {
+          "url": "https://www.anthropic.com/.well-known/http-message-signatures-directory",
+          "http_status": 404,
+          "bytes": 83609,
+          "sha256": "aaca8cc810aaba6d83418de3ffc1680f54ba40b52af2d15cc1d04d5c7f435fee"
+        },
+        {
+          "url": "https://www.perplexity.ai/.well-known/http-message-signatures-directory",
+          "http_status": 404,
+          "bytes": 17865,
+          "sha256": "e2fac0ccff307a046634791072689fb453d9ddc7383abc4092e191c1782e75ae"
+        },
+        {
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth",
+          "http_status": 200,
+          "bytes": 72114,
+          "sha256": "e6ccf9569d66821cfd1309979356f7c6c015861c81573a36cc7fca576dfc6b87"
+        },
+        {
+          "url": "https://developers.openai.com/commerce/agent-access",
+          "http_status": 200,
+          "bytes": 383550,
+          "sha256": "46b9994805a3a86b1d1e862aa9c30360690b4203bc8a0c78223a24834b1a532c"
+        },
+        {
+          "url": "https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/",
+          "http_status": 200,
+          "bytes": 157001,
+          "sha256": "bb06f8327f245e09678c1954b7f9a5b621f32d27e81e8a2dbccf0524cc91cad4"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/11845367-chatgpt-works-cloud-browser-allowlisting",
+          "http_status": 302,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "integration_hook": "Accept header_form dictionary, which is Google's documented request form, and header_form sf_string, which is OpenAI's documented cloud-browser form and Cloudflare's current doc. Record signature_verified not_checked until verification runs. A 404 is only an absence for these exact URLs on this date."
+    },
+    {
+      "id": "A8",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Official IP JSON for the named bots, and Googlebot versus Google-Agent",
+      "claim": "Fetched 2026-12-04 with redirects unfollowed. gptbot.json HTTP 200, 18 ipv4, creationTime 2026-09-22T02:00:07.000000. searchbot.json HTTP 200, 39 ipv4, creationTime 2026-01-02T11:00:00.000000. chatgpt-user.json HTTP 200, 366 ipv4, creationTime 2026-12-04T02:04:53.736286, Content-Type application/octet-stream. claude.com/crawling/bots.json HTTP 200, 14 ipv4, creationTime 2026-10-20T00:00:00Z, one shared list for ClaudeBot, Claude-User, and Claude-SearchBot. perplexitybot.json HTTP 200, 21 ipv4, creationTime 2026-11-18T16:30:18.000000. perplexity-user.json HTTP 200, 10 ipv4, creationTime 2026-10-28T16:48:51.000000. common-crawlers.json HTTP 200, 170 ipv4 and 147 ipv6, creationTime 2026-12-03T15:56:01.000000. The verify page says this file includes common crawlers such as Googlebot. The legacy googlebot.json URL returned HTTP 301 to common-crawlers.json. user-triggered-agents.json HTTP 200, 12 ipv4 and 8 ipv6, the same creationTime. The allow-Google-Agent page binds that file to the Google-Agent user agent. OpenAI, Anthropic, and Perplexity docs name the user-agent tokens and say user-triggered fetchers may ignore robots.txt. adsbot.json was not fetched.",
+      "sources": [
+        {
+          "url": "https://openai.com/gptbot.json",
+          "http_status": 200,
+          "bytes": 977,
+          "sha256": "a24d1fa34f094d303400bdf13c45c5e9726e0b553780d16a52f9ba1b790acc72"
+        },
+        {
+          "url": "https://openai.com/searchbot.json",
+          "http_status": 200,
+          "bytes": 2080,
+          "sha256": "81806b1665e9bbbc5e0f307b847ad34f7027abc19e0d2d5d3eca1864bf361be6"
+        },
+        {
+          "url": "https://openai.com/chatgpt-user.json",
+          "http_status": 200,
+          "bytes": 13191,
+          "sha256": "e16a9362cdb1ef78fee7cff7a84374fab885481ad31df6a5a967ebaa4e0faf50"
+        },
+        {
+          "url": "https://claude.com/crawling/bots.json",
+          "http_status": 200,
+          "bytes": 653,
+          "sha256": "c960bb55504c3c478d0335bc7153e9ca871c26388a69e403cbad121a5bb5c5dd"
+        },
+        {
+          "url": "https://www.perplexity.ai/perplexitybot.json",
+          "http_status": 200,
+          "bytes": 741,
+          "sha256": "1836aa33ff932634ba0f7e4617c81b9fb298d248e903e60eaa92988843211a63"
+        },
+        {
+          "url": "https://www.perplexity.ai/perplexity-user.json",
+          "http_status": 200,
+          "bytes": 383,
+          "sha256": "cd0c4e9393b392e06a5f7d8c87c26099552fb646f51bfacdc6175e861ebefb33"
+        },
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+          "http_status": 200,
+          "bytes": 21768,
+          "sha256": "a5d01ca120c39e7f5e006c9ba73fa4f9d89d4487e646fd8a0ea15e1e3776e46f"
+        },
+        {
+          "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+          "http_status": 200,
+          "bytes": 1413,
+          "sha256": "716354e6d568e2e504385720dff63791abd4a95f0324abf2f5f4d5d3b77843e4"
+        },
+        {
+          "url": "https://developers.google.com/static/search/apis/ipranges/googlebot.json",
+          "http_status": 301,
+          "bytes": 279,
+          "sha256": "fd926703ea58156df2b3edb92a00a5c048fed8f6fe92bf8d2ed6df057171c939"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/bots",
+          "http_status": 200,
+          "bytes": 383195,
+          "sha256": "369288a5bffd5d7b3770af78245f1841feecea8ba62e7d208182ccc80a4db620"
+        },
+        {
+          "url": "https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "http_status": 200,
+          "bytes": 112576,
+          "sha256": "92ac6f2885799f03df58a62e6b2c81e5eae34c21cc9a1fd93ce2e951210007a8"
+        },
+        {
+          "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "http_status": 200,
+          "bytes": 211797,
+          "sha256": "889f31d5d37543570ed15c9e81c5fc85d513bdec318a72fa608c6519ee2c5e1a"
+        },
+        {
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+          "http_status": 200,
+          "bytes": 71227,
+          "sha256": "8710c0be36a9e118b1ad9a4078f4ecf04e9e16ca76c108d553cbcdb0d1101e45"
+        },
+        {
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+          "http_status": 200,
+          "bytes": 89706,
+          "sha256": "67590d76258ed3f953c91dd5f1cd5b4178a4a28e1d72226df39c22ffa9b78003"
+        },
+        {
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent",
+          "http_status": 200,
+          "bytes": 69231,
+          "sha256": "ad979aab948ae8479484d06f73cee2f80af30131ee11715afef8d260952dc6cc"
+        }
+      ],
+      "integration_hook": "Match each OpenAI and Perplexity token to its own file. Record prefix_match, source_list_url, and creationTime, and drop the raw IP. An Anthropic prefix match does not split ClaudeBot, Claude-User, and Claude-SearchBot. Googlebot uses common-crawlers.json plus reverse DNS. Google-Agent uses user-triggered-agents.json plus the experimental directory."
+    },
+    {
+      "id": "B1",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "crawler-user-agents is a pattern list with 15 signature pointers",
+      "claim": "monperrus/crawler-user-agents default-branch commit prefix 34c219c0709b at 2026-12-03T05:02:09Z, branch master. The raw JSON at that commit returned HTTP 200, 555486 bytes, sha256 b992eb84d1227c37e0b19164d2770381a7ccd6b1fed82d64220588d612e4842c. The array has 1520 objects. Fields in the union are instances, depends_on, verification, url, tags, addition_date, pattern, and description. Zero objects contain an ipv4 or prefix string. 15 objects have verification. Tag counts include ai-crawler 79, ai-user-fetch 5, and seo 550. The Google-Agent entry points at the agent.bot.goog directory fetched in card A7. The GPTBot entry still says GPTBot/1.0 and https://platform.openai.com/docs/gptbot. The repository API returned 1417 stars, MIT, pushed_at 2026-12-03T05:03:18Z.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/monperrus/crawler-user-agents/34c219c0709b/crawler-user-agents.json",
+          "http_status": 200,
+          "bytes": 555486,
+          "sha256": "b992eb84d1227c37e0b19164d2770381a7ccd6b1fed82d64220588d612e4842c"
+        },
+        {
+          "url": "https://api.github.com/repos/monperrus/crawler-user-agents",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        }
+      ],
+      "integration_hook": "Map a User-Agent token to a pattern and, when present, a verification directory URL. Set identity_method to ua_only unless a separate IP file or a verified signature agrees. The file is not an IP allowlist."
+    },
+    {
+      "id": "B2",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "OpenTelemetry GenAI conventions moved and describe model calls",
+      "claim": "open-telemetry/semantic-conventions docs/gen-ai/gen-ai-spans.md at commit prefix c5d086c70a51 returned HTTP 200, 396 bytes. The page says the GenAI semantic conventions moved to open-telemetry/semantic-conventions-genai and are no longer maintained in the old repository. The new repository has 584 stars, Apache-2.0, and default-branch commit 8fbc6e78211c971c52dc14057eb195eeb33b24f1 at 2026-12-04T04:40:52Z. Its docs/gen-ai/gen-ai-spans.md returned HTTP 200, 49792 bytes, sha256 340c1441a6e5abf83e816059f98133ba96728152ff4265d6063141112b0c4e28. The page status is Development. Names present in that file include gen_ai.operation.name, gen_ai.provider.name, gen_ai.response.model, gen_ai.response.id, gen_ai.input.messages, gen_ai.output.messages, gen_ai.tool.call.arguments, and gen_ai.tool.call.result. traceloop/openllmetry has 7565 stars, Apache-2.0, commit prefix b870d8afabc4 on 2026-12-01. traceloop/opentelemetry-mcp-server has 207 stars, Apache-2.0, commit prefix d03e08a2b263 on 2026-11-05. modelcontextprotocol/python-sdk has 25054 stars, MIT, default-branch commit prefix 77001c96f950 on 2026-11-05, and pushed_at 2026-12-01T16:52:41Z. These fetched files describe model calls, trace queries, or the MCP SDK.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions/c5d086c70a51/docs/gen-ai/gen-ai-spans.md",
+          "http_status": 200,
+          "bytes": 396,
+          "sha256": "a9898757b05a1c3e0aaa18d54140171d575717c8f7a59a07780e825e17847e99"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/8fbc6e78211c971c52dc14057eb195eeb33b24f1/docs/gen-ai/gen-ai-spans.md",
+          "http_status": 200,
+          "bytes": 49792,
+          "sha256": "340c1441a6e5abf83e816059f98133ba96728152ff4265d6063141112b0c4e28"
+        },
+        {
+          "url": "https://api.github.com/repos/open-telemetry/semantic-conventions-genai",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/open-telemetry/semantic-conventions",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/traceloop/openllmetry",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/traceloop/opentelemetry-mcp-server",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        }
+      ],
+      "integration_hook": "Keep GenAI spans on a separate event. Leave gen_ai.input.messages out of the zero-PII attribution event. The fetched page status is Development, so pin the commit before depending on an attribute name."
+    },
+    {
+      "id": "B3",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Maintained analytics repos and the licenses the LICENSE files state",
+      "claim": "GitHub REST GET returned HTTP 200 and a 2026 default-branch commit for langfuse/langfuse (38204 stars, commit prefix 19bfd9040774 at 2026-12-04T09:14:40Z), PostHog/posthog (41359 stars, ca5b7864456c at 2026-12-04T09:24:39Z), SigNoz/signoz (32788 stars, b098f8d4e90a at 2026-12-04T09:03:48Z), matomo-org/matomo (22090 stars, GPL-3.0, 78d4fbcf2873 at 2026-12-03T21:46:07Z), snowplow/snowplow (7053 stars, Apache-2.0, 7c0261f13c08 at 2026-12-01T09:09:08Z), plausible/analytics (30002 stars, AGPL-3.0, 53c6ce3c476a at 2026-12-03T23:07:27Z), Arize-ai/phoenix (12537 stars, 68a6c6bc249bf5ac4ea5ec0938088f53d31f434c at 2026-12-03T23:59:35Z), and Arize-ai/openinference (1352 stars, Apache-2.0, 52f2e2d4564c at 2026-12-03T22:44:59Z). Raw LICENSE fetches returned HTTP 200. langfuse is MIT Expat outside ee/, web/src/ee/, worker/src/ee/, and packages/shared/src/server/ee/, and the copyright line reads ClickHouse, Inc. 2023-2026. posthog is MIT Expat outside ee/. signoz is MIT Expat outside ee/ and cmd/enterprise/. phoenix LICENSE begins Elastic License 2.0. Repository descriptions are traces, product analytics, or web analytics. PostHog and SigNoz mention MCP in the description. This run did not read an event schema out of those monorepos.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/langfuse/langfuse/19bfd9040774/LICENSE",
+          "http_status": 200,
+          "bytes": 1646,
+          "sha256": "9ee6ca42e813fb58bcad18bed834438503bcc997da3b452d3f9ad4af4292b6b3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PostHog/posthog/ca5b7864456c/LICENSE",
+          "http_status": 200,
+          "bytes": 1563,
+          "sha256": "6d82d67dba42eb94ba10f1e986d2eec338c22fb7c5216c2c0ebdecd83d53a029"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SigNoz/signoz/b098f8d4e90a/LICENSE",
+          "http_status": 200,
+          "bytes": 1589,
+          "sha256": "449417bc4e96c1787726c58de4b846b2d5146076e4a0a82a2093452ec0882abf"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Arize-ai/phoenix/68a6c6bc249bf5ac4ea5ec0938088f53d31f434c/LICENSE",
+          "http_status": 200,
+          "bytes": 3794,
+          "sha256": "1c5916f5112e30e92f291002bb02cf4f4851c9d1dbdf3360f9f745b7de2d775f"
+        },
+        {
+          "url": "https://api.github.com/repos/langfuse/langfuse",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/PostHog/posthog",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/SigNoz/signoz",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/matomo-org/matomo",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/snowplow/snowplow",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/plausible/analytics",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/Arize-ai/phoenix",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/Arize-ai/openinference",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        }
+      ],
+      "integration_hook": "Use these repos for product analytics or traces under the license the LICENSE file states. phoenix is Elastic License 2.0. An MCP mention in a repository description is not a crawl-to-settlement schema."
+    },
+    {
+      "id": "B4",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "x402 v2 challenge and settlement types",
+      "claim": "x402-foundation/x402 is Apache-2.0, 6848 stars, default-branch commit prefix a7aee5c8a514 at 2026-12-04T08:35:07Z. specs/x402-specification-v2.md at that prefix returned HTTP 200, 39012 bytes, sha256 c0c94b8cc8ed6b95ebc85c893277b6259a8ff92c0545d746c9574a1682ccb1a5. PaymentRequired has x402Version 2, resource.url, and accepts[] with scheme, network as CAIP-2, amount as an atomic string, asset, payTo, and maxTimeoutSeconds. The wire header is base64 PAYMENT-REQUIRED. SettleResponse has success, transaction (empty string if nothing was broadcast), network, and optional amount, errorReason, errorMessage, payer, and extensions. Schemes named in the spec include exact, upto, batch-settlement, and auth-capture. coinbase/x402 is a fork of x402-foundation/x402, 188 stars, Apache-2.0, default-branch commit prefix 0e6e8c55d86b at 2026-10-15T17:26:05Z, pushed_at 2026-12-03T19:37:16Z. https://www.x402.org/ returned HTTP 301 to https://x402.org/ and was not followed. https://docs.cdp.coinbase.com/x402/core-concepts/how-x402-works returned HTTP 404. This run paid nothing and read zero settlement bodies.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/x402-foundation/x402/a7aee5c8a514/specs/x402-specification-v2.md",
+          "http_status": 200,
+          "bytes": 39012,
+          "sha256": "c0c94b8cc8ed6b95ebc85c893277b6259a8ff92c0545d746c9574a1682ccb1a5"
+        },
+        {
+          "url": "https://api.github.com/repos/x402-foundation/x402",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/coinbase/x402",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://www.x402.org/",
+          "http_status": 301,
+          "bytes": 167,
+          "sha256": "446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f"
+        },
+        {
+          "url": "https://docs.cdp.coinbase.com/x402/core-concepts/how-x402-works",
+          "http_status": 404,
+          "bytes": 624616,
+          "sha256": "5658029e86da56e510ac294d81888c5f86d02fd7fa079238be106f3a962d1fa7"
+        }
+      ],
+      "integration_hook": "Map a 402 challenge to quote_402 with is_receipt false and pay_to_stored false. Map SettleResponse to settlement. Set is_receipt true only when success is true and transaction is a non-empty string. Omit payer. Use the foundation spec as the canonical text."
+    },
+    {
+      "id": "B5",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "MPP discovery schema is a price catalog",
+      "claim": "tempoxyz/mpp has 95 stars. The license API reports Apache-2.0, and the tree also contains LICENSE-MIT and LICENSE-APACHE. The MIT file was not fully read. Default-branch commit 6ceb65c74a1e5577386df1e4d6bb866bcb33b339 at 2026-12-04T01:28:13Z. schemas/discovery.schema.json at that commit returned HTTP 200, 9975 bytes, sha256 6b48767357de93e93c0f0c48eb7f23deb1e8f4329dacfeae5a26276db854760c. The $id is https://mpp.tempo.xyz/schemas/discovery.schema.json. Required members are version, const 1, and services. A service requires id, name, serviceUrl, endpoints, and methods. EndpointPayment requires intent, charge or session, and method. Optional properties include amount, currency, decimals, unitType, dynamic, amountHint, and description. The schema is a service directory. It has no settlement receipt.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/tempoxyz/mpp/6ceb65c74a1e5577386df1e4d6bb866bcb33b339/schemas/discovery.schema.json",
+          "http_status": 200,
+          "bytes": 9975,
+          "sha256": "6b48767357de93e93c0f0c48eb7f23deb1e8f4329dacfeae5a26276db854760c"
+        },
+        {
+          "url": "https://api.github.com/repos/tempoxyz/mpp",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        }
+      ],
+      "integration_hook": "Map an MPP EndpointPayment into quote_402 with protocol mpp, scheme set from method, and is_receipt false. A catalog amount does not increment a paid-receipt counter."
+    },
+    {
+      "id": "B6",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Prosper202 names the multi-touch models; the Hyros homepage publishes no schema",
+      "claim": "tracking202/prosper202 has 28 stars. The raw LICENSE file is Business Source License 1.1, licensor Blue Terra LLC, copyright 2024-2026. The additional use grant allows any purpose, including production, except offering the Licensed Work as a hosted or managed service to third parties. Change Date is 2031-02-22. Change License is GPL-2.0-or-later. Default-branch commit prefix d4d1a39607e7 at 2026-12-02T04:35:01Z is a GitHub Actions bump. The README at that prefix returned HTTP 200, 35214 bytes, sha256 fbb01cc927254970f43f84489f3f8ae94831af351414f6f2cc34b5229c498601. It names last-touch, first-touch, linear, time-decay, and position-based models, a first-party join that does not use IP, and REST /api/v3/ including multi-touch attribution and customer LTV. No OpenAPI document was fetched. https://hyros.com/ returned HTTP 200, 794309 bytes. The homepage markets AI Swarm Tracking and contains a testimonial about scaling ad spend by 43 percent. That page contains no JSON event schema and no OpenAPI field list. The 43 percent sentence was not remeasured. Absence of a schema is established for this URL only.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/tracking202/prosper202/d4d1a39607e7/README.md",
+          "http_status": 200,
+          "bytes": 35214,
+          "sha256": "fbb01cc927254970f43f84489f3f8ae94831af351414f6f2cc34b5229c498601"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tracking202/prosper202/d4d1a39607e7/LICENSE",
+          "http_status": 200,
+          "bytes": 4006,
+          "sha256": "a9fc5d457ff3ea0ac57779bfb80b9f0d8c336ca48dade41e11bfc29bf207eef9"
+        },
+        {
+          "url": "https://api.github.com/repos/tracking202/prosper202",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://hyros.com/",
+          "http_status": 200,
+          "bytes": 794309,
+          "sha256": "ce5b8cc9ae7747bb3450b8ac2780f2d6ac292c491a155aae513a2e3e566a45dc"
+        }
+      ],
+      "integration_hook": "The five model names can label ltv.model. The BUSL hosted-service exclusion is in the grant, and no OpenAPI event was fetched. Do not invent a Hyros JSON schema from the homepage."
+    },
+    {
+      "id": "B7",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Signer library, a small AGPL project, and a browser-regex corpus",
+      "claim": "cloudflare/web-bot-auth is Apache-2.0, 194 stars, default-branch commit prefix 6762be269d52 at 2026-12-02T15:41:27Z. The commit message is about scanning decimal timestamps without a regex. The repository is a signer and verifier. It is not an attribution schema. TecharoHQ/samesame is AGPL-3.0, 12 stars, commit prefix aeaca0892867 at 2026-09-28T18:39:40Z, described as Web Bot Auth for Anubis. ua-parser/uap-core has 829 stars. The raw LICENSE file is Apache-2.0, copyright 2009 Google Inc. Default-branch commit prefix 73e7340c3ed8 at 2026-08-24T12:09:38Z, pushed_at 2026-10-05T05:43:37Z. It is a browser User-Agent regex corpus. open-telemetry/opentelemetry-collector is Apache-2.0, 7828 stars, commit prefix 13f9bda90eeb at 2026-12-03T22:01:40Z.",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/cloudflare/web-bot-auth",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/TecharoHQ/samesame",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://api.github.com/repos/ua-parser/uap-core",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ua-parser/uap-core/73e7340c3ed8/LICENSE",
+          "http_status": 200,
+          "bytes": 608,
+          "sha256": "0c6f6cd66573dd12f68c71bffca774e58087c3c9168aed0eabf0a5ae10d3800f"
+        },
+        {
+          "url": "https://api.github.com/repos/open-telemetry/opentelemetry-collector",
+          "http_status": 200,
+          "note": "GitHub REST GET /repos/{owner}/{repo} returned HTTP 200 on 2026-12-04 via gh api -i."
+        }
+      ],
+      "integration_hook": "A verifier can use cloudflare/web-bot-auth. This run did not read its parser, so header-form support has to be checked against card A7 before relying on it. uap-core does not publish the operator IP files from card A8. samesame is AGPL-3.0."
+    },
+    {
+      "id": "B8",
+      "lane": "B",
+      "evidence_tier": 3,
+      "title": "Proposed zero-PII journey event",
+      "claim": "No fetched repository emits one schema covering crawl, a Search Console citation, discovery, a 402 quote, a settlement receipt, and LTV. REPORT.md defines agentic-traffic-attribution/1 as a synthesis. Stage values are crawl, citation_gsc, discovery, quote_402, settlement, and ltv. Defaults omit raw IP, full User-Agent, raw query, email, wallet, payer, and payTo. journey_id is a collector-generated UUID. is_receipt is false on a challenge. is_receipt is true on a settlement only when success is true and transaction is a non-empty string. This run's paid flag is false and the receipt count is 0. The schema is a proposal in this packet.",
+      "sources": [
+        {
+          "url": "research/agentic-traffic-attribution-20261204/REPORT.md",
+          "http_status": null,
+          "note": "Local synthesis in this packet. Field sources are cards A1 through A8 and B1 through B6."
+        }
+      ],
+      "integration_hook": "Implement the six stages as separate events that share journey_id. Copy field names from REPORT.md. Keep pii_profile none until an operator sets an opaque_customer_ref that is not an IP, an email, a wallet, a full User-Agent, or a raw query."
+    }
+  ]
+}
