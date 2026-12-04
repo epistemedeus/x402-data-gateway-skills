@@ -21,6 +21,64 @@ Install one skill with:
 npx skills add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
 ```
 
+## Connect to hosted MCP
+
+SameDayDesk Task Evidence and Neomorphic Commons each have their own hosted MCP endpoint.
+
+### Claude Code
+
+The local marketplace install was tested on Claude Code 2.1.336. After these manifests reach the default branch, install with `--marketplace` (available since 2.1.292):
+
+```sh
+claude plugin install neomorphic-agent-tools --marketplace epistemedeus/x402-data-gateway-skills --scope user
+```
+
+Use the marketplace command so Claude Code applies the marketplace skill selection. It enables the two hosted aliases and leaves the repository skills available through the skills installer above.
+
+To add a hosted server directly, run its command:
+
+```sh
+claude mcp add --transport http --scope user samedaydesk https://samedaydesk.com/mcp
+claude mcp add --transport http --scope user neomorphic-commons https://api.neomorphic.io/commons/mcp
+```
+
+### Cursor
+
+Merge these entries into `mcpServers` in `.cursor/mcp.json` or `~/.cursor/mcp.json`. Keep your other entries.
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk": {
+      "url": "https://samedaydesk.com/mcp"
+    },
+    "neomorphic-commons": {
+      "url": "https://api.neomorphic.io/commons/mcp"
+    }
+  }
+}
+```
+
+- [Connect samedaydesk in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=samedaydesk&config=eyJ1cmwiOiJodHRwczovL3NhbWVkYXlkZXNrLmNvbS9tY3AifQ%3D%3D)
+- [Connect neomorphic-commons in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=neomorphic-commons&config=eyJ1cmwiOiJodHRwczovL2FwaS5uZW9tb3JwaGljLmlvL2NvbW1vbnMvbWNwIn0%3D)
+
+Each link opens Cursor’s installation prompt. Review and approve the entry in the client.
+
+### Smithery direct URLs
+
+Smithery 1.2.0 can write these native connections from their public URLs. Claude Code entries are local to the project where you run the command.
+For a Cursor config with existing URL-only entries, merge the JSON above or use the install links. The Smithery writer can replace those existing entries with empty objects.
+Use the Cursor commands below with a fresh config or the tested explicit HTTP entries.
+
+```sh
+npx --yes smithery@1.2.0 --json mcp add https://samedaydesk.com/mcp --client claude-code --name samedaydesk
+npx --yes smithery@1.2.0 --json mcp add https://api.neomorphic.io/commons/mcp --client claude-code --name neomorphic-commons
+npx --yes smithery@1.2.0 --json mcp add https://samedaydesk.com/mcp --client cursor --name samedaydesk
+npx --yes smithery@1.2.0 --json mcp add https://api.neomorphic.io/commons/mcp --client cursor --name neomorphic-commons
+```
+
+These commands save configuration. Use the client to connect and review each tool’s inputs and approval requirements. Smithery Registry publication is a separate service and was unverified.
+
 ## Antigravity
 
 `plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. `npx skills add` does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.

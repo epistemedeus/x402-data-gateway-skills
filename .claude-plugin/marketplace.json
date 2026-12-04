@@ -1,0 +1,16 @@
+{
+  "name": "neomorphic-agent-tools",
+  "owner": {
+    "name": "Neomorphic LLC"
+  },
+  "plugins": [
+    {
+      "name": "neomorphic-agent-tools",
+      "source": "./",
+      "skills": [
+        "./.claude-plugin"
+      ]
+    }
+  ],
+  "description": "Connect to SameDayDesk Task Evidence and Neomorphic Commons over MCP."
+}
