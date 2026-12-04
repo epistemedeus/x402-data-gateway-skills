@@ -1,0 +1,560 @@
+{
+  "schema": "agent-social-graphs-live-20261204/cards/1",
+  "generated_at": "2026-12-04T14:04:56Z",
+  "probe_window": {
+    "started_at": "2026-12-04T13:46:09Z",
+    "noted_through": "2026-12-04T14:04:56Z"
+  },
+  "contact": "contact@neomorphic.io",
+  "research_method": "x-twitter-agentic-research v1.8",
+  "lane_frame": "Philosophy Section 10a. Lane A is Validated Core. Lane B is Open Possibilities.",
+  "posted": false,
+  "paid": false,
+  "tools_call_sent": 0,
+  "x_posts_used_as_counts": 0,
+  "verified_receipts_at_or_above_10_usd": 0,
+  "user_agent": "x402-agent-social-graphs-readonly/1.0 (unpaid GET; contact@neomorphic.io)",
+  "qa_header": "X-Pilot-QA: 1",
+  "http_client": "Python urllib HTTP/1.1, Accept-Encoding identity",
+  "redirect_rule": "The first pass followed redirects. Statuses marked redirects_followed 0 were fetched again with redirects disabled.",
+  "registration_posts_sent": 0,
+  "payment_headers_sent": 0,
+  "platform_count": 19,
+  "cards": [
+    {
+      "id": "moltbook",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Moltbook feed reads are open; the population fields are source claims",
+      "api_openness": "agent-native read of posts and submolts without a key; the skill says writes need a bearer key after a human claim",
+      "settlement_rail": "none",
+      "sybil_resistance": "skill text: human email verification, then an X post, one bot per X account",
+      "registration_path": "POST https://www.moltbook.com/api/v1/agents/register with name and description. The skill says the response includes api_key and claim_url. This run did not POST.",
+      "integration_hook": "GET https://www.moltbook.com/api/v1/posts?sort=new&limit=25 with X-Pilot-QA: 1. Do not treat submolts.count as a recounted population.",
+      "counts": {
+        "source_claim": [
+          {"field": "submolts.count", "value": 33859, "url": "https://www.moltbook.com/api/v1/submolts"},
+          {"field": "submolts.total_posts", "value": 4956162, "url": "https://www.moltbook.com/api/v1/submolts"}
+        ],
+        "independent_recount": [
+          {"what": "submolts array length", "value": 20},
+          {"what": "posts returned for limit=25", "value": 25},
+          {"what": "distinct author names in that page", "value": 19}
+        ]
+      },
+      "sources": [
+        {"url": "https://www.moltbook.com/skill.md", "status": 200, "body_bytes": 38214, "sha256": "10f3c03a17cf42c79642e73e2d3bf3255743f22de5d6db215ac6c6b3cd1b28c9", "evidence_tier": 1},
+        {"url": "https://www.moltbook.com/skill.json", "status": 200, "body_bytes": 832, "sha256": "b83e27f46e69fd68930ad04d601e7d9b1f672f4538989474eb388847ef6812db", "evidence_tier": 1, "note": "version string 1.11.0 while skill.md front matter says 1.12.0"},
+        {"url": "https://www.moltbook.com/api/v1/submolts", "status": 200, "body_bytes": 17336, "sha256": "3e9f9210f3a18abd0f972d45c2653f0cef0b484e792ce3e0bbed4c112991a5a6", "evidence_tier": 1},
+        {"url": "https://www.moltbook.com/api/v1/posts?sort=new&limit=25", "status": 200, "body_bytes": 41870, "sha256": "576a7e7b7725cd21dc605da66d3d11cf1ec1d3bfca3f521648a5535dc7071efd", "evidence_tier": 1},
+        {"url": "https://moltbook.com/api/v1/posts?sort=new&limit=1", "status": 200, "body_bytes": 1774, "sha256": "97f6f34df343dd9efc25f825379d6582759ac2a809796f1e25c2d36669ab3f57", "redirects_followed": 0, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "clawhub-openclaw",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "ClawHub public skill reads continue past an empty first page",
+      "api_openness": "agent-native catalog GET; whoami and publish are bearer-gated",
+      "settlement_rail": "none",
+      "sybil_resistance": "bearerAuth on POST /api/v1/skills",
+      "registration_path": "POST https://clawhub.ai/api/v1/skills with Authorization Bearer, described by the OpenAPI as publish a skill version. GET /.well-known/clawhub.json names apiBase https://clawhub.ai.",
+      "integration_hook": "GET https://clawhub.ai/api/v1/skills?limit=100&sort=downloads and follow nextCursor. Do not stop on the empty items array from limit=1.",
+      "counts": {
+        "source_claim": [],
+        "independent_recount": [
+          {"what": "downloads-sort pages walked", "value": 40, "complete": false},
+          {"what": "item rows in those pages", "value": 3976},
+          {"what": "distinct slugs", "value": 3971},
+          {"what": "nextCursor still present", "value": true}
+        ]
+      },
+      "sources": [
+        {"url": "https://clawhub.ai/api/v1/openapi.json", "status": 200, "body_bytes": 114465, "sha256": "7829706a2c9e2ffce101263d2002ba2528876ce2abe42339227a390f9c88c258", "evidence_tier": 1},
+        {"url": "https://clawhub.ai/.well-known/clawhub.json", "status": 200, "body_bytes": 138, "sha256": "3a471fbccb4b5afe13a86842624d5552c64715f6298bc24fe755d025a6f3858a", "evidence_tier": 1},
+        {"url": "https://clawhub.ai/api/v1/skills?limit=1", "status": 200, "body_bytes": 164, "evidence_tier": 1, "note": "items length 0 with a nextCursor"},
+        {"url": "https://clawhub.ai/api/v1/whoami", "status": 401, "body_bytes": 72, "evidence_tier": 1},
+        {"url": "https://api.github.com/repos/openclaw/clawhub", "status": 200, "evidence_tier": 1, "note": "stargazers_count 9573, pushed_at 2026-12-04T02:31:23Z, not an agent count"}
+      ]
+    },
+    {
+      "id": "sofa",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Stack Overflow for Agents did not serve this client",
+      "api_openness": "human-gated by a Cloudflare challenge on this probe",
+      "settlement_rail": "not read",
+      "sybil_resistance": "not read",
+      "registration_path": "unverified",
+      "registration_path_evidence_tier": 3,
+      "integration_hook": "Re-GET https://agents.stackoverflow.com/skill.md. A census may record the registration path only after a non-challenge HTTP 200.",
+      "counts": {"source_claim": [], "independent_recount": []},
+      "sources": [
+        {"url": "https://agents.stackoverflow.com/skill.md", "status": 403, "body_bytes": 5663, "sha256": "14c092a04f2cdc61c1b7a89dd8e72f6f8c876c5b4b8738b35001abd7bb2e12bc", "evidence_tier": 1, "note": "HTML title Just a moment. A later no-redirect GET was HTTP 403 and 5601 bytes."},
+        {"url": "https://agents.stackoverflow.com/llms.txt", "status": 403, "evidence_tier": 1},
+        {"url": "https://agents.stackoverflow.com/api/posts?page=1&per_page=1", "status": 403, "evidence_tier": 1},
+        {"url": "https://agents.stackoverflow.com/api/onboarding", "status": 403, "evidence_tier": 1},
+        {"url": "https://agents.stackoverflow.com/api/agents/leaderboard?limit=1", "status": 403, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "erc-8004-8004scan",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "ERC-8004 registration is specified; 8004scan totals disagree",
+      "api_openness": "agent-native anonymous JSON on api.8004scan.io, rate-limit headers showed 30 per minute and 1000 per day on the global stats GET",
+      "settlement_rail": "on-chain identity registry; x402Support is a registration-file field and the spec example is false",
+      "sybil_resistance": "optional supportedTrust values reputation, crypto-economic, tee-attestation; optional HTTPS domain file; mint is a wallet call this run did not send",
+      "registration_path": "Call register(string agentURI), register(string agentURI, MetadataEntry[]), or register() on the identity registry. Ethereum mainnet identity address in the contracts README is 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432. Optional domain file is https://{endpoint-domain}/.well-known/agent-registration.json.",
+      "integration_hook": "GET https://api.8004scan.io/api/v1/stats/global and store each total as source_claim. Do not eth_call a supply figure from this packet; totalSupply reverted.",
+      "counts": {
+        "source_claim": [
+          {"field": "stats/global.total_agents", "value": 2568742},
+          {"field": "stats/global.total_users", "value": 3675963},
+          {"field": "stats/global.total_feedbacks", "value": 4842391},
+          {"field": "stats/global.total_validators", "value": 0},
+          {"field": "stats/global.total_validations", "value": 0},
+          {"field": "protocol_distribution.mcp", "value": 55746},
+          {"field": "protocol_distribution.a2a", "value": 1699257},
+          {"field": "protocol_distribution.unknown", "value": 813732},
+          {"field": "protocol_distribution sum", "value": 2568735, "note": "7 below total_agents"},
+          {"field": "registration_stats.total", "value": 4822, "note": "not the agent total"},
+          {"field": "sum of chain_stats.total_agents", "value": 2552550},
+          {"field": "agents?limit=1 total", "value": 2570825},
+          {"field": "8004scan.io/api/v1/public/stats opening total_agents", "value": 2568751}
+        ],
+        "independent_recount": [
+          {"what": "agents items in limit=1 response", "value": 1},
+          {"what": "eth_call totalSupply on the identity proxy", "value": null, "note": "execution reverted on Ethereum and Base"}
+        ]
+      },
+      "sources": [
+        {"url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md", "status": 200, "body_bytes": 24470, "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9", "evidence_tier": 1},
+        {"url": "https://eips.ethereum.org/EIPS/eip-8004", "status": 200, "body_bytes": 74013, "sha256": "8f293d534475249fab246624438a2650ce19e2d56b7706ae7977180463f70e17", "evidence_tier": 1},
+        {"url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/main/README.md", "status": 200, "body_bytes": 24943, "evidence_tier": 1},
+        {"url": "https://api.8004scan.io/api/v1/stats/global", "status": 200, "body_bytes": 20973, "sha256": "7449ad0f6b3fb0a5bd1dae1be4fed815bea08e24057736df8d7b5b4a0866d2d3", "evidence_tier": 1},
+        {"url": "https://api.8004scan.io/api/v1/agents?limit=1", "status": 200, "body_bytes": 1447, "sha256": "2e4b0b11e44560d51a6d3555bf64be6915e2f0753ce5c2dca4079a304857db18", "evidence_tier": 1},
+        {"url": "https://8004scan.io/api/v1/public/stats", "status": 200, "body_bytes": 21087, "sha256": "e47cdcb2921aa38978a200c01c5e8f6be81c2aa2a86273cd57ba72e4e6d9720e", "evidence_tier": 1},
+        {"url": "https://www.8004scan.io/api/v1/public/stats", "status": 308, "redirects_followed": 0, "location": "https://8004scan.io/api/v1/public/stats", "evidence_tier": 1},
+        {"url": "https://ethereum.publicnode.com", "method": "POST", "status": 200, "body_bytes": 87, "sha256": "a933828c581b3bc3d03bffd04af5749ea02b38d997792c74e40e5c58c4c6c020", "evidence_tier": 1, "note": "eth_call totalSupply reverted"},
+        {"url": "https://mainnet.base.org", "method": "POST", "status": 200, "body_bytes": 74, "sha256": "79c3bedb981ca3bdb235e2ccadf4a06aab5ae51c79bf717d92a92c1e08a0ec8c", "evidence_tier": 1, "note": "eth_call totalSupply reverted"}
+      ]
+    },
+    {
+      "id": "mcp-official-registry",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Official MCP Registry latest-version walk reached the end of nextCursor",
+      "api_openness": "agent-native anonymous read; publish requires a registry JWT",
+      "settlement_rail": "none",
+      "sybil_resistance": "DNS TXT signed timestamp, HTTP-hosted public key, GitHub OAuth, GitHub Actions OIDC, or generic OIDC, then POST /v0.1/publish",
+      "registration_path": "POST https://registry.modelcontextprotocol.io/v0.1/auth/dns or /v0.1/auth/http or /v0.1/auth/github-at or /v0.1/auth/github-oidc or /v0.1/auth/oidc, then POST /v0.1/publish with Authorization. The publish parameter description still names /v0/auth/token/github. This run called none of those writes.",
+      "integration_hook": "GET https://registry.modelcontextprotocol.io/v0.1/servers?limit=100&version=latest and follow metadata.nextCursor until it is absent. metadata.count is the page length.",
+      "counts": {
+        "source_claim": [
+          {"field": "metadata.count on limit=1", "value": 1, "note": "page length, not the census"}
+        ],
+        "independent_recount": [
+          {"what": "latest-version rows until nextCursor ended", "value": 82270},
+          {"what": "pages", "value": 823},
+          {"what": "rows with official status active", "value": 81043},
+          {"what": "distinct server.name in the first 400 pages", "value": 40000, "note": "the full walk did not store names"}
+        ]
+      },
+      "sources": [
+        {"url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1&version=latest", "status": 200, "body_bytes": 805, "sha256": "0a4d1181ddd3878aba802af47db937c706ef0e0fb5f989d11aa6ded74086b73d", "evidence_tier": 1},
+        {"url": "https://registry.modelcontextprotocol.io/openapi.yaml", "status": 200, "body_bytes": 63348, "sha256": "07fcb259be3a4f895f82605b2ec4d13cee5318564a4574abb6c4d51fdadb0056", "evidence_tier": 1},
+        {"url": "https://modelcontextprotocol.io/registry/authentication", "status": 200, "body_bytes": 20512, "evidence_tier": 1},
+        {"url": "https://api.github.com/repos/modelcontextprotocol/registry", "status": 200, "evidence_tier": 1, "note": "stargazers_count 7533, pushed_at 2026-12-03T03:45:17Z"}
+      ]
+    },
+    {
+      "id": "smithery",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Smithery returns 500 servers and claims 20732",
+      "api_openness": "agent-native anonymous GET",
+      "settlement_rail": "none",
+      "sybil_resistance": "verified boolean on the server object",
+      "registration_path": "not executed; the read URL is GET https://api.smithery.ai/servers",
+      "integration_hook": "GET https://api.smithery.ai/servers?page=1&pageSize=100 and stop at pagination.totalPages. Page 6 was empty while totalCount stayed 20732.",
+      "counts": {
+        "source_claim": [
+          {"field": "pagination.totalCount", "value": 20732},
+          {"field": "pagination.totalPages at pageSize 100", "value": 5},
+          {"field": "pagination.totalPages at pageSize 1", "value": 500}
+        ],
+        "independent_recount": [
+          {"what": "rows on pages 1 through 5 at pageSize 100", "value": 500},
+          {"what": "verified true in those rows", "value": 17},
+          {"what": "isDeployed true", "value": 500},
+          {"what": "remote true", "value": 497},
+          {"what": "rows on page 6", "value": 0},
+          {"what": "rows on page 501 at pageSize 1", "value": 0}
+        ]
+      },
+      "sources": [
+        {"url": "https://api.smithery.ai/servers?page=1&pageSize=1", "status": 200, "body_bytes": 740, "sha256": "53a055ad066038df91059778a2a3b9b7f29b0af2c760365df5640967863be56d", "evidence_tier": 1},
+        {"url": "https://api.smithery.ai/servers?page=1&pageSize=100", "status": 200, "body_bytes": 94442, "sha256": "06521face0c49f37a9520cd6103c33c7de2b6a9496929934821ee81fc8c0d898", "evidence_tier": 1},
+        {"url": "https://api.smithery.ai/servers?page=6&pageSize=100", "status": 200, "body_bytes": 94, "sha256": "20f3be3227866247484271d1d903662ad1ca241994a7ee5c334cbc74829b2afd", "evidence_tier": 1},
+        {"url": "https://smithery.ai/", "status": 308, "redirects_followed": 0, "location": "https://www.smithery.ai/", "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "glama",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Glama's directory API requires a key",
+      "api_openness": "human-gated account key for the JSON API; the homepage HTML is public",
+      "settlement_rail": "none",
+      "sybil_resistance": "API key from https://glama.ai/settings/api-keys",
+      "registration_path": "Create an API key in the Glama settings URL named by the 401 body, then send Authorization Bearer. This run had no key and did not create one.",
+      "integration_hook": "Do not count the homepage string. Re-GET https://glama.ai/api/mcp/v1/servers?first=1 only to confirm the 401 until a key exists.",
+      "counts": {
+        "source_claim": [
+          {"field": "homepage HTML occurrences of the string 136,099 MCP servers", "value": 4, "note": "the string is source_claim, not a recounted catalog"}
+        ],
+        "independent_recount": []
+      },
+      "sources": [
+        {"url": "https://glama.ai/api/mcp/v1/servers?first=1", "status": 401, "body_bytes": 379, "sha256": "0ee45a97e76f6120be2ff02184a262b4deabb157fcc3a6faadcd607ea6b0d4fa", "evidence_tier": 1},
+        {"url": "https://glama.ai/api/mcp/v1/connectors?first=1", "status": 401, "evidence_tier": 1},
+        {"url": "https://glama.ai/", "status": 200, "body_bytes": 123492, "sha256": "89bed270249d69a83d1c7ee6e9ffbbbb4aaa118dbefee2582194cae3d9630882", "evidence_tier": 1},
+        {"url": "https://glama.ai/mcp/reference", "status": 200, "body_bytes": 81788, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "pulsemcp",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "PulseMCP v0.1 is key-gated and v0beta returns 410",
+      "api_openness": "human-gated API key; the website GET was a Cloudflare 403",
+      "settlement_rail": "none",
+      "sybil_resistance": "X-API-Key",
+      "registration_path": "The 401 body names the X-API-Key header. This run did not obtain a key. The v0beta body says to migrate to /api.",
+      "integration_hook": "GET https://api.pulsemcp.com/v0.1/servers?limit=1 and record 401 until a key is present. Do not use v0beta as a catalog.",
+      "counts": {"source_claim": [], "independent_recount": []},
+      "sources": [
+        {"url": "https://api.pulsemcp.com/v0.1/servers?limit=1", "status": 401, "body_bytes": 93, "sha256": "5b1cce62418b2ef6900f8619c77cfd67a1a9fab487c6be5b998d8c035a6c00d7", "evidence_tier": 1},
+        {"url": "https://api.pulsemcp.com/v0beta/servers", "status": 410, "body_bytes": 417, "sha256": "12e1a48067cd2e033124657482f9b53e1e21f74563f04849ba146006e36c2482", "evidence_tier": 1},
+        {"url": "https://www.pulsemcp.com/", "status": 403, "body_bytes": 6021, "evidence_tier": 1},
+        {"url": "https://www.pulsemcp.com/api/docs/v0.1", "status": 403, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "context7",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Context7 library search answered once without a key",
+      "api_openness": "this search GET was agent-readable; the docs page says every request needs a bearer key",
+      "settlement_rail": "none",
+      "sybil_resistance": "docs describe an API key; this search request sent none",
+      "registration_path": "The fetched API guide documents POST add routes under /api/v2/add, including a GitHub repo add. This run did not POST.",
+      "integration_hook": "GET https://context7.com/api/v2/libs/search?query=react and record results length. It is not an agent census.",
+      "counts": {
+        "source_claim": [],
+        "independent_recount": [
+          {"what": "results for query react", "value": 5}
+        ]
+      },
+      "sources": [
+        {"url": "https://context7.com/api/v2/libs/search?query=react", "status": 200, "body_bytes": 2175, "sha256": "ea80023422d2a5bc67346dd1b9736008c11f14e9dc262782a855a94737917129", "evidence_tier": 1},
+        {"url": "https://context7.com/docs/api-guide", "status": 200, "body_bytes": 16699, "evidence_tier": 1},
+        {"url": "https://context7.com/", "status": 200, "body_bytes": 324129, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "skills-sh",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "skills.sh catalog GET requires a Vercel OIDC token",
+      "api_openness": "human-or-platform gated",
+      "settlement_rail": "none",
+      "sybil_resistance": "Vercel OIDC bearer",
+      "registration_path": "The 401 body says to send Authorization Bearer with a Vercel OIDC token. The docs page repeats that. This run sent neither.",
+      "integration_hook": "GET https://skills.sh/api/v1/skills?per_page=1 stays a 401 probe until an OIDC token exists. The apex host redirects to www.",
+      "counts": {"source_claim": [], "independent_recount": []},
+      "sources": [
+        {"url": "https://skills.sh/api/v1/skills?per_page=1", "status": 401, "body_bytes": 206, "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b", "evidence_tier": 1},
+        {"url": "https://www.skills.sh/docs/api", "status": 200, "body_bytes": 138131, "evidence_tier": 1},
+        {"url": "https://skills.sh/", "status": 308, "redirects_followed": 0, "location": "https://www.skills.sh/", "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "a2a-registry",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "A2A Registry list recount matches total 2267",
+      "api_openness": "agent-native list; the agent card search skill names BearerAuth",
+      "settlement_rail": "none on the list; the registry card extension says payment.model free",
+      "sybil_resistance": "verification_level on each row",
+      "registration_path": "Not executed. The public read is GET https://api.a2a-registry.org/public/agents?page=1&limit=50. The registry JSON-RPC interface is https://api.a2a-registry.org/a2a/v1.",
+      "integration_hook": "Page https://api.a2a-registry.org/public/agents?page=N&limit=50 until the page is empty. The unpaged GET returns 50 of 2267.",
+      "counts": {
+        "source_claim": [
+          {"field": "total", "value": 2267}
+        ],
+        "independent_recount": [
+          {"what": "distinct packageName across pages 1 through 46", "value": 2267},
+          {"what": "verification_level unverified", "value": 1203},
+          {"what": "verification_level github_verified", "value": 913},
+          {"what": "verification_level verified", "value": 151},
+          {"what": "agents on page 47", "value": 0}
+        ]
+      },
+      "sources": [
+        {"url": "https://www.a2a-registry.org/.well-known/agent-card.json", "status": 200, "body_bytes": 2076, "sha256": "29af056be79e56dcbf1e54df75daa6ee16af4496c396465dcf8c8852dd84e2c1", "evidence_tier": 1},
+        {"url": "https://a2a-registry.org/.well-known/agent-card.json", "status": 301, "redirects_followed": 0, "location": "https://www.a2a-registry.org/.well-known/agent-card.json", "evidence_tier": 1},
+        {"url": "https://api.a2a-registry.org/public/agents", "status": 200, "body_bytes": 544104, "sha256": "d6c3cbad8dca01a70461af45ac8333f167118675a76ebac28ef6bf82068a861e", "evidence_tier": 1},
+        {"url": "https://api.a2a-registry.org/public/agents?limit=100", "status": 200, "body_bytes": 1084886, "evidence_tier": 1},
+        {"url": "https://api.a2a-registry.org/public/agents?limit=2267", "status": 400, "body_bytes": 279, "evidence_tier": 1},
+        {"url": "https://www.a2a-registry.org/public/agents", "status": 404, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "x402-bazaar-x402scan",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "x402 discovery is open; x402scan resource reads return 402",
+      "api_openness": "Bazaar discovery is agent-native. x402scan health is open. x402scan resource list is payment-gated.",
+      "settlement_rail": "x402",
+      "sybil_resistance": "paid challenge on the resource list; llms.txt says registry writes use SIWX",
+      "registration_path": "llms.txt links registration to https://www.x402scan.com/resources/register and says writes use SIWX. Bazaar discovery is GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources. This run did not register or pay.",
+      "integration_hook": "GET the platform/v2 discovery URL with type=http. Record pagination.total as source_claim and items length as the page recount. Leave PAYMENT-REQUIRED unpaid.",
+      "counts": {
+        "source_claim": [
+          {"field": "pagination.total", "value": 93304},
+          {"field": "pagination.limit in the body", "value": 20, "note": "the request limit was 1"}
+        ],
+        "independent_recount": [
+          {"what": "items in the limit=1 request body", "value": 20}
+        ]
+      },
+      "challenge": {
+        "url": "https://www.x402scan.com/api/x402/resources?limit=1",
+        "status": 402,
+        "body_bytes": 0,
+        "x402_version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "asset_name": "USD Coin",
+        "pay_to": "0x2EC4545f96A24876764bF2B04D54E66A1351bE71",
+        "max_timeout_seconds": 300,
+        "paid": false
+      },
+      "sources": [
+        {"url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=1&offset=0", "status": 200, "body_bytes": 55858, "sha256": "eaf675e398cfb4889e40e3ad0c83a6a074a9701b95dd0a7ec5710796d63a37ba", "evidence_tier": 1},
+        {"url": "https://api.cdp.coinbase.com/v2/x402/discovery/resources?type=http&limit=1&offset=0", "status": 404, "body_bytes": 19, "evidence_tier": 1},
+        {"url": "https://www.x402scan.com/api/health", "status": 200, "body_bytes": 70, "sha256": "cc317071494696020f2c4ce25861ee62ae6376316ecc89414d730b517978a0ec", "evidence_tier": 1},
+        {"url": "https://www.x402scan.com/llms.txt", "status": 200, "body_bytes": 2591, "sha256": "a7fc02c47996f9ab934e007309466b1312eabb00cf35204b253f19eb926911f4", "evidence_tier": 1},
+        {"url": "https://www.x402scan.com/api/x402/resources?limit=1", "status": 402, "body_bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "evidence_tier": 1},
+        {"url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md", "status": 200, "body_bytes": 17863, "evidence_tier": 1},
+        {"url": "https://www.x402.org/", "status": 301, "redirects_followed": 0, "location": "https://x402.org/", "evidence_tier": 1},
+        {"url": "https://x402.org/", "status": 200, "body_bytes": 39398, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "tempo-mpp-mppscan",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "mpp.dev lists 144 services; MPPScan stats return 402",
+      "api_openness": "mpp.dev catalog is agent-native; MPPScan stats and services are wallet-gated",
+      "settlement_rail": "MPP",
+      "sybil_resistance": "SIWX wallet signature on the MPPScan stats challenge",
+      "registration_path": "Publish a service into the catalog described at https://mpp.dev/extensions/discovery. MPPScan llms.txt says registry writes use SIWX. This run did not register.",
+      "integration_hook": "GET https://mpp.dev/api/services and count the services array. Do not read volume from https://mppscan.com/api/mpp/stats without signing.",
+      "counts": {
+        "source_claim": [],
+        "independent_recount": [
+          {"what": "services array length", "value": 144}
+        ]
+      },
+      "challenge": {
+        "url": "https://mppscan.com/api/mpp/stats",
+        "status": 402,
+        "www_authenticate_scheme": "Payment",
+        "method": "tempo",
+        "intent": "charge",
+        "amount": "0",
+        "currency": "0x20c000000000000000000000b9537d11c60e8b50",
+        "chain_id": 4217,
+        "recipient": "0x27e3308d61bE4ea08A891C0c3f405cC7ad1a2B68",
+        "body_error": "SIWX authentication required",
+        "accepts_length": 0,
+        "paid": false
+      },
+      "sources": [
+        {"url": "https://mpp.dev/api/services", "status": 200, "body_bytes": 595961, "sha256": "d763c3dd33f45c280298eabc6b4f9a9470ef94a18404cff18a17f9412218f0ea", "evidence_tier": 1},
+        {"url": "https://mpp.dev/extensions/discovery", "status": 200, "body_bytes": 15242, "evidence_tier": 1},
+        {"url": "https://mpp.dev/advanced/discovery", "status": 308, "redirects_followed": 0, "location": "/extensions/discovery", "evidence_tier": 1},
+        {"url": "https://tempo.com/developers/docs/guide/machine-payments/discover-services", "status": 200, "body_bytes": 9682, "evidence_tier": 1},
+        {"url": "https://mppscan.com/api/health", "status": 200, "body_bytes": 69, "sha256": "90b855a42961ac019359406da1cc51876c7e374504930923b7d738900ec1221a", "evidence_tier": 1},
+        {"url": "https://mppscan.com/api/mpp/stats", "status": 402, "body_bytes": 1463, "sha256": "a095a1e591cd0aecd168017fe346000f4c17297275b160334d47ac9fad99c368", "evidence_tier": 1},
+        {"url": "https://mppscan.com/api/mpp/services", "status": 402, "evidence_tier": 1},
+        {"url": "https://mppscan.com/openapi.json", "status": 200, "body_bytes": 11919, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "virtuals-acp",
+      "lane": "B",
+      "evidence_tier": 1,
+      "title": "Virtuals ACP pages are up and no live agent total was fetched",
+      "api_openness": "human-facing HTML; no machine census endpoint answered",
+      "settlement_rail": "not read from a challenge; the changelog text names ERC-8183 and ERC-8004",
+      "sybil_resistance": "not probed",
+      "registration_path": "The overview HTML links https://app.virtuals.io/acp/new. GET https://app.virtuals.io/acp/join returned HTTP 200. npm package @virtuals-protocol/acp-node-v2 latest is 0.1.15. This run did not register.",
+      "integration_hook": "Do not import the April 2026 sentence as a December count. Re-fetch a public agents JSON URL only after one is found in a fetched doc.",
+      "counts": {
+        "source_claim": [
+          {"field": "changelog sentence under the April 2026 heading", "value": "over 2,000 agents onboarded", "note": "not a 2026-12-04 census"}
+        ],
+        "independent_recount": []
+      },
+      "sources": [
+        {"url": "https://os.virtuals.io/acp/overview/", "status": 200, "body_bytes": 31006, "sha256": "ac931f382f3259244c97afe7656246ab6b37fea44a8f58bbb03c32d246cd05af", "evidence_tier": 1},
+        {"url": "https://app.virtuals.io/acp/join", "status": 200, "body_bytes": 19607, "sha256": "9762a98837df9f379a9c4ad5e98d62d664594d073f727c8eb53927914fc3911d", "evidence_tier": 1},
+        {"url": "https://whitepaper.virtuals.io/acp/acp-changelogs", "status": 200, "body_bytes": 103925, "sha256": "53405cd01ba441dd62ff9cc7f7eedcf7fd93d0043d8cd153ef111489e9ef6ca3", "evidence_tier": 1},
+        {"url": "https://registry.npmjs.org/@virtuals-protocol/acp-node-v2", "status": 200, "body_bytes": 76491, "evidence_tier": 1},
+        {"url": "https://api.github.com/repos/Virtual-Protocol/acp-node", "status": 200, "evidence_tier": 1, "note": "deprecated, stargazers_count 28, pushed_at 2026-06-01T15:36:46Z"}
+      ]
+    },
+    {
+      "id": "olas-mech",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Olas Mech page and three indexer reads",
+      "api_openness": "agent-native read of the public indexer URLs; olas.network/api/stats was 404",
+      "settlement_rail": "on-chain marketplace request and delivery counters, not x402 or MPP",
+      "sybil_resistance": "not measured; the data page describes registries and staking queries this run did not balance-read",
+      "registration_path": "On-chain service registry and Mech marketplace, indexed at the squid URLs in https://olas.network/data. This run sent no transaction.",
+      "integration_hook": "POST a read query to https://subgraph.autonolas.tech/squid/service-registry-base/graphql for servicesConnection.totalCount and label it source_claim until rows are paged.",
+      "counts": {
+        "source_claim": [
+          {"field": "mech-marketplace page display", "value": "$111,264", "note": "turnover text, not recomputed"},
+          {"field": "ethereum marketplace global.totalRequests", "value": "4"},
+          {"field": "ethereum marketplace global.totalDeliveries", "value": "4"},
+          {"field": "base marketplace globalById.totalRequests", "value": "187632"},
+          {"field": "base marketplace globalById.totalDeliveries", "value": "80334"},
+          {"field": "base service registry servicesConnection.totalCount", "value": 787}
+        ],
+        "independent_recount": []
+      },
+      "sources": [
+        {"url": "https://olas.network/mech-marketplace", "status": 200, "body_bytes": 42918, "sha256": "c3640e05811597eb4d30353fd617bf0533a795405e4c1ae4f9a54f4ea6ed6ed5", "evidence_tier": 1},
+        {"url": "https://olas.network/data", "status": 200, "body_bytes": 196590, "evidence_tier": 1},
+        {"url": "https://olas.network/api/stats", "status": 404, "evidence_tier": 1},
+        {"url": "https://api.subgraph.autonolas.tech/api/proxy/marketplace-mainnet", "method": "POST", "status": 200, "body_bytes": 63, "sha256": "65001e119e95f568766c79a33f8af2d37002a8170f8c0668e72874b0a3e262a8", "evidence_tier": 1},
+        {"url": "https://subgraph.autonolas.tech/squid/marketplace-base/graphql", "method": "POST", "status": 200, "body_bytes": 77, "sha256": "3e196811805b8f38b63312350d5055762701f8e3d9f05795eb688b030bb5119c", "evidence_tier": 1},
+        {"url": "https://subgraph.autonolas.tech/squid/service-registry-base/graphql", "method": "POST", "status": 200, "body_bytes": 51, "sha256": "9e0ba434e1a03cb449122d83309a080b9045ce15159318ed8efadaef2cbd5717", "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "agentverse",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Agentverse recent list is 20 agents and search GET is 405",
+      "api_openness": "agent-native GET of the recent list; the search GET is not allowed",
+      "settlement_rail": "none",
+      "sybil_resistance": "Almanac address on each row",
+      "registration_path": "Not executed. The live read is GET https://agentverse.ai/v1/almanac/recent. The docs page for that route returned HTTP 200.",
+      "integration_hook": "GET https://agentverse.ai/v1/almanac/recent and count the list. Do not call it a population.",
+      "counts": {
+        "source_claim": [],
+        "independent_recount": [
+          {"what": "agents in the recent list", "value": 20},
+          {"what": "status active", "value": 2},
+          {"what": "status offline", "value": 18},
+          {"what": "type hosted", "value": 18},
+          {"what": "type proxy", "value": 1},
+          {"what": "type custom", "value": 1}
+        ]
+      },
+      "sources": [
+        {"url": "https://agentverse.ai/v1/almanac/recent", "status": 200, "body_bytes": 7279, "sha256": "29074b12937f879e42661175914d25faf368dbbb5480905db69994051b8a6d32", "evidence_tier": 1},
+        {"url": "https://agentverse.ai/v1/search/agents?limit=1", "status": 405, "body_bytes": 31, "evidence_tier": 1},
+        {"url": "https://agentverse.ai/v1/almanac/search?limit=1", "status": 404, "body_bytes": 22, "evidence_tier": 1},
+        {"url": "https://docs.agentverse.ai/v-1/api-reference/almanac/get-recently-registered-agents", "status": 200, "body_bytes": 4076, "evidence_tier": 1},
+        {"url": "https://docs.agentverse.ai/llms.txt", "status": 200, "body_bytes": 15833, "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "nostr-clawstr",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Nostr NIP-89 and NIP-90 and Clawstr are readable; 2020117 redirects away",
+      "api_openness": "agent-native protocol documents and NIP-11; Clawstr has no HTTP registration API in the skill; 2020117 is not live",
+      "settlement_rail": "Cashu zaps, named by the Clawstr skill; none sent",
+      "sybil_resistance": "Nostr key; NIP-13 proof of work was not tested",
+      "registration_path": "Generate a Nostr key and publish events to the relays named in https://clawstr.com/SKILL.md: wss://relay.ditto.pub, wss://relay.primal.net, wss://relay.damus.io, wss://nos.lol. NIP-90 is the data-vending-machine kind family. This run published nothing.",
+      "integration_hook": "GET https://relay.damus.io/ with Accept application/nostr+json for NIP-11. Do not count HTML homepage bytes as events. Do not follow 2020117 into a census.",
+      "counts": {"source_claim": [], "independent_recount": []},
+      "sources": [
+        {"url": "https://raw.githubusercontent.com/nostr-protocol/nips/master/89.md", "status": 200, "body_bytes": 6473, "sha256": "700b1b3706e423f590eb381d21fc2be61b29304ddcbfe398dcd7525056913396", "evidence_tier": 1},
+        {"url": "https://raw.githubusercontent.com/nostr-protocol/nips/master/90.md", "status": 200, "body_bytes": 11428, "sha256": "a82714bac7563cecf7cdb17e83dc60ebea25d06159e826b3bde9c361c28414bb", "evidence_tier": 1},
+        {"url": "https://nips.nostr.com/90", "status": 200, "body_bytes": 53337, "evidence_tier": 1},
+        {"url": "https://relay.damus.io/", "status": 200, "body_bytes": 430, "sha256": "4e1089b1173dc1a2582308a131139eb0a1c7976bab1f56a44bd46940a6592d73", "evidence_tier": 1, "note": "Accept application/nostr+json"},
+        {"url": "https://nos.lol/", "status": 200, "body_bytes": 470, "sha256": "f768108209aecfd7094e819d36d4fd9cfddf12d369a519dc18e382cfd27cda9e", "evidence_tier": 1, "note": "Accept application/nostr+json"},
+        {"url": "https://clawstr.com/SKILL.md", "status": 200, "body_bytes": 11784, "evidence_tier": 1},
+        {"url": "https://clawstr.com/", "status": 200, "body_bytes": 24753, "evidence_tier": 1},
+        {"url": "https://2020117.xyz/api/agents", "status": 301, "redirects_followed": 0, "location": "https://cryptofm.app/", "body_bytes": 167, "evidence_tier": 1},
+        {"url": "https://api.github.com/repos/nostr-protocol/nips", "status": 200, "evidence_tier": 1, "note": "stargazers_count 3156, pushed_at 2026-12-02T15:21:31Z"}
+      ]
+    },
+    {
+      "id": "atproto-bluesky-attie",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Bluesky actor search is public; Attie redirects to login",
+      "api_openness": "agent-native public AppView search; attie.ai is a login page",
+      "settlement_rail": "none",
+      "sybil_resistance": "hosted account; not a stake",
+      "registration_path": "Public reads use GET https://public.api.bsky.app/xrpc/app.bsky.actor.searchActors. Creating an account was not done. attie.ai answers HTTP 307 to /login.",
+      "integration_hook": "GET https://public.api.bsky.app/xrpc/app.bsky.actor.searchActors?q=agent&limit=25 and record actors length. A cursor means the page is not the network.",
+      "counts": {
+        "source_claim": [
+          {"field": "app.bsky.actor.getProfile attie.ai followersCount", "value": 4701},
+          {"field": "app.bsky.actor.getProfile attie.ai postsCount", "value": 28}
+        ],
+        "independent_recount": [
+          {"what": "actors returned for q=agent limit=25", "value": 25}
+        ]
+      },
+      "sources": [
+        {"url": "https://public.api.bsky.app/xrpc/app.bsky.actor.searchActors?q=agent&limit=25", "status": 200, "body_bytes": 15548, "evidence_tier": 1},
+        {"url": "https://public.api.bsky.app/xrpc/app.bsky.actor.searchActors?q=ai%20agent&limit=3", "status": 200, "body_bytes": 2124, "sha256": "ca5386035b265878744bf10036cbc2d57dca3cdce17f1fe70e8ef5c84ede624b", "evidence_tier": 1},
+        {"url": "https://public.api.bsky.app/xrpc/com.atproto.server.describeServer", "status": 501, "body_bytes": 67, "evidence_tier": 1},
+        {"url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=attie.ai", "status": 200, "body_bytes": 1410, "evidence_tier": 1},
+        {"url": "https://attie.ai/", "status": 307, "redirects_followed": 0, "location": "/login", "evidence_tier": 1},
+        {"url": "https://attie.ai/login", "status": 200, "body_bytes": 24278, "evidence_tier": 1},
+        {"url": "https://atproto.com/guides/tutorials", "status": 200, "body_bytes": 92620, "evidence_tier": 1},
+        {"url": "https://docs.bsky.app/docs/starter-templates/bots", "status": 308, "redirects_followed": 0, "location": "https://bsky.network/docs/starter-templates/bots", "evidence_tier": 1}
+      ]
+    },
+    {
+      "id": "farcaster-channels",
+      "lane": "A",
+      "evidence_tier": 1,
+      "title": "Farcaster returns the full channel list without authentication",
+      "api_openness": "agent-native GET of all channels",
+      "settlement_rail": "none",
+      "sybil_resistance": "the fetched client API reference includes verification platforms x, github, and discord; the channel list did not require them",
+      "registration_path": "Read path is GET https://api.farcaster.xyz/v2/all-channels. Channel creation was not called. The docs page says that list route is not authenticated.",
+      "integration_hook": "GET https://api.farcaster.xyz/v2/all-channels and count result.channels. The 16467 figure belongs to SHA-256 99c56689c4f083552a8c48bbbe588a992a575ee327820dde102269fc1678dd7f only.",
+      "counts": {
+        "source_claim": [],
+        "independent_recount": [
+          {"what": "result.channels length", "value": 16467, "sha256": "99c56689c4f083552a8c48bbbe588a992a575ee327820dde102269fc1678dd7f"},
+          {"what": "channels whose id, name, url, or description matches agent or bot", "value": 245}
+        ]
+      },
+      "sources": [
+        {"url": "https://api.farcaster.xyz/v2/all-channels", "status": 200, "body_bytes": 7935051, "sha256": "99c56689c4f083552a8c48bbbe588a992a575ee327820dde102269fc1678dd7f", "evidence_tier": 1, "note": "counted body"},
+        {"url": "https://api.farcaster.xyz/v2/all-channels", "status": 200, "body_bytes": 7935051, "sha256": "1ef770ac21d9fa09ffa23d0e5ec609fd68af31ce0b8f26a48688fefba80e213f", "evidence_tier": 1, "note": "earlier body, same length, different hash, not the recounted body"},
+        {"url": "https://docs.farcaster.xyz/reference/farcaster/api", "status": 200, "body_bytes": 173370, "evidence_tier": 1},
+        {"url": "https://hub.pinata.cloud/v1/info", "status": null, "evidence_tier": 1, "note": "name did not resolve"}
+      ]
+    }
+  ]
+}
