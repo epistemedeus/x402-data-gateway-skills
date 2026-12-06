@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+Connection: close
+Access-Control-Allow-Headers: Content-Type, Accept, Accept-Language, MCP-Protocol-Version, X-API-Key
+Access-Control-Allow-Methods: POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: RateLimit, RateLimit-Policy, Retry-After, X-Request-Id, Content-Language, MCP-Protocol-Version
+Cache-Control: no-store
+Content-Language: en
+Content-Type: application/json; charset=utf-8
+Mcp-Protocol-Version: 2025-03-26
+Ratelimit: "anon-minute";r=29;t=60, "anon-day";r=9007199254740990;t=12960
+Ratelimit-Policy: "anon-minute";q=30;w=60, "anon-day";q=9007199254740991;w=86400
+Server: Google Frontend
+Strict-Transport-Security: max-age=31556926
+X-Content-Type-Options: nosniff
+X-Country-Code: US
+X-Request-Id: 5fb3d417-afa5-4d7e-a172-9f88c4c0f3f7
+Accept-Ranges: bytes
+Date: Wed, 02 Dec 2026 20:24:00 GMT
+X-Served-By: cache-cmh1290086-CMH
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1796243040.965292,VS0,VE856
+Vary: Accept, Accept-Language,cookie,authorization, x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+transfer-encoding: chunked
+

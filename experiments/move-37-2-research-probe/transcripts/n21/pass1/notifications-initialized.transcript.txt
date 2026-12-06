@@ -1,0 +1,59 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 159
+# curl_exit: 0
+# curl_writeout: 202 0
+# url: https://employerofrecord.ae/mcp
+# phase: notifications-initialized
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: employerofrecord.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 202 Accepted
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Transfer-Encoding: chunked
+Connection: close
+access-control-allow-headers: content-type, authorization, accept, mcp-protocol-version, mcp-session-id, last-event-id
+access-control-allow-methods: GET, POST, DELETE, OPTIONS
+access-control-allow-origin: *
+access-control-expose-headers: mcp-session-id, www-authenticate
+access-control-max-age: 600
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+referrer-policy: strict-origin-when-cross-origin
+rndr-id: 4e033bb7-bfbf-4edc
+Server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+CF-RAY: a63d0d742bcc64c2-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+
+
+##### BODY_SHA256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### BODY_BYTES
+0
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

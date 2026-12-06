@@ -1,0 +1,55 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:24:00Z
+# elapsed_ms: 424
+# curl_exit: 0
+# curl_writeout: 200 832
+# url: https://vera.waggle.ae/v1/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /v1/mcp HTTP/1.1
+Host: vera.waggle.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Alt-Svc: h3=":443"; ma=2592000
+Cache-Control: no-store
+Content-Length: 832
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 20:24:00 GMT
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Ratelimit-Limit: 600
+X-Ratelimit-Remaining: 600
+X-Ratelimit-Reset: 60
+X-Vera-Credits-Used: 0
+X-Xss-Protection: 0
+Connection: close
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"vera","title":"Vera by Waggle","version":"0.2.0"},"instructions":"Vera reads public web pages and searches the web: scrape, search, contacts, products, YouTube transcripts, company profiles, sitemaps and SEO audits. It also returns Google results with the page's features, forum threads, local and shopping listings, keyword ideas, a company's search footprint, a GEO citation radar and AI answers about a brand. initialize and tools/list are open; tools/call needs a Vera API key sent as 'Authorization: Bearer <key>', and each call is charged in credits exactly as it is over the REST API; a call that fails is not charged. New accounts get 3,000 free credits at https://vera.waggle.ae/signup."}}
+
+##### BODY_SHA256
+a993f498f7fae2911c3d343f1bdd39378c35b4dcc4ae656bccf20a80cc473f6c
+##### BODY_BYTES
+832
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

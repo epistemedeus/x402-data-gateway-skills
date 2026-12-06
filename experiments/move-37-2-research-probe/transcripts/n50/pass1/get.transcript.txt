@@ -1,0 +1,57 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:24:02Z
+# elapsed_ms: 184
+# curl_exit: 0
+# curl_writeout: 402 2
+# url: https://vibesprings.net/api/price/btc-usd
+# phase: get
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+GET /api/price/btc-usd HTTP/1.1
+Host: vibesprings.net
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Accept: application/json
+Connection: close
+
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 402 Payment Required
+Date: Wed, 02 Dec 2026 20:24:02 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: close
+Vary: Accept-Encoding
+Cache-Control: no-cache, no-store, must-revalidate
+Pragma: no-cache
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Content-Security-Policy: default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; font-src * data:; connect-src *;
+payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly92aWJlc3ByaW5ncy5uZXQvYXBpL3ByaWNlL2J0Yy11c2QiLCJkZXNjcmlwdGlvbiI6IlJlYWwtdGltZSBCVEMvVVNEIHByaWNlIGZlZWQgb3JhY2xlLiBSZXRyaWV2ZXMgbGl2ZSBzcG90IHJhdGUsIDI0aCBoaWdoL2xvdywgYW5kIHZvbHVtZSBkaXJlY3RseSBmcm9tIENvaW5iYXNlIEV4Y2hhbmdlLiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiIsInNlcnZpY2VOYW1lIjoiVmliZSBTcHJpbmdzIiwidGFncyI6WyJwcmljZSIsIm9yYWNsZSIsImNyeXB0byIsIm1hcmtldC1kYXRhIiwiYnRjLXVzZCJdLCJpY29uVXJsIjoiaHR0cHM6Ly92aWJlc3ByaW5ncy5uZXQvbG9nby5wbmcifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4MzhDMDYzMzEyNzE5MjIwYzY3NkU5ODhmMERFRTE0QjRlYzBlNDRDOCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsInF1ZXJ5UGFyYW1zIjp7fSwibWV0aG9kIjoiR0VUIn0sIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsidHlwZSI6ImNyeXB0b19zcG90Iiwic3ltYm9sIjoiQlRDIiwibmFtZSI6IkJUQyAvIFVTRCIsInByaWNlIjo2NDY2MS44OCwiY2hhbmdlMjRoIjotMi42OCwiaGlnaDI0aCI6NjY3NzQuMDUsImxvdzI0aCI6NjQ0OTEuODgsInZvbHVtZTI0aCI6NjMzMi45OCwiY3VycmVuY3kiOiJVU0QiLCJleGNoYW5nZSI6IkNvaW5iYXNlIiwicHJvY2Vzc2luZ1RpbWUiOiIxMjBtcyJ9fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJyZXF1aXJlZCI6W119fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19LCJjYXRlZ29yeSI6ImRhdGEtcHJvdmlkZXIiLCJ0YWdzIjpbInByaWNlIiwib3JhY2xlIiwiY3J5cHRvIiwibWFya2V0LWRhdGEiLCJidGMtdXNkIiwiYmFzZSIsImdhcyIsImV2bSJdfX19
+platform: hostinger
+panel: hpanel
+Content-Security-Policy: upgrade-insecure-requests
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+Server: hcdn
+alt-svc: h3=":443"; ma=86400
+x-hcdn-request-id: 4bbf41a4886cded3ab31a9f3c821ca15-bos-edge9
+
+
+
+##### RESPONSE_BODY
+{}
+
+##### BODY_SHA256
+44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+##### BODY_BYTES
+2
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

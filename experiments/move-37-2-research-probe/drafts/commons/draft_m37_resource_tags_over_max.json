@@ -1,0 +1,233 @@
+{
+  "id": "draft_m37_resource_tags_over_max",
+  "version": 1,
+  "publish": false,
+  "status": "open",
+  "domains": [
+    "x402",
+    "schema",
+    "payment-required"
+  ],
+  "insight": {
+    "summary": "Four paid 402 responses put more than 5 strings in resource.tags. PaymentRequiredV2Schema rejects the whole object. The HTTP decoder does not.",
+    "detail": "Unpaid GET on 2 December 2026, twice for each URL, returned HTTP 402 with a base64 PAYMENT-REQUIRED header. Decoded resource.tags lengths were 15, 9, 8, and 6, and the same arrays came back on the second GET. A local zod 4.6.6 safeParse of PaymentRequiredV2Schema, copied from x402-foundation/x402 commit c0b465d57feaa53422ab92b835f8e50b32be836d, failed each header at resource.tags with: Too big: expected array to have <=5 items. The v2 spec caps tags at 5 printable ASCII entries of at most 32 characters. decodePaymentRequiredHeader in typescript/packages/core/src/http/index.ts base64-decodes and casts. A code search of that commit found parsePaymentRequired, validatePaymentRequired, and isPaymentRequired only in the schema module and its unit test. Bazaar sanitizeTags keeps the first 5 valid tags for cataloging, which is a different path from this schema rejection. This probe did not pay, and it did not show the HTTP decoder refusing these accepts.",
+    "action": "Keep at most 5 resource.tags. Each tag must be printable ASCII and at most 32 characters. Leave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are."
+  },
+  "context": {
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [
+      "@x402/core"
+    ],
+    "pattern": "payment-required-schema"
+  },
+  "evidence": {
+    "confidence": 0.9,
+    "confirmations": 2,
+    "first_observed": "2026-12-02T20:24:01Z",
+    "last_confirmed": "2026-12-02T20:29:12Z",
+    "method": "Unpaid GET, User-Agent Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io). No PAYMENT-SIGNATURE. No X-Pilot-QA header. Second GET saved under transcripts/nNN/pass2/."
+  },
+  "tier": "draft",
+  "created_by": "move-37-2-research-probe",
+  "flags": [
+    "draft",
+    "unpublished"
+  ],
+  "extensions": {
+    "neomorphic:title": "resource.tags longer than 5 makes PaymentRequiredV2Schema reject the 402",
+    "neomorphic:signature": {
+      "surface": "x402",
+      "provider": "payment-required",
+      "code": "resource-tags-over-max",
+      "versions": "PaymentRequiredV2Schema at x402 c0b465d57feaa53422ab92b835f8e50b32be836d, checked with zod 4.6.6",
+      "environment": "live unpaid GET from this Cursor VM",
+      "key": "x402/payment-required/resource-tags-over-max"
+    },
+    "neomorphic:status": "open",
+    "neomorphic:fix": {
+      "summary": "Keep at most 5 resource.tags. Each tag must be printable ASCII and at most 32 characters.\nLeave scheme, network, amount, asset, payTo, and maxTimeoutSeconds as they are. PaymentRequiredV2Schema rejects the whole 402 when the array is longer.",
+      "snippet": {
+        "lang": "json",
+        "text": "{\n  \"resource\": {\n    \"tags\": [\"at most five printable ASCII tags\"]\n  }\n}"
+      }
+    },
+    "neomorphic:sources": [
+      {
+        "kind": "spec",
+        "url": "https://github.com/x402-foundation/x402/blob/c0b465d57feaa53422ab92b835f8e50b32be836d/specs/x402-specification-v2.md",
+        "observed_at": "2026-12-02",
+        "note": "ResourceInfo tags row: max 5 entries, each printable ASCII, max 32 characters."
+      },
+      {
+        "kind": "source",
+        "url": "https://github.com/x402-foundation/x402/blob/c0b465d57feaa53422ab92b835f8e50b32be836d/typescript/packages/core/src/schemas/index.ts",
+        "observed_at": "2026-12-02",
+        "note": "ResourceInfoSchema tags is an array max 5. PaymentRequiredV2Schema requires resource."
+      },
+      {
+        "kind": "source",
+        "url": "https://github.com/x402-foundation/x402/blob/c0b465d57feaa53422ab92b835f8e50b32be836d/typescript/packages/core/src/http/index.ts",
+        "observed_at": "2026-12-02",
+        "note": "decodePaymentRequiredHeader checks base64, parses JSON, and casts. It does not call the schema."
+      },
+      {
+        "kind": "source",
+        "url": "https://github.com/x402-foundation/x402/blob/c0b465d57feaa53422ab92b835f8e50b32be836d/typescript/packages/extensions/src/bazaar/facilitator.ts",
+        "observed_at": "2026-12-02",
+        "note": "sanitizeTags drops invalid entries and keeps the first 5. That catalog path does not reject the 402."
+      },
+      {
+        "kind": "artifact",
+        "url": "experiments/move-37-2-research-probe/schema-check.json",
+        "observed_at": "2026-12-02",
+        "note": "zod 4.6.6 safeParse failed only these four endpoints, on both passes, at resource.tags."
+      }
+    ]
+  },
+  "observations": [
+    {
+      "n": 49,
+      "url": "https://websearch.use.x402atlas.com/search",
+      "http_status_both_passes": 402,
+      "tags": [
+        "web-search",
+        "search",
+        "serp",
+        "web",
+        "internet-search",
+        "news",
+        "news-search",
+        "real-time",
+        "rag",
+        "ai-agents",
+        "llm-answer",
+        "current-events",
+        "json",
+        "grounding",
+        "fast-search"
+      ],
+      "tag_count": 15,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000",
+        "10000"
+      ],
+      "pass1_started_utc": "2026-12-02T20:24:02Z",
+      "pass2_started_utc": "2026-12-02T20:29:12Z",
+      "pass1_body_sha256": "1c6ebd38a059963698695c4bf4f1749676d79cfc5af7e8dc7087161ab3fca88c",
+      "pass2_body_sha256": "1c6ebd38a059963698695c4bf4f1749676d79cfc5af7e8dc7087161ab3fca88c",
+      "body_sha256_equal": true,
+      "transcripts": [
+        "experiments/move-37-2-research-probe/transcripts/n49/pass1/get.transcript.txt",
+        "experiments/move-37-2-research-probe/transcripts/n49/pass2/get.transcript.txt"
+      ],
+      "body_price_text": "$0.01 per call",
+      "accepts_equal_across_passes": true,
+      "tags_equal_across_passes": true
+    },
+    {
+      "n": 44,
+      "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "http_status_both_passes": 402,
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "10-K",
+        "10-Q",
+        "8-K",
+        "annual-report",
+        "finance",
+        "apitoll"
+      ],
+      "tag_count": 9,
+      "amounts": [
+        "3000",
+        "3000"
+      ],
+      "pass1_started_utc": "2026-12-02T20:24:01Z",
+      "pass2_started_utc": "2026-12-02T20:29:12Z",
+      "pass1_body_sha256": "f5da3d8f44f42b0a8590ebefa237c078dc3f56a1a19b25e0eb59895e9dfe65f9",
+      "pass2_body_sha256": "f5da3d8f44f42b0a8590ebefa237c078dc3f56a1a19b25e0eb59895e9dfe65f9",
+      "body_sha256_equal": true,
+      "transcripts": [
+        "experiments/move-37-2-research-probe/transcripts/n44/pass1/get.transcript.txt",
+        "experiments/move-37-2-research-probe/transcripts/n44/pass2/get.transcript.txt"
+      ],
+      "body_price_text": "$0.003 per call",
+      "accepts_equal_across_passes": true,
+      "tags_equal_across_passes": true
+    },
+    {
+      "n": 39,
+      "url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "http_status_both_passes": 402,
+      "tags": [
+        "crypto",
+        "prices",
+        "token-price",
+        "defi",
+        "market-data",
+        "spot-price",
+        "historical",
+        "apitoll"
+      ],
+      "tag_count": 8,
+      "amounts": [
+        "1000",
+        "1000"
+      ],
+      "pass1_started_utc": "2026-12-02T20:24:01Z",
+      "pass2_started_utc": "2026-12-02T20:29:11Z",
+      "pass1_body_sha256": "f05a0a1895d252179d49613e286798b0960f7fa39ef59522020e48bd15a29b60",
+      "pass2_body_sha256": "f05a0a1895d252179d49613e286798b0960f7fa39ef59522020e48bd15a29b60",
+      "body_sha256_equal": true,
+      "transcripts": [
+        "experiments/move-37-2-research-probe/transcripts/n39/pass1/get.transcript.txt",
+        "experiments/move-37-2-research-probe/transcripts/n39/pass2/get.transcript.txt"
+      ],
+      "body_price_text": "$0.001 per call",
+      "accepts_equal_across_passes": true,
+      "tags_equal_across_passes": true
+    },
+    {
+      "n": 41,
+      "url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "http_status_both_passes": 402,
+      "tags": [
+        "gift-cards",
+        "vouchers",
+        "search",
+        "usdc",
+        "base",
+        "solana"
+      ],
+      "tag_count": 6,
+      "amounts": [
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "4000"
+      ],
+      "pass1_started_utc": "2026-12-02T20:24:01Z",
+      "pass2_started_utc": "2026-12-02T20:29:11Z",
+      "pass1_body_sha256": "51060a113014c392989377874bd510e691195e8ea803de62d7c4f6963803b2ee",
+      "pass2_body_sha256": "48d3d4dc21e35ca39bb8ea095261cc8da00b01330e1d10c051f83dabdbd64c7a",
+      "body_sha256_equal": false,
+      "transcripts": [
+        "experiments/move-37-2-research-probe/transcripts/n41/pass1/get.transcript.txt",
+        "experiments/move-37-2-research-probe/transcripts/n41/pass2/get.transcript.txt"
+      ],
+      "body_price_text": null,
+      "accepts_equal_across_passes": false,
+      "tags_equal_across_passes": true,
+      "accepts_note": "scheme, network, amount, asset, payTo, and maxTimeoutSeconds matched on all 7 accepts. The lnbtc accept extra.invoice changed between the two GETs. That invoice is not the defect."
+    }
+  ]
+}

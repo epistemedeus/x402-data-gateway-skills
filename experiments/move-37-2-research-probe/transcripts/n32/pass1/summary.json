@@ -1,0 +1,74 @@
+{
+  "n": 32,
+  "url": "https://x402.tbs-digital.com/weather/current",
+  "kind": "x402",
+  "name": "Weather forecast by city name or coordinates: current temperature, feels-like, c",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://x402.tbs-digital.com/weather/current",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 413,
+    "curl_exit": 0,
+    "curl_writeout": "402 5214",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 8036,
+    "body_bytes": 5214,
+    "body_sha256": "39adc7c7e640bd042b188bcf1ebd7dd4c3d2f5a859b3fd59b336e57c1d0139d1",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 6952,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.tbs-digital.com/weather/current",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xd6fCE15298Fc9D60f867d9455D497177Da9BFB0a",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.tbs-digital.com/weather/current",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xd6fCE15298Fc9D60f867d9455D497177Da9BFB0a",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [
+      "payment-required, PAYMENT-RESPONSE, x-payment-response, x402-request-id, x402-price-usdc"
+    ],
+    "allow_origin": [
+      "*"
+    ],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:01Z",
+  "material": []
+}

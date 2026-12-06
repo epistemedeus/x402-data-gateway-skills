@@ -1,0 +1,246 @@
+== Info: Host keyring-agent.blockchhub.link:443 was resolved.
+== Info: IPv6: 2606:4700:3037::6815:29eb, 2606:4700:3030::ac43:c4b8
+== Info: IPv4: 104.21.41.235, 172.67.196.184
+== Info:   Trying 104.21.41.235:443...
+== Info: Connected to keyring-agent.blockchhub.link (104.21.41.235) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......Z...&..Lcj.f.....6#u.Bv=..hvX... 0.....l....9...y+..S...r.
+0040: ...?....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u...". ...keyring-agent.blockchhub.link...............
+00c0: ..........................http/1.1.........1.....*.(............
+0100: .............................+........-.....3.&.$... ...yS.;%A..
+0140: L...3w}.&S..]6..sh..............................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.....7.._:v.z...p0.9.......L..v..n 0.....l....9...y+..S...r.
+0040: ...?.........3.$... >z.........K.4.V.9..C5....g,.T.e.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....p
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2499 bytes (0x9c3)
+0000: ...........0...0..-...........vY..<...9....0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26100506
+0080: 5402Z..270103075357Z0.1.0...U....blockchhub.link0Y0...*.H.=....*
+00c0: .H.=....B...M...Nc.7....;...$..r|.g.P..^..%.G.P..y....."......@_
+0100: ......V..|....10..-0...U...........0...U.%..0...+.......0...U...
+0140: ....0.0...U...........CbAk...n...`Hk.0...U.#..0....w.5g......{..
+0180: y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0-.
+01c0: .U...&0$..blockchhub.link..*.blockchhub.link0...U. ..0.0...g....
+0200: .06..U.../0-0+.).'.%http://c.pki.goog/we1/f1t_GbxnVD0.crl0.....+
+0240: .....y............v.......S.jJ..WI.....,....d.............5.....
+0280: .G0E. tk.MV..>{...+..C...M..3.e. ..k8..!..[.h.~5...H:-]...-W.w.'
+02c0:  ..R.y....u.t..X..~..xz.*....i...).....E..D.......5f.....F0D. &.
+0300: .q.{.jU.|Ph.^P....U.._.%..s..(. ..._.=..&4....k......e%.....g..^
+0340: 0...*.H.=....H.0E.!.."...0....M..k.........pFu.....&. 1......w|.
+0380: p.K.Rh.P.K..NxQ.....|y.....0...0..%..........w.,"Jv.].....0...*.
+03c0: H.=...0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U
+0400: ....GTS Root R40...231213090000Z..290220140000Z0;1.0...U....US1.
+0440: 0...U....Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=
+0480: ....B..o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...
+04c0: &%....V...0..0...U...........0...U.%..0...+.........+.......0...
+0500: U.......0.......0...U.......w.5g......{..y{...80...U.#..0....L..
+0540: t.I6.....>.j....04..+........(0&0$..+.....0...http://i.pki.goog/
+0580: r4.crt0+..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0.
+05c0: ..g.....0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.
+0600: >dy....,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V..
+0640: ..~0..z0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE
+0680: 1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSi
+06c0: gn Root CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U
+0700: ....Google Trust Services LLC1.0...U....GTS Root R40v0...*.H.=..
+0740: ..+...".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G
+0780: .*...js..r9.)...._^X.e...e......s..j/.........0..0...U..........
+07c0: .0...U.%..0...+.........+.......0...U.......0....0...U.......L..
+0800: t.I6.....>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0
+0840: (0&..+.....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http
+0880: ://c.pki.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H............
+08c0: ..B........?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B
+0900: ..q...-.k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-
+0940: G...c~....k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<
+0980: ..8.A..^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[.....
+09c0: ...
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E. w>........)..z.../.l....Q.0.XI.j.!.....j<Z.<a...V.M.
+0040: y..L...!0......
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0{ }..y.=..k../..P.....Rv~.......<9.9c...)....Q{t
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0poGy.YO..j....z....6]v6z......G'qpL.........A...
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=blockchhub.link
+== Info:  start date: Oct  5 06:54:02 2026 GMT
+== Info:  expire date: Jan  3 07:53:57 2027 GMT
+== Info:  subjectAltName: host "keyring-agent.blockchhub.link" matched cert's "*.blockchhub.link"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 187 bytes (0xbb)
+0000: GET /api/send-native HTTP/1.1
+001f: Host: keyring-agent.blockchhub.link
+0044: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0084: ic.io)
+008c: Connection: close
+009f: Accept: application/json
+00b9: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....ky6...X.0..u,....*.'......v..z.Hy
+0040: .7.Q.C.'s1|a..Pj...R..~w!.UR..vWb.N9.....Z.Al!5....ml.B..lfW...8
+0080: ..l...%...*:m..Vrn.MG$rf..F.>%2x.sV...a{.'.........(|..ETLI`....
+00c0: k`...4._E....J.........^..".!.....zz..
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... .V.J......Y.[....S+....kx"Khu.g.9.q...X~O.}Y.....s...(.I
+0040: u.......Z`....._.O...9...21%..s.Y..T..|.......%o.C.6....1j.A>{..
+0080: TD......k.3|z$F..?....^F..............`.e&./Z...a..y.&....}..KjW
+00c0: ].....>..j:7.;......j..}.i8.......zz..
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 74 bytes (0x4a)
+0000: access-control-allow-headers: Content-Type, X-PAYMENT, PAYMENT-S
+0040: IGNATURE
+<= Recv header, 44 bytes (0x2c)
+0000: access-control-allow-methods: GET, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: access-control-allow-origin: *
+<= Recv header, 87 bytes (0x57)
+0000: access-control-expose-headers: PAYMENT-REQUIRED, PAYMENT-RESPONS
+0040: E, X-PAYMENT-RESPONSE
+<= Recv header, 31 bytes (0x1f)
+0000: access-control-max-age: 86400
+<= Recv header, 14 bytes (0xe)
+0000: vary: Origin
+<= Recv header, 87 bytes (0x57)
+0000: vary: rsc, next-router-state-tree, next-router-prefetch, next-ro
+0040: uter-segment-prefetch
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 1780 bytes (0x6f4)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9rZXlyaW5nLWFnZW
+0080: 50LmJsb2NrY2hodWIubGluay9hcGkvc2VuZC1uYXRpdmUiLCJkZXNjcmlwdGlvbi
+00c0: I6IlBheSB0aGUgc2VuZC1uYXRpdmUgZXhlY3V0aW9uIGZlZSAobmF0aXZlIGNvaW
+0100: 4gdHJhbnNmZXIpIiwibWltZVR5cGUiOiIifSwiYWNjZXB0cyI6W3sic2NoZW1lIj
+0140: oiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiI1MDAwMC
+0180: IsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQT
+01c0: AyOTEzIiwicGF5VG8iOiIweDE3Y2Q1M0MwNEQ3MDdlRjBEZDYxNUVGNTZjNjMzZj
+0200: AyOTE1YTc5MDUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzYwMCwiZXh0cmEiOnsibm
+0240: FtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX1dLCJleHRlbnNpb25zIjp7Im
+0280: VpcDI2MTJHYXNTcG9uc29yaW5nIjp7fSwiZXJjMjBBcHByb3ZhbEdhc1Nwb25zb3
+02c0: JpbmciOnt9LCJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cC
+0300: IsInF1ZXJ5UGFyYW1zIjp7fSwibWV0aG9kIjoiR0VUIn0sIm91dHB1dCI6eyJ0eX
+0340: BlIjoianNvbiIsImV4YW1wbGUiOnsic3RhdHVzIjoib2sifX19LCJzY2hlbWEiOn
+0380: siJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMT
+03c0: Ivc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOn
+0400: sidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3
+0440: RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIi
+0480: wiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QiLC
+04c0: Jwcm9wZXJ0aWVzIjp7fSwicmVxdWlyZWQiOltdLCJhZGRpdGlvbmFsUHJvcGVydG
+0500: llcyI6ZmFsc2V9fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdG
+0540: lvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdC
+0580: IsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbG
+05c0: UiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsic3RhdHVzIjp7InR5cG
+0600: UiOiJzdHJpbmciLCJlbnVtIjpbIm9rIl0sImRlc2NyaXB0aW9uIjoib2sgb25jZS
+0640: B0aGUgZXhlY3V0aW9uIGZlZSBpcyBzZXR0bGVkIn19LCJyZXF1aXJlZCI6WyJzdG
+0680: F0dXMiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX0sInJlcXVpcmVkIj
+06c0: pbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 284 bytes (0x11c)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=GTF%2FB9GaN4w3XHpt%2
+0080: BQDfBBg9GuYCDRBDOKuY1inTeK6rHvPnVygzOBiHKb0%2FUXtJq1Cd210pQB%2Bg
+00c0: 0LkrAqo7zcfTZWthzXh3VnlgihtycrV7Yjtww0CyhfI%2Fq%2BO0fEqDtwusDXik
+0100: 8h74BWSk%2BzfJTQ%3D%3D"}]}
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d7dbc26cdd8-CMH
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....+
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 2 bytes (0x2)
+0000: {}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

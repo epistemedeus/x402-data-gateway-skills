@@ -1,0 +1,51 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 208
+# curl_exit: 0
+# curl_writeout: 200 648
+# url: https://jasonlau.academy/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: jasonlau.academy
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 648
+Connection: close
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=rIgCamKpFK8MwAW2xxjGLIJzxycX7oSvebVMlNXH9ZARoqpqQZzJBzfmLJ%2F1JTuGJ0n6twpiSJVNfc0a7m%2BlTpylREZxjPLiVBqjVP3AyuCR2DNO7T7IRTci9xk4kn7fioAc"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a63d0d667d3d70b8-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false},"resources":{"listChanged":false}},"serverInfo":{"name":"jasonlau-academy","title":"Jason Lau: vibe coding classes for teens in Hong Kong","version":"1.0.0"},"instructions":"Answers parents' questions about Jason Lau's vibe coding classes for teens in Hong Kong, using only facts published on jasonlau.academy. Fees, dates and venue are not published: never guess them; offer to pass on an enquiry instead. Only call send_enquiry after the parent (or a student aged 16 or over) has given every detail and explicitly agreed to send it."}}
+
+##### BODY_SHA256
+8ac7d95f92e060b98e6247f2c1fa8f084654acfab4cadff71f91ec40762f8c66
+##### BODY_BYTES
+648
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

@@ -1,0 +1,47 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 167
+# curl_exit: 0
+# curl_writeout: 200 3949
+# url: https://tipline.brainy.ae/mcp
+# phase: tools-list
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: tipline.brainy.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+access-control-allow-origin: *
+cache-control: no-store
+content-type: application/json
+x-cloud-trace-context: ae3a81248bafe62ef6dd252e9b5322ef
+date: Wed, 02 Dec 2026 20:23:59 GMT
+server: Google Frontend
+Content-Length: 3949
+Connection: close
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"search_gta6_guide","title":"Search the GTA 6 guide","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"Search Tipline's sourced notes about Grand Theft Auto VI (characters, places, vehicles, weapons, activities, systems, release info; missions, cheats and collectibles as they are confirmed after launch). Returns short entries, each with its page URL and original sources. Only sourced facts; if nothing matches, the guide doesn't know yet.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"What to look for, in English, e.g. 'Ultimate Edition cars' or 'who is Cal'"},"type":{"type":"string","enum":["activity","character","cheat","collectible","mission","patch","topic","vehicle","weapon","zone"],"description":"Optional entry type filter"},"limit":{"type":"integer","minimum":1,"maximum":10,"default":5,"description":"How many entries to return (1 to 10)"}},"required":["query"]}},{"name":"get_gta6_entry","title":"Get one guide entry","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"Get one Tipline entry by id (ids come from search_gta6_guide or list_gta6_entries). Returns id, type, title, summary, spoiler flag, updated date, page url, tags, the full text as body_markdown and its original sources (url, publisher, date). An unknown id returns isError with 'entry not found'.","inputSchema":{"type":"object","properties":{"id":{"type":"string","description":"Entry id from search or list results, e.g. 'lucia-caminos'"}},"required":["id"]}},{"name":"list_gta6_entries","title":"List guide entries","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"List every Tipline entry, optionally filtered by type. Returns count and the entries sorted by type and title, each with id, type, title, summary, spoiler flag, updated date and page url (no body or sources: use get_gta6_entry for those).","inputSchema":{"type":"object","properties":{"type":{"type":"string","enum":["activity","character","cheat","collectible","mission","patch","topic","vehicle","weapon","zone"],"description":"Optional entry type filter, e.g. 'vehicle'"}}}},{"name":"gta6_release_times","title":"GTA 6 release time by country","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"When Grand Theft Auto VI (out November 19, 2026) unlocked in each country. Returns first_unlock_utc, first_region and regions, each with country, iso code, flag, time_zone, unlock_utc, unlock_local and basis (the rule that applies), plus the rules and sources behind them.","inputSchema":{"type":"object","properties":{"country":{"type":"string","description":"Optional country name or ISO code to filter, e.g. 'Brazil' or 'AE'"}}}},{"name":"get_gta6_cheats","title":"GTA 6 cheat codes","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"Confirmed Grand Theft Auto VI story-mode cheat codes: name, how to unlock it, and the D-pad sequence (PS5 and Xbox Series X|S), with the source entry. Only codes confirmed by several outlets are listed; there are no online cheats.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Optional filter by cheat name, e.g. 'ammo' or 'health'"}}}},{"name":"get_gta6_safe_codes","title":"GTA 6 safe codes","annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false},"description":"Known Grand Theft Auto VI safe combinations: code, location and how to find it, each with its entry URL and sources.","inputSchema":{"type":"object","properties":{"location":{"type":"string","description":"Optional filter by place, e.g. 'Little Cuba' or 'Vice City'"}}}}]}}
+
+##### BODY_SHA256
+09f2bbcdbc21bfcf201a0395b1e2ac52659f27549bb1a731a51d3d05329bfae4
+##### BODY_BYTES
+3949
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

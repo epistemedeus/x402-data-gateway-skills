@@ -1,0 +1,299 @@
+== Info: Host jasonlau.academy:443 was resolved.
+== Info: IPv6: 2606:4700:3035::ac43:bce9, 2606:4700:3033::6815:391e
+== Info: IPv4: 172.67.188.233, 104.21.57.30
+== Info:   Trying 172.67.188.233:443...
+== Info: Connected to jasonlau.academy (172.67.188.233) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......0..J..e.i|9 &.bp[%......X.}.M..q ...cZ.W."... xh..K.e.e...
+0040: @....F..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........jasonlau.academy............................
+00c0: .............http/1.1.........1.....*.(.........................
+0100: ................+........-.....3.&.$... ....f.v...g.1.^:{.+...AY
+0140: ................................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..G..2t...5GC..@"`....t0L..._2.... ...cZ.W."... xh..K.e.e...
+0040: @....F.......3.$... ..J.......e...N.....;._>JN=.t<...+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2537 bytes (0x9e9)
+0000: ...........0...0..T............:\...m.b....0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26111808
+0080: 5353Z..270216095350Z0.1.0...U....jasonlau.academy0Y0...*.H.=....
+00c0: *.H.=....B...O.0!".7.=@......gn...?d.....^.......r..t|....cFu...
+0100: .%.Dh...O`.(...W0..S0...U...........0...U.%..0...+.......0...U..
+0140: .....0.0...U.......N*..V$.._....5.>...0...U.#..0....w.5g......{.
+0180: .y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0I
+01c0: ..U...B0@..jasonlau.academy..www.jasonlau.academy..*.www.jasonla
+0200: u.academy0...U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.go
+0240: og/we1/ePdpPCfpTO8.crl0.....+.....y............w.Lc..........=..
+0280: ..D.7{_.........&.............H0F.!..x...4}.fK(t.,.4Ojs...h|..(.
+02c0: .....!..C..)...:.*rQ<.....AA.S....g...8.~.....sN.n.G..@...Tf..c.
+0300: CPqn..N..........K......I......G0E. %/..VC....,.X.....I..B.i....
+0340: g....!..@.y7...z~...dD.9....F..22...\..0...*.H.=....G.0D. ......
+0380: ..}.... a...s..6yw..j..V... <G.kR.r.`......n..@.O..'...f.I......
+03c0: .0...0..%..........w.,"Jv.].....0...*.H.=...0G1.0...U....US1"0 .
+0400: .U....Google Trust Services LLC1.0...U....GTS Root R40...2312130
+0440: 90000Z..290220140000Z0;1.0...U....US1.0...U....Google Trust Serv
+0480: ices1.0...U....WE10Y0...*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.
+04c0: @.\....7..|..K.................Y.,&...&%....V...0..0...U........
+0500: ...0...U.%..0...+.........+.......0...U.......0.......0...U.....
+0540: ..w.5g......{..y{...80...U.#..0....L..t.I6.....>.j....04..+.....
+0580: ...(0&0$..+.....0...http://i.pki.goog/r4.crt0+..U...$0"0 ......h
+05c0: ttp://c.pki.goog/r/r4.crl0...U. ..0.0...g.....0...*.H.=....h.0e.
+0600: 1....Q..C..u......@Az&....2-=....#H.R.>dy....,.nU..0&..h.b...~..
+0640: ..D~.LI..l.b4...~:..P.....}s..RAM..V....~0..z0..b.........0.3.C.
+0680: ....I=..0...*.H........0W1.0...U....BE1.0...U....GlobalSign nv-s
+06c0: a1.0...U....Root CA1.0...U....GlobalSign Root CA0...231115034321
+0700: Z..280128000042Z0G1.0...U....US1"0 ..U....Google Trust Services 
+0740: LLC1.0...U....GTS Root R40v0...*.H.=....+...".b...ts.h.`.C.5..0{
+0780: KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e
+07c0: ......s..j/.........0..0...U...........0...U.%..0...+.........+.
+0800: ......0...U.......0....0...U.......L..t.I6.....>.j....0...U.#..0
+0840: ...`{f.E....P/}..4....K06..+........*0(0&..+.....0...http://i.pk
+0880: i.goog/gsr1.crt0-..U...&0$0". ....http://c.pki.goog/r/gsr1.crl0.
+08c0: ..U. ..0.0...g.....0...*.H..............B........?c.....hH.9"s..
+0900: .N-.1......6...y.....j.{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G.
+0940: .. ........U.yu5,1[?e....B.....^.....-G...c~....k.......gX......
+0980: I.P[?:.%....\.yW.6...&.........>..n..<..8.A..^S.>. W...?H......j
+09c0: #....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 78 bytes (0x4e)
+0000: ...J...F0D. *..z..9.].Ei{x.s=ue..JG.:wf.f..$. s..........}......
+0040: .....[X)S.....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...00.t...A..K.......D...c..c(*.x....2.M..}.?..aqz'b
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0Y..]_..ia:.....j.0'..-*A..........f..6!.(/....K.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=jasonlau.academy
+== Info:  start date: Nov 18 08:53:53 2026 GMT
+== Info:  expire date: Feb 16 09:53:50 2027 GMT
+== Info:  subjectAltName: host "jasonlau.academy" matched cert's "jasonlau.academy"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....W
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 268 bytes (0x10c)
+0000: POST /mcp HTTP/1.1
+0014: Host: jasonlau.academy
+002c: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006c: ic.io)
+0074: Connection: close
+0087: Content-Type: application/json
+00a7: Accept: application/json, text/event-stream
+00d4: MCP-Protocol-Version: 2025-03-26
+00f6: Content-Length: 58
+010a: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....km....aH.......8.......t....zz.K.
+0040: ..Q....4.bx..#a~V.xqM.I`Q. ........LU["R8$....Ia.Fh.#.Gl=x.:y...
+0080: .+..w.=..?..<Z.0%.s.....no=3.wDk.r>dC..{".....=........}j ....i.
+00c0: -.o.M.R.0..\!..>.p.....$.....k.|......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... a.........Y.[....S+....k.....M;OR...A..1..>`.K..M...W.D.
+0040: ....T..$.....!...,.D|d.`.9I.5...1....s}. e......8..r|.fh.H,.M...
+0080: J..@.3..............&GTz...Z;?#.m..v..... ......4I..-)..5A.&H.I.
+00c0: ...k.X....K....6..#......\.C..........
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 5187
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=31536000
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 256 bytes (0x100)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=1CZMnwKGKZnHFKYA1GtG
+0080: 77RSE1O1EXyTEtjzXCYmvGCZ0RN8Yj4YWmkA9zcTjt0ffRP1hkU9OtJsA%2BE94v
+00c0: %2ByEo3C8F06tWKS4Cr9%2BXIYeEeRd2hVl0X2RPhE%2BPK%2FPDroeFhS"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d678f31d945-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 717 bytes (0x2cd)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"get_class_in
+0040: fo","title":"Class information","description":"Facts about Jason
+0080:  Lau's vibe coding (AI app building) classes for teens in Hong K
+00c0: ong: who they are for, what teens build, the tools used, the tea
+0100: ching language and how to enquire. Quotes only what jasonlau.aca
+0140: demy publishes. Fees, dates and venue are NOT published: say so 
+0180: and suggest enquiring; never guess them.","inputSchema":{"type":
+01c0: "object","properties":{},"additionalProperties":false},"annotati
+0200: ons":{"title":"Class information","readOnlyHint":true,"destructi
+0240: veHint":false,"idempotentHint":true,"openWorldHint":false}},{"na
+0280: me":"get_ai_tool_age_limits","title":"AI tool age limits in Hong
+02c0:  Kong","descr
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: iption":"Minimum ages, rules for under 18s and Hong Kong availab
+0040: ility for 12 AI tools (ChatGPT, Claude, Gemini, Copilot, Replit,
+0080:  Cursor and more), from Jason Lau's guide checked against each p
+00c0: rovider's terms in November 2026. Optionally filter by tool name
+0100: . Terms change, so tell parents to check the provider's page.","
+0140: inputSchema":{"type":"object","properties":{"tool":{"type":"stri
+0180: ng","maxLength":60,"description":"Part of a tool name, for examp
+01c0: le \"chatgpt\" or \"copilot\". Leave out for every tool."}},"add
+0200: itionalProperties":false},"annotations":{"title":"AI tool age li
+0240: mits in Hong Kong","readOnlyHint":true,"destructiveHint":false,"
+0280: idempotentHint":true,"openWorldHint":false}},{"name":"list_guide
+02c0: s","title":"Guides for parents","description":"Lists Jason Lau's
+0300:  guides and writing for parents of teens learning to build with 
+0340: AI, with URLs and one line summaries, in English and Traditional
+0380:  Chinese.","inputSchema":{"type":"object","properties":{"languag
+03c0: e":{"type":"string","enum":["en","zh-HK","all"],"default":"all",
+0400: "description":"Guides in English (en), Traditional Chinese (zh-H
+0440: K) or both (all)."}},"additionalProperties":false},"annotations"
+0480: :{"title":"Guides for parents","readOnlyHint":true,"destructiveH
+04c0: int":false,"idempotentHint":true,"openWorldHint":false}},{"name"
+0500: :"search","title":"Search the site","description":"Searches jaso
+0540: nlau.academy (class infor
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: mation, the AI tool age limits guide, site facts, and guides and
+0040:  writing for parents, in English and Traditional Chinese) by key
+0080: words. Returns ids, titles and URLs; use fetch with an id to rea
+00c0: d the full text.","inputSchema":{"type":"object","properties":{"
+0100: query":{"type":"string","maxLength":200,"description":"Keywords 
+0140: in English or Chinese, for example \"age limits chatgpt\" or \".
+0180: .....\"."}},"required":["query"],"additionalProperties":false},"
+01c0: annotations":{"title":"Search the site","readOnlyHint":true,"des
+0200: tructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+0240: },{"name":"fetch","title":"Read a page from the site","descripti
+0280: on":"Returns the full text of one search result from jasonlau.ac
+02c0: ademy, with its title, URL and metadata. Pass an id exactly as s
+0300: earch returned it.","inputSchema":{"type":"object","properties":
+0340: {"id":{"type":"string","minLength":1,"maxLength":120,"descriptio
+0380: n":"An id from search, for example \"class-info\" or \"writing:p
+03c0: ython-or-vibe-coding\"."}},"required":["id"],"additionalProperti
+0400: es":false},"annotations":{"title":"Read a page from the site","r
+0440: eadOnlyHint":true,"destructiveHint":false,"idempotentHint":true,
+0480: "openWorldHint":false}},{"name":"send_enquiry","title":"Send a c
+04c0: lass enquiry to Jason","description":"Passes a class enquiry to 
+0500: Jason Lau by email, the same way as the enquiry form on jasonlau
+0540: .academy. Use only when a
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  parent (or a student aged 16 or over) asks you to, after they h
+0040: ave given every field and explicitly agreed that you send their 
+0080: details to Jason. Never send for a student under 16 contacting J
+00c0: ason themselves; ask them to have a parent get in touch. Jason r
+0100: eplies with dates and fees. Set consent_to_email to true only wh
+0140: en the person has said yes to sending.","inputSchema":{"type":"o
+0180: bject","properties":{"submitted_by":{"type":"string","enum":["pa
+01c0: rent","student_16_plus"],"description":"Who is sending the enqui
+0200: ry."},"contact_name":{"type":"string","minLength":1,"maxLength":
+0240: 80,"description":"Name of the person Jason should reply to."},"c
+0280: ontact_method":{"type":"string","enum":["email","telegram","phon
+02c0: e"],"description":"How Jason should reply."},"contact":{"type":"
+0300: string","minLength":1,"maxLength":254,"description":"Email addre
+0340: ss, Telegram username (like @name) or phone number with country 
+0380: code (like +852)."},"teen_age":{"type":"integer","minimum":10,"m
+03c0: aximum":19,"description":"The student's age in years."},"message
+0400: ":{"type":"string","minLength":1,"maxLength":2000,"description":
+0440: "What the teen is interested in or wants to build, and any quest
+0480: ions, in the person's own words."},"reply_language":{"type":"str
+04c0: ing","enum":["en","zh-HK"],"default":"en","description":"Languag
+0500: e for Jason's reply."},"consent_to_email":{"type":"boolean","con
+0540: st":true,"description":"M
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....|
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 363 bytes (0x16b)
+0000: ust be true: the person agreed to send these details to Jason by
+0040:  email."}},"required":["submitted_by","contact_name","contact_me
+0080: thod","contact","teen_age","message","consent_to_email"],"additi
+00c0: onalProperties":false},"annotations":{"title":"Send a class enqu
+0100: iry to Jason","readOnlyHint":false,"destructiveHint":false,"idem
+0140: potentHint":false,"openWorldHint":true}}]}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..
