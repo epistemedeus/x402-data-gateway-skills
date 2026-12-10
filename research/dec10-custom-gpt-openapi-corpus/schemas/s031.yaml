@@ -1,0 +1,978 @@
+openapi: 3.1.0
+info:
+  title: NoteBuddy - OneNote Actions
+  version: 1.1.0
+  description: >-
+    Microsoft Graph OneNote-subset voor een Custom GPT, geoptimaliseerd voor het vinden, lezen, opslaan en bijwerken
+    van OneNote-notities. De GPT gebruikt eerst metadata en korte previews om relevante pagina's te vinden en haalt
+    pas daarna volledige HTML op. De API gebruikt gedelegeerde OAuth 2.0 Authorization Code-flow en werkt namens
+    de aangemelde gebruiker.
+servers:
+- url: https://graph.microsoft.com/v1.0
+  description: Microsoft Graph v1.0
+tags:
+- name: OneNote
+  description: OneNote-notitieblokken, secties en pagina's lezen en beheren.
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      description: OAuth 2.0 met gedelegeerde Microsoft Graph OneNote-permissies.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/organizations/oauth2/v2.0/token
+          scopes:
+            openid: OpenID Connect-aanmelding.
+            offline_access: Refresh tokens aanvragen.
+            https://graph.microsoft.com/Notes.ReadWrite: OneNote-notitieblokken lezen en wijzigen die voor de gebruiker
+              toegankelijk zijn.
+  schemas:
+    GraphError:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            innerError:
+              type: object
+              additionalProperties: true
+    OneNoteNotebook:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        displayName:
+          type: string
+        isDefault:
+          type: boolean
+          readOnly: true
+        isShared:
+          type: boolean
+          readOnly: true
+        userRole:
+          type: string
+          readOnly: true
+        createdDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        lastModifiedDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        sectionsUrl:
+          type: string
+          format: uri
+          readOnly: true
+        sectionGroupsUrl:
+          type: string
+          format: uri
+          readOnly: true
+        links:
+          type: object
+          additionalProperties: true
+          readOnly: true
+    OneNoteSection:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        displayName:
+          type: string
+        isDefault:
+          type: boolean
+          readOnly: true
+        createdDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        lastModifiedDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        pagesUrl:
+          type: string
+          format: uri
+          readOnly: true
+        links:
+          type: object
+          additionalProperties: true
+          readOnly: true
+        parentNotebook:
+          $ref: '#/components/schemas/OneNoteContainerRef'
+        parentSectionGroup:
+          $ref: '#/components/schemas/OneNoteContainerRef'
+    OneNotePage:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        title:
+          type: string
+        createdDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        lastModifiedDateTime:
+          type: string
+          format: date-time
+          readOnly: true
+        level:
+          type: integer
+          readOnly: true
+        order:
+          type: integer
+          readOnly: true
+        contentUrl:
+          type: string
+          format: uri
+          readOnly: true
+        links:
+          type: object
+          additionalProperties: true
+          readOnly: true
+        parentNotebook:
+          $ref: '#/components/schemas/OneNoteContainerRef'
+        parentSection:
+          $ref: '#/components/schemas/OneNoteContainerRef'
+    OneNoteNotebookCollectionResponse:
+      type: object
+      properties:
+        '@odata.context':
+          type: string
+          readOnly: true
+        '@odata.nextLink':
+          type: string
+          format: uri
+          readOnly: true
+        value:
+          type: array
+          items:
+            $ref: '#/components/schemas/OneNoteNotebook'
+      required:
+      - value
+    OneNoteSectionCollectionResponse:
+      type: object
+      properties:
+        '@odata.context':
+          type: string
+          readOnly: true
+        '@odata.nextLink':
+          type: string
+          format: uri
+          readOnly: true
+        value:
+          type: array
+          items:
+            $ref: '#/components/schemas/OneNoteSection'
+      required:
+      - value
+    OneNotePageCollectionResponse:
+      type: object
+      properties:
+        '@odata.context':
+          type: string
+          readOnly: true
+        '@odata.nextLink':
+          type: string
+          format: uri
+          readOnly: true
+        value:
+          type: array
+          items:
+            $ref: '#/components/schemas/OneNotePage'
+      required:
+      - value
+    NewNotebook:
+      type: object
+      additionalProperties: false
+      properties:
+        displayName:
+          type: string
+          maxLength: 128
+          description: Naam van het nieuwe OneNote-notitieblok.
+      required:
+      - displayName
+    NewSection:
+      type: object
+      additionalProperties: false
+      properties:
+        displayName:
+          type: string
+          maxLength: 50
+          description: Naam van de nieuwe OneNote-sectie.
+      required:
+      - displayName
+    OneNotePatchCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        target:
+          type: string
+          description: >-
+            Doelelement dat moet worden aangepast. Gebruik body of title zonder #. Voor een eigen data-id gebruik
+            je # gevolgd door de data-id. Voor een door Graph gegenereerde id gebruik je de id exact zoals teruggegeven
+            door includeIDs=true, zonder #.
+        action:
+          type: string
+          enum:
+          - append
+          - insert
+          - prepend
+          - replace
+          description: >-
+            Ondersteunde OneNote PATCH-actie. append/prepend werken op body, div, ol of ul; insert plaatst een sibling;
+            replace vervangt het doel en vereist voor de meeste elementen een door Graph gegenereerde id.
+        position:
+          type: string
+          enum:
+          - before
+          - after
+          description: Alleen relevant voor append of insert. after is standaard; before plaatst vóór of als eerste
+            kind.
+        content:
+          type: string
+          description: >-
+            Goed gevormde HTML voor append, insert, prepend of replace. Voor target=title mag dit de nieuwe titeltekst
+            zijn.
+      required:
+      - target
+      - action
+      - content
+    OneNoteContainerRef:
+      type: object
+      description: Compacte verwijzing naar een bovenliggend OneNote-object.
+      properties:
+        id:
+          type: string
+          readOnly: true
+        displayName:
+          type: string
+          readOnly: true
+        self:
+          type: string
+          format: uri
+          readOnly: true
+    OneNotePagePreview:
+      type: object
+      description: Korte tekstpreview waarmee een pagina kan worden beoordeeld zonder volledige HTML op te halen.
+      properties:
+        '@odata.context':
+          type: string
+          readOnly: true
+        previewText:
+          type: string
+          readOnly: true
+          description: Korte tekstsnippet uit de pagina; Microsoft Graph retourneert complete frases tot circa 300
+            tekens.
+  responses:
+    BadRequest:
+      description: Ongeldig verzoek.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GraphError'
+    Unauthorized:
+      description: Authenticatie ontbreekt of is mislukt.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GraphError'
+    Forbidden:
+      description: Onvoldoende Microsoft Graph-permissies.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GraphError'
+    NotFound:
+      description: De OneNote-resource is niet gevonden.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GraphError'
+    NoContent:
+      description: Operatie geslaagd; er is geen responsebody.
+paths:
+  /me/onenote/notebooks:
+    get:
+      tags:
+      - OneNote
+      operationId: listOneNoteNotebooks
+      x-openai-isConsequential: false
+      summary: Toon de OneNote-notitieblokken van de gebruiker
+      description: >-
+        Toon de OneNote-notitieblokken van de gebruiker of zoek er één op naam. Gebruik voor naamzoeken een
+        case-insensitive filter, bijv. contains(tolower(displayName),'werk'). Gebruik $skip voor volgende batches.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: $select
+        in: query
+        description: Beperk de teruggegeven eigenschappen.
+        schema:
+          type: string
+        example: id,displayName,isDefault,isShared,lastModifiedDateTime
+      - name: $filter
+        in: query
+        description: OData-filter, bijvoorbeeld "tolower(displayName) eq 'werk'".
+        schema:
+          type: string
+      - name: $orderby
+        in: query
+        schema:
+          type: string
+      - name: $top
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: $skip
+        in: query
+        description: Aantal resultaten overslaan voor paginering.
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Lijst met OneNote-notitieblokken.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteNotebookCollectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+      - OneNote
+      operationId: createOneNoteNotebook
+      x-openai-isConsequential: true
+      summary: Maak een nieuw OneNote-notitieblok
+      description: Gebruik deze actie alleen wanneer de gebruiker expliciet een nieuw notitieblok wil aanmaken.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewNotebook'
+      responses:
+        '201':
+          description: Aangemaakt OneNote-notitieblok.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteNotebook'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /me/onenote/notebooks/{notebook-id}:
+    get:
+      tags:
+      - OneNote
+      operationId: getOneNoteNotebook
+      x-openai-isConsequential: false
+      summary: Haal één OneNote-notitieblok op
+      description: Gebruik deze actie wanneer de notebook-id al bekend is en details van dat specifieke notitieblok
+        nodig zijn.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: notebook-id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: $select
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OneNote-notitieblok.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteNotebook'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /me/onenote/sections:
+    get:
+      tags:
+      - OneNote
+      operationId: listOneNoteSections
+      x-openai-isConsequential: false
+      summary: Zoek of toon secties uit alle toegankelijke OneNote-notitieblokken
+      description: >-
+        Zoek of toon secties over alle notitieblokken heen. Voorkeursactie om de doel-sectie te bepalen wanneer
+        alleen een naam bekend is. Gebruik $expand=parentNotebook,parentSectionGroup voor locatiecontext; omvat
+        ook secties in geneste section groups.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: $select
+        in: query
+        schema:
+          type: string
+        example: id,displayName,isDefault,lastModifiedDateTime,pagesUrl
+      - name: $expand
+        in: query
+        description: Voeg bovenliggende containers toe. Gebruik bij voorkeur parentNotebook,parentSectionGroup.
+        schema:
+          type: string
+        example: parentNotebook,parentSectionGroup
+      - name: $filter
+        in: query
+        description: OData-filter. Voor zoeken op naam kan bijvoorbeeld contains(tolower(displayName),'project')
+          worden gebruikt.
+        schema:
+          type: string
+      - name: $orderby
+        in: query
+        schema:
+          type: string
+      - name: $top
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: $skip
+        in: query
+        description: Aantal resultaten overslaan voor paginering.
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Lijst met OneNote-secties.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteSectionCollectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /me/onenote/notebooks/{notebook-id}/sections:
+    get:
+      tags:
+      - OneNote
+      operationId: listOneNoteNotebookSections
+      x-openai-isConsequential: false
+      summary: Toon de secties van een specifiek OneNote-notitieblok
+      description: >-
+        Gebruik deze actie wanneer het notitieblok al bekend is en de GPT de directe secties daarin wil tonen of
+        een sectie-id wil vinden. Voor een globale sectiezoekactie, ook door geneste section groups heen, gebruik
+        listOneNoteSections.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: notebook-id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: $select
+        in: query
+        schema:
+          type: string
+        example: id,displayName,isDefault,lastModifiedDateTime,pagesUrl
+      - name: $filter
+        in: query
+        description: OData-filter, bijvoorbeeld contains(tolower(displayName),'project').
+        schema:
+          type: string
+      - name: $orderby
+        in: query
+        schema:
+          type: string
+      - name: $expand
+        in: query
+        schema:
+          type: string
+        description: Ondersteunt parentNotebook en parentSectionGroup.
+        example: parentNotebook,parentSectionGroup
+      - name: $top
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: $skip
+        in: query
+        description: Aantal resultaten overslaan voor paginering.
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Lijst met secties.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteSectionCollectionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags:
+      - OneNote
+      operationId: createOneNoteSection
+      x-openai-isConsequential: true
+      summary: Maak een sectie in een OneNote-notitieblok
+      description: >-
+        Gebruik deze actie alleen wanneer de gebruiker expliciet een nieuwe sectie wil aanmaken. Maak niet automatisch
+        een sectie als een bestaande sectie geschikt is.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: notebook-id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewSection'
+      responses:
+        '201':
+          description: Aangemaakte OneNote-sectie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNoteSection'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /me/onenote/pages:
+    get:
+      tags:
+      - OneNote
+      operationId: listOneNotePages
+      x-openai-isConsequential: false
+      summary: Vind OneNote-pagina's op titel, datum en locatie
+      description: >-
+        Eerste stap bij "zoek mijn notitie over X". Zoekt paginametadata via OData; een title-filter doorzoekt NIET
+        de inhoud. Gebruik $expand=parentNotebook,parentSection voor locatie. Bij kandidaten: gebruik daarna
+        getOneNotePagePreview en pas daarna getOneNotePageContent.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: $select
+        in: query
+        schema:
+          type: string
+        example: id,title,createdDateTime,lastModifiedDateTime,contentUrl
+      - name: $expand
+        in: query
+        description: Voeg notebook- en sectiecontext toe aan paginaresultaten.
+        schema:
+          type: string
+        example: parentNotebook,parentSection
+      - name: $filter
+        in: query
+        description: OData-filter. Voor zoeken op titel kan bijvoorbeeld contains(tolower(title),'vergadering')
+          worden gebruikt.
+        schema:
+          type: string
+      - name: $orderby
+        in: query
+        schema:
+          type: string
+        example: lastModifiedDateTime desc
+      - name: $top
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: $skip
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Lijst met OneNote-pagina's.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNotePageCollectionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /me/onenote/sections/{section-id}/pages:
+    get:
+      tags:
+      - OneNote
+      operationId: listOneNoteSectionPages
+      x-openai-isConsequential: false
+      summary: Toon pagina's uit een specifieke OneNote-sectie
+      description: >-
+        Gebruik deze actie wanneer de section-id bekend is en alleen pagina’s uit die sectie nodig zijn. Gebruik
+        title-filters alleen voor paginatitels; voor inhoudscontrole gebruik getOneNotePagePreview of getOneNotePageContent.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: section-id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: $select
+        in: query
+        schema:
+          type: string
+        example: id,title,createdDateTime,lastModifiedDateTime,contentUrl
+      - name: $expand
+        in: query
+        schema:
+          type: string
+        description: Voeg parentNotebook en/of parentSection toe.
+        example: parentNotebook,parentSection
+      - name: $filter
+        in: query
+        description: OData-filter, bijvoorbeeld contains(tolower(title),'project').
+        schema:
+          type: string
+      - name: $orderby
+        in: query
+        schema:
+          type: string
+        example: lastModifiedDateTime desc
+      - name: $top
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: $skip
+        in: query
+        description: Aantal resultaten overslaan voor paginering.
+        schema:
+          type: integer
+          minimum: 0
+      - name: pagelevel
+        in: query
+        description: Zet op true om niveau en volgorde van pagina’s binnen de sectie terug te krijgen.
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: Lijst met OneNote-pagina's.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNotePageCollectionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags:
+      - OneNote
+      operationId: createOneNotePage
+      x-openai-isConsequential: true
+      summary: Maak een nieuwe OneNote-pagina in een sectie
+      description: >-
+        Gebruik wanneer de gebruiker expliciet informatie als NIEUWE pagina wil opslaan. Bepaal eerst de section-id
+        met listOneNoteSections of listOneNoteNotebookSections. Maak geen nieuw notebook/sectie tenzij gevraagd.
+        Verstuur volledig HTML-document; <title> bepaalt de paginatitel.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: section-id
+        in: path
+        required: true
+        description: Unieke ID van de doel-sectie.
+        schema:
+          type: string
+      requestBody:
+        required: true
+        description: Volledig HTML-document voor de nieuwe OneNote-pagina.
+        content:
+          text/html:
+            schema:
+              type: string
+              example: >-
+                <!DOCTYPE html><html><head><title>Gespreksnotitie - Project X</title></head><body><h1>Gespreksnotitie
+                - Project X</h1><h2>Samenvatting</h2><p>...</p><h2>Besluiten</h2><ul><li>...</li></ul><h2>Acties</h2><ul><li>...</li></ul></body></html>
+      responses:
+        '201':
+          description: Aangemaakte OneNote-pagina.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNotePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /me/onenote/pages/{page-id}:
+    get:
+      tags:
+      - OneNote
+      operationId: getOneNotePage
+      x-openai-isConsequential: false
+      summary: Haal metadata van één OneNote-pagina op
+      description: >-
+        Gebruik deze actie alleen wanneer metadata of bovenliggende locatie van een specifieke, bekende pagina nodig
+        is. Voor inhoud gebruik getOneNotePagePreview of getOneNotePageContent.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: page-id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: $select
+        in: query
+        schema:
+          type: string
+      - name: $expand
+        in: query
+        schema:
+          type: string
+        description: Voeg parentNotebook en/of parentSection toe.
+        example: parentNotebook,parentSection
+      - name: pagelevel
+        in: query
+        description: Zet op true om niveau en volgorde binnen de sectie terug te krijgen.
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: Metadata van de OneNote-pagina.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNotePage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+      - OneNote
+      operationId: deleteOneNotePage
+      x-openai-isConsequential: true
+      summary: Verwijder een OneNote-pagina
+      description: >-
+        Gebruik deze destructieve actie alleen wanneer de gebruiker expliciet vraagt een specifieke OneNote-pagina
+        te verwijderen. Gebruik PATCH niet om een volledig paginaverwijdering te simuleren.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: page-id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /me/onenote/pages/{page-id}/preview:
+    get:
+      tags:
+      - OneNote
+      operationId: getOneNotePagePreview
+      x-openai-isConsequential: false
+      summary: Lees een korte tekstpreview van een OneNote-pagina
+      description: >-
+        Gebruik na listOneNotePages om snel te checken of een kandidaat-pagina relevant is. Bevat een korte
+        tekstsnippet (~300 tekens), compacter dan volledige HTML. Gebruik daarna getOneNotePageContent indien nodig.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: page-id
+        in: path
+        required: true
+        description: Unieke ID van de kandidaat-OneNote-pagina.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Korte preview van de OneNote-pagina.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OneNotePagePreview'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /me/onenote/pages/{page-id}/content:
+    get:
+      tags:
+      - OneNote
+      operationId: getOneNotePageContent
+      x-openai-isConsequential: false
+      summary: Lees de HTML-inhoud van een OneNote-pagina
+      description: >-
+        Lees de VOLLEDIGE HTML van een relevante pagina. Roep niet voor elke kandidaat aan: gebruik eerst
+        listOneNotePages en getOneNotePagePreview. Gebruik includeIDs=true alleen direct vóór een gerichte PATCH.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: page-id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: includeIDs
+        in: query
+        description: >-
+          Voeg door Graph gegenereerde element-id’s toe voor gerichte updates. Gebruik true alleen wanneer daarna
+          updateOneNotePageContent op een specifiek element nodig is.
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: HTML-inhoud van de OneNote-pagina.
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+      - OneNote
+      operationId: updateOneNotePageContent
+      x-openai-isConsequential: true
+      summary: Werk de inhoud of titel van een bestaande OneNote-pagina bij
+      description: >-
+        Werk een BESTAANDE pagina bij. Toevoegen onderaan: target=body, action=append. Titelwijziging: target=title,
+        action=replace. Voor een element: lees eerst met includeIDs=true. Behoud inhoud tenzij vervanging gevraagd is.
+      security:
+      - OAuth2:
+        - https://graph.microsoft.com/Notes.ReadWrite
+      parameters:
+      - name: page-id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                commands:
+                  type: array
+                  minItems: 1
+                  items:
+                    $ref: '#/components/schemas/OneNotePatchCommand'
+              required:
+              - commands
+            examples:
+              appendConversationSummary:
+                summary: Voeg een gespreks- of projectsamenvatting onderaan toe
+                value:
+                  commands:
+                  - target: body
+                    action: append
+                    content: <h2>Update</h2><p>Nieuwe samenvatting.</p><ul><li>Actiepunt 1</li></ul>
+              renamePage:
+                summary: Wijzig de paginatitel
+                value:
+                  commands:
+                  - target: title
+                    action: replace
+                    content: Nieuwe paginatitel
+        description: Eén of meer OneNote patch-commands. Gebruik alleen append, insert, prepend of replace.
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+security:
+- OAuth2: []

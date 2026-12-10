@@ -1,0 +1,175 @@
+openapi: 3.1.0
+info:
+  title: Forevergreen Studio for Dot
+  version: 1.0.0
+  description: Submit private photo posts and respond to revision requests from a Forevergreen Studio admin.
+servers:
+  - url: https://REPLACE-WITH-YOUR-NETLIFY-HOST.example
+security:
+  - dotToken: []
+paths:
+  /api/studio/dot/submit:
+    post:
+      operationId: submitPhotoPost
+      summary: Submit one photo post for private review
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sourceId, batchId, batchName, caption, hashtags, warnings, platforms, openaiFileIdRefs]
+              properties:
+                sourceId:
+                  $ref: '#/components/schemas/StableId'
+                batchId:
+                  $ref: '#/components/schemas/StableId'
+                batchName:
+                  type: string
+                  maxLength: 120
+                caption:
+                  type: string
+                  maxLength: 5000
+                hashtags:
+                  $ref: '#/components/schemas/Hashtags'
+                warnings:
+                  $ref: '#/components/schemas/Warnings'
+                platforms:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+                    enum: [instagram, facebook, threads, x, tiktok, youtube-community]
+                openaiFileIdRefs:
+                  $ref: '#/components/schemas/PhotoAttachment'
+      responses:
+        '201':
+          $ref: '#/components/responses/Submission'
+        '200':
+          $ref: '#/components/responses/Submission'
+        '409':
+          description: Source ID or duplicate content conflicts with an earlier post.
+  /api/studio/dot/revisions:
+    get:
+      operationId: listRevisionRequests
+      summary: Retrieve pending caption regeneration or photo edit requests
+      x-openai-isConsequential: false
+      parameters:
+        - in: query
+          name: after
+          schema:
+            $ref: '#/components/schemas/StableId'
+      responses:
+        '200':
+          description: Up to 50 pending requests. Pass next as after to continue.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next]
+                properties:
+                  next:
+                    type: [string, 'null']
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        postId: { type: string }
+                        version: { type: integer }
+                        kind: { type: string, enum: [caption, image] }
+                        instructions: { type: string }
+                        brandingAuthorized: { type: boolean }
+                        caption: { type: string }
+                        hashtags:
+                          $ref: '#/components/schemas/Hashtags'
+                        warnings:
+                          $ref: '#/components/schemas/Warnings'
+                        imageUrl:
+                          type: string
+                          description: Relative image path requiring the Dot bearer token.
+  /api/studio/dot/resolve:
+    post:
+      operationId: deliverRevision
+      summary: Deliver revised copy or an edited photo for fresh human review
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId, kind, warnings]
+              properties:
+                requestId:
+                  $ref: '#/components/schemas/StableId'
+                kind:
+                  type: string
+                  enum: [caption, image]
+                caption:
+                  type: string
+                  maxLength: 5000
+                  description: Required for a caption revision.
+                hashtags:
+                  $ref: '#/components/schemas/Hashtags'
+                openaiFileIdRefs:
+                  $ref: '#/components/schemas/PhotoAttachment'
+                warnings:
+                  $ref: '#/components/schemas/Warnings'
+      responses:
+        '200':
+          description: Revision recorded, or an identical response was previously recorded.
+        '409':
+          description: The request was cancelled, superseded or completed with a different result.
+components:
+  securitySchemes:
+    dotToken:
+      type: http
+      scheme: bearer
+  schemas:
+    StableId:
+      type: string
+      pattern: '^[a-zA-Z0-9_-]{1,100}$'
+      description: A stable identifier. Reuse the same source ID when retrying an identical submission.
+    Hashtags:
+      type: array
+      maxItems: 30
+      items:
+        type: string
+        description: Include the leading hash and omit whitespace.
+        maxLength: 100
+    PhotoAttachment:
+      type: array
+      description: Attach exactly one JPEG, PNG or WebP photo up to 4 MiB. Required for submission and image revisions.
+      minItems: 1
+      maxItems: 1
+      items:
+        type: string
+    Warnings:
+      type: object
+      required: [factual, attribution]
+      properties:
+        factual:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 500
+        attribution:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 500
+  responses:
+    Submission:
+      description: Post identifier and whether it was an identical retry.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id: { type: string }
+              duplicate: { type: boolean }

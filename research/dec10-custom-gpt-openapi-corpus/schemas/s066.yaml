@@ -1,0 +1,153 @@
+openapi: 3.1.0
+info:
+  title: DART FINDER Agent API
+  version: 4.0.0
+  description: DART lookup with a reusable, encrypted per-user connection code. No time expiry or shared GPT API
+    key.
+servers:
+- url: https://dart-navigator-v69n.onrender.com
+  description: DART FINDER API. Change if the actual API host changes.
+security: []
+paths:
+  /api/agent/query:
+    post:
+      operationId: queryDisclosureNavigator
+      summary: Query DART financial disclosures in Korean natural language
+      description: Read DART financial data using the user encrypted connection code from /agent-connect. Codes
+        have no time expiry and survive restarts while the server encryption secret is unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - question
+              - sessionToken
+              properties:
+                question:
+                  type: string
+                  minLength: 2
+                  maxLength: 300
+                  description: Korean-language natural-language financial question
+                  examples:
+                  - 대한전선 2026년 상반기 연결 기준 영업이익률
+                  - 대한전선 최근 4개년 상반기 매출액
+                  - 대한전선 2024~2026 매출과 영업이익 비교
+                sessionToken:
+                  type: string
+                  pattern: ^dn1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{54}\.[A-Za-z0-9_-]{22}$
+                  minLength: 98
+                  maxLength: 98
+                  description: Entire case-sensitive dn1. connection code supplied by this user. Never invent a
+                    code or use a raw DART key.
+      responses:
+        '200':
+          description: Query completed. Check the found property before presenting any numbers.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/AgentSuccess'
+                - $ref: '#/components/schemas/AgentNotFound'
+        '400':
+          description: Invalid question
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentNotFound'
+        '401':
+          description: Missing, invalid, old-format or tampered connection code, or server encryption secret changed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentNotFound'
+        '502':
+          description: OpenDART or upstream request failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentNotFound'
+        '429':
+          description: Too many lookup requests. Retry after one minute.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentNotFound'
+        '503':
+          description: Server AGENT_CONNECTION_SECRET has not been configured.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentNotFound'
+      x-openai-isConsequential: false
+      security: []
+components:
+  schemas:
+    AgentNotFound:
+      type: object
+      required:
+      - found
+      - message
+      properties:
+        found:
+          type: boolean
+          const: false
+        message:
+          type: string
+    AgentSuccess:
+      type: object
+      required:
+      - found
+      properties:
+        found:
+          type: boolean
+          const: true
+        company:
+          type: string
+        period:
+          type: string
+        basis:
+          type: string
+          description: Consolidated (연결 기준) or separate (별도 기준)
+        notice:
+          type:
+          - string
+          - 'null'
+        metric:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
+        headline:
+          type: string
+        lines:
+          type: array
+          items:
+            type: string
+        formula:
+          type:
+          - string
+          - 'null'
+        citation:
+          type: string
+          description: DART receipt/source link as returned by the server
+        disclaimer:
+          type:
+          - string
+          - 'null'
+        series:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        matrix:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        query:
+          type: object
+          additionalProperties: true
+      additionalProperties: true

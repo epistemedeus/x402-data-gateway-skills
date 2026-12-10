@@ -1,0 +1,701 @@
+openapi: 3.1.0
+info:
+  title: StitchHub Factory Operations API
+  description: Comprehensive AI Actions for StitchHub Garment Production Management. Allows ChatGPT to analyze worker productivity rankings, salary calculations, daily piecework, attendance, finances, and exports in English, Tamil, and Tanglish.
+  version: 1.0.0
+servers:
+  - url: https://tex-server.vercel.app
+paths:
+  /api/mcp/execute:
+    post:
+      operationId: executeTool
+      x-openai-isConsequential: false
+      summary: Universal tool executor
+      description: Run any StitchHub management tool by name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tool_name
+              properties:
+                tool_name:
+                  type: string
+                  description: The name of the StitchHub tool to run
+                arguments:
+                  type: object
+                  description: Key-value parameters for the tool
+                  properties:
+                    query:
+                      type: string
+                      description: Optional query parameter
+      responses:
+        '200':
+          description: Tool response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Operation success status
+                  message:
+                    type: string
+                    description: Response summary message
+
+  /api/mcp/tools/get_worker_productivity_analytics:
+    post:
+      operationId: getWorkerProductivityAnalytics
+      x-openai-isConsequential: false
+      summary: Get worker productivity and top performers ranking
+      description: Returns top performing workers, efficiency ranking, total piece output, and work days for this month or date range. Perfect for questions like 'Who performed best?' or 'Who stitched the most pieces?'.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month string ('2026-09', 'this month', 'indha maasam')
+                year:
+                  type: integer
+                  description: Optional year (e.g. 2026)
+      responses:
+        '200':
+          description: Worker productivity rankings and top performers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_salary_analytics:
+    post:
+      operationId: getSalaryAnalytics
+      x-openai-isConsequential: false
+      summary: Get salary analytics and highest earners breakdown
+      description: Returns worker piece-rate earnings, salary earned vs paid, average per worker, and individual earnings ranking. Perfect for 'Who earned the highest salary?' or 'What are our salary expenses?'.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month string ('2026-09', 'this month', 'indha maasam')
+                year:
+                  type: integer
+                  description: Optional year (e.g. 2026)
+      responses:
+        '200':
+          description: Factory salary and earnings breakdown
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_financial_overview:
+    post:
+      operationId: getFinancialOverview
+      x-openai-isConsequential: false
+      summary: Get factory financial overview
+      description: Retrieve total revenue, expenses, net profit, margins, and labor cost ratios.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month string (e.g. '2026-09' or 'this month')
+                year:
+                  type: integer
+                  description: Optional year (e.g. 2026)
+      responses:
+        '200':
+          description: Financial overview data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_profit_margin_analysis:
+    post:
+      operationId: getProfitMarginAnalysis
+      x-openai-isConsequential: false
+      summary: Get profit margin and break-even analysis
+      description: Returns gross margins, net profit margin, revenue per worker, and profit per worker.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month string
+                year:
+                  type: integer
+                  description: Optional year
+      responses:
+        '200':
+          description: Profit margin metrics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_work_statistics:
+    post:
+      operationId: getWorkStatistics
+      x-openai-isConsequential: false
+      summary: Get daily work piece volume statistics
+      description: Returns total units stitched, total piece earnings, and work breakdown by garment task.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month filter
+                worker:
+                  type: string
+                  description: Optional worker name or ID filter
+      responses:
+        '200':
+          description: Work statistics summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/record_daily_work:
+    post:
+      operationId: recordDailyWork
+      x-openai-isConsequential: false
+      summary: Log completed piecework for a worker
+      description: Records units completed by a worker. Automatically calculates piece earnings and marks attendance as PRESENT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - worker
+                - description
+                - quantity
+                - pricePerUnit
+              properties:
+                worker:
+                  type: string
+                  description: Worker name or ID (e.g. 'Ramesh' or '12')
+                description:
+                  type: string
+                  description: Stitching task or item name (e.g. 'Collar Attachment')
+                quantity:
+                  type: integer
+                  description: Number of pieces stitched
+                pricePerUnit:
+                  type: number
+                  description: Rate per piece in currency
+                date:
+                  type: string
+                  description: Date of work ('today', 'yesterday', 'innaiku', 'YYYY-MM-DD')
+      responses:
+        '200':
+          description: Confirmation and calculation of recorded work
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_daily_attendance:
+    post:
+      operationId: getDailyAttendance
+      x-openai-isConsequential: false
+      summary: Get attendance for a date
+      description: Returns list of workers present, absent, and half-day for a specified date.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  description: Date to check ('today', 'yesterday', 'innaiku', 'YYYY-MM-DD')
+      responses:
+        '200':
+          description: Daily attendance roster
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_attendance_summary:
+    post:
+      operationId: getAttendanceSummary
+      x-openai-isConsequential: false
+      summary: Get attendance summary and rates
+      description: Returns overall factory attendance rate percentage, present vs absent counts.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Month or date range expression ('this month', 'indha maasam')
+      responses:
+        '200':
+          description: Attendance rate summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/record_manual_attendance:
+    post:
+      operationId: recordManualAttendance
+      x-openai-isConsequential: false
+      summary: Mark worker attendance
+      description: Manually set worker attendance to PRESENT, ABSENT, or HALF_DAY.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - worker
+                - status
+              properties:
+                worker:
+                  type: string
+                  description: Worker name or ID
+                status:
+                  type: string
+                  enum: [PRESENT, ABSENT, HALF_DAY]
+                  description: Attendance status
+                date:
+                  type: string
+                  description: Date ('today', 'yesterday', 'innaiku', 'YYYY-MM-DD')
+      responses:
+        '200':
+          description: Attendance confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/list_workers:
+    post:
+      operationId: listWorkers
+      x-openai-isConsequential: false
+      summary: List all factory workers
+      description: Retrieve names, roles, and profiles of all workers in StitchHub.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                search:
+                  type: string
+                  description: Optional search filter by name or role
+      responses:
+        '200':
+          description: List of workers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_user_statistics:
+    post:
+      operationId: getUserStatistics
+      x-openai-isConsequential: false
+      summary: Get workforce statistics
+      description: Returns total workers count and distribution by role.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  description: Optional role filter
+      responses:
+        '200':
+          description: Workforce statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_worker_salary_breakdown:
+    post:
+      operationId: getWorkerSalaryBreakdown
+      x-openai-isConsequential: false
+      summary: Get individual worker salary breakdown
+      description: Returns detailed salary, piece earnings, and payment history for a specific worker.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - worker
+              properties:
+                worker:
+                  type: string
+                  description: Worker name or ID (e.g. 'Saranya' or '14')
+                month:
+                  type: string
+                  description: Optional month filter ('2026-09' or 'this month')
+      responses:
+        '200':
+          description: Worker salary details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/list_work_descriptions:
+    post:
+      operationId: listWorkDescriptions
+      x-openai-isConsequential: false
+      summary: List garment tasks and piece rates
+      description: Returns garment work descriptions (e.g. Sleeve Stitching, Collar Attachment) and their unit rates.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                search:
+                  type: string
+                  description: Optional search term
+      responses:
+        '200':
+          description: List of garment work descriptions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_work_records:
+    post:
+      operationId: getWorkRecords
+      x-openai-isConsequential: false
+      summary: Get historical daily work records
+      description: Search completed piecework records by worker name, description, or date range.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                worker:
+                  type: string
+                  description: Optional worker name or ID filter
+                date:
+                  type: string
+                  description: Optional date expression ('today', 'this week', 'YYYY-MM-DD')
+                page:
+                  type: integer
+                  description: Page number
+                limit:
+                  type: integer
+                  description: Number of records
+      responses:
+        '200':
+          description: List of work records
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/list_expenses:
+    post:
+      operationId: listExpenses
+      x-openai-isConsequential: false
+      summary: List factory expenses
+      description: Retrieve recorded company and operating expenses.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category:
+                  type: string
+                  description: Optional category filter
+                page:
+                  type: integer
+                  description: Page number
+                limit:
+                  type: integer
+                  description: Number of records
+      responses:
+        '200':
+          description: Expense list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/record_expense:
+    post:
+      operationId: recordExpense
+      x-openai-isConsequential: false
+      summary: Log a new expense
+      description: Record a factory operating expense, purchase, or bill.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+                - description
+              properties:
+                amount:
+                  type: number
+                  description: Expense amount
+                description:
+                  type: string
+                  description: What the expense was for
+                category:
+                  type: string
+                  description: Expense category
+                date:
+                  type: string
+                  description: Date ('today', 'yesterday', 'YYYY-MM-DD')
+      responses:
+        '200':
+          description: Recorded expense confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_expense_statistics:
+    post:
+      operationId: getExpenseStatistics
+      x-openai-isConsequential: false
+      summary: Get expense breakdown statistics
+      description: Returns expense totals grouped by category (salary, operating, materials, home).
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month filter
+      responses:
+        '200':
+          description: Expense statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/list_exports:
+    post:
+      operationId: listExports
+      x-openai-isConsequential: false
+      summary: List garment export orders
+      description: View export shipments, quantities, buyer companies, and delivery statuses.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  description: Optional page number
+      responses:
+        '200':
+          description: List of export shipments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/get_export_statistics:
+    post:
+      operationId: getExportStatistics
+      x-openai-isConsequential: false
+      summary: Get export shipment statistics
+      description: Returns total exported garments, revenue from export consignments, and company summaries.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                month:
+                  type: string
+                  description: Optional month filter
+      responses:
+        '200':
+          description: Export statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /api/mcp/tools/list_companies:
+    post:
+      operationId: listCompanies
+      x-openai-isConsequential: false
+      summary: List buyer companies
+      description: View garment buyer companies and brand clients.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                search:
+                  type: string
+                  description: Optional search filter by company name
+      responses:
+        '200':
+          description: Buyer companies list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string

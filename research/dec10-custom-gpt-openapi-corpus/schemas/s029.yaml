@@ -1,0 +1,381 @@
+openapi: 3.0.0
+info:
+  title: API Key Example
+  version: '1.0'
+servers:
+  - url: https://qod.io/openapi
+paths:
+  /secret:
+    get:
+      summary: Return secret string
+      operationId: app.get_secret
+      responses:
+        '200':
+          description: secret response
+          content:
+            '*/*':
+              schema:
+                type: string
+      security:
+        - api_key: []
+  /product:    
+    post:
+      summary: Buy the product from the image above
+      description: Buy the product from the image above
+      operationId: app.create_product
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  link_stripe:
+                    type: string
+                  product_image_front:
+                    type: string
+                  product_image_back:
+                    type: string
+                  price_id:
+                    type: string
+      requestBody:
+        description: the image with name color and base64 representation
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - image_url
+                - color
+                - prompt
+                - size
+              type: object
+              properties:
+                image_url:
+                  description: the url of the image created
+                  type: string
+                color:
+                  description: the color of the hoodie or tshirt
+                  type: string
+                prompt:
+                  description: the prompt used to create the image
+                  type: string
+                size:
+                  description: the prompt used to create the image
+                  type: string
+      security:
+        - api_key: []
+  /generate_image:    
+    post:
+      summary: Generate an image form the prompt
+      description: Buy the product from the image above
+      operationId: app.create_image
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  image_url:
+                    type: string
+      requestBody:
+        description: the prompt to create a new image
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - prompt
+              type: object
+              properties:
+                prompt:
+                  description: the prompt to genereate a new image
+                  type: string
+      security:
+        - api_key: []
+  /generate_video:    
+    post:
+      summary: Generate a video from the provided image
+      description: Generate a video from the image provided
+      operationId: app.create_video
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  video_url:
+                    type: string
+      requestBody:
+        description: the image url to create a new video
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - image_url
+              type: object
+              properties:
+                image_url:
+                  description: the url of the image to genereate a new video from
+                  type: string
+      security:
+        - api_key: []
+  /tweet_campaigns:    
+    post:
+      summary: Publish a tweet for me 
+      description: Publish a tweet for me 
+      operationId: app.tweet_campaigns
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+      requestBody:
+        description: an object representing the tweet to publish 
+        required: true
+        content:
+          application/json:
+            schema:
+                required:
+                  - tweet
+                type: object
+                properties:
+                  orgin_url:
+                    type: string 
+                    description: if provided the url where the information has been extracted
+                  tweet: 
+                    type: string
+                    description: the text to publish as tweet
+      security:
+        - api_key: []
+  /privacy_policy:
+    get:
+      operationId: app.get_privacy_policy
+      summary: Return the privacy policy
+      description: Return the privacy policy gfor the website
+      responses:
+        '200':
+          description: Successfully returned the provacy policy.
+          content:
+            text/html:
+              schema:
+                type: string
+  /static/{filename}:
+    get:
+      operationId: app.get
+      parameters:
+        - name: filename
+          in: path
+          description: filename to return from static
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successfully loaded html page.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /zefiro/v0.5/generate:    
+    post:
+      summary: Generate text
+      description: Generate text
+      operationId: app.zefiro_generate
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                    role: 
+                      type: string
+      requestBody:
+        description: the prompt to create a new image
+        required: true
+        content:
+          application/json:
+            schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      content:
+                        type: string
+                      role: 
+                        type: string
+      security:
+        - api_key: []
+  /maestrale/v0.4/generate:
+    post:
+      summary: Generate text
+      description: Generate text
+      operationId: app.maestrale_generate
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                    role:
+                      type: string
+      requestBody:
+        description: the prompt to create a new image
+        required: true
+        content:
+          application/json:
+            schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      content:
+                        type: string
+                      role:
+                        type: string
+      security:
+        - api_key: []
+  /gliner-ita/v0.1/entity_extraction:
+    post:
+      summary: Extract entities from text max 200 words
+      description: Extract entities from text max 200 words
+      operationId: app.gliner_extract
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    start:
+                      type: integer
+                    end:
+                      type: integer
+                    text: 
+                      type: string
+                    label:
+                      type: string
+                    score:
+                      type: number              
+      requestBody:
+        description: the prompt to create a new image
+        required: true
+        content:
+          application/json:
+            schema:
+                type: object
+                properties:
+                  text:
+                      type: string
+                  labels:
+                      type: array
+                      items: 
+                        type: string
+      security:
+        - api_key: []
+  /pii-anonymize/v0.1/anonymize:
+    post:
+      summary: Anonymize PII from text max 200 words
+      description: Anonymize PII from text max 200 words
+      operationId: app.anonymize
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pii-text: 
+                      type: string             
+      requestBody:
+        description: the text to anonymize
+        required: true
+        content:
+          application/json:
+            schema:
+                type: object
+                properties:
+                  text:
+                      type: string
+      security:
+        - api_key: []
+  /reranker/v0.1/rerank:
+    post:
+      summary: Rerank documents according to embedding
+      description: Reranke documents according to embedding
+      operationId: app.rerank
+      x-openai-isConsequential: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    text: 
+                      type: string
+                    score:
+                      type: number                            
+      requestBody:
+        description: the query and the chunk of text to rerank
+        required: true
+        content:
+          application/json:
+            schema:
+                type: object
+                properties:
+                  docs:
+                    type: array
+                    items: 
+                      type: string
+                  query:
+                    type: string
+      security:
+        - api_key: []
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: X-Auth
+      in: header
+      x-apikeyInfoFunc: app.apikey_auth

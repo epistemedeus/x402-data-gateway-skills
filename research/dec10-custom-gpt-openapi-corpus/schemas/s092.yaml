@@ -1,0 +1,739 @@
+openapi: 3.1.0
+info:
+  title: GDL FedEx Memory Gateway API
+  version: "0.2.0"
+  description: Controlled memory gateway for the FedEx In-House Engineer MK2 project.
+servers:
+  - url: https://gdl-fedex-memory-api.onrender.com
+paths:
+
+  /brain/command:
+    post:
+      operationId: brainCommand
+      summary: Route a natural-language Brain command
+      description: Interprets simple Brain commands and routes them to memory search, bootstrap, commit, quick capture, review, task, or issue workflows.
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, command_text]
+              properties:
+                project_id:
+                  type: string
+                  default: gdl-fedex-mk2
+                command_text:
+                  type: string
+                visible_context_summary:
+                  type: string
+                  description: GPT-created summary of visible chat/session when committing memory.
+                source_chat_ref:
+                  type: string
+                scope:
+                  type: string
+                  enum: [active_only, pending_review, active_and_pending, all_non_deprecated, all]
+                  default: active_only
+                token_budget:
+                  type: integer
+                  minimum: 500
+                  maximum: 15000
+                  default: 2500
+                include_raw:
+                  type: boolean
+                  default: false
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 50
+                  default: 10
+                reviewer:
+                  type: string
+                review_status:
+                  type: string
+                  enum: [auto_accepted, pending_review, reviewed, rejected]
+                  default: pending_review
+                auto_status_updates:
+                  type: boolean
+                  default: true
+      responses:
+        "200":
+          description: Brain command routing result
+
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Check service health
+      x-openai-isConsequential: false
+      responses:
+        "200":
+          description: Service status
+
+  /project/bootstrap:
+    get:
+      operationId: getProjectBootstrap
+      summary: Load compact current project state
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [active_only, pending_review, active_and_pending, all_non_deprecated, all]
+            default: all_non_deprecated
+      responses:
+        "200":
+          description: Project bootstrap context
+
+  /memory/search:
+    post:
+      operationId: searchMemory
+      summary: Search project memory records
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, query]
+              properties:
+                project_id:
+                  type: string
+                query:
+                  type: string
+                record_types:
+                  type: array
+                  items:
+                    type: string
+                    enum: [project_state, decision, architecture, task, issue, validation, source_note, shipping_rule, wix_event_flow, fedex_api_note, inventory_note, handover_summary, operator_runbook, note]
+                tags:
+                  type: array
+                  items:
+                    type: string
+                status:
+                  type: string
+                  enum: [draft, pending_review, active, superseded, deprecated]
+                  description: Optional exact status filter. If provided, it overrides scope.
+                scope:
+                  type: string
+                  enum: [active_only, pending_review, active_and_pending, all_non_deprecated, all]
+                  default: all_non_deprecated
+                  description: Controls which memory lifecycle records are searched.
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 25
+                  default: 8
+                include_raw:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Ranked memory records
+
+  /context/build:
+    post:
+      operationId: buildContextPack
+      summary: Build a GPT-readable context pack
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, query]
+              properties:
+                project_id:
+                  type: string
+                query:
+                  type: string
+                token_budget:
+                  type: integer
+                  minimum: 500
+                  maximum: 15000
+                  default: 2500
+                record_types:
+                  type: array
+                  items:
+                    type: string
+                    enum: [project_state, decision, architecture, task, issue, validation, source_note, shipping_rule, wix_event_flow, fedex_api_note, inventory_note, handover_summary, operator_runbook, note]
+                include_raw:
+                  type: boolean
+                  default: false
+                scope:
+                  type: string
+                  enum: [active_only, pending_review, active_and_pending, all_non_deprecated, all]
+                  default: all_non_deprecated
+                  description: Controls which memory lifecycle records are used in the context pack.
+      responses:
+        "200":
+          description: Compact context pack
+
+  /memory/write:
+    post:
+      operationId: writeMemory
+      summary: Write a draft memory record
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemoryWriteRequest"
+      responses:
+        "200":
+          description: Memory record written
+
+  /capture/quick:
+    post:
+      operationId: quickCapture
+      summary: Capture a quick note, decision, task, or issue
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, text]
+              properties:
+                project_id:
+                  type: string
+                capture_type:
+                  type: string
+                  enum: [project_state, decision, architecture, task, issue, validation, source_note, shipping_rule, wix_event_flow, fedex_api_note, inventory_note, handover_summary, operator_runbook, note]
+                  default: note
+                text:
+                  type: string
+                title:
+                  type: string
+                priority:
+                  type: string
+                  enum: [low, medium, high, critical]
+                  default: medium
+                tags:
+                  type: array
+                  items:
+                    type: string
+                source_ref:
+                  type: string
+                review_status:
+                  type: string
+                  enum: [auto_accepted, pending_review, reviewed, rejected]
+                  default: pending_review
+      responses:
+        "200":
+          description: Captured memory result
+
+  /capture/session:
+    post:
+      operationId: closeSessionToMemory
+      summary: Capture a whole session into memory
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, session_title, session_summary]
+              properties:
+                project_id:
+                  type: string
+                session_title:
+                  type: string
+                session_summary:
+                  type: string
+                decisions:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/SessionItem"
+                tasks:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/SessionItem"
+                issues:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/SessionItem"
+                architecture_notes:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/SessionItem"
+                validation_notes:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/SessionItem"
+                next_actions:
+                  type: array
+                  items:
+                    type: string
+                source_chat_ref:
+                  type: string
+                review_status:
+                  type: string
+                  enum: [auto_accepted, pending_review, reviewed, rejected]
+                  default: pending_review
+      responses:
+        "200":
+          description: Session capture result
+
+  /capture/files:
+    post:
+      operationId: captureFiles
+      summary: Capture attached files as source evidence
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, openaiFileIdRefs]
+              properties:
+                project_id:
+                  type: string
+                note:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+                openaiFileIdRefs:
+                  type: array
+                  description: Up to 10 files attached in the ChatGPT conversation.
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      name:
+                        type: string
+                      id:
+                        type: string
+                      mime_type:
+                        type: string
+                      download_link:
+                        type: string
+      responses:
+        "200":
+          description: File metadata captured
+
+  /validation/log:
+    post:
+      operationId: logValidationResult
+      summary: Log a test or validation result
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project_id, system, endpoint_or_feature, test_case, expected_result, actual_result, result]
+              properties:
+                project_id:
+                  type: string
+                system:
+                  type: string
+                endpoint_or_feature:
+                  type: string
+                test_case:
+                  type: string
+                expected_result:
+                  type: string
+                actual_result:
+                  type: string
+                result:
+                  type: string
+                  enum: [pass, fail, partial, blocked]
+                evidence_ref:
+                  type: string
+                linked_issue_id:
+                  type: string
+      responses:
+        "200":
+          description: Validation record logged
+
+  /tasks/open:
+    get:
+      operationId: getOpenTasks
+      summary: List open project tasks
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Open tasks
+
+  /issues/open:
+    get:
+      operationId: getOpenIssues
+      summary: List open project issues
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Open issues
+
+  /review/pending:
+    get:
+      operationId: getPendingReviews
+      summary: List pending memory records awaiting review
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 25
+      responses:
+        "200":
+          description: Pending memory records
+
+  /memory/approve:
+    post:
+      operationId: approveMemory
+      summary: Approve a pending memory record
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [memory_id]
+              properties:
+                memory_id:
+                  type: string
+                reviewer:
+                  type: string
+                review_note:
+                  type: string
+                new_status:
+                  type: string
+                  enum: [draft, pending_review, active, superseded, deprecated]
+                  default: active
+      responses:
+        "200":
+          description: Memory approved
+
+  /memory/reject:
+    post:
+      operationId: rejectMemory
+      summary: Reject a pending memory record
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [memory_id]
+              properties:
+                memory_id:
+                  type: string
+                reviewer:
+                  type: string
+                review_note:
+                  type: string
+      responses:
+        "200":
+          description: Memory rejected
+
+  /memory/bulk_review:
+    post:
+      operationId: bulkReviewMemory
+      summary: Approve or reject multiple memory records
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [memory_ids, action]
+              properties:
+                memory_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: string
+                action:
+                  type: string
+                  enum: [approve, reject]
+                reviewer:
+                  type: string
+                review_note:
+                  type: string
+                new_status:
+                  type: string
+                  enum: [draft, pending_review, active, superseded, deprecated]
+                  default: active
+      responses:
+        "200":
+          description: Bulk review result
+
+
+  /tasks/update_status:
+    post:
+      operationId: updateTaskStatus
+      summary: Update one task status
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [task_id, status]
+              properties:
+                task_id:
+                  type: string
+                status:
+                  type: string
+                  enum: [open, in_progress, blocked, complete, cancelled]
+                note:
+                  type: string
+      responses:
+        "200":
+          description: Task status updated
+
+  /tasks/bulk_update_status:
+    post:
+      operationId: bulkUpdateTaskStatus
+      summary: Update multiple task statuses
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [task_ids, status]
+              properties:
+                task_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: string
+                status:
+                  type: string
+                  enum: [open, in_progress, blocked, complete, cancelled]
+                note:
+                  type: string
+      responses:
+        "200":
+          description: Bulk task status update result
+
+  /issues/update_status:
+    post:
+      operationId: updateIssueStatus
+      summary: Update one issue status
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [issue_id, status]
+              properties:
+                issue_id:
+                  type: string
+                status:
+                  type: string
+                  enum: [open, investigating, resolved, parked]
+                resolution:
+                  type: string
+                note:
+                  type: string
+      responses:
+        "200":
+          description: Issue status updated
+
+  /issues/bulk_update_status:
+    post:
+      operationId: bulkUpdateIssueStatus
+      summary: Update multiple issue statuses
+      x-openai-isConsequential: false
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [issue_ids, status]
+              properties:
+                issue_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: string
+                status:
+                  type: string
+                  enum: [open, investigating, resolved, parked]
+                resolution:
+                  type: string
+                note:
+                  type: string
+      responses:
+        "200":
+          description: Bulk issue status update result
+
+components:
+  schemas:
+    MemoryWriteRequest:
+      type: object
+      additionalProperties: false
+      required: [project_id, title, raw_body]
+      properties:
+        project_id:
+          type: string
+        record_type:
+          type: string
+          enum: [project_state, decision, architecture, task, issue, validation, source_note, shipping_rule, wix_event_flow, fedex_api_note, inventory_note, handover_summary, operator_runbook, note]
+          default: note
+        title:
+          type: string
+        raw_body:
+          type: string
+        human_summary:
+          type: string
+        status:
+          type: string
+          enum: [draft, pending_review, active, superseded, deprecated]
+          default: pending_review
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+          default: medium
+        tags:
+          type: array
+          items:
+            type: string
+        linked_record_ids:
+          type: array
+          items:
+            type: string
+        source_refs:
+          type: array
+          items:
+            type: string
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          default: 0.75
+        metadata:
+          type: object
+          additionalProperties: true
+        review_status:
+          type: string
+          enum: [auto_accepted, pending_review, reviewed, rejected]
+          default: pending_review
+
+    SessionItem:
+      type: object
+      additionalProperties: false
+      required: [title, summary]
+      properties:
+        title:
+          type: string
+        summary:
+          type: string
+        body:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+          default: medium
+        tags:
+          type: array
+          items:
+            type: string
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer

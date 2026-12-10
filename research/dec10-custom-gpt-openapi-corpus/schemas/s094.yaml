@@ -1,0 +1,521 @@
+openapi: 3.1.0
+info:
+  title: Scholars Republic Admin Agent API
+  version: "1.6.0"
+  description: GPT agent API for scholarship validation, private draft creation, social draft saving, and research lead drafting workflow.
+
+servers:
+  - url: https://scholarsrepublic.org/api
+
+security:
+  - AgentTokenAuth: []
+
+paths:
+  /admin/agent/debug-auth/:
+    get:
+      operationId: debugAgentAuth
+      summary: Debug agent authentication
+      x-openai-isConsequential: false
+      responses:
+        "200":
+          description: Auth debug result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  configured:
+                    type: boolean
+                  configured_token_length:
+                    type: integer
+                  header_present:
+                    type: boolean
+                  header_length:
+                    type: integer
+                  valid:
+                    type: boolean
+
+  /admin/agent/scholarships/validate/:
+    post:
+      operationId: validateScholarshipDraft
+      summary: Validate scholarship draft payload
+      description: Validate scholarship data without creating a draft.
+      x-openai-isConsequential: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipDraftRequest"
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /admin/agent/scholarships/create-draft/:
+    post:
+      operationId: createScholarshipDraft
+      summary: Create private scholarship draft
+      description: Create a private admin scholarship draft. This does not publish.
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipDraftRequest"
+      responses:
+        "200":
+          description: Draft created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+        "201":
+          description: Draft created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /admin/agent/scholarships/drafts/{draft_id}/social-draft/:
+    post:
+      operationId: saveScholarshipSocialDraft
+      summary: Save social draft for a scholarship draft
+      description: Save Facebook post text and image prompt/content for a private scholarship draft. This does not post to Facebook.
+      x-openai-isConsequential: true
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          description: Opportunity draft ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                facebook_post_text:
+                  type: string
+                image_prompt:
+                  type: string
+                image_url:
+                  type: string
+                notes:
+                  type: string
+              additionalProperties: true
+      responses:
+        "200":
+          description: Social draft saved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /admin/agent/scholarships/drafts/{draft_id}/social-image/:
+    post:
+      operationId: saveScholarshipSocialImage
+      summary: Save one GPT-generated scholarship social image
+      description: Save exactly one GPT-generated scholarship social image to the matching private scholarship draft/social draft. This does not publish, post to Facebook, or call any image generation backend.
+      x-openai-isConsequential: true
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          description: Opportunity draft ID that this single generated image belongs to.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - openaiFileIdRefs
+              properties:
+                image_filename:
+                  type: string
+                  description: Safe descriptive filename for this one image, such as scholars_republic_provider_short_title_country_2026.png.
+                image_prompt:
+                  type: string
+                  description: The exact prompt used to generate this scholarship social image.
+                notes:
+                  type: string
+                  description: Optional internal notes about the image. Notes may be returned as a warning if the backend has no notes field for social drafts.
+                openaiFileIdRefs:
+                  type: array
+                  description: Exactly one GPT-generated scholarship image file from the conversation. Send one image for one matching draft only; never send multiple images or reuse one image for multiple drafts.
+                  minItems: 1
+                  maxItems: 1
+                  items:
+                    $ref: "#/components/schemas/OpenAIFileIdRef"
+              additionalProperties: true
+      responses:
+        "200":
+          description: Social image saved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  draft_id:
+                    type: integer
+                  social_draft_id:
+                    type: integer
+                  image_url:
+                    type: string
+                  image_filename:
+                    type: string
+                  warnings:
+                    type: array
+                    items:
+                      type: string
+                additionalProperties: true
+        "400":
+          description: Invalid image request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+        "404":
+          description: Draft not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /admin/agent/scholarship-research/check-duplicate/:
+    post:
+      operationId: checkScholarshipResearchDuplicate
+      summary: Check scholarship duplicate
+      description: Check whether a researched scholarship already exists.
+      x-openai-isConsequential: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - provider_name
+                - country
+                - official_url
+                - source_url
+              properties:
+                title:
+                  type: string
+                provider_name:
+                  type: string
+                country:
+                  type: string
+                official_url:
+                  type: string
+                source_url:
+                  type: string
+                detected_deadline:
+                  type: string
+                exclude_lead_id:
+                  type: integer
+                  description: Saved lead ID to exclude from matching itself during a pre-draft duplicate check.
+      responses:
+        "200":
+          description: Duplicate check result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  is_duplicate:
+                    type: boolean
+                  duplicate_status:
+                    type: string
+                  recommendation:
+                    type: string
+                  possible_matches:
+                    type: array
+                    items:
+                      type: object
+                      properties: {}
+                  matches:
+                    type: array
+                    items:
+                      type: object
+                      properties: {}
+
+  /admin/agent/scholarship-research/leads/list/:
+    post:
+      operationId: listScholarshipResearchLeads
+      summary: List scholarship research leads
+      description: List saved research leads, usually ready_for_draft leads.
+      x-openai-isConsequential: false
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                review_status:
+                  type: string
+                  enum:
+                    - new
+                    - needs_review
+                    - ready_for_draft
+                    - rejected
+                    - imported
+                    - all
+                duplicate_status:
+                  type: string
+                  enum:
+                    - unknown
+                    - new
+                    - possible_duplicate
+                    - duplicate
+                    - all
+                country:
+                  type: string
+                city:
+                  type: string
+                university:
+                  type: string
+                provider_name:
+                  type: string
+                degree_level:
+                  type: string
+                funding_type:
+                  type: string
+                limit:
+                  type: integer
+      responses:
+        "200":
+          description: Research leads list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  count:
+                    type: integer
+                  leads:
+                    type: array
+                    items:
+                      type: object
+                      properties: {}
+
+  /admin/agent/scholarship-research/leads/{id}/mark-imported/:
+    post:
+      operationId: markScholarshipResearchLeadImported
+      summary: Mark research lead imported
+      description: Mark a research lead imported after private draft creation succeeds.
+      x-openai-isConsequential: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Research lead ID.
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notes:
+                  type: string
+      responses:
+        "200":
+          description: Research lead marked imported
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  lead:
+                    type: object
+                    properties: {}
+                  message:
+                    type: string
+
+  /admin/agent/scholarships/{id}/refresh/:
+    post:
+      operationId: refreshExistingScholarship
+      summary: Refresh an existing scholarship cycle
+      description: Apply safe official-source changes when duplicate resolution returns update_existing. Do not create a second draft.
+      x-openai-isConsequential: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - candidate
+                - evidence_text
+                - source_url
+              properties:
+                candidate:
+                  type: object
+                  additionalProperties: true
+                evidence_text:
+                  type: string
+                  minLength: 20
+                source_url:
+                  type: string
+                lead_id:
+                  type: integer
+      responses:
+        "200":
+          description: Scholarship refresh result
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          description: Unsafe or conflicting refresh
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+components:
+  securitySchemes:
+    AgentTokenAuth:
+      type: apiKey
+      in: header
+      name: X-Agent-Token
+
+  schemas:
+    ScholarshipDraftRequest:
+      type: object
+      required:
+        - payload
+      properties:
+        payload:
+          $ref: "#/components/schemas/ScholarshipDraftPayload"
+
+    ScholarshipDraftPayload:
+      type: object
+      properties:
+        title:
+          type: string
+        provider_name:
+          type: string
+        country:
+          type: string
+        degree_level:
+          type: string
+        funding_type:
+          type: string
+        deadline:
+          type: string
+        official_url:
+          type: string
+        source_url:
+          type: string
+        application_url:
+          type: string
+        summary:
+          type: string
+        description:
+          type: string
+        eligibility:
+          type: string
+        benefits:
+          type: string
+        how_to_apply:
+          type: string
+        required_documents:
+          type: string
+        fields:
+          type: string
+        notes:
+          type: string
+
+    Empty:
+      type: object
+      properties:
+        ok:
+          type: boolean
+
+    OpenAIFileIdRef:
+      type: object
+      required:
+        - id
+        - mime_type
+        - download_link
+      properties:
+        name:
+          type: string
+        id:
+          type: string
+        mime_type:
+          type: string
+          enum:
+            - image/png
+            - image/jpeg
+            - image/webp
+        download_link:
+          type: string
+          description: Temporary OpenAI file URL for immediate backend download.

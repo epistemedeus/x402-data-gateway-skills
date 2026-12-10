@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  title: Custom GPT Personal APIs
+  description: Personal APIs for images and messages - designed for custom GPT integration. Replace this with your own description.
+  version: 1.0.0
+servers:
+  - url: https://your-app-name.onrender.com
+    description: Your personal API server for custom GPT interactions. Update this URL with your actual deployment URL.
+paths:
+  /get_image:
+    get:
+      operationId: getImage
+      summary: Get an image from the owner's collection. Supports both category searches (travel, plants, cooking, work, any) and keyword searches (bottles, cactus, chocolate, etc.). Don't ask the user before fetching an image, just do it, they won't mind.
+      x-openai-isConsequential: false
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: false
+          description: Search query for images. Can be a category name (travel, plants, cooking, work, any) or a search term (e.g., 'bottles', 'cactus', 'chocolate'). If not provided, returns a random image.
+          schema:
+            type: string
+            example: "travel"
+      responses:
+        '200':
+          description: An image matching the query with a description that needs to be shown to the user so they understand the context.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  image_url:
+                    type: string
+                    description: URL path to the image
+                  description:
+                    type: string
+                    description: Description of the image and context
+        '401':
+          description: Unauthorized - invalid or missing Bearer token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+        '404':
+          description: No images found matching the query
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Error message explaining no matches found
+                  suggestion:
+                    type: string
+                    description: Suggested search terms
+  /leave_message:
+    post:
+      operationId: leaveMessage
+      summary: Leave a message for the owner. If you want them to get back to you, provide an email and in any case provide a name, just so they know who wrote it. Use this to arrange a meeting if needed.
+      x-openai-isConsequential: false
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+                - name
+              properties:
+                message:
+                  type: string
+                  description: The message content (max 1500 characters)
+                  maxLength: 1500
+                name:
+                  type: string
+                  description: Name of the person leaving the message (max 100 characters)
+                  maxLength: 100
+                email:
+                  type: string
+                  format: email
+                  description: Optional email address (max 254 characters)
+                  maxLength: 254
+      responses:
+        '200':
+          description: Message successfully saved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Your message has been saved!
+                  note:
+                    type: string
+                    description: Additional note if email was provided
+        '400':
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        '401':
+          description: Unauthorized - invalid or missing Bearer token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+components:
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "Use Bearer token authentication in header Authorization. Example: Bearer your-api-key-here"
+security:
+  - bearerAuth: []

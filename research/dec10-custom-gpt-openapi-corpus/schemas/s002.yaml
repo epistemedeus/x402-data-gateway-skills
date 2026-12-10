@@ -1,0 +1,1196 @@
+openapi: 3.1.0
+info:
+  title: Uni20 GitHub Repository Action
+  version: 2.5.0
+  description: >-
+    Narrow GitHub API action for the Uni20 repository. Use this action only when direct repository browsing
+    is unavailable, unreliable, or insufficient for a requested GitHub operation. Read operations are
+    scoped to public reads from Uni20-dev/uni20. Write operations are limited to creating or updating
+    issues and creating, updating, or deleting issue comments, and must be used only after the user explicitly
+    requests the write or approves the final content.
+  license:
+    name: MIT
+    url: https://github.com/Uni20-dev/uni20/blob/main/LICENSE
+externalDocs:
+  description: Privacy policy for the optional Uni20 Custom GPT GitHub Action.
+  url: 
+    https://github.com/Uni20-dev/uni20/blob/main/docs/ai_guidance/custom_gpt_action_privacy_policy.md
+servers:
+  - url: https://api.github.com
+    description: GitHub REST API
+tags:
+  - name: repository
+    description: Repository metadata and branch information.
+  - name: contents
+    description: File, blob, and tree reads.
+  - name: search
+    description: Repository-scoped GitHub code search.
+  - name: issues
+    description: Issue reads and explicitly approved issue writes.
+  - name: pull_requests
+    description: Pull-request reads.
+paths:
+  /repos/Uni20-dev/uni20:
+    get:
+      operationId: getUni20Repository
+      tags: [repository]
+      summary: Get Uni20 repository metadata
+      description: Return metadata for the Uni20-dev/uni20 repository.
+      responses:
+        "200":
+          description: Repository metadata.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Repository"
+  /repos/Uni20-dev/uni20/branches:
+    get:
+      operationId: listUni20Branches
+      tags: [repository]
+      summary: List Uni20 branches
+      description: >
+        List a small page of branches in the Uni20-dev/uni20 repository. Use
+        getUni20Branch when the branch name is known.
+      parameters:
+        - name: per_page
+          in: query
+          required: false
+          description: Conservative page size; response size still depends on returned records.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 5
+        - name: page
+          in: query
+          required: false
+          description: Page number for paginated GitHub responses.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: Branches.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Branch"
+  /repos/Uni20-dev/uni20/branches/{branch}:
+    get:
+      operationId: getUni20Branch
+      tags: [repository]
+      summary: Get one Uni20 branch
+      description: >
+        Return one branch and its head commit SHA. Use this operation instead
+        of getUni20Commit when only the branch head is needed.
+      parameters:
+        - name: branch
+          in: path
+          required: true
+          description: Branch name, such as main.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Branch metadata.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+        "404":
+          description: Branch not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+  /repos/Uni20-dev/uni20/commits/{ref}:
+    get:
+      operationId: getUni20Commit
+      tags: [repository]
+      summary: Get a Uni20 commit
+      description: >
+        Retrieve full commit details, which may include file and patch data.
+        Use getUni20Branch instead when only a branch head SHA is needed.
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          description: Commit SHA, branch name, or tag name.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Commit details.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Commit"
+  /repos/Uni20-dev/uni20/compare/{base}...{head}:
+    get:
+      operationId: compareUni20Commits
+      tags: [repository]
+      summary: Compare two Uni20 refs
+      description: >
+        Compare two Uni20 refs. The response may contain many commits, files,
+        and patches, so use this only when a full comparison is required.
+      parameters:
+        - name: base
+          in: path
+          required: true
+          description: Base ref.
+          schema:
+            type: string
+        - name: head
+          in: path
+          required: true
+          description: Head ref.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Comparison result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comparison"
+  /repos/Uni20-dev/uni20/contents/{path}:
+    get:
+      operationId: getUni20FileContents
+      tags: [contents]
+      summary: Get Uni20 file contents
+      description: >
+        Retrieve a file or directory entry from Uni20-dev/uni20. File content is
+        base64 encoded by GitHub when the response is a file object.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: Repository-relative file or directory path.
+          schema:
+            type: string
+        - name: ref
+          in: query
+          required: false
+          description: Branch, tag, or commit SHA. Defaults to the repository default branch.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File or directory contents.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ContentFile"
+                  - type: array
+                    items:
+                      $ref: "#/components/schemas/ContentEntry"
+  /repos/Uni20-dev/uni20/git/blobs/{sha}:
+    get:
+      operationId: getUni20BlobBySha
+      tags: [contents]
+      summary: Get a Uni20 blob by SHA
+      description: Retrieve raw blob content by Git object SHA.
+      parameters:
+        - name: sha
+          in: path
+          required: true
+          description: Blob SHA.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Blob content.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Blob"
+  /repos/Uni20-dev/uni20/git/trees/{sha}:
+    get:
+      operationId: getUni20Tree
+      tags: [contents]
+      summary: Get a Uni20 git tree
+      description: >
+        List files and directories in a Uni20 git tree. Recursive responses
+        can be large; prefer focused file or non-recursive tree reads.
+      parameters:
+        - name: sha
+          in: path
+          required: true
+          description: Tree SHA or branch name.
+          schema:
+            type: string
+        - name: recursive
+          in: query
+          required: false
+          description: Set to "1" to request a recursive tree.
+          schema:
+            type: string
+            enum: ["1"]
+      responses:
+        "200":
+          description: Tree entries.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tree"
+  /search/code:
+    get:
+      operationId: searchUni20Code
+      tags: [search]
+      summary: Search Uni20 code
+      description: >
+        Return at most five code-search results from Uni20-dev/uni20. Always
+        include "repo:Uni20-dev/uni20" in the GitHub search query.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: GitHub code-search query including "repo:Uni20-dev/uni20".
+          schema:
+            type: string
+            examples:
+              - "AsyncTask repo:Uni20-dev/uni20"
+        - name: per_page
+          in: query
+          required: false
+          description: Conservative page size; response size still depends on returned records.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 5
+        - name: page
+          in: query
+          required: false
+          description: Page number for paginated GitHub responses.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: Search results.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CodeSearchResults"
+  /repos/Uni20-dev/uni20/issues:
+    get:
+      operationId: listUni20Issues
+      tags: [issues]
+      summary: List Uni20 issues
+      description: >
+        List at most five issue or pull-request-shaped entries. Paginate rather
+        than requesting a large page. Response size still depends on issue
+        bodies; entries with a pull_request field are pull requests.
+      parameters:
+        - name: state
+          in: query
+          required: false
+          description: Issue state.
+          schema:
+            type: string
+            enum: [open, closed, all]
+            default: open
+        - name: labels
+          in: query
+          required: false
+          description: Comma-separated label names.
+          schema:
+            type: string
+        - name: since
+          in: query
+          required: false
+          description: Only show issues updated after this ISO 8601 timestamp.
+          schema:
+            type: string
+            format: date-time
+        - name: per_page
+          in: query
+          required: false
+          description: Conservative page size; response size still depends on issue bodies.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 5
+        - name: page
+          in: query
+          required: false
+          description: Page number for paginated GitHub responses.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: Issues and pull-request-shaped issue entries.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Issue"
+    post:
+      operationId: createUni20Issue
+      x-openai-isConsequential: true
+      tags: [issues]
+      summary: Create a Uni20 issue
+      description: >
+        Create an issue in Uni20-dev/uni20. Use only when the user explicitly
+        asks to create an issue or approves the final title and body.
+      security:
+        - githubToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewIssue"
+      responses:
+        "201":
+          description: Created issue.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Issue"
+        "400":
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "401":
+          description: Missing or invalid GitHub credentials.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "403":
+          description: Token lacks permission, a policy rejected the request, or a rate limit applied.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "404":
+          description: Repository is unavailable to the authenticated token.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "410":
+          description: Issues are disabled for the repository.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "422":
+          description: Validation failed or GitHub secondary-abuse protection triggered.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "429":
+          description: GitHub rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "503":
+          description: GitHub service unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        default:
+          description: Unexpected GitHub error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+  /repos/Uni20-dev/uni20/issues/{issue_number}/comments:
+    get:
+      operationId: listUni20IssueComments
+      tags:
+        - issues
+      summary: List comments on a Uni20 issue
+      description: >
+        List at most five comments on an issue or pull request in
+        Uni20-dev/uni20. Response size still depends on comment bodies. The
+        returned comment IDs are required for update and delete operations.
+      parameters:
+        - name: issue_number
+          in: path
+          required: true
+          description: Issue or pull request number.
+          schema:
+            type: integer
+            minimum: 1
+        - name: since
+          in: query
+          required: false
+          description: Only show comments updated after this ISO 8601 timestamp.
+          schema:
+            type: string
+            format: date-time
+        - name: per_page
+          in: query
+          required: false
+          description: Conservative page size; response size still depends on comment bodies.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 5
+        - name: page
+          in: query
+          required: false
+          description: Page number for paginated GitHub responses.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        '200':
+          description: Issue comments.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IssueComment'
+    post:
+      operationId: createUni20IssueComment
+      x-openai-isConsequential: true
+      tags: [issues]
+      summary: Create a Uni20 issue comment
+      description: >
+        Create a comment on an issue or pull-request-shaped issue in
+        Uni20-dev/uni20. Use only when the user explicitly asks to create a
+        comment or approves the final comment body.
+      security:
+        - githubToken: []
+      parameters:
+        - name: issue_number
+          in: path
+          required: true
+          description: Issue or pull request number.
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewIssueComment"
+      responses:
+        "201":
+          description: Created issue comment.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IssueComment"
+        "401":
+          description: Missing or invalid GitHub credentials.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "403":
+          description: Token lacks permission, a policy rejected the request, or a rate limit applied.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "404":
+          description: Issue or repository not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "410":
+          description: Issues are disabled for the repository.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "422":
+          description: Validation failed or GitHub secondary-abuse protection triggered.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        "429":
+          description: GitHub rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+        default:
+          description: Unexpected GitHub error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GitHubError"
+  /repos/Uni20-dev/uni20/issues/{issue_number}:
+    get:
+      operationId: getUni20Issue
+      tags:
+        - issues
+      summary: Get a Uni20 issue
+      description: Get one issue or pull-request-shaped issue entry from Uni20-dev/uni20.
+      parameters:
+        - name: issue_number
+          in: path
+          required: true
+          description: Issue or pull request number.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Issue details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
+    patch:
+      operationId: updateUni20Issue
+      x-openai-isConsequential: true
+      tags:
+        - issues
+      summary: Update a Uni20 issue
+      description: Update the title or body of an issue in Uni20-dev/uni20. Use only when the user 
+        explicitly requests the edit or approves the final replacement title and body.
+      security:
+        - githubToken: []
+      parameters:
+        - name: issue_number
+          in: path
+          required: true
+          description: Issue or pull request number.
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssueUpdate'
+      responses:
+        '200':
+          description: Updated issue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
+        '401':
+          description: Missing or invalid GitHub credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '403':
+          description: Token lacks permission, a policy rejected the request, or a rate limit applied.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '404':
+          description: Issue or repository not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '410':
+          description: Issues are disabled for the repository.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '422':
+          description: Validation failed or GitHub secondary-abuse protection triggered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '429':
+          description: GitHub rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        default:
+          description: Unexpected GitHub error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+  /repos/Uni20-dev/uni20/issues/comments/{comment_id}:
+    get:
+      operationId: getUni20IssueComment
+      tags:
+        - issues
+      summary: Get a Uni20 issue comment
+      description: Get one issue or pull request comment by its GitHub comment ID.
+      parameters:
+        - name: comment_id
+          in: path
+          required: true
+          description: Unique GitHub issue-comment identifier.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Issue comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssueComment'
+    patch:
+      operationId: updateUni20IssueComment
+      x-openai-isConsequential: true
+      tags:
+        - issues
+      summary: Update a Uni20 issue comment
+      description: Replace an issue or pull request comment body. Use only when the user explicitly 
+        requests the edit or approves the final replacement body.
+      security:
+        - githubToken: []
+      parameters:
+        - name: comment_id
+          in: path
+          required: true
+          description: Unique GitHub issue-comment identifier.
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssueCommentUpdate'
+      responses:
+        '200':
+          description: Updated issue comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssueComment'
+        '401':
+          description: Missing or invalid GitHub credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '403':
+          description: Token lacks permission or a policy rejected the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '404':
+          description: Comment or repository not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '422':
+          description: Validation failed or GitHub secondary-abuse protection triggered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '429':
+          description: GitHub rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        default:
+          description: Unexpected GitHub error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+    delete:
+      operationId: deleteUni20IssueComment
+      x-openai-isConsequential: true
+      tags:
+        - issues
+      summary: Delete a Uni20 issue comment
+      description: Delete an issue or pull request comment. Use only when the user explicitly 
+        requests deletion of the specific comment after its identity and content have been verified.
+      security:
+        - githubToken: []
+      parameters:
+        - name: comment_id
+          in: path
+          required: true
+          description: Unique GitHub issue-comment identifier.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '204':
+          description: Comment deleted.
+        '401':
+          description: Missing or invalid GitHub credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '403':
+          description: Token lacks permission or a policy rejected the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '404':
+          description: Comment or repository not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        '429':
+          description: GitHub rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+        default:
+          description: Unexpected GitHub error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubError'
+  /repos/Uni20-dev/uni20/pulls:
+    get:
+      operationId: listUni20PullRequests
+      tags: [pull_requests]
+      summary: List Uni20 pull requests
+      description: List pull requests for Uni20-dev/uni20.
+      parameters:
+        - name: state
+          in: query
+          required: false
+          description: Pull-request state.
+          schema:
+            type: string
+            enum: [open, closed, all]
+            default: open
+        - name: base
+          in: query
+          required: false
+          description: Filter by base branch.
+          schema:
+            type: string
+        - name: head
+          in: query
+          required: false
+          description: Filter by head user and branch, such as "user:branch".
+          schema:
+            type: string
+        - name: per_page
+          in: query
+          required: false
+          description: Conservative page size; response size still depends on returned records.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 5
+        - name: page
+          in: query
+          required: false
+          description: Page number for paginated GitHub responses.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: Pull requests.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PullRequest"
+components:
+  securitySchemes:
+    githubToken:
+      type: http
+      scheme: bearer
+      bearerFormat: token
+      description: GitHub token configured in the GPT Action authentication settings.
+  schemas:
+    GitHubError:
+      type: object
+      additionalProperties: true
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        documentation_url:
+          type: string
+          format: uri
+        status:
+          type:
+            - integer
+            - string
+            - "null"
+    Repository:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        node_id:
+          type: string
+        name:
+          type: string
+        full_name:
+          type: string
+        description:
+          type: [string, "null"]
+        default_branch:
+          type: string
+        html_url:
+          type: string
+          format: uri
+        private:
+          type: boolean
+        fork:
+          type: boolean
+        stargazers_count:
+          type: integer
+        forks_count:
+          type: integer
+        open_issues_count:
+          type: integer
+    Branch:
+      type: object
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+        protected:
+          type: boolean
+        commit:
+          type: object
+          additionalProperties: true
+          properties:
+            sha:
+              type: string
+            url:
+              type: string
+              format: uri
+    Commit:
+      type: object
+      additionalProperties: true
+      properties:
+        sha:
+          type: string
+        html_url:
+          type: string
+          format: uri
+        commit:
+          type: object
+          additionalProperties: true
+          properties:
+            message:
+              type: string
+            author:
+              $ref: "#/components/schemas/GitAuthor"
+            committer:
+              $ref: "#/components/schemas/GitAuthor"
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommitFile"
+    GitAuthor:
+      type: object
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        date:
+          type: string
+          format: date-time
+    CommitFile:
+      type: object
+      additionalProperties: true
+      properties:
+        filename:
+          type: string
+        status:
+          type: string
+        additions:
+          type: integer
+        deletions:
+          type: integer
+        changes:
+          type: integer
+        patch:
+          type: string
+    Comparison:
+      type: object
+      additionalProperties: true
+      properties:
+        status:
+          type: string
+        ahead_by:
+          type: integer
+        behind_by:
+          type: integer
+        total_commits:
+          type: integer
+        html_url:
+          type: string
+          format: uri
+        commits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Commit"
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommitFile"
+    ContentEntry:
+      type: object
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+        path:
+          type: string
+        sha:
+          type: string
+        type:
+          type: string
+        html_url:
+          type: [string, "null"]
+          format: uri
+    ContentFile:
+      allOf:
+        - $ref: "#/components/schemas/ContentEntry"
+        - type: object
+          additionalProperties: true
+          properties:
+            content:
+              type: string
+              description: Base64-encoded content.
+            encoding:
+              type: string
+    Blob:
+      type: object
+      additionalProperties: true
+      properties:
+        sha:
+          type: string
+        content:
+          type: string
+          description: Base64-encoded content.
+        encoding:
+          type: string
+        size:
+          type: integer
+    Tree:
+      type: object
+      additionalProperties: true
+      properties:
+        sha:
+          type: string
+        truncated:
+          type: boolean
+        tree:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            properties:
+              path:
+                type: string
+              mode:
+                type: string
+              type:
+                type: string
+              sha:
+                type: string
+              size:
+                type: integer
+    CodeSearchResults:
+      type: object
+      additionalProperties: true
+      properties:
+        total_count:
+          type: integer
+        incomplete_results:
+          type: boolean
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            properties:
+              name:
+                type: string
+              path:
+                type: string
+              sha:
+                type: string
+              html_url:
+                type: string
+                format: uri
+              repository:
+                $ref: "#/components/schemas/Repository"
+    Issue:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        number:
+          type: integer
+        title:
+          type: string
+        body:
+          type: [string, "null"]
+        state:
+          type: string
+        html_url:
+          type: string
+          format: uri
+        user:
+          $ref: "#/components/schemas/User"
+        pull_request:
+          type: object
+          additionalProperties: true
+    NewIssue:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          description: Issue title approved by the user.
+          minLength: 1
+        body:
+          type: string
+          description: Issue body approved by the user.
+        labels:
+          type: array
+          description: Optional existing label names to apply.
+          items:
+            type: string
+    IssueUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          description: Replacement issue title approved by the user.
+          minLength: 1
+        body:
+          type:
+            - string
+            - 'null'
+          description: Replacement issue body approved by the user. Null clears the body.
+    NewIssueComment:
+      type: object
+      additionalProperties: false
+      required:
+        - body
+      properties:
+        body:
+          type: string
+          description: Comment body approved by the user.
+          minLength: 1
+    IssueCommentUpdate:
+      type: object
+      additionalProperties: false
+      required:
+        - body
+      properties:
+        body:
+          type: string
+          description: Replacement comment body approved by the user.
+          minLength: 1
+    IssueComment:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        body:
+          type: string
+        html_url:
+          type: string
+          format: uri
+        user:
+          $ref: "#/components/schemas/User"
+        issue_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    PullRequest:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        number:
+          type: integer
+        title:
+          type: string
+        body:
+          type: [string, "null"]
+        state:
+          type: string
+        html_url:
+          type: string
+          format: uri
+        user:
+          $ref: "#/components/schemas/User"
+        head:
+          $ref: "#/components/schemas/PullRequestRef"
+        base:
+          $ref: "#/components/schemas/PullRequestRef"
+    PullRequestRef:
+      type: object
+      additionalProperties: true
+      properties:
+        ref:
+          type: string
+        sha:
+          type: string
+        repo:
+          $ref: "#/components/schemas/Repository"
+    User:
+      type: object
+      additionalProperties: true
+      properties:
+        login:
+          type: string
+        html_url:
+          type: string
+          format: uri

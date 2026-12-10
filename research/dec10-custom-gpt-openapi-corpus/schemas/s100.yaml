@@ -1,0 +1,1724 @@
+openapi: 3.1.0
+info:
+  title: Scholars Republic Agent API
+  version: 1.4.0
+  description: Validate scholarship payloads, resolve cycle-aware duplicates, safely refresh recurring scholarships, create private drafts, save social drafts, and verify deadlines.
+servers:
+  - url: https://scholarsrepublic.org/api
+security:
+  - AgentTokenAuth: []
+paths:
+  /admin/agent/debug-auth/:
+    get:
+      operationId: debugAgentAuth
+      summary: Debug agent authentication
+      description: Checks whether the GPT Action is sending the backend agent token without exposing token values.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      responses:
+        "200":
+          description: Auth debug result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentAuthDebugResponse"
+
+  /admin/agent/scholarships/validate/:
+    post:
+      operationId: validateScholarshipDraft
+      summary: Validate scholarship draft payload
+      description: Validates a scholarship payload and returns errors, warnings, missing information, and normalized data. It does not create records.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipDraftRequest"
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipValidationResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/create-draft/:
+    post:
+      operationId: createScholarshipDraft
+      summary: Create private scholarship draft
+      description: Creates a private admin scholarship draft only after validation and user approval. It does not publish the scholarship.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipDraftRequest"
+      responses:
+        "201":
+          description: Draft created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateDraftResponse"
+        "400":
+          description: Invalid request or validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarship-research/check-duplicate/:
+    post:
+      operationId: checkScholarshipResearchDuplicate
+      summary: Check scholarship research lead duplicates
+      description: Resolves a candidate as new, unchanged_duplicate, update_existing, or needs_review using cycle-independent identity matching.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipResearchDuplicateRequest"
+      responses:
+        "200":
+          description: Duplicate check result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipResearchDuplicateResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/{id}/refresh/:
+    post:
+      operationId: refreshExistingScholarship
+      summary: Refresh an existing scholarship cycle
+      description: Applies verified, safe field changes to the same recurring scholarship and writes an audit log. Use only when duplicate resolution returns update_existing.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipRefreshRequest"
+      responses:
+        "200":
+          description: Refresh result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipRefreshResponse"
+        "400":
+          description: Unsafe, unverifiable, unchanged, or conflicting candidate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarship-research/leads/:
+    post:
+      operationId: createScholarshipResearchLead
+      summary: Create scholarship research lead
+      description: Saves an official scholarship link found during deep research for later draft creation.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipResearchLeadRequest"
+      responses:
+        "201":
+          description: Research lead created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipResearchLeadCreateResponse"
+        "400":
+          description: Invalid or duplicate research lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarship-research/leads/list/:
+    post:
+      operationId: listScholarshipResearchLeads
+      summary: List scholarship research leads
+      description: Lists saved research leads, defaulting to leads ready for draft creation.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipResearchLeadListRequest"
+      responses:
+        "200":
+          description: Research lead list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipResearchLeadListResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarship-research/leads/{id}/mark-imported/:
+    post:
+      operationId: markScholarshipResearchLeadImported
+      summary: Mark scholarship research lead imported
+      description: Marks a research lead as imported after a scholarship draft is created from it.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Research lead marked imported
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScholarshipResearchLeadCreateResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Research lead not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/drafts/{draft_id}/social-draft/:
+    post:
+      operationId: saveScholarshipSocialDraft
+      summary: Save scholarship social draft
+      description: Saves or updates Facebook post text and image prompt for an existing private scholarship draft. It does not post to Facebook.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          description: Private scholarship draft ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SocialDraftRequest"
+      responses:
+        "200":
+          description: Social draft saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialDraftResponse"
+        "400":
+          description: Invalid social draft request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Draft not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/drafts/{draft_id}/social-image/:
+    post:
+      operationId: uploadDraftSocialImage
+      summary: Upload exact GPT-generated social image for a draft
+      description: Saves the actual GPT-generated scholarship announcement image into backend media for a private scholarship draft. Use this after generating an image; a prompt alone does not save an image.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: draft_id
+          in: path
+          required: true
+          description: Private scholarship draft ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SocialImageUploadRequest"
+      responses:
+        "200":
+          description: Social image saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialImageUploadResponse"
+        "400":
+          description: Invalid image upload request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Draft not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/{id}/social-image/:
+    post:
+      operationId: uploadOpportunitySocialImage
+      summary: Upload exact GPT-generated social image for a published scholarship
+      description: Saves the actual GPT-generated scholarship announcement image into backend media and attaches it to the Facebook social post plan for a published scholarship.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Scholarship opportunity ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SocialImageUploadRequest"
+      responses:
+        "200":
+          description: Social image saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SocialImageUploadResponse"
+        "400":
+          description: Invalid image upload request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Scholarship not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/deadline-check-queue/:
+    get:
+      operationId: getDeadlineCheckQueue
+      summary: Get scholarship deadline verification queue
+      description: Fetches published scholarships that need deadline verification. Existing deadlines must also be verified because official deadlines can change, be extended, shortened, closed early, or become rolling.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of scholarships to return.
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+            minimum: 1
+        - name: days_ahead
+          in: query
+          required: false
+          description: Include deadlines within this many days.
+          schema:
+            type: integer
+            default: 14
+            minimum: 1
+        - name: check_stale_days
+          in: query
+          required: false
+          description: Include scholarships last checked more than this many days ago.
+          schema:
+            type: integer
+            default: 14
+            maximum: 90
+            minimum: 1
+        - name: include_missing_deadline
+          in: query
+          required: false
+          description: Whether to include scholarships with no stored deadline.
+          schema:
+            type: boolean
+            default: true
+      responses:
+        "200":
+          description: Deadline verification queue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeadlineCheckQueueResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/deadline-verification-queue/:
+    post:
+      operationId: getDeadlineVerificationQueue
+      summary: Get batch deadline verification queue
+      description: Returns published scholarships that need deadline verification, prioritized for GPT review.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeadlineVerificationQueueRequest"
+      responses:
+        "200":
+          description: Deadline verification queue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeadlineVerificationQueueResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/deadline-verification-batch-package/:
+    post:
+      operationId: getDeadlineVerificationBatchPackage
+      summary: Get deadline verification packages for multiple scholarships
+      description: Prepares page excerpts and candidate dates for multiple scholarship deadline checks. Failed items are returned individually.
+      x-openai-isConsequential: false
+      security:
+        - AgentTokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeadlineVerificationBatchPackageRequest"
+      responses:
+        "200":
+          description: Deadline verification packages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeadlineVerificationBatchPackageResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/{id}/deadline-check-result/:
+    post:
+      operationId: submitDeadlineCheckResult
+      summary: Submit scholarship deadline verification result
+      description: Submits a structured deadline verification result for one scholarship. Do not use Scholars Republic pages as evidence; check official_url first, then application_url, then source_url.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Scholarship opportunity ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeadlineCheckResultRequest"
+      responses:
+        "200":
+          description: Deadline verification result saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeadlineCheckResultResponse"
+        "400":
+          description: Invalid deadline verification request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Scholarship not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/agent/scholarships/{id}/source-links-correction/:
+    post:
+      operationId: submitSourceLinksCorrection
+      summary: Suggest or apply corrected scholarship source links
+      description: Saves a source-link correction suggestion. If apply_update is true, only URL fields may be updated; title, deadline, content, publishing, and social posting are never changed by this endpoint.
+      x-openai-isConsequential: true
+      security:
+        - AgentTokenAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Scholarship opportunity ID.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SourceLinksCorrectionRequest"
+      responses:
+        "200":
+          description: Source-link correction saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceLinksCorrectionResponse"
+        "400":
+          description: Invalid source-link correction request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Missing or invalid agent token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Scholarship not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    AgentTokenAuth:
+      type: apiKey
+      in: header
+      name: X-Agent-Token
+
+  schemas:
+    AgentAuthDebugResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        configured:
+          type: boolean
+        configured_token_length:
+          type: integer
+        header_present:
+          type: boolean
+        header_length:
+          type: integer
+        valid:
+          type: boolean
+      required:
+        - configured
+        - configured_token_length
+        - header_present
+        - header_length
+        - valid
+
+    ScholarshipDraftRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        payload:
+          $ref: "#/components/schemas/ScholarshipDraftPayload"
+      required:
+        - payload
+
+    ScholarshipDraftPayload:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        provider_name:
+          type: string
+        country:
+          type: string
+        degree_level:
+          type: string
+        funding_type:
+          type: string
+        deadline:
+          type: string
+        official_url:
+          type: string
+        source_url:
+          type: string
+        application_url:
+          type: string
+        summary:
+          type: string
+        description:
+          type: string
+        eligibility:
+          type: string
+        benefits:
+          type: string
+        how_to_apply:
+          type: string
+        required_documents:
+          type: string
+        fields:
+          type: string
+        notes:
+          type: string
+      required: []
+
+    ScholarshipPayload:
+      type: object
+      additionalProperties: false
+      properties:
+        confidence:
+          type: string
+          description: Confidence level such as low, medium, or high.
+        create_missing_references:
+          type: boolean
+          description: Whether backend may create missing reference data during import.
+        opportunity:
+          $ref: "#/components/schemas/ScholarshipOpportunity"
+        eligible_countries:
+          type: array
+          items:
+            type: string
+        study_fields:
+          type: array
+          items:
+            type: string
+        all_study_fields:
+          type: boolean
+        pathway:
+          $ref: "#/components/schemas/PathwayPayload"
+        country_ref:
+          $ref: "#/components/schemas/CountryRefPayload"
+      required:
+        - opportunity
+
+    ScholarshipOpportunity:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        opportunity_type:
+          type: string
+          description: Usually scholarship.
+        application_track:
+          type: string
+          description: Backend may normalize unknown values.
+        provider_name:
+          type: string
+        university_name:
+          type: string
+        department_name:
+          type: string
+        lab_name:
+          type: string
+        professor_name:
+          type: string
+        country:
+          type: string
+        country_region:
+          type: string
+        official_link:
+          type: string
+        source_url:
+          type: string
+        source_name:
+          type: string
+        short_description:
+          type: string
+        description:
+          type: string
+        benefits:
+          type: string
+        eligibility:
+          type: string
+        how_to_apply:
+          type: string
+        deadline:
+          type:
+            - string
+            - "null"
+          description: Use YYYY-MM-DD when available.
+        is_rolling_deadline:
+          type: boolean
+        degree_levels:
+          type: array
+          items:
+            type: string
+        fields_of_study:
+          type: array
+          items:
+            type: string
+        all_study_fields:
+          type: boolean
+        study_field_categories:
+          type: array
+          items:
+            type: string
+        eligible_countries:
+          type: array
+          items:
+            type: string
+        funding_type:
+          type: string
+        funding_amount:
+          type:
+            - string
+            - number
+            - "null"
+        funding_currency:
+          type: string
+        stipend_summary:
+          type: string
+        application_fee_required:
+          type:
+            - boolean
+            - "null"
+        application_fee_amount:
+          type:
+            - string
+            - number
+            - "null"
+        application_fee_currency:
+          type: string
+        ielts_required:
+          type:
+            - boolean
+            - "null"
+        toefl_required:
+          type:
+            - boolean
+            - "null"
+        duolingo_required:
+          type:
+            - boolean
+            - "null"
+        hsk_required:
+          type:
+            - boolean
+            - "null"
+        english_proficiency_certificate_accepted:
+          type:
+            - boolean
+            - "null"
+        required_documents:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        warnings:
+          type: array
+          items:
+            type: string
+        missing_information:
+          type: array
+          items:
+            type: string
+        pathway_title:
+          type: string
+        pathway_parent:
+          type: string
+        pathway_country:
+          type: string
+        pathway_type:
+          type: string
+      required:
+        - title
+
+    PathwayPayload:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        parent:
+          type: string
+        country:
+          type: string
+        type:
+          type: string
+      required: []
+
+    CountryRefPayload:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        region:
+          type: string
+      required: []
+
+    ScholarshipValidationResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        valid:
+          type: boolean
+        errors:
+          type: array
+          items:
+            type: string
+        warnings:
+          type: array
+          items:
+            type: string
+        missing_information:
+          type: array
+          items:
+            type: string
+        normalized_payload:
+          $ref: "#/components/schemas/ScholarshipPayload"
+      required:
+        - valid
+        - errors
+        - warnings
+        - missing_information
+
+    CreateDraftResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        draft_id:
+          type: integer
+        id:
+          type: integer
+        status:
+          type: string
+        edit_url:
+          type: string
+        detail:
+          type: string
+        warnings:
+          type: array
+          items:
+            type: string
+        normalized_payload:
+          $ref: "#/components/schemas/ScholarshipPayload"
+      required: []
+
+    ScholarshipResearchDuplicateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        provider_name:
+          type: string
+        country:
+          type: string
+        official_url:
+          type: string
+        source_url:
+          type: string
+        university:
+          type: string
+        degree_level:
+          type: string
+        detected_deadline:
+          type: string
+        application_cycle:
+          type: string
+        exclude_lead_id:
+          type: integer
+          description: Saved research lead ID to exclude when rechecking that same lead before draft creation.
+      required: []
+
+    ScholarshipResearchDuplicateResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        is_duplicate:
+          type: boolean
+        possible_matches:
+          type: array
+          items:
+            type: object
+            properties: {}
+            additionalProperties: true
+        recommendation:
+          type: string
+          enum:
+            - create_lead
+            - refresh_existing
+            - needs_review
+            - duplicate
+        resolution:
+          type: string
+          enum:
+            - new
+            - unchanged_duplicate
+            - update_existing
+            - needs_review
+        matched_opportunity:
+          type:
+            - object
+            - "null"
+          additionalProperties: true
+        application_cycle:
+          type: string
+        identity_confidence:
+          type: string
+        proposed_changes:
+          type: object
+          additionalProperties: true
+      required:
+        - is_duplicate
+        - possible_matches
+        - recommendation
+
+    ScholarshipResearchLeadRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        provider_name:
+          type: string
+        country:
+          type: string
+        city:
+          type: string
+        university:
+          type: string
+        degree_level:
+          type: string
+        funding_type:
+          type: string
+        official_url:
+          type: string
+        source_url:
+          type: string
+        detected_deadline:
+          type:
+            - string
+            - "null"
+          description: YYYY-MM-DD if detected.
+        deadline_text:
+          type: string
+        eligibility_summary:
+          type: string
+        pakistan_relevance_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        notes:
+          type: string
+        allow_duplicate:
+          type: boolean
+          default: false
+      required:
+        - title
+
+    ScholarshipResearchLead:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        provider_name:
+          type: string
+        country:
+          type: string
+        city:
+          type: string
+        university:
+          type: string
+        degree_level:
+          type: string
+        funding_type:
+          type: string
+        official_url:
+          type: string
+        source_url:
+          type: string
+        detected_deadline:
+          type:
+            - string
+            - "null"
+        deadline_text:
+          type: string
+        eligibility_summary:
+          type: string
+        pakistan_relevance_score:
+          type: integer
+        duplicate_status:
+          type: string
+          enum:
+            - unknown
+            - new
+            - possible_duplicate
+            - duplicate
+        duplicate_matches:
+          type: array
+          items:
+            type: object
+            properties: {}
+            additionalProperties: true
+        review_status:
+          type: string
+          enum:
+            - new
+            - needs_review
+            - ready_for_draft
+            - rejected
+            - imported
+        resolution:
+          type: string
+          enum:
+            - new
+            - unchanged_duplicate
+            - update_existing
+            - needs_review
+        matched_opportunity_id:
+          type:
+            - integer
+            - "null"
+        application_cycle:
+          type: string
+        proposed_changes:
+          type: object
+          additionalProperties: true
+        resolution_reason:
+          type: string
+        refresh_applied_at:
+          type:
+            - string
+            - "null"
+
+    ScholarshipResearchLeadCreateResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        ok:
+          type: boolean
+        lead:
+          $ref: "#/components/schemas/ScholarshipResearchLead"
+      required:
+        - ok
+        - lead
+
+    ScholarshipResearchLeadListRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        review_status:
+          type: string
+          enum:
+            - new
+            - needs_review
+            - ready_for_draft
+            - rejected
+            - imported
+            - all
+          default: ready_for_draft
+        country:
+          type: string
+        degree_level:
+          type: string
+        provider_name:
+          type: string
+        duplicate_status:
+          type: string
+          enum:
+            - unknown
+            - new
+            - possible_duplicate
+            - duplicate
+        resolution:
+          type: string
+          enum:
+            - new
+            - unchanged_duplicate
+            - update_existing
+            - needs_review
+            - all
+        application_cycle:
+          type: string
+        q:
+          type: string
+        offset:
+          type: integer
+          default: 0
+        limit:
+          type: integer
+          default: 20
+
+    ScholarshipResearchLeadListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        ok:
+          type: boolean
+        count:
+          type: integer
+        total_count:
+          type: integer
+        offset:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScholarshipResearchLead"
+        leads:
+          type: array
+          description: Alias for items for Draft Creator GPT compatibility.
+          items:
+            $ref: "#/components/schemas/ScholarshipResearchLead"
+      required:
+        - ok
+        - count
+        - items
+
+    ScholarshipRefreshRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - candidate
+        - evidence_text
+        - source_url
+      properties:
+        candidate:
+          type: object
+          additionalProperties: true
+          description: Current-cycle facts from the official source. Include title, provider, country, degree, deadline, official/source URLs, and only verified changed fields.
+        evidence_text:
+          type: string
+          minLength: 20
+        source_url:
+          type: string
+          format: uri
+        lead_id:
+          type: integer
+
+    ScholarshipRefreshResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        ok:
+          type: boolean
+        applied:
+          type: boolean
+        idempotent_replay:
+          type: boolean
+        opportunity_id:
+          type: integer
+        refresh_log_id:
+          type:
+            - integer
+            - "null"
+        applied_fields:
+          type: array
+          items:
+            type: string
+        skipped_fields:
+          type: array
+          items:
+            type: string
+        application_cycle:
+          type: string
+
+    SocialDraftRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        facebook_post_text:
+          type: string
+        facebook_image_prompt:
+          type: string
+        image_prompt:
+          type: string
+          description: Optional alias for facebook_image_prompt.
+        facebook_image_base64:
+          type: string
+          description: Optional base64 PNG/JPG/WebP image data to save in backend media.
+        facebook_image_url:
+          type: string
+          description: Optional image URL to download and save in backend media.
+        facebook_image_filename:
+          type: string
+          description: Optional filename for the saved image.
+        status:
+          type: string
+          description: Use draft unless explicitly changed by backend workflow.
+      required:
+        - facebook_post_text
+        - facebook_image_prompt
+
+    SocialDraftResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        draft_id:
+          type: integer
+        facebook_post_text:
+          type: string
+        facebook_image_prompt:
+          type: string
+        facebook_image_url:
+          type: string
+        image_url:
+          type: string
+        image_source:
+          type: string
+        image_status:
+          type: string
+        image_error:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+        updated_at:
+          type: string
+      required:
+        - id
+        - draft_id
+        - facebook_post_text
+        - facebook_image_prompt
+        - status
+
+    SocialImageUploadRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        image_base64:
+          type: string
+          description: Base64 PNG/JPG/WebP image data for the exact GPT-generated image.
+        image_url:
+          type: string
+          description: URL of the exact generated image. Backend downloads and saves it locally.
+        filename:
+          type: string
+          example: scholarship-poster.png
+        image_prompt:
+          type: string
+          description: Prompt used to generate the image. Prompt alone is not enough to save an image.
+      required: []
+
+    SocialImageUploadResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        ok:
+          type: boolean
+        draft_id:
+          type: integer
+        opportunity_id:
+          type: integer
+        plan_id:
+          type: integer
+        image_url:
+          type: string
+        image_source:
+          type: string
+          enum:
+            - gpt_uploaded
+            - gpt_image_url
+            - gpt_base64
+            - backend_generated
+            - og_fallback
+        image_status:
+          type: string
+          enum:
+            - missing
+            - saved
+            - failed
+            - fallback
+        image_error:
+          type: string
+      required:
+        - ok
+        - image_url
+        - image_source
+        - image_status
+
+    DeadlineCheckQueueResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeadlineCheckQueueItem"
+      required:
+        - items
+
+    DeadlineVerificationQueueRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        limit:
+          type: integer
+          default: 10
+          maximum: 50
+        days:
+          type: integer
+          default: 30
+        only_near_deadline:
+          type: boolean
+          default: false
+        status:
+          type: string
+          enum:
+            - needs_verification
+            - recently_verified
+            - unchecked
+            - unclear
+            - failed
+            - needs_review
+            - confirmed
+            - extended
+            - all
+          default: needs_verification
+        include_expired:
+          type: boolean
+          default: false
+        include_recently_verified:
+          type: boolean
+          default: false
+        freshness_days:
+          type: integer
+          default: 7
+          minimum: 1
+          maximum: 90
+
+    DeadlineVerificationQueueResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        ok:
+          type: boolean
+        count:
+          type: integer
+        stats:
+          type: object
+          additionalProperties: false
+          properties:
+            total_pending:
+              type: integer
+            near_deadline:
+              type: integer
+            unclear:
+              type: integer
+            failed:
+              type: integer
+            extended:
+              type: integer
+            stale_social_image:
+              type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeadlineVerificationQueueItem"
+      required:
+        - ok
+        - count
+        - stats
+        - items
+
+    DeadlineVerificationQueueItem:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        provider:
+          type: string
+        country:
+          type: string
+        degree_level:
+          type: string
+        deadline:
+          type:
+            - string
+            - "null"
+        days_left:
+          type:
+            - integer
+            - "null"
+        official_link:
+          type: string
+        source_url:
+          type: string
+        deadline_check_status:
+          type: string
+        deadline_check_confidence:
+          type: string
+        deadline_last_checked_at:
+          type:
+            - string
+            - "null"
+        priority_reason:
+          type: string
+        recently_verified:
+          type: boolean
+        needs_verification:
+          type: boolean
+        verification_fresh_until:
+          type:
+            - string
+            - "null"
+
+    DeadlineVerificationBatchPackageRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+        max_excerpt_chars:
+          type: integer
+          default: 6000
+      required:
+        - ids
+
+    DeadlineVerificationBatchPackageResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        ok:
+          type: boolean
+        count:
+          type: integer
+        packages:
+          type: array
+          items:
+            type: object
+            properties: {}
+            additionalProperties: true
+      required:
+        - ok
+        - count
+        - packages
+
+    DeadlineCheckQueueItem:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+          example: 21
+        title:
+          type: string
+          example: DSU Scholarship at the University of Pisa
+        slug:
+          type: string
+          example: dsu-scholarship-at-the-university-of-pisa
+        provider_name:
+          type: string
+          example: DSU Toscana
+        country:
+          type: string
+          example: Italy
+        deadline:
+          type:
+            - string
+            - "null"
+          example: "2025-09-05"
+        status:
+          type: string
+          example: published
+        official_url:
+          type: string
+        source_url:
+          type: string
+        application_url:
+          type: string
+        deadline_last_checked_at:
+          type:
+            - string
+            - "null"
+        deadline_check_status:
+          type: string
+          enum:
+            - unchecked
+            - verified_active
+            - verified_expired
+            - deadline_changed
+            - unclear
+            - source_unreachable
+          example: unchecked
+        detail_url:
+          type: string
+        admin_url:
+          type: string
+      required:
+        - id
+        - title
+        - slug
+        - provider_name
+        - country
+        - deadline
+        - status
+        - official_url
+        - source_url
+        - application_url
+        - deadline_last_checked_at
+        - deadline_check_status
+        - detail_url
+        - admin_url
+
+    DeadlineCheckResultRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        check_status:
+          type: string
+          enum:
+            - verified_active
+            - verified_expired
+            - deadline_changed
+            - unclear
+            - source_unreachable
+          example: verified_active
+        verified_deadline:
+          type:
+            - string
+            - "null"
+          description: Use YYYY-MM-DD if a deadline is verified or changed; otherwise null.
+          example: "2026-06-30"
+        source_url:
+          type: string
+          example: https://official-source-url
+        evidence:
+          type: string
+          description: Short factual evidence from the official/source page.
+          example: Short factual evidence from official/source page.
+        note:
+          type: string
+          example: Short agent note.
+        should_unpublish_if_expired:
+          type: boolean
+          default: false
+      required:
+        - check_status
+        - verified_deadline
+        - source_url
+        - evidence
+        - note
+        - should_unpublish_if_expired
+
+    DeadlineCheckResultResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        opportunity:
+          $ref: "#/components/schemas/DeadlineCheckQueueItem"
+        log_id:
+          type: integer
+        old_deadline:
+          type:
+            - string
+            - "null"
+        new_deadline:
+          type:
+            - string
+            - "null"
+        old_status:
+          type: string
+        new_status:
+          type: string
+      required:
+        - opportunity
+
+    SourceLinksCorrectionRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        official_url:
+          type: string
+          description: Corrected official URL. Use http or https only.
+        source_url:
+          type: string
+          description: Corrected source URL. Use http or https only.
+        application_url:
+          type: string
+          description: Corrected application URL if separate. Logged for review.
+        reason:
+          type: string
+          description: Short reason why the stored source link is wrong or outdated.
+        evidence_url:
+          type: string
+          description: URL that supports the correction.
+        apply_update:
+          type: boolean
+          default: false
+      required:
+        - apply_update
+
+    SourceLinksCorrectionResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        ok:
+          type: boolean
+        correction_log_id:
+          type: integer
+        opportunity_id:
+          type: integer
+        applied:
+          type: boolean
+        updated_fields:
+          type: array
+          items:
+            type: string
+        old:
+          type: object
+          properties: {}
+          additionalProperties: true
+        suggested:
+          type: object
+          properties: {}
+          additionalProperties: true
+        current:
+          type: object
+          properties: {}
+          additionalProperties: true
+      required:
+        - ok
+        - correction_log_id
+        - opportunity_id
+        - applied
+
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        detail:
+          type: string
+        error:
+          type: string
+        errors:
+          type: array
+          items:
+            type: string
+        warnings:
+          type: array
+          items:
+            type: string
+      required: []

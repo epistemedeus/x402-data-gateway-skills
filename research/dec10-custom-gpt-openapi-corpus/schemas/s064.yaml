@@ -1,0 +1,472 @@
+openapi: 3.1.0
+info:
+  title: LitroCerto Actions API
+  description: Consulta e altera veículos, postos, abastecimentos e métricas da conta logada no LitroCerto. Para respostas ao usuário final, nunca mostre JSON bruto, IDs técnicos ou objetos de dados. Sempre transforme os resultados em texto natural em português. Quando a resposta incluir userMessage, use essa frase como base.
+  version: 0.1.0
+servers:
+  - url: https://app.litrocerto.com.br/api
+    description: Produção
+security:
+  - LitroCertoOAuth:
+      - openid
+      - email
+      - profile
+paths:
+  /actions/vehicles:
+    get:
+      operationId: listVehicles
+      summary: Listar veículos
+      description: Lista os veículos da conta logada.
+      x-openai-isConsequential: false
+      responses:
+        "200":
+          description: Veículos encontrados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vehicle"
+    post:
+      operationId: createVehicle
+      summary: Criar veículo
+      description: Cria um veículo na conta logada.
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleCreate"
+      responses:
+        "201":
+          description: Veículo criado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+  /actions/vehicles/{id}:
+    patch:
+      operationId: updateVehicle
+      summary: Editar veículo
+      description: Edita um veículo da conta logada.
+      x-openai-isConsequential: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do veículo.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleUpdate"
+      responses:
+        "200":
+          description: Veículo atualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+  /actions/stations:
+    get:
+      operationId: listStations
+      summary: Listar postos
+      description: Lista os postos da conta logada.
+      x-openai-isConsequential: false
+      responses:
+        "200":
+          description: Postos encontrados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Station"
+    post:
+      operationId: createStation
+      summary: Criar posto
+      description: Cria um posto na conta logada.
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StationCreate"
+      responses:
+        "201":
+          description: Posto criado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Station"
+  /actions/stations/{id}:
+    patch:
+      operationId: updateStation
+      summary: Editar posto
+      description: Edita um posto da conta logada.
+      x-openai-isConsequential: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do posto.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StationUpdate"
+      responses:
+        "200":
+          description: Posto atualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Station"
+  /actions/fuel-logs:
+    get:
+      operationId: listFuelLogs
+      summary: Listar abastecimentos
+      description: Lista abastecimentos recentes da conta logada.
+      x-openai-isConsequential: false
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Quantidade máxima de abastecimentos.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 30
+      responses:
+        "200":
+          description: Abastecimentos encontrados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FuelLog"
+    post:
+      operationId: createFuelLog
+      summary: Criar abastecimento
+      description: Cria um abastecimento na conta logada.
+      x-openai-isConsequential: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FuelLogCreate"
+      responses:
+        "201":
+          description: Abastecimento criado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FuelLog"
+  /actions/fuel-logs/{id}:
+    patch:
+      operationId: updateFuelLog
+      summary: Editar abastecimento
+      description: Edita um abastecimento da conta logada.
+      x-openai-isConsequential: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do abastecimento.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FuelLogUpdate"
+      responses:
+        "200":
+          description: Abastecimento atualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FuelLog"
+  /actions/metrics:
+    get:
+      operationId: getMetrics
+      summary: Consultar métricas
+      description: Consulta métricas mensais e rankings da conta logada.
+      x-openai-isConsequential: false
+      parameters:
+        - name: month
+          in: query
+          required: false
+          description: Mês de referência no formato YYYY-MM.
+          schema:
+            type: string
+            pattern: "^\\d{4}-\\d{2}$"
+      responses:
+        "200":
+          description: Métricas calculadas.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Metrics"
+components:
+  securitySchemes:
+    LitroCertoOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://app.litrocerto.com.br/api/oauth/authorize
+          tokenUrl: https://app.litrocerto.com.br/api/oauth/token
+          scopes:
+            openid: Identificar a pessoa logada.
+            email: Ler email da pessoa logada.
+            profile: Ler perfil básico da pessoa logada.
+  schemas:
+    FuelType:
+      type: string
+      enum:
+        - Gasolina comum
+        - Gasolina aditivada
+        - Etanol
+        - Diesel
+        - Gás Natural
+        - Eletricidade
+    VehicleType:
+      type: string
+      enum:
+        - Carro
+        - Moto
+        - Caminhonete
+        - Caminhão
+        - Van
+    Vehicle:
+      type: object
+      properties:
+        userMessage:
+          type: string
+          description: Mensagem pronta para mostrar ao usuário final em vez de JSON bruto.
+        id:
+          type: string
+        vehicleType:
+          $ref: "#/components/schemas/VehicleType"
+        nickname:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+    VehicleCreate:
+      type: object
+      required:
+        - brand
+        - model
+      properties:
+        vehicleType:
+          $ref: "#/components/schemas/VehicleType"
+        brand:
+          type: string
+        model:
+          type: string
+    VehicleUpdate:
+      type: object
+      properties:
+        vehicleType:
+          $ref: "#/components/schemas/VehicleType"
+        brand:
+          type: string
+        model:
+          type: string
+    Station:
+      type: object
+      properties:
+        userMessage:
+          type: string
+          description: Mensagem pronta para mostrar ao usuário final em vez de JSON bruto.
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+    StationCreate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+          minLength: 2
+          maxLength: 2
+    StationUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+          minLength: 2
+          maxLength: 2
+    FuelLog:
+      type: object
+      description: Dados estruturados de abastecimento para uso da Action. Não mostre este objeto como JSON ao usuário final; resuma em português ou use userMessage.
+      properties:
+        userMessage:
+          type: string
+          description: Mensagem pronta para mostrar ao usuário final em vez de JSON bruto.
+        id:
+          type: string
+        sequence:
+          type: integer
+        carId:
+          type: string
+        stationId:
+          type: string
+        fuel:
+          $ref: "#/components/schemas/FuelType"
+        paid:
+          type: number
+        liters:
+          type: number
+        pricePerLiter:
+          type: number
+        odometerKm:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+        latitude:
+          type: number
+        longitude:
+          type: number
+    FuelLogCreate:
+      type: object
+      required:
+        - carId
+        - stationId
+        - fuel
+        - paid
+        - liters
+      properties:
+        carId:
+          type: string
+        stationId:
+          type: string
+        fuel:
+          $ref: "#/components/schemas/FuelType"
+        paid:
+          type: number
+          exclusiveMinimum: 0
+        liters:
+          type: number
+          exclusiveMinimum: 0
+        odometerKm:
+          type: number
+          exclusiveMinimum: 0
+        createdAt:
+          type: string
+          format: date-time
+        latitude:
+          type: number
+        longitude:
+          type: number
+    FuelLogUpdate:
+      type: object
+      properties:
+        carId:
+          type: string
+        stationId:
+          type: string
+        fuel:
+          $ref: "#/components/schemas/FuelType"
+        paid:
+          type: number
+          exclusiveMinimum: 0
+        liters:
+          type: number
+          exclusiveMinimum: 0
+        odometerKm:
+          type: number
+          exclusiveMinimum: 0
+        createdAt:
+          type: string
+          format: date-time
+        latitude:
+          type: number
+        longitude:
+          type: number
+    Metrics:
+      type: object
+      description: Métricas e rankings calculados para a conta logada.
+      properties:
+        monthTotal:
+          type: number
+          description: Total gasto no mês.
+        averageKmPerLiter:
+          type: number
+          description: Média geral de km por litro quando houver quilometragem.
+        lastFuelLog:
+          $ref: "#/components/schemas/FuelLog"
+        cheapestStation:
+          type: object
+          additionalProperties: true
+        stationRanking:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        vehicleRanking:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        fuelAverages:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        monthlyTotals:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        potentialSavings:
+          type: number
+        insight:
+          type: string
+      additionalProperties: true
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
