@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>MCL - Section 450.5101 - Michigan Legislature</title>
+
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/css/site.css?v=8hGFZyIpDhOvbwduAFfXEcJ5wpqq21vYqMxGm7fiX10" />
+        <link rel="stylesheet" href="/css/forms.css?v=EBOZzsLggL7ckwxH18P3qh5q2aTccGDiT3TKAyLVfi4" />
+
+            <link rel="stylesheet" href="/css/light.css?v=TUIdzbTkw9djqx5UAJnglPCqMCD4KVTpLMsOLFFf0QU" />
+
+        <script src="/lib/jquery/dist/jquery.min.js"></script>
+        <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/site.js?v=qB3LUUXdzEa_61d20S94OojrZ6EDC9QNsBSYwwcSNjY"></script>
+
+        <script type="text/javascript">
+            let prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            let prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+            let theme = "light";
+            let userSetTheme = "False";
+
+            if (navigator.cookieEnabled && userSetTheme == "False" && ((theme == "dark" && prefersLight) || (theme == "light" && prefersDark)))
+            {
+                window.location.href = "/Home/ToggleTheme?ReturnUrl=%2FLaws%2FMCL%3FobjectName%3DMCL-450-5101";
+            }
+        </script>
+
+        <noscript b-99ebu3icm7>
+            <style>
+                .collapsible+div {
+                    display: block;
+                }
+            </style>
+        </noscript>
+    </head>
+
+    <body>
+        <header b-99ebu3icm7 style="display:unset; z-index:1000;">
+
+            <div b-99ebu3icm7>
+                <a b-99ebu3icm7 href="#main" class="skipLink">Skip to content</a>
+            </div>
+
+            <div b-99ebu3icm7 class="banner">
+
+                <div b-99ebu3icm7 class="banner-center">
+                    <h1 b-99ebu3icm7>
+                        <a b-99ebu3icm7 href="/">Michigan Legislature</a>
+                    </h1>
+                    <div b-99ebu3icm7 style="font-size:large">
+                        <span b-99ebu3icm7 class="desktop">
+                            Michigan Compiled Laws Complete Through PA 114 of 2026 and includes Initiated Law 1 of 2026
+                        </span>
+                        <span b-99ebu3icm7 class="mobile">
+                            MCL Complete Through PA 114 of 2026; IL 1 of 2026
+                        </span>
+                    </div>
+                </div>
+                <div b-99ebu3icm7 class="banner-bottom">
+                    <div b-99ebu3icm7 class="banner-left">
+                        <span b-99ebu3icm7 class="small desktop">
+                            Senate adjourned until Tuesday, December 15, 2026 10:00 AM
+                        </span>
+                        <span b-99ebu3icm7 class="small mobile">
+                            Senate adjourned until 12/15/26 10:00 AM
+                        </span>
+                    </div>
+                    <div b-99ebu3icm7 class="banner-right">
+                        <span b-99ebu3icm7 class="small desktop">
+                            House adjourned until Tuesday, December 15, 2026 10:00 AM
+                        </span>
+                        <span b-99ebu3icm7 class="small mobile">
+                            House adjourned until 12/15/26 10:00 AM
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <nav b-99ebu3icm7 class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark mb-3">
+                <div b-99ebu3icm7 class="container-fluid">
+
+                    <button b-99ebu3icm7 class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span b-99ebu3icm7 class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div b-99ebu3icm7 class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul b-99ebu3icm7 class="navbar-nav flex-grow-1">
+                            <li b-99ebu3icm7 class="nav-item">
+                                <a class="nav-link text-light" href="/">Home</a>
+                            </li>
+
+                            <li b-99ebu3icm7 class="nav-item dropdown">
+                                <a b-99ebu3icm7 class="nav-link text-light dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Legislature</a>
+                                <ul b-99ebu3icm7 class="dropdown-menu">
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Search/LegDocSearch">Legislative Document Search</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Bills">Bills</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Bills/Resolutions">Resolutions</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Bills/JointResolutions">Joint Resolutions</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Bills/ConcurrentResolutions">Concurrent Resolutions</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/Calendars">Calendars</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Committees">Committees</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Committees/CBRs">Committee Bill Records</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Committees/Meetings">Committee Meetings</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Bills/Initiatives">Initiatives/Alternative Measures</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/Journals">Journals</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/Legislators">Legislators</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/PublicActs">Public and Local Acts (Signed Bills)</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/RulesAndSchedules">Rules and Schedules</a></li>
+                                </ul>
+                            </li>
+
+                            <li b-99ebu3icm7 class="nav-item dropdown">
+                                <a b-99ebu3icm7 class="nav-link text-light dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Laws</a>
+                                <ul b-99ebu3icm7 class="dropdown-menu">
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/MCLSearch">MCL Search</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/PAMCLSearch">Public Act MCL Search</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/Constitution">Michigan Constitution</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/ChapterIndex">MCL Chapter Index</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/ExecutiveOrders">Executive Orders</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/ExecutiveReorgs">Executive Reorganization Orders</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Laws/MCLTablesAndAppropriationActs">MCL Tables and Appropriation Acts</a></li>
+                                </ul>
+                            </li>
+
+                            <li b-99ebu3icm7 class="nav-item dropdown">
+                                <a b-99ebu3icm7 class="nav-link text-light dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">More</a>
+                                <ul b-99ebu3icm7 class="dropdown-menu">
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/Archives">Archives</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/HistoricalDocuments">Historical Documents</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Home/ListServerSignUp">Committee Meeting Notifications</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/Directory">Legislative Directory</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Legislature/MichiganManuals">Michigan Manuals</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Home/Publications">Publications</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Home/RelatedSites">Related Sites</a></li>
+                                    <li b-99ebu3icm7><a class="dropdown-item" href="/Home/Help">Help</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div b-99ebu3icm7 class="d-flex">
+                            <ul b-99ebu3icm7 class="navbar-nav flex-grow-1">
+
+                                <li b-99ebu3icm7 class="nav-item">
+                                        <a b-99ebu3icm7 class="nav-link text-light" title="Toggle Theme" href="/Home/ToggleTheme?ReturnUrl=%2FLaws%2FMCL%3FobjectName%3DMCL-450-5101"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#FFFFFF" alt="Toggle Theme" title="" class="bi bi-brightness-high-fill" viewBox="0 0 16 16">  <path d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg></a>
+                            </li>
+
+                                    <li b-99ebu3icm7 class="nav-item">
+                                            <a b-99ebu3icm7 class="nav-link text-light" href="/Account/SignUp?ReturnUrl=%2FLaws%2FMCL%3FobjectName%3DMCL-450-5101">Sign Up</a>
+                                    </li>
+                                    <li b-99ebu3icm7 class="nav-item">
+                                            <a b-99ebu3icm7 class="nav-link text-light" href="/Account/LogIn?ReturnUrl=%2FLaws%2FMCL%3FobjectName%3DMCL-450-5101">Log In</a>
+                                    </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+
+        <main b-99ebu3icm7 id="main" class="container pb-3">
+            
+<style>
+    table tr td{
+        padding-right:10px;
+        padding-bottom:5px;
+    }
+</style>
+
+<h1>MCL - Section 450.5101</h1>
+
+<div class="row" style="padding-bottom: 7px; margin-top: -9px;">
+    <div class="col-12" style="text-align: left;">
+        <div>
+            <span><a href="/Home/Document?objectName=mcl-450-5101">Download Section</a></span>
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<div class="row" style="padding-top: 7px;">
+    <div class="col-12 text-center">
+                    <span><a href="/Laws/MCL?objectName=mcl-chap450">Chapter 450</a></span><br />
+                    <span><a href="/Laws/MCL?objectName=mcl-Act-23-of-1993">Act 23 of 1993</a></span><br />
+                    <span><a href="/Laws/MCL?objectName=mcl-23-1993-11">23-1993-11</a></span><br />
+    </div>
+</div>
+<div class="row" style="padding-bottom: 7px;">
+    <div class="col-6" style="text-align:right">
+                <span><a href = "/Laws/MCL?objectName=mcl-450-5010"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#0264F7" class="bi bi-caret-left-fill" viewBox="0 0 16 16" alt="" title=""><path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/></svg> Previous Section</a></span>
+    </div>
+    <div class="col-6" style="text-align:left">
+                <span><a href = "/Laws/MCL?objectName=mcl-450-5102">Next Section <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#0264F7" class="bi bi-caret-right-fill" viewBox="0 0 16 16" alt="" title=""><path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/></svg></a></span>
+    </div>
+</div>
+
+<div class="row" style="padding-bottom: 7px;">
+    <div class="col-12">
+        <div style="margin:auto;">
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div>
+            <div class="sectionWrapper">
+  <div class="excerpt" style="text-align:center; font-weight:bold;">
+    <h1 class="h2">MICHIGAN LIMITED LIABILITY COMPANY ACT (EXCERPT)</h1><br><h1 class="h3">Act 23 of 1993</h1>
+  </div><br><h1 class="h4" style="font-weight:bold;">450.5101 Filing fees; deposit; use; charges for certifying or copying files or records; dishonored checks; form of payment; waiver; veteran.</h1>
+  <p class="margin8Px">Sec. 1101.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(1) The fees to be paid to the administrator when the documents described in this subsection are delivered to the administrator for filing are as follows:</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(a) Certificate of correction, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(b) Articles of organization, $50.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(c) Amendment to the articles of organization, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(d) Restated articles of organization, $50.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(e) Application for reservation of name, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(f) Certificate of assumed name or a certificate of termination of assumed name, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(g) Annual statement of resident agent and registered office, $15.00 if paid after September 30, 2027. Through September 30, 2027, the fee is $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(h) Certificate of restoration of good standing, $50.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(i) Notice of resignation of resident agent, or statement of change of registered office or resident agent, $5.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(j) Certificate of merger as provided in article 7, $100.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(k) Certificate of abandonment, $10.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(l) Certificate of conversion, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(m) Certificate of dissolution, $10.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(n) Application of a foreign limited liability company for a certificate of authority to transact business in this state, $50.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(o) Certificate correcting statement contained in an application for a certificate of authority to transact business in this state, $25.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(p) Certificate attesting to the occurrence of a merger of a foreign limited liability company, as provided in section 1005, $10.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(q) Application for withdrawal and issuance of a certificate of withdrawal of a foreign limited liability company, $10.00.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(2) In addition to a fee required to file a document, the administrator may charge a fee of $50.00 if the document is filed by facsimile or other electronic transmission or the administrator is requested to transmit a document by facsimile or other electronic transmission.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(3) The administrator shall not refund all or any part of a fee described in this section. The administrator shall deposit all fees received and collected under this section in the state treasury to the credit of the administrator, who may only use the money credited in accordance with legislative appropriation and only in carrying out those duties of the department required by law.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(4) A minimum charge of $1.00 for each certificate and 50 cents per folio must be paid to the administrator for certifying a part of a file or record pertaining to a domestic or foreign limited liability company if a fee is not set forth in subsection (1). The administrator may furnish copies of documents, reports, and papers required or permitted by law to be filed with the administrator, and shall charge for those copies the fee established in a schedule of fees adopted by the administrator with the approval of the state administrative board. The administrator shall retain the revenue collected under this subsection and use it to defray the costs of the department's copying and certifying services.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(5) If a domestic or foreign limited liability company pays fees or penalties by check and the check is dishonored, the fee is considered unpaid and the filing of all related documents will be rescinded.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(6) The administrator may accept payment by credit card, instead of cash or check, as payment of a fee under this act. The administrator shall determine which credit cards the administrator accepts for payment of a fee.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(7) The administrator shall waive the fee otherwise required under subsection (1) for filing initial articles of organization if a majority of the initial membership interests in the domestic limited liability company will be held by veterans.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(8) To request a fee waiver under subsection (7), the person that is submitting the initial articles of organization for filing shall submit both of the following to the administrator with that document:</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(a) A signed affidavit requesting the fee waiver and certifying that a majority of the initial membership interests in the domestic limited liability company will be held by veterans.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(b) Copies of form DD214 or form DD215, or any other form that is satisfactory to the department, for each veteran who will be an initial member of the limited liability company.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(9) The administrator shall waive any fee otherwise required under this section if a majority of the membership interests in the domestic or foreign limited liability company responsible for paying the fee are, and the domestic or foreign limited liability company provides proof satisfactory to the administrator that those interests are, held by veterans. This subsection does not apply to the fee for filing initial articles of organization.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span>(10) As used in this section, "veteran" means that term as defined in section 1 of 1965 PA 190, MCL 35.61.</p>
+  <p>&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:bold;"></span></p>
+  <p class="margin8Px">
+  </p>
+  <div class="editorials margin8Px" style="font-size:small !important;">
+    <p><span style="font-weight:bold;">History:</span> 1993, Act 23, Eff. June 1, 1993 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=1997&paNumber=52">1997, Act 52</a>, Imd. Eff. July 1, 1997 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2002&paNumber=686">2002, Act 686</a>, Imd. Eff. Dec. 30, 2002 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2003&paNumber=81">2003, Act 81</a>, Imd. Eff. July 23, 2003 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2007&paNumber=86">2007, Act 86</a>, Imd. Eff. Sept. 30, 2007 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2012&paNumber=310">2012, Act 310</a>, Imd. Eff. Oct. 1, 2012 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2015&paNumber=68">2015, Act 68</a>, Eff. Oct. 1, 2015 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2018&paNumber=380">2018, Act 380</a>, Eff. Mar. 19, 2019 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2019&paNumber=70">2019, Act 70</a>, Imd. Eff. Sept. 30, 2019 
+          ;--
+        
+Am. <a href="/Search/ExecuteSearch?docTypes=PABill&paYear=2023&paNumber=133">2023, Act 133</a>, Imd. Eff. Sept. 29, 2023 </p>
+  </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+
+
+    </div>
+</div>
+
+        </main>
+
+        <footer b-99ebu3icm7 class="border-top footer text-muted">
+            <div b-99ebu3icm7 class="container text-center">
+                <div b-99ebu3icm7 class="row" style="padding-top: 15px;">
+                    <div b-99ebu3icm7 class="col-12">
+                        <div b-99ebu3icm7>
+                            <a href="/Home/AcceptableUse">Acceptable Use Policy</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/Privacy">Privacy Policy</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/DMCA">DMCA Policy</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/CommentForm">Comment Form</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Legislature/Directory">Legislative Directory</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/Accessibility">Accessibility</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/SiteMap">Site Map</a>
+                            <span b-99ebu3icm7 class="delim"></span>
+                            <a href="/Home/AutomatedDataCollectionPolicy">Automated Data Collection Policy and Resources</a>
+                        </div>
+                    </div>
+                </div>
+                <div b-99ebu3icm7 class="row" style="padding-bottom: 15px; padding-top: 10px;">
+                    <div b-99ebu3icm7 class="col-12">
+                        <div b-99ebu3icm7>
+                            <a b-99ebu3icm7 href="/documents/publications/RssFeeds/billupdate.xml"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#0264F7" class="bi bi-rss-fill" viewBox="0 0 16 16" alt="Bills Rss Feed" title="">  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2zm0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2zm.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg> Bills</a>
+                            <span b-99ebu3icm7 class="delim"></span><a b-99ebu3icm7 href="/documents/publications/RssFeeds/comschedule.xml"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#0264F7" class="bi bi-rss-fill" viewBox="0 0 16 16" alt="Meetings Rss Feed" title="">  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2zm0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2zm.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg> Meetings</a>
+                            <span b-99ebu3icm7 class="delim"></span><a b-99ebu3icm7 href="/documents/publications/RssFeeds/MCLupdate.xml"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#0264F7" class="bi bi-rss-fill" viewBox="0 0 16 16" alt="Laws Rss Feed" title="">  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2zm0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2zm.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg> Laws</a>
+                        </div>
+                    </div>
+                </div>
+                <div b-99ebu3icm7 class="row">
+                    <p b-99ebu3icm7>
+                        The Michigan Legislature Website is a free service of the Legislative Service Bureau in cooperation with the Michigan Legislative Council, the Michigan House
+                        of Representatives, the Michigan Senate, and the Library of Michigan. This site is intended to provide accurate and timely legislative information to the
+                        citizens of the State of Michigan and other interested parties. Additional historical documents can be found at
+                        <a b-99ebu3icm7 href="https://www.michigan.gov/libraryofmichigan">https://www.michigan.gov/libraryofmichigan</a>. The information obtained from this site is not intended to replace
+                        official versions of that information and is subject to revision. The Legislature presents this information, without warranties, express or implied, regarding
+                        the accuracy of the information, timeliness, or completeness. If you believe the information is inaccurate, out-of-date, or incomplete or if you have problems
+                        accessing or reading the information, please send your concerns to the appropriate agency using the online Comment Form in the bar above this text.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

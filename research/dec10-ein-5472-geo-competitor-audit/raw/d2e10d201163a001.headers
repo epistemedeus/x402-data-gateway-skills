@@ -1,0 +1,22 @@
+HTTP/2 200 
+date: Thu, 10 Dec 2026 10:00:08 GMT
+content-type: text/html; charset=UTF-8
+server: cloudflare
+vary: Accept-Encoding
+cache-control: no-cache
+expires: Thu, 10 Dec 2026 10:00:07 GMT
+strict-transport-security: max-age=31536000; includeSubDomains
+x-frame-options: DENY
+x-frame-options: ALLOWALL
+x-content-type-options: nosniff
+x-content-type-options: nosniff
+x-server: 1
+content-security-policy: frame-ancestors 'self' https://scstatehouse.sharepoint.com https://scstatehouse.gov http://scstatehouse.gov https://*.scstatehouse.gov http://*.scstatehouse.gov https://*.schouse.gov http://*.schouse.gov https://*.scsenate.gov http://*.scsenate.gov; connect-src 'self' https://*.scstatehouse.gov https://*.scsenate.gov https://*.schouse.gov https://lsa.freshservice.com https://*.microsoft.com https://*.microsoftonline.com https://video.scstatehouse.gov https://media1.scstatehouse.gov https://media2.scstatehouse.gov https://media3.scstatehouse.gov https://lsa-socket01.eastus.cloudapp.azure.com wss://lsa-socket01.eastus.cloudapp.azure.com https://cdn3.wowza.com https://www.google-analytics.com
+x-xss-protection: 1; mode=block
+server-timing: cfCacheStatus;desc="DYNAMIC"
+server-timing: cfEdge;dur=3,cfOrigin;dur=38
+cf-cache-status: DYNAMIC
+content-encoding: gzip
+cf-ray: a67b669d4a96c9bc-IAD
+alt-svc: h3=":443"; ma=86400
+

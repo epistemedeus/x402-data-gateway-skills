@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 10 Dec 2026 10:15:27 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Content-Security-Policy: base-uri 'none'; child-src 'none'; connect-src https://c.increment.com https://c.stripe.dev https://c.stripe.global https://c.stripe.partners blob: https://b.stripecdn.com https://errors.stripe.com https://ext.stripe.com https://r.stripe.com https://stripe-images.s3.us-west-1.amazonaws.com https://stripe.com 'self'; default-src 'none'; font-src https://b.stripecdn.com 'self'; form-action https://stripe.com 'self'; frame-ancestors https://app.contentful.com 'self'; frame-src https://b.stripecdn.com https://js.stripe.com https://support-conversations.stripe.com 'self'; img-src data: https://assets.ctfassets.net https://assets.stripeassets.com https://b.stripecdn.com https://images.ctfassets.net https://images.stripeassets.com 'self'; manifest-src 'none'; media-src https://assets.ctfassets.net https://assets.stripeassets.com https://b.stripecdn.com https://videos.ctfassets.net https://videos.stripeassets.com 'self'; object-src 'none'; script-src https://b.stripecdn.com https://js.stripe.com 'self' 'sha256-3aWvb9tRBjmz1OjR3n7mwiTm94+s4iki4mMZF82asmc=' 'sha256-5LtzXhT7UFn+GqP5pKEMGL08UNZsrzANHFEBW/mQHGw=' 'sha256-beLzNcen8LrazzSCRjAapoIMTgJI0osPWGNSX7aK6lc=' 'sha256-cCM0Z4lzGkzQnmbdVw+ouz0JRawyaKcZ4yiqzqYS7ek=' 'sha256-vTifGUJH6hJYTvstw4xJ4xfr/vE0ELkOV4GpCumyqfg=' 'sha256-KxhSaxKB5RFTQsqfRwp+zG7iLjvMrTAySqnSvWlqct0=' 'sha256-tMuJ8c00j54yuxogrdIJeGhNVB350dc56i969XRz/Mc=' 'sha256-aEFSvCaVnb2wNwuO3IzA8J44RdTKt6vms9beA7BcCYg=' 'sha256-0SWEc2BfR2o77i2vUiNNIrFKQkjc2Ujsr2hlfZ6oUek=' 'sha256-++XO0UzhS9XkPcAXD939+/NfpH8YUO8EoIgEQerdgxY=' 'report-sample'; style-src https://b.stripecdn.com 'self' 'unsafe-inline'; worker-src https://b.stripecdn.com 'self'; upgrade-insecure-requests; report-uri https://q.stripe.com/csp-violation?q=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts%3D; report-to csp
+Cross-Origin-Opener-Policy: same-origin-allow-popups; report-to="wsp_coop"
+Cross-Origin-Opener-Policy-Report-Only: same-origin-allow-popups; report-to="wsp_coop"
+Report-To: {"group":"wsp_coop","max_age":8640,"endpoints":[{"url":"https://q.stripe.com/coop-report?s=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts="}],"include_subdomains":true}, {"group":"wsp_coep","max_age":8640,"endpoints":[{"url":"https://q.stripe.com/coep-report?s=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts="}],"include_subdomains":true}, {"group":"csp","max_age":8640,"endpoints":[{"url":"https://q.stripe.com/csp-report-v2?q=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts%3D&t=1"}],"include_subdomains":true}
+Reporting-Endpoints: wsp_coop="https://q.stripe.com/coop-report?s=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts=", wsp_coep="https://q.stripe.com/coep-report?s=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts=", csp="https://q.stripe.com/csp-report-v2?q=kt3YUlHGu2eH-o-IDj3a_KgBBs0IA_8I-wdkydocBv0HKFnQzvVKUUZ3o7J7Xts%3D&t=1"
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Mkt-Cache: HIT
+X-Stripe-Proxy-Response: upstream
+X-Stripe-Server-Rpc-Duration-Micros: 38068
+X-Wc: 3ff
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Content-Encoding: gzip
+

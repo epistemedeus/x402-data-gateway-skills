@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Date: Thu, 10 Dec 2026 10:15:27 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+set-cookie: [redacted]
+CF-Ray: a67b7d0c0eff37a4-IAD
+CF-Cache-Status: HIT
+Age: 75066
+Content-Encoding: gzip
+Last-Modified: Wed, 09 Dec 2026 13:24:20 GMT
+Link: <https://cdn.prod.website-files.com>; rel=preconnect; crossorigin, <https://cdn.prod.website-files.com/609486d2fafa37698a57db5b/css/firstbase-io.webflow.shared.1fbc26e0d.min.css>; rel=preload; as=style; crossorigin; integrity="sha384-H7wm4NZeOGzQg7hU87rcL8qTakO3Abdw9Ff8HqZFbyvN6xD1Lza8U8aQDlXwmmHH", <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin, <https://assets.website-files.com/>; rel=preconnect
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000
+Vary: accept-encoding
+X-Content-Type-Options: nosniff
+content-security-policy: frame-ancestors 'self'
+surrogate-control: max-age=432000
+surrogate-key: www.firstbase.io 609486d2fafa37698a57db5b pageId:66f4139afb215ace68ab2647 659863e92b276e96810abc19 sp:64c5bc8e949b4042f7e8d5a5060eb9b8
+x-frame-options: SAMEORIGIN
+x-lambda-id: 22be5f13-6529-4bb4-b95c-495db831316b
+x-wf-region: us-east-1
+alt-svc: h3=":443"; ma=86400
+

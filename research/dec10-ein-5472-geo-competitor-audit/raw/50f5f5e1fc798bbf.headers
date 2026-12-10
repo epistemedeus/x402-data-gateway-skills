@@ -1,0 +1,29 @@
+HTTP/2 200 
+cache-control: max-age=60, public
+content-encoding: gzip
+content-language: en
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net translate.google.com translate.googleapis.com translate-pa.googleapis.com www.googletagmanager.com www.google.com www.gstatic.com www.nebraska.gov; object-src 'none'; style-src 'self' 'unsafe-inline' data: cdn.jsdelivr.net fonts.googleapis.com onestop.nebraska.gov www.gstatic.com; img-src 'self' data: www.nebraska.gov fonts.gstatic.com www.gstatic.com www.google.com; media-src 'self'; frame-src 'self' www.google.com www.youtube.com; frame-ancestors 'self'; child-src 'self' www.google.com www.youtube.com; font-src 'self' cdn.jsdelivr.net fonts.googleapis.com fonts.gstatic.com; connect-src 'self' cdn.jsdelivr.net translate.googleapis.com www.googletagmanager.com www.google-analytics.com; report-uri /report-csp-violation
+content-type: text/html; charset=utf-8
+etag: W/"1796833057"
+expires: Sun, 19 Nov 1978 05:00:00 GMT
+last-modified: Wed, 09 Dec 2026 16:17:37 GMT
+server: nginx
+strict-transport-security: max-age=31622400; includeSubDomains; preload
+x-content-type-options: nosniff
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: MISS
+x-frame-options: SAMEORIGIN
+x-generator: Drupal 11 (https://www.drupal.org)
+x-pantheon-styx-hostname: styx-us-a-cd74d5b85-g87d2
+x-styx-req-id: bd34aadb-f47b-11f1-8aee-468a46695278
+age: 0
+accept-ranges: bytes
+via: 1.1 varnish, 1.1 varnish, 1.1 varnish
+date: Thu, 10 Dec 2026 10:00:06 GMT
+x-served-by: cache-chi-kigq8000102-CHI, cache-iad-kiad7000175-IAD, cache-iad-kiad7000192-IAD
+x-cache: MISS, HIT, MISS
+x-cache-hits: 0, 0, 0
+x-timer: S1796896806.102870,VS0,VE225
+vary: Accept-Encoding, Cookie, Cookie, Cookie
+content-length: 17174
+

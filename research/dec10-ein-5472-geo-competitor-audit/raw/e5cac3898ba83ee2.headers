@@ -1,0 +1,30 @@
+HTTP/1.1 200 OK
+Date: Thu, 10 Dec 2026 10:00:09 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=900, public
+Access-Control-Allow-Origin: *
+content-language: en
+expires: Sun, 19 Nov 1978 05:00:00 GMT
+last-modified: Thu, 10 Dec 2026 07:40:09 GMT
+Server: cloudflare
+strict-transport-security: max-age=2592000; preload
+x-content-type-options: nosniff
+x-drupal-cache: HIT
+x-drupal-dynamic-cache: MISS
+x-frame-options: SAMEORIGIN
+x-generator: Drupal 10 (https://www.drupal.org)
+x-pantheon-styx-hostname: styx-us-a-cd74d5b85-jklds
+x-styx-req-id: 7bab4764-f480-11f1-8093-421564307de6
+Age: 0
+via: 1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish
+x-served-by: cache-chi-kigq8000175-CHI, cache-iad-kiad7000036-IAD, cache-iad-kiad7000199-IAD, cache-iad-kiad7000199-IAD, cache-iad-kiad7000166-IAD
+x-cache: MISS, MISS, MISS, MISS, MISS
+x-cache-hits: 0, 0, 0, 0, 0
+x-timer: S1796896809.265590,VS0,VE126
+vary: Accept-Encoding, Cookie, Cookie, Cookie
+cf-cache-status: DYNAMIC
+Content-Encoding: gzip
+CF-RAY: a67b66a1cc7513bb-IAD
+

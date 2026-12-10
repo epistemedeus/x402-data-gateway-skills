@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Thu, 10 Dec 2026 10:00:08 GMT
+Server: Apache
+X-Frame-Options: SAMEORIGIN
+Strict-Transport-Security: max-age=600
+Access-Control-Allow-Origin: localhost
+Content-Security-Policy: report-uri /vtlc-csp.php;frame-ancestors 'self';default-src 'self';script-src 'self' 'report-sample' 'unsafe-eval' 'nonce-049806462ebe27e4' *.google-analytics.com *.google-analytics.com *.googleapis.com *.gstatic.com *.google.com 'sha256-aqNNdDLnnrDOnTNdkJpYlAxKVJtLt9CtFLklmInuUAE=' 'sha256-NNiElek2Ktxo4OLn2zGTHHeUR6b91/P618EXWJXzl3s=' 'sha256-97l24HYIWEdSIQ8PoMHzpxiGCZuyBDXtN19RPKFsOgk=';style-src 'self' 'unsafe-inline' 'report-sample' 'unsafe-hashes' *.gstatic.com *.google.com *.googleapis.com; object-src 'none'; script-src-elem 'self' 'unsafe-inline' *.googleapis.com *.gstatic.com *.google.com *.google-analytics.com www.googletagmanager.com; frame-src 'self' www.google.com;child-src 'self';img-src 'self' data: *.google-analytics.com *.google.com *.swagger.io *.googleapis.com *.gstatic.com;font-src 'self' data:;connect-src 'self' *.google.com stats.g.doubleclick.net *.gstatic.com *.google-analytics.com *.googleapis.com;manifest-src 'self';base-uri 'self';form-action 'self';media-src 'self';worker-src 'self';
+set-cookie: [redacted]
+vary: X-Forwarded-Protocol,Accept-Encoding
+cache-control: private, must-revalidate
+etag: "0b64b48e85df55d17d8947b14af9ad55-gzip"
+Content-Encoding: gzip
+Content-Length: 10500
+Content-Type: text/html; charset=utf-8
+

@@ -1,0 +1,2482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- uat/version deploy -->
+    <link rel="shortcut icon" href="/assets/agencyscaffolding/images/favIcon.ico" type="image/x-icon" />
+    
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NV98TBK');</script>
+<!-- End Google Tag Manager -->
+    
+
+<title>Submit Paper Filings</title>
+<meta name="description" content="Learn how to submit paper business filings to the State of CT." />
+<meta name="keywords" content="business filings, paper filings" />
+        <meta name="robots" content="index, follow" />
+
+<!-- FACEBOOK -->
+<meta property="og:description" content="Learn how to submit paper business filings to the State of CT." />
+<meta property="og:title" content="Submit Paper Filings" />
+<meta property="og:url" content="https://business.ct.gov/knowledge-base/articles/submit-paper-filings" />
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="" />
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:url" content="https://business.ct.gov/knowledge-base/articles/submit-paper-filings" />
+<meta name="twitter:title" content="Submit Paper Filings" />
+<meta name="twitter:description" content="Learn how to submit paper business filings to the State of CT." />
+<meta name="twitter:image" content="" />
+<!-- GSC Filters -->
+<meta name="pagetype" content="webpages" />
+
+
+
+
+
+<link rel="canonical" href="https://business.ct.gov/knowledge-base/articles/submit-paper-filings" />
+
+
+
+<!-- <PageMap>
+       <DataObject type="PageData">
+          <Attribute name="type">webpages</Attribute>
+          <Attribute name="metatitle">Submit Paper Filings</Attribute>
+       </DataObject>
+    </PageMap> -->
+
+    <!-- TODO:: Read the sitename from configuration -->
+    <meta property="og:site_name" content="CT.gov" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <!--<link rel="preload" as="font" href="~/assets/agencyscaffolding/css/fonts.min.css?v=20261210012512" />
+    <link rel="stylesheet" href="~/assets/agencyscaffolding/css/components.min.css?v=20261210012512" />
+    <link rel="stylesheet" href="~/assets/agencyscaffolding/css/print.min.css?v=20261210012512" media="print" />-->
+    
+    <link rel="stylesheet" href="/fractal-design-system/css/global.css?v=20261210012512" />
+
+    <script src="/assets/agencyscaffolding/js/acc-bundle.js?v=20261210012512"></script>
+
+    
+
+
+    <script>
+        /** Google search place holder code */
+        (function () {
+            var cx = '975510a0303aa4451';
+            var gcse = document.createElement('script');
+            gcse.type = 'text/javascript';
+            gcse.async = true;
+            gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(gcse, s);
+        })();
+
+        var searchPlaceholder = false;
+        function initiatePlaceholder() {
+            var dmvHomeSearchEl = document.getElementById('gsc-i-id2');
+
+            if (dmvHomeSearchEl) {
+                searchPlaceholder = true;
+                dmvHomeSearchEl.placeholder = '';
+            }
+            var dmvHomeSearchEl1 = document.getElementById('gsc-i-id1');
+            if (dmvHomeSearchEl1) {
+                searchPlaceholder = true;
+                dmvHomeSearchEl1.placeholder = 'Search Portal';
+            }
+            if (searchPlaceholder === false) {
+                setTimeout(initiatePlaceholder, 300);
+            }
+
+
+        }
+        setTimeout(initiatePlaceholder, 300);
+
+        /** Google search place holder code */
+    </script>
+
+    
+
+</head>
+<body>
+    <section role="region" aria-label="quick links">
+        <a tabindex="0" aria-label="skip to content" class="show-on-focus skip-link" href="#mainContent">Skip to Content</a>
+        <a tabindex="0" aria-label="skip to chat" id="skipToChat" class="show-on-focus skip-link" style="display: none;" href="#chatContent">Skip to Chat</a>
+    </section>
+
+    <script>
+        function checkAndShowAnchor() {
+            const helpButton = document.querySelector('.helpButton');
+            const messagesWindow = document.querySelector('.messageWrapper');
+            const messagesArea = document.querySelector('.messageArea');
+            const dialogElement = document.querySelector('div[role="dialog"][aria-labelledby="sidebarDialogAssistiveText"].dockableContainer.showDockableContainer');
+            const anchorTag = document.getElementById('skipToChat');
+
+            if ((helpButton || dialogElement) && anchorTag) {
+                if (dialogElement && !dialogElement.attributes['aria-live'] && !messagesWindow.attributes['aria-live']) {
+
+                    dialogElement.setAttribute('aria-live', 'assertive');
+
+                    messagesWindow.setAttribute('aria-live', 'assertive');
+                    messagesWindow.setAttribute('aria-atomic', 'false');
+
+                    dialogElement.focus();
+                }
+
+                anchorTag.style.display = 'block';
+
+                //if (dialogElement)
+                //    clearInterval(interval);
+            }
+        }
+
+        function skipToChatProcess() {
+            var elementExists = document.getElementsByClassName("helpButtonEnabled")[0];
+            if (elementExists && window.innerWidth > 640) {
+                document.getElementsByClassName("helpButtonEnabled")[0].setAttribute('id', 'chatContent');
+                clearInterval(skip_to_chat_interval);
+            }
+        }
+
+
+        const interval = setInterval(checkAndShowAnchor, 500);
+        const skip_to_chat_interval = setInterval(skipToChatProcess, 500);
+    </script>
+
+    
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NV98TBK" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <access-bar></access-bar>
+
+    <div class="page-wrap ctgov">
+
+        
+
+<style>
+@media only screen and (max-width: 575.98px) {
+    body:not(.dmv) {
+        .language-widget .dropdown-menu {
+            max-width: 300px !important;
+        }
+        .language_dropdown_menu .dropdown-item {
+            white-space: unset;
+            line-height: 21px;
+            margin-bottom: 5px;
+        }
+    }
+}
+</style>
+
+
+
+
+<!-- old sub header -->
+
+
+
+    <header class="cg-c-site-header" role="banner" aria-label="main site header">
+
+    <div class="cg-c-accessbar">
+        <div class="container">
+            <div class="row-col">
+                <a href="javascript:void(0);" onclick="window.location.href='https://www.surveymonkey.com/r/M8XWWCN?Acc=true&amp;SourceUrl='+encodeURIComponent(window.location.href);" class="cg-c-accessbar__link">
+                    <svg version="1.1" class="cg-c-accessbar__header-icon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 122.9 122.9" style="enable-background:new 0 0 122.9 122.9;" xml:space="preserve">
+
+                    <path class="cg-c-accessbar__acc-icon" d="M61.4,0c33.9,0,61.5,27.5,61.5,61.4s-27.5,61.5-61.4,61.5C27.5,122.9,0,95.4,0,61.5C0,45.2,6.5,29.5,18,18
+	C29.5,6.5,45.1,0,61.4,0z M61,74.2l-9,24.7c-0.4,1.3-1.4,2.3-2.6,2.8c-2.5,1.2-5.5,0.1-6.6-2.4c-0.6-1.2-0.6-2.6-0.2-3.8l6.2-17.3
+	c0.5-1.3,0.9-2.6,1.2-4c0.3-1.4,0.4-2.8,0.5-4.2c0.2-2.5,0.4-5.3,0.5-7.9s0.2-5.2,0.3-7.3c0.1-2.6-0.6-2.8-2.7-3.3l-0.4-0.1l-18-3.4
+	c-1.3-0.2-2.5-1-3.2-2.1c-1.6-2.3-1-5.4,1.3-7c1.1-0.8,2.4-1,3.8-0.8l19.3,3.6c0.8,0.1,1.5,0.2,2.3,0.2c2.4,0.3,4.8,0.5,7.2,0.5
+	c3-0.1,6-0.3,8.9-0.7c0.9-0.1,1.8-0.2,2.6-0.3l18.2-3.4c1.3-0.3,2.6,0,3.8,0.7c2.3,1.5,2.9,4.7,1.3,6.9c0,0,0,0,0,0.1
+	c-0.8,1.1-1.9,1.8-3.2,2.1l-17.4,3.3c-0.6,0.1-1.1,0.2-1.6,0.3c-1.8,0.3-2.7,0.5-2.6,3.1c0.1,1.9,0.3,4.2,0.6,6.5
+	c0.3,2.8,0.8,5.7,1.3,8.4c0.3,1.8,0.6,3.2,1,4.6s0.8,2.8,1.4,4.4l6.1,16.9c0.9,2.6-0.4,5.5-3,6.4c-1.3,0.5-2.6,0.4-3.8-0.2
+	c-1.2-0.6-2.1-1.6-2.6-2.8l-9-24.7l-1-1.8L61,74.2L61,74.2z M61.4,20.7c4.9,0,8.8,3.9,8.8,8.8c0,4.9-3.9,8.8-8.8,8.8
+	c-4.9,0-8.8-3.9-8.8-8.8c0-2.3,0.9-4.6,2.6-6.2C56.9,21.6,59.1,20.7,61.4,20.7z M97.8,25.1C77.7,5,45.2,4.9,25.1,25
+	S4.9,77.6,25,97.7s52.6,20.2,72.7,0.1c9.7-9.6,15.1-22.7,15.1-36.4C112.8,47.8,107.4,34.7,97.8,25.1z"></path>
+        </svg>Report an accessibility issue.
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var accessBars = document.getElementsByTagName('access-bar');
+            for (var i = 0; i < accessBars.length; i++) {
+                accessBars[i].style.display = 'none';
+            }
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="cg-c-alert-banner cg-c-alert-banner--warning js-alert-banner--agency" id="cg-c-alert-banner__agency">
+        <div class="container">
+            <div class="row-col">
+                <button class="cg-c-alert-banner__btn cg-c-alert-banner__btn--warning " type="button" data-toggle="collapse" data-target="#collapse-agency" data-bs-toggle="collapse" data-bs-target="#collapse-agency" aria-expanded="aria-expanded" aria-controls="collapse-agency">
+                    <div class="cg-c-alert-banner__icon">
+
+<img src="https://business.ct.gov/-/media/ctgov/feature/content/alert/alert-circle-outline.svg?rev=6505ca60ca9d4a889ea15a7125ffcd45&amp;la=en&amp;hash=EDC356E21DDA561635F5A6014A65F3CD" class="cg-c-alert-banner__icon-img cg-c-alert-banner__icon-img--warning" alt="alert icon" />
+                    </div>
+
+                    <div class="cg-c-alert-banner__body">
+                        <div class="cg-c-alert-banner__title">
+                            Notice:
+                        </div>
+                    </div>
+
+                    <div class="cg-c-alert-banner__icon--open-close">
+                    </div>
+
+                </button>
+                <div id="collapse-agency" class="cg-c-alert-banner__collapse  show" data-parent="#cg-c-alert-banner__agency" data-bs-parent="#cg-c-alert-banner__agency">
+                    <div class="cg-c-alert-banner__desc">
+                        <p style="text-align: left;"><span data-teams="true"><strong></strong></span><span data-teams="true"><strong>Business Owners </strong>- Go here if you received a&nbsp;<strong><a href="https://portal.ct.gov/sots/business-services/notice-of-intent-to-dissolve-or-revoke" target="_self">Notice of Intent to Dissolve or Revoke</a></strong>. Go here if you received a&nbsp;<strong><a href="https://portal.ct.gov/sots/business-services/certificate-of-dissolution-or-revocation">Certificate of Dissolution or Revocation</a></strong>. Not sure?&nbsp;The letter you received will be located under your most recent business filing history. <span style="text-decoration: underline;"><strong><a href="https://service.ct.gov/business/s/onlinebusinesssearch?language=en_US" target="_self">S</a></strong></span><strong><span style="text-decoration: underline;"><strong><a href="https://service.ct.gov/business/s/onlinebusinesssearch?language=en_US" target="_self">earch for your business here</a></strong></span></strong>.&nbsp;</span></p>
+<p style="text-align: left;">Learn <strong><span style="text-decoration: underline;"><a href="https://business.ct.gov/knowledge-base/articles/january-2025-dashboard-and-app-update?language=en_US" target="_self">what's new on the business portal</a></span></strong> to assist you with your business, as it relates to the Office of the Secretary of the State.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+        <div class="cg-c-utilbar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+
+<a href="https://portal.ct.gov/" class="cg-c-util-masthead" ><img src="https://business.ct.gov/-/media/ctgov/feature/global/header/ctgov-logo-without-business-name.svg?rev=f0cc4286c5124e958cc22ceec4f96652&amp;la=en&amp;hash=07A570242DA77B3C6796983D17404310" class="cg-c-util-masthead__logo" alt="Connecticut’s Official State Website Logo" />                                        <span class="cg-c-util-masthead__pipe"></span>
+                                        <span class="cg-c-util-masthead__title">State of Connecticut</span>
+</a>
+                    </div>
+                    <div class="col-6">
+
+                        <div class="cg-c-navbar">
+
+                            <!-- search -->
+
+    <script>
+        /** Google search place holder code */
+        (function () {
+            var cx = '975510a0303aa4451';
+            var gcse = document.createElement('script');
+            gcse.type = 'text/javascript';
+            gcse.async = true;
+            gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(gcse, s);
+        })();
+
+        var searchPlaceholder = false;
+        function initiatePlaceholder() {
+            var dmvHomeSearchEl = document.getElementById('gsc-i-id2');
+
+            if (dmvHomeSearchEl) {
+                searchPlaceholder = true;
+                dmvHomeSearchEl.placeholder = 'Search Portal';
+            }
+            var dmvHomeSearchEl1 = document.getElementById('gsc-i-id1');
+            if (dmvHomeSearchEl1) {
+                searchPlaceholder = true;
+                dmvHomeSearchEl1.placeholder = 'Search Portal';
+            }
+            if (searchPlaceholder === false) {
+                setTimeout(initiatePlaceholder, 300);
+            }
+
+        }
+        setTimeout(initiatePlaceholder, 300);
+    </script>
+    <div class="cg-c-navbar__item js-navbar__search-input">
+        <div class="cg-c-navbar__search-input">
+            <div class="gcse-searchbox-only"
+                 enableAutoComplete="enableAutoComplete"
+                 data-resultsUrl="https://business.ct.gov/enhanced-search"
+                 data-enableHistory="True"
+                 data-autoCompleteMaxCompletions="10"
+                 data-autoCompleteMatchType="Any"
+                 data-defaultToRefinement=""
+                 data-as_sitesearch="">
+                <div id="___gcse_0">
+                    <div class="gsc-control-searchbox-only gsc-control-searchbox-only-en"
+                         dir="ltr">
+                        <form class="gsc-search-box gsc-search-box-tools"
+                              accept-charset="utf-8">
+                            <table class="gsc-search-box"
+                                   cellspacing="0"
+                                   cellpadding="0">
+                                <tbody>
+                                    <tr>
+                                        <td class="gsc-input"
+                                            placeholder="Search Portal">
+                                            <div class="gsc-input-box" id="gsc-iw-id1">
+                                                <table style="width: 100%; padding: 0px;"
+                                                       id="gs_id50"
+                                                       class="gstl_50 gsc-input"
+                                                       placeholder="Search Portal"
+                                                       cellspacing="0"
+                                                       cellpadding="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td id="gs_tti50" class="gsib_a">
+                                                                <input autocomplete="off"
+                                                                       type="text"
+                                                                       size="10"
+                                                                       class="gsc-input"
+                                                                       name="search"
+                                                                       title="search"
+                                                                       style="width: 100%; padding: 0px; border: medium none; margin: 0px; height: auto; background: rgb(255, 255, 255) url(&quot;https://www.google.com/cse/static/images/1x/en/branding.png&quot;) no-repeat scroll left center; outline: currentcolor none medium;"
+                                                                       id="gsc-i-id1"
+                                                                       dir="ltr"
+                                                                       spellcheck="false"
+                                                                       placeholder="How can we help?" />
+                                                            </td>
+                                                            <td class="gsib_b">
+                                                                <div class="gsst_b"
+                                                                     id="gs_st50"
+                                                                     dir="ltr">
+                                                                    <a class="gsst_a"
+                                                                       href="javascript:void(0)"
+                                                                       style="display: none;"
+                                                                       title="Clear search box"
+                                                                       role="button">
+                                                                        <span class="gscb_a"
+                                                                              id="gs_cb50"
+                                                                              aria-hidden="true">×</span>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </td>
+                                        <td class="gsc-search-button">
+                                            <button class="gsc-search-button gsc-search-button-v2">
+                                                <svg width="13"
+                                                     height="13"
+                                                     viewBox="0 0 13 13">
+                                                    <title>search</title>
+                                                    <path d="m4.8495 7.8226c0.82666 0 1.5262-0.29146 2.0985-0.87438 0.57232-0.58292 0.86378-1.2877 0.87438-2.1144 0.010599-0.82666-0.28086-1.5262-0.87438-2.0985-0.59352-0.57232-1.293-0.86378-2.0985-0.87438-0.8055-0.010599-1.5103 0.28086-2.1144 0.87438-0.60414 0.59352-0.8956 1.293-0.87438 2.0985 0.021197 0.8055 0.31266 1.5103 0.87438 2.1144 0.56172 0.60414 1.2665 0.8956 2.1144 0.87438zm4.4695 0.2115 3.681 3.6819-1.259 1.284-3.6817-3.7 0.0019784-0.69479-0.090043-0.098846c-0.87973 0.76087-1.92 1.1413-3.1207 1.1413-1.3553 0-2.5025-0.46363-3.4417-1.3909s-1.4088-2.0686-1.4088-3.4239c0-1.3553 0.4696-2.4966 1.4088-3.4239 0.9392-0.92727 2.0864-1.3969 3.4417-1.4088 1.3553-0.011889 2.4906 0.45771 3.406 1.4088 0.9154 0.95107 1.379 2.0924 1.3909 3.4239 0 1.2126-0.38043 2.2588-1.1413 3.1385l0.098834 0.090049z"></path>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                        <td class="gsc-clear-button">
+                                            <div class="gsc-clear-button"
+                                                 title="clear results">&nbsp;</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="cg-c-navbar__item">
+        <button class="cg-c-navbar__button cg-c-navbar__button--search js-navbar__search"
+                aria-label="search"
+                tabindex="0">
+            <img src="https://business.ct.gov/-/media/ctgov/feature/global/header/search-outline-white.svg?rev=54de92f8396d4345b13a0c401444cf84&amp;la=en&amp;hash=48747A428020F7722E5FE73C293AFFEA" class="cg-c-navbar__icon cg-c-navbar__icon--search" alt="" />
+            <span class="cg-c-navbar__link-text">
+                Search
+            </span>
+        </button>
+        <div class="cg-c-navbar__button cg-c-navbar__button--close js-navbar__search--close" role="button">
+            <img src="https://business.ct.gov/-/media/ctgov/feature/search/search/close-outline-white.svg?rev=cc30841e197f4423b2bb31dc50adb200&amp;la=en&amp;hash=E3DDE0B7679ACA39C85490A2159B4F0D" class="cg-c-navbar__icon cg-c-navbar__icon--close" alt="Close Search" />
+        </div>
+    </div>
+
+
+
+
+
+
+                            <!-- language -->
+                            
+<div class="cg-c-navbar__item js-navbar__language">
+    <button class="cg-c-navbar__button cg-c-navbar__button--language"
+            tabindex="0"
+            id="cg-language-toggle"
+            aria-label="Select a language"
+            aria-haspopup="true"
+            aria-expanded="false">
+        <img src="/-/media/CtGov/Feature/Global/Header/globe-outline-white.svg"
+             class="cg-c-navbar__icon cg-c-navbar__icon--language" alt="" /><span class="cg-c-navbar__link-text">
+            Language
+        </span>
+    </button>
+    <ul class="cg-c-menu cg-c-menu--navbar dropdown-menu notranslate"
+        aria-labelledby="cg-language-toggle"
+        id="cg-language-content">
+
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="ar">Arabic</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="zh-CN">Chinese (Simplified)</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="zh-TW">Chinese (Traditional)</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="en_US">English</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="fr">French</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="de">German</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="ht">Haitian Creole</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="hi">Hindi</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="it">Italian</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="ko">Korean</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="ps">Pashto</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="pl">Polish</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="pt">Portuguese (Brazil)</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="ru">Russian</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="es">Spanish</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="tl">Filipino</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="uk">Ukrainian</a>
+            </li>
+            <li class="cg-c-menu__item">
+                <a class="cg-c-menu__link dropdown-item" href="javascript:void(0);" data-language="vi">Vietnamese</a>
+            </li>
+
+    </ul>
+</div>
+
+    <div class="google_translate">
+        <div id="newTranslate_element"> </div>
+        <script type="text/javascript"
+                src="//translate.google.com/translate_a/element.js?cb=initGoogleTranslateElement"></script>
+    </div>
+
+
+
+
+                            <!-- sign in -->
+    <div class="cg-c-navbar__item">
+        <a href="https://login.ct.gov/ctidentity/login?goto=https://service.ct.gov/business/s/AccountDashboard"
+           target="_blank"
+           class="cg-c-navbar__button cg-c-navbar__button--signin js-navbar__signin">
+            <img src="/fractal-design-system/img/person-outline-white.svg"
+                 alt=""
+                 class="cg-c-navbar__icon cg-c-navbar__icon--person" /><span class="cg-c-navbar__link-text">
+                Sign In
+            </span>
+        </a>
+    </div>
+    <div class="cg-c-navbar__item js-navbar__user">
+        <button class="cg-c-navbar__button cg-c-navbar__button--user"
+                tabindex="0"
+                id="cg-user-toggle"
+                aria-label="This is a user options selection dropdown"
+                aria-haspopup="true"
+                aria-expanded="false">
+            <img src="/fractal-design-system/img/person-outline-white.svg"
+                 alt=""
+                 class="cg-c-navbar__icon cg-c-navbar__icon--person" />
+            <span class="cg-c-navbar__link-text">
+                Hello Firstname
+            </span>
+        </button>
+        <ul class="cg-c-menu cg-c-menu--navbar dropdown-menu"
+            aria-labelledby="js-navbar__user">
+
+                    <li class="cg-c-menu__item">
+                        <a class="cg-c-menu__link dropdown-item js-user__dashboard-link" href="https://service.ct.gov/business/s/AccountDashboard" target="">
+                            My dashboard
+                        </a>
+                    </li>
+
+
+                <li class="cg-c-menu__item">
+
+                    <a class="cg-c-menu__link dropdown-item js-user__myaccount-link" href="https://login.ct.gov/ctidentity/profile?spEntityID=https://service.ct.gov/business/s/AccountDashboard&amp;RelayState=https://service.ct.gov/business/s/AccountDashboard" target="">
+                        <span>Manage Account</span>
+                    </a>
+                </li>
+
+                <li class="cg-c-menu__item cg-c-menu__item--add">
+                    <a class="cg-c-menu__link dropdown-item js-user__logout-link"
+                       href="#"
+                       data-toggle="modal"
+                       data-target="#js-logoutModal"
+                       data-bs-toggle="modal"
+                       data-bs-target="#js-logoutModal">
+
+                        <img src="/fractal-design-system/img/log-out-outline-darkblue.svg"
+                             alt="Logout"
+                             class="cg-c-navbar__icon cg-c-navbar__icon--person" />
+                        Logout
+                    </a>
+                </li>
+
+        </ul>
+    </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- end of utility bar -->
+        <!-- home hero background images -->
+
+        <div class="cg-n-navigation__container" style="background-image: url('https://business.ct.gov/-/media/business-beta/banner-background-003d9c.png?rev=f67230718d4e4f50aee9fa643585eb45')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6 col-lg-8">
+                        <span id="ctgov-pageheader-sr-only-config"
+                              data-is-home="false"
+                              data-title="Business.CT.gov"
+                              data-site="BusinessOneStop"
+                              data-template-name="FAQ KB Page"
+                              data-current-id="{8819F745-44E0-449B-BDC5-DE8B04FEFE1C}"
+                              hidden
+                              style="display: none;"></span>
+
+                        <div class="cg-c-agency-head">
+        <div class="cg-c-agency-head__logo">
+            <img src="https://business.ct.gov/-/media/business-beta/c-logo-banner.svg?rev=6e739ba0ad2445bda4e8f9c1f41f649d&amp;la=en&amp;hash=58E8B6F7065AFFDF1EC349E709BF1DEE" class="cg-c-agency-head__imgsrc" alt="CT Logo" title="CT Logo" />
+        </div>
+        
+    <div class="cg-c-agency-head__masthead">
+        <div class="cg-c-agency-head__title">
+            Business.CT.gov
+        </div>
+        <div class="cg-c-agency-head__description">
+            
+        </div>
+    </div>
+</div>
+
+                    </div>
+
+                    <div class="col-6 col-lg-4">
+
+                        <!-- social icons -->
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row-col">
+
+                    <!-- navigation -->
+    <div class="cg-c-main-nav__container">
+
+        <div class="cg-c-hamburger hidden" id="hamburger">
+            <div class="cg-c-hamburger__clickable" tabindex="0">Business.CT.gov</div>
+            <span class="cg-c-hamburger__icon">&#9776;</span>
+            <span class="cg-c-hamburger__title">Business.CT.gov</span>
+            <span class="cg-c-hamburger__menu-label">Main Menu</span>
+        </div>
+
+        <div class="cg-c-main-nav__menu-overlay"></div>
+
+        <nav class="cg-c-main-nav" role="navigation" aria-label="Press control + alt + spacebar to open submenus">
+
+            <div class="cg-c-main-nav__meta-nav">
+                <div class="cg-c-menu-close hidden" id="menu-close" tabindex="0">
+                    <span class="cg-c-menu-close__icon">&times;</span>
+                    Close
+                </div>
+
+                <div class="cg-c-menu-sub-back hidden"
+                     id="menu-sub-back"
+                     tabindex="0">
+                    <span class="cg-c-menu-sub-back__icon">&#x2B90;</span>
+                    Back
+                </div>
+
+                <div class="cg-c-menu-sub-sub-back hidden"
+                     id="menu-sub-sub-back"
+                     tabindex="0">
+                    <span class="cg-c-menu-sub-sub-back__icon">&#x2B90;</span>
+                    Back
+                </div>
+            </div>
+                <ul class="cg-c-main-nav__list cg-c-main-nav__list--main">
+                            <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/" class="cg-c-main-nav__link" >Home</a>                                
+                                
+                            </li>
+                            <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/start-your-business" class="cg-c-main-nav__link" >Start your business</a>                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/start-your-business/register-your-business" class="cg-c-main-nav__link" >Register your business</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/start-your-business/business-funding" class="cg-c-main-nav__link" >Business Funding</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://service.ct.gov/business/s/?language=en_US" class="cg-c-main-nav__link" >New Business Checklist</a>                        
+                        
+                    </li>
+        </ul>
+
+                            </li>
+                            <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/business-services" class="cg-c-main-nav__link" >Services</a>                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/business-services/file-annual-report" class="cg-c-main-nav__link" >File Annual Report</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/business-services/business-forms-and-fees" class="cg-c-main-nav__link" >All Business Filings</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+                                <a href="javascript:void(0);" class="cg-c-main-nav__link">Business Search</a>
+                        
+                                <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub-sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://service.ct.gov/business/s/onlinebusinesssearch?language=en_US" class="cg-c-main-nav__link" >Search Business Records</a>                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://sots.service.ct.gov/tradename/s/trade-name-search?language=en_US" class="cg-c-main-nav__link" >Search Trade Names</a>                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://service.ct.gov/business/s/trade-and-service-marks-search?language=en_US" class="cg-c-main-nav__link" >Search Trademarks</a>                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://service.ct.gov/business/s/onlineenquiry?language=en_US" class="cg-c-main-nav__link" >Search UCC Lien Records</a>                    </li>
+        </ul>
+
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/update-business-details" class="cg-c-main-nav__link" >Update Business Details</a>                        
+                                <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub-sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base/articles/maintain-your-business/update-business-details/update-naics-code" class="cg-c-main-nav__link" >Update Your NAICS Code</a>                    </li>
+        </ul>
+
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/business-services/employment-services" class="cg-c-main-nav__link" >Employment Services</a>                        
+                                <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub-sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base/articles/new-hire-reporting" class="cg-c-main-nav__link" >Report New Employees</a>                    </li>
+        </ul>
+
+                    </li>
+        </ul>
+
+                            </li>
+                            <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/ct-business-taxes" class="cg-c-main-nav__link" >Taxes</a>                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://drs.ct.gov/eservices/_/" class="cg-c-main-nav__link" >File and Pay Taxes</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://www.irs.gov/businesses/small-businesses-self-employed" class="cg-c-main-nav__link" >IRS Small Business Tax Center</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://portal.ct.gov/decd/services/business-development/tax-incentives" class="cg-c-main-nav__link" >Business Tax Incentives</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://portal.ct.gov/drs/publications/tax-guides-for-businesses" class="cg-c-main-nav__link" >Tax Guides</a>                        
+                        
+                    </li>
+        </ul>
+
+                            </li>
+                            <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/licenses-and-permits" class="cg-c-main-nav__link" >Licenses & permits</a>                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base/articles/business-licenses-and-permits" class="cg-c-main-nav__link" >Renew or Apply</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base/articles/start-your-business/licenses-and-permits/verify-a-business-license-permit-or-registration" class="cg-c-main-nav__link" >Verify a Business License</a>                        
+                        
+                    </li>
+        </ul>
+
+                            </li>
+                            <li class="cg-c-main-nav__item">
+                                        <a href="javascript:void(0);" class="cg-c-main-nav__link">My Industry</a>
+                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/do-business-in-ct" class="cg-c-main-nav__link" >Do Business in CT</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://portal.ct.gov/doag/adarc/adarc/agricultural-business-development--assistance" class="cg-c-main-nav__link" >Agriculture business assistance</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://manufacturing.ct.gov/?language=en_US" class="cg-c-main-nav__link" >CT Manufacturing</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://www.cbia.com/" class="cg-c-main-nav__link" >CBIA</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://www.advancect.org/our-economy/key-industries" class="cg-c-main-nav__link" >Key Industries</a>                        
+                        
+                    </li>
+        </ul>
+
+                            </li>
+                            <li class="cg-c-main-nav__item">
+                                        <a href="javascript:void(0);" class="cg-c-main-nav__link">Resources</a>
+                                
+                                        <ul class="cg-c-main-nav__list cg-c-main-nav__list--sub">
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/knowledge-base" class="cg-c-main-nav__link" >FAQ</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://service.ct.gov/business/s/ResourceCenter?language=en_US" class="cg-c-main-nav__link" >Business Resources</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://www.sba.gov/" class="cg-c-main-nav__link" >Small Business Administration</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://portal.ct.gov/sots" class="cg-c-main-nav__link" >Secretary of the State</a>                        
+                        
+                    </li>
+                    <li class="cg-c-main-nav__item">
+<a href="https://business.ct.gov/get-help" class="cg-c-main-nav__link" >Get Help</a>                        
+                        
+                    </li>
+        </ul>
+
+                            </li>
+                </ul>
+        </nav>
+    </div>
+                </div>
+            </div>
+        </div>
+
+    </header>
+    <!-- sign out modal -->
+    <div class="cg-c-modal modal fade"
+         id="js-logoutModal"
+         data-backdrop="static"
+         data-keyboard="false"
+         tabindex="-1"
+         aria-labelledby="ct-logoutModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="ct-logoutModalLabel">
+                        You are about to Logout
+                    </h2>
+                    <button type="button"
+                            class="cg-c-modal__close close"
+                            data-dismiss="modal"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to log out of your account? If you do want to logout, please click &quot;Logout&quot;.
+                </div>
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="cg-c-button cg-c-button--secondary"
+                            data-dismiss="modal"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                        <a type="button" class="cg-c-button cg-c-button--primary ct-logout" href="https://login.ct.gov/IDPSloInit?metaAlias=/boscitizens/devidp&amp;binding=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST&amp;RelayState=https://business.ct.gov/" target="">
+                            Logout
+                        </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div>
+            <div class="master-template">
+
+                <section class="content sitecore-placeholder-content" role="region" aria-label="page information">
+                    
+
+<!-- validate dr environment -->
+
+
+
+
+
+
+
+<!--todo: merge this with frontedn css/js code-->
+<style>
+    .quicksearch .gsc-cursor-box,
+    .quicksearch .gcsc-more-maybe-branding-root,
+    .quicksearch .gsc-adBlock,
+    .quicksearch .gsc-above-wrapper-area {
+        display: none;
+    }
+    /*.gcse-searchresults-only div#___gcse_0:nth-child(1) {
+        display: none;
+    }*/
+    .tooltip {
+        position: relative;
+        display: inline-block;
+        float: right;
+        right: 28px;
+        top: 24px;
+        z-index: 25;
+    }
+
+    .tooltip-text {
+        background-color: #09538b;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+</style>
+
+<!-- check if new design search box, i.e. search box only/no title -->
+    <div class="row cg-c-search-box__mobile--margin">
+        <div class="cg-c-search-box faq-search">
+            <form class="form-inline service-category-form" role="search">
+                <label for="searchAgency" class="cg-c-search-box__sr-only">Search</label>
+                <input type="search" name="searchTerm" id="searchAgency" class="form-control search-field google-search hero-banner-search-transparent-input "  />
+                
+                <button aria-label="search" type="submit" class="btn btn-default btn-google-search-page cg-c-search-box__button">SEARCH</button>
+            </form>
+        </div>
+    </div>
+<!-- Modal HTML -->
+<!--<div id="ct-searchModal" class="modal fade search-fade">
+    <div id="ct-searchModal" class="modal fade search-fade">
+        <div class="modal-dialog modal-dialog-centered modal-dialog__search">
+            <div class="modal-content modal-content__search quicksearch">
+                <div class="modal-header mb-3">
+                    <button style="text-align:right" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="d-flex faq-search mb-3 mt-3">
+                            <form class="form-inline search-modal__form" type="search">
+                                <label for="search-modal-input" class="sr-only">How can we help?</label>
+                                <input type="search" name="searchkeyword" class="form-control google-request-term hero-banner-search-input" id="search-modal-input" placeholder="What can we help you find?" />
+                                <span class="input-group-btn">
+                                    <button type="submit" class="btn btn-default hero-banner-search-button">
+                                        <img src="/-/media/CtGov/Feature/Content/Search-Box-Banner/images/search-outline-darkblue.svg" class="hero-banner-search-transparent-button-image" alt="Search" />
+                                        <span class="sr-only">Search Button</span>
+                                    </button>
+                                </span>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                    </div>
+                </div>
+                <div class="modal-body modal-body__search" style="overflow:scroll;">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h3 class="mb-3">Page Results</h3>
+                            <div class="tooltip">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 30 30">
+                                    <path id="Icon_material-info-outline" data-name="Icon material-info-outline" d="M16.5,25.5h3v-9h-3ZM18,3A15,15,0,1,0,33,18,15.005,15.005,0,0,0,18,3Zm0,27A12,12,0,1,1,30,18,12.016,12.016,0,0,1,18,30ZM16.5,13.5h3v-3h-3Z" transform="translate(-3 -3)"></path>
+                                </svg>
+                                <span class="tooltiptext">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
+                            </div>
+                            </div>-->
+<!--google search results-->
+<!--<div class="gcse-searchresults-only" id="results" data-gname="ctgovGsceSearch" data-webSearchResultSetSize="5">-->
+<!--<div class="gcse-searchresults-only" id="results" data-gname="ctgovGsceSearch" data-webSearchResultSetSize="5">
+                        </div>
+                        <br /><br />
+                        <a class="googleSearchMorePages" href="/search/?q=" target="_self" style="float: right; bottom: 0; position: absolute; right: 0;">MORE PAGES</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>-->
+
+<script type="text/javascript">
+    pageurl = 'https://business.ct.gov/knowledge-base/search?termKeyword=searchkeyword';
+    window.addEventListener('load',
+        function timeout() {
+            setTimeout(function () {
+
+                if (window.jQuery) {
+                    $(document).ready(function () {
+
+                        function delay(callback, ms) {
+                            var timer = 0;
+                            return function () {
+                                var context = this, args = arguments;
+                                clearTimeout(timer);
+                                timer = setTimeout(function () {
+                                    callback.apply(context, args);
+                                }, ms || 0);
+                            };
+                        }
+
+                        $('.google-search, .google-request-term').keyup(function (event) {
+                            var searchTerm = $(this).val();
+                            if (searchTerm != undefined && searchTerm.length >= 3) {
+                                if (event.which == 13) {
+                                    executeSearch(searchTerm);
+                                }
+                            }
+                        });
+
+                        $('.btn-google-search-page').click(function (e) {
+                            e.preventDefault();
+                            var searchTerm = e.target.closest('.form-inline').querySelector('.google-search').value
+                            if (searchTerm != undefined && searchTerm.length >= 3) {
+                                executeSearch(searchTerm);
+                            }
+                        });
+
+                        function executeSearch(searchTerm) {
+
+                            var qs = {}
+
+                            var qsRaw = pageurl.split('?');
+
+                            if (qsRaw[1]) {
+                                var pairs = qsRaw[1].split('&');
+                                for (var i = 0; i < pairs.length; i++) {
+                                    var pair = pairs[i].split('=');
+                                    qs[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+                                }
+                            }
+
+                            if (qs.termKeyword) {
+                                var searchTermParam = qs.termKeyword;
+                            } else {
+                                var searchTermParam = "q";
+                            }
+                            console.log("search term param: " + searchTermParam)
+                            var searchurl = pageurl.split("?")[0] + "?" + searchTermParam + "=" + encodeURIComponent(searchTerm);
+                            window.location.href = searchurl;
+
+
+                            //if on kb, show search on mobile
+
+                        }
+                    });
+                } else {
+                    timeout();
+                }
+
+            }, 2000);
+        });
+</script>
+
+                </section>
+
+
+                <main id="mainContent" role="main">
+                    
+
+
+<div class=content-block-section>
+    <div class="container" >
+
+        
+
+        <div class="row">
+            <div class="col-lg-8 col-12 cg-l-main-content">
+                
+
+﻿
+<div class="row kb-two-col-landmarks">
+    <div class="col-lg-1 mb-4 article-sm-share-center">
+        <small><p class="article-sm-share-top-text mb-1">SHARE</p></small>
+
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://business.ct.gov/knowledge-base/articles/submit-paper-filings?language=en_US" target="_blank" class="article-share-link-facebook">
+                <img src="/assets/businessonestop/images/facebook-f-brands-solid.svg" class="article-sm-share-icons article-sm-share-icon-facebook" alt="Facebook icon" />
+            </a>
+            <a href="http://twitter.com/home?status=https://business.ct.gov/knowledge-base/articles/submit-paper-filings?language=en_US" target="_blank" class="article-share-link-x">
+                <img src="/assets/businessonestop/images/x-twitter-brands-solid.svg" class="article-sm-share-icons article-sm-share-icon-twitter" alt="Twitter icon" />
+            </a>
+            <a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://business.ct.gov/knowledge-base/articles/submit-paper-filings?language=en_US&amp;title=Submit Paper Filings&amp;summary=Learn how to submit paper business filings to the State of CT." target="_blank" class="article-share-link-linkedin">
+                <img src="/assets/businessonestop/images/linkedin-in-brands-solid.svg" class="article-sm-share-icons article-sm-share-icon-linkedin" alt="LinkedIn icon" />
+            </a>
+
+        <a href="mailto:?subject=Submit Paper Filings&amp;body=Check out this site https://business.ct.gov/knowledge-base/articles/submit-paper-filings?language=en_US"
+           title="Share by Email" target="_blank" class="article-share-link-email">
+            <img src="/assets/businessonestop/images/envelope-solid.svg" class="article-sm-share-icons article-sm-share-icon-email" alt="Email icon" />
+        </a>
+        <a href="javascript:void(0)" onclick="window.print()">
+            <img src="/assets/businessonestop/images/print-icon.png" class="article-sm-print" alt="Print icon" />
+        </a>
+    </div>
+    <div class="col-lg-11">
+        <h1 class="title-spacing heading-5 mb-3">Submit Paper Filings</h1>
+        <div class="separator mb-3"></div>
+        <p class="mb-5">
+                    <img src="/assets/businessonestop/images/file-drawer-icon.svg" alt="" class="article-format-type-icon" />
+                <label class="mb-1">Date: July 11, 2024</label>
+                <br />
+
+
+            Read time: <span class="read-time">6</span> minutes
+        </p>
+        <div class="mb-4 article-body">
+            <p><h5><strong>File online</strong></h5>
+<p>
+You are encouraged to file online from your&nbsp;<a href="https://login.ct.gov/ctidentity/login?goto=https://service.ct.gov/business/s/AccountDashboard"><strong>Business.CT.gov dashboard</strong></a>. Online filing is highly recommended for faster processing and offers secure payment processing.</p>
+<p><a href="https://business.ct.gov/business-services"><strong>View a list of online business filings</strong></a>.</p>
+<h5><strong>Can&rsquo;t file online?</strong></h5>
+<p>Download the appropriate PDF from the Paper Forms Library.&nbsp; We strongly encourage you to utilize online filing whenever possible.&nbsp; If you are using a paper form, we recommend that you <strong><a href="https://service.ct.gov/business/s/intakelanding?language=en_US" target="_self">submit your paper filing through our digital mail feature online</a></strong>.</p>
+<p>You can also mail or hand-deliver your forms. This is strongly discouraged as it is the slowest option, requires a check or money order (no credit cards), and expedited service is not available.</p>
+<p>
+Need more information about how to file, get expedited service, or contact information? Visit the Secretary of the State&rsquo;s <a href="https://portal.ct.gov/sots/business-services/bsd" target="_self"><strong>Business Services page</strong></a> to learn more.<br />
+<br />
+<a href="https://portal.ct.gov/sots/business-services/new-filing-policy" target="_self"><strong>Learn more about filing policies &gt;</strong></a></p>
+<p>&nbsp;</p>
+<h3>Quick Links to Paper Filings</h3>
+<table width="100%" role="presentation">
+    <tbody>
+        <tr>
+            <td><a href="#certificates"><strong>Certificates</strong></a> &gt;</td>
+            <td><a href="#connecticut-partnerships"><strong>Connecticut partnerships forms</strong></a> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#copies">Copies</a></strong> &gt;</td>
+            <td><strong><a href="#domestic-llc">Domestic limited liability company forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#domestic-llp">Domestic limited liability partnership forms</a></strong> &gt;</td>
+            <td><strong><a href="#domestic-lp">Domestic limited partnership forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#domestic-non-stock">Domestic non-stock corporation forms</a></strong> &gt;</td>
+            <td><strong><a href="#domestic-stock">Domestic stock corporation forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#domestic-stock">Domestic stock corporation forms</a></strong> &gt;</td>
+            <td><strong><a href="#domestic-statutory-trust">Domestic statutory trust forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#EntityTransactions">Entity Transactions XXI</a></strong> &gt;</td>
+            <td><strong><a href="#foreign-llc">Foreign limited liability company forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#foreign-llp">Foreign limited liability partnership forms</a></strong> &gt;</td>
+            <td><strong><a href="#foreign-non-stock">Foreign non-stock corporation forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#foreign-stock">Foreign stock corporation forms</a></strong> &gt;</td>
+            <td><strong><a href="#foreign-statutory-trust">Foreign statutory trust forms</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#religious-corporations">Religious corporations or societies forms</a></strong> &gt;</td>
+            <td><strong><a href="#trademark-service-mark">Trademarks</a></strong> &gt;</td>
+        </tr>
+        <tr>
+            <td><strong><a href="#ucc-forms">Uniform commercial code forms</a></strong> &gt;</td>
+            <td><a href="#miscellaneous-filings"><strong>Miscellaneous filings</strong></a> &gt;</td>
+        </tr>
+        <tr>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="certificates">Certificates of Existence</h3>
+$40
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Service</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Corporations</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Express Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Short-form Certificate of Existence</strong></a> - reflects all name changes.</th>
+            <td style="width: 20%;">$80</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Long-form Certificate of Existence</strong></a>&nbsp;- domestic only; cannot be expedited.</th>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Limited partnerships</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Limited liability companies</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Express Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Short-form Certificate of Existence</strong></a> - reflects all name changes.</th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Long-form Certificate of Existence</strong></a> - domestic only; cannot be expedited.</th>
+            <td style="width: 20%;">$100</td>
+        </tr>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Limited liability partnerships</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Express Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$40</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Short-form Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$80</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Long-form Certificate of Existence</strong></a>&nbsp;- domestic only; cannot be expedited.</th>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Statutory trusts</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Express Certificate of Existence</strong></a></th>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Short-form Certificate of Existence</strong></a></th>
+            <td style="width: 20%;">$80</td>
+        </tr>
+        <tr>
+            <th scope="colgroup" colspan="2" style="width: 80%;"><strong>Special certificates</strong></th>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Certificate Evidencing</strong></a></th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/request-for-certificates-and-legal-existence.pdf"><strong>Certificate of No Record</strong></a> - cannot be expedited</th>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <th scope="row" style="width: 80%;"> <a href="https://business.ct.gov/knowledge-base/articles/certificate-of-legal-existence-forms-and-fees"><strong>File a Certificate of Legal Existence online</strong></a> &gt;</th>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="copies">Copies of Business Records</h3>
+<p>You can get copies of documents on record for corporations, limited partnerships, limited liability companies, limited liability partnerships, and statutory trusts. Note: Most past filings are available to download for free without logging in.</p>
+<table width="100%">
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/copy_request_wcoversheet.pdf"><strong>Plain Copy</strong></a> - per document</td>
+            <td style="width: 20%;">$40</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/copy_request_wcoversheet.pdf"><strong>Certified Copy</strong></a> - per document</td>
+            <td style="width: 20%;">$55</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"> <a href="https://business.ct.gov/knowledge-base/articles/get-plain-or-certified-copies-of-my-business-records"><strong>Get Copies of Business Records Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="connecticut-partnerships">Connecticut Partnership Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Connecticut Partnership Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ct-partnership-forms/statementofpartnershipauthctpartnershippdf.pdf"><strong>Statement of Partnership Authority</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ct-partnership-forms/amendstatementofpartnershipauthctpartnershippdf.pdf"><strong>Amended Statement of Partnership Authority</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ct-partnership-forms/statementofdissolutionctpartnershippdf.pdf"><strong>Statement of Dissolution</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ct-partnership-forms/statementofdissociationctpartnershippdf.pdf"><strong>Statement of Dissociation</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ct-partnership-forms/statementofdenialctpartnershippdf.pdf"><strong>Statement of Denial</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"> <a href="https://business.ct.gov/knowledge-base/articles/connecticut-partnerships-forms-and-fees"><strong>Learn more about CT Partnerships</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-llc">Domestic Limited Liability Company Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Limited Liability Company Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><strong><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/certificate_of_organization-fillable.pdf?rev=a3b1f1b503284f139018c041ea5b5ea4&amp;hash=33EC6084F1BDE5F09E73C0C7E0AE500F">Certificate of Organization</a></strong> - including appointment of Statutory Agent</td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-039_interim_notice_change_of_manager_member-fillable.pdf"><strong>Interim Notice of Change of Manager/Member</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-034_certificate-of-ammendment_llc_domestic-fillable.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-004_change_of_business_address-fillable.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-009_change_of_agent_domestic-fillable.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-003_change_of_agents_address-fillable.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/bus-038_change_of_agent_name_by_registered_agent_fillable.pdf"><strong>Change of Agent&rsquo;s Name by Registered Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/bus-035-certificate-of-dissolution_llc_domestic-20211210.pdf"><strong>Certificate of Dissolution</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/llc---20211221/certificate_of_reinstatement_llc_domestic.pdf"><strong>Certificate of Reinstatement</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"> <a href="https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-companies-forms-and-fees"><strong>File Domestic LLC Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-llp">Domestic Limited Liability Partnership Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Limited Liability Partnership Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llp-forms/certificate-of-limited-liability-partnership-2020-r3a_fillable.pdf"><strong>Certificate of Limited Liability Partnership</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llp-forms/certofamendllpspdf.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llp-forms/renunciationofstatusreportdomesticllppdf.pdf"><strong>Renunciation of Status Report</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-009-change_of_agent_all_domestic_entities-xcept-lp.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"> <a href="https://business.ct.gov/knowledge-base/articles/domestic-limited-liability-partnerships-forms-and-fees"><strong>File Domestic LLP Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-lp">Domestic Limited Partnerships Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Limited Partnerships Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/lp-forms/subapptofstatagentforservdomesticlppdf.pdf"><strong>Subsequent Appointment of Statutory Agent for Service</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/limited-partnerships-forms-and-fees"><strong>File Domestic Limited Partnership Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-non-stock">Domestic Non-stock Corporations Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Non-stock Corporations Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/cert-of-incorporation-nonstock-corp-2020--final-version.pdf"><strong>Certificate of Incorporation</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/organization-and-1st-report-stock-or-nonstock-r5b-fillable-corrected-042020-1.pdf"><strong>Organization and First Report</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/certofamendnonstockcorppdf.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-017-certofdissolutionnonstockcorppdf-pw.pdf"><strong>Certificate of Dissolution</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/certofrevocationofdissolnonstockcorppdf.pdf"><strong>Certificate of Revocation of Dissolution</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-012_corp_interim_notice-11-2020-pw.pdf"><strong>Interim Notice of Change of Officer/Director</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-009-change_of_agent_all_domestic_entities-xcept-lp.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><strong><a href="https://business.ct.gov/-/media/sots/business-services/bsd-forms/combined_reinstatement_and_annual_report/combined-reinstatement-and-annual-report-form-corp-non-stock-rev11-2022.pdf?rev=ff3eea55539e4e89853a725b7d4b2e59&amp;hash=A2304347F3E7EF20BDECAC1B315543B0">Reinstatement</a></strong> - fee includes required annual report; for administratively dissolved corporations only. Must contact office for forms.</td>
+            <td style="width: 20%;">$160</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/foreign-nonstock-corporations-forms-and-fees"><strong>File Domestic Non-stock Corporation Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-stock">Domestic Stock Corporations Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Stock Corporations Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/cert-of-incorporation-stock-corp-2020r11afillable-430.pdf"><strong>Certificate of Incorporation</strong></a></td>
+            <td style="width: 20%;">$250</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/organization-and-1st-report-stock-or-nonstock-r5b-fillable-corrected-042020-1.pdf"><strong>Organization and First Report</strong></a></td>
+            <td style="width: 20%;">$150</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-018-certofamendmentstockcorppdf-11-2020-pw.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$100</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-019_stock_corp_dissolution_rev_202401.pdf?rev=ceeb9bad06ed4e75ba3c6a8a135f6dcb&amp;hash=46DAF8EE66461E466052F1EB6C272F39"><strong>Certificate of Dissolution</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/certofrevocationofdissolstockcorppdf.pdf"><strong>Certificate of Revocation of Dissolution</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-012_corp_interim_notice-11-2020-pw.pdf"><strong>Interim Notice of Change of Officer/Director</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><strong><a href="https://business.ct.gov/-/media/sots/business-services/bsd-forms/combined_reinstatement_and_annual_report/combined-reinstatement-and-annual-report-form-corp-non-stock-rev11-2022.pdf?rev=ff3eea55539e4e89853a725b7d4b2e59&amp;hash=A2304347F3E7EF20BDECAC1B315543B0">Reinstatement</a></strong> - fee includes required annual report; for administratively dissolved corporations only</td>
+            <td style="width: 20%;">$300</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-009-change_of_agent_all_domestic_entities-xcept-lp.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/domestic-stock-corporations-forms-and-fees"><strong>File Domestic Stock Corporation Forms Online</strong></a>&nbsp;&gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="domestic-statutory-trust">Domestic Statutory Trusts Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Domestic Statutory Trusts Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/certoftrustdomesticstattrustpdf.pdf"><strong>Certificate of Trust</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/certofamenddomesticstattrustpdf.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/certofcanceldomesticstattrustpdf.pdf"><strong>Certificate of Cancellation</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-009-change_of_agent_all_domestic_entities-xcept-lp.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/domestic-statutory-trusts-forms-and-fees"><strong>File Domestic Statutory Trust Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="foreign-llc">Foreign Limited Liability Companies Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Foreign Limited Liability Companies Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/bus-032--foreign-llc-application_for_registration_of_name.pdf"><strong>Application for Registration of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/application_to_renew_registration_of_name.pdf"><strong>Application to Renew Registration of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/bsd-forms/limited-liability-company/foreign/foreign_registration_statement_llc_foreign_fillable_20220127.pdf"><strong>Foreign Registration Statement</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/bus-039-llc_interim_notice.pdf"><strong>Interim Notice of Change of Manager/Member</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/amendment-of-foreign-reg-statement-llc-foreign-2020-r3afillable.pdf"><strong>Amendment of Foreign Registration Statement</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/bus-042-foreign-llc-withdrawal-10-2020-pw.pdf"><strong>Statement of Withdrawal of Registration</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-010_change_of_agent_all_foreign-xcept-lps.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/bus-038-llc-dom-for-change_of_agents_name_by_registered_agent.pdf"><strong>Change of Agent&rsquo;s Name by Registered Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/foreign-limited-liability-companies-forms-and-fees"><strong>File Foreign LLC Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="foreign-llp">Foreign Limited Liability Partnerships Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Foreign Limited Liability Partnerships Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llc-forms/transfer_of_registration_of_name_foreign_llc.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llp-forms/certificate-of-authority-foreign-llp-2020-r6-fillable.pdf"><strong>Certificate of Authority</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/llp-forms/certofamendllpspdf.pdf"><strong>Certificate of Amendment</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-010_change_of_agent_all_foreign-xcept-lps.pdf"><strong>Change of Statutory Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Statutory Agent's Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/foreign-limited-liability-partnerships-forms-and-fees"><strong>File Foreign LLP Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="foreign-non-stock">Foreign Non-stock Corporations Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Foreign Non-stock Corporations Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforregistrationofcorpnameforeigncorppdf.pdf"><strong>Application for Registration of Corporate Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/apptorenewregistrationofcorpnameforeigncorppdf.pdf"><strong>Application to Renew a Registration of Corporate Name</strong></a> - filed only between October 1 and December 31</td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/app-for-cert-of-authority-2020.pdf"><strong>Application for Certificate of Authority</strong></a></td>
+            <td style="width: 20%;">$40</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforamedcertofauthforeigncorppdf.pdf"><strong>Application for Amended Certificate of Authority</strong></a></td>
+            <td style="width: 20%;">$40</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforcertofwithdrwlforeigncorppdf.pdf"><strong>Application for Certificate of Withdrawal</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-012_corp_interim_notice-11-2020-pw.pdf"><strong>Interim Notice of Change of Officer/Director</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-010_change_of_agent_all_foreign-xcept-lps.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/foreign-limited-liability-partnerships-forms-and-fees"><strong>File Foreign Non-stock Corporation Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="foreign-stock">Foreign Stock Corporations Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Foreign Stock Corporations Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforregistrationofcorpnameforeigncorppdf.pdf"><strong>Application for Registration of Corporate Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/apptorenewregistrationofcorpnameforeigncorppdf.pdf"><strong>Application to Renew a Registration of Corporate Name</strong></a> - filed only between October 1 and December 31</td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/app-for-cert-of-authority-2020.pdf"><strong>Application for Certificate of Authority</strong></a> - includes $285 License Fee</td>
+            <td style="width: 20%;">$385</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforamedcertofauthforeigncorppdf.pdf"><strong>Application for Amended Certificate of Authority</strong></a></td>
+            <td style="width: 20%;">$100</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/appforcertofwithdrwlforeigncorppdf.pdf"><strong>Application for Certificate of Withdrawal</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/corporation-forms/bus-012_corp_interim_notice-11-2020-pw.pdf"><strong>Interim Notice of Change of Officer/Director</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-010_change_of_agent_all_foreign-xcept-lps.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/foreign-stock-corporations-forms-and-fees"><strong>File Foreign Stock Corporation Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="foreign-statutory-trust">Foreign Statutory Trusts</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Foreign Statutory Trusts</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-002-all-application_for_reservation_of_name-rev-10-2020.pdf"><strong>Application for Reservation of Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-008_transfer_of_reserved_name-11-2020-pw.pdf"><strong>Transfer of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-001-all-namereservationcancel-pdf-10-21-2020-pw.pdf"><strong>Application for Cancellation of Reserved Name</strong></a></td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/appforregistrationforeignstattrustpdf.pdf"><strong>Application for Registration</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/appforamendregistrationforeignstattrustpdf.pdf"><strong>Application for Amended Registration</strong></a></td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/statutory-trust-forms/cancelofregistrationforeignstattrustpdf.pdf"><strong>Cancellation of Registration</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-004_change_bus_address_all-10-2020-pw.pdf"><strong>Change of Business Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-010_change_of_agent_all_foreign-xcept-lps.pdf"><strong>Change of Agent</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/all-entities-forms/bus-003-change-of-agents-address-domestic-or-foreign-all-entities.pdf"><strong>Change of Agent&rsquo;s Address</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="religious-corporations">Religious Corporations or Societies</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Religious Corporations or Societies</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/religious-forms/certofformationreligiouscorporsocietypdf.pdf"><strong>Certificate of Formation of New Religious Corporation or Religious Society</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/religious-forms/certofincorpexistingreligioussocpdf.pdf"><strong>Certificate of Incorporation of Existing Religious Society</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/religious-forms/certchngnamereligiouscorporsocietypdf.pdf"><strong>Certificate of Change of Name of Religious Corporation or Religious Society</strong></a></td>
+            <td style="width: 20%;">$20</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/religious-forms/certofdissolreligiouscorppdf.pdf"><strong>Certificate of Dissolution of Religious Corporation</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/religious-forms/cert_of_dissol_and_trans_of_prop_-_ecclesiastical_soc.pdf"><strong>Certificate of Dissolution and Transfer of Property of Ecclesiastical Society</strong></a></td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="ucc-forms">Uniform Commercial Code Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Uniform Commercial Code Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/original_financing_statement_ucc_1.pdf"><strong>Initial Financing Statement</strong></a> - UCC1</td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-addendum-to-ucc-1.pdf"><strong>Addendum</strong></a> - UCC1</td>
+            <td style="width: 20%;">$0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/amendment_ucc_3.pdf"><strong>Amendment</strong></a> - UCC3</td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-addendum-to-fin-stmt-amend.pdf"><strong>Amendment Addendum</strong></a> - UCC3</td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/ucc-information-statement.pdf"><strong>Information Statement</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-vessel-lien-notice.pdf"><strong>Notice of Vessel Lien</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-vessel-lien-release.pdf"><strong>Release of Vessel Lien</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-attachment-notice-of.pdf">Notice of Attachment</a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-aircraft-lien-notice.pdf">Notice of Aircraft Lien</a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-aircraft-lien-release.pdf"><strong>Release of Aircraft Lien</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/ucc-forms/brs-new-ucc-info-request.pdf"><strong>Request for Information</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/copy_request_wcoversheet.pdf"><strong>Copy of Lien</strong></a></td>
+            <td style="width: 20%;">$40</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/bsd_forms/copy_request_wcoversheet.pdf"><strong>Certified Copy of Lien</strong></a></td>
+            <td style="width: 20%;">$55</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/uniform-commercial-code-forms-and-fees"><strong>File UCC Forms Online</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Note:</strong> Expedited Service is not available under the Uniform Commercial Code.</p>
+<p>&nbsp;</p>
+<h3 id="trademark-service-mark">Trademarks and Service Marks Forms</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Trademarks and Service Marks Forms</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/appforacertofregoftradeorservmark_2022.pdf?rev=8d19a81e94874634bf10f57834612fa9&amp;hash=0ACDE8691A5B3727540883116A3D4052"><strong>Certificate of Registration of a Trade Mark or Service Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/appforcertofrenewalofregmarkpdf_2022.pdf"><strong>Renewal of Registered Trademark or Service Mark</strong></a></td>
+            <td style="width: 20%;">$100</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/assignmentofregisteredmarkpdf_2022.pdf"><strong>Assignment of Registered Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/appforcancelofaregisteredmarkpdf_2022.pdf"><strong>Cancellation of Registered Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/chngofaddressforregmarkownerpdf_2022.pdf"><strong>Change of Address of Registered Mark Owner</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/reqforsearchofregmarkspdf_2022.pdf"><strong>Request for Search of Registered Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/namechngofregmarkownerpdf_2022.pdf"><strong>Name Change of Registered Mark Owner</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/appforcertofregofcollectivemarkpdf_2022.pdf"><strong>Certificate of Registration of a Collective Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/trademark_forms_2022/appforcertofrenewalofcollectivemarkpdf_2022.pdf"><strong>Certificate of Renewal of a Collective Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/trade-and-service-mark-forms/appforregofacertificationmarkpdf.pdf?rev=522cdb1d9af840e0bfa3e6a8c700558e&amp;hash=A3FD87C0144822D289AE2A18F9B2CD99"><strong>Application for Registration of a Certification Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/trade-and-service-mark-forms/appforcertofrenewalofcertmarkpdf.pdf"><strong>Application for Certificate of Renewal of a Certification Mark</strong></a></td>
+            <td style="width: 20%;">$50</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/knowledge-base/articles/trademarks--and-service-marks-forms-and-fees"><strong>Learn more about Trademarks and Service Marks</strong></a> &gt;</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="miscellaneous-filings">Miscellaneous Filings</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Miscellaneous Filings</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/business-services/bsd-forms/refund_form/refund-claim-for-overpaid-fees_fillable_20230109-posted.pdf?rev=b7b1b7ae12e94da59cb02437017587d8&amp;hash=F2B2E3CA420F1EB1A1D0ED9663C7A83F"><strong>Refund from the State of CT for Overpaid Fees</strong></a></td>
+            <td style="width: 20%;">0</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/businessonestop/brs-forms/misc-filings/apptofattyforservofprocessunincorpassocpdf.pdf?rev=135cf69dafe743f3b3058a49e27bd563&amp;hash=0A9C7EF0F8794309B784EF53AABD9A96"><strong>Appointment of Statutory Agent for Unincorporated Homeowners' Associations</strong></a></td>
+            <td style="width: 20%;">$90</td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<h3 id="EntityTransactions">Entity Transactions XXI</h3>
+<table width="100%">
+    <thead class="visually-hidden">
+        <tr>
+            <th scope="col">Entity Transactions XXI</th>
+            <th scope="col">Fee</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="width: 80%;"><span style="text-decoration: underline;"><strong> </strong></span><strong><a href="https://business.ct.gov/-/media/sots/entity-transactions/cross-entity-certificate-of-merger-form.pdf">Merger</a></strong>&nbsp;</td>
+            <td style="width: 20%;">$60</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><strong> Conversions</strong></td>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <td style="width: 80%;">If entity if converting into CT entity, add the formation document fee as follow:</td>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-conversion-form.pdf"><strong>Domestic Stock Corporation</strong></a> - up to 20,000 shares; formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$250</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-conversion-form.pdf"><strong>Limited Liability Company</strong></a> - formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-conversion-form.pdf"><strong>Limited Liability Partnership</strong></a> - formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><strong> Domestications</strong></td>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+            <td style="width: 80%;">If entity is domesticating into CT, add the formation document fee as follows:</td>
+            <td style="width: 20%;"></td>
+        </tr>
+        <tr>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-domestication-form.pdf"><strong>Domestic Stock Corporation</strong></a> - up to 20,000 shares - formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$250</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-domestication-form.pdf"><strong>Limited Liability Company</strong></a> - formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+        <tr>
+            <td style="width: 80%;"><a href="https://business.ct.gov/-/media/sots/entity-transactions/certificate-of-domestication-form.pdf"><strong>Limited Liability Partnership</strong></a> - formation document or organic document fee.
+            </td>
+            <td style="width: 20%;">$120</td>
+        </tr>
+    </tbody>
+</table></p>
+        </div>
+
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/forms-and-fees" target="_self" class="btn btn-small category-button category-button-ultramarine">
+                        Forms and Fees
+                    </a>
+
+    </div>
+</div>
+            </div>
+            <div class="col-lg-4 col-12 cg-l-sidebar ">
+                
+
+
+    <h2 class="gray heading-5 mb-3">Browse Categories</h2>
+    <ul class="list-group pl-0 mb-4">
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/annual-report" target="_self" class="btn btn-small category-button category-button-cerulean">
+                        Annual Report
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/assistance" target="_self" class="btn btn-small category-button category-button-aqua">
+                        Assistance
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/business-data" target="_self" class="btn btn-small category-button category-button-grey">
+                        Business Data
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/business-maintenance" target="_self" class="btn btn-small category-button category-button-magenta">
+                        Business Maintenance
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/closing-your-business" target="_self" class="btn btn-small category-button category-button-black">
+                        Closing Your Business
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/forms-and-fees" target="_self" class="btn btn-small category-button category-button-ultramarine">
+                        Forms and Fees
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/license-and-permits" target="_self" class="btn btn-small category-button category-button-red">
+                        License and Permits
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/my-industry" target="_self" class="btn btn-small category-button category-button-aqua">
+                        My Industry
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/recruiting-and-hiring" target="_self" class="btn btn-small category-button category-button-peach">
+                        Recruiting and Hiring
+                    </a>
+            </li>
+            <li class="list-group-item">
+                    <a href="https://business.ct.gov/knowledge-base/categories/maintain-your-business/update-business-details" target="_self" class="btn btn-small category-button category-button-aqua">
+                        Update Business or Account Details
+                    </a>
+            </li>
+    </ul>
+
+
+    <h2 class="gray heading-5 mb-3">Related Articles</h2>
+    <ul class="list-group pl-0">
+            <li class="list-group-item">
+                <a href="https://business.ct.gov/knowledge-base/articles/payment-issues" target="_self">Account Payment Issues</a>
+            </li>
+            <li class="list-group-item">
+                <a href="https://business.ct.gov/knowledge-base/articles/add-payment-method" target="_self">Add a Payment Method</a>
+            </li>
+            <li class="list-group-item">
+                <a href="https://business.ct.gov/knowledge-base/articles/sots/administrative-dissolution" target="_self">Administrative Dissolution</a>
+            </li>
+            <li class="list-group-item">
+                <a href="https://business.ct.gov/knowledge-base/articles/agent-information-insufficient" target="_self">Agent Information Insufficient Notification</a>
+            </li>
+            <li class="list-group-item">
+                <a href="https://business.ct.gov/knowledge-base/articles/amend-my-annual-report" target="_self">Amend my Annual Report</a>
+            </li>
+    </ul>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="margin-b-40"></div>
+                    
+                    
+                    
+                    
+                    
+                    
+                </main>
+            </div>
+        </div>
+        
+
+﻿﻿
+
+
+    <article class="cg-c-footer-contact" role="contentinfo" aria-label="agency footer">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-lg-6">
+                    <h3 class="cg-c-footer-contact__title">Business.CT.gov</h3>
+                </div>
+                <div class="col-lg-6">
+                    <div class="cg-c-footer-contact__social-media">
+                        <div class="social-media-isolated">
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-lg-3 expandable-col">
+                    <p class="cg-c-footer-contact__address">
+                        
+                    </p>
+
+                    <div class="cg-c-footer-contact__side-spacing"></div>
+
+
+                    
+
+
+
+
+
+
+                    
+
+
+
+
+                    
+
+
+
+
+
+
+
+
+                </div>
+
+                <div class="col-lg-6 expandable-col">
+                    <!-- new nav component decoupled from agency banner -->
+                    <div id="navcentercol">
+
+
+
+
+
+
+<!-- navigation -->
+
+
+<!-- end navigation --></div>
+                </div>
+
+                <div class="col-lg-3 expandable-col" style="text-align: right;">
+                    <div id="richtextrightcol">
+
+﻿﻿
+<article class="richtext-content tile-card-anchor  " >
+    
+</article>
+
+</div>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-3 expandable-col">
+                    <div id="linklistleftcol">
+
+
+
+    <div class="">
+
+
+
+    </div>
+
+
+</div>
+                </div>
+
+                <div class="col-lg-6 expandable-col">
+                    <div id="richtextcentercol">
+
+﻿﻿
+<article class="richtext-content tile-card-anchor  " >
+    
+</article>
+
+</div>
+                </div>
+
+                <div class="col-lg-3 expandable-col" style="text-align: right;">
+                    <div id="linklistrightcol">
+
+
+
+    <div class="">
+
+
+
+    </div>
+
+
+</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+
+
+<footer class="cg-c-footer" role="contentinfo" aria-label="global footer">
+    <div class="container">
+        <div class="row">
+                <div class="col-12 col-md-8">
+                    <a href="https://portal.ct.gov" class="cg-c-masthead" ><img src="https://business.ct.gov/-/media/ctgov/feature/global/footer/ctgov-logo.svg?rev=f58db612552644c1b309e7dff3e11828&amp;la=en&amp;hash=C11251CC1BE2DD7213EA7F14AB633F16" class="cg-c-masthead__logo cg-c-masthead__logo--footer" alt="ct.gov logo with flag embelishment" /></a>                                            <ul class="cg-c-footer__list">
+                                <li class="cg-c-footer__list-item">
+<a href="https://portal.ct.gov/About" class="cg-c-footer__link" target="_blank" rel="noopener noreferrer" >About CT</a>                                </li>
+                                <li class="cg-c-footer__list-item">
+<a href="https://portal.ct.gov/Policies/State-Privacy-Policy" class="cg-c-footer__link" target="_blank" rel="noopener noreferrer" >Policies</a>                                </li>
+                                <li class="cg-c-footer__list-item">
+<a href="https://business.ct.gov/-/media/sitecore-center/accessibility/it-accessibility-policy-final-for-release-07142025.pdf?rev=bd9ac94fd0bd4b5ea7ed11227682895a" class="cg-c-footer__link" target="_blank" title="Universal Website Accessibility Policy for State Websites" rel="noopener noreferrer" >Accessibility</a>                                </li>
+                                <li class="cg-c-footer__list-item">
+<a href="https://portal.ct.gov/Directories" class="cg-c-footer__link" target="_blank" rel="noopener noreferrer" >Directories</a>                                </li>
+                                <li class="cg-c-footer__list-item">
+<a href="https://portal.ct.gov/social_media" class="cg-c-footer__link" target="_blank" rel="noopener noreferrer" >Social Media</a>                                </li>
+                                <li class="cg-c-footer__list-item">
+<a href="https://portal.ct.gov/government/for-state-employees" class="cg-c-footer__link" target="_blank" rel="noopener noreferrer" >For State Employees</a>                                </li>
+                        </ul>
+
+                </div>
+            <div class="col-12 col-md-4">
+                <div class="cg-c-fstatus">
+                                    <div tabindex="0" class="cg-c-fstatus__flg">
+                                        <img src="https://business.ct.gov/-/media/ctgov/feature/global/footer/us_flag_color.jpg?rev=56b36237a9d84ebb8e4fb4b93856cb5e&amp;la=en&amp;h=27&amp;w=48&amp;hash=244BDE46ACBFA9BBDD6334A9E2DA0486" class="cg-c-fstatus__icon" alt="US Flag Status icon" />
+                                        <div class="cg-c-fstatus__text">
+                                            <a href="https://portal.ct.gov/governor/flag-status" class="cg-c-fstatus__title cg-c-fstatus__page-link">
+                                                    <div class="cg-c-fstatus__title">
+                                                        United States
+                                                    </div>
+                                                    <strong>Mast:</strong>
+                                                    <span>(Full)</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div tabindex="0" class="cg-c-fstatus__flg">
+                                        <img src="https://business.ct.gov/-/media/ctgov/feature/global/footer/ct_flag_color.jpg?rev=d397ede0229f440d86cbdc42c8cf207b&amp;la=en&amp;h=27&amp;w=48&amp;hash=4628CB2B15BAFD12FC52F148E72415BC" class="cg-c-fstatus__icon" alt="CT Flag Status icon" />
+                                        <div class="cg-c-fstatus__text">
+                                            <a href="https://portal.ct.gov/governor/flag-status" class="cg-c-fstatus__title cg-c-fstatus__page-link">
+                                                    <div class="cg-c-fstatus__title">
+                                                        Connecticut
+                                                    </div>
+                                                    <strong>Mast:</strong>
+                                                    <span>(Full)</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <p class="cg-c-copyright pt-0">&copy; 2026 CT.gov - Connecticut's Official State Website</p>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<link href="https://service-chat.ct.gov/chat/sfsites/c/resource/RobinStyles2_1_Enhanced" rel="stylesheet" />
+<script src="https://service-chat.ct.gov/chat/sfsites/c/resource/RobinScripts2_1_Enhanced" type="text/javascript"></script>
+<script onload="initEmbeddedMessaging()" src="https://service-chat.ct.gov/chat/assets/js/bootstrap.min.js" type="text/javascript"></script>
+<div class="embeddedServiceHelpButton">
+    <div class="helpButton" style="width: 168px;">
+        <button class="uiButton helpButtonEnabled" id="chatContent" onclick="openChat()">
+            <span aria-hidden="true" class="embeddedServiceIcon" data-icon="" style="display: inline-block;"></span>
+            <span class="helpButtonLabel" id="helpButtonSpan">
+                <span class="message">Chat with us</span>
+            </span>
+        </button>
+   </div>
+</div>
+    </div>
+    <!--<script src="~/assets/agencyscaffolding/js/client.min.js?v=20261210012512"></script>-->
+    <script src="/fractal-design-system/js/bundle.js?v=20261210012512"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+                var rel = (link.getAttribute('rel') || '').split(/\s+/);
+
+                if (rel.indexOf('noopener') === -1) {
+                    rel.push('noopener');
+                    link.setAttribute('rel', rel.join(' ').trim());
+                }
+            });
+        });
+    </script>
+</body>
+</html>

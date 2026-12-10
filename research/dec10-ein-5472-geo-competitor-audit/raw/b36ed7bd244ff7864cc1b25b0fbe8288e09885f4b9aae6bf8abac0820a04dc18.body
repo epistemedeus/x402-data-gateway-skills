@@ -1,0 +1,1260 @@
+﻿
+	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+	
+	<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	    <meta name="robots" content="noimageindex">
+	    <meta charset="iso-8859-1">
+	    <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=ISO-8859-1">
+	    	    <title>Code of Laws - Title 33 - Chapter 44- - CORPORATIONS, PARTNERSHIPS AND ASSOCIATIONS</title>
+	    <link rel="SHORTCUT ICON" href="/images/stateflagsmall.ico" />
+		<link rel="icon" href="/images/stateflagsmall.ico" type="image/ico" />
+		<link rel="SHORTCUT ICON" href="/images/South-Carolina-Flag2.ico" />
+
+		<link type="text/css" rel="stylesheet" href="/css/main.css" media="all" />
+				
+		<!--[if lte IE 7]>
+		<link type="text/css" rel="stylesheet" href="/css/ie7main.css" media="all" />
+		<![endif]-->
+		<!--[if gte IE 7]>
+		<link type="text/css" rel="stylesheet" href="/css/iemain.css" media="all" />
+		<![endif]-->
+		<link type="text/css" rel="stylesheet" href="/css/print.css" media="print" />
+		<link type="text/css" rel="stylesheet" href="/css/supplement.css" media="screen" />
+		<!--<link type="text/css" rel="stylesheet" href="/css/zipsearch.css" media="screen" />
+		<link type="text/css" rel="stylesheet" href="/css/vote.css" media="screen" />
+		<link type="text/css" rel="stylesheet" href="/css/contact.css" media="screen" />
+		<link type="text/css" rel="stylesheet" href="/css/navwrap.css" media="screen" />
+		<link type="text/css" rel="stylesheet" href="/css/linkbar.css" media="screen" />-->
+	
+		<!--<script type="text/javascript" src="/js/jquery-1.10.1.min.js"></script>
+		<script type="text/javascript" src="/js/jquery-1.12.4.min.js"></script>-->
+		<script type="text/javascript" src="/js/jquery-3.5.1.min.js"></script>
+
+		<script type="text/javascript" src="/js/main_linux.js"></script>
+		
+		
+
+
+
+		<!--<script type="text/javascript" src="/js/common.js"></script>
+		<script type="text/javascript" src="/js/utils.js"></script>
+		<script type="text/javascript" src="/js/date.js"></script>
+		<script type="text/javascript" src="/js/lightbox.js"></script>
+		<script type="text/javascript" src="/js/legislation.js"></script>
+		<script type="text/javascript" src="/js/logon_lits.js"></script>
+		<script type="text/javascript" src="/js/message.js"></script>
+		<script type="text/javascript" src="/js/comm_meeting.js"></script>-->
+		<script type="text/vbscript" src="/vbs/comm_meeting.vbs"></script>
+		<!--<script type="text/javascript" src="/js/regs.js"></script>-->
+				
+	   	<script type="text/javascript">
+	    //document.onclick = function () { document.getElementById('transbox').style.display= 'none' };
+	    	var xmlhttp=false;
+			xmlhttp = create_xml_object();
+	
+			function getElement(ele)
+			{
+				var theobj = false;
+				if(typeof ele == 'string')
+					theobj = (document.getElementById)?document.getElementById(ele):document.all[ele];
+				else
+					theobj = ele;
+			
+				return theobj;
+			}
+		
+							
+				
+	
+			function init()
+			{
+		 		var ld=document.getElementById("loading");
+				if(ld)
+				{
+					ld.style.display = 'none';
+				}
+			}
+			
+			function openmore()
+			{
+			 	var id = document.getElementById('quicksearch');
+			 	if (id)
+			 	{
+				 	var pos = findPos(id);
+				 	id.style.zIndex = 10;
+		//		 	id.style.left = pos[0]+'px';
+		//		  	id.style.top = pos[1]+'px';
+				  	id.style.height = '295px';
+				  	id.style.position = 'absolute';
+				  	id.style.backgroundColor = '#f7f4ec';
+				  	var id2 = document.getElementById('searchmore');
+				  	if (id2)
+				  	{
+				  	 	id2.style.display = 'none';
+				  	}
+				  	var id3 = document.getElementById('contactlegislatordiv');
+				  	if (id3)
+				  	{
+				  	 	id3.style.display = 'none';
+				  	}
+				}
+			}
+		
+			function closemore()
+			{
+			 	var id = document.getElementById('quicksearch');
+			 	if (id)
+			 	{
+				  	id.style.height = '135px';
+				  	id.style.position = '';
+				  	id.style.backgroundColor = 'transparent';
+				  	var id2 = document.getElementById('searchmore');
+				  	if (id2)
+				  	{
+				  	 	id2.style.display = 'block';
+				  	}
+				  	var id3 = document.getElementById('contactlegislatordiv');
+				  	if (id3)
+				  	{
+				  	 	id3.style.display = '';
+				  	}
+				}		 	
+			}
+		
+		
+	function findfwtext(texttofind) 
+	{
+	 	var fwtextele = document.getElementById('fwtext');
+		if(fwtextele)
+		{
+			fwtextele.value = texttofind;
+		}
+	}	
+		// End -->
+		</script>
+
+		<!-- ADDED FOR V4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LJY6FMNQKH"></script>
+
+
+<script type="text/javascript">
+
+//ADDED FOR V4
+//Google tag (gtag.js) 
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LJY6FMNQKH');
+
+ 
+ /* COMMENTING OUT UPGRADING TO V4 -A
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-36207109-1']);
+  _gaq.push(['_setDomainName', 'scstatehouse.gov']);
+  _gaq.push(['_setAllowLinker', true]);
+  _gaq.push(['_trackPageview']);
+ 
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+*/
+  
+      $(document).ready(function(){
+        // COMMENTING THIS OUT NO LONGER BEING ACTIVELY USED TO MONITOR FOR TRAFFIC TO SPECIFIC LINKS - A
+        /*
+          var anchors = $('div#contentsection a');
+
+          //console.log('anchors...'+anchors.length);
+          if(anchors.length > 0){
+            //console.log('setting up event handler...');
+            anchors.click(function(){
+              var a = $(this).attr('href');
+              if(_gaq && (a.substr(-3) == 'htm' || a.substr(-4) == 'html' || a.substr(-3) == 'doc' || a.substr(-4) == 'docx' || a.substr(-3) == 'pdf' || a.substr(-3) == 'xls' || a.substr(-4) == 'xlsx')) {
+                //console.log(a);
+                _gaq.push(['_trackPageview', $(this).attr('href')]);
+              }
+              
+              var aText = $(this).text().toLowerCase();
+              if (a.indexOf('getfile.php') > -1 && aText === 'word'){
+                    _gaq.push(['_trackEvent', 'Word Doc', 'Download', ('from page: ' + document.location + ' - href: ' + a)]);
+              }
+
+            });
+          }
+          */
+      });
+
+</script>
+	</head>
+	
+		
+	<body class="home"  onload="init();">
+	<noscript>Your browser does not support JavaScript!  This page will not render correctly.</noscript> 
+
+
+	
+	<div id="container" >	
+				<div id="header" class="nodisplay" style="text-align:center; height:100px;" >
+									<img id="headerimg" class="nodisplay" alt="South Carolina Legislature" title="South Carolina Legislature" src="/images/header8.png" />
+								
+							<!--	<div class="award"><span style="color:#831224; font-weight:bold; font-size:1.5em;">*</span> Recipient of<br>the Notable State Documents Award<br>by the<br>South Carolina<br>State Library.</div>-->
+				
+				
+			</div>
+			<div class="printdisplay"><img border="0" src="/images/titleprint.jpg" alt="South Carolina Legislature" title="South Carolina Legislature" alt="South Carolina Legislature" title="South Carolina State Legislature" /><br /><hr /><br /></div>
+	
+			<div id="pagebody" >
+	
+	
+<!--<div id="topmessage">
+<br style="display:block; margin-top:10px;">
+Searches and data queries will be unavailable beginning Friday, August 19, 2016, from 8:00 PM until Saturday, August 20th at 8:00 AM<br>due to scheduled maintenance.</div>-->
+				<!-- Prompt IE 8/7/6 users to upgrade to a newer browser. -->
+				<!--[if lte IE 8]>
+				<div class="oldframe">In order to improve your experience using this website, please <a href="http://browsehappy.com/">upgrade your browser</a>.</div>
+				<![endif]-->
+			
+			
+			
+			<div id="menu" class="nodisplay">
+				<ul class="nodisplay">
+				<li><a href="/index.php">Home</a></li>
+<li><a href="/senate.php">Senate</a></li>
+<li><a href="/house.php">House</a></li>
+<li><a href="/committeeinfo.php">Committee&nbsp;Postings&nbsp;and&nbsp;Reports</a></li>
+<li><a href="/council.php">Legislative Council</a></li>
+<li><a href="/citizens.php">Citizens&#39; Interest</a></li>
+<li><a href="/publications.php">Publications</a></li>
+		    	</ul>
+			</div>
+			<div id="search" class="nodisplay" style="height: 28px;"><div class="nodisplay" style="float:right; margin:6px 20px 0px 0;">
+							<!--<a style="color:#f7f4ec; height:15px;" href="#" onClick="rsswindow();"><img border=0 src="/images/lock.png" style="vertical-align: middle; width: 15px; height: 15px;">&nbsp;Staff&nbsp;Portal</a>-->
+<!--				<a style="color:#f7f4ec; height:15px;" href="/splashpage/splashpage.html"><img border=0 src="/images/lock.png" style="vertical-align: middle; width: 15px; height: 15px;">&nbsp;Staff&nbsp;Portal</a> -->
+				<a style="color:#f7f4ec; height:15px;" href="/onlineservices/index.php"><img border="0" src="/images/lock.png" style="vertical-align: middle; width: 15px; height: 15px;">&nbsp;Staff&nbsp;Portal</a>
+			<!--	<a style="color:#f7f4ec; height:15px;" href="/maintenance_portal.php"><img border=0 src="/images/lock.png" style="vertical-align: middle; width: 15px; height: 15px;">&nbsp;Staff&nbsp;Portal</a>-->
+						</div></div>
+			
+	
+					<div id="sidebar" class="nodisplay">
+	<div id="vidlinks" style="height: 50px;">
+						<!--<img src="/images/videobutton12d.png">-->
+											<ul id="vidsidemenu">
+	<li id="vidinnermenu" style="font-size:16px; margin: 0 0 5px 0;">Chamber Video</li>
+<li id="sbroadcast" style="float: left; width:50%;">
+<a id="liveS" style="width: 100%; text-decoration:underline;" href="javascript:void(0);" onClick="live_stream('S', false, false, '0')">Senate</a><br><a id="liveaudioS" style="margin:-3px 0 0 0; text-decoration:underline; width: 100%; font-size: 8px;" href="javascript:void(0);" onClick="live_stream('S', false, false, '1');">(Audio Only)</a>
+</li>
+<li id="hbroadcast" style="float: left; width:50%;">
+<a id="liveH" style="width: 100%; text-decoration:underline;" href="javascript:void(0);" onClick="live_stream('H', false, false, '0')">House</a><br><a id="liveaudioH" style="margin:-3px 0 0 0; text-decoration:underline; width: 100%; font-size: 8px;" href="javascript:void(0);" onClick="live_stream('H', false, false, '1');">(Audio Only)</a>
+</li>
+						</ul>
+					</div>
+					<div id="commvidlinks"><a href="/video/schedule.php">Video&nbsp;Schedule</a><a style="border-top:1px solid #fff; padding-top:12px;" href="/video/archives.php">Video Archives</a></div>
+										<div id="sidemenu">
+						<ul id="innermenu">
+		
+							<li><a href="/howdoi.php">How do I...</a></li>
+										
+							
+								<li class="nolink" onMouseOver="var ele=document.getElementById('sidesearch'); if(ele){ele.style.display='block'; document.sidesearchform.searchtext.focus();}" onMouseOut="var ele=document.getElementById('sidesearch'); if(ele){ele.style.display='none';}"><div class="nolinkdiv">Quick Search</div>
+								<div id="sidesearch" class="sidesubmenu">
+									<form id="sidesearchform" name="sidesearchform" method="POST" action="/search.php">
+									<input type="hidden" name="search" value="side" />
+									<div class="topelement"><label for="searchtext"><span class="label">Search for:</span></label><input id="searchtext" name="searchtext" type="text"/><a id="searchlink2" href="javascript:void(0);" onClick="document.sidesearchform.submit();"><img id="searchicon" src="/images/searchbutton.png" alt="Search" title="Search"/></a></div>
+			<!--						<div><input type="checkbox" id="searchchoice_all" name="searchchoice_all" value="all" /><label for="searchchoice_all">All</label></div>-->
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_fullsite" name="category" value="FULLSITE" /><label for="searchchoice_fullsite">&nbsp;Full Site Search</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_billnumber" name="category" value="BILL" /><label for="searchchoice_billnumber">&nbsp;Bill Number</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_legislation" name="category" value="LEGISLATION" CHECKED /><label for="searchchoice_legislation">&nbsp;Legislation</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_budget" name="category" value="BUDGET" /><label for="searchchoice_budget">&nbsp;Budget</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_codeoflaws" name="category" value="CODEOFLAWS" /><label for="searchchoice_codeoflaws">&nbsp;Code of Laws</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_codeofregs" name="category" value="CODEOFREGS" /><label for="searchchoice_codeofregs">&nbsp;Code of Regulations</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_constitution" name="category" value="CONSTITUTION" /><label for="searchchoice_constitution">&nbsp;Constitution</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_housejournals" name="category" value="HOUSEJOURNALS" /><label for="searchchoice_housejournals">&nbsp;House Journals</label></div>
+									<div style="padding-left:20px;"><input type="radio" id="searchchoice_senatejournals" name="category" value="SENATEJOURNALS" /><label for="searchchoice_senatejournals">&nbsp;Senate Journals</label></div>
+									<div class="bottomelement" style="padding-left:20px;"><input type="radio" id="searchchoice_billsummary" name="category" value="SUMMARY" /><label for="searchchoice_billsummary">&nbsp;LSA Bill Summary</label></div>
+								</form>
+									
+								</div>
+							</li>
+							<li><a href="/legislatorssearch.php">Find Your Legislators</a></li>
+							<li id="contactLegislatorLink"><a href="/email.php?chamber=B">Contact Your Legislator</a></li>
+									
+							<li><a href="/legislation.php">Legislation</a></li>
+							<li><a href="/listtracking/main.php" target="LTS">Track Legislation</a></li>
+							<li><a href="/multicriteria2/search.php" target="MCS">Multi-Criteria Search</a></li>
+									<!--<li><a href="#" onclick="multisearchwindow('INTROBOTH');">Multi-Criteria Search</a></li>-->
+									<!--<li><a href="#" onclick="multisearchwindow('INTROMANUAL');">Multi-Criteria Search</a></li>-->
+									<li><a href="/research.php">Research</a></li>
+	
+								<li class="nolink" onMouseOver="var ele=document.getElementById('law'); if(ele){ele.style.display='block';}" onMouseOut="var ele=document.getElementById('law'); if(ele){ele.style.display='none';}"><div class="nolinkdiv">South Carolina Law</div> 
+								<div id="law" class="sidesubmenu">
+									<div class="sidediv topelement"><a href="/newlaws.php">Ratifications &amp; Acts</a></div>
+									<div class="sidediv"><a href="/code/statmast.php">Code of Laws</a></div>
+									<div class="sidediv"><a href="/coderegs/statmast.php">Code of Regulations</a></div>
+									<div class="sidediv"><a href="/scconstitution/scconst.php">Constitution</a></div>
+									<div class="sidediv bottomelement"><a href="/state_register.php">State Register</a></div>
+								</div>
+							</li>
+										<li class="nolink" onMouseOver="var ele=document.getElementById('manual'); if(ele){ele.style.display='block';}" onMouseOut="var ele=document.getElementById('manual'); if(ele){ele.style.display='none';}"><div class="nolinkdiv">Legislative Manual</div>
+								<div id="manual" class="sidesubmenu">
+								
+<!--									<div class="sidediv topelement"><a href="https://web.sc.gov/LSAShoppingcart/Default.aspx" target="_blank">Purchase Manual</a></div>-->
+								
+<!--									<div class="sidediv topelement"><a href="https://secure.scstatehouse.gov/cgi-bin/webstore.exe" target="_blank">Purchase Manual</a></div>-->
+									<div class="sidediv topelement"><a href="javascript:#" onClick="alert('We are sorry, but we are unable to process online transactions at this time.\n\nIf you would still like to make a purchase, please contact us directly at (803) 212-4490 during normal business hours (8:30am - 5:00pm EST).');">Purchase Manual</a></div>
+									<div class="sidediv bottomelement"><a href="/man26/manual26.php">View Manual Online</a></div>
+								</div>
+							</li>
+							<li><a href="http://www.studentconnection.scstatehouse.gov">Student Connection</a></li>
+							<li><a href="/visit.php">Visiting the State House</a></li>
+							<li><a href="/archives.php">Archives</a></li>
+							<li><a href="http://www.sc.gov/Agency-Listing" target="_blank">State Agency Websites</a></li>
+							<!--<li><a href="/stateagencysites.php">State Agency Websites</a></li>-->
+							<li><a href="/citizensinterestpage/media.php">Media Links</a></li>
+				 		</ul>
+			    	</div>
+	
+					<div id="side_ad">
+						<A href="http://www.sc.gov/" target="_blank"><img border=0 src="/images/scgov3.jpg" alt="SC.gov" title="SC.gov" /></a>
+													<A href="http://www.statelibrary.sc.gov" target="_blank"><img border=0 src="/images/scsl_logo_rgb_web.png" alt="StateLibrary.SC.gov" title="StateLibrary.SC.gov" /></a>
+											</div>	    	
+			</div>
+
+	
+	<script type="text/javascript"> 
+		if ( '' === '1'){
+		 	
+			var link = document.getElementById('contactLegislatorLink');
+			if (link != 'undefined' && link != null){
+				link.style.display = 'none'; 
+				link.style.visibility = 'hidden';
+			}
+		}
+		if ( '' === '1'){
+		 	setTimeout(function(){
+				var link2 = document.getElementById('sendMsgLink');
+				if (link2 != 'undefined' && link2 != null){
+					link2.style.display = 'none'; 
+					link2.style.visibility = 'hidden';
+				};
+			}, 20);
+			
+		}  
+	</script>
+<div class="mainwidepanel">
+
+				<div id="breadcrumbs">
+						South Carolina Law &gt; <a href="/code/statmast.php">Code of Laws</a> &gt; <a href="/code/title33.php">Title 33</a>
+				</div>
+
+					<h2 class="barheader">South Carolina Code of Laws<br />
+									Unannotated<br />
+					</h2>
+
+				<div id="contentsection">
+<div style="font-weight: bold; text-align: center;">Title 33 - CORPORATIONS, PARTNERSHIPS AND ASSOCIATIONS</div>
+<br />
+
+<div style="text-align: center;">CHAPTER 44</div>
+<div style="text-align: center;">Uniform Limited Liability Company Act of 1996</div><br />
+<div style="text-align: center;">ARTICLE 1</div>
+<div style="text-align: center;">General Provisions</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-101.</span> Definitions.<br /><br />
+	In this chapter:<br /><br />
+	(1) &quot;Articles of organization&quot; means initial, amended, and restated articles of organization, and articles of merger. In the case of a foreign limited liability company, the term includes all records serving a similar function required to be filed in the Office of the Secretary of State or other official having custody of company records in the State or country under whose law it is organized.<br /><br />
+	(2) &quot;At-will company&quot; means a limited liability company other than a term company.<br /><br />
+	(3) &quot;Business&quot; includes every trade, occupation, profession, and other lawful purpose, whether or not carried on for profit.<br /><br />
+	(4) &quot;Debtor in bankruptcy&quot; means a person who is the subject of an order for relief under Title 11 of the United States Code or a comparable order under a successor statute of general application or a comparable order under federal, state, or foreign law governing insolvency.<br /><br />
+	(5) &quot;Distribution&quot; means a transfer of money, property, or other benefit from a limited liability company to a member in the member&#39;s capacity as a member or to a transferee of the member&#39;s distributional interest.<br /><br />
+	(6) &quot;Distributional interest&quot; means all of a member&#39;s interest in distributions by the limited liability company.<br /><br />
+	(7) &quot;Entity&quot; means a person other than an individual.<br /><br />
+	(8) &quot;Foreign limited liability company&quot; means an unincorporated entity organized under laws other than the laws of this State which afford limited liability to its owners comparable to the liability under Section 33-44-303 and is not required to obtain a certificate of authority to transact business under any law of this State other than this chapter.<br /><br />
+	(9) &quot;Limited liability company&quot; means a limited liability company organized under this chapter.<br /><br />
+	(10) &quot;Manager&quot; means a person, whether or not a member of a manager-managed company, who is vested with authority under Section 33-44-301.<br /><br />
+	(11) &quot;Manager-managed company&quot; means a limited liability company which is so designated in its articles of organization.<br /><br />
+	(12) &quot;Member-managed company&quot; means a limited liability company other than a manager-managed company.<br /><br />
+	(13) &quot;Operating agreement&quot; means the agreement under Section 33-44-103 concerning the relations among the members, managers, and limited liability company. The term includes amendments to the agreement.<br /><br />
+	(14) &quot;Person&quot; means an individual, corporation, business trust, estate, trust, partnership, limited liability company, association, joint venture, government, governmental subdivision, agency, or instrumentality, or any other legal or commercial entity.<br /><br />
+	(15) &quot;Principal office&quot; means the office, whether or not in this State, where the principal executive office of a domestic or foreign limited liability company is located.<br /><br />
+	(16) &quot;Record&quot; means information that is inscribed on a tangible medium or that is stored in an electronic or other medium and is retrievable in perceivable form.<br /><br />
+	(17) &quot;Sign&quot; means to identify a record by means of a signature, mark, or other symbol, with intent to authenticate it.<br /><br />
+	(18) &quot;State&quot; means a state of the United States, the District of Columbia, the Commonwealth of Puerto Rico, or any territory or insular possession subject to the jurisdiction of the United States.<br /><br />
+	(19) &quot;Term company&quot; means a limited liability company in which its members have agreed to remain members until the expiration of a term specified in the articles of organization.<br /><br />
+	(20) &quot;Transfer&quot; includes an assignment, conveyance, deed, bill of sale, lease, mortgage, security interest, encumbrance, and gift.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-102.</span> Knowledge and notice.<br /><br />
+	(a) A person knows a fact if the person has actual knowledge of it.<br /><br />
+	(b) A person has notice of a fact if the person:<br /><br />
+	(1) knows the fact;<br /><br />
+	(2) has received a notification of the fact; or<br /><br />
+	(3) has reason to know the fact exists from all of the facts known to the person at the time in question.<br /><br />
+	(c) A person notifies or gives a notification of a fact to another by taking steps reasonably required to inform the other person in ordinary course, whether or not the other person knows the fact.<br /><br />
+	(d) A person receives a notification when the notification:<br /><br />
+	(1) comes to the person&#39;s attention; or<br /><br />
+	(2) is duly delivered at the person&#39;s place of business or at any other place held out by the person as a place for receiving communications.<br /><br />
+	(e) An entity knows, has notice, or receives a notification of a fact for purposes of a particular transaction when the individual conducting the transaction for the entity knows, has notice, or receives a notification of the fact, or in any event when the fact would have been brought to the individual&#39;s attention had the entity exercised reasonable diligence. An entity exercises reasonable diligence if it maintains reasonable routines for communicating significant information to the individual conducting the transaction for the entity and there is reasonable compliance with the routines. Reasonable diligence does not require an individual acting for the entity to communicate information unless the communication is part of the individual&#39;s regular duties or the individual has reason to know of the transaction and that the transaction would be materially affected by the information.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-103.</span> Effect of operating agreement; nonwaivable provisions.<br /><br />
+	(a) Except as otherwise provided in subsection (b), all members of a limited liability company may enter into an operating agreement, which need not be in writing, to regulate the affairs of the company and the conduct of its business, and to govern relations among the members, managers, and company. To the extent the operating agreement does not otherwise provide, this chapter governs relations among the members, managers, and company.<br /><br />
+	(b) The operating agreement may not:<br /><br />
+	(1) unreasonably restrict a right to information or access to records under Section 33-44-408;<br /><br />
+	(2) eliminate the duty of loyalty under Section 33-44-409(b) or 33-44-603(b)(3), but the agreement may:<br /><br />
+	(i) identify specific types or categories of activities that do not violate the duty of loyalty, if not manifestly unreasonable; and<br /><br />
+	(ii) specify the number or percentage of members or disinterested managers that may authorize or ratify, after full disclosure of all material facts, a specific act or transaction that otherwise would violate the duty of loyalty;<br /><br />
+	(3) unreasonably reduce the duty of care under Section 33-44-409(c) or 33-44-603(b)(3);<br /><br />
+	(4) eliminate the obligation of good faith and fair dealing under Section 33-44-409(d), but the operating agreement may determine the standards by which the performance of the obligation is to be measured, if the standards are not manifestly unreasonable;<br /><br />
+	(5) vary the right to expel a member in an event specified in Section 33-44-601(6);<br /><br />
+	(6) vary the requirement to wind up the limited liability company&#39;s business in a case specified in Section 33-44-801(3) or (4); or<br /><br />
+	(7) restrict rights of a person, other than a manager, member, and transferee of a member&#39;s distributional interest, under this chapter.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 7.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-104.</span> Supplemental principles of law.<br /><br />
+	(a) Unless displaced by particular provisions of this chapter, the principles of law and equity supplement this chapter.<br /><br />
+	(b) If an obligation to pay interest arises under this chapter and the rate is not specified, the rate is that specified in Section 34-31-20.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-105.</span> Name.<br /><br />
+	(a) The name of a limited liability company must contain &quot;limited liability company&quot; or &quot;limited company&quot; or the abbreviation &quot;L.L.C.&quot;, &quot;LLC&quot;, &quot;L.C.&quot;, or &quot;LC&quot;. &quot;Limited&quot; may be abbreviated as &quot;Ltd.&quot;, and &quot;company&quot; may be abbreviated as &quot;Co.&quot;.<br /><br />
+	(b) Except as authorized by subsections (c) and (d), the name of a limited liability company must be distinguishable upon the records of the Secretary of State from:<br /><br />
+	(1) the name of any corporation, limited partnership, or company incorporated, organized or authorized to transact business, in this State;<br /><br />
+	(2) a name reserved or registered under Section 33-44-106 or 33-44-107;<br /><br />
+	(3) a fictitious name approved under Section 33-44-1005 for a foreign company authorized to transact business in this State because its real name is unavailable.<br /><br />
+	(c) A limited liability company may apply to the Secretary of State for authorization to use a name that is not distinguishable upon the records of the Secretary of State from one or more of the names described in subsection (b). The Secretary of State shall authorize use of the name applied for if:<br /><br />
+	(1) the present user, registrant, or owner of a reserved name consents to the use in a record and submits an undertaking in form satisfactory to the Secretary of State to change the name to a name that is distinguishable upon the records of the Secretary of State from the name applied for; or<br /><br />
+	(2) the applicant delivers to the Secretary of State a certified copy of the final judgment of a court of competent jurisdiction establishing the applicant&#39;s right to use the name applied for in this State.<br /><br />
+	(d) A limited liability company may use the name, including a fictitious name, of another domestic or foreign company which is used in this State if the other company is organized or authorized to transact business in this State and the company proposing to use the name has:<br /><br />
+	(1) merged with the other company;<br /><br />
+	(2) been formed by reorganization with the other company; or<br /><br />
+	(3) acquired substantially all of the assets, including the name, of the other company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-106.</span> Reserved name.<br /><br />
+	(a) A person may reserve the exclusive use of the name of a limited liability company, including a fictitious name for a foreign company whose name is not available, by delivering an application to the Secretary of State for filing. The application must set forth the name and address of the applicant and the name proposed to be reserved. If the Secretary of State finds that the name applied for is available, it must be reserved for the applicant&#39;s exclusive use for a nonrenewable one hundred twenty-day period.<br /><br />
+	(b) The owner of a name reserved for a limited liability company may transfer the reservation to another person by delivering to the Secretary of State a signed notice of the transfer which states the name and address of the transferee.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-107.</span> Registered name.<br /><br />
+	(a) A foreign limited liability company may register its name subject to the requirements of Section 33-44-1005, if the name is distinguishable upon the records of the Secretary of State from names that are not available under Section 33-44-105(b).<br /><br />
+	(b) A foreign limited liability company registers its name, or its name with any addition required by Section 33-44-1005, by delivering to the Secretary of State for filing an application:<br /><br />
+	(1) setting forth its name, or its name with any addition required by Section 33-44-1005, the State or country and date of its organization, and a brief description of the nature of the business in which it is engaged; and<br /><br />
+	(2) accompanied by a certificate of existence, or a record of similar import, from the State or country of organization.<br /><br />
+	(c) A foreign limited liability company whose registration is effective may renew it for successive years by delivering for filing in the office of the Secretary of State a renewal application complying with subsection (b) between October first and December thirty-first of the preceding year. The renewal application renews the registration for the following calendar year.<br /><br />
+	(d) A foreign limited liability company whose registration is effective may qualify as a foreign company under its name or consent in writing to the use of its name by a limited liability company later organized under this chapter or by another foreign company later authorized to transact business in this State. The registered name terminates when the limited liability company is organized or the foreign company qualifies or consents to the qualification of another foreign company under the registered name.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-108.</span> Designated office and agent for service of process.<br /><br />
+	(a) A limited liability company and a foreign limited liability company authorized to do business in this State shall designate and continuously maintain in this State:<br /><br />
+	(1) an office, which need not be a place of business in this State; and<br /><br />
+	(2) an agent and street address of the agent for service of process on the company.<br /><br />
+	(b) An agent must be an individual resident of this State, a domestic corporation, another limited liability company, or a foreign corporation or foreign company authorized to do business in this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-109.</span> Change of designated office or agent for service of process.<br /><br />
+	A limited liability company may change its designated office or agent for service of process by delivering to the Secretary of State for filing a statement of change which sets forth:<br /><br />
+	(1) the name of the company;<br /><br />
+	(2) the street address of its current designated office;<br /><br />
+	(3) if the current designated office is to be changed, the street address of the new designated office;<br /><br />
+	(4) the name and address of its current agent for service of process; and<br /><br />
+	(5) if the current agent for service of process or street address of that agent is to be changed, the new address or the name and street address of the new agent for service of process.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-110.</span> Resignation of agent for service of process.<br /><br />
+	(a) An agent for service of process of a limited liability company may resign by delivering to the Secretary of State for filing a record of the statement of resignation.<br /><br />
+	(b) After filing a statement of resignation, the Secretary of State shall mail a copy to the designated office and another copy to the limited liability company at its principal office.<br /><br />
+	(c) An agency is terminated on the thirty-first day after the statement is filed in the office of the Secretary of State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-111.</span> Service of process.<br /><br />
+	(a) An agent for service of process appointed by a limited liability company or a foreign limited liability company is an agent of the company for service of any process, notice, or demand required or permitted by law to be served upon the company.<br /><br />
+	(b) If a limited liability company or foreign limited liability company fails to appoint or maintain an agent for service of process in this State or the agent for service of process cannot with reasonable diligence be found at the agent&#39;s address, the Secretary of State is an agent of the company upon whom process, notice, or demand may be served.<br /><br />
+	(c) Service of any process, notice, or demand on the Secretary of State may be made by delivering to and leaving with the Secretary of State, or a clerk in the limited liability company department of the Secretary of State&#39;s office duplicate copies of the process, notice, or demand. If the process, notice, or demand is served on the Secretary of State, the Secretary of State shall forward one of the copies by registered or certified mail, return receipt requested, to the company at its designated office. Service is effected under this subsection at the earliest of:<br /><br />
+	(1) the date the company receives the process, notice, or demand;<br /><br />
+	(2) the date shown on the return receipt, if signed on behalf of the company; or<br /><br />
+	(3) five days after its deposit in the mail, if mailed postpaid and correctly addressed.<br /><br />
+	(d) The Secretary of State shall keep a record of all processes, notices, and demands served pursuant to this section and record the time of and the action taken regarding the service.<br /><br />
+	(e) This section does not affect the right to serve process, notice, or demand in any manner otherwise provided by law.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-112.</span> Nature of business and powers.<br /><br />
+	(a) A limited liability company may be organized under this chapter for any lawful purpose, subject to any law of this State governing or regulating business.<br /><br />
+	(b) Unless its articles of organization provide otherwise, a limited liability company has the same powers as an individual to do all things necessary or convenient to carry on its business or affairs, including power to:<br /><br />
+	(1) sue and be sued, and defend in its name;<br /><br />
+	(2) purchase, receive, lease, or otherwise acquire, and own, hold, improve, use, and otherwise deal with real or personal property, or any legal or equitable interest in property, wherever located;<br /><br />
+	(3) sell, convey, mortgage, grant a security interest in, lease, exchange, and otherwise encumber or dispose of all or any part of its property;<br /><br />
+	(4) purchase, receive, subscribe for, or otherwise acquire, own, hold, vote, use, sell, mortgage, lend, grant a security interest in, or otherwise dispose of and deal in and with, shares or other interests in or obligations of any other entity;<br /><br />
+	(5) make contracts and guarantees, incur liabilities, borrow money, issue its notes, bonds, and other obligations, which may be convertible into or include the option to purchase other securities of the limited liability company, and secure any of its obligations by a mortgage on or a security interest in any of its property, franchises, or income;<br /><br />
+	(6) lend money, invest and reinvest its funds, and receive and hold real and personal property as security for repayment;<br /><br />
+	(7) be a promoter, partner, member, associate, or manager of any partnership, joint venture, trust, or other entity;<br /><br />
+	(8) conduct its business, locate offices, and exercise the powers granted by this chapter within or without this State;<br /><br />
+	(9) select managers and appoint officers, employees, and agents of the limited liability company, define their duties, fix their compensation, and lend them money and credit;<br /><br />
+	(10) pay pensions and establish pension plans, pension trusts, profit sharing plans, bonus plans, option plans, and benefit or incentive plans for any or all of its current or former members, managers, officers, employees, and agents;<br /><br />
+	(11) make donations for the public welfare or for charitable, scientific, or educational purposes; and<br /><br />
+	(12) make payments or donations, or do any other act, not inconsistent with law, that furthers the business of the limited liability company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 2</div>
+<div style="text-align: center;">Organization</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-201.</span> Limited liability company as legal entity.<br /><br />
+	Except as provided in Section 12-2-25 for single-member limited liability companies, a limited liability company is a legal entity distinct from its members.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1997 Act No. 91, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-202.</span> Organization.<br /><br />
+	(a) One or more persons may organize a limited liability company, consisting of one or more members, by delivering articles of organization to the office of the Secretary of State for filing.<br /><br />
+	(b) Unless a delayed effective date is specified, the existence of a limited liability company begins when the articles of organization are filed.<br /><br />
+	(c) The filing of the articles of organization by the Secretary of State is conclusive proof that the organizers satisfied all conditions precedent to the creation of a limited liability company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-203.</span> Articles of organization.<br /><br />
+	(a) Articles of organization of a limited liability company must set forth:<br /><br />
+	(1) the name of the company;<br /><br />
+	(2) the address of the initial designated office;<br /><br />
+	(3) the name and street address of the initial agent for service of process;<br /><br />
+	(4) the name and address of each organizer;<br /><br />
+	(5) whether the company is to be a term company and, if so, the term specified;<br /><br />
+	(6) whether the company is to be manager-managed, and, if so, the name and address of each initial manager; and<br /><br />
+	(7) whether one or more of the members of the company are to be liable for its debts and obligations under Section 33-44-303(c).<br /><br />
+	(b) Articles of organization of a limited liability company may set forth:<br /><br />
+	(1) provisions permitted to be set forth in an operating agreement; or<br /><br />
+	(2) other matters not inconsistent with law.<br /><br />
+	(c) Articles of organization of a limited liability company may not vary the nonwaivable provisions of Section 33-44-103(b). As to all other matters, if any provision of an operating agreement is inconsistent with the articles of organization:<br /><br />
+	(1) the operating agreement controls as to managers, members, and members&#39; transferees; and<br /><br />
+	(2) the articles of organization control as to persons, other than managers, members, and their transferees, who reasonably rely on the articles to their detriment.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-204.</span> Amendment or restatement of articles of organization.<br /><br />
+	(a) Articles of organization of a limited liability company may be amended at any time by delivering articles of amendment to the Secretary of State for filing. The articles of amendment must set forth the:<br /><br />
+	(1) name of the limited liability company;<br /><br />
+	(2) date of filing of the articles of organization; and<br /><br />
+	(3) amendment to the articles.<br /><br />
+	(b) A limited liability company may restate its articles of organization at any time. Restated articles of organization must be signed and filed in the same manner as articles of amendment. Restated articles of organization must be designated as such in the heading and state in the heading or in an introductory paragraph the limited liability company&#39;s present name and, if it has been changed, all of its former names and the date of the filing of its initial articles of organization.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-205.</span> Signing of records.<br /><br />
+	(a) Except as otherwise provided in this chapter, a record to be filed by or on behalf of a limited liability company in the office of the Secretary of State must be signed in the name of the company by a:<br /><br />
+	(1) manager of a manager-managed company;<br /><br />
+	(2) member of a member-managed company;<br /><br />
+	(3) person organizing the company, if the company has not been formed; or<br /><br />
+	(4) fiduciary, if the company is in the hands of a receiver, trustee, or other court-appointed fiduciary.<br /><br />
+	(b) A record signed under subsection (a) must state adjacent to the signature the name and capacity of the signer.<br /><br />
+	(c) Any person may sign a record to be filed under subsection (a) by an attorney-in-fact. Powers of attorney relating to the signing of records to be filed under subsection (a) by an attorney-in-fact need not be filed in the office of the Secretary of State as evidence of authority by the person filing but must be retained by the company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-206.</span> Filing in Office of Secretary of State.<br /><br />
+	(a) Articles of organization or any other record authorized to be filed under this chapter must be in a medium permitted by the Secretary of State and must be delivered to the office of the Secretary of State. Unless the Secretary of State determines that a record fails to comply as to form with the filing requirements of this chapter, and if all filing fees have been paid, the Secretary of State shall file the record and send a receipt for the record and the fees to the limited liability company or its representative.<br /><br />
+	(b) Upon request and payment of a fee, the Secretary of State shall send to the requester a certified copy of the requested record.<br /><br />
+	(c) Except as otherwise provided in subsection (d) and Section 33-44-207(c), a record accepted for filing by the Secretary of State is effective:<br /><br />
+	(1) at the time of filing on the date it is filed, as evidenced by the Secretary of State&#39;s date and time endorsement on the original record; or<br /><br />
+	(2) at the time specified in the record as its effective time on the date it is filed.<br /><br />
+	(d) A record may specify a delayed effective time and date, and if it does so the record becomes effective at the time and date specified. If a delayed effective date but no time is specified, the record is effective at the close of business on that date. If a delayed effective date is later than the ninetieth day after the record is filed, the record is effective on the ninetieth day.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-207.</span> Correcting filed record.<br /><br />
+	(a) A limited liability company or foreign limited liability company may correct a record filed by the Secretary of State if the record contains a false or erroneous statement or was defectively signed.<br /><br />
+	(b) A record is corrected:<br /><br />
+	(1) by preparing articles of correction that:<br /><br />
+	(i) describe the record, including its filing date, or attach a copy of it to the articles of correction;<br /><br />
+	(ii) specify the incorrect statement and the reason it is incorrect or the manner in which the signing was defective; and<br /><br />
+	(iii) correct the incorrect statement or defective signing; and<br /><br />
+	(2) by delivering the corrected record to the Secretary of State for filing.<br /><br />
+	(c) Articles of correction are effective retroactively on the effective date of the record they correct except as to persons relying on the uncorrected record and adversely affected by the correction. As to those persons, articles of correction are effective when filed.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-208.</span> Certificate of existence or authorization.<br /><br />
+	(a) A person may request the Secretary of State to furnish a certificate of existence for a limited liability company or a certificate of authorization for a foreign limited liability company.<br /><br />
+	(b) A certificate of existence for a limited liability company must include:<br /><br />
+	(1) the company&#39;s name;<br /><br />
+	(2) that it is duly organized under the laws of this State, the date of organization, whether its duration is at-will or for a specified term, and, if the latter, the period specified;<br /><br />
+	(3) if payment is reflected in the records of the Secretary of State and if nonpayment affects the existence of the company, that all fees, taxes, and penalties owed to this State have been paid;<br /><br />
+	(4) that articles of termination have not been filed; and<br /><br />
+	(5) other facts of record in the Office of the Secretary of State which may be requested by the applicant.<br /><br />
+	(c) A certificate of authorization for a foreign limited liability company must include:<br /><br />
+	(1) the company&#39;s name used in this State;<br /><br />
+	(2) that it is authorized to transact business in this State;<br /><br />
+	(3) if payment is reflected in the records of the Secretary of State and if nonpayment affects the authorization of the company, that all fees, taxes, and penalties owed to this State have been paid;<br /><br />
+	(4) that a certificate of cancellation has not been filed; and<br /><br />
+	(5) other facts of record in the Office of the Secretary of State which may be requested by the applicant.<br /><br />
+	(d) Subject to any qualification stated in the certificate, a certificate of existence or authorization issued by the Secretary of State may be relied upon as conclusive evidence that the domestic or foreign limited liability company is in existence or is authorized to transact business in this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 27.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-209.</span> Liability for false statement in filed record.<br /><br />
+	If a record authorized or required to be filed under this chapter contains a false statement, one who suffers loss by reliance on the statement may recover damages for the loss from a person who signed the record or caused another to sign it on the person&#39;s behalf and knew the statement to be false at the time the record was signed.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-210.</span> Filing by judicial act.<br /><br />
+	If a person required by Section 33-44-205 to sign any record fails or refuses to do so, any other person who is adversely affected by the failure or refusal may petition the circuit court to direct the signing of the record. If the court finds that it is proper for the record to be signed and that a person so designated has failed or refused to sign the record, it shall order the Secretary of State to sign and file an appropriate record.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 3</div>
+<div style="text-align: center;">Relations of Members and Managers to Persons Dealing with Limited Liability Company</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-301.</span> Agency of members and managers.<br /><br />
+	(a) Subject to subsections (b) and (c):<br /><br />
+	(1) Each member is an agent of the limited liability company for the purpose of its business, and an act of a member, including the signing of an instrument in the company&#39;s name, for apparently carrying on in the ordinary course the company&#39;s business or business of the kind carried on by the company binds the company, unless the member had no authority to act for the company in the particular matter and the person with whom the member was dealing knew or had notice that the member lacked authority.<br /><br />
+	(2) An act of a member which is not apparently for carrying on in the ordinary course the company&#39;s business or business of the kind carried on by the company binds the company only if the act was authorized by the other members.<br /><br />
+	(b) Subject to subsection (c), in a manager-managed company:<br /><br />
+	(1) A member is not an agent of the company for the purpose of its business solely by reason of being a member. Each manager is an agent of the company for the purpose of its business, and an act of a manager, including the signing of an instrument in the company&#39;s name, for apparently carrying on in the ordinary course the company&#39;s business or business of the kind carried on by the company binds the company, unless the manager had no authority to act for the company in the particular matter and the person with whom the manager was dealing knew or had notice that the manager lacked authority.<br /><br />
+	(2) An act of a manager which is not apparently for carrying on in the ordinary course the company&#39;s business or business of the kind carried on by the company binds the company only if the act was authorized under Section 33-44-404.<br /><br />
+	(c) Unless the articles of organization limit their authority, any member of a member-managed company or manager of a manager-managed company may sign and deliver any instrument transferring or affecting the company&#39;s interest in real property. The instrument is conclusive in favor of a person who gives value without knowledge of the lack of the authority of the person signing and delivering the instrument.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-302.</span> Limited liability company liable for member&#39;s or manager&#39;s actionable conduct.<br /><br />
+	A limited liability company is liable for loss or injury caused to a person, or for a penalty incurred, as a result of a wrongful act or omission, or other actionable conduct, of a member or manager acting in the ordinary course of business of the company or with authority of the company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-303.</span> Liability of members and managers.<br /><br />
+	(a) Except as otherwise provided in subsection (c), the debts, obligations, and liabilities of a limited liability company, whether arising in contract, tort, or otherwise, are solely the debts, obligations, and liabilities of the company. A member or manager is not personally liable for a debt, obligation, or liability of the company solely by reason of being or acting as a member or manager.<br /><br />
+	(b) The failure of a limited liability company to observe the usual company formalities or requirements relating to the exercise of its company powers or management of its business is not a ground for imposing personal liability on the members or managers for liabilities of the company.<br /><br />
+	(c) All or specified members of a limited liability company are liable in their capacity as members for all or specified debts, obligations, or liabilities of the company if:<br /><br />
+	(1) a provision to that effect is contained in the articles of organization; and<br /><br />
+	(2) a member so liable has consented in writing to the adoption of the provision or to be bound by the provision.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 4</div>
+<div style="text-align: center;">Relations Of Members To Each Other And To Limited Liability Company</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-401.</span> Form of contribution.<br /><br />
+	A contribution of a member of a limited liability company may consist of tangible or intangible property or other benefit to the company, including money, promissory notes, services performed, or other agreements to contribute cash or property, or contracts for services to be performed.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-402.</span> Member&#39;s liability for contributions.<br /><br />
+	(a) A member&#39;s obligation to contribute money, property, or other benefit to, or to perform services for, a limited liability company is not excused by the member&#39;s death, disability, or other inability to perform personally. If a member does not make the required contribution of property or services, the member is obligated at the option of the company to contribute money equal to the value of that portion of the stated contribution which has not been made.<br /><br />
+	(b) A creditor of a limited liability company who extends credit or otherwise acts in reliance on an obligation described in subsection (a), and without notice of any compromise under Section 33-44-404(c)(5), may enforce the original obligation.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-403.</span> Member&#39;s and manager&#39;s rights to payments and reimbursement.<br /><br />
+	(a) A limited liability company shall reimburse a member or manager for payments made and indemnify a member or manager for liabilities incurred by the member or manager in the ordinary course of the business of the company or for the preservation of its business or property.<br /><br />
+	(b) A limited liability company shall reimburse a member for an advance to the company beyond the amount of contribution the member agreed to make.<br /><br />
+	(c) A payment or advance made by a member which gives rise to an obligation of a limited liability company under subsection (a) or (b) constitutes a loan to the company upon which interest accrues from the date of the payment or advance.<br /><br />
+	(d) A member is not entitled to remuneration for services performed for a limited liability company, except for reasonable compensation for services rendered in winding up the business of the company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-404.</span> Management of limited liability company.<br /><br />
+	(a) In a member-managed company:<br /><br />
+	(1) each member has equal rights in the management and conduct of the company&#39;s business; and<br /><br />
+	(2) except as otherwise provided in subsection (c), any matter relating to the business of the company may be decided by a majority of the members.<br /><br />
+	(b) In a manager-managed company:<br /><br />
+	(1) each manager has equal rights in the management and conduct of the company&#39;s business;<br /><br />
+	(2) except as otherwise provided in subsection (c), any matter relating to the business of the company may be exclusively decided by the manager or, if there is more than one manager, by a majority of the managers; and<br /><br />
+	(3) a manager:<br /><br />
+	(i) must be designated, appointed, elected, removed, or replaced by a vote, approval, or consent of a majority of the members; and<br /><br />
+	(ii) holds office until a successor has been elected and qualified, unless the manager sooner resigns or is removed.<br /><br />
+	(c) The only matters of a member or manager-managed company&#39;s business requiring the consent of all of the members are:<br /><br />
+	(1) the amendment of the operating agreement under Section 33-44-103;<br /><br />
+	(2) the authorization or ratification of acts or transactions under Section 33-44-103(b)(2)(ii) which would otherwise violate the duty of loyalty;<br /><br />
+	(3) an amendment to the articles of organization under Section 33-44-204;<br /><br />
+	(4) the compromise of an obligation to make a contribution under Section 33-44-402(b);<br /><br />
+	(5) the compromise, as among members, of an obligation of a member to make a contribution or return money or other property paid or distributed in violation of this chapter;<br /><br />
+	(6) the making of interim distributions under Section 33-44-405(a), including the redemption of an interest;<br /><br />
+	(7) the admission of a new member;<br /><br />
+	(8) the use of the company&#39;s property to redeem an interest subject to a charging order;<br /><br />
+	(9) the consent to dissolve the company pursuant to Section 33-44-801(2);<br /><br />
+	(10) a waiver of the right to have the company&#39;s business wound up and the company terminated under Section 33-44-802(b);<br /><br />
+	(11) the consent of members to merge with another entity under Section 33-44-904(c)(1); and<br /><br />
+	(12) the sale, lease, exchange, or other disposal of all, or substantially all, of the company&#39;s property with or without goodwill.<br /><br />
+	(d) action requiring the consent of members or managers under this chapter may be taken without a meeting.<br /><br />
+	(e) A member or manager may appoint a proxy to vote or otherwise act for the member or manager by signing an appointment instrument, either personally or by the member&#39;s or manager&#39;s attorney-in-fact.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 8; 2004 Act No. 221, SECTION 28.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-405.</span> Sharing of and right to distributions.<br /><br />
+	(a) Any distributions made by a limited liability company before its dissolution and winding up must be in equal shares.<br /><br />
+	(b) A member has no right to receive, and may not be required to accept, a distribution in kind.<br /><br />
+	(c) If a member becomes entitled to receive a distribution, the member has the status of, and is entitled to all remedies available to, a creditor of the limited liability company with respect to the distribution.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-406.</span> Limitations on distributions.<br /><br />
+	(a) A distribution may not be made if:<br /><br />
+	(1) the limited liability company would not be able to pay its debts as they become due in the ordinary course of business; or<br /><br />
+	(2) the company&#39;s total assets would be less than the sum of its total liabilities plus the amount that would be needed, if the company were to be dissolved, wound up, and terminated at the time of the distribution, to satisfy the preferential rights upon dissolution, winding up, and termination of members whose preferential rights are superior to those receiving the distribution.<br /><br />
+	(b) A limited liability company may base a determination that a distribution is not prohibited under subsection (a) on financial statements prepared on the basis of accounting practices and principles that are reasonable in the circumstances or on a fair valuation or other method that is reasonable in the circumstances.<br /><br />
+	(c) Except as otherwise provided in subsection (e), the effect of a distribution under subsection (a) is measured:<br /><br />
+	(1) in the case of distribution by purchase, redemption, or other acquisition of a distributional interest in a limited liability company, as of the date money or other property is transferred or debt incurred by the company; and<br /><br />
+	(2) in all other cases, as of the date the:<br /><br />
+	(i) distribution is authorized if the payment occurs within one hundred twenty days after the date of authorization; or<br /><br />
+	(ii) payment is made if it occurs more than one hundred twenty days after the date of authorization.<br /><br />
+	(d) A limited liability company&#39;s indebtedness to a member incurred by reason of a distribution made in accordance with this section is at parity with the company&#39;s indebtedness to its general, unsecured creditors.<br /><br />
+	(e) Indebtedness of a limited liability company, including indebtedness issued in connection with or as part of a distribution, is not considered a liability for purposes of determinations under subsection (a) if its terms provide that payment of principal and interest are made only if and to the extent that payment of a distribution to members could then be made under this section. If the indebtedness is issued as a distribution, each payment of principal or interest on the indebtedness is treated as a distribution, the effect of which is measured on the date the payment is made.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-407.</span> Liability for unlawful distributions.<br /><br />
+	(a) A member of a member-managed company or a member or manager of a manager-managed company who votes for or assents to a distribution made in violation of Section 33-44-406, the articles of organization, or the operating agreement is personally liable to the company for the amount of the distribution which exceeds the amount that could have been distributed without violating Section 33-44-406, the articles of organization, or the operating agreement if it is established that the member or manager did not perform the member&#39;s or manager&#39;s duties in compliance with Section 33-44-409.<br /><br />
+	(b) A member of a manager-managed company who knew a distribution was made in violation of Section 33-44-406, the articles of organization, or the operating agreement is personally liable to the company, but only to the extent that the distribution received by the member exceeded the amount that could have been properly paid under Section 33-44-406.<br /><br />
+	(c) A member or manager against whom an action is brought under this section may implead in the action all:<br /><br />
+	(1) other members or managers who voted for or assented to the distribution in violation of subsection (a) and may compel contribution from them; and<br /><br />
+	(2) members who received a distribution in violation of subsection (b) and may compel contribution from the member in the amount received in violation of subsection (b).<br /><br />
+	(d) A proceeding under this section is barred unless it is commenced within two years after the distribution.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-408.</span> Member&#39;s right to information.<br /><br />
+	(a) A limited liability company shall provide members and their agents and attorneys access to its records, if any, at the company&#39;s principal office or other reasonable locations specified in the operating agreement. The company shall provide former members and their agents and attorneys access for proper purposes to records pertaining to the period during which they were members. The right of access provides the opportunity to inspect and copy records during ordinary business hours. The company may impose a reasonable charge, limited to the costs of labor and material, for copies of records furnished.<br /><br />
+	(b) A limited liability company shall furnish to a member, and to the legal representative of a deceased member or member under legal disability:<br /><br />
+	(1) without demand, information concerning the company&#39;s business or affairs reasonably required for the proper exercise of the member&#39;s rights and performance of the member&#39;s duties under the operating agreement or this chapter; and<br /><br />
+	(2) on demand, other information concerning the company&#39;s business or affairs, except to the extent the demand or the information demanded is unreasonable or otherwise improper under the circumstances.<br /><br />
+	(c) A member has the right upon written demand given to the limited liability company to obtain at the company&#39;s expense a copy of any written operating agreement.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-409.</span> General standards of member&#39;s and manager&#39;s conduct.<br /><br />
+	(a) The only fiduciary duties a member owes to a member-managed company and its other members are the duty of loyalty and the duty of care imposed by subsections (b) and (c).<br /><br />
+	(b) A member&#39;s duty of loyalty to a member-managed company and its other members is limited to the following:<br /><br />
+	(1) to account to the company and to hold as trustee for it any property, profit, or benefit derived by the member in the conduct or winding up of the company&#39;s business or derived from a use by the member of the company&#39;s property, including the appropriation of a company&#39;s opportunity;<br /><br />
+	(2) to refrain from dealing with the company in the conduct or winding up of the company&#39;s business as or on behalf of a party having an interest adverse to the company; and<br /><br />
+	(3) to refrain from competing with the company in the conduct of the company&#39;s business before the dissolution of the company.<br /><br />
+	(c) A member&#39;s duty of care to a member-managed company and its other members in the conduct of and winding up of the company&#39;s business is limited to refraining from engaging in grossly negligent or reckless conduct, intentional misconduct, or a knowing violation of law.<br /><br />
+	(d) A member shall discharge the duties to a member-managed company and its other members under this chapter or under the operating agreement and exercise any rights consistently with the obligation of good faith and fair dealing.<br /><br />
+	(e) A member of a member-managed company does not violate a duty or obligation under this chapter or under the operating agreement merely because the member&#39;s conduct furthers the member&#39;s own interest.<br /><br />
+	(f) A member of a member-managed company may lend money to and transact other business with the company. As to each loan or transaction, the rights and obligations of the member are the same as those of a person who is not a member, subject to other applicable law.<br /><br />
+	(g) This section applies to a person winding up the limited liability company&#39;s business as the personal or legal representative of the last surviving member as if the person were a member.<br /><br />
+	(h) In a manager-managed company:<br /><br />
+	(1) a member who is not also a manager owes no duties to the company or to the other members solely by reason of being a member;<br /><br />
+	(2) a manager is held to the same standards of conduct prescribed for members in subsections (b) through (f);<br /><br />
+	(3) a member who pursuant to the operating agreement exercises some or all of the rights of a manager in the management and conduct of the company&#39;s business is held to the standards of conduct in subsections (b) through (f) to the extent that the member exercises the managerial authority vested in a manager by this chapter; and<br /><br />
+	(4) a manager is relieved of liability imposed by law for violation of the standards prescribed by subsections (b) through (f) to the extent of the managerial authority delegated to the members by the operating agreement.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-410.</span> Actions by members.<br /><br />
+	(a) A member or manager may maintain an action against a limited liability company or another member or manager for legal or equitable relief, with or without an accounting as to the company&#39;s business, to enforce:<br /><br />
+	(1) the member&#39;s rights under the operating agreement;<br /><br />
+	(2) the member&#39;s rights under this chapter; and<br /><br />
+	(3) the rights that otherwise protect the interests of the member, including rights and interests arising independently of the member&#39;s relationship to the company.<br /><br />
+	(b) The accrual, and any time limited for the assertion, of a right of action for a remedy under this section is governed by other law. A right to an accounting upon a dissolution and winding up does not revive a claim barred by law.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 29.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-411.</span> Continuation of term company after expiration of specified term.<br /><br />
+	(a) If a term company is continued after the expiration of the specified term, the rights and duties of the members and managers remain the same as they were at the expiration of the term except to the extent inconsistent with rights and duties of members and managers of an at-will company.<br /><br />
+	(b) If the members in a member-managed company or the managers in a manager-managed company continue the business without any winding up of the business of the company, it continues as an at-will company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 5</div>
+<div style="text-align: center;">Transferees and Creditors of Member</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-501.</span> Member&#39;s distributional interest.<br /><br />
+	(a) A member is not a co-owner of, and has no transferable interest in, property of a limited liability company.<br /><br />
+	(b) A distributional interest in a limited liability company is personal property and, subject to Sections 33-44-502 and 33-44-503, may be transferred in whole or in part.<br /><br />
+	(c) An operating agreement may provide that a distributional interest may be evidenced by a certificate of the interest issued by the limited liability company and, subject to Section 33-44-503, may also provide for the transfer of any interest represented by the certificate.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-502.</span> Transfer of distributional interest.<br /><br />
+	A transfer of a distributional interest does not entitle the transferee to become or to exercise any rights of a member. A transfer entitles the transferee to receive, to the extent transferred, only the distributions to which the transferor would be entitled.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-503.</span> Rights of transferee.<br /><br />
+	(a) A transferee of a distributional interest may become a member of a limited liability company if and to the extent that the transferor gives the transferee the right in accordance with authority described in the operating agreement or all other members consent.<br /><br />
+	(b) A transferee who has become a member, to the extent transferred, has the rights and powers, and is subject to the restrictions and liabilities, of a member under the operating agreement of a limited liability company and this chapter. A transferee who becomes a member also is liable for the transferor member&#39;s obligations to make contributions under Section 33-44-402 and for obligations under Section 33-44-407 to return unlawful distributions, but the transferee is not obligated for the transferor member&#39;s liabilities unknown to the transferee at the time the transferee becomes a member.<br /><br />
+	(c) Whether or not a transferee of a distributional interest becomes a member under subsection (a), the transferor is not released from liability to the limited liability company under the operating agreement or this chapter.<br /><br />
+	(d) A transferee who does not become a member is not entitled to participate in the management or conduct of the limited liability company&#39;s business, require access to information concerning the company&#39;s transactions, or inspect or copy any of the company&#39;s records.<br /><br />
+	(e) A transferee who does not become a member shall:<br /><br />
+	(1) receive, in accordance with the transfer, distributions to which the transferor would otherwise be entitled;<br /><br />
+	(2) receive, upon dissolution, and winding up of the limited liability company&#39;s business:<br /><br />
+	(i) in accordance with the transfer, the net amount otherwise distributable to the transferor;<br /><br />
+	(ii) a statement of account only from the date of the latest statement of account agreed to by all the members;<br /><br />
+	(3) seek under Section 33-44-801(5) a judicial determination that it is equitable to dissolve and wind up the company&#39;s business.<br /><br />
+	(f) A limited liability company need not give effect to a transfer until it has notice of the transfer.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 9.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-504.</span> Rights of creditor.<br /><br />
+	(a) On application by a judgment creditor of a member of a limited liability company or of a member&#39;s transferee, a court having jurisdiction may charge the distributional interest of the judgment debtor to satisfy the judgment. The court may appoint a receiver of the share of the distributions due or to become due to the judgment debtor and make all other orders, directions, accounts, and inquiries the judgment debtor might have made or which the circumstances may require to give effect to the charging order.<br /><br />
+	(b) A charging order constitutes a lien on the judgment debtor&#39;s distributional interest. The court may order a foreclosure of a lien on a distributional interest subject to the charging order at any time. A purchaser at the foreclosure sale has the rights of a transferee.<br /><br />
+	(c) At any time before foreclosure, a distributional interest in a limited liability company which is charged may be redeemed:<br /><br />
+	(1) by the judgment debtor;<br /><br />
+	(2) with property other than the company&#39;s property, by one or more of the other members; or<br /><br />
+	(3) with the company&#39;s property, but only if permitted by the operating agreement.<br /><br />
+	(d) This chapter does not affect a member&#39;s right under exemption laws with respect to the member&#39;s distributional interest in a limited liability company.<br /><br />
+	(e) This section provides the exclusive remedy by which a judgment creditor of a member or a transferee may satisfy a judgment out of the judgment debtor&#39;s distributional interest in a limited liability company.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 6</div>
+<div style="text-align: center;">Member&#39;s Dissociation</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-601.</span> Events causing member&#39;s dissociation.<br /><br />
+	A member is dissociated from a limited liability company upon the occurrence of any of the following events:<br /><br />
+	(1) the company&#39;s having notice of the member&#39;s express will to withdraw upon the date of notice or on a later date specified by the member;<br /><br />
+	(2) an event agreed to in the operating agreement as causing the member&#39;s dissociation;<br /><br />
+	(3) upon transfer of all of a member&#39;s distributional interest, other than a transfer for security purposes or a court order charging the member&#39;s distributional interest which has not been foreclosed;<br /><br />
+	(4) the member&#39;s expulsion pursuant to the operating agreement;<br /><br />
+	(5) the member&#39;s expulsion by unanimous vote of the other members if:<br /><br />
+	(i) it is unlawful to carry on the company&#39;s business with the member;<br /><br />
+	(ii) there has been a transfer of substantially all of the member&#39;s distributional interest, other than a transfer for security purposes or a court order charging the member&#39;s distributional interest which has not been foreclosed;<br /><br />
+	(iii) within ninety days after the company notifies a corporate member that it will be expelled because it has filed a certificate of dissolution or the equivalent, its charter has been revoked, or its right to conduct business has been suspended by the jurisdiction of its incorporation, the member fails to obtain a revocation of the certificate of dissolution or a reinstatement of its charter or its right to conduct business; or<br /><br />
+	(iv) a partnership or a limited liability company that is a member has been dissolved and its business is being wound up;<br /><br />
+	(6) on application by the company or another member, the member&#39;s expulsion by judicial determination because the member:<br /><br />
+	(i) engaged in wrongful conduct that adversely and materially affected the company&#39;s business;<br /><br />
+	(ii) wilfully or persistently committed a material breach of the operating agreement or of a duty owed to the company or the other members under Section 33-44-409; or<br /><br />
+	(iii) engaged in conduct relating to the company&#39;s business which makes it not reasonably practicable to carry on the business with the member;<br /><br />
+	(7) the member&#39;s:<br /><br />
+	(i) becoming a debtor in bankruptcy;<br /><br />
+	(ii) executing an assignment for the benefit of creditors;<br /><br />
+	(iii) seeking, consenting to, or acquiescing in the appointment of a trustee, receiver, or liquidator of the member or of all or substantially all of the member&#39;s property; or<br /><br />
+	(iv) failing, within ninety days after the appointment, to have vacated or stayed the appointment of a trustee, receiver, or liquidator of the member or of all or substantially all of the member&#39;s property obtained without the member&#39;s consent or acquiescence, or failing within ninety days after the expiration of a stay to have the appointment vacated;<br /><br />
+	(8) in the case of a member who is an individual:<br /><br />
+	(i) the member&#39;s death;<br /><br />
+	(ii) the appointment of a guardian or general conservator for the member; or<br /><br />
+	(iii) a judicial determination that the member has otherwise become incapable of performing the member&#39;s duties under the operating agreement;<br /><br />
+	(9) in the case of a member that is a trust or is acting as a member by virtue of being a trustee of a trust, distribution of the trust&#39;s entire rights to receive distributions from the company, but not merely by reason of the substitution of a successor trustee;<br /><br />
+	(10) in the case of a member that is an estate or is acting as a member by virtue of being a personal representative of an estate, distribution of the estate&#39;s entire rights to receive distributions from the company, but not merely the substitution of a successor personal representative; or<br /><br />
+	(11) termination of the existence of a member if the member is not an individual, estate, or trust other than a business trust.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-602.</span> Member&#39;s power to dissociate; wrongful dissociation.<br /><br />
+	(a) Unless otherwise provided in the operating agreement, a member has the power to dissociate from a limited liability company at any time, rightfully or wrongfully, by express will pursuant to Section 33-44-601(1).<br /><br />
+	(b) If the operating agreement has not eliminated a member&#39;s power to dissociate, the member&#39;s dissociation from a limited liability company is wrongful only if:<br /><br />
+	(1) it is in breach of an express provision of the agreement; or<br /><br />
+	(2) before the expiration of the specified term of a term company:<br /><br />
+	(i) the member withdraws by express will;<br /><br />
+	(ii) the member is expelled by judicial determination under Section 33-44-601(6);<br /><br />
+	(iii) the member is dissociated by becoming a debtor in bankruptcy; or<br /><br />
+	(iv) in the case of a member who is not an individual, trust other than a business trust, or estate, the member is expelled or otherwise dissociated because it wilfully dissolved or terminated its existence.<br /><br />
+	(c) A member who wrongfully dissociates from a limited liability company is liable to the company and to the other members for damages caused by the dissociation. The liability is in addition to any other obligation of the member to the company or to the other members.<br /><br />
+	(d) If a limited liability company does not dissolve and wind up its business as a result of a member&#39;s wrongful dissociation under subsection (b), damages sustained by the company for the wrongful dissociation must be offset against distributions otherwise due the member after the dissociation.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-603.</span> Effect of member&#39;s dissociation.<br /><br />
+	Upon a member&#39;s dissociation:<br /><br />
+	(1) in an at-will company, the company must cause the dissociated member&#39;s distributional interest to be purchased under Article 7;<br /><br />
+	(2) in a term company, if the company:<br /><br />
+	(a) dissolves and winds up its business on or before the expiration of its specified term, Article 8 applies to determine the dissociated member&#39;s rights to distributions;<br /><br />
+	(b) does not dissolve and wind up its business on or before the expiration of its specified term, the company must cause the dissociated member&#39;s distributional interest to be purchased under Article 7 on the date of the expiration of the term specified at the time of the member&#39;s dissociation;<br /><br />
+	(3) the member&#39;s right to participate in the management and conduct of the company&#39;s business terminates, except as otherwise provided in Section 33-44-803, and the member ceases to be a member and is treated the same as a transferee of a member;<br /><br />
+	(4) the member&#39;s duty of loyalty under Section 33-44-409(b)(3) terminates; and<br /><br />
+	(5) the member&#39;s duty of loyalty under Section 33-44-409(b)(1) and (2) and duty of care under Section 33-44-409(c) continue only with regard to matters arising and events occurring before the member&#39;s dissociation, unless the member participates in winding up the company&#39;s business pursuant to Section 33-44-803.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 10.<br /><br />
+<div style="text-align: center;">ARTICLE 7</div>
+<div style="text-align: center;">Member&#39;s Dissociation When Business Not Wound Up</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-701.</span> Company purchase of distributional interest.<br /><br />
+	(a) A limited liability company shall purchase a distributional interest of a:<br /><br />
+	(1) member of an at-will company for its fair value determined as of the date of the member&#39;s dissociation if the member&#39;s dissociation does not result in a dissolution and winding up of the company&#39;s business under Section 33-44-801; or<br /><br />
+	(2) member of a term company for its fair value determined as of the date of the expiration of the specified term that existed on the date of the member&#39;s dissociation if the expiration of the specified term does not result in a dissolution and winding up of the company&#39;s business under Section 33-44-801.<br /><br />
+	(b) A limited liability company must deliver a purchase offer to the dissociated member whose distributional interest is entitled to be purchased not later than thirty days after the date determined under subsection (a). The purchase offer must be accompanied by:<br /><br />
+	(1) a statement of the company&#39;s assets and liabilities as of the date determined under subsection (a);<br /><br />
+	(2) the latest available balance sheet and income statement, if any; and<br /><br />
+	(3) an explanation of how the estimated amount of the payment was calculated.<br /><br />
+	(c) If the price and other terms of a purchase of a distributional interest are fixed or are to be determined by the operating agreement, the price and terms fixed or determined govern the purchase unless the purchaser defaults. If a default occurs, the dissociated member is entitled to commence a proceeding to have the company dissolved pursuant to Section 33-44-801(4)(d).<br /><br />
+	(d) If an agreement to purchase the distributional interest is not made within one hundred twenty days after the date determined under subsection (a), the dissociated member, within another one hundred twenty days, may commence a proceeding against the limited liability company to enforce the purchase. The company at its expense shall notify in writing all of the remaining members and any other person the court directs of the commencement of the proceeding. The jurisdiction of the court in which the proceeding is commenced under this subsection is plenary and exclusive.<br /><br />
+	(e) The court shall determine the fair value of the distributional interest in accordance with the standards set forth in Section 33-44-702 together with the terms for the purchase. Upon making these determinations, the court shall order the limited liability company to purchase or cause the purchase of the interest.<br /><br />
+	(f) Damages for wrongful dissociation under Section 33-44-602(b), and all other amounts owing, whether or not currently due, from the dissociated member to a limited liability company, must be offset against the purchase price.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 11.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-702.</span> Court action to determine fair value of distributional interest.<br /><br />
+	(a) In an action brought to determine the fair value of a distributional interest in a limited liability company, the court shall:<br /><br />
+	(1) determine the fair value of the interest, considering among other relevant evidence the going concern value of the company, any agreement among some or all of the members fixing the price or specifying a formula for determining value of distributional interests for any other purpose, the recommendations of any appraiser appointed by the court, and any legal constraints on the company&#39;s ability to purchase the interest;<br /><br />
+	(2) specify the terms of the purchase including, if appropriate, terms for installment payments, subordination of the purchase obligation to the rights of the company&#39;s other creditors, security for a deferred purchase price, and a covenant not to compete or other restriction on a dissociated member; and<br /><br />
+	(3) require the dissociated member to deliver an assignment of the interest to the purchaser upon receipt of the purchase price or the first installment of the purchase price.<br /><br />
+	(b) After the dissociated member delivers the assignment, the dissociated member has no further claim against the company, its members, officers, or managers, if any, other than a claim to any unpaid balance of the purchase price and a claim under any agreement with the company or the remaining members that is not terminated by the court.<br /><br />
+	(c) If the purchase is not completed in accordance with the specified terms, the company is to be dissolved upon application under Section 33-44-801(b)(5)(iv). If a limited liability company is so dissolved, the dissociated member has the same rights and priorities in the company&#39;s assets as if the sale had not been ordered.<br /><br />
+	(d) If the court finds that a party to the proceeding acted arbitrarily, vexatiously, or not in good faith, it may award one or more other parties their reasonable expenses, including attorney&#39;s fees and the expenses of appraisers or other experts, incurred in the proceeding. The finding may be based on the company&#39;s failure to make an offer to pay or to comply with Section 33-44-701(b).<br /><br />
+	(e) Interest must be paid on the amount awarded from the date determined under Section 33-44-701(a) to the date of payment.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-703.</span> Dissociated member&#39;s power to bind limited liability company.<br /><br />
+	For two years after a member dissociates without the dissociation resulting in a dissolution and winding up of a limited liability company&#39;s business, the company, including a surviving company under Article 9, is bound by an act of the dissociated member which would have bound the company under Section 33-44-301 before dissociation only if at the time of entering into the transaction the other party:<br /><br />
+	(1) reasonably believed that the dissociated member was then a member;<br /><br />
+	(2) did not have notice of the member&#39;s dissociation; and<br /><br />
+	(3) is not deemed to have had notice under Section 33-44-704.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-704.</span> Statement of dissociation.<br /><br />
+	(a) A dissociated member or a limited liability company may file in the office of the Secretary of State a statement of dissociation stating the name of the company and that the member is dissociated from the company.<br /><br />
+	(b) For the purposes of Sections 33-44-301 and 33-44-703, a person not a member is deemed to have notice of the dissociation ninety days after the statement of dissociation is filed.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 8</div>
+<div style="text-align: center;">Winding Up Company&#39;s Business</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-801.</span> Events causing dissolution and winding up of company&#39;s business.<br /><br />
+	A limited liability company is dissolved, and its business must be wound up, upon the occurrence of any of the following events:<br /><br />
+	(1) an event specified in the operating agreement;<br /><br />
+	(2) consent of the number or percentage of members specified in the operating agreement;<br /><br />
+	(3) an event that makes it unlawful for all or substantially all of the business of the company to be continued, but a cure of illegality within ninety days after notice to the company of the event is effective retroactively to the date of the event for purposes of this section;<br /><br />
+	(4) on application by a member or a dissociated member, upon entry of a judicial decree that:<br /><br />
+	(a) the economic purpose of the company is likely to be unreasonably frustrated;<br /><br />
+	(b) another member has engaged in conduct relating to the company&#39;s business that makes it not reasonably practicable to carry on the company&#39;s business with that member;<br /><br />
+	(c) it is not otherwise reasonably practicable to carry on the company&#39;s business in conformity with the articles of organization and the operating agreement;<br /><br />
+	(d) the company failed to purchase the petitioner&#39;s distributional interest after giving effect to provisions of the operating agreement modifying or superseding the provisions of Section 33-44-701; or<br /><br />
+	(e) the managers or members in control of the company have acted, are acting, or will act in a manner that is unlawful, oppressive, fraudulent, or unfairly prejudicial to the petitioner;<br /><br />
+	(5) on application by a transferee of a member&#39;s interest, a judicial determination that it is equitable to wind up the company&#39;s business:<br /><br />
+	(a) after the expiration of the specified term, if the company was for a specified term at the time the applicant became a transferee by way of member dissociation, transfer, or entry of a charging order that gave rise to the transfer; or<br /><br />
+	(b) at any time, if the company existed at will at the time the applicant became a transferee by way of member dissociation, transfer, or entry of a charging order that gave rise to the transfer.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1998 Act No. 442, SECTION 6; 2004 Act No. 221, SECTION 30.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-802.</span> Limited liability company continues after dissolution.<br /><br />
+	(a) Subject to subsection (b), a limited liability company continues after dissolution only for the purpose of winding up its business.<br /><br />
+	(b) At any time after the dissolution of a limited liability company and before the winding up of its business is completed, the members, including a dissociated member whose dissociation caused the dissolution, may unanimously waive the right to have the company&#39;s business wound up and the company terminated. In that case:<br /><br />
+	(1) the limited liability company resumes carrying on its business as if dissolution had never occurred and any liability incurred by the company or a member after the dissolution and before the waiver is determined as if the dissolution had never occurred; and<br /><br />
+	(2) the rights of a third party accruing under Section 33-44-804(a) or arising out of conduct in reliance on the dissolution before the third party knew or received a notification of the waiver are not adversely affected.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-803.</span> Right to wind up limited liability company&#39;s business.<br /><br />
+	(a) After dissolution, a member who has not wrongfully dissociated may participate in winding up a limited liability company&#39;s business, but on application of any member, member&#39;s legal representative, or transferee, the circuit court, for good cause shown, may order judicial supervision of the winding up.<br /><br />
+	(b) A legal representative of the last surviving member may wind up a limited liability company&#39;s business.<br /><br />
+	(c) A person winding up a limited liability company&#39;s business may preserve the company&#39;s business or property as a going concern for a reasonable time, prosecute and defend actions and proceedings, whether civil, criminal, or administrative, settle and close the company&#39;s business, dispose of and transfer the company&#39;s property, discharge the company&#39;s liabilities, distribute the assets of the company pursuant to Section 33-44-806, settle disputes by mediation or arbitration, and perform other necessary acts.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-804.</span> Member&#39;s or manager&#39;s power and liability as agent after dissolution.<br /><br />
+	(a) A limited liability company is bound by a member&#39;s or manager&#39;s act after dissolution that:<br /><br />
+	(1) is appropriate for winding up the company&#39;s business; or<br /><br />
+	(2) would have bound the company under Section 33-44-301 before dissolution, if the other party to the transaction did not have notice of the dissolution.<br /><br />
+	(b) A member or manager who, with knowledge of the dissolution, subjects a limited liability company to liability by an act that is not appropriate for winding up the company&#39;s business is liable to the company for any damage caused to the company arising from the liability.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-805.</span> Articles of termination.<br /><br />
+	(a) At any time after dissolution and winding up, a limited liability company may terminate its existence by filing with the Secretary of State articles of termination stating:<br /><br />
+	(1) the name of the company;<br /><br />
+	(2) the date of the dissolution; and<br /><br />
+	(3) that the company&#39;s business has been wound up and the legal existence of the company has been terminated.<br /><br />
+	(b) The existence of a limited liability company is terminated upon the filing of the articles of termination, or upon a later effective date, if specified in the articles of termination.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-806.</span> Distribution of assets in winding up limited liability company&#39;s business.<br /><br />
+	(a) In winding up a limited liability company&#39;s business, the assets of the company must be applied to discharge its obligations to creditors, including members who are creditors. Any surplus must be applied to pay in money the net amount distributable to members in accordance with their right to distributions under subsection (b).<br /><br />
+	(b) After application of subsection (a), and if the company is required to maintain capital accounts for its members as contemplated by the Internal Revenue Code, as defined in Chapter 6 of Title 12 and applicable treasury regulations, all remaining cash and other assets must be distributed to the members in accordance with their positive capital account balances, determined after taking into account all capital account adjustments for the taxable year of the company during which the distribution occurs, including adjustments for distributions made pursuant to this section.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 31.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-807.</span> Known claims against dissolved limited liability company.<br /><br />
+	(a) A dissolved limited liability company may dispose of the known claims against it by following the procedure described in this section.<br /><br />
+	(b) A dissolved limited liability company shall notify its known claimants in writing of the dissolution. The notice must:<br /><br />
+	(1) specify the information required to be included in a claim;<br /><br />
+	(2) provide a mailing address where the claim is to be sent;<br /><br />
+	(3) state the deadline for receipt of the claim, which may not be less than one hundred twenty days after the date the written notice is received by the claimant; and<br /><br />
+	(4) state that the claim will be barred if not received by the deadline.<br /><br />
+	(c) A claim against a dissolved limited liability company is barred if the requirements of subsection (b) are met, and:<br /><br />
+	(1) the claim is not received by the specified deadline; or<br /><br />
+	(2) in the case of a claim that is timely received but rejected by the dissolved company, the claimant does not commence a proceeding to enforce the claim within ninety days after the receipt of the notice of the rejection.<br /><br />
+	(d) For purposes of this section, &quot;claim&quot; does not include a contingent liability or a claim based on an event occurring after the effective date of dissolution.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-808.</span> Other claims against dissolved limited liability company.<br /><br />
+	(a) A dissolved limited liability company may publish notice of its dissolution and request persons having claims against the company to present them in accordance with the notice.<br /><br />
+	(b) The notice must:<br /><br />
+	(1) be published at least once in a newspaper of general circulation in the county in which the dissolved limited liability company&#39;s principal office is located or, if none in this State, in which its designated office is or was last located;<br /><br />
+	(2) describe the information required to be contained in a claim and provide a mailing address where the claim is to be sent; and<br /><br />
+	(3) state that a claim against the limited liability company is barred unless a proceeding to enforce the claim is commenced within five years after publication of the notice.<br /><br />
+	(c) If a dissolved limited liability company publishes a notice in accordance with subsection (b), the claim of each of the following claimants is barred unless the claimant commences a proceeding to enforce the claim against the dissolved company within five years after the publication date of the notice:<br /><br />
+	(1) a claimant who did not receive written notice under Section 33-44-807;<br /><br />
+	(2) a claimant whose claim was timely sent to the dissolved company but not acted on; and<br /><br />
+	(3) a claimant whose claim is contingent or based on an event occurring after the effective date of dissolution.<br /><br />
+	(d) A claim not barred under this section may be enforced:<br /><br />
+	(1) against the dissolved limited liability company, to the extent of its undistributed assets; or<br /><br />
+	(2) if the assets have been distributed in liquidation, against a member of the dissolved company to the extent of the member&#39;s proportionate share of the claim or the company&#39;s assets distributed to the member in liquidation, whichever is less, but a member&#39;s total liability for all claims under this section may not exceed the total amount of assets distributed to the member.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-809.</span> Grounds for administrative dissolution.<br /><br />
+	The Secretary of State may commence a proceeding to dissolve a limited liability company administratively if the company does not pay a fee, tax, or penalty imposed by this chapter or other law within sixty days after it is due.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 32.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-810.</span> Procedure for and effect of administrative dissolution.<br /><br />
+	(a) If the Secretary of State determines that a ground exists for administratively dissolving a limited liability company, the Secretary of State shall enter a record of the determination and serve the company with a copy of the record.<br /><br />
+	(b) If the company does not correct each ground for dissolution or demonstrate to the reasonable satisfaction of the Secretary of State that each ground determined by the Secretary of State does not exist within sixty days after service of the notice, the Secretary of State shall administratively dissolve the company by signing a certification of the dissolution that recites the ground for dissolution and its effective date. The Secretary of State shall file the original of the certificate and serve the company with a copy of the certificate.<br /><br />
+	(c) A company administratively dissolved continues its existence but may carry on only business necessary to wind up and liquidate its business and affairs under Section 33-44-802 and to notify claimants under Sections 33-44-807 and 33-44-808.<br /><br />
+	(d) The administrative dissolution of a company does not terminate the authority of its agent for service of process.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-811.</span> Reinstatement following administrative dissolution.<br /><br />
+	(a) A limited liability company administratively dissolved may apply to the Secretary of State for reinstatement within two years after the effective date of dissolution. The application must:<br /><br />
+	(1) recite the name of the company and the effective date of its administrative dissolution;<br /><br />
+	(2) state that the ground for dissolution either did not exist or has been eliminated;<br /><br />
+	(3) state that the company&#39;s name satisfies the requirements of Section 33-44-105; and<br /><br />
+	(4) contain a certificate from the Department of Revenue reciting that all taxes owed by the company have been paid.<br /><br />
+	(b) If the Secretary of State determines that the application contains the information required by subsection (a) and that the information is correct, the Secretary of State shall cancel the certificate of dissolution and prepare a certificate of reinstatement that recites this determination and the effective date of reinstatement, file the original of the certificate, and serve the company with a copy of the certificate.<br /><br />
+	(c) When reinstatement is effective, it relates back to and takes effect as of the effective date of the administrative dissolution, and the company may resume its business as if the administrative dissolution had never occurred.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-812.</span> Appeal from denial of reinstatement.<br /><br />
+	(a) If the Secretary of State denies a limited liability company&#39;s application for reinstatement following administrative dissolution, the Secretary of State shall serve the company with a record that explains the reason or reasons for denial.<br /><br />
+	(b) The company may appeal the denial of reinstatement to the circuit court within 30 days after service of the notice of denial is perfected. The company appeals by petitioning the court to set aside the dissolution and attaching to the petition copies of the Secretary of State&#39;s certificate of dissolution, the company&#39;s application for reinstatement, and the Secretary of State&#39;s notice of denial.<br /><br />
+	(c) The court may summarily order the Secretary of State to reinstate the dissolved company or may take other action the court considers appropriate.<br /><br />
+	(d) The court&#39;s final decision may be appealed as in other civil proceedings.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 9</div>
+<div style="text-align: center;">Conversions and Mergers</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-901.</span> Definitions.<br /><br />
+	In this article:<br /><br />
+	(1) &quot;Corporation&quot; means a corporation organized under this title, a predecessor law, or comparable law of another jurisdiction.<br /><br />
+	(2) &quot;General partner&quot; means a partner in a partnership and a general partner in a limited partnership.<br /><br />
+	(3) &quot;Limited partner&quot; means a limited partner in a limited partnership.<br /><br />
+	(4) &quot;Limited partnership&quot; means a limited partnership created under the Uniform Limited Partnership Act, Chapter 42 of this title, a predecessor law, or comparable law of another jurisdiction.<br /><br />
+	(5) &quot;Partner&quot; includes a general partner and a limited partner.<br /><br />
+	(6) &quot;Partnership&quot; means a general partnership under the Uniform Partnership Act, Chapter 41 of this title, a predecessor law, or comparable law of another jurisdiction.<br /><br />
+	(7) &quot;Partnership agreement&quot; means an agreement among the partners concerning the partnership or limited partnership.<br /><br />
+	(8) &quot;Shareholder&quot; means a shareholder in a corporation.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-902.</span> Conversion of partnership or limited partnership to limited liability company.<br /><br />
+	(a) A partnership or limited partnership may be converted to a limited liability company pursuant to this section.<br /><br />
+	(b) The terms and conditions of a conversion of a partnership or limited partnership to a limited liability company must be approved by all of the partners or by a number or percentage of the partners required for conversion in the partnership agreement.<br /><br />
+	(c) An agreement of conversion must set forth the terms and conditions of the conversion of the interests of partners of a partnership or of a limited partnership, as the case may be, into interests in the converted limited liability company or the cash or other consideration to be paid or delivered as a result of the conversion of the interests of the partners, or a combination thereof.<br /><br />
+	(d) After a conversion is approved under subsection (b), the partnership or limited partnership shall file articles of organization in the office of the Secretary of State which satisfy the requirements of Section 33-44-203 and contain:<br /><br />
+	(1) a statement that the partnership or limited partnership was converted to a limited liability company from a partnership or limited partnership, as the case may be;<br /><br />
+	(2) its former name;<br /><br />
+	(3) a statement of the number of votes cast by the partners entitled to vote for and against the conversion and, if the vote is less than unanimous, the number or percentage required to approve the conversion under subsection (b); and<br /><br />
+	(4) in the case of a limited partnership, a statement that the certificate of limited partnership is to be canceled as of the date the conversion took effect.<br /><br />
+	(e) In the case of a limited partnership, the filing of articles of organization under subsection (d) cancels its certificate of limited partnership as of the date the conversion took effect.<br /><br />
+	(f) A conversion takes effect when the articles of organization are filed in the office of the Secretary of State or at any later date specified in the articles of organization.<br /><br />
+	(g) A general partner who becomes a member of a limited liability company as a result of a conversion remains liable as a partner for an obligation incurred by the partnership or limited partnership before the conversion takes effect.<br /><br />
+	(h) A general partner&#39;s liability for all obligations of the limited liability company incurred after the conversion takes effect is that of a member of the company. A limited partner who becomes a member as a result of a conversion remains liable only to the extent the limited partner was liable for an obligation incurred by the limited partnership before the conversion takes effect.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+	SECTION 33-44-903. Effect of conversion on entity; filing name change on title to real property.<br /><br />
+	(a) A partnership or limited partnership that has been converted pursuant to this article is for all purposes the same entity that existed before the conversion.<br /><br />
+	(b) When a conversion takes effect:<br /><br />
+	(1) all property owned by the converting partnership or limited partnership vests in the limited liability company;<br /><br />
+	(2) all debts, liabilities, and other obligations of the converting partnership or limited partnership continue as obligations of the limited liability company;<br /><br />
+	(3) an action or proceeding pending by or against the converting partnership or limited partnership may be continued as if the conversion had not occurred;<br /><br />
+	(4) except as prohibited by other law, all of the rights, privileges, immunities, powers, and purposes of the converting partnership or limited partnership vest in the limited liability company; and<br /><br />
+	(5) except as otherwise provided in the agreement of conversion under Section 33-44-902(c), all of the partners of the converting partnership continue as members of the limited liability company.<br /><br />
+	(c)(1) If an entity that owns real property in South Carolina is converted to a limited liability company by amendment of its articles or by merger, share exchange, or reorganization, the newly-named surviving, acquiring, or reorganizing limited liability company shall file a notice of that name change in the office of the register of deeds of that county. If there is no office in that county, the notice of name change must be filed with the clerk of court of the county in which that real property is located.<br /><br />
+	(2) The filing must be by:<br /><br />
+	(i) affidavit executed in accordance with the provisions of Section 33-1-200 and containing the old and new names of the limited liability company and describing the real property owned by that limited liability company; or<br /><br />
+	(ii) filing a certified copy of the amended articles, articles of merger, or articles of share exchange, including a description of the real property; or<br /><br />
+	(iii) a duly recorded deed of conveyance to the newly-named surviving, acquiring, or reorganizing limited liability company.<br /><br />
+	(3) The affidavit or filed articles must be duly indexed in the index of deeds.<br /><br />
+	(4) The purpose of this subitem is to establish record notice pursuant to Chapter 7 of Title 30. Failure to make the required filing of a limited liability name change does not affect the legality, force, effect, or enforceability as between the parties of a conveyance or other transaction involving the real estate owned by the affected limited liability company that is made after the change in name.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 33.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-904.</span> Merger of entities.<br /><br />
+	(a) Pursuant to a plan of merger approved under subsection (c), a limited liability company may be merged with or into one or more limited liability companies, foreign limited liability companies, corporations, foreign corporations, partnerships, foreign partnerships, limited partnerships, foreign limited partnerships, or other domestic or foreign entities.<br /><br />
+	(b) A plan of merger must set forth:<br /><br />
+	(1) the name of each entity that is a party to the merger;<br /><br />
+	(2) the name of the surviving entity into which the other entities will merge;<br /><br />
+	(3) the type of organization of the surviving entity;<br /><br />
+	(4) the terms and conditions of the merger;<br /><br />
+	(5) the manner and basis for converting the interests of each party to the merger into interests or obligations of the surviving entity or into money or other property in whole or in part; and<br /><br />
+	(6) the street address of the surviving entity&#39;s principal place of business.<br /><br />
+	(c) A plan of merger must be approved:<br /><br />
+	(1) in the case of a limited liability company that is a party to the merger, by all of the members or by a number or percentage of members specified in the operating agreement;<br /><br />
+	(2) in the case of a foreign limited liability company that is a party to the merger, by the vote required for approval of a merger by the law of the State or foreign jurisdiction in which the foreign limited liability company is organized;<br /><br />
+	(3) in the case of a partnership or domestic limited partnership that is a party to the merger, by the vote required for approval of a conversion under Section 33-44-902(b); and<br /><br />
+	(4) in the case of any other entities that are parties to the merger, by the vote required for approval of a merger by the law of this State or of the state or foreign jurisdiction in which the entity is organized and, in the absence of such a requirement, by all the owners of interests in the entity.<br /><br />
+	(d) After a plan of merger is approved and before the merger takes effect, the plan may be amended or abandoned as provided in the plan.<br /><br />
+	(e) The merger is effective upon the filing of the articles of merger with the Secretary of State or at such later date as the articles may provide.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-905.</span> Articles of merger.<br /><br />
+	(a) After approval of the plan of merger pursuant to Section 33-44-904(c), unless the merger is abandoned pursuant to Section 33-44-904(d), articles of merger must be signed on behalf of each limited liability company and other entity that is a party to the merger and delivered to the Secretary of State for filing. The articles must include:<br /><br />
+	(1) the name and jurisdiction of formation or organization of each of the limited liability companies and other entities that are parties to the merger;<br /><br />
+	(2) for each limited liability company that is to merge, the date its articles of organization were filed with the Secretary of State;<br /><br />
+	(3) that a plan of merger is approved and signed by each limited liability company and other entity that is to merge;<br /><br />
+	(4) the name and address of the surviving limited liability company or other surviving entity;<br /><br />
+	(5) the effective date of the merger;<br /><br />
+	(6) if a limited liability company is the surviving entity, changes in its articles of organization necessary by reason of the merger;<br /><br />
+	(7) if a party to a merger is a foreign entity, the jurisdiction and date of filing of its articles of incorporation, articles of organization, certificate of limited partnership, or other organizational document, if any, and the date when its application for authority was filed by the Secretary of State or, if an application has not been filed, a statement to that effect; and<br /><br />
+	(8) if the surviving entity is a foreign entity, an agreement that the surviving entity may be served with process in this State and is subject to liability in any action or proceeding for the enforcement of any liability or obligation of any limited liability company previously subject to suit in this State which is to merge, and for the enforcement, as provided in this chapter, of the right of members of any limited liability company to receive payment for their interest against the surviving entity.<br /><br />
+	(b) If a foreign entity is the surviving entity of a merger, it shall not do business in this State until an application for that authority is filed with the Secretary of State.<br /><br />
+	(c) The surviving limited liability company or other entity shall furnish a copy of the plan of merger, on request and without cost, to any member of any limited liability company or any person holding an interest in any other entity that is to merge.<br /><br />
+	(d) Articles of merger operate as an amendment to the limited liability company&#39;s articles of organization.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 34.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-906.</span> Effect of merger.<br /><br />
+	(a) When a merger takes effect:<br /><br />
+	(1) the separate existence of each limited liability company and other entity that is a party to the merger, other than the surviving entity, terminates;<br /><br />
+	(2) all property owned by each of the limited liability companies and other entities that are party to the merger vests in the surviving entity;<br /><br />
+	(3) all debts, liabilities, and other obligations of each limited liability company and other entity that is party to the merger become the obligations of the surviving entity;<br /><br />
+	(4) an action or proceeding pending by or against a limited liability company or other party to a merger may be continued as if the merger had not occurred or the surviving entity may be substituted as a party to the action or proceeding; and<br /><br />
+	(5) except as prohibited by other law, all the rights, privileges, immunities, powers, and purposes of every limited liability company and other entity that is a party to a merger vest in the surviving entity.<br /><br />
+	(b) The Secretary of State is an agent for service of process in an action or proceeding against the surviving foreign entity to enforce an obligation of any party to a merger if the surviving foreign entity fails to appoint or maintain an agent designated for service of process in this State or the agent for service of process cannot with reasonable diligence be found at the designated office. Upon receipt of process, the Secretary of State shall send a copy of the process by registered or certified mail, return receipt requested, to the surviving entity at the address set forth in the articles of merger. Service is effected under this subsection at the earliest of:<br /><br />
+	(1) the date the company receives the process, notice, or demand;<br /><br />
+	(2) the date shown on the return receipt, if signed on behalf of the company; or<br /><br />
+	(3) five days after its deposit in the mail, if mailed postpaid and correctly addressed.<br /><br />
+	(c) A member of the surviving limited liability company is liable for all obligations of a party to the merger for which the member was personally liable before the merger.<br /><br />
+	(d) Unless otherwise agreed, a merger of a limited liability company that is not the surviving entity in the merger does not require the limited liability company to wind up its business under this chapter or pay its liabilities and distribute its assets pursuant to this chapter.<br /><br />
+	(e) Articles of merger serve as articles of dissolution for a limited liability company that is not the surviving entity in the merger.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-907.</span> Article not exclusive.<br /><br />
+	This article does not preclude an entity from being converted or merged under other law.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-908.</span> Conversion to corporation; approval and contents of agreement of conversion; filing of articles of incorporation.<br /><br />
+	(a) A limited liability company may be converted to a corporation pursuant to this section.<br /><br />
+	(b) The terms and conditions of a conversion of a limited liability company to a corporation must be approved by all the members or by the number or percentage of the members required for conversion in the limited liability company agreement.<br /><br />
+	(c) An agreement of conversion must include the terms and conditions of the conversion of the interests of members of a limited liability company into interests in the converted corporation or the cash or other consideration to be paid or delivered as a result of the conversion of the interests of the members, or both.<br /><br />
+	(d) After a conversion is approved pursuant to subsection (b), the limited liability company shall file with the Secretary of State articles of incorporation that satisfy the requirements of Section 33-2-102 and contain:<br /><br />
+	(1) a statement that the limited liability company was converted to a corporation from a limited liability company;<br /><br />
+	(2) its former name;<br /><br />
+	(3) a statement of the number of votes cast by the members entitled to vote for and against the conversion and, if the vote is less than unanimous, the number or percentage required to approve the conversion pursuant to subsection (b); and<br /><br />
+	(4) a statement that the articles of organization are cancelled as of the date the conversion takes effect.<br /><br />
+	(e) A conversion takes effect when the articles of incorporation are filed in the Office of the Secretary of State or at a later date specified in the articles of incorporation.<br /><br />
+	(f) A member who becomes a shareholder of a corporation as a result of a conversion remains liable as a member for an obligation incurred by the limited liability company before the conversion takes effect and for which a member would be personally liable.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-909.</span> When conversion takes effect; filing of notice of name change as to real property.<br /><br />
+	(a) A limited liability company that is converted to a corporation is for all purposes the same entity that existed before the conversion.<br /><br />
+	(b) When a conversion takes effect:<br /><br />
+	(1) all property owned by the converting limited liability company vests in the corporation;<br /><br />
+	(2) all debts, liabilities, and other obligations of the converting limited liability company continue as obligations of the corporation;<br /><br />
+	(3) an action or proceeding pending by or against the converting limited liability company may be continued as if the conversion had not occurred;<br /><br />
+	(4) except as prohibited by other law, all the rights, privileges, immunities, powers, and purposes of the converting limited liability company vest in the corporation;<br /><br />
+	(5) except as otherwise provided in the agreement of conversion pursuant to Section 33-44-908, all the members of the converting limited liability company continue as shareholders of the corporation; and<br /><br />
+	(6) a member&#39;s liability for all obligations of the corporation incurred after the conversion takes effect is that of a shareholder of the corporation.<br /><br />
+	(c)(1) If a limited liability company that owns real property in South Carolina is converted to a corporation, the newly-named corporation must file a notice of that name change in the office of the register of deeds of the county in South Carolina in which the real property is located. If there is no office in that county, a notice of name change must be filed with the clerk of court of the county in which that real property is located.<br /><br />
+	(2) The filing must be by:<br /><br />
+	(i) affidavit executed in accordance with the provisions of Section 33-1-200 and containing the old name of the limited liability company and new name of the corporation and describing the real property owned by that corporation; or<br /><br />
+	(ii) filing a certified copy of the articles of incorporation including a description of the real property; or<br /><br />
+	(iii) by a duly recorded deed of conveyance to the newly-named corporation.<br /><br />
+	(3) The affidavit, filed articles, or deed must be duly indexed in both the grantor and grantee indices to deeds in the index of deeds.<br /><br />
+	(4) The purpose of this subitem is to establish record notice pursuant to Chapter 7 of Title 30. Failure to make the required filing of a limited liability company name change does not affect the legality, force, effect, or enforceability as between the parties of any conveyance or other transaction involving the real estate owned by the affected corporation that is made after the change in name.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-910.</span> Conversion to limited partnership; terms and approval of agreement of conversion; filing of certificate of limited partnership.<br /><br />
+	(a) A limited liability company may be converted to a limited partnership pursuant to this section.<br /><br />
+	(b) The terms and conditions of a conversion of a limited liability company to a limited partnership must be approved by all the members or by the number or percentage of the members required for conversion in the operating agreement.<br /><br />
+	(c) An agreement of conversion must include the terms and conditions of the conversion of the interests of members of a limited liability company into interests in the converted limited partnership or the cash or other consideration to be paid or delivered as a result of the conversion of the interests of the members, or both.<br /><br />
+	(d) After a conversion is approved pursuant to subsection (b), the limited liability company shall file with the Secretary of State a certificate of limited partnership that satisfies the requirements of Section 33-42-210 and contains:<br /><br />
+	(1) a statement that the limited liability company is converted to a limited partnership from a limited liability company;<br /><br />
+	(2) its former name;<br /><br />
+	(3) a statement of the number of votes cast by the members entitled to vote for and against the conversion and, if the vote is less than unanimous, the number or percentage required to approve the conversion pursuant to subsection (b); and<br /><br />
+	(4) a statement that the articles of organization are cancelled as of the date the conversion takes effect.<br /><br />
+	(e) The filing of a certificate of limited partnership pursuant to subsection (d) cancels the articles of organization of the limited liability company as of the date the conversion takes effect.<br /><br />
+	(f) A conversion takes effect when the certificate of limited partnership is filed with the Secretary of State or at a later date specified in the certificate of limited partnership.<br /><br />
+	(g) A member&#39;s liability for all obligations of the limited partnership incurred after the conversion takes effect is that of a general partner or limited partner. A member who becomes a partner of a limited partnership as a result of a conversion remains liable only to the extent the member was liable for an obligation incurred by the limited liability company before the conversion takes effect.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-911.</span> When conversion takes effect; notice of name change as to real property.<br /><br />
+	(a) A limited liability company that is converted to a limited partnership is for all purposes the same entity that existed before the conversion.<br /><br />
+	(b) When a conversion takes effect:<br /><br />
+	(1) all property owned by the converting limited liability company vests in the limited partnership;<br /><br />
+	(2) all debts, liabilities, and other obligations of the converting limited liability company continue as obligations of the limited partnership;<br /><br />
+	(3) an action or proceeding pending by or against the converting limited liability company may be continued as if the conversion has not occurred;<br /><br />
+	(4) except as prohibited by other law, all the rights, privileges, immunities, powers, and purposes of the converting limited liability company vest in the limited partnership; and<br /><br />
+	(5) except as otherwise provided in the agreement of conversion pursuant to Section 33-44-910(c), all the members of the converting limited liability company continue as general partners or limited partners of the limited partnership in accord with the agreement of conversion.<br /><br />
+	(c)(1) If a limited liability company that owns real property in South Carolina is converted to a limited partnership, the newly-named limited partnership must file a notice of that name change in the office of the register of deeds of the county in South Carolina in which the real property is located. If there is no office in that county, a notice of name change must be filed with the clerk of court of the county in which that real property is located.<br /><br />
+	(2) The filing must be by:<br /><br />
+	(i) affidavit containing the old name of the limited liability company and new name of the limited partnership and describing the real property owned by that partnership or limited partnership; or<br /><br />
+	(ii) filing a certified copy of the certificate of limited partnership including a description of the real property; or<br /><br />
+	(iii) a duly recorded deed of conveyance to the newly-named limited partnership.<br /><br />
+	(3) The affidavit, filed articles, or deed must be duly indexed in both the grantor and grantee indices to deeds in the index of deeds.<br /><br />
+	(4) The purpose of this subitem is to establish record notice pursuant to Chapter 7 of Title 30. Failure to make the required filing of a limited liability company name change does not affect the legality, force, effect, or enforceability as between the parties of any conveyance or other transaction involving the real estate owned by the affected partnership or limited partnership that is made after the change in name.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-912.</span> Conversion to partnership; contents and approval of agreement of conversion; filing articles of conversion.<br /><br />
+	(a) A limited liability company may be converted to a partnership pursuant to this section.<br /><br />
+	(b) The terms and conditions of a conversion of a limited liability company to a partnership must be approved by all the members or by the number or percentage of the members required for conversion in the operating agreement.<br /><br />
+	(c) An agreement of conversion must include the terms and conditions of the conversion of the interests of members of a limited liability company into interests in the converted partnership or the cash or other consideration to be paid or delivered as a result of the conversion of the interests of the members, or both.<br /><br />
+	(d) After a conversion is approved pursuant to subsection (b), the limited liability company shall file with the Secretary of State articles of conversion that contain:<br /><br />
+	(1) a statement that the limited liability company is converted to a partnership from a limited liability company;<br /><br />
+	(2) its former name;<br /><br />
+	(3) a statement of the number of votes cast by the members entitled to vote for and against the conversion and, if the vote is less than unanimous, the number or percentage required to approve the conversion pursuant to subsection (b); and<br /><br />
+	(4) a statement that the articles of organization are cancelled as of the date the conversion takes effect.<br /><br />
+	(e) A conversion takes effect when the articles of conversion are filed with the Secretary of State or at a later date specified in the articles of conversion.<br /><br />
+	(f) A member who becomes a partner of a partnership as a result of a conversion remains liable as a member for an obligation incurred by the limited liability company before the conversion takes effect and for which a member would be personally liable.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-913.</span> When conversion takes effect; notice of name change as to real property.<br /><br />
+	(a) A limited liability company that has been converted to a partnership is for all purposes the same entity that existed before the conversion.<br /><br />
+	(b) When a conversion takes effect:<br /><br />
+	(1) all property owned by the converting limited liability company vests in the partnership;<br /><br />
+	(2) all debts, liabilities, and other obligations of the converting limited liability company continue as obligations of the partnership;<br /><br />
+	(3) an action or proceeding pending by or against the converting limited liability company may be continued as if the conversion has not occurred;<br /><br />
+	(4) except as prohibited by other law, all the rights, privileges, immunities, powers, and purposes of the converting limited liability company vest in the partnership;<br /><br />
+	(5) except as otherwise provided in the agreement of conversion pursuant to Section 33-44-912(c), all the members of the converting limited liability company continue as general partners of the partnership in accord with the agreement of conversion; and<br /><br />
+	(6) a member&#39;s liability for all obligations of the partnership incurred after the conversion takes effect is that of a general partner of the partnership.<br /><br />
+	(c)(1) If a limited liability company that owns real property in South Carolina is converted to a partnership, the newly-named partnership must file a notice of that name change in the office of the register of deeds of the county in South Carolina in which the real property is located. If there is no office in that county, a notice of name change must be filed with the clerk of court of the county in which that real property is located.<br /><br />
+	(2) The filing must be by:<br /><br />
+	(i) affidavit containing the old name of the limited liability company and new name of the partnership and describing the real property owned by that partnership; or<br /><br />
+	(ii) filing a certified copy of the articles of conversion including a description of the real property; or<br /><br />
+	(iii) a duly recorded deed of conveyance to the newly-named partnership.<br /><br />
+	(3) The affidavit, filed articles, or deed must be duly indexed in both the grantor and grantee indices to deeds in the index of deeds.<br /><br />
+	(4) The purpose of this subitem is to establish record notice pursuant to Chapter 7 of Title 30. Failure to make the required filing of a limited liability company name change does not affect the legality, force, effect, or enforceability as between the parties of any conveyance or other transaction involving the real estate owned by the affected partnership that is made after the change in name.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-914.</span> Conversion under other law.<br /><br />
+	A limited liability company is not precluded from being converted pursuant to other law.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 5.<br /><br />
+<div style="text-align: center;">ARTICLE 10</div>
+<div style="text-align: center;">Foreign Limited Liability Companies</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-1001.</span> Law governing foreign limited liability companies.<br /><br />
+	(a) Except as provided in Section 12-2-25 for single-member limited liability companies, the laws of the State or other jurisdiction under which a foreign limited liability company is organized govern its organization and internal affairs and the liability of its managers, members, and their transferees.<br /><br />
+	(b) A foreign limited liability company may not be denied a certificate of authority by reason of any difference between the laws of another jurisdiction under which the foreign company is organized and the laws of this State.<br /><br />
+	(c) A certificate of authority does not authorize a foreign limited liability company to engage in any business or exercise any power that a limited liability company may not engage in or exercise in this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 1997 Act No. 91, SECTION 3.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1002.</span> Application for certificate of authority.<br /><br />
+	(a) A foreign limited liability company may apply for a certificate of authority to transact business in this State by delivering an application to the Secretary of State for filing. The application must set forth:<br /><br />
+	(1) the name of the foreign company or, if its name is unavailable for use in this State, a name that satisfies the requirements of Section 33-44-1005;<br /><br />
+	(2) the name of the State or country under whose law it is organized;<br /><br />
+	(3) the street address of its principal office;<br /><br />
+	(4) the address of its initial designated office in this State;<br /><br />
+	(5) the name and street address of its initial agent for service of process in this State;<br /><br />
+	(6) whether the duration of the company is for a specified term and, if so, the period specified;<br /><br />
+	(7) whether the company is manager-managed, and, if so, the name and address of each initial manager; and<br /><br />
+	(8) whether the members of the company are to be liable for its debts and obligations under a provision similar to Section 33-44-303(c).<br /><br />
+	(b) A foreign limited liability company shall deliver with the completed application a certificate of existence or a record of similar import authenticated by the Secretary of State or other official having custody of company records in the State or country under whose law it is organized.<br /><br />
+	(c) By applying for a certificate of authority to transact business in this State, the foreign limited liability company agrees to be subject to the jurisdiction of the Department of Revenue and the South Carolina courts to determine its South Carolina tax liability, including withholding and estimated taxes, together with any related interest and penalties, if any. Applying for a certificate of authority is not an admission of tax liability.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1003.</span> Activities not constituting transacting business.<br /><br />
+	(a) activities of a foreign limited liability company that are not considered transacting business in this State within the meaning of this article include:<br /><br />
+	(1) maintaining, defending, or settling an action or proceeding;<br /><br />
+	(2) holding meetings of its members or managers or carrying on other activity concerning its internal affairs;<br /><br />
+	(3) maintaining bank accounts;<br /><br />
+	(4) maintaining offices or agencies for the transfer, exchange, and registration of the foreign company&#39;s own securities or maintaining trustees or depositories with respect to those securities;<br /><br />
+	(5) selling through independent contractors;<br /><br />
+	(6) soliciting or obtaining orders, by mail or through employees or agents or otherwise, if the orders require acceptance outside this State before they become contracts;<br /><br />
+	(7) creating or acquiring indebtedness, mortgages, or security interests in real or personal property;<br /><br />
+	(8) securing or collecting debts or enforcing mortgages or other security interests in property securing the debts, and holding, protecting, and maintaining property so acquired;<br /><br />
+	(9) conducting an isolated transaction that is completed within thirty days and is not one in the course of similar transactions of a like manner;<br /><br />
+	(10) transacting business in interstate commerce; and<br /><br />
+	(11) owning, without more, an interest in a limited liability company organized or transacting business in this State.<br /><br />
+	(b) For purposes of this article, the ownership in this State of income-producing real property or tangible personal property, other than property excluded under subsection (a), constitutes transacting business in this State.<br /><br />
+	(c) This section does not apply in determining the contacts or activities that may subject a foreign limited liability company to service of process, taxation, or regulation under any other law of this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 35.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1004.</span> Issuance of certificate of authority.<br /><br />
+	Unless the Secretary of State determines that an application for a certificate of authority fails to comply as to form with the filing requirements of this chapter, the Secretary of State, upon payment of all filing fees, shall file the application and send a receipt for it and the fees to the limited liability company or its representative.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1005.</span> Name of foreign limited liability company.<br /><br />
+	(a) If the name of a foreign limited liability company does not satisfy the requirements of Section 33-44-105, the company, to obtain or maintain a certificate of authority to transact business in this State, must use a fictitious name to transact business in this State if its real name is unavailable and it delivers to the Secretary of State for filing a copy of the resolution of its managers, in the case of a manager-managed company, or of its members, in the case of a member-managed company, adopting the fictitious name.<br /><br />
+	(b) Except as authorized by subsections (c) and (d), the name, including a fictitious name to be used to transact business in this State, of a foreign limited liability company must be distinguishable upon the records of the Secretary of State from:<br /><br />
+	(1) the name of any corporation, limited partnership, or company incorporated, organized, or authorized to transact business in this State;<br /><br />
+	(2) a name reserved or registered under Section 33-44-106 or 33-44-107; and<br /><br />
+	(3) the fictitious name of another foreign limited liability company authorized to transact business in this State.<br /><br />
+	(c) A foreign limited liability company may apply to the Secretary of State for authority to use in this State a name that is not distinguishable upon the records of the Secretary of State from a name described in subsection (b). The Secretary of State shall authorize use of the name applied for if:<br /><br />
+	(1) the present user, registrant, or owner of a reserved name consents to the use in a record and submits an undertaking in form satisfactory to the Secretary of State to change its name to a name that is distinguishable upon the records of the Secretary of State from the name of the foreign applying limited liability company; or<br /><br />
+	(2) the applicant delivers to the Secretary of State a certified copy of a final judgment of a court establishing the applicant&#39;s right to use the name applied for in this State.<br /><br />
+	(d) A foreign limited liability company may use in this State the name, including the fictitious name, of another domestic or foreign entity that is used in this State if the other entity is incorporated, organized, or authorized to transact business in this State and the foreign limited liability company:<br /><br />
+	(1) has merged with the other entity;<br /><br />
+	(2) has been formed by reorganization of the other entity; or<br /><br />
+	(3) has acquired all or substantially all of the assets including the name of the other entity.<br /><br />
+	(e) If a foreign limited liability company authorized to transact business in this State changes its name to one that does not satisfy the requirements of Section 33-44-105, it may not transact business in this State under the name as changed until it adopts a name satisfying the requirements of Section 33-44-105 and obtains an amended certificate of authority.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1006.</span> Revocation of certificate of authority.<br /><br />
+	(a) A certificate of authority of a foreign limited liability company to transact business in this State may be revoked by the Secretary of State in the manner provided in subsection (b) if:<br /><br />
+	(1) the company fails to:<br /><br />
+	(i) pay a fee, tax, or penalty owed to this State;<br /><br />
+	(ii) appoint and maintain an agent for service of process as required by this article; or<br /><br />
+	(iii) file a statement of a change in the name or business address of the agent as required by this article; or<br /><br />
+	(2) a misrepresentation has been made of a material matter in any application, report, affidavit, or other record submitted by the company pursuant to this article.<br /><br />
+	(b) The Secretary of State may not revoke a certificate of authority of a foreign limited liability company unless the Secretary of State sends the company notice of the revocation, at least sixty days before its effective date, by a record addressed to its agent for service of process in this State, or if the company fails to appoint and maintain a proper agent in this State, addressed to the office required to be maintained by Section 33-44-108. The notice must specify the cause for the revocation of the certificate of authority. The authority of the company to transact business in this State ceases on the effective date of the revocation unless the foreign limited liability company cures the failure before that date.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 36.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1007.</span> Cancellation of authority.<br /><br />
+	A foreign limited liability company may cancel its authority to transact business in this State by filing in the office of the Secretary of State a certificate of cancellation. Cancellation does not terminate the authority of the Secretary of State to accept service of process on the company for claims for relief arising out of the transactions of business in this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1008.</span> Effect of failure to obtain certificate of authority.<br /><br />
+	(a) A foreign limited liability company transacting business in this State may not maintain an action or proceeding in this State unless it has a certificate of authority to transact business in this State.<br /><br />
+	(b) The failure of a foreign limited liability company to have a certificate of authority to transact business in this State does not impair the validity of a contract or act of the company or prevent the foreign limited liability company from defending an action or proceeding in this State.<br /><br />
+	(c) Limitations on personal liability of managers, members, and their transferees are not waived solely by transacting business in this State without a certificate of authority.<br /><br />
+	(d) If a foreign limited liability company transacts business in this State without a certificate of authority, it appoints the Secretary of State as its agent for service of process for claims for relief arising out of the transaction of business in this State.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1009.</span> Action by Attorney General.<br /><br />
+	The Attorney General may maintain an action to restrain a foreign limited liability company from transacting business in this State in violation of this article.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 11</div>
+<div style="text-align: center;">Derivative Actions</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-1101.</span> Right of action.<br /><br />
+	A member of a limited liability company may maintain an action in the right of the company if the members or managers having authority to do so have refused to commence the action or an effort to cause those members or managers to commence the action is not likely to succeed.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1102.</span> Proper plaintiff.<br /><br />
+	In a derivative action for a limited liability company, the plaintiff must be a member of the company when the action is commenced; and<br /><br />
+	(1) must have been a member at the time of the transaction of which the plaintiff complains; or<br /><br />
+	(2) the plaintiff&#39;s status as a member must have devolved upon the plaintiff by operation of law or pursuant to the terms of the operating agreement from a person who was a member at the time of the transaction.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1103.</span> Pleading.<br /><br />
+	In a derivative action for a limited liability company, the complaint must set forth with particularity the effort of the plaintiff to secure initiation of the action by a member or manager or the reasons for not making the effort.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1104.</span> Expenses.<br /><br />
+	If a derivative action for a limited liability company is successful, in whole or in part, or if anything is received by the plaintiff as a result of a judgment, compromise, or settlement of an action or claim, the court may award the plaintiff reasonable expenses, including reasonable attorney&#39;s fees, and shall direct the plaintiff to remit to the limited liability company the remainder of the proceeds received.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<div style="text-align: center;">ARTICLE 12</div>
+<div style="text-align: center;">Miscellaneous Provisions</div><br />
+<span style="font-weight: bold;"> SECTION 33-44-1201.</span> Uniformity of application and construction.<br /><br />
+	This chapter shall be applied and construed to effectuate its general purpose to make uniform the law with respect to the subject of this chapter among states enacting it.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1202.</span> Short title.<br /><br />
+	This chapter may be cited as the South Carolina Uniform Limited Liability Company Act of 1996.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1203.</span> Severability clause.<br /><br />
+	If any provision of this chapter or its application to any person or circumstance is held invalid, the invalidity does not affect other provisions or applications of this chapter which can be given effect without the invalid provision or application, and to this end the provisions of this chapter are severable.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1204.</span> Fees.<br /><br />
+	(a) The Secretary of State shall collect the following fees when the documents described in this subsection are delivered to him for filing:<br /><br />
+	(1) articles of organization of a limited liability company: one hundred ten dollars.<br /><br />
+	(2) amendment or restatement of the articles of organization of a limited liability company: one hundred ten dollars.<br /><br />
+	(3) articles of merger involving a domestic or foreign limited liability company: one hundred ten dollars.<br /><br />
+	(4) application by a foreign limited liability company for a certificate of authority to transact business in South Carolina: one hundred ten dollars.<br /><br />
+	(5) amendment by a foreign limited liability company of its certificate of authority: one hundred ten dollars.<br /><br />
+	(6) application for reservation of a limited liability company name: twenty-five dollars.<br /><br />
+	(7) notice of transfer of a reserved limited liability company name: ten dollars.<br /><br />
+	(8) annual application for registration or renewal of a foreign limited liability company name: ten dollars.<br /><br />
+	(9) statement of change of designated office or agent for the service of process, or both: ten dollars.<br /><br />
+	(10) articles of termination: ten dollars.<br /><br />
+	(11) application for reinstatement after administrative dissolution: twenty-five dollars.<br /><br />
+	(12) application for certificate of cancellation: ten dollars.<br /><br />
+	(13) application for certificate of existence or authorization: ten dollars.<br /><br />
+	(14) other document required or authorized to be filed pursuant to this chapter: two dollars.<br /><br />
+	(b) The Secretary of State shall collect a fee of ten dollars each time process is served on him under this chapter. The party to a proceeding causing service of process is entitled to recover this fee as costs if he prevails in the proceeding.<br /><br />
+	(c) The Secretary of State shall collect the following fees for copying and certifying the copy of any filed document relating to a domestic or foreign limited liability company:<br /><br />
+	(1) for copying, one dollar for the first page and fifty cents for each additional page; and<br /><br />
+	(2) two dollars for each certificate.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2; 2004 Act No. 221, SECTION 37.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1205.</span> Term partnership includes limited liability company.<br /><br />
+	Except (1) as otherwise required by the context, (2) as inconsistent with the provisions of this chapter, and (3) for this chapter, Chapters 41 and 42 of Title 33, and Title 12, the term &quot;partnership&quot; or &quot;general partnership&quot;, when used in any other statute or in any regulation, includes and also means &quot;limited liability company.&quot;<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1206.</span> Transitional provisions.<br /><br />
+	(a) Before January 1, 2001, this chapter governs only a limited liability company organized:<br /><br />
+	(1) after the effective date of this chapter, unless the company is continuing the business of a dissolved limited liability company under Section 33-43-901.3; and<br /><br />
+	(2) before the effective date of this chapter, which elects, as provided by subsection (c), to be governed by this chapter.<br /><br />
+	(b) On and after January 1, 2001, this chapter governs all limited liability companies.<br /><br />
+	(c) Before January 1, 2001, a limited liability company voluntarily may elect, in the manner provided in its operating agreement or by law for amending the operating agreement, to be governed by this chapter.<br /><br />
+	(d) Before January 1, 2001, this chapter governs only a foreign limited liability company which applies for a certificate of authority (or amended certificate) to transact business in this State after the effective date of this chapter, or which first transacts business in this State after the effective date of this chapter.<br /><br />
+	(e) Notwithstanding any other provision of this chapter, after January 1, 2001, the Secretary of State may commence a proceeding to dissolve a limited liability company under Section 33-44-809, if the company was formed prior to the effective date of this act and its articles of organization are not in conformity with Section 33-44-203.<br /><br />
+	(f) Notwithstanding any other provision of this chapter, after January 1, 2001, the Secretary of State may revoke a foreign limited liability company&#39;s certificate of authority under Section 33-44-1006, if the company was granted a certificate of authority prior to the effective date of this act and its latest application for a certificate or amended certificate of authority does not set forth the information required by Section 33-44-1002.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1207.</span> Savings clause.<br /><br />
+	This chapter does not affect an action or proceeding commenced or right accrued before the effective date of this chapter.<br /><br />
+HISTORY: 1996 Act No. 343, SECTION 2.<br /><br />
+<span style="font-weight: bold;"> SECTION 33-44-1208.</span> Qualification of foreign corporation.<br /><br />
+	A foreign corporation is not required to qualify to do business in South Carolina merely because it is a member of a manager-run limited liability company, or because it is a member in a limited liability company but does not take part in the management of the limited liability company.<br /><br />
+HISTORY: 2004 Act No. 221, SECTION 6.<br /><br />
+
+</div>
+
+
+					</div>		 <!-- mainwidepanel -->
+					
+				</div>		 <!-- pagebody -->
+				
+				<div id="footer" class="nodisplay" style="height: 30px;" onContextMenu="return false;">
+			<div id="footerdiv" style="margin:0;">
+				South Carolina Legislative Services Agency * 223 Blatt Building * 1105 Pendleton Street * Columbia, SC 29201<!-- * 803-212-4420--><br>
+				
+								<a href="/disclaimer.php">Disclaimer</a> * <a href="/policies.php">Policies</a> * <a href="/credits.php">Photo Credits</a> * <a href="/contact.php">Contact Us</a>
+							</div>
+		</div>
+		<div id="printfooter" class="printdisplay serifNormal" align=center style="font-size: 8pt;">
+			<br>
+			<br>
+			<hr>
+			Legislative Services Agency
+			<br>
+			h t t p : / / w w w . s c s t a t e h o u s e . g o v
+		</div>
+	
+		</div>	<!-- container or main in mobile page-->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"565410926b6c467d84cc32520b0caede","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

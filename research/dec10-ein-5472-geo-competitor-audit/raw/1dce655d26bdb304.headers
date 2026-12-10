@@ -1,0 +1,44 @@
+HTTP/2 502 
+server: rdwr
+date: Thu, 10 Dec 2026 10:00:06 GMT
+content-type: text/html
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+
+HTTP/2 302 
+server: rdwr
+date: Thu, 10 Dec 2026 10:00:08 GMT
+content-type: text/html
+location: https://validate.perfdrive.com/?ssa=cc2f1874-5293-4f8c-bafb-d6ea52b96da8&ssb=21122263963&ssc=https%3A%2F%2Fwww.sos.mn.gov%2Fbusiness-liens%2Fbusiness-filing-and-certification-fee-schedule%2F&ssi=ceb90344-cxge-4c3a-97b5-26eb6df9e707&ssk=botmanager_support@radware.com&ssm=75599868490043176103647634505302&ssn=494e8d791e8743b8872ea8cba8a34d04f41ccb8aa81c-9473-4823-983257&sso=3991130b-a429c59a7371e82fcb60de3da473ab6e54f256726b888fca&ssp=52924619631796886473179684604295989&ssq=56136549680850166413396808076886949105310&ssr=NTQuODUuNjQuMTk=&sst=EIN-5472-GEO-Auditor/1.0 (+https://github.com/epistemedeus/x402-data-gateway-skills; contact@neomorphic.io)&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDBjYjhhYTgxYy05NDczLTQ4MjMtOTMwYi1hNDI5YzU5YTczNzExLTE3OTY4OTY4MDgxODMwLTAwNTc4MmRmMDQ3MjFiMWUzZTUxMCIsInJkIjoibW4uZ292IiwidXpteCI6IjdmYzAwMDY5MTkzZTIwLTQyNTgtNDQ3MS04Yjc4LTA0NjQ1ZWFlN2JiYzEtMTc5Njg5NjgwODE4MjAtMDExYWYxMDdkY2RlZGRiMWU1ODEwIn0=
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+cache-control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+content-length: 5599
+date: Thu, 10 Dec 2026 10:00:08 GMT
+server: Apache
+expires: Thu, 19 Nov 1981 08:52:00 GMT
+cache-control: no-store, no-cache, must-revalidate
+pragma: no-cache
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+vary: Accept-Encoding
+content-encoding: gzip
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000
+
