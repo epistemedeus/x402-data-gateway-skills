@@ -1,0 +1,46 @@
+User-Agent: x402-data-gateway-skills-research/1.0 (contact@neomorphic.io)
+Evidence class: LIVE
+
+https://clawhub.ai/api/v1/skills/clawseccheck
+HTTP 200
+date: Thu, 10 Dec 2026 10:23:24 GMT
+content-type: application/json
+skill.tags.latest: 4.4.3
+
+https://clawhub.ai/api/v1/skills/clawseccheck/versions/4.4.3
+HTTP 200
+date: Thu, 10 Dec 2026 10:23:26 GMT
+content-type: application/json
+version.version: 4.4.3
+
+https://clawhub.ai/api/v1/skills/clawseccheck/versions/4.4.4
+HTTP 404
+date: Thu, 10 Dec 2026 10:23:26 GMT
+content-type: text/plain; charset=utf-8
+body: Version not found
+
+https://clawhub.ai/api/v1/skills/clawseccheck/versions/4.4.5
+HTTP 404
+date: Thu, 10 Dec 2026 10:23:26 GMT
+content-type: text/plain; charset=utf-8
+body: Version not found
+
+https://clawhub.ai/api/v1/skills/clawseccheck/versions/4.5.0
+HTTP 404
+date: Thu, 10 Dec 2026 10:23:27 GMT
+content-type: text/plain; charset=utf-8
+body: Version not found
+
+https://clawhub.ai/api/v1/skills/mongolian-ai?owner=youteacher
+HTTP 200
+date: Thu, 10 Dec 2026 10:23:25 GMT
+content-type: application/json
+skill.slug: mongolian-ai
+
+https://clawhub.ai/api/v1/skills/youteacher/mongolian-ai
+HTTP 404
+date: Thu, 10 Dec 2026 10:23:27 GMT
+content-type: text/plain; charset=utf-8
+body: Not found
+
+The 404 on /api/v1/skills/youteacher/mongolian-ai is a path that does not match the owner query above. It is not evidence that the skill is unpublished.

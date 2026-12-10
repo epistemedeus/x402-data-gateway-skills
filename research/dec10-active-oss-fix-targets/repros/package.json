@@ -1,0 +1,17 @@
+{
+  "name": "dec10-active-oss-fix-targets-repros",
+  "private": true,
+  "type": "module",
+  "description": "Failing unit repros for active high-star OSS bugs. These tests are expected to fail on current upstream HEAD.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "ajv": "8.17.1",
+    "jose": "6.1.3"
+  },
+  "devDependencies": {
+    "vitest": "3.2.4"
+  }
+}
