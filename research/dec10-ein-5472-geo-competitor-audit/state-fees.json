@@ -1,0 +1,1550 @@
+{
+  "evidence_note": "LIVE quotes were checked against fetched bodies by tools/build_state_fees.py. Snapshot cents are source_claim from the public ein-llc fee snapshot and are not live fees.",
+  "state_count": 51,
+  "live_amount_count": 39,
+  "insufficient_count": 12,
+  "states": [
+    {
+      "state": "AL",
+      "name": "Alabama",
+      "fee_evidence_class": "LIVE",
+      "summary": "200 USD domestic LLC filing fee. Name reservation 25 USD. The LLC page requires the reservation before formation. 225 USD is the sum of those two quotes, not a total printed on one line.",
+      "quotes": [
+        {
+          "key": "AL-fee",
+          "url": "https://www.sos.alabama.gov/business-entities/llcs",
+          "sha256": "8870c66b165dbd831d341c07b09553e41b4ed1b81d2f80cdc05e479d77b785a3",
+          "body_bytes": 42471,
+          "http_status": "200",
+          "quote": "Domestic LLC Filing Filing Fees Secretary of State: $200.00 Domestic LLC Procedures Your ent",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "AL-res",
+          "url": "https://www.sos.alabama.gov/sites/default/files/form-files/FeeSchedule.pdf",
+          "sha256": "c510a63223403398c03ecc41ba156ff6893eb2f966afd5163a45ec5f2dc7aaef",
+          "body_bytes": 633835,
+          "http_status": "200",
+          "quote": "Name Reservations $25.00 Ala. Code 10A-1-4.31 (New/Duplic",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 22500,
+        "per_member": null,
+        "comparison": "sum of two quotes matches snapshot"
+      }
+    },
+    {
+      "state": "AK",
+      "name": "Alaska",
+      "fee_evidence_class": "LIVE",
+      "summary": "250 USD for articles of organization, form 08-0484.",
+      "quotes": [
+        {
+          "key": "AK",
+          "url": "https://www.commerce.alaska.gov/web/cbpl/Corporations/CorporationFormsFees.aspx",
+          "sha256": "64e95781708ee31849446226cc0b4220600661f0b6cc98d5cdb54c8daaa95d68",
+          "body_bytes": 119516,
+          "http_status": "200",
+          "quote": "08-0484 $250.00 Initial Rep",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 25000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "AZ",
+      "name": "Arizona",
+      "fee_evidence_class": "LIVE",
+      "summary": "50 USD filing fee on the articles of organization instructions. Expedite fees on the same PDF are additional.",
+      "quotes": [
+        {
+          "key": "AZ",
+          "url": "https://azcc.gov/docs/default-source/corps-files/instructions/l010i-instructions-articles-of-organization.pdf",
+          "sha256": "4f8ab83f0eba67e5be7e79296a4996d65370e39d7686f696f3e270a2f54601f9",
+          "body_bytes": 2954006,
+          "http_status": "200",
+          "quote": "The filing fee is $50.00. authorized ",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "AR",
+      "name": "Arkansas",
+      "fee_evidence_class": "LIVE",
+      "summary": "Certificate of organization LL-01 is 45 USD online and 50 USD on paper.",
+      "quotes": [
+        {
+          "key": "AR",
+          "url": "https://www.sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc",
+          "sha256": "74731e769df50813104af5e6498fa7e105bba5cf7449c3852993849ee9c6d693",
+          "body_bytes": 97038,
+          "http_status": "200",
+          "quote": "LL-01 $45.00 $50.00 ONLINE PDF Cert",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 4500,
+        "per_member": null,
+        "comparison": "matches the online figure"
+      }
+    },
+    {
+      "state": "CA",
+      "name": "California",
+      "fee_evidence_class": "LIVE",
+      "summary": "70 USD LLC-1 filing fee. The form also points to a separate California franchise-tax minimum.",
+      "quotes": [
+        {
+          "key": "CA",
+          "url": "https://bpd.cdn.sos.ca.gov/llc/forms/llc-1.pdf",
+          "sha256": "beca1ceae4817db71e459cdf62a6aa9a22a93e7ba2b24cd9b265ea7987b41e9d",
+          "body_bytes": 1178253,
+          "http_status": "200",
+          "quote": "Filing Fee - $70.00 Certified Co",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 7000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The only snapshot URL returned HTTP 403, a Cloudflare challenge page. That body is not a fee schedule. No formation amount is asserted.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "not checked against a fee page"
+      }
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "fee_evidence_class": "LIVE",
+      "summary": "120 USD filing fee on the certificate of organization form.",
+      "quotes": [
+        {
+          "key": "CT",
+          "url": "https://business.ct.gov/-/media/businessonestop/bsd_forms/certificate_of_organization-fillable.pdf",
+          "sha256": "454b45454dc56eb00e89836044b36e0959614e6820eb67894582b7a2cb8d8819",
+          "body_bytes": 1364314,
+          "http_status": "200",
+          "quote": "Filing Fee: $120 Make chec",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 12000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "DE",
+      "name": "Delaware",
+      "fee_evidence_class": "LIVE",
+      "summary": "Two official texts disagree. The formation PDF and the August 2026 fee schedule say domestic LLC formation is 110 USD. The fetched code text says the certificate of formation fee is 70 USD. This audit does not collapse those into one number. Annual tax on the Division page is 400 USD.",
+      "quotes": [
+        {
+          "key": "DE-form",
+          "url": "https://corpfiles.delaware.gov/LLC_Forms/LLC%20Formation.pdf",
+          "sha256": "06bb2f16a0dc7ee0bf97a52d9ac1a14fed9176bd27f98104bd87bfc1f508b2c2",
+          "body_bytes": 159664,
+          "http_status": "200",
+          "quote": "The fee to file the Certificate is $110. You",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "DE-sched",
+          "url": "https://corpfiles.delaware.gov/Fee_Schedule/AugustFee2026.pdf",
+          "sha256": "129f34df2adcf5f88136a54dad1a3a053f415d2d1a0d416f0df1c9eec7a0aacc",
+          "body_bytes": 254794,
+          "http_status": "200",
+          "quote": "Limited Liability Companies Formation - domestic $110.00 $50.00 $100.00 $50.00 Formation Statutory Public B",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "DE-statute",
+          "url": "https://delcode.delaware.gov/title6/c018/sc11/index.html",
+          "sha256": "fe394ea173e7904410b1ccbb80213561cd958e38e31c2f15c9da42d874342ecd",
+          "body_bytes": 58204,
+          "http_status": "200",
+          "quote": "certificate of formation under 18-201 of this title or a certificate of registered series under 18-218 of this title, a fee in the amount of $70 and upon the receipt for filing of a certificate of limited liability company domestication under 18-212 ",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "DE-tax",
+          "url": "https://corp.delaware.gov/alt-entitytaxinstructions/",
+          "sha256": "15e09abe00701e74c68f69f3cd1617f40cb04265bc6832c0e46da6e90b1e3faf",
+          "body_bytes": 51297,
+          "http_status": "200",
+          "quote": "annual tax of $400.00. There is n",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 11000,
+        "per_member": null,
+        "comparison": "matches the SOS schedule and form, not the 70 USD statute sentence"
+      }
+    },
+    {
+      "state": "DC",
+      "name": "District of Columbia",
+      "fee_evidence_class": "LIVE",
+      "summary": "99 USD certificate of organization for a domestic limited liability company.",
+      "quotes": [
+        {
+          "key": "DC",
+          "url": "https://dlcp.dc.gov/page/corporations-division-fees-limited-liability-company",
+          "sha256": "8b547f9e517a5f23b9d4b1c1ebcca21397ca930e020d7f14232157b7ed9d664b",
+          "body_bytes": 134956,
+          "http_status": "200",
+          "quote": "Certificate of organization $99.00 Domestic Limited Liabi",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 9900,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "fee_evidence_class": "LIVE",
+      "summary": "2026 statute: 100 USD to file original articles of organization. Sunbiz fee page: 100 USD filing fee, 25 USD registered-agent fee, and a printed total of 125 USD for a new LLC.",
+      "quotes": [
+        {
+          "key": "FL-statute",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/605.0213",
+          "sha256": "351836be7ea7f0824043cb53024b7fc49da3c9fa0745275d67882171adcafd65",
+          "body_bytes": 46572,
+          "http_status": "200",
+          "quote": "original articles of organization or articles of revocation of dissolution, $100.(3) For filing a foreign limited",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "FL-total",
+          "url": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees/",
+          "sha256": "6e0b1d9e6043a61c8f13b75b64023246a05ffe6d7d22ad9e2870a4b4694639fd",
+          "body_bytes": 26964,
+          "http_status": "200",
+          "quote": "Total Fee For New Florida/Foreign LLC $ 125.00 Change of Registered",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "FL-ra",
+          "url": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees/",
+          "sha256": "6e0b1d9e6043a61c8f13b75b64023246a05ffe6d7d22ad9e2870a4b4694639fd",
+          "body_bytes": 26964,
+          "http_status": "200",
+          "quote": "Registered Agent Fee (Required) $ 25.00 Total Fee F",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 12500,
+        "per_member": null,
+        "comparison": "matches the printed Sunbiz total"
+      }
+    },
+    {
+      "state": "GA",
+      "name": "Georgia",
+      "fee_evidence_class": "LIVE",
+      "summary": "georgia.gov: 100 USD online and 110 USD by mail or in person. The snapshot figure is neither of those.",
+      "quotes": [
+        {
+          "key": "GA-online",
+          "url": "https://georgia.gov/register-llc",
+          "sha256": "a3383aeab3ed24e6f5bcd3f4b59fd0a11ee3e897ab9e031efd5f37f22138e51e",
+          "body_bytes": 100548,
+          "http_status": "200",
+          "quote": "Pay the $100 filing fee by ",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "GA-mail",
+          "url": "https://georgia.gov/register-llc",
+          "sha256": "a3383aeab3ed24e6f5bcd3f4b59fd0a11ee3e897ab9e031efd5f37f22138e51e",
+          "body_bytes": 100548,
+          "http_status": "200",
+          "quote": "Articles of Organization, transmittal, form, and $110 filing fee by check or m",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10500,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "HI",
+      "name": "Hawaii",
+      "fee_evidence_class": "LIVE",
+      "summary": "50 USD to file domestic articles of organization (Form LLC-1). The snapshot figure is 51 USD.",
+      "quotes": [
+        {
+          "key": "HI",
+          "url": "https://cca.hawaii.gov/breg/registration/dllc/0/",
+          "sha256": "0d4de08efef40580a426162d4b6db00db3b618404fc4f2deb621ea50248bf86e",
+          "body_bytes": 133366,
+          "http_status": "200",
+          "quote": "Form LLC-1) for a Domestic Limited Liability Company is $50.00, with an add",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5100,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "ID",
+      "name": "Idaho",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The only fetched form is on archive.sos.idaho.gov. It says a 100 USD base filing fee and a 120 USD fee line for the typed paper form. Those sentences are real text in that PDF. They are not established here as the current fee.",
+      "quotes": [
+        {
+          "key": "ID",
+          "url": "https://archive.sos.idaho.gov/CORP/forms/LLC/LLC%20Cert%20Org.pdf",
+          "sha256": "b9ba3d5c4a2ac5512f18887e19294b257bed71dcc70b8d9da5d3362596f13d80",
+          "body_bytes": 548247,
+          "http_status": "200",
+          "quote": "Base Filing fee: $100.00 + $20.00 fo",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "ID-paper",
+          "url": "https://archive.sos.idaho.gov/CORP/forms/LLC/LLC%20Cert%20Org.pdf",
+          "sha256": "b9ba3d5c4a2ac5512f18887e19294b257bed71dcc70b8d9da5d3362596f13d80",
+          "body_bytes": 548247,
+          "http_status": "200",
+          "quote": "The fee is $120.00 b. If ",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "matches the archived base line only"
+      }
+    },
+    {
+      "state": "IL",
+      "name": "Illinois",
+      "fee_evidence_class": "LIVE",
+      "summary": "805 ILCS 180/50-10: 150 USD to file domestic articles of organization. The Secretary of State HTML URLs returned curl exit 92 and no body.",
+      "quotes": [
+        {
+          "key": "IL",
+          "url": "https://ilga.gov/Documents/legislation/ilcs/documents/080501800K50-10.htm",
+          "sha256": "97af79b128b91e714c800e51bb35f0e870fc06a22d48bef9b6bcc104eb46d013",
+          "body_bytes": 14316,
+          "http_status": "200",
+          "quote": "Filing articles of organization (domestic), application for admission (foreign), and restated articles of organization (domestic), $150. Notwithstanding the foregoing, the fee for filing articles of organization (domestic)",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 15000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "IN",
+      "name": "Indiana",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The inbiz page text did not contain a fee, and the forms download URL returned a short HTML page rather than the form.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "no live amount"
+      }
+    },
+    {
+      "state": "IA",
+      "name": "Iowa",
+      "fee_evidence_class": "LIVE",
+      "summary": "Iowa Code 2026 section 489.122: 50 USD for a certificate of organization. The Secretary of State fee pages returned HTTP 403.",
+      "quotes": [
+        {
+          "key": "IA",
+          "url": "https://www.legis.iowa.gov/docs/code/2026/489.122.pdf",
+          "sha256": "2c3cfe5221c3503a30d856f901c685f2267fac479e4497d99c366bd083472780",
+          "body_bytes": 38316,
+          "http_status": "200",
+          "quote": "Certificate of organization ........................................... $ 50 d. Application for use of indistinguishable name ......................................................... $ 1",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "KS",
+      "name": "Kansas",
+      "fee_evidence_class": "LIVE",
+      "summary": "Form DL: 85 USD online articles of organization and 90 USD on paper.",
+      "quotes": [
+        {
+          "key": "KS",
+          "url": "https://sos.ks.gov/forms/business_services/DL.pdf",
+          "sha256": "8fb43908b0a52552b15074ec036e9dcb6eb0ef6a6768b8c353c46eabe8077759",
+          "body_bytes": 715692,
+          "http_status": "200",
+          "quote": "Online Articles of Organization:...................... $85 Paper Articles of Organ",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "KS-paper",
+          "url": "https://sos.ks.gov/forms/business_services/DL.pdf",
+          "sha256": "8fb43908b0a52552b15074ec036e9dcb6eb0ef6a6768b8c353c46eabe8077759",
+          "body_bytes": 715692,
+          "http_status": "200",
+          "quote": "Paper Articles of Organization:....................... $90 Checks and credit/debit cards ar",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 8500,
+        "per_member": null,
+        "comparison": "matches the online figure"
+      }
+    },
+    {
+      "state": "KY",
+      "name": "Kentucky",
+      "fee_evidence_class": "LIVE",
+      "summary": "40 USD filing fee on the articles of organization form.",
+      "quotes": [
+        {
+          "key": "KY",
+          "url": "https://web.sos.ky.gov/forms/corp/KLC-Articles%20of%20Organization-Profit%20Limited%20Liability%20Company.pdf",
+          "sha256": "dc00a0e60bee61babd8303dfff75e1f45c743266dc642a71eda00c0bdfe2eed3",
+          "body_bytes": 413349,
+          "http_status": "200",
+          "quote": "The filing fee for the document is $40.00. Your c",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 4000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "LA",
+      "name": "Louisiana",
+      "fee_evidence_class": "LIVE",
+      "summary": "Articles of organization form 365 is 125 USD. The same page says Commercial Division fees increased effective October 1, 2026. The snapshot figure is 100 USD.",
+      "quotes": [
+        {
+          "key": "LA",
+          "url": "https://www.sos.la.gov/business-services/forms-fee-schedule",
+          "sha256": "b853ac65b61deaec26588ffff3aaceb520cbd894dd96e6b3cc8c15d75fd63633",
+          "body_bytes": 115072,
+          "http_status": "200",
+          "quote": "Articles of Organization-Louisiana Limited Liability Company #365 $125 Articles of Organization-Loui",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "LA-date",
+          "url": "https://www.sos.la.gov/business-services/forms-fee-schedule",
+          "sha256": "b853ac65b61deaec26588ffff3aaceb520cbd894dd96e6b3cc8c15d75fd63633",
+          "body_bytes": 115072,
+          "http_status": "200",
+          "quote": "Effective October 1, 2026, the fees for the Commercial Division of the Secretary of State increased in accordance with Act 921 of the 2026 Regular Legislative Session. To view the new f",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "ME",
+      "name": "Maine",
+      "fee_evidence_class": "LIVE",
+      "summary": "175 USD to file a certificate of formation under the cited Maine statute.",
+      "quotes": [
+        {
+          "key": "ME",
+          "url": "https://legislature.maine.gov/statutes/31/title31sec1680.html",
+          "sha256": "17e3e4ddaa5f4a7195f5dedaa86dcab45212f7bd9d4bbdd403a46b448f23de2b",
+          "body_bytes": 29465,
+          "http_status": "200",
+          "quote": "Certificate of formation. For filing of a certificate of formation under section 1531, a fee of $175; [P",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 17500,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "MD",
+      "name": "Maryland",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "Both SDAT PDF URLs returned HTTP 403. No fee amount is asserted.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "not checked against a fee page"
+      }
+    },
+    {
+      "state": "MA",
+      "name": "Massachusetts",
+      "fee_evidence_class": "LIVE",
+      "summary": "500 USD to file the certificate of organization, on the mass.gov LLC page.",
+      "quotes": [
+        {
+          "key": "MA",
+          "url": "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts",
+          "sha256": "21909834d5c30bcfc701d2120bf870ec2277c3c7efe28ecd57d77836b33325fb",
+          "body_bytes": 204407,
+          "http_status": "200",
+          "quote": "The filing fee for the Certificate is $500. An LLC o",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 50000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "MI",
+      "name": "Michigan",
+      "fee_evidence_class": "LIVE",
+      "summary": "MCL 450.5101: 50 USD for articles of organization. The SOS forms URL returned HTTP 403.",
+      "quotes": [
+        {
+          "key": "MI",
+          "url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-450-5101",
+          "sha256": "efb502180fcc1ed0ca8c1ace9f816c9d79c6b9dae9c0518117e723835b5d84f8",
+          "body_bytes": 27680,
+          "http_status": "200",
+          "quote": "Articles of organization, $50.00. (c) Amendme",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "MN",
+      "name": "Minnesota",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The fee-schedule URL returned HTTP 200, but the extracted text did not contain a limited-liability filing amount.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 15500,
+        "per_member": null,
+        "comparison": "not checked against a fee sentence"
+      }
+    },
+    {
+      "state": "MS",
+      "name": "Mississippi",
+      "fee_evidence_class": "LIVE",
+      "summary": "The fee PDF text extraction is columnar. One extracted line reads Certificate of Formation of MS LLC followed by .$50. Treat 50 USD as the amount on that line, and re-open the PDF before relying on column alignment.",
+      "quotes": [
+        {
+          "key": "MS",
+          "url": "https://www.sos.ms.gov/sites/default/files/fees_and_forms/Services%20%26%20Fees%20Document.pdf",
+          "sha256": "fbfdb872f0cd68a46d32e6dd9269efa4e8040733c75c9376dc20cd2d79a97b99",
+          "body_bytes": 728864,
+          "http_status": "200",
+          "quote": "Certificate of Formation of MS LLC..................................... .$50 Application for Amended Certificate o",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "matches that extracted line"
+      }
+    },
+    {
+      "state": "MO",
+      "name": "Missouri",
+      "fee_evidence_class": "LIVE",
+      "summary": "RSMo 347.179: 100 USD for original articles of organization, and 45 USD for the original articles filed online. The snapshot figure is 50 USD.",
+      "quotes": [
+        {
+          "key": "MO-paper",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179",
+          "sha256": "1253d082d57adead84f695b118a2b0b1a9206f4995c405579fbd6f389416fe27",
+          "body_bytes": 32860,
+          "http_status": "200",
+          "quote": "original articles of organization, a fee of one hundred dollars; (2) For ",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "MO-online",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179",
+          "sha256": "1253d082d57adead84f695b118a2b0b1a9206f4995c405579fbd6f389416fe27",
+          "body_bytes": 32860,
+          "http_status": "200",
+          "quote": "original articles of organization online, in an electronic format prescribed by the secretary of state, a fee of forty-five dollars; (3) Applications for regist",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "MT",
+      "name": "Montana",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The Secretary of State fee URL returned HTTP 403. No formation amount is asserted.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 3500,
+        "per_member": null,
+        "comparison": "not checked against a fee page"
+      }
+    },
+    {
+      "state": "NE",
+      "name": "Nebraska",
+      "fee_evidence_class": "LIVE",
+      "summary": "Certificate of organization is 110 USD in office and 100 USD online.",
+      "quotes": [
+        {
+          "key": "NE",
+          "url": "https://sos.nebraska.gov/business-services/forms-and-fee-information",
+          "sha256": "0db53889bbf5fb946efcf4c5b42c43bb4154c4f9633179352bc5ca3e7a51c839",
+          "body_bytes": 102929,
+          "http_status": "200",
+          "quote": "Certificate of Organization $110 (In-Office) / $100 (Online) Online",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 11000,
+        "per_member": null,
+        "comparison": "matches the in-office figure"
+      }
+    },
+    {
+      "state": "NV",
+      "name": "Nevada",
+      "fee_evidence_class": "LIVE",
+      "summary": "NRS text: 75 USD for filing the original articles of organization. The host is leg.state.nv.us, not .gov. nvsos.gov returned an Incapsula shell, so a .gov fee amount was not obtained. The snapshot 425 USD total is not this articles sentence.",
+      "quotes": [
+        {
+          "key": "NV",
+          "url": "https://www.leg.state.nv.us/nrs/nrs-086.html",
+          "sha256": "d619c4ac81a5a772bd4eb8df6807505bf66920fed2b188eca57d3de7fe81e5db",
+          "body_bytes": 336175,
+          "http_status": "200",
+          "quote": "original articles of organization, or for registration of a foreign company, $75; (b) Amending or restating the a",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 42500,
+        "per_member": null,
+        "comparison": "does not match the articles sentence"
+      }
+    },
+    {
+      "state": "NH",
+      "name": "New Hampshire",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The form PDF returned HTTP 503 and the fee page returned HTTP 403. No formation amount is asserted.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "not checked against a fee page"
+      }
+    },
+    {
+      "state": "NJ",
+      "name": "New Jersey",
+      "fee_evidence_class": "LIVE",
+      "summary": "The Division of Revenue page says the certificate of formation fee is 100 USD for for-profit entities. The snapshot figure is 125 USD.",
+      "quotes": [
+        {
+          "key": "NJ",
+          "url": "https://www.nj.gov/treasury/revenue/gettingregistered.shtml",
+          "sha256": "7ed85280951a0c47d31831e81a7b6ab68da503fa60443afcf530521c78e7b31b",
+          "body_bytes": 39365,
+          "http_status": "200",
+          "quote": "Certificate of formation/authorization. The fee is $100 for all for-pr",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 12500,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "NM",
+      "name": "New Mexico",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The hashed .gov pages did not yield a current LLC formation dollar amount. The 2008 revenue index was fetched and was not used as a current fee. The portal response was an application shell.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5000,
+        "per_member": null,
+        "comparison": "not checked against a current fee sentence"
+      }
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "fee_evidence_class": "LIVE",
+      "summary": "200 USD to file articles of organization.",
+      "quotes": [
+        {
+          "key": "NY",
+          "url": "https://dos.ny.gov/forming-limited-liability-company-new-york",
+          "sha256": "7e4a3efd2974627ea0b713b6b44a07ace828c169ef569a7a8f84afe878314463",
+          "body_bytes": 46074,
+          "http_status": "200",
+          "quote": "The fee for filing the Articles of Organization is $200. The fee ",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 20000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "NC",
+      "name": "North Carolina",
+      "fee_evidence_class": "LIVE",
+      "summary": "125 USD for articles of organization on the Secretary of State fee page.",
+      "quotes": [
+        {
+          "key": "NC",
+          "url": "https://www.sosnc.gov/fees/",
+          "sha256": "76d2fc63277a643e31a724fc2bca7f2f4bae1023f89183fbe4062f2fe8177f98",
+          "body_bytes": 42361,
+          "http_status": "200",
+          "quote": "Articles of Organization $125.00 Application for ",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 12500,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "ND",
+      "name": "North Dakota",
+      "fee_evidence_class": "LIVE",
+      "summary": "135 USD registration for a domestic or foreign LLC on the Secretary of State LLC page.",
+      "quotes": [
+        {
+          "key": "ND",
+          "url": "https://www.sos.nd.gov/business/business-services/business-structures/limited-liability-company-llc",
+          "sha256": "331bce83b7695d780c6fb358301412ce8d646c27cc507e84876eeecc80ef2adc",
+          "body_bytes": 210019,
+          "http_status": "200",
+          "quote": "Registration (domestic and foreign) - $135 Annual Re",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 13500,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "OH",
+      "name": "Ohio",
+      "fee_evidence_class": "LIVE",
+      "summary": "ORC 111.16: ninety-nine dollars to file articles of organization of a limited liability company. The SOS forms URL returned HTTP 403 and a maintenance page.",
+      "quotes": [
+        {
+          "key": "OH",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-111.16",
+          "sha256": "ecf546a2ff0d4bae9d34bda2c0d7400672fdb103359fd72675598616dd8dabf5",
+          "body_bytes": 33558,
+          "http_status": "200",
+          "quote": "articles of organization of a limited liability company, for filing and recording an application to become a registered foreign limited liability company, for filing and recording a registration application to become a domestic limited liability partnership, or for filing and recording an application to become a registered foreign limited liability partnership, ninety-nine dollars; (G) For filing and recording a certificate of limited partnership or an application for re",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 9900,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "OK",
+      "name": "Oklahoma",
+      "fee_evidence_class": "LIVE",
+      "summary": "100 USD filing fee on the articles of organization instructions.",
+      "quotes": [
+        {
+          "key": "OK",
+          "url": "https://oklahoma.gov/content/dam/ok/en/sos/documents/businesses/forms/Fm0074.pdf",
+          "sha256": "3439aa74e4a9af39d4b33d7636c15ade8cc8fb1ec8471929eca6e75080d08d98",
+          "body_bytes": 1120025,
+          "http_status": "200",
+          "quote": "a filing fee of $100.00. (Titl",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "fee_evidence_class": "LIVE",
+      "summary": "100 USD for articles of organization on the business-registry fee schedule.",
+      "quotes": [
+        {
+          "key": "OR",
+          "url": "https://sos.oregon.gov/business/Documents/business-registry-forms/br-fee-schedule.pdf",
+          "sha256": "d305089edbf3ec699ebcf930e5df9bf676514b6e0b455656c84fc6be9977013b",
+          "body_bytes": 195915,
+          "http_status": "200",
+          "quote": "Articles of Organization $100.00 Articles of Merg",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "PA",
+      "name": "Pennsylvania",
+      "fee_evidence_class": "LIVE",
+      "summary": "125 USD for a certificate of organization.",
+      "quotes": [
+        {
+          "key": "PA",
+          "url": "https://www.pa.gov/agencies/dos/programs/business/fees-and-payments",
+          "sha256": "3ff2667a50cd2ed098de8e39b8a2ab2255fc5d53605c4c7c91750a1de599f059",
+          "body_bytes": 244276,
+          "http_status": "200",
+          "quote": "Certificate of Organization $125 Each ancillary",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 12500,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "RI",
+      "name": "Rhode Island",
+      "fee_evidence_class": "LIVE",
+      "summary": "The extracted text places 150 USD after the Limited Liability Company row that cites R.I. Gen. Laws Chapter 7-16.",
+      "quotes": [
+        {
+          "key": "RI",
+          "url": "https://www.sos.ri.gov/divisions/business-services/ri-business/start-your-rhode-island-business",
+          "sha256": "cc1efeb33703c81556cbae44d1e38ba41de4c95740949e8dc9b99d5ab9481834",
+          "body_bytes": 75221,
+          "http_status": "200",
+          "quote": "Chapter 7-16 File Online Online Filing Guide PDF $150 Business Corporation R.I. Gen. Laws Ch",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 15000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "SC",
+      "name": "South Carolina",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The fetched chapter discusses filing fees being paid and does not state an articles-of-organization dollar amount in the verified text.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 11000,
+        "per_member": null,
+        "comparison": "not checked against a dollar sentence"
+      }
+    },
+    {
+      "state": "SD",
+      "name": "South Dakota",
+      "fee_evidence_class": "LIVE",
+      "summary": "Domestic articles of organization: 150 USD filed electronically and 165 USD on paper.",
+      "quotes": [
+        {
+          "key": "SD",
+          "url": "https://sdsos.gov/general-information/filing-fees.aspx",
+          "sha256": "b90102acb4b69d586f613cd90ccdb7b61431ba93d0aa5c1c30cdf868be2a00e0",
+          "body_bytes": 95983,
+          "http_status": "200",
+          "quote": "Domestic Articles of Organization Filed Electronically online $150 Filed via Pape",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "SD-paper",
+          "url": "https://sdsos.gov/general-information/filing-fees.aspx",
+          "sha256": "b90102acb4b69d586f613cd90ccdb7b61431ba93d0aa5c1c30cdf868be2a00e0",
+          "body_bytes": 95983,
+          "http_status": "200",
+          "quote": "Filed via Paper (includes paper filing fee) $165 Foreign Applic",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 15000,
+        "per_member": null,
+        "comparison": "matches the electronic figure"
+      }
+    },
+    {
+      "state": "TN",
+      "name": "Tennessee",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "sos.tn.gov and the snapshot CDN PDF returned HTTP 403. A 2007 commission docket was fetched and is not used as the current fee.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": null,
+        "per_member": {
+          "rateCents": 5000,
+          "minimumCents": 30000,
+          "maximumCents": 300000,
+          "supportedMaxMembers": 20
+        },
+        "comparison": "snapshot uses a per-member formula, not one cent amount"
+      }
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "fee_evidence_class": "LIVE",
+      "summary": "300 USD for a certificate of formation on forms that include Form 205, on the sos.texas.gov fee schedule.",
+      "quotes": [
+        {
+          "key": "TX",
+          "url": "https://www.sos.texas.gov/business/fee-schedule",
+          "sha256": "4d54bd8632503238fa8eb056735d0a57fe04f36223cb345d9d169a1095bfcdba",
+          "body_bytes": 108849,
+          "http_status": "200",
+          "quote": "Forms 201, 203, 205, 206) $300 Certificate o",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 30000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "UT",
+      "name": "Utah",
+      "fee_evidence_class": "LIVE",
+      "summary": "59 USD for an LLC certificate of organization in currentfees.pdf. The URL path contains 2023/04.",
+      "quotes": [
+        {
+          "key": "UT",
+          "url": "https://commerce.utah.gov/wp-content/uploads/2023/04/currentfees.pdf",
+          "sha256": "8867a18b8b65d6252e371f711d2e64878139a57353d788fcf1a3784ed4f0f09a",
+          "body_bytes": 333628,
+          "http_status": "200",
+          "quote": "Limited liability company (LLC) - certificate of organization $59 Limited liability partner",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 5900,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "VT",
+      "name": "Vermont",
+      "fee_evidence_class": "LIVE",
+      "summary": "155 USD for articles of organization in the fetched statute section.",
+      "quotes": [
+        {
+          "key": "VT",
+          "url": "https://legislature.vermont.gov/statutes/section/11/025/04012",
+          "sha256": "3fbd4e272d6adbd0bf23eab52b7352650b11d9028118013447be7e35d671abcf",
+          "body_bytes": 65175,
+          "http_status": "200",
+          "quote": "Articles of organization $155.00 (2) Applica",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 15500,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "VA",
+      "name": "Virginia",
+      "fee_evidence_class": "LIVE",
+      "summary": "100 USD to form a new Virginia LLC on the SCC forms-and-fees page.",
+      "quotes": [
+        {
+          "key": "VA",
+          "url": "https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/",
+          "sha256": "30f762f401c3bdeee7406957f7f6df91074b8deeefd4477c534b9fa263be2ce6",
+          "body_bytes": 28470,
+          "http_status": "200",
+          "quote": "Form a new Virginia LLC (LLC1011) $100 File Online or",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    },
+    {
+      "state": "WA",
+      "name": "Washington",
+      "fee_evidence_class": "LIVE",
+      "summary": "180 USD to file a certificate of formation on the form whose URL path contains 6.2025. The snapshot figure is 200 USD.",
+      "quotes": [
+        {
+          "key": "WA",
+          "url": "https://www.sos.wa.gov/sites/default/files/2025-06/6.2025%20-%20LLC%20-%20COF_0.pdf",
+          "sha256": "162eee7ccbb1b846643505d1773b6f259e5c8db602a8b85c77f5e770dad89787",
+          "body_bytes": 878781,
+          "http_status": "200",
+          "quote": "Certificate of Formation of a Limited Liability Company is $180.00 Expedi",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 20000,
+        "per_member": null,
+        "comparison": "differs"
+      }
+    },
+    {
+      "state": "WV",
+      "name": "West Virginia",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The snapshot PDF returned HTTP 404. The tax registration page did not state a formation fee. code.wvlegislature.gov timed out. No formation amount is asserted.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "not checked against a fee page"
+      }
+    },
+    {
+      "state": "WI",
+      "name": "Wisconsin",
+      "fee_evidence_class": "insufficient-evidence",
+      "summary": "The DFI fee page returned HTTP 200, but an LLC formation amount was not isolated in the text.",
+      "quotes": [],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 13000,
+        "per_member": null,
+        "comparison": "not checked against an LLC fee sentence"
+      }
+    },
+    {
+      "state": "WY",
+      "name": "Wyoming",
+      "fee_evidence_class": "LIVE",
+      "summary": "100 USD filing fee on the articles of organization form. The business fee schedule also places articles of organization under limited liability companies.",
+      "quotes": [
+        {
+          "key": "WY",
+          "url": "https://sos.wyo.gov/forms/business/llc/llc-articlesorganization.pdf",
+          "sha256": "e9472093308057fdff97b6b560c1b740e8db898cbb2e137cb19087203a63be40",
+          "body_bytes": 520002,
+          "http_status": "200",
+          "quote": "Filing fee of $100.00. Visa ",
+          "evidence_class": "LIVE"
+        },
+        {
+          "key": "WY-sched",
+          "url": "https://sos.wyo.gov/Business/docs/BusinessFees.pdf",
+          "sha256": "bbaefb74edfa885839a01317dfb79006e81d200e47b6d876ded223eadc97bc8b",
+          "body_bytes": 481502,
+          "http_status": "200",
+          "quote": "Limited Liability Companies: Articles of Organization*/Continuance/D",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "snapshot_source_claim": {
+        "evidence_class": "source_claim",
+        "repo": "epistemedeus/ein-llc",
+        "path": "lib/fee-snapshot.json",
+        "commit": "3ea36fbaeed57ccb3a99260624a49a433a921f50",
+        "commit_date": "2026-11-25T14:42:04Z",
+        "as_of": "2026-11-25",
+        "content_sha256": "e8afc119081ea755cf615097b9d05f6024a989786c4dd56d1b45f8b9344137a9",
+        "git_blob_sha": "ba3d02004abb0ec3fccfa2d3f77f5928b3994a4c",
+        "cents": 10000,
+        "per_member": null,
+        "comparison": "matches"
+      }
+    }
+  ]
+}
