@@ -1,0 +1,230 @@
+{
+  "schema_version": "2026-12-10",
+  "packet": "research/dec10-answer-engine-citation-diagnostics",
+  "audiences": [
+    "GEO & Open-Data Author",
+    "Graph & Hyros Engineer"
+  ],
+  "applied": false,
+  "site_ui_edited": false,
+  "opus_human_facing_copy_edited": false,
+  "demand_or_revenue": false,
+  "x_pilot_qa_sent": false,
+  "base_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "diagnostics": "research/dec10-answer-engine-citation-diagnostics/DIAGNOSTICS.md",
+  "zero_ctr_urls": {
+    "evidence_class": "insufficient-evidence",
+    "demand_class": "DEMAND",
+    "demanded_count": 7,
+    "demanded_host": "ein.llc",
+    "urls": [],
+    "reason": "The seven Google Search Console AI Overview paths are not in origin/main at 1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a, not in the fetched ein.llc sitemap or llms.txt, and not in a public page this pass found. No substitute list was created."
+  },
+  "patches": [
+    {
+      "id": "ein-keep-robots-open",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "also": ["ADMIT-ONLY", "source_claim"],
+      "applied": false,
+      "urls": [
+        "https://ein.llc/robots.txt",
+        "https://samedaydesk.com/robots.txt",
+        "https://neomorphic.io/robots.txt"
+      ],
+      "observation": "All three robots.txt files return HTTP 200 and set Allow: / for User-agent: * and for Google-Extended. The ein.llc comment says AI crawlers are intentionally welcome. The fetched Google-Extended document says that token does not control AI Overview grounding. The Search Console generative AI control was not read.",
+      "change": "Do not add a Disallow for Googlebot or Google-Extended in order to chase AI Overview citations. Do not treat the current Allow rules as proof that a URL is cited.",
+      "must_not": [
+        "Do not claim these Allow rules caused or prevented clicks.",
+        "Do not invent a Search Console exclusion status."
+      ]
+    },
+    {
+      "id": "ein-guide-banner-before-answer",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": [
+        "https://ein.llc/guides/form-us-llc-non-resident",
+        "https://ein.llc/guides/ein-without-ssn",
+        "https://ein.llc/guides/itin-vs-ein"
+      ],
+      "observation": "The first p outside header chrome is the founder-pricing banner (12 words). The first p inside main is already a direct answer, and the lab LCP element on the two sampled guides is that answer paragraph. llms.txt already quotes those openings.",
+      "change": "Put the existing main-paragraph answer ahead of the pricing banner for non-rendering readers. Keep the qualifying words already in that paragraph, including qualifying cases and the 2 to 3 business day wording as published.",
+      "must_not": [
+        "Do not write a new speed, tax, or price claim.",
+        "Do not label these three URLs as the seven Search Console URLs."
+      ]
+    },
+    {
+      "id": "ein-homepage-first-paragraph",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://ein.llc/"],
+      "observation": "The first p is the pricing banner. The first p inside main is a revision label. The lab LCP p matches the start of the published meta description: We form your LLC, get your EIN, and introduce you to a US business bank.",
+      "change": "Use that existing sentence as the first paragraph. Leave the banner and the revision label later.",
+      "must_not": [
+        "Do not add a new turnaround promise beyond the words already on the page and in llms.txt."
+      ]
+    },
+    {
+      "id": "samedaydesk-homepage-kicker",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://samedaydesk.com/"],
+      "observation": "The first p is a 5-word kicker. The lab LCP p is the longer service sentence. The meta description says Fixed prices from 149 USD. JSON-LD offer prices include 149, 349, 499, 999, 249, and 100 USD. Pairing of price to service name was not proven.",
+      "change": "Lead with the existing service sentence. Make the price floor in that sentence match the offers already in the JSON-LD, naming the 100 USD offer separately if it is a different service, using only those published numbers.",
+      "must_not": [
+        "Do not invent an eighth price.",
+        "Do not assert which offer belongs to which service until the JSON-LD nesting is read on the page."
+      ]
+    },
+    {
+      "id": "samedaydesk-cited-guide-kicker",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://samedaydesk.com/guides/get-cited-by-ai-search.html"],
+      "observation": "Sitemap-first guide, not a Search Console row. First p is a 3-word kicker. Lab LCP p already says: Give search services a reachable page, a clear answer and sources readers can check.",
+      "change": "Move that existing sentence ahead of the kicker.",
+      "must_not": [
+        "Do not add checklist claims that are not already in the H2 section bodies.",
+        "Do not treat this URL as one of the seven zero-CTR URLs."
+      ]
+    },
+    {
+      "id": "neomorphic-homepage-manifesto-vs-services",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://neomorphic.io/"],
+      "observation": "Lab LCP is the manifesto sentence about a custodial institution. The meta description already names the Merchant Desk, Sell Anywhere, and Seller Conformance reports. FAQPage, Service, and Offer counts are 0.",
+      "change": "If this URL should be quoted for the services, put the existing meta description sentence in the first paragraph. Keep the manifesto as a later line.",
+      "must_not": [
+        "Do not replace the manifesto with a new slogan.",
+        "Do not add prices on the homepage that are not already visible there."
+      ]
+    },
+    {
+      "id": "neomorphic-subscribe-stay-noindex",
+      "audience": "GEO & Open-Data Author",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://neomorphic.io/desk/subscribe/"],
+      "observation": "HTTP 200 with meta robots noindex,nofollow and X-Robots-Tag noindex, nofollow. The visible lead states 100 USD a month for one workflow.",
+      "change": "Leave the directives in place unless the operator explicitly wants this checkout URL cited. This packet does not remove them.",
+      "must_not": [
+        "Do not describe this URL as an AI Overview winner while noindex remains."
+      ]
+    },
+    {
+      "id": "publish-ai-catalog-and-server-cards",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "also": ["source_claim", "FILE_ON_MAIN"],
+      "applied": false,
+      "urls": [
+        "https://ein.llc/.well-known/ai-catalog.json",
+        "https://samedaydesk.com/.well-known/ai-catalog.json",
+        "https://neomorphic.io/.well-known/ai-catalog.json",
+        "https://ein.llc/mcp/server-card",
+        "https://samedaydesk.com/mcp/server-card",
+        "https://api.neomorphic.io/commons/mcp/server-card"
+      ],
+      "observation": "All three well-known catalog URLs 404. ein.llc and neomorphic.io return HTML 404s. Server-card URLs 404. Live mcp.json and agent-card.json already publish name, version, description, and URL. discovery.md says clients fetch the well-known catalog and then a card at the streamable URL plus /server-card. No rel=ai-catalog Link header was observed on 64 responses.",
+      "change": "Publish a real JSON catalog at /.well-known/ai-catalog.json with Content-Type application/ai-catalog+json, and a server card at each live MCP URL plus /server-card with Content-Type application/mcp-server-card+json. Copy name, description, version, and endpoint URL from the live mcp.json or agent card named in DIAGNOSTICS.md. Add Link rel=ai-catalog only after that file returns 200 JSON. A 404 HTML body must not be reused as the catalog.",
+      "must_not": [
+        "Do not invent tools, prompts, or resources. SEP-2127 cards omit primitives.",
+        "Do not put credentials or internal endpoints in the card.",
+        "Do not claim a Link header alone satisfies the well-known client step."
+      ]
+    },
+    {
+      "id": "ein-guide-faq-from-visible-h2",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": [
+        "https://ein.llc/guides/itin-vs-ein",
+        "https://ein.llc/guides/form-us-llc-non-resident",
+        "https://ein.llc/guides/ein-without-ssn"
+      ],
+      "observation": "Fetched JSON-LD includes Article and does not include FAQPage, Question, Service, or Offer. Visible h2 text already includes questions such as Do I need an ITIN for my LLC? and How long does it take to get an EIN?, plus a Questions heading. The homepage already has a separate FAQPage with seven other question names.",
+      "change": "Build FAQPage only from those existing headings and the paragraphs already under them. Do not copy the homepage FAQ onto the guides.",
+      "must_not": [
+        "Do not write answer text that is not under the heading.",
+        "Do not add an Offer unless that same guide already shows the price. The non-resident guide meta description already says 299 USD plus the state fee. The other two meta descriptions fetched here do not.",
+        "Do not drop the state-fee condition from a 299 price."
+      ]
+    },
+    {
+      "id": "ein-offer-must-keep-state-fee",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": [
+        "https://ein.llc/",
+        "https://ein.llc/pricing",
+        "https://ein.llc/llms.txt",
+        "https://ein.llc/.well-known/agent-card.json"
+      ],
+      "observation": "Homepage and pricing JSON-LD Offer price is 299 USD. The pricing title says 299 USD + state fee. llms.txt and the agent card description state 299 USD plus the state fee and a Wyoming total of 399 USD.",
+      "change": "If the Offer is extended, copy the plus-the-state-fee condition and the published Wyoming total from those sources. Leave other state fees unmarked unless the page already states them.",
+      "must_not": [
+        "Do not invent a state fee.",
+        "Do not change 299 to 479. The founder page describes a 479 USD comparison; the live Offer observed here is 299."
+      ]
+    },
+    {
+      "id": "samedaydesk-do-not-force-faq-on-checklist",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": ["https://samedaydesk.com/guides/get-cited-by-ai-search.html"],
+      "observation": "JSON-LD types observed are Article and Organization. H2 text is a numbered checklist of instructions, not a list of questions. Homepage already has six Service and six Offer nodes and zero FAQPage.",
+      "change": "Do not add FAQPage to the checklist page unless a visible question and its visible answer are copied. Keep Article. Reconcile the homepage 149-versus-100 price wording in the GEO patch instead of adding a new offer.",
+      "must_not": [
+        "Do not invent FAQ answers for the eight checklist steps.",
+        "Do not add AggregateRating. None was observed, and skills/schema-generate/SKILL.md forbids fabricated ratings."
+      ]
+    },
+    {
+      "id": "neomorphic-offer-only-from-visible-terms",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "applied": false,
+      "urls": [
+        "https://neomorphic.io/desk/",
+        "https://neomorphic.io/sell/",
+        "https://neomorphic.io/services/seller-conformance/fixed-scope/",
+        "https://neomorphic.io/desk/subscribe/"
+      ],
+      "observation": "Fixed-scope already has Offer 490.00 USD and InStock, matching the visible 490 USD scope. Desk and sell state 100 USD a month and 8% of sales in visible copy and have Offer count 0. Subscribe repeats 100 USD a month and is noindex.",
+      "change": "Add an Offer on desk only by copying the visible 100 USD a month sentence. Do not put 8 into Offer.price. If sell is marked up, quote the visible 8% of sales and no monthly fee as text, not as an 8 USD price. Leave the subscribe noindex page unmarked for citation.",
+      "must_not": [
+        "Do not invent a Hyros pixel or account id. The string hyros occurred 0 times on the HTML in this run.",
+        "Do not add gtag to neomorphic.io or samedaydesk.com. gtag( was observed only on ein.llc HTML in this run, 4 times per document, including the 404 template."
+      ]
+    },
+    {
+      "id": "no-lcp-shrink-patch",
+      "audience": "Graph & Hyros Engineer",
+      "evidence_class": "LIVE",
+      "also": ["insufficient-evidence"],
+      "applied": false,
+      "urls": [
+        "https://ein.llc/",
+        "https://samedaydesk.com/",
+        "https://neomorphic.io/"
+      ],
+      "observation": "Unthrottled lab LCP on nine URLs was 88 ms to 420 ms in Chrome/157.0.8103.50 at 2026-12-10T11:00:42Z. Largest decoded HTML in the homepage set was 131567 bytes (ein.llc, gzip wire 35892). Field CrUX was not fetched.",
+      "change": "No byte-shrinking patch is proposed from this lab. Record field LCP only from a real CrUX or Search Console source before changing templates for speed.",
+      "must_not": [
+        "Do not present these lab times as field LCP or as a Core Web Vitals pass.",
+        "Do not tie lab LCP to the unknown seven CTR rows."
+      ]
+    }
+  ]
+}
