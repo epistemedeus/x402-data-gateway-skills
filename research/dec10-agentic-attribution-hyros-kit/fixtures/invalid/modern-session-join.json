@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-invalid-modern-session",
+  "note": "Synthetic fixture used to show a rejected session join.",
+  "hops": [
+    {
+      "hop_id": "hop-invalid-modern",
+      "kind": "mcp_correlation",
+      "sequence": 1,
+      "synthetic": true,
+      "protocol_revision": "2026-07-28",
+      "header_spelling": "Mcp-Session-Id",
+      "session_header": "fixture-session-modern",
+      "session_header_used_for_join": true,
+      "explicit_handle": "fixture-handle-guide",
+      "landing_page": null,
+      "click_id": null
+    }
+  ]
+}

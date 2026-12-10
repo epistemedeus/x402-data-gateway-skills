@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-settlement-shapes",
+  "note": "Synthetic fixture. Field names only. No settlement values are present.",
+  "hops": [
+    {
+      "hop_id": "hop-shape-x402",
+      "kind": "settlement_shape",
+      "sequence": 1,
+      "synthetic": true,
+      "rail": "x402",
+      "field_set": "settle_response",
+      "event_observed": false,
+      "values_included": false,
+      "http_header": "PAYMENT-RESPONSE",
+      "public_fields": [
+        "success",
+        "errorReason",
+        "errorMessage",
+        "payer",
+        "transaction",
+        "network",
+        "amount",
+        "extensions"
+      ]
+    },
+    {
+      "hop_id": "hop-shape-charge",
+      "kind": "settlement_shape",
+      "sequence": 2,
+      "synthetic": true,
+      "rail": "stripe",
+      "field_set": "charge",
+      "event_observed": false,
+      "values_included": false,
+      "http_header": null,
+      "public_fields": [
+        "id",
+        "object",
+        "amount",
+        "amount_captured",
+        "amount_refunded",
+        "currency",
+        "captured",
+        "paid",
+        "status",
+        "payment_intent",
+        "receipt_email",
+        "receipt_number",
+        "receipt_url",
+        "balance_transaction",
+        "created"
+      ]
+    },
+    {
+      "hop_id": "hop-shape-intent",
+      "kind": "settlement_shape",
+      "sequence": 3,
+      "synthetic": true,
+      "rail": "stripe",
+      "field_set": "payment_intent",
+      "event_observed": false,
+      "values_included": false,
+      "http_header": null,
+      "public_fields": [
+        "id",
+        "object",
+        "amount",
+        "currency",
+        "status",
+        "latest_charge"
+      ]
+    },
+    {
+      "hop_id": "hop-shape-none",
+      "kind": "settlement_shape",
+      "sequence": 4,
+      "synthetic": true,
+      "rail": "none",
+      "field_set": "empty",
+      "event_observed": false,
+      "values_included": false,
+      "http_header": null,
+      "public_fields": []
+    }
+  ]
+}

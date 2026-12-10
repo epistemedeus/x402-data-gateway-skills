@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-invalid-settlement-event",
+  "note": "Synthetic fixture used to show a rejected settlement flag.",
+  "hops": [
+    {
+      "hop_id": "hop-invalid-settle",
+      "kind": "settlement_shape",
+      "sequence": 1,
+      "synthetic": true,
+      "rail": "x402",
+      "field_set": "settle_response",
+      "event_observed": true,
+      "values_included": false,
+      "http_header": "PAYMENT-RESPONSE",
+      "public_fields": [
+        "success",
+        "errorReason",
+        "errorMessage",
+        "payer",
+        "transaction",
+        "network",
+        "amount",
+        "extensions"
+      ]
+    }
+  ]
+}

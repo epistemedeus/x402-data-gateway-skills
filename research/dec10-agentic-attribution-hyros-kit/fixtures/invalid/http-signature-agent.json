@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-invalid-http-agent",
+  "note": "Synthetic fixture used to show a rejected Signature-Agent URL.",
+  "hops": [
+    {
+      "hop_id": "hop-invalid-bot",
+      "kind": "web_bot_auth",
+      "sequence": 1,
+      "synthetic": true,
+      "draft_name": "draft-ietf-webbotauth-httpsig-protocol-01",
+      "header_name": "Signature-Agent",
+      "form": "dictionary",
+      "member_url": "http://fixture.example/jwks.json",
+      "tag": "web-bot-auth",
+      "keyid_present": false,
+      "signature_bytes_included": false,
+      "verification_status": "not_performed",
+      "identity_attached": false,
+      "well_known_path_documented": "/.well-known/http-message-signatures-directory"
+    }
+  ]
+}

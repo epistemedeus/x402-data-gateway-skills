@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-play-service-unavailable",
+  "note": "Synthetic fixture. SERVICE_UNAVAILABLE has response value 1 and no referrer fields.",
+  "hops": [
+    {
+      "hop_id": "hop-play-unavailable",
+      "kind": "play_install_referrer",
+      "sequence": 1,
+      "synthetic": true,
+      "library": "com.android.installreferrer:installreferrer:2.2",
+      "retention_days_on_library_page": 90,
+      "response_name": "SERVICE_UNAVAILABLE",
+      "response_value": 1,
+      "server_timestamp_method_on_referrer_details_page": false,
+      "install_version_method_on_referrer_details_page": false,
+      "install_referrer": null,
+      "referrer_click_timestamp_seconds": null,
+      "install_begin_timestamp_seconds": null,
+      "google_play_instant_param": null
+    }
+  ]
+}
