@@ -1,0 +1,485 @@
+{
+  "audit": "w5-public-repo-security",
+  "audited_on": "2026-12-10",
+  "role": "VM 24",
+  "contact_policy": "contact@neomorphic.io",
+  "output_branch": "research/dec10-w5-public-repo-security",
+  "pr_submitted": false,
+  "repos": [
+    {
+      "name": "x402-data-gateway-skills",
+      "html_url": "https://github.com/epistemedeus/x402-data-gateway-skills",
+      "default_branch": "main",
+      "audited_sha": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+      "commit_time": "2026-12-03 21:29:08 -0800",
+      "subject": "Merge pull request #83 from epistemedeus/codex/connector-install-parity-20261204",
+      "visibility_evidence": "LIVE git ls-remote of the public GitHub URL returned refs/heads/main at this SHA"
+    },
+    {
+      "name": "webmcp-lint",
+      "html_url": "https://github.com/epistemedeus/webmcp-lint",
+      "default_branch": "main",
+      "audited_sha": "c5e64f78dbd953331989a32c42911c08232a7345",
+      "commit_time": "2026-12-03 03:59:34 -0800",
+      "subject": "Record the exact upstream action provenance",
+      "visibility": "public",
+      "visibility_evidence": "LIVE GitHub API repository object"
+    },
+    {
+      "name": "a2a-card-lint",
+      "html_url": "https://github.com/epistemedeus/a2a-card-lint",
+      "default_branch": "main",
+      "audited_sha": "f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37",
+      "commit_time": "2026-12-03 02:19:03 -0800",
+      "subject": "Merge pull request #1 from epistemedeus/codex/marketplace-root-v0.1.0",
+      "visibility": "public",
+      "visibility_evidence": "LIVE GitHub API repository object"
+    },
+    {
+      "name": "mcp-wire-check",
+      "html_url": "https://github.com/epistemedeus/mcp-wire-check",
+      "default_branch": "main",
+      "audited_sha": "ac2c364ae73ea11c22b371f73ec5e2985eebc464",
+      "commit_time": "2026-12-03 02:19:07 -0800",
+      "subject": "Merge pull request #1 from epistemedeus/codex/marketplace-root-v0.1.0",
+      "visibility": "public",
+      "visibility_evidence": "LIVE GitHub API repository object"
+    },
+    {
+      "name": "x402-url-extractor",
+      "html_url": "https://github.com/epistemedeus/x402-url-extractor",
+      "default_branch": "master",
+      "audited_sha": "0217bd22e9283b14722594faae102c44cd754aee",
+      "commit_time": "2026-12-04 06:19:25 -0800",
+      "subject": "Merge pull request #320 from epistemedeus/codex/wave17-cards-20261204t1340",
+      "visibility": "public",
+      "visibility_evidence": "LIVE GitHub API repository object; ls-remote listed refs/heads/master and did not list refs/heads/main"
+    }
+  ],
+  "probe": {
+    "when": "2026-12-10",
+    "user_agent": "public-repo-security-audit/2026-12-10 (contact@neomorphic.io)",
+    "extra_header": "X-Pilot-QA: 1",
+    "methods": ["initialize", "notifications/initialized", "tools/list"],
+    "not_sent": ["tools/call", "payment"],
+    "hint_rule": "readOnlyHint and destructiveHint are both booleans and are not both true"
+  },
+  "findings": [
+    {
+      "id": "dollar49-skills-fixture",
+      "repo": "x402-data-gateway-skills",
+      "check": "dollar49",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+      "path": "experiments/cold-agent-funnel-v4/test_run_funnel_v4.py",
+      "line": 223,
+      "summary": "One ASCII $49 occurrence on main, inside the fixture string Formation is $49.00 for ein.llc /skill.md, /start.md, and /llms.txt. The zero-string check fails.",
+      "line_count": 1,
+      "occurrence_count": 1
+    },
+    {
+      "id": "dollar49-webmcp-lint-zero",
+      "repo": "webmcp-lint",
+      "check": "dollar49",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "c5e64f78dbd953331989a32c42911c08232a7345",
+      "summary": "ASCII $49 line count is 0 and occurrence count is 0.",
+      "line_count": 0,
+      "occurrence_count": 0
+    },
+    {
+      "id": "dollar49-a2a-card-lint-zero",
+      "repo": "a2a-card-lint",
+      "check": "dollar49",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37",
+      "summary": "ASCII $49 line count is 0 and occurrence count is 0.",
+      "line_count": 0,
+      "occurrence_count": 0
+    },
+    {
+      "id": "dollar49-mcp-wire-check-zero",
+      "repo": "mcp-wire-check",
+      "check": "dollar49",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "ac2c364ae73ea11c22b371f73ec5e2985eebc464",
+      "summary": "ASCII $49 line count is 0 and occurrence count is 0.",
+      "line_count": 0,
+      "occurrence_count": 0
+    },
+    {
+      "id": "dollar49-x402-url-extractor-zero",
+      "repo": "x402-url-extractor",
+      "check": "dollar49",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "summary": "ASCII $49 line count is 0 and occurrence count is 0 on master.",
+      "line_count": 0,
+      "occurrence_count": 0
+    },
+    {
+      "id": "contact-skills-canonical",
+      "repo": "x402-data-gateway-skills",
+      "check": "contact",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+      "summary": "contact@neomorphic.io occurs 358 times. Non-canonical User-Agent lines: 0. Remaining addresses are test userinfo or fixture mailboxes.",
+      "canonical_hits": 358,
+      "noncanonical_user_agent_lines": 0
+    },
+    {
+      "id": "contact-webmcp-lint-canonical",
+      "repo": "webmcp-lint",
+      "check": "contact",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "c5e64f78dbd953331989a32c42911c08232a7345",
+      "path": "webmcp_lint.py",
+      "line": 39,
+      "summary": "CONTACT and USER_AGENT use contact@neomorphic.io. Canonical hits: 9. Other first-party addresses: 0. Non-canonical User-Agent lines: 0.",
+      "canonical_hits": 9,
+      "noncanonical_user_agent_lines": 0
+    },
+    {
+      "id": "contact-a2a-card-lint-canonical",
+      "repo": "a2a-card-lint",
+      "check": "contact",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37",
+      "path": "a2a_card_lint.py",
+      "line": 25,
+      "summary": "CONTACT and USER_AGENT use contact@neomorphic.io. Canonical hits: 5. Other first-party addresses: 0.",
+      "canonical_hits": 5,
+      "noncanonical_user_agent_lines": 0
+    },
+    {
+      "id": "contact-mcp-wire-check-canonical",
+      "repo": "mcp-wire-check",
+      "check": "contact",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "ac2c364ae73ea11c22b371f73ec5e2985eebc464",
+      "path": "mcp_wire_check.py",
+      "line": 22,
+      "summary": "CONTACT and USER_AGENT use contact@neomorphic.io. Canonical hits: 5. Other first-party addresses: 0.",
+      "canonical_hits": 5,
+      "noncanonical_user_agent_lines": 0
+    },
+    {
+      "id": "contact-extractor-samedaydesk-and-ein",
+      "repo": "x402-url-extractor",
+      "check": "contact",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "summary": "Shipping contact surfaces use contact@samedaydesk.com and support@ein.llc beside contact@neomorphic.io. contact@neomorphic.io hits: 4, including server.js:1940 and order-payments/wallet.js:20. contact@samedaydesk.com hits: 25, of which 11 are shipping source. support@ein.llc shipping hit: order-payments/wallet.js:19.",
+      "canonical_hits": 4,
+      "contact_samedaydesk_hits": 25,
+      "contact_samedaydesk_shipping_lines": [
+        "morpho-position.mjs:145",
+        "morpho-market-underwrite.mjs:164",
+        "morpho-preliquidation-census.mjs:104",
+        "morpho-preliquidation-shadow.mjs:121",
+        "platform-health.mjs:46",
+        "directory-verification.mjs:6",
+        "scripts/page-change-xagent-package.mjs:258",
+        "order-payments/wallet.js:19",
+        ".claude-plugin/marketplace.json:8",
+        ".claude-plugin/marketplace.json:19",
+        "plugins/samedaydesk-extract/.claude-plugin/plugin.json:9"
+      ],
+      "support_ein_shipping_lines": ["order-payments/wallet.js:19"],
+      "locked_by_test": "claude-code-marketplace.test.mjs:155 asserts marketplace owner.email is contact@samedaydesk.com"
+    },
+    {
+      "id": "quickstart-skills-table-files",
+      "repo": "x402-data-gateway-skills",
+      "check": "readme_quickstart",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+      "path": "README.md",
+      "summary": "All 20 skill names in the root README table have skills/<name>/SKILL.md. Cursor deeplink configs decode to the two .mcp.json URLs.",
+      "table_skill_count": 20,
+      "table_missing_skill_md": []
+    },
+    {
+      "id": "quickstart-skills-all-extra-directories",
+      "repo": "x402-data-gateway-skills",
+      "check": "readme_quickstart",
+      "verdict": "insufficient-evidence",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+      "path": "skills",
+      "summary": "skills/ contains 32 directories. 12 have SKILL.md and are absent from the README table. npx skills add --all was not executed, so install scope is insufficient-evidence.",
+      "skill_directory_count": 32,
+      "extra_skill_directories": [
+        "a2a-card-lint",
+        "acp-feed-lint",
+        "agent-storefront-lint",
+        "mcp-registry-lint",
+        "mcp-wire-check",
+        "mpp-and-ucp-check",
+        "neomorphic-lab-doctor",
+        "received-useful-work",
+        "webmcp-lint",
+        "x402-bazaar-check",
+        "x402-cors-and-tags-check",
+        "x402-wire-watch"
+      ]
+    },
+    {
+      "id": "quickstart-a2a-standalone-run-path",
+      "repo": "a2a-card-lint",
+      "check": "readme_quickstart",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37",
+      "path": "README.md",
+      "line": 29,
+      "summary": "README run command python3 actions/a2a-card-lint/a2a_card_lint.py is absent. Executing it exited 2 with No such file or directory. python3 a2a_card_lint.py --help at the repository root exited 0. README.md is byte-identical to the skills monorepo copy, where the same command exited 0. SOURCE.json mirror_layout is upstream directory copied to repository root.",
+      "documented_command_exit": 2,
+      "root_help_exit": 0,
+      "readme_cmp_with_skills_action": "identical"
+    },
+    {
+      "id": "quickstart-mcp-wire-standalone-run-path",
+      "repo": "mcp-wire-check",
+      "check": "readme_quickstart",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "ac2c364ae73ea11c22b371f73ec5e2985eebc464",
+      "path": "README.md",
+      "line": 49,
+      "summary": "README run command python3 actions/mcp-wire-check/mcp_wire_check.py is absent. Executing it exited 2 with No such file or directory. python3 mcp_wire_check.py --help at the repository root exited 0. README.md is byte-identical to the skills monorepo copy, where the same command exited 0.",
+      "documented_command_exit": 2,
+      "root_help_exit": 0,
+      "readme_cmp_with_skills_action": "identical"
+    },
+    {
+      "id": "quickstart-lint-tags-not-main",
+      "repo": "a2a-card-lint",
+      "check": "readme_quickstart",
+      "verdict": "fail",
+      "evidence_class": "LIVE",
+      "summary": "git ls-remote: a2a-card-lint tag v0.1.0 peels to 12c73521b883a58915cf331beac8f5c2778d919c (refs/heads/codex/marketplace-root-v0.1.0), while main is f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37. mcp-wire-check tag v0.1.0 peels to b1bd52d7d8a2f41f021d7a789ea0168e3035f364 (refs/heads/codex/marketplace-root-v0.1.0), while main is ac2c364ae73ea11c22b371f73ec5e2985eebc464. Tag trees were not read.",
+      "also_repo": "mcp-wire-check"
+    },
+    {
+      "id": "quickstart-webmcp-lint-commands",
+      "repo": "webmcp-lint",
+      "check": "readme_quickstart",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "c5e64f78dbd953331989a32c42911c08232a7345",
+      "path": "README.md",
+      "summary": "python3 webmcp_lint.py --help exited 0. python3 -m unittest test_webmcp_lint.py ran 51 tests, OK. VERSION is 2.0.0. Tag v0.2.0 peels to this main SHA. Annotated tag object is 3efd1533b8e44b71ca93e84d64da438ddd15ecbd.",
+      "help_exit": 0,
+      "unittest_ran": 51,
+      "unittest_result": "OK",
+      "tag_v0_2_0_peeled_sha": "c5e64f78dbd953331989a32c42911c08232a7345"
+    },
+    {
+      "id": "quickstart-extractor-local-paths",
+      "repo": "x402-url-extractor",
+      "check": "readme_quickstart",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "path": "README.md",
+      "summary": "Claude marketplace, Goose, Hermes, discovery-drift.mjs, examples/customer-x402, server.js, and package.json paths cited for local quickstart exist. Seven npm run script names cited in the README exist in package.json. Those npm scripts were not executed.",
+      "npm_scripts_cited": [
+        "test:claude-marketplace",
+        "test:claude-marketplace:live",
+        "test:goose-native",
+        "test:goose-native:live",
+        "test:hermes-native",
+        "test:hermes-native:loader",
+        "test:hermes-native:well-known"
+      ],
+      "missing_cited_scripts": []
+    },
+    {
+      "id": "quickstart-extractor-catalog-counts",
+      "repo": "x402-url-extractor",
+      "check": "readme_quickstart",
+      "verdict": "fail",
+      "evidence_class": "LIVE",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "path": "README.md",
+      "line": 82,
+      "summary": "README states Twenty pay-per-call tools, 22 MCP tools, production 23 MCP tools with batch on, and 24 MCP tools if lockfile is also enabled. Unpaid tools/list at https://agents.samedaydesk.com/mcp returned 30 tools, including extract_batch and lockfile_pin_delta. HTTP route counts were not re-counted. Line 463 says twenty-three HTTP method and path pairs; that sentence was not re-counted.",
+      "live_tool_count": 30,
+      "live_includes": ["extract_batch", "lockfile_pin_delta"]
+    },
+    {
+      "id": "quickstart-extractor-smithery-404",
+      "repo": "x402-url-extractor",
+      "check": "readme_quickstart",
+      "verdict": "fail",
+      "evidence_class": "LIVE",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "path": "README.md",
+      "line": 80,
+      "summary": "README links https://smithery.ai/servers/epistemedeus/x402-data-gateway and https://smithery.ai/badge/epistemedeus/x402-data-gateway. Both returned HTTP 404. The HTML title was the words Not found and Smithery.",
+      "statuses": [
+        {"url": "https://smithery.ai/servers/epistemedeus/x402-data-gateway", "status": 404},
+        {"url": "https://smithery.ai/badge/epistemedeus/x402-data-gateway", "status": 404}
+      ]
+    },
+    {
+      "id": "quickstart-marketplace-html-unreadable",
+      "repo": "webmcp-lint",
+      "check": "readme_quickstart",
+      "verdict": "insufficient-evidence",
+      "evidence_class": "LIVE",
+      "summary": "https://github.com/marketplace/actions/webmcp-lint, a2a-card-lint, and mcp-wire-check each returned HTTP 200. The first 8000 bytes had no title element, so listing publication is insufficient-evidence.",
+      "also_repos": ["a2a-card-lint", "mcp-wire-check"]
+    },
+    {
+      "id": "hints-live-five-endpoints",
+      "repo": "x402-url-extractor",
+      "check": "claude_connector_hints",
+      "verdict": "pass",
+      "evidence_class": "LIVE",
+      "summary": "Unpaid tools/list on the five advertised MCP endpoints returned 54 tools. Each had boolean readOnlyHint and boolean destructiveHint. Both-true count is 0. Missing-hint count is 0.",
+      "endpoints": [
+        {
+          "url": "https://agents.samedaydesk.com/mcp",
+          "server_name": "x402-data-gateway",
+          "protocolVersion": "2025-06-18",
+          "initialize_status": 200,
+          "tools_list_status": 200,
+          "tool_count": 30,
+          "pair_counts": {"readOnly_false_destructive_true": 25, "readOnly_false_destructive_false": 3, "readOnly_true_destructive_false": 2}
+        },
+        {
+          "url": "https://samedaydesk.com/mcp",
+          "server_name": "samedaydesk-agent-tools",
+          "protocolVersion": "2025-06-18",
+          "initialize_status": 200,
+          "tools_list_status": 200,
+          "tool_count": 7,
+          "pair_counts": {"readOnly_true_destructive_false": 7},
+          "tool_names": [
+            "check_ai_readiness",
+            "check_agent_readiness",
+            "generate_complete_fix_pack",
+            "plan_taskmarket_delegation",
+            "browse_taskmarket_tasks",
+            "track_taskmarket_task",
+            "project_funnel_evidence"
+          ]
+        },
+        {
+          "url": "https://api.neomorphic.io/commons/mcp",
+          "server_name": "io.github.epistemedeus/neomorphic-commons",
+          "protocolVersion": "2025-06-18",
+          "initialize_status": 200,
+          "tools_list_status": 200,
+          "tool_count": 5,
+          "pair_counts": {"readOnly_false_destructive_false": 1, "readOnly_true_destructive_false": 4},
+          "readOnly_false_destructive_false": ["commons.handoff"]
+        },
+        {
+          "url": "https://ein.llc/mcp",
+          "server_name": "io.github.epistemedeus/ein-llc",
+          "protocolVersion": "2025-06-18",
+          "initialize_status": 200,
+          "tools_list_status": 200,
+          "tool_count": 11,
+          "pair_counts": {"readOnly_false_destructive_false": 3, "readOnly_true_destructive_false": 8},
+          "readOnly_false_destructive_false": ["assess_formation", "prepare_application", "open_paid_intake"]
+        },
+        {
+          "url": "https://agents.samedaydesk.com/mcp/page-change",
+          "server_name": "samedaydesk-page-compare",
+          "protocolVersion": "2025-06-18",
+          "initialize_status": 200,
+          "tools_list_status": 200,
+          "tool_count": 1,
+          "tool_names": ["compare_page_observations"],
+          "pair_counts": {"readOnly_true_destructive_false": 1}
+        }
+      ]
+    },
+    {
+      "id": "hints-gateway-source-matches-live",
+      "repo": "x402-url-extractor",
+      "check": "claude_connector_hints",
+      "verdict": "pass",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "path": "mcp-server.mjs",
+      "line": 1126,
+      "summary": "Paid tools are assigned readOnlyHint false and destructiveHint true, with a comment that settlement can change balances. Live gateway tools/list shows that pair on 25 tools and the free-tool pairs on page_change, careers_board_cold, report_caller_result, trial_read, and recover_paid_result. compare_page_observations annotations in page-change-mcp.mjs match the live page-change endpoint."
+    },
+    {
+      "id": "hints-commons-diagnose-sample-omits-destructive",
+      "repo": "x402-url-extractor",
+      "check": "claude_connector_hints",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "0217bd22e9283b14722594faae102c44cd754aee",
+      "path": "docs/commons-diagnose.md",
+      "line": 79,
+      "summary": "The sample commons.diagnose annotations set readOnlyHint true and openWorldHint true and omit destructiveHint. Live commons.diagnose on https://api.neomorphic.io/commons/mcp sets readOnlyHint true and destructiveHint false."
+    },
+    {
+      "id": "hints-ein-open-paid-intake",
+      "repo": "x402-url-extractor",
+      "check": "claude_connector_hints",
+      "verdict": "insufficient-evidence",
+      "evidence_class": "LIVE",
+      "summary": "https://ein.llc/mcp tool open_paid_intake has readOnlyHint false and destructiveHint false. The implementation is not in the five audited repositories, so whether the call settles funds is insufficient-evidence. Gateway paid tools observed in the same probe are destructiveHint true.",
+      "tool": "open_paid_intake",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "id": "hints-wire-check-omits-hint-rules",
+      "repo": "mcp-wire-check",
+      "check": "claude_connector_hints",
+      "verdict": "fail",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "ac2c364ae73ea11c22b371f73ec5e2985eebc464",
+      "path": "mcp_wire_check.py",
+      "summary": "mcp_wire_check.py contains no readOnlyHint or destructiveHint rule. README checks are initialize, content type, session header, cursor loop, and input schema. A connector can pass this checker while omitting both hints."
+    },
+    {
+      "id": "hints-webmcp-lint-consequential-not-destructive",
+      "repo": "webmcp-lint",
+      "check": "claude_connector_hints",
+      "verdict": "not_applicable",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "c5e64f78dbd953331989a32c42911c08232a7345",
+      "path": "webmcp_lint.py",
+      "summary": "webmcp-lint requires WebMCP annotations.readOnlyHint and annotations.consequentialHint on registerTool. The tree contains no destructiveHint string. It is a page linter, not an MCP connector server."
+    },
+    {
+      "id": "hints-a2a-card-lint-no-mcp-tools",
+      "repo": "a2a-card-lint",
+      "check": "claude_connector_hints",
+      "verdict": "not_applicable",
+      "evidence_class": "FILE_ON_MAIN",
+      "ref": "f7ccf4e466a06a15eb5298fecfa23bbe1c8ccc37",
+      "summary": "a2a-card-lint has no MCP tool registration and no readOnlyHint or destructiveHint fields. It GETs an agent card."
+    },
+    {
+      "id": "hints-task-evidence-server-source-absent",
+      "repo": "x402-data-gateway-skills",
+      "check": "claude_connector_hints",
+      "verdict": "insufficient-evidence",
+      "evidence_class": "LIVE",
+      "summary": "https://samedaydesk.com/mcp, the skills README and .mcp.json URL, listed 7 tools, all readOnlyHint true and destructiveHint false. Server source for samedaydesk-agent-tools is not in the five repositories, so side effects beyond the tool names are insufficient-evidence. The boolean hint rule passed.",
+      "tool_count": 7
+    }
+  ]
+}
