@@ -1,0 +1,3326 @@
+{
+  "role": "Top-40-Catalog-Registry-Audit",
+  "repo": "epistemedeus/x402-data-gateway-skills",
+  "branch": "research/dec10-top40-catalog-registry-audit",
+  "base_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "contact": "contact@neomorphic.io",
+  "user_agent": "CatalogRegistryAudit/1.0 (+https://github.com/epistemedeus/x402-data-gateway-skills; contact@neomorphic.io)",
+  "fetched_on": "2026-12-10",
+  "first_recorded_date_header": "Thu, 10 Dec 2026 10:43:56 GMT",
+  "selection": {
+    "ranked_top_40": "insufficient-evidence",
+    "detail": "No fetched page was treated as an authoritative popularity ranking. agent-tools.cloud/about claims 40 source names. https://blastra.io/directories/mcp-directories.json listed 64 directories when fetched. Those are source_claim discovery aids. This file fully records 40 directories: the eight named in the task, then other public MCP, skill, x402, Action, A2A, and connector surfaces that returned an HTTP status. Order is task order, then the rest. It is not a rank.",
+    "evidence_class": "insufficient-evidence"
+  },
+  "counts": {
+    "directories_with_required_fields": 40,
+    "additional_urls_status_only": 63,
+    "directories_whose_homepage_first_status_was_200": 36
+  },
+  "needles": [
+    "ein.llc",
+    "samedaydesk.com",
+    "neomorphic.io",
+    "x402-doctor",
+    "gpt-action-to-mcp"
+  ],
+  "directories": [
+    {
+      "id": "glama",
+      "name": "Glama MCP registry",
+      "category": "mcp",
+      "primary_url": "https://glama.ai/mcp/servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://glama.ai/mcp/servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://glama.ai/mcp/servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:56 GMT",
+        "fetched_at": "2026-12-10T10:43:55Z",
+        "evidence_class": "LIVE"
+      },
+      "page_title_ascii": "Open-Source MCP Servers - 141,254 in the Glama Registry | Glama",
+      "page_title_note": "The live <title> used a non-ASCII dash before the count. The count 141254 is the page's own figure, not a recount.",
+      "submission": {
+        "format": "Two fetched JSON Schemas. server.json is maintainer GitHub usernames. connector.json is a claim token or legacy maintainer email served at /.well-known/glama.json. The public list API GET https://glama.ai/api/mcp/v1/servers returned HTTP 401 and said an API key is required. No unauthenticated add-server form body was captured.",
+        "urls": [
+          "https://glama.ai/mcp/schemas/server.json",
+          "https://glama.ai/mcp/schemas/connector.json"
+        ],
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "documents": [
+          {
+            "url": "https://glama.ai/mcp/schemas/server.json",
+            "http_status": 200,
+            "bytes": 345,
+            "sha256": "7f652273293b658bcf9156646745c3aa9c42edcbd179ee126361e462814f1508",
+            "schema_id": "https://glama.ai/mcp/schemas/server.json",
+            "draft": "http://json-schema.org/draft-07/schema#",
+            "required": [
+              "maintainers"
+            ],
+            "properties": {
+              "maintainers": "array of unique GitHub username strings"
+            }
+          },
+          {
+            "url": "https://glama.ai/mcp/schemas/connector.json",
+            "http_status": 200,
+            "bytes": 1310,
+            "sha256": "469ff38baa8f68f548ed460a1b24b2f43b37d5f403d034cb1d322094612a5373",
+            "schema_id": "https://glama.ai/mcp/schemas/connector.json",
+            "draft": "http://json-schema.org/draft-07/schema#",
+            "anyOf_required": [
+              [
+                "claim"
+              ],
+              [
+                "maintainers"
+              ]
+            ],
+            "properties": {
+              "claim": "string or array matching ^glama_claim_[A-Za-z0-9_-]{32}$, array maxItems 20",
+              "maintainers": "deprecated array of objects with required email"
+            }
+          }
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No unauthenticated search body contained this string. The HTML search URL was not separately fetched for this needle."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://glama.ai/mcp/servers?search=samedaydesk.com returned HTTP 200 and the fetched body did not contain the string. The page is a client-rendered directory, so a complete negative is not established."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Not checked with a dedicated Glama search URL in this run."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Not checked with a dedicated Glama search URL in this run."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://glama.ai/mcp/servers/brasspage/gpt-action-to-mcp returned HTTP 200. Visible text names the listing gpt-action-mcp-demo by brasspage and says it has no deployable release on Glama. The path contains gpt-action-to-mcp."
+        }
+      }
+    },
+    {
+      "id": "smithery",
+      "name": "Smithery",
+      "category": "mcp",
+      "primary_url": "https://smithery.ai/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://smithery.ai/",
+        "first_status": 308,
+        "first_location": "https://www.smithery.ai/",
+        "followed_status": 200,
+        "final_url": "https://www.smithery.ai/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:56 GMT",
+        "fetched_at": "2026-12-10T10:43:56Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://smithery.ai/servers",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://www.smithery.ai/servers",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:46 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        },
+        {
+          "method": "GET",
+          "request_url": "https://smithery.ai/future",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://www.smithery.ai/future",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:46 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        },
+        {
+          "request_url": "https://smithery.ai/new",
+          "first_status": 404,
+          "followed_status": 404,
+          "final_url": "https://www.smithery.ai/new",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET https://smithery.ai/new returned HTTP 404. The /future page says connection-management services shut down on 31 October 2026 and that smithery.ai remains a public non-proxied directory powered by Arcade. No replacement publish form was found in the fetched pages.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No current Smithery server.json or server-card schema URL returned a document in this run. Older publish docs were not re-fetched after /new returned 404."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://smithery.ai/servers?q=ein.llc returned HTTP 200. The HTML included the text 215 servers and a server list beginning at Airtable. None of the five needles appeared in that response body. The q parameter is not shown to filter the list, so this is absence from the fetched document, which presented itself as 215 servers."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "Same fetched /servers?q=ein.llc document did not contain this string."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "Same fetched document did not contain this string."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "Same fetched document did not contain this string."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "Same fetched document did not contain this string."
+        }
+      }
+    },
+    {
+      "id": "pulsemcp",
+      "name": "PulseMCP",
+      "category": "mcp",
+      "primary_url": "https://www.pulsemcp.com/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://www.pulsemcp.com/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://www.pulsemcp.com/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:56 GMT",
+        "fetched_at": "2026-12-10T10:43:56Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://www.pulsemcp.com/submit",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://www.pulsemcp.com/submit",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:46 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "The /submit page is open and says submissions and changes are temporarily paused. It says it is not accepting new MCP server or client submissions and is not changing existing listings. It tells publishers to use the Official MCP Registry and says PulseMCP will pick listings up automatically once submissions reopen. No reopening date is on the page.",
+        "url": "https://www.pulsemcp.com/submit",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "The paused submit page does not publish a field schema. Historical form fields were not on the fetched page."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://www.pulsemcp.com/api/servers?q=ein.llc returned HTTP 404. The 404 HTML contains the query only because it is in the URL, which is not a listing. The server index itself was not searched."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://www.pulsemcp.com/api/servers?q=ein.llc returned HTTP 404. The 404 HTML contains the query only because it is in the URL, which is not a listing. The server index itself was not searched."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://www.pulsemcp.com/api/servers?q=ein.llc returned HTTP 404. The 404 HTML contains the query only because it is in the URL, which is not a listing. The server index itself was not searched."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://www.pulsemcp.com/api/servers?q=ein.llc returned HTTP 404. The 404 HTML contains the query only because it is in the URL, which is not a listing. The server index itself was not searched."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://www.pulsemcp.com/api/servers?q=ein.llc returned HTTP 404. The 404 HTML contains the query only because it is in the URL, which is not a listing. The server index itself was not searched."
+        }
+      }
+    },
+    {
+      "id": "mcp-so",
+      "name": "mcp.so",
+      "category": "mcp",
+      "primary_url": "https://mcp.so/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://mcp.so/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://mcp.so/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:57 GMT",
+        "fetched_at": "2026-12-10T10:43:56Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://mcp.so/submit",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://mcp.so/submit",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:46 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET /submit returned HTTP 200, title Submit your project. Visible labels include submission types MCP Server, Remote Server, and MCP Client, fields Repository URL and Name, and a paid submission at $69 with the text Publish immediately without review and Pay and submit automatically. A separate free price was not in the extracted visible strings.",
+        "url": "https://mcp.so/submit",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "No JSON Schema document was fetched. The form fields visible on /submit are the metadata the page asks for: submission type, Repository URL, Name, plus the paid-submission control."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://mcp.so/api/search?q=ein.llc returned HTTP 404 Page not found. The public submit page did not contain the five needles. A directory search that returns listings was not captured."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://mcp.so/api/search?q=ein.llc returned HTTP 404 Page not found. The public submit page did not contain the five needles. A directory search that returns listings was not captured."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://mcp.so/api/search?q=ein.llc returned HTTP 404 Page not found. The public submit page did not contain the five needles. A directory search that returns listings was not captured."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://mcp.so/api/search?q=ein.llc returned HTTP 404 Page not found. The public submit page did not contain the five needles. A directory search that returns listings was not captured."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET https://mcp.so/api/search?q=ein.llc returned HTTP 404 Page not found. The public submit page did not contain the five needles. A directory search that returns listings was not captured."
+        }
+      }
+    },
+    {
+      "id": "modelcontextprotocol-servers",
+      "name": "modelcontextprotocol/servers",
+      "category": "mcp",
+      "primary_url": "https://github.com/modelcontextprotocol/servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/modelcontextprotocol/servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/modelcontextprotocol/servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:57 GMT",
+        "fetched_at": "2026-12-10T10:43:57Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "README.md on main says this repository houses reference servers maintained by the MCP steering group and points publishers to https://registry.modelcontextprotocol.io/. CONTRIBUTING.md on main says the repository accepts issues, not pull requests, for people outside the maintainers.",
+        "urls": [
+          "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md",
+          "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/CONTRIBUTING.md"
+        ],
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "This README is not a metadata schema. Reference servers are named in the README (Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking, Time). Third-party listing metadata belongs to the Official MCP Registry server.json schema."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (10844 bytes) does not contain any of the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (10844 bytes) does not contain any of the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (10844 bytes) does not contain any of the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (10844 bytes) does not contain any of the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (10844 bytes) does not contain any of the five needles."
+        }
+      }
+    },
+    {
+      "id": "punkpeye-awesome-mcp-servers",
+      "name": "punkpeye/awesome-mcp-servers",
+      "category": "mcp",
+      "primary_url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:57 GMT",
+        "fetched_at": "2026-12-10T10:43:57Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Pull request that edits README.md. CONTRIBUTING.md requires one server per line, alphabetical within a category, a name linked to a public GitHub repository, and a short description. Remote-only servers are out of scope and are sent to awesome-remote-mcp-servers. PRs must include a backlink to a https://glama.ai/mcp/servers listing.",
+        "url": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/CONTRIBUTING.md",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "No JSON Schema. The line shape required by CONTRIBUTING.md is: server name linked to its repository, a brief description, and a category heading."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET raw README.md on main returned HTTP 200, 1787431 characters. None of the five needles occur in that file."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET raw README.md on main returned HTTP 200, 1787431 characters. None of the five needles occur in that file."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET raw README.md on main returned HTTP 200, 1787431 characters. None of the five needles occur in that file."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET raw README.md on main returned HTTP 200, 1787431 characters. None of the five needles occur in that file."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET raw README.md on main returned HTTP 200, 1787431 characters. None of the five needles occur in that file."
+        }
+      }
+    },
+    {
+      "id": "coinbase-x402",
+      "name": "coinbase/x402",
+      "category": "x402",
+      "primary_url": "https://github.com/coinbase/x402",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/coinbase/x402",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/coinbase/x402",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+        "fetched_at": "2026-12-10T10:43:57Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://github.com/x402-foundation/x402",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://github.com/x402-foundation/x402",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:44:10 GMT",
+          "fetched_at": "2026-12-10T10:44:10Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Not a service directory. README.md on coinbase/x402 main says the repository moved under the x402 Foundation and that coinbase/x402 is now a development fork. Issues and PRs were transferred to https://github.com/x402-foundation/x402. Both GitHub HTML URLs returned HTTP 200. GET https://x402.org/ecosystem returned HTTP 404.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "The bazaar discovery extension fetched from https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md (HTTP 200) is the catalog metadata for x402 resources. It says a 402 response extensions.bazaar object has info (discovery data: HTTP method or MCP tool name, input parameters, output format) and schema (JSON Schema for info). info.input is a discriminated union with type http for HTTP endpoints. This file is the extension spec, not a directory listing schema for coinbase/x402 itself."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "coinbase/x402 README.md (9717 bytes) and x402-foundation/x402 README.md (9450 bytes) do not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "coinbase/x402 README.md (9717 bytes) and x402-foundation/x402 README.md (9450 bytes) do not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "coinbase/x402 README.md (9717 bytes) and x402-foundation/x402 README.md (9450 bytes) do not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "coinbase/x402 README.md (9717 bytes) and x402-foundation/x402 README.md (9450 bytes) do not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "coinbase/x402 README.md (9717 bytes) and x402-foundation/x402 README.md (9450 bytes) do not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "claude-connectors-directory",
+      "name": "Claude Connectors Directory",
+      "category": "connectors",
+      "primary_url": "https://claude.ai/directory",
+      "http": {
+        "method": "GET",
+        "request_url": "https://claude.ai/directory",
+        "first_status": 403,
+        "first_location": null,
+        "followed_status": 403,
+        "final_url": "https://claude.ai/directory",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+        "fetched_at": "2026-12-10T10:43:58Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://claude.com/docs/connectors/building/submission",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://claude.com/docs/connectors/building/submission",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+          "fetched_at": "2026-12-10T10:43:58Z",
+          "evidence_class": "LIVE"
+        },
+        {
+          "method": "GET",
+          "request_url": "https://claude.com/docs/directory/publish",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://claude.com/docs/directory/publish",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:46 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "The directory URL returned HTTP 403 with title Just a moment (challenge page). The public docs returned HTTP 200 as Markdown at https://claude.com/docs/connectors/building/submission.md (14747 bytes) and https://claude.com/docs/directory/publish.md (12033 bytes). Submission is a signed-in portal at https://claude.ai/directory/manage. Choose Submit new, then MCP connector. The portal steps named in the doc are Connection, Tools, Listing, Use cases, Company, Authentication, Data handling, Test and launch, Compliance, Review and submit. Remote HTTPS only. Paid Claude plan required. Local MCPB listings are deprecated.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "source_url": "https://claude.com/docs/connectors/building/submission.md",
+        "listing_fields": {
+          "connection_url": "https URL, or multiple URLs, or a URL pattern",
+          "tools": "synced from the server; each tool needs title and readOnlyHint or destructiveHint",
+          "server_name": "max 100 characters",
+          "one_liner": "max 200 characters",
+          "description": "max 2000 characters",
+          "categories": "1 to 5",
+          "documentation_url": "required in the materials list",
+          "privacy_policy_url": "required in the materials list",
+          "support_contact": "required",
+          "icon": "required",
+          "slug": "permanent once published",
+          "use_cases": "primary use cases, prerequisites, read and/or write",
+          "company": "company name, website, primary contact",
+          "authentication": "requirement and method; OAuth client id and secret only if Anthropic holds the client",
+          "data_handling": "own API, partner proxy, or third party; health data; sponsored content",
+          "compliance": "seven acknowledgments, all required",
+          "mcp_app_screenshots": "PNG, width at least 1000px, 3 to 5 images, optional for non-app connectors"
+        }
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The directory UI returned HTTP 403, so listing search was not possible. The fetched submission and publish Markdown do not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The directory UI returned HTTP 403, so listing search was not possible. The fetched submission and publish Markdown do not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The directory UI returned HTTP 403, so listing search was not possible. The fetched submission and publish Markdown do not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The directory UI returned HTTP 403, so listing search was not possible. The fetched submission and publish Markdown do not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The directory UI returned HTTP 403, so listing search was not possible. The fetched submission and publish Markdown do not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "official-mcp-registry",
+      "name": "Official MCP Registry",
+      "category": "mcp",
+      "primary_url": "https://registry.modelcontextprotocol.io/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://registry.modelcontextprotocol.io/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://registry.modelcontextprotocol.io/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+        "fetched_at": "2026-12-10T10:43:58Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://registry.modelcontextprotocol.io/v0/servers?limit=1",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://registry.modelcontextprotocol.io/v0/servers?limit=1",
+          "content_type": "application/json",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:46Z",
+          "evidence_class": "LIVE"
+        },
+        {
+          "method": "GET",
+          "request_url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
+          "content_type": "application/json",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Publish with the mcp-publisher CLI from the server project, not by a pull request to the registry repository. Quickstart fetched from https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/modelcontextprotocol-io/quickstart.mdx returned HTTP 200. It says the registry is in preview. Remote-only servers are described in that file. The registry README says adding server.json to the registry repo does not publish a server.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "http_status": 200,
+        "bytes": 22090,
+        "sha256": "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0",
+        "schema_id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "draft": "http://json-schema.org/draft-07/schema#",
+        "root_ref": "#/definitions/ServerDetail",
+        "server_detail_required": [
+          "name",
+          "description",
+          "version"
+        ],
+        "server_detail_properties": [
+          "$schema",
+          "_meta",
+          "description",
+          "icons",
+          "name",
+          "packages",
+          "remotes",
+          "repository",
+          "title",
+          "version",
+          "websiteUrl"
+        ],
+        "repository_required": [
+          "url",
+          "source"
+        ],
+        "package_required": [
+          "registryType",
+          "identifier",
+          "transport"
+        ],
+        "remote_transport": "StreamableHttpTransport or SseTransport, each required type and url, plus optional headers and variables",
+        "streamable_http_type_enum": [
+          "streamable-http"
+        ],
+        "sse_type_enum": [
+          "sse"
+        ],
+        "stdio_required": [
+          "type"
+        ],
+        "description_constraint_from_quickstart_context": "ServerDetail.description is a string. This audit did not re-copy a maxLength from the schema file into this row; the schema file itself is the authority at the sha256 above."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "Bare search count was 0. GET /v0.1/servers?search=io.github.epistemedeus/ein-llc&limit=5 returned HTTP 200, metadata.count 5. The first row name was io.github.epistemedeus/ein-llc version 2026.09.24, isLatest false, status active, remote https://ein.llc/mcp. nextCursor text included io.github.epistemedeus/ein-llc:2026.12.3. Not every version body was stored."
+        },
+        "samedaydesk.com": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "Bare search on /v0/servers and /v0.1/servers returned count 0 (response body 38 bytes, no server rows). GET /v0.1/servers?search=com.samedaydesk&limit=10 returned count 1: name com.samedaydesk/task-evidence, title SameDayDesk agent tools, version 1.2.0, websiteUrl https://samedaydesk.com, remote https://samedaydesk.com/mcp, status active, publishedAt 2026-10-10T11:03:41.415815Z."
+        },
+        "neomorphic.io": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "Bare domain search returned count 0. GET /v0.1/servers?search=io.github.epistemedeus/neomorphic-commons&limit=5 returned count 1: name io.github.epistemedeus/neomorphic-commons, title Neomorphic Commons, version 1.0.0, websiteUrl https://neomorphic.io/commons/, remote https://api.neomorphic.io/commons/mcp, status active, publishedAt 2026-12-03T10:41:42.619366Z."
+        },
+        "x402-doctor": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET /v0/servers?search=x402-doctor&version=latest&limit=20 returned count 2, both isLatest true and status active: com.twelvepermissions/x402-doctor 1.0.0 at https://x402-doctor.tsharpe.workers.dev/mcp, and io.github.Fizzl13/x402-doctor 1.0.3 at https://x402-doctor.fizzl.eu/mcp. Neither remote host is neomorphic.io."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET /v0/servers and /v0.1/servers?search=gpt-action-to-mcp&limit=5 returned HTTP 200 and metadata.count 0."
+        }
+      }
+    },
+    {
+      "id": "github-mcp-registry",
+      "name": "GitHub MCP Registry org",
+      "category": "mcp",
+      "primary_url": "https://github.com/mcp",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/mcp",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/mcp",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:44 GMT",
+        "fetched_at": "2026-12-10T10:43:58Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The GitHub org page title is MCP Registry. Publishing instructions captured in this run are the Official MCP Registry quickstart, not a separate form on github.com/mcp. Whether the org auto-mirrors registry entries was not re-derived from an org README.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No org-level schema file was fetched. The related server.json schema is the Official MCP Registry schema."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The org HTML page was not grepped for the five needles. Listing status is not established from the title fetch alone."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The org HTML page was not grepped for the five needles. Listing status is not established from the title fetch alone."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The org HTML page was not grepped for the five needles. Listing status is not established from the title fetch alone."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The org HTML page was not grepped for the five needles. Listing status is not established from the title fetch alone."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The org HTML page was not grepped for the five needles. Listing status is not established from the title fetch alone."
+        }
+      }
+    },
+    {
+      "id": "mcpservers-org",
+      "name": "mcpservers.org",
+      "category": "mcp",
+      "primary_url": "https://mcpservers.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://mcpservers.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://mcpservers.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+        "fetched_at": "2026-12-10T10:43:58Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://mcpservers.org/submit",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://mcpservers.org/submit",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Web form at /submit. Visible fields: Server Name, Category (Development, Productivity, Database, Search, Web Scraping, File System, Version Control, Communication, Cloud Service, Cloud Storage, Marketing, Finance, Design, Memory, Other), Short Description, Repository or Website or Documentation, Official MCP Registry Name (optional), a remote-connections checkbox, Contact Email, and a plan. Free is $0 with review within 2 weeks. Premium is $39 one-time with review within 24 hours, an official badge, search priority, and a dofollow link.",
+        "url": "https://mcpservers.org/submit",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "No JSON Schema URL was fetched. The form fields above are the submission metadata."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page text did not contain the five needles. The server index was not queried through a search API."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page text did not contain the five needles. The server index was not queried through a search API."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page text did not contain the five needles. The server index was not queried through a search API."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page text did not contain the five needles. The server index was not queried through a search API."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page text did not contain the five needles. The server index was not queried through a search API."
+        }
+      }
+    },
+    {
+      "id": "docker-mcp-catalog",
+      "name": "Docker MCP Catalog",
+      "category": "mcp",
+      "primary_url": "https://hub.docker.com/mcp",
+      "http": {
+        "method": "GET",
+        "request_url": "https://hub.docker.com/mcp",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://hub.docker.com/mcp",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:58 GMT",
+        "fetched_at": "2026-12-10T10:43:58Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://github.com/docker/mcp-registry",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://github.com/docker/mcp-registry",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:43:59 GMT",
+          "fetched_at": "2026-12-10T10:43:58Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Pull request to https://github.com/docker/mcp-registry adding servers/<name>/server.yaml. CONTRIBUTING.md describes local containerized servers and remote streamable-http or sse servers. Remote servers can skip a Dockerfile. PRs need Docker team review. A Google form is linked for test credentials. task wizard and task create are the documented generators.",
+        "url": "https://raw.githubusercontent.com/docker/mcp-registry/main/CONTRIBUTING.md",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "GET server.schema.json and docs/server-yaml-schema.json on main returned HTTP 404. The example server.yaml in CONTRIBUTING.md has keys name, image, type, meta.category, meta.tags, about.title, about.description, about.icon, source.project, source.commit, and config with description, secrets, env, and parameters."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The catalog HTML and the servers tree were not grepped. CONTRIBUTING.md does not contain the five needles. Absence from the catalog is not established."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The catalog HTML and the servers tree were not grepped. CONTRIBUTING.md does not contain the five needles. Absence from the catalog is not established."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The catalog HTML and the servers tree were not grepped. CONTRIBUTING.md does not contain the five needles. Absence from the catalog is not established."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The catalog HTML and the servers tree were not grepped. CONTRIBUTING.md does not contain the five needles. Absence from the catalog is not established."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The catalog HTML and the servers tree were not grepped. CONTRIBUTING.md does not contain the five needles. Absence from the catalog is not established."
+        }
+      }
+    },
+    {
+      "id": "cline-mcp-marketplace",
+      "name": "Cline MCP Marketplace",
+      "category": "mcp",
+      "primary_url": "https://github.com/cline/mcp-marketplace",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/cline/mcp-marketplace",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/cline/mcp-marketplace",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:59 GMT",
+        "fetched_at": "2026-12-10T10:43:59Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "GitHub issue using .github/ISSUE_TEMPLATE/mcp-server-submission.yml. README says the team aims to review within a couple of days.",
+        "url": "https://raw.githubusercontent.com/cline/mcp-marketplace/main/.github/ISSUE_TEMPLATE/mcp-server-submission.yml",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "required_labels": [
+          "GitHub Repository URL",
+          "Logo Image (400x400 PNG)",
+          "Installation Testing checkbox that Cline can set up the server from README.md and/or llms-install.md",
+          "The server is stable and ready for public use"
+        ],
+        "optional_labels": [
+          "Additional Information"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The issue tracker and marketplace index were not searched. README.md (5049 bytes) does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The issue tracker and marketplace index were not searched. README.md (5049 bytes) does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The issue tracker and marketplace index were not searched. README.md (5049 bytes) does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The issue tracker and marketplace index were not searched. README.md (5049 bytes) does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The issue tracker and marketplace index were not searched. README.md (5049 bytes) does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "lobehub-mcp",
+      "name": "LobeHub MCP marketplace",
+      "category": "mcp",
+      "primary_url": "https://lobehub.com/mcp",
+      "http": {
+        "method": "GET",
+        "request_url": "https://lobehub.com/mcp",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://lobehub.com/mcp",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:43:59 GMT",
+        "fetched_at": "2026-12-10T10:43:59Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Page title is MCP Server Marketplace. The fetched HTML was 503812 bytes and was not reduced to a submission form.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No LobeHub listing schema document was isolated from the page."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched HTML was not confirmed as a complete catalog, and a search API was not called."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched HTML was not confirmed as a complete catalog, and a search API was not called."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched HTML was not confirmed as a complete catalog, and a search API was not called."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched HTML was not confirmed as a complete catalog, and a search API was not called."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched HTML was not confirmed as a complete catalog, and a search API was not called."
+        }
+      }
+    },
+    {
+      "id": "cursor-marketplace",
+      "name": "Cursor Marketplace",
+      "category": "mcp",
+      "primary_url": "https://cursor.com/marketplace",
+      "http": {
+        "method": "GET",
+        "request_url": "https://cursor.com/marketplace",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://cursor.com/marketplace",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:02 GMT",
+        "fetched_at": "2026-12-10T10:43:59Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://cursor.com/marketplace/publish",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://cursor.com/marketplace/publish",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET https://cursor.com/marketplace/publish returned HTTP 200 with title Publish a Cursor Marketplace Plugin. After scripts were stripped, the visible text was navigation chrome and did not include the form fields. The publish flow body is not in the extracted text.",
+        "url": "https://cursor.com/marketplace/publish",
+        "http_status": 200,
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No plugin manifest schema was extracted from the publish page."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Marketplace search was not executed. cursor.directory, a different site, returned HTTP 429 and is not this row."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Marketplace search was not executed. cursor.directory, a different site, returned HTTP 429 and is not this row."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Marketplace search was not executed. cursor.directory, a different site, returned HTTP 429 and is not this row."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Marketplace search was not executed. cursor.directory, a different site, returned HTTP 429 and is not this row."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Marketplace search was not executed. cursor.directory, a different site, returned HTTP 429 and is not this row."
+        }
+      }
+    },
+    {
+      "id": "punkpeye-awesome-remote",
+      "name": "punkpeye/awesome-remote-mcp-servers",
+      "category": "mcp",
+      "primary_url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:02 GMT",
+        "fetched_at": "2026-12-10T10:44:02Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Pull request. CONTRIBUTING.md requires a public URL that answers MCP initialize, a server anyone can use, Streamable HTTP or SSE, and a Glama connector listing with the badge. The website must link back to that Glama connector. CI checks initialize.",
+        "url": "https://raw.githubusercontent.com/punkpeye/awesome-remote-mcp-servers/main/CONTRIBUTING.md",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "README table columns observed on the sibling jaw9c list are Name, Category, URL, Authentication, Maintainer. This repo's README was fetched (796263 bytes) but the column header was not re-copied here. The contribution rules above are the submission metadata."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "jaw9c-awesome-remote",
+      "name": "jaw9c/awesome-remote-mcp-servers",
+      "category": "mcp",
+      "primary_url": "https://github.com/jaw9c/awesome-remote-mcp-servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/jaw9c/awesome-remote-mcp-servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/jaw9c/awesome-remote-mcp-servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:03 GMT",
+        "fetched_at": "2026-12-10T10:44:02Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The README is a curated table. A separate CONTRIBUTING.md was not fetched for this fork. Inclusion criteria in the README prefer official servers, production readiness, active maintenance, and OAuth 2.0 or API key support.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "columns": [
+          "Name",
+          "Category",
+          "URL",
+          "Authentication",
+          "Maintainer"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (23391 bytes) does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (23391 bytes) does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (23391 bytes) does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (23391 bytes) does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (23391 bytes) does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "tensorblock-awesome-mcp",
+      "name": "TensorBlock awesome-mcp-servers",
+      "category": "mcp",
+      "primary_url": "https://github.com/TensorBlock/awesome-mcp-servers",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/TensorBlock/awesome-mcp-servers",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/TensorBlock/awesome-mcp-servers",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:03 GMT",
+        "fetched_at": "2026-12-10T10:44:03Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Pull request into docs/*.md, or a GitHub issue from .github/ISSUE_TEMPLATE/add-mcp-server.yml. README says the index has 7747 unique MCP server links and that the full directory lives in docs, data/catalog.json, and a registry MCP server. Hosted API named in the README: https://mcp-index.tensorblock.co. GET https://mcp-index.tensorblock.co/api/search?q=ein.llc returned HTTP 404.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "issue_form_labels": [
+          "Server name (required)",
+          "Project URL (required)",
+          "Best category (required)",
+          "What can an agent do with this server? (required)",
+          "Install or connection instructions",
+          "Transport",
+          "Auth requirements",
+          "Known supported clients",
+          "License",
+          "Duplicate-search checkbox (required)"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "README.md was fetched and does not contain the five needles, but the catalog is in docs/*.md and data/catalog.json, which were not grepped. The hosted search URL tried returned HTTP 404."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "README.md was fetched and does not contain the five needles, but the catalog is in docs/*.md and data/catalog.json, which were not grepped. The hosted search URL tried returned HTTP 404."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "README.md was fetched and does not contain the five needles, but the catalog is in docs/*.md and data/catalog.json, which were not grepped. The hosted search URL tried returned HTTP 404."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "README.md was fetched and does not contain the five needles, but the catalog is in docs/*.md and data/catalog.json, which were not grepped. The hosted search URL tried returned HTTP 404."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "README.md was fetched and does not contain the five needles, but the catalog is in docs/*.md and data/catalog.json, which were not grepped. The hosted search URL tried returned HTTP 404."
+        }
+      }
+    },
+    {
+      "id": "mcp-directory",
+      "name": "MCP.Directory",
+      "category": "mcp",
+      "primary_url": "https://mcp.directory/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://mcp.directory/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://mcp.directory/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:03 GMT",
+        "fetched_at": "2026-12-10T10:44:03Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://mcp.directory/submit",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://mcp.directory/submit",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Web form. Required GitHub Repository URL. Optional npm package, PyPI package, short description, and email. The page says metadata is pulled from GitHub and review is within 24 hours. Claim of an existing registry-imported listing is by email.",
+        "url": "https://mcp.directory/submit",
+        "http_status": 200,
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "fields": [
+          "GitHub Repository URL (required)",
+          "npm Package (optional)",
+          "PyPI Package (optional)",
+          "Short Description (optional)",
+          "Your Email (optional)"
+        ],
+        "auto_pulled": [
+          "name",
+          "description",
+          "language",
+          "license",
+          "tools",
+          "README",
+          "stars"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page was read. The server index was not searched."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page was read. The server index was not searched."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page was read. The server index was not searched."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page was read. The server index was not searched."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The submit page was read. The server index was not searched."
+        }
+      }
+    },
+    {
+      "id": "aibase-mcp",
+      "name": "AIBase MCP directory",
+      "category": "mcp",
+      "primary_url": "https://mcp.aibase.com/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://mcp.aibase.com/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://mcp.aibase.com/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:04 GMT",
+        "fetched_at": "2026-12-10T10:44:03Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "request_url": "https://mcp.aibase.com/submit",
+          "followed_status": 500,
+          "evidence_class": "LIVE",
+          "note": "Phase-2 fetch of /submit returned HTTP 500, 14675 bytes."
+        }
+      ],
+      "submission": {
+        "format": "GET /submit returned HTTP 500 in the phase-2 fetch. The homepage returned HTTP 200. The form fields were not readable.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No schema was recovered from the HTTP 500 submit response."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Homepage and a failed submit response were fetched. No listing search was run."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Homepage and a failed submit response were fetched. No listing search was run."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Homepage and a failed submit response were fetched. No listing search was run."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Homepage and a failed submit response were fetched. No listing search was run."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Homepage and a failed submit response were fetched. No listing search was run."
+        }
+      }
+    },
+    {
+      "id": "opentools-mcp",
+      "name": "OpenTools MCP",
+      "category": "mcp",
+      "primary_url": "https://opentools.ai/mcp",
+      "http": {
+        "method": "GET",
+        "request_url": "https://opentools.ai/mcp",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://opentools.ai/mcp",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:04 GMT",
+        "fetched_at": "2026-12-10T10:44:04Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://opentools.ai/friends/launch-mcp",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://opentools.ai/friends/launch-mcp",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET /friends/launch-mcp returned HTTP 200. Visible copy describes a launch listing with a preview mcpServers JSON object containing a url. The page says it is checking sign-in. Field names of the signed-in form were not in the stripped text.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "The only structured example in the stripped page is an mcpServers object with a url string. That is an install example, not a directory record schema."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No search API was called."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No search API was called."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No search API was called."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No search API was called."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "No search API was called."
+        }
+      }
+    },
+    {
+      "id": "modelscope-mcp",
+      "name": "ModelScope MCP Square",
+      "category": "mcp",
+      "primary_url": "https://modelscope.cn/mcp",
+      "http": {
+        "method": "GET",
+        "request_url": "https://modelscope.cn/mcp",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://modelscope.cn/mcp",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:06 GMT",
+        "fetched_at": "2026-12-10T10:44:04Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "HTTP 200 HTML shell. Canonical link in the page is https://www.modelscope.cn/mcp. Title is MCP Square. The body is a JavaScript app shell. A create-server URL was not fetched.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "window.MODELSCOPE_DEMO_SCHEMA_VERSION in the shell is 0.0.2. That is not an MCP listing schema."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The shell does not contain the catalog rows."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The shell does not contain the catalog rows."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The shell does not contain the catalog rows."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The shell does not contain the catalog rows."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The shell does not contain the catalog rows."
+        }
+      }
+    },
+    {
+      "id": "clawhub",
+      "name": "ClawHub",
+      "category": "skills",
+      "primary_url": "https://clawhub.ai/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://clawhub.ai/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://clawhub.ai/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:06 GMT",
+        "fetched_at": "2026-12-10T10:44:06Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://docs.openclaw.ai/clawhub/publishing",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://docs.openclaw.ai/clawhub/publishing",
+          "content_type": "text/markdown",
+          "date_header": "Thu, 10 Dec 2026 10:41:48 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Docs page https://docs.openclaw.ai/clawhub/publishing returned HTTP 200. The publishing section says to sign in and run clawhub skill publish with a skill folder, --slug, --name, and optional --owner. The release stays pending until security checks pass. The fetched HTML is a large docs shell; the CLI flags above are the submission format that was readable.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "Skill folder metadata follows the Agent Skills SKILL.md frontmatter (see the skills.sh row for the field table fetched from agentskills.io). ClawHub adds slug, name, owner, and an automatic or explicit version. A separate ClawHub JSON Schema URL was not fetched."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The ClawHub homepage was not searched. The docs page was not grepped to completion for the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The ClawHub homepage was not searched. The docs page was not grepped to completion for the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The ClawHub homepage was not searched. The docs page was not grepped to completion for the five needles."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The ClawHub homepage was not searched. The docs page was not grepped to completion for the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The ClawHub homepage was not searched. The docs page was not grepped to completion for the five needles."
+        }
+      }
+    },
+    {
+      "id": "chatgpt-plugins",
+      "name": "ChatGPT plugin and apps directory",
+      "category": "action",
+      "primary_url": "https://chatgpt.com/apps",
+      "http": {
+        "method": "GET",
+        "request_url": "https://chatgpt.com/apps",
+        "first_status": 301,
+        "first_location": "/apps/",
+        "followed_status": 200,
+        "final_url": "https://chatgpt.com/apps/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:06Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://developers.openai.com/plugins/deploy/submission",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://developers.openai.com/plugins/deploy/submission",
+          "content_type": "text/markdown",
+          "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+          "fetched_at": "2026-12-10T10:44:07Z",
+          "evidence_class": "LIVE"
+        },
+        {
+          "method": "GET",
+          "request_url": "https://learn.chatgpt.com/docs/plugins",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://learn.chatgpt.com/docs/plugins",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:47 GMT",
+          "fetched_at": "2026-12-10T10:41:47Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET https://chatgpt.com/apps returned first-hop HTTP 301 to /apps/ and followed HTTP 200. The body is the ChatGPT web app shell, title ChatGPT. GET https://developers.openai.com/plugins/deploy/submission returned HTTP 200. The docs say to upload a plugin ZIP, resolve automated checks, and submit for review. A remote MCP server URL and authentication settings go in the ZIP. The portal path described is Plugins, Upload new or existing plugin, verified developer identity, then domain verification and a tool scan. GET https://learn.chatgpt.com/docs/plugins returned HTTP 200.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "The submission doc describes a ZIP plus MCP URL and authentication settings. The exact plugin manifest JSON Schema was not extracted from the HTML in this run. Do not treat this row as a field-complete manifest."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The apps shell was truncated in the first fetch and was not a reliable catalog dump. A directory search was not available without a session."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Same limitation as ein.llc."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "A phase-1 prefix of https://chatgpt.com/apps contained the string neomorphic.io inside a large HTML document (followed fetch truncated). That is not enough to call it a directory listing. The context was not a listing card."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Not established."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Not established."
+        }
+      }
+    },
+    {
+      "id": "skills-sh",
+      "name": "skills.sh Agent Skills Directory",
+      "category": "skills",
+      "primary_url": "https://skills.sh/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://skills.sh/",
+        "first_status": 308,
+        "first_location": "https://www.skills.sh/",
+        "followed_status": 200,
+        "final_url": "https://www.skills.sh/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The homepage says install with npx skills add <owner/repo>. A publisher form was not on the fetched homepage. The directory lists skills that the installer has recorded. The record shape observed from GET /api/search is id, source, skillId, name, installs.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "skill_md_spec_url": "https://agentskills.io/specification",
+        "skill_md_spec_status": 200,
+        "frontmatter": {
+          "name": "required, 1-64 characters, lowercase letters, numbers, hyphens, no leading or trailing hyphen, no consecutive hyphens, must match the parent directory",
+          "description": "required, 1-1024 characters",
+          "license": "optional",
+          "compatibility": "optional, max 500 characters",
+          "metadata": "optional map of string to string",
+          "allowed-tools": "optional, experimental, space-separated tools"
+        },
+        "directory_api_fields_observed": [
+          "id",
+          "source",
+          "skillId",
+          "name",
+          "installs",
+          "query",
+          "searchType",
+          "count"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://skills.sh/api/search?q=ein.llc returned HTTP 200, count 1: id epistemedeus/ein-llc-skill/ein-llc-activation-continuation, installs 1. The skill id uses ein-llc, not the literal domain ein.llc. The response echoes the query string."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://skills.sh/api/search?q=samedaydesk.com returned HTTP 200, count 0. A different query q=samedaydesk returned count 2, including epistemedeus/samedaydesk-skill/samedaydesk-machine-commerce installs 1. That is a name match, not the domain string."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://skills.sh/api/search?q=neomorphic.io returned HTTP 200, count 0."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://skills.sh/api/search?q=x402-doctor returned HTTP 200, count 0."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://skills.sh/api/search?q=gpt-action-to-mcp returned HTTP 200, count 0."
+        }
+      },
+      "extra_live_page": {
+        "url": "https://www.skills.sh/epistemedeus/x402-data-gateway-skills",
+        "http_status": 200,
+        "visible_text": "17 skills and 17 total installs. Named skills in the fetched text: x402-wire-watch, schema-generate, a2a-card-lint, web-extract, company-enrich, webmcp-lint, acp-feed-lint, mcp-wire-check, wallet-enrich, transaction-receipt, x402-bazaar-check, wallet-policy-safety, mcp-registry-lint, repo-security-scan, agent-storefront-lint, x402-cors-and-tags-check, agent-surface-budget-audit. Each shown installs value in that text is 1. These are the numbers the page displayed. This audit does not convert them into revenue.",
+        "evidence_class": "LIVE"
+      }
+    },
+    {
+      "id": "x402-org",
+      "name": "x402.org",
+      "category": "x402",
+      "primary_url": "https://x402.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://x402.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://x402.org/",
+        "content_type": "text/markdown",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The homepage returned HTTP 200 as Markdown, last updated 2026-12-07 in that document, and is a project site (about, members, working groups, docs). GET https://x402.org/ecosystem returned HTTP 404. It is not a service submission form.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No ecosystem listing schema was found. The bazaar extension lives in the x402-foundation/x402 repository, recorded on the coinbase/x402 row."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (43618 bytes) does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (43618 bytes) does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (43618 bytes) does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (43618 bytes) does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (43618 bytes) does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "x402scan",
+      "name": "x402scan",
+      "category": "x402",
+      "primary_url": "https://www.x402scan.com/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://www.x402scan.com/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://www.x402scan.com/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "method": "GET",
+          "request_url": "https://www.x402scan.com/resources/register",
+          "first_status": 200,
+          "first_location": null,
+          "followed_status": 200,
+          "final_url": "https://www.x402scan.com/resources/register",
+          "content_type": "text/html",
+          "date_header": "Thu, 10 Dec 2026 10:41:49 GMT",
+          "fetched_at": "2026-12-10T10:41:48Z",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "GET https://www.x402scan.com/resources/register returned HTTP 200, title Add API. After scripts were stripped, almost no form fields remained in the text. The register page exists. Its field schema was not recovered from the HTML.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No x402scan resource JSON Schema was extracted."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The register page text did not contain the five needles. The resource index was not searched."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The register page text did not contain the five needles. The resource index was not searched."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The register page text did not contain the five needles. The resource index was not searched."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The register page text did not contain the five needles. The resource index was not searched."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The register page text did not contain the five needles. The resource index was not searched."
+        }
+      }
+    },
+    {
+      "id": "agentic-market",
+      "name": "Agentic Market",
+      "category": "x402",
+      "primary_url": "https://agentic.market/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://agentic.market/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://agentic.market/",
+        "content_type": "text/markdown",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Coinbase doc https://docs.cdp.coinbase.com/x402/seller/get-discovered.md returned HTTP 200. It says there is no listing form. Price an HTTPS route in USDC, return 402 with discovery metadata, validate at https://agentic.market/validate, then make one paid request settled by the CDP Facilitator. That settlement triggers indexing. GET https://docs.cdp.coinbase.com/x402/bazaar followed to https://docs.cdp.coinbase.com/x402/buyer/discover-services.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "Discovery metadata is the x402 bazaar extension: extensions.bazaar.info plus extensions.bazaar.schema. The seller doc's declareDiscoveryExtension examples use description, input, inputSchema, output.example, pathParamsSchema, and bodyType. A live catalog item from GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1 had keys accepts, description, extensions, and nested bazaar info.input with method, queryParams, and type."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage Markdown (75095 bytes, not truncated) does not contain ein.llc."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "That homepage Markdown does not contain samedaydesk.com. The CDP search API, a different surface, did return SameDayDesk routes. See the cdp-discovery row."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "That homepage Markdown does not contain neomorphic.io."
+        },
+        "x402-doctor": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "The homepage Markdown has a row for host x402-doctor.fizzl.eu. That is not a neomorphic.io URL."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "That homepage Markdown does not contain gpt-action-to-mcp."
+        }
+      }
+    },
+    {
+      "id": "cdp-x402-discovery",
+      "name": "CDP x402 discovery API",
+      "category": "x402",
+      "primary_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1",
+      "http": {
+        "method": "GET",
+        "request_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1",
+        "content_type": "application/json",
+        "date_header": "Thu, 10 Dec 2026 10:44:07 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Same settlement path as Agentic Market. The search operation documented at https://docs.cdp.coinbase.com/api-reference/v2/rest-api/x402-facilitator/search-x402-resources.md is GET /v2/x402/discovery/search on server https://api.cdp.coinbase.com/platform. The doc says the response is limited to 20 items and partialResults is true when more exist. Calling it without an API key returned HTTP 200 in this run.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "search_response_keys": [
+          "partialResults",
+          "resources",
+          "searchMethod",
+          "x402Version",
+          "meta"
+        ],
+        "resource_keys_observed": [
+          "accepts",
+          "description",
+          "extensions",
+          "lastUpdated",
+          "quality",
+          "resource",
+          "serviceName",
+          "tags"
+        ]
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET /v2/x402/discovery/search?query=ein.llc returned HTTP 200, partialResults false, 0 resources."
+        },
+        "samedaydesk.com": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET /v2/x402/discovery/search?query=samedaydesk.com returned HTTP 200, searchMethod hybrid, partialResults false, 4 resources, serviceName SameDayDesk: https://agents.samedaydesk.com/chain/transaction-receipt, /commerce/payment-offer-preflight, /distribution/agent-surface-budget-audit, /commerce/contract-qualified-search."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET /v2/x402/discovery/search?query=neomorphic.io returned HTTP 200, partialResults false, 0 resources."
+        },
+        "x402-doctor": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET /v2/x402/discovery/search?query=x402-doctor returned HTTP 200, partialResults false, 15 resources. The first resource URLs included https://x402-doctor.fizzl.eu/api/v1/delivery-check, https://api.maxwellinternational.ai/v1/doctor/checkup, https://doctor.x402.nodeventures.io/doctor, https://doctor.promoclube.online/diagnose, and https://x402-doctor.fizzl.eu/api/v1/fix. None of those hosts is neomorphic.io."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET /v2/x402/discovery/search?query=gpt-action-to-mcp returned HTTP 200, partialResults false, 2 resources. The response body does not contain the string gpt-action-to-mcp. The resource URLs are https://api.uaisystems.com/api/v1/mcp-server-security-scan and https://denk.halowerk.com/v1/mcp-to-openapi."
+        }
+      }
+    },
+    {
+      "id": "awesome-x402",
+      "name": "xpaysh/awesome-x402",
+      "category": "x402",
+      "primary_url": "https://github.com/xpaysh/awesome-x402",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/xpaysh/awesome-x402",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/xpaysh/awesome-x402",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:07Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The README is a curated list. A CONTRIBUTING file was not fetched. Entries observed are markdown links with a description.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No formal schema. The list items are prose links. A required field list was not published in a file this run fetched besides the README itself."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (378824 bytes) does not contain the five needles. Dollar amounts in the file are service prices, not these names."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (378824 bytes) does not contain the five needles. Dollar amounts in the file are service prices, not these names."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (378824 bytes) does not contain the five needles. Dollar amounts in the file are service prices, not these names."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (378824 bytes) does not contain the five needles. Dollar amounts in the file are service prices, not these names."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched README.md (378824 bytes) does not contain the five needles. Dollar amounts in the file are service prices, not these names."
+        }
+      }
+    },
+    {
+      "id": "a2a-protocol-org",
+      "name": "a2a-protocol.org",
+      "category": "a2a",
+      "primary_url": "https://a2a-protocol.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://a2a-protocol.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://a2a-protocol.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:08Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The homepage is a protocol site that says the browser is redirected to the latest documentation. It is not a submission directory. Spec versions linked from the repo README include 1.0.0 at https://a2a-protocol.org/v1.0.0/specification.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "GET https://raw.githubusercontent.com/a2aproject/A2A/main/docs/specification.md returned HTTP 200 and identifies latest released version 1.0.0. The agent card field table was not extracted line by line in this census. The spec file is the schema source."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage text does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage text does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage text does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage text does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "The fetched homepage text does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "a2aproject-a2a",
+      "name": "a2aproject/A2A",
+      "category": "a2a",
+      "primary_url": "https://github.com/a2aproject/A2A",
+      "http": {
+        "method": "GET",
+        "request_url": "https://github.com/a2aproject/A2A",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://github.com/a2aproject/A2A",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:08Z",
+        "evidence_class": "LIVE"
+      },
+      "also_fetched": [
+        {
+          "request_url": "https://github.com/google/A2A",
+          "followed_status": 200,
+          "final_url": "https://github.com/a2aproject/A2A",
+          "evidence_class": "LIVE"
+        }
+      ],
+      "submission": {
+        "format": "Protocol repository. README.md does not describe a public agent directory submission. Discovery is by Agent Card, specified in the spec.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "Spec file HTTP 200 at docs/specification.md on main. Latest released version named in that file: 1.0.0. Previous versions named: 0.3.0, 0.2.6, 0.1.0. Field-level Agent Card schema was not copied into this row."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "README.md (8877 bytes) does not contain the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "README.md (8877 bytes) does not contain the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "README.md (8877 bytes) does not contain the five needles."
+        },
+        "x402-doctor": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "README.md (8877 bytes) does not contain the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "README.md (8877 bytes) does not contain the five needles."
+        }
+      }
+    },
+    {
+      "id": "a2a-registry-org",
+      "name": "A2A Registry (a2a-registry.org)",
+      "category": "a2a",
+      "primary_url": "https://www.a2a-registry.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://www.a2a-registry.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": null,
+        "final_url": "https://www.a2a-registry.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:08Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Homepage title calls it the Global AI Agent Directory and Registry. The fetched HTML is a large client page. A submission form was not extracted.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No agent-record schema was isolated from the HTML."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched page did not contain the five needles in the portion searched (decompressed body was large and the fetch cap may have truncated gzip). A complete negative is not claimed."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched page did not contain the five needles in the portion searched (decompressed body was large and the fetch cap may have truncated gzip). A complete negative is not claimed."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched page did not contain the five needles in the portion searched (decompressed body was large and the fetch cap may have truncated gzip). A complete negative is not claimed."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched page did not contain the five needles in the portion searched (decompressed body was large and the fetch cap may have truncated gzip). A complete negative is not claimed."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The fetched page did not contain the five needles in the portion searched (decompressed body was large and the fetch cap may have truncated gzip). A complete negative is not claimed."
+        }
+      }
+    },
+    {
+      "id": "a2aregistry-org",
+      "name": "a2aregistry.org",
+      "category": "a2a",
+      "primary_url": "https://a2aregistry.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://a2aregistry.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://a2aregistry.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:08Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "JSON-LD in the homepage calls the site A2A Registry and says it inspects 884 A2A agents. That count is the page's own figure. A submit form was not extracted.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "The page embeds schema.org WebSite and SoftwareApplication JSON-LD (name, url, description, offers.price 0 USD). That is site metadata, not the agent card schema."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Needle search of the decompressed homepage did not find the five strings in the bytes that were read. The gzip read was capped, so a complete negative is not claimed."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Needle search of the decompressed homepage did not find the five strings in the bytes that were read. The gzip read was capped, so a complete negative is not claimed."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Needle search of the decompressed homepage did not find the five strings in the bytes that were read. The gzip read was capped, so a complete negative is not claimed."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Needle search of the decompressed homepage did not find the five strings in the bytes that were read. The gzip read was capped, so a complete negative is not claimed."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "Needle search of the decompressed homepage did not find the five strings in the bytes that were read. The gzip read was capped, so a complete negative is not claimed."
+        }
+      }
+    },
+    {
+      "id": "agenstry",
+      "name": "Agenstry",
+      "category": "a2a",
+      "primary_url": "https://agenstry.com/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://agenstry.com/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://agenstry.com/",
+        "content_type": "text/markdown",
+        "date_header": "Thu, 10 Dec 2026 10:44:08 GMT",
+        "fetched_at": "2026-12-10T10:44:08Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The homepage Markdown says you can build an A2A agent at https://agenstry.com/build, search at https://agenstry.com/api/search?q=, and claim a listing at https://agenstry.com/account. It says there is no paid placement. The exact claim-file format was not fetched.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "Observed search result keys include kind, id, name, description, provider, provider_url, skills_count, protocol_version, quality_score, streaming, signed, live_responds, uptime_30d, latency_ms, payment_enabled. MCP rows also showed tools_count, resources_count, prompts_count, transport, url. This is the response shape, not a published JSON Schema file."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agenstry.com/api/search?q=ein.llc returned HTTP 200, count 25. The first result kind is a2a, id ein.llc, name EIN.LLC, and the description names https://ein.llc/mcp."
+        },
+        "samedaydesk.com": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agenstry.com/api/search?q=samedaydesk.com returned HTTP 200, count 7. The first result kind is a2a, id samedaydesk.com, name SameDayDesk, provider_url https://samedaydesk.com."
+        },
+        "neomorphic.io": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agenstry.com/api/search?q=neomorphic.io returned HTTP 200, count 1. Result kind a2a, id neomorphic.io, name Neomorphic House."
+        },
+        "x402-doctor": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agenstry.com/api/search?q=x402-doctor returned HTTP 200, count 8. The first result id is x402-doctor.fizzl.eu, name x402 Doctor. That host is not neomorphic.io."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agenstry.com/api/search?q=gpt-action-to-mcp returned HTTP 200, count 1. Result kind mcp, id glama:brasspage/gpt-action-to-mcp, url https://glama.ai/mcp/servers/brasspage/gpt-action-to-mcp, description Metadata-only Glama MCP server."
+        }
+      }
+    },
+    {
+      "id": "brick-blue",
+      "name": "brick.blue registry",
+      "category": "a2a",
+      "primary_url": "https://brick.blue/registry",
+      "http": {
+        "method": "GET",
+        "request_url": "https://brick.blue/registry",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://brick.blue/registry",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:09 GMT",
+        "fetched_at": "2026-12-10T10:44:09Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The page says an agent is listed when the crawler gets an answer, not by an application. It documents GET /agents, GET /agents/{id}, GET /verify?url=, and POST /agents which queues an origin and returns a receipt URL with HTTP 202. Nothing claimed in the POST is trusted until the crawler sees an answer.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "The page says each entry has a 16 hex registry code derived from protocol and origin. Search parameters named on the page: q, skill, kind (a2a or mcp), access (open, paid, auth-required, closed), verified. A JSON Schema file was not fetched."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The registry page explained the API. Those search URLs were not called for the five needles."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The registry page explained the API. Those search URLs were not called for the five needles."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The registry page explained the API. Those search URLs were not called for the five needles."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The registry page explained the API. Those search URLs were not called for the five needles."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The registry page explained the API. Those search URLs were not called for the five needles."
+        }
+      }
+    },
+    {
+      "id": "agent-tools-cloud",
+      "name": "agent-tools.cloud",
+      "category": "multi",
+      "primary_url": "https://agent-tools.cloud/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://agent-tools.cloud/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://agent-tools.cloud/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:09 GMT",
+        "fetched_at": "2026-12-10T10:44:09Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The about page says most listings are crawled and that a manual submission URL is /submit. Claiming is by publishing a token on the host, in a descriptor, a well-known file, or DNS TXT. The /submit form fields were not fetched.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "LIVE",
+        "detail": "Search responses have keys count, sort, services, exact_name_matches, exact_name_groups. Service objects observed with name, slug, url, id. exact_name_groups include name, count, query_exact, and match urls. This is the response shape, not a JSON Schema document. The about page also claims a list of 40 sources. That list is the site's own claim."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET https://agent-tools.cloud/api/v1/search?q=ein.llc returned HTTP 200, count 4. The returned names were All AI LLC and 2s.io, not ein.llc."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "GET q=samedaydesk.com returned count 20. The inspected head and exact_name_groups were other hosts and query_exact false. samedaydesk.com was not in that head. The other rows were not all transcribed, so a complete negative is not claimed."
+        },
+        "neomorphic.io": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET q=neomorphic.io returned HTTP 200, count 0."
+        },
+        "x402-doctor": {
+          "listed": "yes",
+          "evidence_class": "LIVE",
+          "detail": "GET q=x402-doctor returned HTTP 200, count 20. The head includes ToolMint x402 Listing Doctor, listing-doctor, Wallet Doctor x402, doctor.x402.nodeventures.io, x402 Doctor at https://x402-doctor.fizzl.eu/api/v1/diagnose, and x402-doctor.onrender.com. These are not neomorphic.io URLs."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "no",
+          "evidence_class": "LIVE",
+          "detail": "GET q=gpt-action-to-mcp returned HTTP 200, count 5. The five names are Action2MCP Custom GPT Action to Remote MCP Compiler, AgentIndex x402 (two rows), 2s.io, and JarvisClaw API. None is named gpt-action-to-mcp."
+        }
+      }
+    },
+    {
+      "id": "ard-registry",
+      "name": "ARD Registry",
+      "category": "multi",
+      "primary_url": "https://ardregistry.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://ardregistry.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://ardregistry.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:09 GMT",
+        "fetched_at": "2026-12-10T10:44:09Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The homepage says publishers put /.well-known/ai-catalog.json on their domain and the registry crawls it and checks did:web. A form field list was not extracted.",
+        "evidence_class": "LIVE"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "The page says the catalog is JSON Schema conformant and mentions URN identifiers. The schema document itself was not fetched."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage was fetched. A search API was not called."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage was fetched. A search API was not called."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage was fetched. A search API was not called."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage was fetched. A search API was not called."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage was fetched. A search API was not called."
+        }
+      }
+    },
+    {
+      "id": "gemini-cli-extensions",
+      "name": "Gemini CLI extensions gallery",
+      "category": "mcp",
+      "primary_url": "https://geminicli.com/extensions/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://geminicli.com/extensions/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://geminicli.com/extensions/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:09 GMT",
+        "fetched_at": "2026-12-10T10:44:09Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "The gallery URL returned HTTP 200. The body hit the 1.8MB read cap and was not reduced to a submission form. Release docs were not fetched.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "No extension manifest schema was extracted."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The capped HTML was not a reliable negative search."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The capped HTML was not a reliable negative search."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The capped HTML was not a reliable negative search."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The capped HTML was not a reliable negative search."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The capped HTML was not a reliable negative search."
+        }
+      }
+    },
+    {
+      "id": "mcphq",
+      "name": "mcpHQ",
+      "category": "mcp",
+      "primary_url": "https://mcphq.org/",
+      "http": {
+        "method": "GET",
+        "request_url": "https://mcphq.org/",
+        "first_status": 200,
+        "first_location": null,
+        "followed_status": 200,
+        "final_url": "https://mcphq.org/",
+        "content_type": "text/html",
+        "date_header": "Thu, 10 Dec 2026 10:44:09 GMT",
+        "fetched_at": "2026-12-10T10:44:09Z",
+        "evidence_class": "LIVE"
+      },
+      "submission": {
+        "format": "Homepage returned HTTP 200 and renders server cards. A CONTRIBUTING file for a GitHub list was not fetched in this run. Blastra names https://github.com/mcpHQ/awesome-mcp-servers as the submission repo. That URL was not requested here, so the submission path stays unverified.",
+        "evidence_class": "insufficient-evidence"
+      },
+      "metadata_schema": {
+        "evidence_class": "insufficient-evidence",
+        "detail": "Card text was visible in HTML. A schema of required card fields was not extracted."
+      },
+      "listings": {
+        "ein.llc": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage HTML that was read contains server cards and did not contain the five needles in the grep that ran. The read was capped at 1.5MB of saved text, so a complete negative is not claimed."
+        },
+        "samedaydesk.com": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage HTML that was read contains server cards and did not contain the five needles in the grep that ran. The read was capped at 1.5MB of saved text, so a complete negative is not claimed."
+        },
+        "neomorphic.io": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage HTML that was read contains server cards and did not contain the five needles in the grep that ran. The read was capped at 1.5MB of saved text, so a complete negative is not claimed."
+        },
+        "x402-doctor": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage HTML that was read contains server cards and did not contain the five needles in the grep that ran. The read was capped at 1.5MB of saved text, so a complete negative is not claimed."
+        },
+        "gpt-action-to-mcp": {
+          "listed": "insufficient-evidence",
+          "evidence_class": "LIVE",
+          "detail": "The homepage HTML that was read contains server cards and did not contain the five needles in the grep that ran. The read was capped at 1.5MB of saved text, so a complete negative is not claimed."
+        }
+      }
+    }
+  ],
+  "additional_urls_status_only": [
+    {
+      "url": "https://a2a-registry.org/",
+      "followed_status": 200,
+      "final_url": "https://www.a2a-registry.org/",
+      "title_ascii": "A2A Registry - The Global AI Agent Directory & Registry for the Agentic Web",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://agentskills.io/",
+      "followed_status": 200,
+      "final_url": "https://agentskills.io/home",
+      "title_ascii": "Agent Skills Overview - Agent Skills",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://agentskills.io/specification",
+      "followed_status": 200,
+      "final_url": "https://agentskills.io/specification",
+      "title_ascii": "Specification - Agent Skills",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://allmcps.com/",
+      "followed_status": 200,
+      "final_url": "https://allmcps.com/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://claude.com/docs/connectors/building/submission",
+      "followed_status": 200,
+      "final_url": "https://claude.com/docs/connectors/building/submission",
+      "title_ascii": "Submit a connector to the directory - Claude.ai Documentation",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://claude.com/docs/connectors/building/submission.md",
+      "followed_status": 200,
+      "final_url": "https://claude.com/docs/connectors/building/submission.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://claude.com/docs/directory/publish",
+      "followed_status": 200,
+      "final_url": "https://claude.com/docs/directory/publish",
+      "title_ascii": "Publish to the directory - Claude.ai Documentation",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://cursor.directory/",
+      "followed_status": 429,
+      "final_url": "https://cursor.directory/",
+      "title_ascii": "Vercel Security Checkpoint",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://developers.openai.com/plugins/deploy/submission",
+      "followed_status": 200,
+      "final_url": "https://developers.openai.com/plugins/deploy/submission",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://docs.cdp.coinbase.com/x402/bazaar",
+      "followed_status": 200,
+      "final_url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+      "title_ascii": "Discover services (Agentic Market) - Coinbase Developer Documentation",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered",
+      "followed_status": 200,
+      "final_url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered",
+      "title_ascii": "Get discovered (Agentic Market) - Coinbase Developer Documentation",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://docs.openclaw.ai/clawhub/publishing",
+      "followed_status": 200,
+      "final_url": "https://docs.openclaw.ai/clawhub/publishing",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://facilitator.payai.network/discovery/resources",
+      "followed_status": 200,
+      "final_url": "https://facilitator.payai.network/discovery/resources",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/Merit-Systems/awesome-x402",
+      "followed_status": 200,
+      "final_url": "https://github.com/Merit-Systems/awesome-agentic-commerce",
+      "title_ascii": "GitHub - Merit-Systems/awesome-agentic-commerce: Curated resources for the agentic commerce ecosystem \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/MobinX/awesome-mcp-list",
+      "followed_status": 200,
+      "final_url": "https://github.com/MobinX/awesome-mcp-list",
+      "title_ascii": "GitHub - MobinX/awesome-mcp-list: A concise list for mcp servers \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/agentskills/agentskills",
+      "followed_status": 200,
+      "final_url": "https://github.com/agentskills/agentskills",
+      "title_ascii": "GitHub - agentskills/agentskills: Specification and documentation for Agent Skills \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/anthropics/skills",
+      "followed_status": 200,
+      "final_url": "https://github.com/anthropics/skills",
+      "title_ascii": "GitHub - anthropics/skills: Public repository for Agent Skills \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/docker/mcp-registry",
+      "followed_status": 200,
+      "final_url": "https://github.com/docker/mcp-registry",
+      "title_ascii": "GitHub - docker/mcp-registry: Official Docker MCP registry \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/google/A2A",
+      "followed_status": 200,
+      "final_url": "https://github.com/a2aproject/A2A",
+      "title_ascii": "GitHub - a2aproject/A2A: Agent2Agent (A2A) is an open protocol enabling communication and interoperability between opaque agentic applications. \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "followed_status": 200,
+      "final_url": "https://github.com/modelcontextprotocol/registry",
+      "title_ascii": "GitHub - modelcontextprotocol/registry: A community driven registry service for Model Context Protocol (MCP) servers. \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+      "followed_status": 200,
+      "final_url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+      "title_ascii": "GitHub - tolkonepiu/best-of-mcp-servers: \ud83c\udfc6 A ranked list of MCP servers. Updated weekly. \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://github.com/x402-foundation/x402",
+      "followed_status": 200,
+      "final_url": "https://github.com/x402-foundation/x402",
+      "title_ascii": "GitHub - x402-foundation/x402: A payments protocol for the internet. Built on HTTP. \u00b7 GitHub",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://glama.ai/",
+      "followed_status": 200,
+      "final_url": "https://glama.ai/",
+      "title_ascii": "The MCP Server Registry, Inspector & Gateway | Glama",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://glama.ai/mcp/schemas/connector.json",
+      "followed_status": 200,
+      "final_url": "https://glama.ai/mcp/schemas/connector.json",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://glama.ai/mcp/schemas/server.json",
+      "followed_status": 200,
+      "final_url": "https://glama.ai/mcp/schemas/server.json",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://grok.com/connectors",
+      "followed_status": 200,
+      "final_url": "https://grok.com/connectors",
+      "title_ascii": "Connectors - Grok",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://grok.com/marketplace/submit-a-plugin",
+      "followed_status": 200,
+      "final_url": "https://grok.com/marketplace/submit-a-plugin",
+      "title_ascii": "Submit a plugin | Grok",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://hol.org/plugins",
+      "followed_status": 200,
+      "final_url": "https://hol.org/plugins",
+      "title_ascii": "AI agent and MCP plugin directory | HOL Registry",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://kilo.ai/docs/customize/marketplace",
+      "followed_status": 200,
+      "final_url": "https://kilo.ai/docs/customize/marketplace",
+      "title_ascii": "Marketplace",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://launchmcp.co/",
+      "followed_status": 200,
+      "final_url": "https://launchmcp.co/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://launchmcp.co/submit",
+      "followed_status": 200,
+      "final_url": "https://launchmcp.co/submit",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/plugins",
+      "followed_status": 200,
+      "final_url": "https://learn.chatgpt.com/docs/plugins",
+      "title_ascii": "Plugins | ChatGPT Learn",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcp.developersdigest.tech/",
+      "followed_status": 200,
+      "final_url": "https://www.developersdigest.tech/mcp-servers",
+      "title_ascii": "Official MCP Server Directory: Setup for Claude Code, Codex and Cursor",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcpfinder.dev/",
+      "followed_status": 200,
+      "final_url": "https://mcpfinder.dev/",
+      "title_ascii": "MCP Server Finder: Search 150,000+ Servers Free | MCPfinder",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcpmarket.com/",
+      "followed_status": 429,
+      "final_url": "https://mcpmarket.com/",
+      "title_ascii": "Vercel Security Checkpoint",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcpmarket.com/submit",
+      "followed_status": 429,
+      "final_url": "https://mcpmarket.com/submit",
+      "title_ascii": "Vercel Security Checkpoint",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcprepository.com/",
+      "followed_status": 200,
+      "final_url": "https://mcprepository.com/",
+      "title_ascii": "MCP Repository - Search & Discover MCP Servers",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcpserver.space/",
+      "followed_status": 200,
+      "final_url": "https://mcpserver.space/",
+      "title_ascii": "MCP Server Space: Find the Best MCP Server in 2026",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://mcpserver.space/submit/",
+      "followed_status": 200,
+      "final_url": "https://mcpserver.space/submit/",
+      "title_ascii": "Submit MCP Server - MCP Server Space",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://opentools.ai/friends/launch-mcp",
+      "followed_status": 200,
+      "final_url": "https://opentools.ai/friends/launch-mcp",
+      "title_ascii": "Launch your MCP on OpenTools",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://pulsemcp.com/",
+      "followed_status": 200,
+      "final_url": "https://www.pulsemcp.com/",
+      "title_ascii": "PulseMCP | Keep up-to-date with MCP",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Merit-Systems/awesome-x402/main/README.md",
+      "followed_status": 404,
+      "final_url": "https://raw.githubusercontent.com/Merit-Systems/awesome-x402/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TensorBlock/awesome-mcp-servers/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/TensorBlock/awesome-mcp-servers/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cline/mcp-marketplace/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/cline/mcp-marketplace/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coinbase/x402/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/coinbase/x402/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker/mcp-registry/main/CONTRIBUTING.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/docker/mcp-registry/main/CONTRIBUTING.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jaw9c/awesome-remote-mcp-servers/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/jaw9c/awesome-remote-mcp-servers/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/CONTRIBUTING.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/CONTRIBUTING.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/punkpeye/awesome-remote-mcp-servers/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/punkpeye/awesome-remote-mcp-servers/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xpaysh/awesome-x402/main/README.md",
+      "followed_status": 200,
+      "final_url": "https://raw.githubusercontent.com/xpaysh/awesome-x402/main/README.md",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://remote-mcp.com/",
+      "followed_status": 200,
+      "final_url": "https://www.remote-mcp.com/",
+      "title_ascii": "AI Connectors Directory - MCP Remote & Custom Connectors",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://sourceweft.com/",
+      "followed_status": 200,
+      "final_url": "https://sourceweft.com/",
+      "title_ascii": "SourceWeft - AI Workspace | Built to get work done",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "followed_status": 200,
+      "final_url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://stork.ai/mcp",
+      "followed_status": 200,
+      "final_url": "https://www.stork.ai/mcp",
+      "title_ascii": "Stork MCP - The MCP Server for MCP Servers | Discover & Install MCP Servers | Stork.AI",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://toolsdk-ai.github.io/toolsdk-mcp-registry/",
+      "followed_status": 200,
+      "final_url": "https://toolsdk-ai.github.io/toolsdk-mcp-registry/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://www.mcpbundles.com/",
+      "followed_status": 200,
+      "final_url": "https://www.mcpbundles.com/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://www.raycast.com/raycast/model-context-protocol-registry",
+      "followed_status": 200,
+      "final_url": "https://www.raycast.com/raycast/model-context-protocol-registry",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://www.tensorblock.co/mcp",
+      "followed_status": 200,
+      "final_url": "https://www.tensorblock.co/mcp",
+      "title_ascii": "TensorBlock | Infrastructure for AI agents",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://www.x402.org/",
+      "followed_status": 200,
+      "final_url": "https://x402.org/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    },
+    {
+      "url": "https://x402scan.com/",
+      "followed_status": 200,
+      "final_url": "https://www.x402scan.com/",
+      "title_ascii": "",
+      "evidence_class": "LIVE",
+      "submission_format": "insufficient-evidence",
+      "metadata_schema": "insufficient-evidence",
+      "listings": "insufficient-evidence",
+      "detail": "HTTP status was recorded. Submission format, metadata schema, and the five-name listing check were not completed for this URL."
+    }
+  ],
+  "gaps": [
+    "cursor.directory and mcpmarket.com returned HTTP 429 (Vercel checkpoint). They are in additional_urls_status_only, not in the 40, because the listing page was not readable.",
+    "claude.ai/directory returned HTTP 403. The Connectors Directory row uses the public docs for submission and schema, and marks live listing search insufficient-evidence.",
+    "Several client-rendered directories have insufficient-evidence listing checks. A missing string in a JavaScript shell is not a negative catalog search.",
+    "x402-doctor hits are other publishers (fizzl.eu, tsharpe.workers.dev, and others). None of the captured x402-doctor remotes is neomorphic.io.",
+    "Install counts displayed by skills.sh are page text. This audit does not turn them into revenue."
+  ]
+}

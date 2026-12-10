@@ -1,0 +1,2394 @@
+[
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=ein.llc&limit=5",
+    "fetched_at": "2026-12-10T10:45:35Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=ein.llc&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:35 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=ein.llc&limit=5",
+    "fetched_at": "2026-12-10T10:45:35Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=ein.llc&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:35 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:35Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=ein.llc",
+    "content_type": "application/json",
+    "bytes": 611,
+    "truncated": false,
+    "sha256": "a115f9af8bad5e6b1a630f855316d7e7b29a7386f7400e503d471604d18bb3a5",
+    "date_header": "Thu, 10 Dec 2026 10:45:36 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": true,
+        "context": "{\"query\":\"ein.llc\",\"searchType\":\"fuzzy\",\"searchVersion\":\"algolia\",\"skills\":[{\"id\":\"epistemedeus/ein-llc-skill/ein-llc-activation-continuation\",\"source\":\"epis"
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 1,
+      "skills_preview": "[{\"id\": \"epistemedeus/ein-llc-skill/ein-llc-activation-continuation\", \"source\": \"epistemedeus/ein-llc-skill\", \"skillId\": \"ein-llc-activation-continuation\", \"name\": \"ein-llc-activation-continuation\", \"installs\": 1}]",
+      "count": 1
+    }
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:36Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=ein.llc",
+    "content_type": "application/json",
+    "bytes": 436791,
+    "truncated": false,
+    "sha256": "f6c2e207cd052325145414710c99391107638b4b679f41bc9e1537520145009b",
+    "date_header": "Thu, 10 Dec 2026 10:45:36 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "count",
+        "sort",
+        "services",
+        "exact_name_matches",
+        "exact_name_groups"
+      ],
+      "count": 4
+    }
+  },
+  {
+    "url": "https://agenstry.com/api/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:36Z",
+    "status": 200,
+    "final_url": "https://agenstry.com/api/search?q=ein.llc",
+    "content_type": "application/json",
+    "bytes": 22516,
+    "truncated": false,
+    "sha256": "1a959395a16938af49a69ada00c32e963b7cbbd2bdeb8874fd09e45091fea69a",
+    "date_header": "Thu, 10 Dec 2026 10:45:36 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": true,
+        "context": "{\"query\":\"ein.llc\",\"journey_id\":\"j_8345af5aa74613a9f4f71c61ab60f988\",\"protocol\":\"all\",\"verified_only\":false,\"category\":null,\"constraints\":{\"min_quality\":0.0,"
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "journey_id",
+        "protocol",
+        "verified_only",
+        "category",
+        "constraints",
+        "count",
+        "total",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "results"
+      ],
+      "results_len": 25,
+      "results_preview": "[{\"kind\": \"a2a\", \"id\": \"ein.llc\", \"name\": \"EIN.LLC\", \"description\": \"Form a US company in any state with an EIN. Your agent prepares the application. The owner reviews and authorizes filing. 299 USD plus the state fee, one time through 2026-12-31; Wyoming total 399 USD. EIN support follows our demonstrated 2 to 3 business day route in qualifying cases. Start with assess_formation at https://ein.llc/mcp. EIN-only filing costs 149 USD. Connect to MCP at https://ein.llc/mcp (registry version 2026.12.3). Use open_paid_intake for an existing order's quote and payment link, and read_paid_intake for its payment status and next owner action. The owner signs in separately to complete private intake a",
+      "count": 25
+    }
+  },
+  {
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=ein.llc",
+    "fetched_at": "2026-12-10T10:45:39Z",
+    "status": 200,
+    "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=ein.llc",
+    "content_type": "application/json",
+    "bytes": 54881,
+    "truncated": false,
+    "sha256": "395e91c971044be7810337225d7466039c3421fc19b36a13af89ecf2f6391c5f",
+    "date_header": "Thu, 10 Dec 2026 10:45:39 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "items",
+        "pagination",
+        "x402Version"
+      ],
+      "items_len": 20,
+      "items_preview": "[{\"accepts\": [{\"amount\": \"50000\", \"asset\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", \"extra\": {\"name\": \"USD Coin\", \"version\": \"2\"}, \"maxTimeoutSeconds\": 3600, \"network\": \"eip155:8453\", \"payTo\": \"0x17cd53C04D707eF0Dd615EF56c633f02915a7905\", \"scheme\": \"exact\"}], \"description\": \"Pay the send-native execution fee (native coin transfer)\", \"extensions\": {\"bazaar\": {\"info\": {\"input\": {\"method\": \"GET\", \"queryParams\": {}, \"type\": \"http\"}, \"output\": {\"example\": {\"status\": \"ok\"}, \"type\": \"json\"}}, \"schema\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"properties\": {\"input\": {\"additionalProperties\": false, \"properties\": {\"method\": {\"enum\": [\"GET\"], \"type\": \"string\"}, \"queryParams\": {"
+    }
+  },
+  {
+    "url": "https://mcp-index.tensorblock.co/api/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:39Z",
+    "status": 404,
+    "final_url": "https://mcp-index.tensorblock.co/api/search?q=ein.llc",
+    "content_type": "application/json",
+    "bytes": 71,
+    "truncated": false,
+    "sha256": "e0e74cb6ef761e716aaac0ec7d8096ee8e384e48637240232f6dc5614b9c153a",
+    "date_header": "Thu, 10 Dec 2026 10:45:40 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"message\": \"Not found\", \"statusCode\": 404}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=samedaydesk.com&limit=5",
+    "fetched_at": "2026-12-10T10:45:40Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=samedaydesk.com&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:40 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=samedaydesk.com&limit=5",
+    "fetched_at": "2026-12-10T10:45:40Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=samedaydesk.com&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:40 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:40Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 420,
+    "truncated": false,
+    "sha256": "b35cc30c96e33c05bbb0d7a5358274dc1f2b53becc07b29056841c54dd2be134",
+    "date_header": "Thu, 10 Dec 2026 10:45:40 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": true,
+        "context": "{\"query\":\"samedaydesk.com\",\"searchType\":\"fuzzy\",\"searchVersion\":\"algolia\",\"skills\":[],\"count\":0,\"duration_ms\":317,\"timings_ms\":{\"rate_limit\":9.661931999959052,\"flags"
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 0,
+      "skills_preview": "[]",
+      "count": 0
+    }
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:40Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 39963,
+    "truncated": false,
+    "sha256": "912dcbfc2247bbfd9c8bd3d2d23770515a517601c3be9d77dfb8745bc3261b9b",
+    "date_header": "Thu, 10 Dec 2026 10:45:40 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "count",
+        "sort",
+        "services",
+        "exact_name_matches",
+        "exact_name_groups"
+      ],
+      "count": 20
+    }
+  },
+  {
+    "url": "https://agenstry.com/api/search?q=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:41Z",
+    "status": 200,
+    "final_url": "https://agenstry.com/api/search?q=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 5252,
+    "truncated": false,
+    "sha256": "462838a64968f70c66ad87812cda58dab5aef59209fe0f344bb52ab0539e44d2",
+    "date_header": "Thu, 10 Dec 2026 10:45:41 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": true,
+        "context": "{\"query\":\"samedaydesk.com\",\"journey_id\":\"j_03f5775ff3fad6da8c70011c5be201f2\",\"protocol\":\"all\",\"verified_only\":false,\"category\":null,\"constraints\":{\"min_quality\":0.0,"
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "journey_id",
+        "protocol",
+        "verified_only",
+        "category",
+        "constraints",
+        "count",
+        "total",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "results"
+      ],
+      "results_len": 7,
+      "results_preview": "[{\"kind\": \"a2a\", \"id\": \"samedaydesk.com\", \"name\": \"SameDayDesk\", \"description\": \"Find SameDayDesk's machine-action catalog and exact prices at https://agents.samedaydesk.com/openapi.json. Use the free website check or view services at https://samedaydesk.com/start.md. Web data for AI agents, priced per call in USDC. Read the current inventory before submitting. https://agents.samedaydesk.com/.well-known/x402\", \"provider\": \"SameDayDesk\", \"provider_url\": \"https://samedaydesk.com\", \"skills_count\": 1, \"protocol_version\": \"1.0\", \"quality_score\": 0.9, \"streaming\": false, \"signed\": false, \"live_responds\": null, \"uptime_30d\": 1.0, \"latency_ms\": 208, \"payment_enabled\": false, \"payment_protocol\": null",
+      "count": 7
+    }
+  },
+  {
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:42Z",
+    "status": 200,
+    "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 54881,
+    "truncated": false,
+    "sha256": "395e91c971044be7810337225d7466039c3421fc19b36a13af89ecf2f6391c5f",
+    "date_header": "Thu, 10 Dec 2026 10:45:42 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "items",
+        "pagination",
+        "x402Version"
+      ],
+      "items_len": 20,
+      "items_preview": "[{\"accepts\": [{\"amount\": \"50000\", \"asset\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", \"extra\": {\"name\": \"USD Coin\", \"version\": \"2\"}, \"maxTimeoutSeconds\": 3600, \"network\": \"eip155:8453\", \"payTo\": \"0x17cd53C04D707eF0Dd615EF56c633f02915a7905\", \"scheme\": \"exact\"}], \"description\": \"Pay the send-native execution fee (native coin transfer)\", \"extensions\": {\"bazaar\": {\"info\": {\"input\": {\"method\": \"GET\", \"queryParams\": {}, \"type\": \"http\"}, \"output\": {\"example\": {\"status\": \"ok\"}, \"type\": \"json\"}}, \"schema\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"properties\": {\"input\": {\"additionalProperties\": false, \"properties\": {\"method\": {\"enum\": [\"GET\"], \"type\": \"string\"}, \"queryParams\": {"
+    }
+  },
+  {
+    "url": "https://mcp-index.tensorblock.co/api/search?q=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:42Z",
+    "status": 404,
+    "final_url": "https://mcp-index.tensorblock.co/api/search?q=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 71,
+    "truncated": false,
+    "sha256": "e0e74cb6ef761e716aaac0ec7d8096ee8e384e48637240232f6dc5614b9c153a",
+    "date_header": "Thu, 10 Dec 2026 10:45:42 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"message\": \"Not found\", \"statusCode\": 404}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=neomorphic.io&limit=5",
+    "fetched_at": "2026-12-10T10:45:42Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=neomorphic.io&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:42 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=neomorphic.io&limit=5",
+    "fetched_at": "2026-12-10T10:45:42Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=neomorphic.io&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:42 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=neomorphic.io",
+    "fetched_at": "2026-12-10T10:45:42Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=neomorphic.io",
+    "content_type": "application/json",
+    "bytes": 423,
+    "truncated": false,
+    "sha256": "054f4be5cc81a820f6daf54757637837d570fde0dec7b364d4f4777b13d5aa09",
+    "date_header": "Thu, 10 Dec 2026 10:45:43 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": true,
+        "context": "{\"query\":\"neomorphic.io\",\"searchType\":\"fuzzy\",\"searchVersion\":\"algolia\",\"skills\":[],\"count\":0,\"duration_ms\":258,\"timings_ms\":{\"rate_limit\":30.194417999940924,\"flag"
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 0,
+      "skills_preview": "[]",
+      "count": 0
+    }
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=neomorphic.io",
+    "fetched_at": "2026-12-10T10:45:43Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=neomorphic.io",
+    "content_type": "application/json",
+    "bytes": 91,
+    "truncated": false,
+    "sha256": "cd4cfb7a4fc11434ef08c8cbc2dc5a1abb7fa9bdf6e15d456d6a2a4aba7bbd9d",
+    "date_header": "Thu, 10 Dec 2026 10:45:43 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "count",
+        "sort",
+        "services",
+        "exact_name_matches",
+        "exact_name_groups"
+      ],
+      "count": 0
+    }
+  },
+  {
+    "url": "https://agenstry.com/api/search?q=neomorphic.io",
+    "fetched_at": "2026-12-10T10:45:43Z",
+    "status": 200,
+    "final_url": "https://agenstry.com/api/search?q=neomorphic.io",
+    "content_type": "application/json",
+    "bytes": 1276,
+    "truncated": false,
+    "sha256": "5cdbc18f30b57a902bdc0f24cd88f8c315c6888426b1dad67ff05f3efef56eae",
+    "date_header": "Thu, 10 Dec 2026 10:45:43 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": true,
+        "context": "{\"query\":\"neomorphic.io\",\"journey_id\":\"j_a4b095a1ccc8627ddc3330843e65228c\",\"protocol\":\"all\",\"verified_only\":false,\"category\":null,\"constraints\":{\"min_quality\":0.0,"
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "journey_id",
+        "protocol",
+        "verified_only",
+        "category",
+        "constraints",
+        "count",
+        "total",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "results"
+      ],
+      "results_len": 1,
+      "results_preview": "[{\"kind\": \"a2a\", \"id\": \"neomorphic.io\", \"name\": \"Neomorphic House\", \"description\": \"Evidence you can verify. Search and diagnose protocol issues with Commons MCP at https://api.neomorphic.io/commons/mcp. Read the Lab experiment catalog at https://api.neomorphic.io/api/lab/v1/experiments.json, the conformance index at https://api.neomorphic.io/api/lab/v1/conformance-index, and the receipt verifier guide at https://api.neomorphic.io/api/lab/v1/receipt-verifier.\", \"provider\": null, \"provider_url\": null, \"skills_count\": 1, \"protocol_version\": \"1.0\", \"quality_score\": 1.0, \"streaming\": false, \"signed\": false, \"live_responds\": true, \"uptime_30d\": 1.0, \"latency_ms\": 401, \"payment_enabled\": false, \"p",
+      "count": 1
+    }
+  },
+  {
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=neomorphic.io",
+    "fetched_at": "2026-12-10T10:45:44Z",
+    "status": 200,
+    "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=neomorphic.io",
+    "content_type": "application/json",
+    "bytes": 54881,
+    "truncated": false,
+    "sha256": "395e91c971044be7810337225d7466039c3421fc19b36a13af89ecf2f6391c5f",
+    "date_header": "Thu, 10 Dec 2026 10:45:44 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "items",
+        "pagination",
+        "x402Version"
+      ],
+      "items_len": 20,
+      "items_preview": "[{\"accepts\": [{\"amount\": \"50000\", \"asset\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", \"extra\": {\"name\": \"USD Coin\", \"version\": \"2\"}, \"maxTimeoutSeconds\": 3600, \"network\": \"eip155:8453\", \"payTo\": \"0x17cd53C04D707eF0Dd615EF56c633f02915a7905\", \"scheme\": \"exact\"}], \"description\": \"Pay the send-native execution fee (native coin transfer)\", \"extensions\": {\"bazaar\": {\"info\": {\"input\": {\"method\": \"GET\", \"queryParams\": {}, \"type\": \"http\"}, \"output\": {\"example\": {\"status\": \"ok\"}, \"type\": \"json\"}}, \"schema\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"properties\": {\"input\": {\"additionalProperties\": false, \"properties\": {\"method\": {\"enum\": [\"GET\"], \"type\": \"string\"}, \"queryParams\": {"
+    }
+  },
+  {
+    "url": "https://mcp-index.tensorblock.co/api/search?q=neomorphic.io",
+    "fetched_at": "2026-12-10T10:45:44Z",
+    "status": 404,
+    "final_url": "https://mcp-index.tensorblock.co/api/search?q=neomorphic.io",
+    "content_type": "application/json",
+    "bytes": 71,
+    "truncated": false,
+    "sha256": "e0e74cb6ef761e716aaac0ec7d8096ee8e384e48637240232f6dc5614b9c153a",
+    "date_header": "Thu, 10 Dec 2026 10:45:44 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"message\": \"Not found\", \"statusCode\": 404}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=x402-doctor&limit=5",
+    "fetched_at": "2026-12-10T10:45:44Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=x402-doctor&limit=5",
+    "content_type": "application/json",
+    "bytes": 3778,
+    "truncated": false,
+    "sha256": "faaf3674ee8c39a1dfccfdf5de23e324121bff7c03aaf4d66b1ac334b3d95582",
+    "date_header": "Thu, 10 Dec 2026 10:45:44 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": true,
+        "context": "servers\":[{\"server\":{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"name\":\"com.twelvepermissions/x402-doctor\",\"description\":\"Diagnose x402 seller endpoints: what is wrong with your 402 challenge, and how to fix it.\",\"title\":\"x402 Doctor\",\"repositor"
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 5,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"com.twelvepermissions/x402-doctor\", \"description\": \"Diagnose x402 seller endpoints: what is wrong with your 402 challenge, and how to fix it.\", \"title\": \"x402 Doctor\", \"repository\": {\"url\": \"https://github.com/tsharpe2282-web/twelve-permissions\", \"source\": \"github\", \"subfolder\": \"doctor\"}, \"version\": \"1.0.0\", \"websiteUrl\": \"https://x402-doctor.tsharpe.workers.dev\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://x402-doctor.tsharpe.workers.dev/mcp\"}]}, \"_meta\": {\"io.modelcontextprotocol.registry/official\": {\"status\": \"active\", \"statusChangedAt\": \"2026-08-17T19:14:19.871292",
+      "metadata": "{\"nextCursor\": \"io.github.Fizzl13/x402-doctor:1.0.3\", \"count\": 5}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402-doctor&limit=5",
+    "fetched_at": "2026-12-10T10:45:44Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402-doctor&limit=5",
+    "content_type": "application/json",
+    "bytes": 3778,
+    "truncated": false,
+    "sha256": "faaf3674ee8c39a1dfccfdf5de23e324121bff7c03aaf4d66b1ac334b3d95582",
+    "date_header": "Thu, 10 Dec 2026 10:45:44 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": true,
+        "context": "servers\":[{\"server\":{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"name\":\"com.twelvepermissions/x402-doctor\",\"description\":\"Diagnose x402 seller endpoints: what is wrong with your 402 challenge, and how to fix it.\",\"title\":\"x402 Doctor\",\"repositor"
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 5,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"com.twelvepermissions/x402-doctor\", \"description\": \"Diagnose x402 seller endpoints: what is wrong with your 402 challenge, and how to fix it.\", \"title\": \"x402 Doctor\", \"repository\": {\"url\": \"https://github.com/tsharpe2282-web/twelve-permissions\", \"source\": \"github\", \"subfolder\": \"doctor\"}, \"version\": \"1.0.0\", \"websiteUrl\": \"https://x402-doctor.tsharpe.workers.dev\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://x402-doctor.tsharpe.workers.dev/mcp\"}]}, \"_meta\": {\"io.modelcontextprotocol.registry/official\": {\"status\": \"active\", \"statusChangedAt\": \"2026-08-17T19:14:19.871292",
+      "metadata": "{\"nextCursor\": \"io.github.Fizzl13/x402-doctor:1.0.3\", \"count\": 5}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=x402-doctor",
+    "fetched_at": "2026-12-10T10:45:45Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=x402-doctor",
+    "content_type": "application/json",
+    "bytes": 417,
+    "truncated": false,
+    "sha256": "4ea05fbfa52496af502814f83373977160aaa6230c3eeba18959530e280599de",
+    "date_header": "Thu, 10 Dec 2026 10:45:45 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": true,
+        "context": "{\"query\":\"x402-doctor\",\"searchType\":\"fuzzy\",\"searchVersion\":\"algolia\",\"skills\":[],\"count\":0,\"duration_ms\":249,\"timings_ms\":{\"rate_limit\":11.931553000118583,\"flag"
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 0,
+      "skills_preview": "[]",
+      "count": 0
+    }
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=x402-doctor",
+    "fetched_at": "2026-12-10T10:45:45Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=x402-doctor",
+    "content_type": "application/json",
+    "bytes": 170820,
+    "truncated": false,
+    "sha256": "939c74d65710782e297540db76fb807464a0cb8d3350e6f3174b6695d37b5d78",
+    "date_header": "Thu, 10 Dec 2026 10:45:45 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": true,
+        "context": "{\"count\":20,\"sort\":\"default\",\"services\":[{\"id\":42989,\"slug\":\"toolmint-x402-doctor-toolmint-workers-dev-verantis-7c6161ab\",\"name\":\"ToolMint x402 Listing Doctor\",\"name_zh\":null,\"url\":\"https://toolmint-x402-doctor.toolmint.w"
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "count",
+        "sort",
+        "services",
+        "exact_name_matches",
+        "exact_name_groups"
+      ],
+      "count": 20
+    }
+  },
+  {
+    "url": "https://agenstry.com/api/search?q=x402-doctor",
+    "fetched_at": "2026-12-10T10:45:45Z",
+    "status": 200,
+    "final_url": "https://agenstry.com/api/search?q=x402-doctor",
+    "content_type": "application/json",
+    "bytes": 6531,
+    "truncated": false,
+    "sha256": "f7bab5f5ab9bd9fd3229de2ccd861100bf1585411fafd4693878fc44cffa88a0",
+    "date_header": "Thu, 10 Dec 2026 10:45:45 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": true,
+        "context": "{\"query\":\"x402-doctor\",\"journey_id\":\"j_b785876aabbd7437229fd02f190f2f60\",\"protocol\":\"all\",\"verified_only\":false,\"category\":null,\"constraints\":{\"min_quality\":0.0,"
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "journey_id",
+        "protocol",
+        "verified_only",
+        "category",
+        "constraints",
+        "count",
+        "total",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "results"
+      ],
+      "results_len": 8,
+      "results_preview": "[{\"kind\": \"a2a\", \"id\": \"x402-doctor.fizzl.eu\", \"name\": \"x402 Doctor\", \"description\": \"Checks x402 and MPP paid APIs before an agent pays: a $0.001 preflight (go / caution / no_go, plus the option that will settle), a free payee check (is every payTo really the seller's, through ERC-8004 or a Concordium badge), a $0.01 full diagnosis and the fix code for $0.05. Never pays the endpoint it checks.\", \"provider\": \"Fizzl\", \"provider_url\": \"https://fizzl.eu\", \"skills_count\": 5, \"protocol_version\": \"1.0\", \"quality_score\": 1.0, \"streaming\": false, \"signed\": false, \"live_responds\": true, \"uptime_30d\": 1.0, \"latency_ms\": 288, \"payment_enabled\": true, \"payment_protocol\": \"x402\", \"min_price_usd\": 0.001, ",
+      "count": 8
+    }
+  },
+  {
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=x402-doctor",
+    "fetched_at": "2026-12-10T10:45:46Z",
+    "status": 200,
+    "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=x402-doctor",
+    "content_type": "application/json",
+    "bytes": 54881,
+    "truncated": false,
+    "sha256": "395e91c971044be7810337225d7466039c3421fc19b36a13af89ecf2f6391c5f",
+    "date_header": "Thu, 10 Dec 2026 10:45:46 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "items",
+        "pagination",
+        "x402Version"
+      ],
+      "items_len": 20,
+      "items_preview": "[{\"accepts\": [{\"amount\": \"50000\", \"asset\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", \"extra\": {\"name\": \"USD Coin\", \"version\": \"2\"}, \"maxTimeoutSeconds\": 3600, \"network\": \"eip155:8453\", \"payTo\": \"0x17cd53C04D707eF0Dd615EF56c633f02915a7905\", \"scheme\": \"exact\"}], \"description\": \"Pay the send-native execution fee (native coin transfer)\", \"extensions\": {\"bazaar\": {\"info\": {\"input\": {\"method\": \"GET\", \"queryParams\": {}, \"type\": \"http\"}, \"output\": {\"example\": {\"status\": \"ok\"}, \"type\": \"json\"}}, \"schema\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"properties\": {\"input\": {\"additionalProperties\": false, \"properties\": {\"method\": {\"enum\": [\"GET\"], \"type\": \"string\"}, \"queryParams\": {"
+    }
+  },
+  {
+    "url": "https://mcp-index.tensorblock.co/api/search?q=x402-doctor",
+    "fetched_at": "2026-12-10T10:45:46Z",
+    "status": 404,
+    "final_url": "https://mcp-index.tensorblock.co/api/search?q=x402-doctor",
+    "content_type": "application/json",
+    "bytes": 71,
+    "truncated": false,
+    "sha256": "e0e74cb6ef761e716aaac0ec7d8096ee8e384e48637240232f6dc5614b9c153a",
+    "date_header": "Thu, 10 Dec 2026 10:45:46 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"message\": \"Not found\", \"statusCode\": 404}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=gpt-action-to-mcp&limit=5",
+    "fetched_at": "2026-12-10T10:45:46Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=gpt-action-to-mcp&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:46 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=gpt-action-to-mcp&limit=5",
+    "fetched_at": "2026-12-10T10:45:46Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=gpt-action-to-mcp&limit=5",
+    "content_type": "application/json",
+    "bytes": 38,
+    "truncated": false,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date_header": "Thu, 10 Dec 2026 10:45:47 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 0,
+      "servers_preview": "[]",
+      "metadata": "{\"count\": 0}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:45:47Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=gpt-action-to-mcp",
+    "content_type": "application/json",
+    "bytes": 424,
+    "truncated": false,
+    "sha256": "911df26969991e40a37c74a22d134aaf6bbb1b90d746f089ed08ee3b13571e39",
+    "date_header": "Thu, 10 Dec 2026 10:45:47 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": true,
+        "context": "{\"query\":\"gpt-action-to-mcp\",\"searchType\":\"fuzzy\",\"searchVersion\":\"algolia\",\"skills\":[],\"count\":0,\"duration_ms\":260,\"timings_ms\":{\"rate_limit\":26.864245000004303,\"flag"
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 0,
+      "skills_preview": "[]",
+      "count": 0
+    }
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:45:47Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=gpt-action-to-mcp",
+    "content_type": "application/json",
+    "bytes": 427202,
+    "truncated": false,
+    "sha256": "9e9131fa4103d72688f4f5583343952e5afd7588e971b508d45802c0cabe7d1a",
+    "date_header": "Thu, 10 Dec 2026 10:45:47 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "count",
+        "sort",
+        "services",
+        "exact_name_matches",
+        "exact_name_groups"
+      ],
+      "count": 5
+    }
+  },
+  {
+    "url": "https://agenstry.com/api/search?q=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:45:47Z",
+    "status": 200,
+    "final_url": "https://agenstry.com/api/search?q=gpt-action-to-mcp",
+    "content_type": "application/json",
+    "bytes": 741,
+    "truncated": false,
+    "sha256": "7f4bce188f859dcc6d41206167eacc6c3806d3b5a344b688fe0da1267f949448",
+    "date_header": "Thu, 10 Dec 2026 10:45:47 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": true,
+        "context": "{\"query\":\"gpt-action-to-mcp\",\"journey_id\":\"j_05bd1c77c22d8a0e42df1898ef039174\",\"protocol\":\"all\",\"verified_only\":false,\"category\":null,\"constraints\":{\"min_quality\":0.0,"
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "journey_id",
+        "protocol",
+        "verified_only",
+        "category",
+        "constraints",
+        "count",
+        "total",
+        "offset",
+        "limit",
+        "has_more",
+        "next_offset",
+        "results"
+      ],
+      "results_len": 1,
+      "results_preview": "[{\"kind\": \"mcp\", \"id\": \"glama:brasspage/gpt-action-to-mcp\", \"name\": \"gpt action to mcp\", \"description\": \"Metadata-only Glama MCP server.\", \"tools_count\": null, \"resources_count\": 0, \"prompts_count\": 0, \"transport\": null, \"url\": \"https://glama.ai/mcp/servers/brasspage/gpt-action-to-mcp\", \"quality_score\": 0.2, \"live_responds\": null, \"uptime_30d\": null, \"latency_ms\": null, \"payment_enabled\": false, \"version\": null, \"also_listed_as\": [], \"variants\": []}]",
+      "count": 1
+    }
+  },
+  {
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:45:48Z",
+    "status": 200,
+    "final_url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=5&query=gpt-action-to-mcp",
+    "content_type": "application/json",
+    "bytes": 54881,
+    "truncated": false,
+    "sha256": "395e91c971044be7810337225d7466039c3421fc19b36a13af89ecf2f6391c5f",
+    "date_header": "Thu, 10 Dec 2026 10:45:48 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "items",
+        "pagination",
+        "x402Version"
+      ],
+      "items_len": 20,
+      "items_preview": "[{\"accepts\": [{\"amount\": \"50000\", \"asset\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\", \"extra\": {\"name\": \"USD Coin\", \"version\": \"2\"}, \"maxTimeoutSeconds\": 3600, \"network\": \"eip155:8453\", \"payTo\": \"0x17cd53C04D707eF0Dd615EF56c633f02915a7905\", \"scheme\": \"exact\"}], \"description\": \"Pay the send-native execution fee (native coin transfer)\", \"extensions\": {\"bazaar\": {\"info\": {\"input\": {\"method\": \"GET\", \"queryParams\": {}, \"type\": \"http\"}, \"output\": {\"example\": {\"status\": \"ok\"}, \"type\": \"json\"}}, \"schema\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"properties\": {\"input\": {\"additionalProperties\": false, \"properties\": {\"method\": {\"enum\": [\"GET\"], \"type\": \"string\"}, \"queryParams\": {"
+    }
+  },
+  {
+    "url": "https://mcp-index.tensorblock.co/api/search?q=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 404,
+    "final_url": "https://mcp-index.tensorblock.co/api/search?q=gpt-action-to-mcp",
+    "content_type": "application/json",
+    "bytes": 71,
+    "truncated": false,
+    "sha256": "e0e74cb6ef761e716aaac0ec7d8096ee8e384e48637240232f6dc5614b9c153a",
+    "date_header": "Thu, 10 Dec 2026 10:45:49 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"message\": \"Not found\", \"statusCode\": 404}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.epistemedeus&limit=20",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.epistemedeus&limit=20",
+    "content_type": "application/json",
+    "bytes": 18634,
+    "truncated": false,
+    "sha256": "36774d6eff5b8a09abf16f27e84970606197f4ac02d8b5c8dddce753b409023b",
+    "date_header": "Thu, 10 Dec 2026 10:45:49 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": true,
+        "context": "protocol.io/schemas/2025-12-11/server.schema.json\",\"name\":\"io.github.epistemedeus/ein-llc\",\"description\":\"A human must claim and pay before EIN.LLC files. Agents may assess, prepare, and read status.\",\"repository\":{\"url\":\"https://github.com/epistemedeus/ein-llc-lean\",\"source\":\"github\"},"
+      },
+      "samedaydesk.com": {
+        "present": true,
+        "context": "AI Readiness\",\"repository\":{\"url\":\"https://github.com/epistemedeus/ai-readiness\",\"source\":\"github\"},\"version\":\"1.1.1\",\"websiteUrl\":\"https://samedaydesk.com/tools/ai-readiness\",\"packages\":[{\"registryType\":\"mcpb\",\"identifier\":\"https://github.com/epistemedeus/ai-readiness/releases/download/v1.1.1/"
+      },
+      "neomorphic.io": {
+        "present": true,
+        "context": "hic Commons\",\"repository\":{\"url\":\"https://github.com/epistemedeus/neomorphic-io\",\"source\":\"github\"},\"version\":\"1.0.0\",\"websiteUrl\":\"https://neomorphic.io/commons/\",\"remotes\":[{\"type\":\"streamable-http\",\"url\":\"https://api.neomorphic.io/commons/mcp\"}]},\"_meta\":{\"io.modelcontextprotocol.registry/"
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 20,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"io.github.epistemedeus/ai-readiness\", \"description\": \"Check if a website is visible to AI search (ChatGPT, Perplexity, Claude) and get per-gap fixes.\", \"title\": \"AI Readiness\", \"repository\": {\"url\": \"https://github.com/epistemedeus/ai-readiness\", \"source\": \"github\"}, \"version\": \"1.1.1\", \"websiteUrl\": \"https://samedaydesk.com/tools/ai-readiness\", \"packages\": [{\"registryType\": \"mcpb\", \"identifier\": \"https://github.com/epistemedeus/ai-readiness/releases/download/v1.1.1/ai-readiness.mcpb\", \"fileSha256\": \"ec88d342021ee6e0f5c2f32a45ca09e0de5362e22a63a746c89204e09f4318f2\", \"transport\": {",
+      "metadata": "{\"nextCursor\": \"io.github.epistemedeus/x402-data-gateway:1.11.17\", \"count\": 20}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.samedaydesk&limit=10",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.samedaydesk&limit=10",
+    "content_type": "application/json",
+    "bytes": 777,
+    "truncated": false,
+    "sha256": "7caa1871c805ae63a14db6116d46b3a0aae5db23ccbe7c880f8ab4274a48e284",
+    "date_header": "Thu, 10 Dec 2026 10:45:49 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": true,
+        "context": "pository\":{\"url\":\"https://github.com/epistemedeus/samedaydesk\",\"source\":\"github\",\"id\":\"1275235172\"},\"version\":\"1.2.0\",\"websiteUrl\":\"https://samedaydesk.com\",\"remotes\":[{\"type\":\"streamable-http\",\"url\":\"https://samedaydesk.com/mcp\"}]},\"_meta\":{\"io.modelcontextprotocol.registry/official\":{\"status\""
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 1,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"com.samedaydesk/task-evidence\", \"description\": \"Readiness checks, a paid Fix Pack, TaskMarket reads, and caller-declared funnel evidence.\", \"title\": \"SameDayDesk agent tools\", \"repository\": {\"url\": \"https://github.com/epistemedeus/samedaydesk\", \"source\": \"github\", \"id\": \"1275235172\"}, \"version\": \"1.2.0\", \"websiteUrl\": \"https://samedaydesk.com\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://samedaydesk.com/mcp\"}]}, \"_meta\": {\"io.modelcontextprotocol.registry/official\": {\"status\": \"active\", \"statusChangedAt\": \"2026-10-10T11:03:41.415815Z\", \"publishedAt\": \"2026-10-10T11:03:",
+      "metadata": "{\"count\": 1}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/ein-llc&limit=5",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/ein-llc&limit=5",
+    "content_type": "application/json",
+    "bytes": 7011,
+    "truncated": false,
+    "sha256": "4a962c5a1c06921701cdc99d06f88be08bc2e2dd03533dbd3a1e403cac6ce7ad",
+    "date_header": "Thu, 10 Dec 2026 10:45:49 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": true,
+        "context": "protocol.io/schemas/2025-12-11/server.schema.json\",\"name\":\"io.github.epistemedeus/ein-llc\",\"description\":\"A human must claim and pay before EIN.LLC files. Agents may assess, prepare, and read status.\",\"repository\":{\"url\":\"https://github.com/epistemedeus/ein-llc-lean\",\"source\":\"github\"},"
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 5,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"io.github.epistemedeus/ein-llc\", \"description\": \"A human must claim and pay before EIN.LLC files. Agents may assess, prepare, and read status.\", \"repository\": {\"url\": \"https://github.com/epistemedeus/ein-llc-lean\", \"source\": \"github\"}, \"version\": \"2026.09.24\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://ein.llc/mcp\"}]}, \"_meta\": {\"io.modelcontextprotocol.registry/official\": {\"status\": \"active\", \"statusChangedAt\": \"2026-10-08T06:05:57.32447Z\", \"publishedAt\": \"2026-10-08T06:05:57.32447Z\", \"updatedAt\": \"2026-10-08T06:05:57.32447Z\", \"isLatest\": false}}}, {\"server\": {\"$sche",
+      "metadata": "{\"nextCursor\": \"io.github.epistemedeus/ein-llc:2026.12.3\", \"count\": 5}"
+    }
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/neomorphic-commons&limit=5",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.epistemedeus/neomorphic-commons&limit=5",
+    "content_type": "application/json",
+    "bytes": 766,
+    "truncated": false,
+    "sha256": "e1a8bef7bcf46b14855ac70fd8896e1503884bde01da07def85161e4c12f6754",
+    "date_header": "Thu, 10 Dec 2026 10:45:49 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": true,
+        "context": "hic Commons\",\"repository\":{\"url\":\"https://github.com/epistemedeus/neomorphic-io\",\"source\":\"github\"},\"version\":\"1.0.0\",\"websiteUrl\":\"https://neomorphic.io/commons/\",\"remotes\":[{\"type\":\"streamable-http\",\"url\":\"https://api.neomorphic.io/commons/mcp\"}]},\"_meta\":{\"io.modelcontextprotocol.registry/"
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "servers",
+        "metadata"
+      ],
+      "servers_len": 1,
+      "servers_preview": "[{\"server\": {\"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\", \"name\": \"io.github.epistemedeus/neomorphic-commons\", \"description\": \"Search dated fixes and check public x402, MPP, MCP, and A2A endpoints.\", \"title\": \"Neomorphic Commons\", \"repository\": {\"url\": \"https://github.com/epistemedeus/neomorphic-io\", \"source\": \"github\"}, \"version\": \"1.0.0\", \"websiteUrl\": \"https://neomorphic.io/commons/\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://api.neomorphic.io/commons/mcp\"}]}, \"_meta\": {\"io.modelcontextprotocol.registry/official\": {\"status\": \"active\", \"statusChangedAt\": \"2026-12-03T10:41:42.619366Z\", \"publishedAt\": \"2026-12-03T10:41:42.619366Z\", ",
+      "metadata": "{\"count\": 1}"
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=samedaydesk",
+    "fetched_at": "2026-12-10T10:45:49Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=samedaydesk",
+    "content_type": "application/json",
+    "bytes": 832,
+    "truncated": false,
+    "sha256": "07eb0840299e94bbe5567c8bc4e9ee341566813bae0bc00b226a3a9a9ab0cc14",
+    "date_header": "Thu, 10 Dec 2026 10:45:51 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 2,
+      "skills_preview": "[{\"id\": \"epistemedeus/samedaydesk-skill/samedaydesk-machine-commerce\", \"source\": \"epistemedeus/samedaydesk-skill\", \"skillId\": \"samedaydesk-machine-commerce\", \"name\": \"samedaydesk-machine-commerce\", \"installs\": 1}, {\"id\": \"epistemedeus/x402-data-gateway-skills/agent-surface-budget-audit\", \"source\": \"epistemedeus/x402-data-gateway-skills\", \"skillId\": \"agent-surface-budget-audit\", \"name\": \"agent-surface-budget-audit\", \"installs\": 1}]",
+      "count": 2
+    }
+  },
+  {
+    "url": "https://skills.sh/api/search?q=neomorphic",
+    "fetched_at": "2026-12-10T10:45:51Z",
+    "status": 200,
+    "final_url": "https://skills.sh/api/search?q=neomorphic",
+    "content_type": "application/json",
+    "bytes": 3092,
+    "truncated": false,
+    "sha256": "9900df0708971db25dd57b8f243d3ed738f56bb06896e01d0a2cbe5b577192d8",
+    "date_header": "Thu, 10 Dec 2026 10:45:51 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "query",
+        "searchType",
+        "searchVersion",
+        "skills",
+        "count",
+        "duration_ms",
+        "timings_ms",
+        "provider_duration_ms"
+      ],
+      "skills_len": 15,
+      "skills_preview": "[{\"id\": \"matlab/agent-skills-playground/matlab-uihtml-design\", \"source\": \"matlab/agent-skills-playground\", \"skillId\": \"matlab-uihtml-design\", \"name\": \"matlab-uihtml-design\", \"installs\": 56}, {\"id\": \"nhatmobile1/claude-skills/design-styles\", \"source\": \"nhatmobile1/claude-skills\", \"skillId\": \"design-styles\", \"name\": \"design-styles\", \"installs\": 34}]",
+      "count": 15
+    }
+  },
+  {
+    "url": "https://skills.sh/epistemedeus/x402-data-gateway-skills",
+    "fetched_at": "2026-12-10T10:45:51Z",
+    "status": 200,
+    "final_url": "https://www.skills.sh/epistemedeus/x402-data-gateway-skills",
+    "content_type": "text/html",
+    "bytes": 69992,
+    "truncated": false,
+    "sha256": "ca3d15c349e71593d1630f42f88c6f58347698269157570fc427050de7bffc33",
+    "date_header": "Thu, 10 Dec 2026 09:58:00 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "epistemedeus/x402-data-gateway-skills - Agent skills Skills Packs Topics Official Audits Docs Navigate Packs Topics Official Audits Docs skills / epistemedeus / x402-data-gateway-skills epistemedeus / x402-data-gateway-skills 17 skills 17 total installs GitHub $ npx skills add epistemedeus/x402-data-gateway-skills Command Prompt Skill Installs x402-wire-watch 1 schema-generate 1 a2a-card-lint 1 web-extract 1 company-enrich 1 webmcp-lint 1 acp-feed-lint 1 mcp-wire-check 1 wallet-enrich 1 transaction-receipt 1 x402-bazaar-check 1 wallet-policy-safety 1 mcp-registry-lint 1 repo-security-scan 1 agent-storefront-lint 1 x402-cors-and-tags-check 1 agent-surface-budget-audit 1 Browse All skills Trending Hot Official Packs Security audits Topics React Next.js Design & UI Mobile Agent workflows Databases Testing Marketing All topics \u2192 Agents Claude Code Cursor Codex GitHub Copilot Windsurf Gemini "
+  },
+  {
+    "url": "https://www.skills.sh/epistemedeus/x402-data-gateway-skills",
+    "fetched_at": "2026-12-10T10:45:51Z",
+    "status": 200,
+    "final_url": "https://www.skills.sh/epistemedeus/x402-data-gateway-skills",
+    "content_type": "text/html",
+    "bytes": 69992,
+    "truncated": false,
+    "sha256": "ca3d15c349e71593d1630f42f88c6f58347698269157570fc427050de7bffc33",
+    "date_header": "Thu, 10 Dec 2026 09:58:00 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "epistemedeus/x402-data-gateway-skills - Agent skills Skills Packs Topics Official Audits Docs Navigate Packs Topics Official Audits Docs skills / epistemedeus / x402-data-gateway-skills epistemedeus / x402-data-gateway-skills 17 skills 17 total installs GitHub $ npx skills add epistemedeus/x402-data-gateway-skills Command Prompt Skill Installs x402-wire-watch 1 schema-generate 1 a2a-card-lint 1 web-extract 1 company-enrich 1 webmcp-lint 1 acp-feed-lint 1 mcp-wire-check 1 wallet-enrich 1 transaction-receipt 1 x402-bazaar-check 1 wallet-policy-safety 1 mcp-registry-lint 1 repo-security-scan 1 agent-storefront-lint 1 x402-cors-and-tags-check 1 agent-surface-budget-audit 1 Browse All skills Trending Hot Official Packs Security audits Topics React Next.js Design & UI Mobile Agent workflows Databases Testing Marketing All topics \u2192 Agents Claude Code Cursor Codex GitHub Copilot Windsurf Gemini "
+  },
+  {
+    "url": "https://glama.ai/api/mcp/v1/servers?query=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:51Z",
+    "status": 401,
+    "final_url": "https://glama.ai/api/mcp/v1/servers?query=samedaydesk.com",
+    "content_type": "application/json",
+    "bytes": 379,
+    "truncated": false,
+    "sha256": "0ee45a97e76f6120be2ff02184a262b4deabb157fcc3a6faadcd607ea6b0d4fa",
+    "date_header": "Thu, 10 Dec 2026 10:45:51 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": {
+      "keys": [
+        "error"
+      ],
+      "error": "{\"code\": \"unauthorized\", \"message\": \"This endpoint requires an API key. Create one at https://glama.ai/settings/api-keys.\\n\\nUse of this data is governed by the API Data License, which requires visible attribution to Glama on every page that displays it, and a link to a record's Glama listing wherever you present that record: https://glama.ai/policies/terms-of-service\"}"
+    }
+  },
+  {
+    "url": "https://glama.ai/mcp/servers?search=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:45:51Z",
+    "status": 200,
+    "final_url": "https://glama.ai/mcp/servers?search=samedaydesk.com",
+    "content_type": "text/html",
+    "bytes": 400475,
+    "truncated": false,
+    "sha256": "8aa1bdd1d6c6bb82e491a226d9c155ecdbbcf11b1a4b1304b3e7ddb78bdad910",
+    "date_header": "Thu, 10 Dec 2026 10:45:52 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "Open-Source MCP Servers - 141,254 in the Glama Registry | Glama Skip to main content Glama Servers Connectors Tools Clients Inspector New Chat Sign In Sign Up Glama MCP Servers 141,254 servers. Updated 2026-12-10 10:40 Browse by product Search Relevance \u2193 Search Relevance \u2193 Recent Usage \u2193 Date Added \u2193 Date Updated \u2193 Weekly npm Downloads \u2193 Weekly PyPI Downloads \u2193 GitHub Stars \u2193 Recent GitHub Stars \u2193 Add Server Python 58,173 Local 54,688 Remote 54,611 Tools 50,588 TypeScript 48,171 Developer Tools 33,949 Hybrid 27,073 Resources 23,235 Prompts 21,903 Search 19,702 Claimed 16,956 App Automation 10,106 AI & Machine Learning 10,019 Finance 9,994 Official 9,827 Autonomous Agents 8,924 Knowledge & Memory 8,717 Agent Orchestration 8,038 Research & Data 8,026 Security 7,989 RAG Systems 7,881 Databases 7,403 Browser Automation 7,146 Web Scraping 6,194 Open Data 6,187 Code Analysis 6,044 Government "
+  },
+  {
+    "url": "https://smithery.ai/servers?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:52Z",
+    "status": 200,
+    "final_url": "https://www.smithery.ai/servers?q=ein.llc",
+    "content_type": "text/html",
+    "bytes": 810973,
+    "truncated": false,
+    "sha256": "8c357e5e25a3adbb67426543021cced998c588bc938385af688b87e22d1d9003",
+    "date_header": "Thu, 10 Dec 2026 10:45:52 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "MCPs \u00b7 Smithery \ud83d\udce3 Smithery&#x27;s MCP Proxy and managed identity shut down on October 31 . See what&#x27;s changing Smithery Sign up for Arcade 215 servers Airtable Airtable arcade/airtable Arcade&#x27;s agent-optimized Airtable tools, with auth and credentials handled for you. Apollo Apollo arcade/apollo Arcade&#x27;s agent-optimized Apollo tools, with auth and credentials handled for you. Asana Asana arcade/asana Arcade&#x27;s agent-optimized Asana tools, with auth and credentials handled for you. Ashby Ashby arcade/ashby Arcade&#x27;s agent-optimized Ashby tools, with auth and credentials handled for you. Attio Attio arcade/attio Arcade&#x27;s agent-optimized Attio tools, with auth and credentials handled for you. Brightdata Bright Data arcade/brightdata Arcade&#x27;s agent-optimized Bright Data tools, with auth and credentials handled for you. Calendly Calendly arcade/calendly Arcade"
+  },
+  {
+    "url": "https://www.pulsemcp.com/api/servers?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:52Z",
+    "status": 404,
+    "final_url": "https://www.pulsemcp.com/api/servers?q=ein.llc",
+    "content_type": "text/html",
+    "bytes": 45523,
+    "truncated": false,
+    "sha256": "86a49e4849037c1361ab5c492f042448c71934eb70b9f1cb0da10b6e95d00683",
+    "date_header": "Thu, 10 Dec 2026 10:45:52 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": true,
+        "context": "le on the internet.\"/> <meta property=\"og:type\" content=\"website\"/> <meta property=\"og:url\" content=\"https://www.pulsemcp.com/api/servers?q=ein.llc\"/> <meta property=\"og:image\" content=\"https://storage.googleapis.com/pulse_public/mcp_assets/og-2-jan-25.png\"/> <meta property=\"og:site_n"
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "PulseMCP | Keep up-to-date with MCP pulse MCP Servers MCP Apps Posts Work With Us THE AGENTIC LOOP main-nav#toggleMobileMenu\"> MCP Servers MCP Apps Posts Work With Us THE AGENTIC LOOP Page Not Found The page you were looking for doesn't exist. You may have mistyped the address or the page may have moved. Back to Home Stay up to date with all things MCP. \u00a9 Copyright 2026, All Rights Reserved Browse use cases Submit use case Browse servers Browse clients Submit server/client Terms of service Privacy policy Editorial Disclosure About us Blog API The Agentic Loop MCP Statistics MCP Apps PulseMCP Discord Contact us"
+  },
+  {
+    "url": "https://mcp.so/api/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:45:52Z",
+    "status": 404,
+    "final_url": "https://mcp.so/api/search?q=ein.llc",
+    "content_type": "text/html",
+    "bytes": 24386,
+    "truncated": false,
+    "sha256": "1ef435c15d57148f92f8147ba72dc83b6265ec8d93c6f09d7629f9fb2ebb23f3",
+    "date_header": "Thu, 10 Dec 2026 10:45:52 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "MCP.so 404 Page not found Back to home"
+  },
+  {
+    "url": "https://x402.org/ecosystem",
+    "fetched_at": "2026-12-10T10:45:52Z",
+    "status": 404,
+    "final_url": "https://x402.org/ecosystem",
+    "content_type": "text/html",
+    "bytes": 59092,
+    "truncated": false,
+    "sha256": "e3f3b4cd6338b73c2a6312f491619b7a2fb17d22579199ec068ece0d08579cb1",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "Page not found &#8211; x402 Skip to main content x402{payload} North America \u00b7 Feb 8-9 \u00b7 San Francisco \u00b7 Join Us Search Close Search search Menu About About x402 Members Governing Board Technical Steering Committee Staff Contact Community Get Involved Events Meeting Calendar Working Groups Resources Announcements Blog Docs Get Started Reports Brand Guidelines Join x402 x-twitter linkedin github slack search 404 Page Not Found Back Home Copyright \u00a9 x402 a Series of LF Projects, LLC For web site terms of use, trademark policy and other project policies please see https://lfprojects.org . Close Menu About About x402 Members Governing Board Technical Steering Committee Staff Contact Community Get Involved Events Meeting Calendar Working Groups Resources Announcements Blog Docs Get Started Reports Brand Guidelines Join x402 x-twitter linkedin github slack"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/modelcontextprotocol-io/quickstart.mdx",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/registry/main/docs/modelcontextprotocol-io/quickstart.mdx",
+    "content_type": "text/plain",
+    "bytes": 12033,
+    "truncated": false,
+    "sha256": "cef7bad277c2e2488bbd12410a0ab7ac5761acc3ee9c557cc3fb6b703045cdde",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "--- title: \"Quickstart: Publish an MCP Server to the MCP Registry\" sidebarTitle: \"Quickstart: Publish a Server\" --- The MCP Registry is currently in preview. Breaking changes or data resets may occur before general availability. If you encounter any issues, please report them on [GitHub](https://github.com/modelcontextprotocol/registry/issues). This tutorial will show you how to publish an MCP server written in TypeScript to the MCP Registry using the official `mcp-publisher` CLI tool. If you are publishing a non-npm package (PyPI, NuGet, OCI, MCPB), the overall flow is identical, but the ownership-verification step in [Step 1](#step-1-add-verification-information-to-the-package) is different per package type. See [Package Types](./package-types) for the verification mechanism that applies to your package, then return here and follow the remaining steps. ## Remote-only servers If your MC"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+    "content_type": "text/plain",
+    "bytes": 25617,
+    "truncated": false,
+    "sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "# Extension: `bazaar`\n\n## Summary\n\nThe `bazaar` extension enables **resource discovery and cataloging** for x402-enabled endpoints and MCP tools. Resource servers declare their endpoint specifications (HTTP method or MCP tool name, input parameters, and output format) so that facilitators can catalog and index them in a discovery service.\n\n---\n\n## `PaymentRequired`\n\nA resource server advertises its endpoint specification by including the `bazaar` extension in the `extensions` object of the **402 Payment Required** response.\n\nThe extension follows the standard v2 pattern:\n- **`info`**: Contains the actual discovery data (HTTP method or MCP tool name, input parameters, and output format)\n- **`schema`**: JSON Schema that validates the structure of `info`\n\nThe `info.input` object uses a discriminated union type, distinguished by the `type` field:\n- `input.type: \"http\"` \u2014 HTTP endpoints (furt"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/a2aproject/A2A/main/docs/specification.md",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/a2aproject/A2A/main/docs/specification.md",
+    "content_type": "text/plain",
+    "bytes": 157356,
+    "truncated": false,
+    "sha256": "98401f24c91a55d926edc075d5d4b3768fc08b220ef806637b63760467a0b9b4",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "# Agent2Agent (A2A) Protocol Specification\n\n??? note \"**Latest Released Version** [`1.0.0`](https://a2a-protocol.org/v1.0.0/specification)\"\n\n    **Previous Versions**\n\n    - [`0.3.0`](https://a2a-protocol.org/v0.3.0/specification)\n    - [`0.2.6`](https://a2a-protocol.org/v0.2.6/specification)\n    - [`0.1.0`](https://a2a-protocol.org/v0.1.0/specification)\n\nSee [Release Notes](https://github.com/a2aproject/A2A/releases) for changes made between versions.\n\n## 1. Introduction\n\nThe Agent2Agent (A2A) Protocol is an open standard designed to facilitate communication and interoperability between independent, potentially opaque AI agent systems. In an ecosystem where agents might be built using different frameworks, languages, or by different vendors, A2A provides a common language and interaction model.\n\nThis document provides the detailed technical specification for the A2A protocol. Its primar"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/cline/mcp-marketplace/main/.github/ISSUE_TEMPLATE/mcp-server-submission.yml",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/cline/mcp-marketplace/main/.github/ISSUE_TEMPLATE/mcp-server-submission.yml",
+    "content_type": "text/plain",
+    "bytes": 1634,
+    "truncated": false,
+    "sha256": "880421c2a3ca8b646aa01913e85f2a5e826ad3bab9cd97f0c9b8be30d8174ff2",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "name: MCP Server Submission\ndescription: Submit your MCP server to be listed in the Cline Marketplace\ntitle: '[Server Submission]: '\nlabels: ['server-submission']\nbody:\n  - type: markdown\n    attributes:\n      value: |\n        Thanks for submitting your MCP server to the Marketplace! Please fill out the information below.\n\n  - type: input\n    id: repo-url\n    attributes:\n      label: GitHub Repository URL\n      description: Direct link to your MCP server's repository\n      placeholder: https://github.com/username/repo\n    validations:\n      required: true\n\n  - type: textarea\n    id: logo\n    attributes:\n      label: Logo Image\n      description: Please upload or provide a link to a 400\u00d7400 PNG that will serve as your server's icon. You can drag and drop an image here.\n      placeholder: Drag and drop your 400\u00d7400 PNG here, or provide a URL like https://example.com/path/to/logo.png\n    va"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TensorBlock/awesome-mcp-servers/main/.github/ISSUE_TEMPLATE/add-mcp-server.yml",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/TensorBlock/awesome-mcp-servers/main/.github/ISSUE_TEMPLATE/add-mcp-server.yml",
+    "content_type": "text/plain",
+    "bytes": 3113,
+    "truncated": false,
+    "sha256": "4dd7a4cb6671d76e34df296227af9de095977708d4903260ce0320e0d7f2e5b7",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "name: Add MCP server\ndescription: Submit a new MCP server for the community directory and index.\ntitle: \"Add MCP server: \"\nlabels:\n  - server-submission\nbody:\n  - type: markdown\n    attributes:\n      value: |\n        Thanks for helping improve the TensorBlock MCP Index. If you can edit the category markdown directly, a pull request is still the fastest path. Use this issue form when you want help choosing the category or shaping the entry.\n  - type: input\n    id: server-name\n    attributes:\n      label: Server name\n      description: The public project or package name.\n      placeholder: owner/project-name\n    validations:\n      required: true\n  - type: input\n    id: project-url\n    attributes:\n      label: Project URL\n      description: GitHub repo, package page, homepage, or docs URL.\n      placeholder: https://github.com/owner/project\n    validations:\n      required: true\n  - type: dr"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/punkpeye/awesome-remote-mcp-servers/main/CONTRIBUTING.md",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/punkpeye/awesome-remote-mcp-servers/main/CONTRIBUTING.md",
+    "content_type": "text/plain",
+    "bytes": 3771,
+    "truncated": false,
+    "sha256": "b1ae6f058665d0720f7589f8d5e144548266bf596f6a6181905da966a8d8f37f",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "# Contributing to Awesome Remote MCP Servers\n\nContributions are welcome and encouraged!\n\n> [!IMPORTANT]\n> We only merge PRs that show your website links back to your [Glama connector](https://glama.ai/mcp/connectors) listing. Put the URL of the page with the link in the PR description. A GitHub README or the Glama page itself doesn't count.\n\n## What belongs here\n\nThis list is for **remote** MCP servers: servers the provider hosts, that you connect to over a URL.\n\nA submission must:\n\n* **Be reachable at a public URL.** The endpoint has to answer an MCP `initialize` request. CI checks this on every PR.\n* **Be usable by anyone.** Public sign-up is fine. Private, invite-only, and single-tenant endpoints are not.\n* **Speak Streamable HTTP or SSE.** Anything that needs a local process is out of scope \u2014 send those to [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers).\n* **Be"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/CONTRIBUTING.md",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 200,
+    "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/CONTRIBUTING.md",
+    "content_type": "text/plain",
+    "bytes": 8685,
+    "truncated": false,
+    "sha256": "a6f8fe9f1e005b359c6d837891e1da9fa6d9a274556e24a65914592827d5191e",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "# Contributing to MCP Servers\n\nThank you for your interest in improving the MCP reference servers. Contributors\nare genuinely valued, and this document explains how to get your input into a\nform the maintainers can act on quickly and consistently.\n\n## TL;DR\n\n**We accept issues, not pull requests.** Design and implementation are done by\nthe repository maintainers. If you've already built a fix or feature locally,\nshare **the prompt you used** to produce it, not the source code. This applies\nto everyone outside the repository maintainers, including organization members\nwho happen to have write access to this repository.\n\n## Why this policy exists\n\nThe reference servers are developed with an AI-assisted, prompt-driven workflow\nbuilt around shared conventions and strict gates (see [`AGENTS.md`](./AGENTS.md)):\nseven independently published packages in two languages, each with its own\ntests, t"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/docker/mcp-registry/main/server.schema.json",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 404,
+    "final_url": "https://raw.githubusercontent.com/docker/mcp-registry/main/server.schema.json",
+    "content_type": "text/plain",
+    "bytes": 14,
+    "truncated": false,
+    "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "404: Not Found"
+  },
+  {
+    "url": "https://github.com/docker/mcp-registry/raw/main/docs/server-yaml-schema.json",
+    "fetched_at": "2026-12-10T10:45:53Z",
+    "status": 404,
+    "final_url": "https://github.com/docker/mcp-registry/raw/main/docs/server-yaml-schema.json",
+    "content_type": "text/html",
+    "bytes": 225148,
+    "truncated": false,
+    "sha256": "29b35d5ab9b6fa2b641242c755d0d186bce085b553a3f969f73af17111c0f13c",
+    "date_header": "Thu, 10 Dec 2026 10:45:53 GMT",
+    "needles": {
+      "ein.llc": {
+        "present": false,
+        "context": null
+      },
+      "samedaydesk.com": {
+        "present": false,
+        "context": null
+      },
+      "neomorphic.io": {
+        "present": false,
+        "context": null
+      },
+      "x402-doctor": {
+        "present": false,
+        "context": null
+      },
+      "gpt-action-to-mcp": {
+        "present": false,
+        "context": null
+      }
+    },
+    "summary": "Page not found \u00b7 GitHub \u00b7 GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturin"
+  }
+]

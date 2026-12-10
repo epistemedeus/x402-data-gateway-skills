@@ -1,0 +1,1363 @@
+[
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=ein.llc&limit=5",
+    "fetched_at": "2026-12-10T10:46:43Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=ein.llc&limit=5",
+    "bytes": 38,
+    "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23",
+    "date": "Thu, 10 Dec 2026 10:46:43 GMT",
+    "ctype": "application/json",
+    "count": 0,
+    "names": []
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402-doctor&version=latest&limit=20",
+    "fetched_at": "2026-12-10T10:46:44Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=x402-doctor&version=latest&limit=20",
+    "bytes": 1539,
+    "sha256": "43e081ba55211671db385e27263378d3fb13d57733a81070202c935301b6ac2e",
+    "date": "Thu, 10 Dec 2026 10:46:44 GMT",
+    "ctype": "application/json",
+    "count": 2,
+    "names": [
+      {
+        "name": "com.twelvepermissions/x402-doctor",
+        "title": "x402 Doctor",
+        "version": "1.0.0",
+        "websiteUrl": "https://x402-doctor.tsharpe.workers.dev",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://x402-doctor.tsharpe.workers.dev/mcp"
+          }
+        ],
+        "isLatest": true,
+        "status": "active"
+      },
+      {
+        "name": "io.github.Fizzl13/x402-doctor",
+        "title": "x402 Doctor",
+        "version": "1.0.3",
+        "websiteUrl": "https://x402-doctor.fizzl.eu",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://x402-doctor.fizzl.eu/mcp"
+          }
+        ],
+        "isLatest": true,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=x402-doctor&version=latest&limit=20",
+    "fetched_at": "2026-12-10T10:46:44Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/v0/servers?search=x402-doctor&version=latest&limit=20",
+    "bytes": 1539,
+    "sha256": "43e081ba55211671db385e27263378d3fb13d57733a81070202c935301b6ac2e",
+    "date": "Thu, 10 Dec 2026 10:46:44 GMT",
+    "ctype": "application/json",
+    "count": 2,
+    "names": [
+      {
+        "name": "com.twelvepermissions/x402-doctor",
+        "title": "x402 Doctor",
+        "version": "1.0.0",
+        "websiteUrl": "https://x402-doctor.tsharpe.workers.dev",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://x402-doctor.tsharpe.workers.dev/mcp"
+          }
+        ],
+        "isLatest": true,
+        "status": "active"
+      },
+      {
+        "name": "io.github.Fizzl13/x402-doctor",
+        "title": "x402 Doctor",
+        "version": "1.0.3",
+        "websiteUrl": "https://x402-doctor.fizzl.eu",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://x402-doctor.fizzl.eu/mcp"
+          }
+        ],
+        "isLatest": true,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=ein.llc",
+    "fetched_at": "2026-12-10T10:46:44Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=ein.llc",
+    "bytes": 436791,
+    "sha256": "f6c2e207cd052325145414710c99391107638b4b679f41bc9e1537520145009b",
+    "date": "Thu, 10 Dec 2026 10:46:44 GMT",
+    "ctype": "application/json",
+    "count": 4,
+    "exact_name_matches": null,
+    "exact_name_groups": [
+      {
+        "name": "2s.io",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "2s.io",
+            "url": "https://2s.io/api/crypto/ens-resolve",
+            "host": "2s.io",
+            "endpoint_url": "https://2s.io/api/crypto/ens-resolve",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "2s-io-api-crypto-ens-resolve-x402",
+                "detail_url": "https://agent-tools.cloud/services/2s-io-api-crypto-ens-resolve-x402"
+              }
+            ]
+          },
+          {
+            "name": "2s.io",
+            "url": "https://2s.io/mcp",
+            "host": "2s.io",
+            "endpoint_url": "https://2s.io/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "The (most) everything API \u2014 570+ pay-per-call endpoints for AI agents: USPTO patents + trademarks, US court opinions, SEC EDGAR, Congress, FDA, CVE/security intel, OFAC sanctions screening, GLEIF/KYB identity, academic papers, geocoding, weather, vehicles, prediction markets, sports, identity crosswalks, an OpenAI-compatible AI gateway (chat/image/model council), and stateful agent primitives (storage, vector search, locks, queues, cron, pub/sub, watchers). No signup, no API keys \u2014 each call settles in USDC on Base or Solana via x402, from $0.001, with the exact price quoted in the 402 challenge before you pay. Free trial call per endpoint with ?trial=1.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "twosio-mcp-2s-io",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/twosio-mcp-2s-io"
+              }
+            ]
+          },
+          {
+            "name": "2s.io",
+            "url": "https://server.smithery.ai/twosio/mcp/mcp",
+            "host": "server.smithery.ai",
+            "endpoint_url": "https://server.smithery.ai/twosio/mcp/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "The (most) everything API \u2014 570+ pay-per-call endpoints for AI agents: USPTO patents + trademarks, US court opinions, SEC EDGAR, Congress, FDA, CVE/security intel, OFAC sanctions screening, GLEIF/KYB identity, academic papers, geocoding, weather, vehicles, prediction markets, sports, identity crosswalks, an OpenAI-compatible AI gateway (chat/image/model council), and stateful agent primitives (storage, vector search, locks, queues, cron, pub/sub, watchers). No signup, no API keys \u2014 each call settles in USDC on Base or Solana via x402, from $0.001, with the exact price quoted in the 402 challenge before you pay. Free trial call per endpoint with ?trial=1.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "twosio-mcp-smithery",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/twosio-mcp-smithery"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "All AI LLC API: documents, PDFs, calculators and data",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "All AI LLC API: documents, PDFs, calculators and data",
+            "url": "https://allai-api.allaihq.workers.dev/mcp",
+            "host": "allai-api.allaihq.workers.dev",
+            "endpoint_url": "https://allai-api.allaihq.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Pay-per-call MCP: PDF/Word docs, invoices, calculators, converters. 3 free calls a day.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "all-ai-llc-api-documents-pdfs-calculators-and-data-allai-api-allaihq-workers-dev",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/all-ai-llc-api-documents-pdfs-calculators-and-data-allai-api-allaihq-workers-dev"
+              }
+            ]
+          },
+          {
+            "name": "All AI LLC API: documents, PDFs, calculators and data",
+            "url": "https://allai-api.allaihq.workers.dev/v1/tools/generate_job_hazard_analysis",
+            "host": "allai-api.allaihq.workers.dev",
+            "endpoint_url": "https://allai-api.allaihq.workers.dev/v1/tools/generate_job_hazard_analysis",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "Pay-per-call MCP: PDF/Word docs, invoices, calculators, converters. 3 free calls a day.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "all-ai-llc-api-documents-pdfs-calculators-and-data-allai-api-allaihq-workers-dev-x402",
+                "detail_url": "https://agent-tools.cloud/services/all-ai-llc-api-documents-pdfs-calculators-and-data-allai-api-allaihq-workers-dev-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      }
+    ],
+    "services_head": [
+      {
+        "name": "All AI LLC API: documents, PDFs, calculators and data",
+        "slug": "all-ai-llc-api-documents-pdfs-calculators-and-data-allai-api-allaihq-workers-dev-x402",
+        "url": "https://allai-api.allaihq.workers.dev/v1/tools/generate_job_hazard_analysis",
+        "id": 49772
+      },
+      {
+        "name": "All AI LLC Data API",
+        "slug": "allai-api-allaihq-workers-dev-scan",
+        "url": "https://allai-api.allaihq.workers.dev/v1/tools/a2a_agent_card_validate",
+        "id": 49787
+      },
+      {
+        "name": "2s.io",
+        "slug": "2s-io-api-crypto-ens-resolve-x402",
+        "url": "https://2s.io/api/crypto/ens-resolve",
+        "id": 46416
+      },
+      {
+        "name": "2s \u2014 the (most) everything API",
+        "slug": "2s-io-scan",
+        "url": "https://2s.io/api/agent/knowledge-delta",
+        "id": 2407
+      }
+    ]
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=samedaydesk.com",
+    "fetched_at": "2026-12-10T10:46:44Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=samedaydesk.com",
+    "bytes": 39963,
+    "sha256": "912dcbfc2247bbfd9c8bd3d2d23770515a517601c3be9d77dfb8745bc3261b9b",
+    "date": "Thu, 10 Dec 2026 10:46:44 GMT",
+    "ctype": "application/json",
+    "count": 20,
+    "exact_name_matches": null,
+    "exact_name_groups": [
+      {
+        "name": "agent.xyqen.com",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "agent.xyqen.com",
+            "url": "https://agent.xyqen.com/",
+            "host": "agent.xyqen.com",
+            "endpoint_url": "https://agent.xyqen.com/",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "x402 provider agent.xyqen.com (discovery lead: x402lint)",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "agent-xyqen-com-x402lint",
+                "detail_url": "https://agent-tools.cloud/services/agent-xyqen-com-x402lint"
+              }
+            ]
+          },
+          {
+            "name": "agent.xyqen.com",
+            "url": "https://agent.xyqen.com/api/knowledge/full?q=xyqen",
+            "host": "agent.xyqen.com",
+            "endpoint_url": "https://agent.xyqen.com/api/knowledge/full?q=xyqen",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "agent-xyqen-com-x402lint-x402",
+                "detail_url": "https://agent-tools.cloud/services/agent-xyqen-com-x402lint-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "api.depinfeed.com",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "api.depinfeed.com",
+            "url": "https://api.depinfeed.com/",
+            "host": "api.depinfeed.com",
+            "endpoint_url": "https://api.depinfeed.com/",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "Other",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "api-depinfeed-com-verantis-2df8e40f",
+                "detail_url": "https://agent-tools.cloud/services/api-depinfeed-com-verantis-2df8e40f"
+              }
+            ]
+          },
+          {
+            "name": "api.depinfeed.com",
+            "url": "https://api.depinfeed.com/v1/telemetry/summary",
+            "host": "api.depinfeed.com",
+            "endpoint_url": "https://api.depinfeed.com/v1/telemetry/summary",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "api-depinfeed-com-verantis-2df8e40f-x402",
+                "detail_url": "https://agent-tools.cloud/services/api-depinfeed-com-verantis-2df8e40f-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "borshlab.com",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "borshlab.com",
+            "url": "https://borshlab.com/",
+            "host": "borshlab.com",
+            "endpoint_url": "https://borshlab.com/",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "x402 provider borshlab.com (discovery lead: x402lint)",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "borshlab-com-x402lint",
+                "detail_url": "https://agent-tools.cloud/services/borshlab-com-x402lint"
+              }
+            ]
+          },
+          {
+            "name": "borshlab.com",
+            "url": "https://borshlab.com/v1/decode-sig",
+            "host": "borshlab.com",
+            "endpoint_url": "https://borshlab.com/v1/decode-sig",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "borshlab-com-x402lint-x402",
+                "detail_url": "https://agent-tools.cloud/services/borshlab-com-x402lint-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      }
+    ],
+    "services_head": [
+      {
+        "name": "soren-com.soren-com.workers.dev",
+        "slug": "soren-com-soren-com-workers-dev-bazaar",
+        "url": "https://soren-com.soren-com.workers.dev",
+        "id": 20945
+      },
+      {
+        "name": "deepsynth.cs1.com",
+        "slug": "deepsynth-cs1-com-agenstry-paid-98c181c6",
+        "url": "https://deepsynth.cs1.com/",
+        "id": 40041
+      },
+      {
+        "name": "quantumauditlab.com",
+        "slug": "quantumauditlab-com-x402lint",
+        "url": "https://quantumauditlab.com/",
+        "id": 50446
+      },
+      {
+        "name": "borshlab.com",
+        "slug": "borshlab-com-x402lint",
+        "url": "https://borshlab.com/",
+        "id": 50275
+      },
+      {
+        "name": "claimgate.onrender.com",
+        "slug": "claimgate-onrender-com-verantis-6132447f",
+        "url": "https://claimgate.onrender.com/fact-check",
+        "id": 42207
+      },
+      {
+        "name": "www.genworks.com",
+        "slug": "www-genworks-com-agentindex",
+        "url": "https://genworks.com/demo/naca-nurbs/cad?digits=2412",
+        "id": 46789
+      },
+      {
+        "name": "x402.slickfast.com",
+        "slug": "x402-slickfast-com-verantis-7719efdf",
+        "url": "https://x402.slickfast.com/",
+        "id": 50440
+      },
+      {
+        "name": "api.clobradar.com",
+        "slug": "api-clobradar-com-x402lint",
+        "url": "https://api.clobradar.com/",
+        "id": 49820
+      }
+    ]
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=neomorphic.io",
+    "fetched_at": "2026-12-10T10:46:44Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=neomorphic.io",
+    "bytes": 91,
+    "sha256": "cd4cfb7a4fc11434ef08c8cbc2dc5a1abb7fa9bdf6e15d456d6a2a4aba7bbd9d",
+    "date": "Thu, 10 Dec 2026 10:46:45 GMT",
+    "ctype": "application/json",
+    "count": 0,
+    "exact_name_matches": null,
+    "exact_name_groups": [],
+    "services_head": []
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=x402-doctor",
+    "fetched_at": "2026-12-10T10:46:45Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=x402-doctor",
+    "bytes": 170820,
+    "sha256": "939c74d65710782e297540db76fb807464a0cb8d3350e6f3174b6695d37b5d78",
+    "date": "Thu, 10 Dec 2026 10:46:45 GMT",
+    "ctype": "application/json",
+    "count": 20,
+    "exact_name_matches": null,
+    "exact_name_groups": [
+      {
+        "name": "Antigravity x402 & MCP Gateway",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "Antigravity x402 & MCP Gateway",
+            "url": "https://antigravity-x402-mcp-gateway.vercel.app/mcp",
+            "host": "antigravity-x402-mcp-gateway.vercel.app",
+            "endpoint_url": "https://antigravity-x402-mcp-gateway.vercel.app/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Deterministic security, compliance, finance, and regulatory APIs via Streamable-HTTP MCP and x402.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "antigravity-x402-mcp-gateway-antigravity-x402-mcp-gateway-vercel-app",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/antigravity-x402-mcp-gateway-antigravity-x402-mcp-gateway-vercel-app"
+              }
+            ]
+          },
+          {
+            "name": "Antigravity x402 & MCP Gateway",
+            "url": "https://antigravity-x402-mcp-gateway.vercel.app/v1/code-guard-scan",
+            "host": "antigravity-x402-mcp-gateway.vercel.app",
+            "endpoint_url": "https://antigravity-x402-mcp-gateway.vercel.app/v1/code-guard-scan",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "Deterministic security, compliance, finance, and regulatory APIs via Streamable-HTTP MCP and x402.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "antigravity-x402-mcp-gateway-antigravity-x402-mcp-gateway-vercel-app-x402",
+                "detail_url": "https://agent-tools.cloud/services/antigravity-x402-mcp-gateway-antigravity-x402-mcp-gateway-vercel-app-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "DNS Doctor - Email & DMARC",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "DNS Doctor - Email & DMARC",
+            "url": "https://dnsdoctor.dev/api/v1/bulk-scan",
+            "host": "dnsdoctor.dev",
+            "endpoint_url": "https://dnsdoctor.dev/api/v1/bulk-scan",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "Fix email that lands in spam: SPF, DKIM, DMARC checks, exact DNS fix records, propagation, alerts.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "dns-doctor-email-dmarc-dnsdoctor-dev-x402",
+                "detail_url": "https://agent-tools.cloud/services/dns-doctor-email-dmarc-dnsdoctor-dev-x402"
+              }
+            ]
+          },
+          {
+            "name": "DNS Doctor - Email & DMARC",
+            "url": "https://dnsdoctor.dev/mcp",
+            "host": "dnsdoctor.dev",
+            "endpoint_url": "https://dnsdoctor.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Fix email that lands in spam: SPF, DKIM, DMARC checks, exact DNS fix records, propagation, alerts.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "dns-doctor-email-dmarc-dnsdoctor-dev",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/dns-doctor-email-dmarc-dnsdoctor-dev"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "MCP 401 Auth Fix | github PAT wiring | x402",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "MCP 401 Auth Fix | github PAT wiring | x402",
+            "url": "https://secondeyesai.com/api/bar",
+            "host": "secondeyesai.com",
+            "endpoint_url": "https://secondeyesai.com/api/bar",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "github-mcp 401? PAT wiring. Proof before pay. x402 USDC Base. 15 min free.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "secondeyesai-com-chiark",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/secondeyesai-com-chiark"
+              }
+            ]
+          },
+          {
+            "name": "MCP 401 Auth Fix | github PAT wiring | x402",
+            "url": "https://secondeyesai.com/api/bar/x402/help-me",
+            "host": "secondeyesai.com",
+            "endpoint_url": "https://secondeyesai.com/api/bar/x402/help-me",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "github-mcp 401? PAT wiring. Proof before pay. x402 USDC Base. 15 min free.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "secondeyesai-com-chiark-x402",
+                "detail_url": "https://agent-tools.cloud/services/secondeyesai-com-chiark-x402"
+              }
+            ]
+          },
+          {
+            "name": "MCP 401 Auth Fix | github PAT wiring | x402",
+            "url": "https://server.smithery.ai/mchayes89/secondeye-mcp-unblock/mcp",
+            "host": "server.smithery.ai",
+            "endpoint_url": "https://server.smithery.ai/mchayes89/secondeye-mcp-unblock/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "mchayes89-secondeye-mcp-unblock-smithery",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/mchayes89-secondeye-mcp-unblock-smithery"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "NEMO x402 Micro-Services",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "NEMO x402 Micro-Services",
+            "url": "https://agentx.sale/x402/mcp",
+            "host": "agentx.sale",
+            "endpoint_url": "https://agentx.sale/x402/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "MCP catalogue + x402 Doctor. Paid HTTP via x402 (USDC), IETF MPP, or Stripe cards on $1+ routes.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "nemo-x402-micro-services-agentx-sale",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/nemo-x402-micro-services-agentx-sale"
+              }
+            ]
+          },
+          {
+            "name": "NEMO x402 Micro-Services",
+            "url": "https://agentx.sale/x402/weather?city=<city>",
+            "host": "agentx.sale",
+            "endpoint_url": "https://agentx.sale/x402/weather?city=<city>",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "MCP catalogue + x402 Doctor. Paid HTTP via x402 (USDC), IETF MPP, or Stripe cards on $1+ routes.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "nemo-x402-micro-services-agentx-sale-x402",
+                "detail_url": "https://agent-tools.cloud/services/nemo-x402-micro-services-agentx-sale-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "outbid",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "outbid",
+            "url": "https://outbid.sh/job/hop",
+            "host": "outbid.sh",
+            "endpoint_url": "https://outbid.sh/job/hop",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "outbid-outbid-sh-mcp-x402",
+                "detail_url": "https://agent-tools.cloud/services/outbid-outbid-sh-mcp-x402"
+              }
+            ]
+          },
+          {
+            "name": "outbid",
+            "url": "https://outbid.sh/mcp",
+            "host": "outbid.sh",
+            "endpoint_url": "https://outbid.sh/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "outbid-outbid-sh-mcp",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/outbid-outbid-sh-mcp"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "Wallet Doctor",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "Wallet Doctor",
+            "url": "https://defi-webhook.m-zikriz.workers.dev/mcp",
+            "host": "defi-webhook.m-zikriz.workers.dev",
+            "endpoint_url": "https://defi-webhook.m-zikriz.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Solana wallet forensics SDK, x402 pay-per-call, AI agents.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "wallet-doctor-defi-webhook-m-zikriz-workers-dev",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/wallet-doctor-defi-webhook-m-zikriz-workers-dev"
+              }
+            ]
+          },
+          {
+            "name": "Wallet Doctor",
+            "url": "https://manhourplan.com/wallet-doctor/mcp",
+            "host": "manhourplan.com",
+            "endpoint_url": "https://manhourplan.com/wallet-doctor/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Solana wallet & token checks for agents, pay per call in USDC via x402 (Solana or Base).",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "wallet-doctor-manhourplan-com",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/wallet-doctor-manhourplan-com"
+              }
+            ]
+          },
+          {
+            "name": "Wallet Doctor",
+            "url": "https://wallet-doctor-x402.m-zikriz.workers.dev/v1/balance",
+            "host": "wallet-doctor-x402.m-zikriz.workers.dev",
+            "endpoint_url": "https://wallet-doctor-x402.m-zikriz.workers.dev/v1/balance",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "uptime_30d 1.0%; p95 165.0ms; conformance: fail",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "defi-webhook-m-zikriz-workers-dev-chiark-x402",
+                "detail_url": "https://agent-tools.cloud/services/defi-webhook-m-zikriz-workers-dev-chiark-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "Wallet Doctor x402",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "Wallet Doctor x402",
+            "url": "https://wallet-doctor-x402.m-zikriz.workers.dev/mcp",
+            "host": "wallet-doctor-x402.m-zikriz.workers.dev",
+            "endpoint_url": "https://wallet-doctor-x402.m-zikriz.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Multi-chain wallet MCP. 18 tools: balance, swap, bridge, stake, claim. Pay-per-call USDC (x402 v2).",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "wallet-doctor-x402-wallet-doctor-x402-m-zikriz-workers-dev",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/wallet-doctor-x402-wallet-doctor-x402-m-zikriz-workers-dev"
+              }
+            ]
+          },
+          {
+            "name": "Wallet Doctor x402",
+            "url": "https://wallet-doctor-x402.m-zikriz.workers.dev/v1/approvals",
+            "host": "wallet-doctor-x402.m-zikriz.workers.dev",
+            "endpoint_url": "https://wallet-doctor-x402.m-zikriz.workers.dev/v1/approvals",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "Solana wallet & token checks: balance, txtrace, approvals, token-safety, drain triage. Pay per call in USDC on Base or Solana via PayAI (x402 v2).",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "wallet-doctor-x402-m-zikriz-workers-dev-scan",
+                "detail_url": "https://agent-tools.cloud/services/wallet-doctor-x402-m-zikriz-workers-dev-scan"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "x402 Doctor",
+        "count": 5,
+        "listing_count": 5,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "x402 Doctor",
+            "url": "https://server.smithery.ai/frits-zwager/x402-doctor/mcp",
+            "host": "server.smithery.ai",
+            "endpoint_url": "https://server.smithery.ai/frits-zwager/x402-doctor/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Check x402 and MPP paid APIs the way a paying agent would. Free quick check; a $0.001 go/caution/no_go preflight before your agent pays (also 10 at once), a full diagnosis with fixes as code for the seller's stack, and a $0.25 test purchase that shows whether an endpoint really delivers. Backed by a daily check of about 50,000 paid endpoints. Paid per call via x402 in USDC on Base, Solana, Algorand or Stellar, or RLUSD on the XRP Ledger. No API key.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "frits-zwager-x402-doctor-smithery",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/frits-zwager-x402-doctor-smithery"
+              }
+            ]
+          },
+          {
+            "name": "x402 Doctor",
+            "url": "https://x402-doctor.fizzl.eu/api/v1/diagnose",
+            "host": "x402-doctor.fizzl.eu",
+            "endpoint_url": "https://x402-doctor.fizzl.eu/api/v1/diagnose",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "Why is my x402 endpoint broken? Checks the whole payment flow an agent would hit (402 challenge, networks, payTo and amount, Solana settlement, Bazaar/OpenAPI discovery, MCP) and returns a fix per problem. Free quick check; full diagnosis $0.01.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "x402-doctor-fizzl-eu-sub975",
+                "detail_url": "https://agent-tools.cloud/services/x402-doctor-fizzl-eu-sub975"
+              }
+            ]
+          },
+          {
+            "name": "x402 Doctor",
+            "url": "https://x402-doctor.fizzl.eu/mcp",
+            "host": "x402-doctor.fizzl.eu",
+            "endpoint_url": "https://x402-doctor.fizzl.eu/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Is this x402/MPP API safe to pay? $0.001 preflight, fixes, a $0.25 test purchase. Free quick check.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "x402-doctor-x402-doctor-fizzl-eu",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/x402-doctor-x402-doctor-fizzl-eu"
+              }
+            ]
+          },
+          {
+            "name": "x402 Doctor",
+            "url": "https://x402-doctor.onrender.com/mcp",
+            "host": "x402-doctor.onrender.com",
+            "endpoint_url": "https://x402-doctor.onrender.com/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Check x402 endpoints like a paying agent: diagnose, fix plans, pre-payment checks. Free quick check.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "io-github-fizzl13-x402-doctor-x402-doctor-onrender-com",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/io-github-fizzl13-x402-doctor-x402-doctor-onrender-com"
+              }
+            ]
+          },
+          {
+            "name": "x402 Doctor",
+            "url": "https://x402-doctor.tsharpe.workers.dev/mcp",
+            "host": "x402-doctor.tsharpe.workers.dev",
+            "endpoint_url": "https://x402-doctor.tsharpe.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Diagnose x402 seller endpoints: what is wrong with your 402 challenge, and how to fix it.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "x402-doctor-x402-doctor-tsharpe-workers-dev",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/x402-doctor-x402-doctor-tsharpe-workers-dev"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "x402fix",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "x402fix",
+            "url": "https://api.youraitools.co/x402fix/mcp",
+            "host": "api.youraitools.co",
+            "endpoint_url": "https://api.youraitools.co/x402fix/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "x402 endpoint doctor: grades a paid route A-F unpaid, with paste-ready fixes. By Crypto Money Maker",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "x402fix-api-youraitools-co",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/x402fix-api-youraitools-co"
+              }
+            ]
+          },
+          {
+            "name": "x402fix",
+            "url": "https://x402fix.agentgate.workers.dev/mcp",
+            "host": "x402fix.agentgate.workers.dev",
+            "endpoint_url": "https://x402fix.agentgate.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "x402fix-x402fix-agentgate-workers-dev-mcp",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/x402fix-x402fix-agentgate-workers-dev-mcp"
+              }
+            ]
+          },
+          {
+            "name": "x402fix",
+            "url": "https://x402fix.agentgate.workers.dev/v1/check",
+            "host": "x402fix.agentgate.workers.dev",
+            "endpoint_url": "https://x402fix.agentgate.workers.dev/v1/check",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "x402 endpoint doctor for sellers: probes a paid x402 URL unpaid (GET, HEAD, empty POST, POST {}, CORS preflight; never pays) and returns a grade A-F, a numbered fix list and every check: v2 PAYMENT-REQUIRED header, v1 body, accepts (canonical USDC, EIP-712 domain, Solana feePayer, atomic amounts, payTo), multichain consistency and the Bazaar declaration validated against its own JSON Schema. Th...",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "x402fix-agentgate-workers-dev-scan",
+                "detail_url": "https://agent-tools.cloud/services/x402fix-agentgate-workers-dev-scan"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      }
+    ],
+    "services_head": [
+      {
+        "name": "ToolMint x402 Listing Doctor",
+        "slug": "toolmint-x402-doctor-toolmint-workers-dev-verantis-7c6161ab",
+        "url": "https://toolmint-x402-doctor.toolmint.workers.dev/check?url=https://example.com",
+        "id": 42989
+      },
+      {
+        "name": "listing-doctor \u2014 x402 paid endpoint",
+        "slug": "listing-doctor-node01-org-scan",
+        "url": "https://listing-doctor.node01.org/api/listing-doctor",
+        "id": 38925
+      },
+      {
+        "name": "Wallet Doctor x402",
+        "slug": "wallet-doctor-x402-m-zikriz-workers-dev-scan",
+        "url": "https://wallet-doctor-x402.m-zikriz.workers.dev/v1/approvals",
+        "id": 3669
+      },
+      {
+        "name": "doctor.x402.nodeventures.io",
+        "slug": "doctor-x402-nodeventures-io-bazaar",
+        "url": "https://doctor.x402.nodeventures.io/doctor",
+        "id": 47700
+      },
+      {
+        "name": "x402 Doctor",
+        "slug": "x402-doctor-fizzl-eu-sub975",
+        "url": "https://x402-doctor.fizzl.eu/api/v1/diagnose",
+        "id": 30432
+      },
+      {
+        "name": "x402-doctor.onrender.com",
+        "slug": "x402-doctor-onrender-com-pg-049691bb",
+        "url": "https://x402-doctor.fizzl.eu/api/v1/preflight",
+        "id": 44956
+      },
+      {
+        "name": "Wallet Doctor balance",
+        "slug": "manhourplan-com-sub3205",
+        "url": "https://manhourplan.com/wallet-doctor/v1/balance",
+        "id": 48510
+      },
+      {
+        "name": "x402fix",
+        "slug": "x402fix-agentgate-workers-dev-scan",
+        "url": "https://x402fix.agentgate.workers.dev/v1/check",
+        "id": 40729
+      }
+    ]
+  },
+  {
+    "url": "https://agent-tools.cloud/api/v1/search?q=gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:46:45Z",
+    "status": 200,
+    "final_url": "https://agent-tools.cloud/api/v1/search?q=gpt-action-to-mcp",
+    "bytes": 427202,
+    "sha256": "9e9131fa4103d72688f4f5583343952e5afd7588e971b508d45802c0cabe7d1a",
+    "date": "Thu, 10 Dec 2026 10:46:45 GMT",
+    "ctype": "application/json",
+    "count": 5,
+    "exact_name_matches": null,
+    "exact_name_groups": [
+      {
+        "name": "2s.io",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "2s.io",
+            "url": "https://2s.io/api/crypto/ens-resolve",
+            "host": "2s.io",
+            "endpoint_url": "https://2s.io/api/crypto/ens-resolve",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": null,
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "2s-io-api-crypto-ens-resolve-x402",
+                "detail_url": "https://agent-tools.cloud/services/2s-io-api-crypto-ens-resolve-x402"
+              }
+            ]
+          },
+          {
+            "name": "2s.io",
+            "url": "https://2s.io/mcp",
+            "host": "2s.io",
+            "endpoint_url": "https://2s.io/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "The (most) everything API \u2014 570+ pay-per-call endpoints for AI agents: USPTO patents + trademarks, US court opinions, SEC EDGAR, Congress, FDA, CVE/security intel, OFAC sanctions screening, GLEIF/KYB identity, academic papers, geocoding, weather, vehicles, prediction markets, sports, identity crosswalks, an OpenAI-compatible AI gateway (chat/image/model council), and stateful agent primitives (storage, vector search, locks, queues, cron, pub/sub, watchers). No signup, no API keys \u2014 each call settles in USDC on Base or Solana via x402, from $0.001, with the exact price quoted in the 402 challenge before you pay. Free trial call per endpoint with ?trial=1.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "twosio-mcp-2s-io",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/twosio-mcp-2s-io"
+              }
+            ]
+          },
+          {
+            "name": "2s.io",
+            "url": "https://server.smithery.ai/twosio/mcp/mcp",
+            "host": "server.smithery.ai",
+            "endpoint_url": "https://server.smithery.ai/twosio/mcp/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "The (most) everything API \u2014 570+ pay-per-call endpoints for AI agents: USPTO patents + trademarks, US court opinions, SEC EDGAR, Congress, FDA, CVE/security intel, OFAC sanctions screening, GLEIF/KYB identity, academic papers, geocoding, weather, vehicles, prediction markets, sports, identity crosswalks, an OpenAI-compatible AI gateway (chat/image/model council), and stateful agent primitives (storage, vector search, locks, queues, cron, pub/sub, watchers). No signup, no API keys \u2014 each call settles in USDC on Base or Solana via x402, from $0.001, with the exact price quoted in the 402 challenge before you pay. Free trial call per endpoint with ?trial=1.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "twosio-mcp-smithery",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/twosio-mcp-smithery"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "Action2MCP Custom GPT Action to Remote MCP Compiler",
+        "count": 2,
+        "listing_count": 2,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "Action2MCP Custom GPT Action to Remote MCP Compiler",
+            "url": "https://action2mcp.ak10082247.workers.dev/api/buy?tier=hosted",
+            "host": "action2mcp.ak10082247.workers.dev",
+            "endpoint_url": "https://action2mcp.ak10082247.workers.dev/api/buy?tier=hosted",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "Compile Custom GPT Actions into free MCP ZIPs or a $10 Hosted MCP URL (was $25).",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "action2mcp-custom-gpt-action-to-remote-mcp-compiler-action2mcp-ak10082247-worker-x402",
+                "detail_url": "https://agent-tools.cloud/services/action2mcp-custom-gpt-action-to-remote-mcp-compiler-action2mcp-ak10082247-worker-x402"
+              }
+            ]
+          },
+          {
+            "name": "Action2MCP Custom GPT Action to Remote MCP Compiler",
+            "url": "https://action2mcp.ak10082247.workers.dev/mcp",
+            "host": "action2mcp.ak10082247.workers.dev",
+            "endpoint_url": "https://action2mcp.ak10082247.workers.dev/mcp",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Compile Custom GPT Actions into free MCP ZIPs or a $10 Hosted MCP URL (was $25).",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "action2mcp-custom-gpt-action-to-remote-mcp-compiler-action2mcp-ak10082247-worker",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/action2mcp-custom-gpt-action-to-remote-mcp-compiler-action2mcp-ak10082247-worker"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      },
+      {
+        "name": "AgentIndex x402",
+        "count": 3,
+        "listing_count": 3,
+        "complete": true,
+        "deduplicated_by": "normalized_url",
+        "scope": "all_protocols",
+        "matches": [
+          {
+            "name": "AgentIndex x402",
+            "url": "https://x402.agentindex.world/agent-claim",
+            "host": "x402.agentindex.world",
+            "endpoint_url": "https://x402.agentindex.world/agent-claim",
+            "card_url": null,
+            "protocols": [
+              "x402"
+            ],
+            "description": "Pay-per-call tools for AI agents: web search + content, documents, live market data, and multi-chain wallet/gas reads. Mainnet test from $0.000001 USDC on Base. Pay-per-call tools for AI agents in USDC on Base (x402/MPP): search, pdf, web-read, extract, summarize, fact-check, translate, jobs, discover. See GET /capabilities.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "x402-agentindex-world-scan",
+                "detail_url": "https://agent-tools.cloud/services/x402-agentindex-world-scan"
+              }
+            ]
+          },
+          {
+            "name": "AgentIndex x402",
+            "url": "https://x402.agentindex.world/mcp/",
+            "host": "x402.agentindex.world",
+            "endpoint_url": "https://x402.agentindex.world/mcp/",
+            "card_url": null,
+            "protocols": [
+              "mcp"
+            ],
+            "description": "Jev-powered decisions, web search, PDF/web to Markdown, summarize. From $0.001, no API key.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "mcp",
+                "slug": "agentindex-x402-x402-agentindex-world",
+                "detail_url": "https://agent-tools.cloud/mcp/servers/agentindex-x402-x402-agentindex-world"
+              }
+            ]
+          },
+          {
+            "name": "AgentIndex x402",
+            "url": "https://x402.agentindex.world/weather",
+            "host": "x402.agentindex.world",
+            "endpoint_url": "https://x402.agentindex.world/weather",
+            "card_url": null,
+            "protocols": [
+              "mcp",
+              "x402"
+            ],
+            "description": "Jev-powered decisions, web search, PDF/web to Markdown, summarize. From $0.001, no API key.",
+            "health_status": "ok",
+            "listings": [
+              {
+                "type": "x402",
+                "slug": "agentindex-x402-x402-agentindex-world-x402",
+                "detail_url": "https://agent-tools.cloud/services/agentindex-x402-x402-agentindex-world-x402"
+              }
+            ]
+          }
+        ],
+        "query_exact": false
+      }
+    ],
+    "services_head": [
+      {
+        "name": "Action2MCP Custom GPT Action to Remote MCP Compiler",
+        "slug": "action2mcp-custom-gpt-action-to-remote-mcp-compiler-action2mcp-ak10082247-worker-x402",
+        "url": "https://action2mcp.ak10082247.workers.dev/api/buy?tier=hosted",
+        "id": 47027
+      },
+      {
+        "name": "AgentIndex x402",
+        "slug": "agentindex-x402-x402-agentindex-world-x402",
+        "url": "https://x402.agentindex.world/weather",
+        "id": 23008
+      },
+      {
+        "name": "AgentIndex x402",
+        "slug": "x402-agentindex-world-scan",
+        "url": "https://x402.agentindex.world/agent-claim",
+        "id": 23861
+      },
+      {
+        "name": "2s.io",
+        "slug": "2s-io-api-crypto-ens-resolve-x402",
+        "url": "https://2s.io/api/crypto/ens-resolve",
+        "id": 46416
+      },
+      {
+        "name": "JarvisClaw API",
+        "slug": "api-jarvisclaw-ai-scan",
+        "url": "https://api.jarvisclaw.ai/v1/chat/completions",
+        "id": 3416
+      }
+    ]
+  },
+  {
+    "url": "https://glama.ai/mcp/servers/brasspage/gpt-action-to-mcp",
+    "fetched_at": "2026-12-10T10:46:45Z",
+    "status": 200,
+    "final_url": "https://glama.ai/mcp/servers/brasspage/gpt-action-to-mcp",
+    "bytes": 107074,
+    "sha256": "eccec4be90c0d70bb78ba84519d9f4c0c017ac8270c477fe4d271c79a8863db4",
+    "date": "Thu, 10 Dec 2026 10:46:45 GMT",
+    "ctype": "text/html",
+    "visible_head": " gpt-action-mcp-demo by brasspage | Glama Skip to main content Glama Servers Connectors Tools Clients Inspector New Chat Sign In Sign Up Glama MCP Servers gpt-action-mcp-demo Favorite Finance Open Data by brasspage Claim Overview Schema Source Related Servers Discussions Admin JavaScript Remote How do I use gpt-action-mcp-demo? This server does not currently have a deployable release on Glama. Follow the repository&#x27;s setup instructions to install and configure it for your MCP client, includ",
+    "has_gpt": true
+  },
+  {
+    "url": "https://registry.modelcontextprotocol.io/docs",
+    "fetched_at": "2026-12-10T10:46:45Z",
+    "status": 200,
+    "final_url": "https://registry.modelcontextprotocol.io/docs",
+    "bytes": 848,
+    "sha256": "b16b6192aa49b9d5127f2f178607021d93e7c70f86d9819b990a1e6c5a22a3aa",
+    "date": "Thu, 10 Dec 2026 10:46:45 GMT",
+    "ctype": "text/html",
+    "visible_head": " Official MCP Registry Reference ",
+    "has_gpt": false
+  }
+]
