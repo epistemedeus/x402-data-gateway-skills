@@ -1,0 +1,83 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "evidence_class": "LIVE",
+  "runner": {
+    "evidence_class": "LIVE",
+    "host": "cursor-cloud-vm",
+    "node": "v22.23.5",
+    "node_path": "/exec-daemon/node",
+    "npm": "10.9.9",
+    "python": "3.12.3",
+    "note": "Workflow files request Node 22.23.4 on ein-llc-lean and Node 22 on samedaydesk and neomorphic-io. This run used the VM Node above. Node and npm are not in the same bin directory."
+  },
+  "branch": "research/dec10-ci-web-repos-matrix",
+  "source_repos_modified": false,
+  "pull_request_opened": false,
+  "targets": [
+    {
+      "repo": "epistemedeus/ein-llc-lean",
+      "ref": "main",
+      "sha": "1e2fce8b0ad211a0db6a75b1018d032507368089",
+      "receipt": "receipts/ein-llc-lean-main.json",
+      "failures": "failures/ein-llc-lean-main.json",
+      "install": "pass",
+      "build": "pass",
+      "typecheck": "pass",
+      "unit": "fail",
+      "preexisting_assertion_count": 58
+    },
+    {
+      "repo": "epistemedeus/ein-llc-lean",
+      "ref": "pr-378",
+      "sha": "e54ec112a844d0714fd3b4f38688b902d7f4e281",
+      "receipt": "receipts/ein-llc-lean-pr-378.json",
+      "failures": "failures/ein-llc-lean-pr-378.json",
+      "install": "reused",
+      "build": "pass",
+      "typecheck": "pass",
+      "unit": "fail",
+      "preexisting_assertion_count": 61
+    },
+    {
+      "repo": "epistemedeus/ein-llc-lean",
+      "ref": "pr-384",
+      "sha": "ee1cdb436ad76cc00c7573a95c5724849aad4ce8",
+      "receipt": "receipts/ein-llc-lean-pr-384.json",
+      "failures": "failures/ein-llc-lean-pr-384.json",
+      "install": "reused",
+      "build": "pass",
+      "typecheck": "pass",
+      "unit": "fail",
+      "preexisting_assertion_count": 58
+    },
+    {
+      "repo": "epistemedeus/samedaydesk",
+      "ref": "main",
+      "sha": "7b8f218f9a629e6ecc4a140a6851ec0832c13939",
+      "receipt": "receipts/samedaydesk-main.json",
+      "failures": "failures/samedaydesk-main.json",
+      "install": "pass",
+      "build": "pass",
+      "typecheck": "pass",
+      "typecheck_note": "client tsc -b exited 0 and npm run build exited 0. Root npm run typecheck is a missing script.",
+      "unit": "pass",
+      "unit_note": "Root npm test is a missing script. The grand-phase-staging.yml node tests that ran all exited 0.",
+      "preexisting_assertion_count": 0
+    },
+    {
+      "repo": "epistemedeus/neomorphic-io",
+      "ref": "main",
+      "sha": "c37add1c15f7c496b9247b998b2478091754f590",
+      "receipt": "receipts/neomorphic-io-main.json",
+      "failures": "failures/neomorphic-io-main.json",
+      "install": "pass",
+      "build": "pass",
+      "typecheck": "missing-script",
+      "unit": "fail",
+      "preexisting_assertion_count": 11,
+      "environment_blocked_count": 33
+    }
+  ]
+}

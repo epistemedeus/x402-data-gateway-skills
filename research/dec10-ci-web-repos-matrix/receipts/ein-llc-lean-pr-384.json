@@ -1,0 +1,380 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "evidence_class": "LIVE",
+  "runner": {
+    "evidence_class": "LIVE",
+    "host": "cursor-cloud-vm",
+    "node": "v22.23.5",
+    "node_path": "/exec-daemon/node",
+    "npm": "10.9.9",
+    "python": "3.12.3",
+    "note": "Workflow files request Node 22.23.4 on ein-llc-lean and Node 22 on samedaydesk and neomorphic-io. This run used the VM Node above. Node and npm are not in the same bin directory."
+  },
+  "repo": {
+    "name": "epistemedeus/ein-llc-lean",
+    "html_url": "https://github.com/epistemedeus/ein-llc-lean",
+    "private": true,
+    "default_branch": "main",
+    "pushed_at": "2026-12-10T10:52:19Z",
+    "github_evidence_class": "LIVE",
+    "ref": "pr-384",
+    "sha": "ee1cdb436ad76cc00c7573a95c5724849aad4ce8",
+    "committer_time": "2026-12-10T10:19:55+00:00",
+    "subject": "Integrate owner-bound post-payment verification on EIN main",
+    "parents": [],
+    "engines_node": ">=22.23.4 <27",
+    "engines_evidence_class": "PR-FILE"
+  },
+  "github_pull_request": {
+    "evidence_class": "LIVE",
+    "number": 384,
+    "html_url": "https://github.com/epistemedeus/ein-llc-lean/pull/384",
+    "title": "Reuse acknowledged post-payment verification challenges",
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-10T10:52:20Z",
+    "head_ref": "codex/app-postpay-verification-resume-20261204",
+    "head_sha": "ee1cdb436ad76cc00c7573a95c5724849aad4ce8",
+    "base_ref": "main",
+    "base_sha": "036e2f98f39e05ea8c3123ea15d0cb8cabf6d5be",
+    "commits": 6,
+    "changed_files": 12,
+    "additions": 330,
+    "deletions": 58,
+    "body_claims": {
+      "evidence_class": "ADMIT-ONLY",
+      "note": "The pull request body says duplicate and concurrent-start regressions failed against parent 036e2f98, that 12 focused API tests pass, and that a standalone package typecheck reports identical site-import diagnostics on the parent and the candidate. This run did not isolate those commands. The GitHub base sha matches 036e2f98f39e05ea8c3123ea15d0cb8cabf6d5be."
+    }
+  },
+  "not_run": [
+    {
+      "evidence_class": "LIVE",
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "item": "grand-phase-staging.yml steps for tools/activation-browser-acceptance and the firebase preview smoke were not run"
+    }
+  ],
+  "failing_tests_file": "failures/ein-llc-lean-pr-384.json",
+  "preexisting_assertion_count": 58,
+  "assertion_error_classes": {
+    "unexpected-auth-dependency": 1,
+    "unexpected-import": 32,
+    "unmapped-source-dependency": 25
+  },
+  "comparison_to_main": {
+    "evidence_class": "LIVE",
+    "same_assertion_identity_as_main": true,
+    "note": "The api-server assertion set on pull request 384 head matches main."
+  },
+  "checks": [
+    {
+      "name": "install",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "evidence_class": "LIVE",
+      "status": "reused",
+      "exit_code": 0,
+      "summary": "node_modules is a symlink to the main checkout install. package-lock.json blob ccf08f24ccc589bd378fd3502a2034c29fc30487 and pnpm-lock.yaml blob 92f16fc16e44ef9bc5e1dc1fca5a6e2661d5c8ed match main, pull request 378, and pull request 384."
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:12:25Z",
+      "finished_at": "2026-12-10T11:12:39Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": "",
+      "script_evidence_class": "PR-FILE"
+    },
+    {
+      "name": "root-npm-test-first-segment",
+      "command": "npm test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:12:39Z",
+      "finished_at": "2026-12-10T11:12:58Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": {
+        "tests": 403,
+        "suites": 9,
+        "pass": 352,
+        "fail": 50,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "duration_ms": 18014.398546
+      },
+      "cwd_note": "Root npm test stops when the api-server package script returns non-zero. The recorded summary is the first node --test segment of artifacts/api-server. Later segments were continued separately and are not a single successful npm test.",
+      "first_segment_command": "node --experimental-strip-types --test tests/static-files.test.ts tests/retired-pages.test.ts tests/founder-month.test.ts tests/client-reference-id.test.ts tests/payment-fulfillment.test.ts tests/pricing-cutover.test.ts tests/agent-formation.test.ts tests/amendment-regressions.test.ts tests/creation-origin.test.ts tests/stripe-client-config.test.ts tests/journey-facts.test.ts tests/journey-events.test.ts tests/first-event-identity.test.ts tests/edge-html-cookies.test.mjs tests/html-cache-policy.test.ts tests/edge-app.test.mjs tests/journey-daily.test.ts tests/journey-hardening.test.ts tests/ein-export-cli.test.mjs tests/mcp-conformance.test.ts tests/knowledge-tools.test.ts tests/catalog-handler-equality.test.ts tests/public-cors.test.ts tests/mcp-transport.test.ts tests/agent-journey.test.ts tests/operation-boundary.test.ts tests/email-verification-race.test.ts tests/journey-digest.test.ts tests/mcp-request-validation.test.ts tests/cold-machine-receiving.test.ts tests/idempotency-binding.test.ts tests/company-file.test.ts tests/duns.test.ts tests/authority-letter.test.ts tests/business-badge.test.ts",
+      "first_segment_evidence_class": "PR-FILE",
+      "skipped_tests": [
+        {
+          "evidence_class": "LIVE",
+          "name": "ten synthetic paid intakes complete over the pinned Gateway and recover the original order",
+          "reason": "insufficient-evidence"
+        }
+      ],
+      "synthetic_qa_note": "The skipped test is a synthetic paid-intake probe. It is not outside demand or revenue."
+    },
+    {
+      "name": "api-server-segment-1",
+      "command": "node --experimental-strip-types --test --test-concurrency=1 --test-timeout=130000 tests/machine-interface-composition.test.ts",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:12:58Z",
+      "finished_at": "2026-12-10T11:13:00Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2381.844674
+      },
+      "continuation": true,
+      "package_script_segment": 1
+    },
+    {
+      "name": "api-server-segment-2",
+      "command": "node --experimental-strip-types --test tests/journey-aggregate.test.ts tests/ein-export-aggregate-cli.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:00Z",
+      "finished_at": "2026-12-10T11:13:01Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 5,
+        "suites": 0,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 294.907061
+      },
+      "continuation": true,
+      "package_script_segment": 2
+    },
+    {
+      "name": "api-server-segment-3",
+      "command": "node --experimental-strip-types --test tests/instrumentation-125550.test.ts tests/instrumentation-125550-store.test.ts tests/instrumentation-125550-routes.test.ts tests/instrumentation-125550-mcp.test.ts",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:01Z",
+      "finished_at": "2026-12-10T11:13:01Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 6,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 445.82061
+      },
+      "continuation": true,
+      "package_script_segment": 3
+    },
+    {
+      "name": "api-server-segment-4",
+      "command": "node --experimental-strip-types --test tests/event-read-identity-126500.test.ts tests/discovery-diagnostics-131200.test.ts tests/activation-measurement-141200.test.ts tests/activation-measurement-141220.test.ts tests/activation-revenue-decision-169000.test.ts tests/activation-revenue-decision-192000.test.ts tests/activation-revenue-decision-205000.test.ts tests/activation-revenue-decision-211941.test.ts tests/activation-revenue-decision-211952.test.ts tests/activation-revenue-decision-211978.test.ts tests/activation-revenue-decision-211991.test.ts",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:01Z",
+      "finished_at": "2026-12-10T11:13:12Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": {
+        "tests": 154,
+        "suites": 15,
+        "pass": 149,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 11327.041325
+      },
+      "continuation": true,
+      "package_script_segment": 4,
+      "synthetic_qa_note": "activation-revenue-decision files are synthetic QA probes. Their pass or fail result is not outside demand or revenue."
+    },
+    {
+      "name": "api-server-segment-5",
+      "command": "node --experimental-strip-types --test tests/activation-revenue-decision-2111002.test.ts",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:12Z",
+      "finished_at": "2026-12-10T11:13:21Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 2,
+        "suites": 1,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 8558.468637
+      },
+      "continuation": true,
+      "package_script_segment": 5,
+      "synthetic_qa_note": "activation-revenue-decision files are synthetic QA probes. Their pass or fail result is not outside demand or revenue."
+    },
+    {
+      "name": "api-server-segment-6",
+      "command": "node --experimental-strip-types --test tests/activation-revenue-decision-2111010.test.ts",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:21Z",
+      "finished_at": "2026-12-10T11:13:21Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 4,
+        "suites": 1,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 193.116636
+      },
+      "continuation": true,
+      "package_script_segment": 6,
+      "synthetic_qa_note": "activation-revenue-decision files are synthetic QA probes. Their pass or fail result is not outside demand or revenue."
+    },
+    {
+      "name": "ein-llc-package-test-before-build",
+      "command": "npm --prefix artifacts/ein-llc test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:21Z",
+      "finished_at": "2026-12-10T11:13:26Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": {
+        "tests": 352,
+        "suites": 1,
+        "pass": 282,
+        "fail": 69,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "duration_ms": 4805.675714
+      },
+      "authoritative": false,
+      "note": "This run happened before npm run build. Many failures were ENOENT for dist/public, and one historical git object was missing while the clone was still shallow. The post-build full-history rerun supersedes this result. These failures are not listed as current product failures."
+    },
+    {
+      "name": "scripts-package-test",
+      "command": "npm --prefix scripts test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:27Z",
+      "finished_at": "2026-12-10T11:13:40Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "segments": [
+          {
+            "tests": 5,
+            "suites": 0,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 160.707601
+          },
+          {
+            "tests": 140,
+            "suites": 15,
+            "pass": 140,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 10996.013308
+          },
+          {
+            "tests": 15,
+            "suites": 0,
+            "pass": 15,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 1628.949262
+          }
+        ]
+      }
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:40Z",
+      "finished_at": "2026-12-10T11:14:30Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": ""
+    },
+    {
+      "name": "agent-registry-direct",
+      "command": "node --experimental-strip-types --test ../../scripts/agent-registry.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:13:26Z",
+      "finished_at": "2026-12-10T11:13:27Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 597.081783
+      },
+      "cwd": "artifacts/ein-llc",
+      "order": "ran before the workspace build, and again inside the post-build package test"
+    },
+    {
+      "name": "ein-llc-package-test-after-build",
+      "command": "npm --prefix artifacts/ein-llc test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:19:39Z",
+      "finished_at": "2026-12-10T11:19:47Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "node_test": {
+          "tests": 354,
+          "suites": 1,
+          "pass": 354,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 7516.739563
+        },
+        "agent_registry_segment": {
+          "tests": 4,
+          "suites": 0,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 324.668864
+        },
+        "dist_public_files": 606
+      },
+      "authoritative": true,
+      "order": "Matches the staging workflow order of build, then the ein-llc package test. git fetch --unshallow finished at 2026-12-10T11:18:03Z before this rerun. git rev-parse --is-shallow-repository was false.",
+      "dist_note": "dist/public is not tracked. git ls-files count was 0. The 606 files are build output and were not committed."
+    }
+  ]
+}

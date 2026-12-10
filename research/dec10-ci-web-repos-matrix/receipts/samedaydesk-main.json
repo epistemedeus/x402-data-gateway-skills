@@ -1,0 +1,295 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "evidence_class": "LIVE",
+  "runner": {
+    "evidence_class": "LIVE",
+    "host": "cursor-cloud-vm",
+    "node": "v22.23.5",
+    "node_path": "/exec-daemon/node",
+    "npm": "10.9.9",
+    "python": "3.12.3",
+    "note": "Workflow files request Node 22.23.4 on ein-llc-lean and Node 22 on samedaydesk and neomorphic-io. This run used the VM Node above. Node and npm are not in the same bin directory."
+  },
+  "repo": {
+    "name": "epistemedeus/samedaydesk",
+    "html_url": "https://github.com/epistemedeus/samedaydesk",
+    "private": false,
+    "default_branch": "main",
+    "pushed_at": "2026-12-04T15:12:37Z",
+    "github_evidence_class": "LIVE",
+    "ref": "main",
+    "sha": "7b8f218f9a629e6ecc4a140a6851ec0832c13939",
+    "committer_time": "2026-12-04T07:12:36-08:00",
+    "subject": "Merge pull request #490 from epistemedeus/codex/wave18-robots-20261204t1340",
+    "workflow_node": "22",
+    "workflow_node_evidence_class": "FILE_ON_MAIN",
+    "workflow_node_file": ".github/workflows/grand-phase-staging.yml"
+  },
+  "not_run": [
+    {
+      "evidence_class": "LIVE",
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "item": "grand-phase-staging.yml puppeteer-core preview step and postgres step were not run"
+    }
+  ],
+  "preexisting_assertion_count": 0,
+  "checks": [
+    {
+      "name": "root-install",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:05:31Z",
+      "finished_at": "2026-12-10T11:05:34Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": "added 193 packages in 3s",
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml uses npm ci --ignore-scripts"
+    },
+    {
+      "name": "client-install",
+      "command": "npm ci --include=dev --no-audit --no-fund",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:06:19Z",
+      "finished_at": "2026-12-10T11:06:23Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": "added 190 packages in 3s",
+      "cwd": "client",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "note": "The root build script also runs npm --prefix client ci --include=dev --no-audit --no-fund."
+    },
+    {
+      "name": "root-typecheck",
+      "command": "npm run typecheck",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 1,
+      "status": "missing-script",
+      "summary": "npm error Missing script: typecheck",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "note": "Root package.json has no typecheck script. The client build script contains tsc -b."
+    },
+    {
+      "name": "client-tsc",
+      "command": "npx tsc -b --pretty false",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:07:49Z",
+      "finished_at": "2026-12-10T11:07:53Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": "",
+      "cwd": "client",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "note": "Standalone reproduction of the tsc -b step in client/package.json build, with --pretty false. The later npm run build also ran the script's tsc -b and exited 0."
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:08:17Z",
+      "finished_at": "2026-12-10T11:08:53Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "copy_warnings": [
+          "315 files, 8 with findings. {\"process-jargon\":20,\"negative-self-definition\":2}",
+          "7 files, 0 with findings. {}"
+        ]
+      },
+      "script_evidence_class": "FILE_ON_MAIN",
+      "script": "npm --prefix client ci --include=dev --no-audit --no-fund && npm --prefix client run build && node scripts/check-public-copy.mjs",
+      "note": "Copy findings were warnings inside a command that exited 0. Build output under client/dist was restored in the scratch checkout and was not committed."
+    },
+    {
+      "name": "root-npm-test",
+      "command": "npm test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:13Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 1,
+      "status": "missing-script",
+      "summary": "npm error Missing script: test",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "note": "Root package.json has no test script. The unit commands below are the node tests named in grand-phase-staging.yml."
+    },
+    {
+      "name": "private-static-compression",
+      "command": "node --test tests/private-static-compression.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 476.525006
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "spa-canonical-html",
+      "command": "node --test --test-name-pattern=canonical public HTML server/scripts/test-spa-route-shells.js",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 316.081107
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "keep-list",
+      "command": "npm run test:keep-list",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 187.560272
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "receipts-route-projection",
+      "command": "node --test scripts/receipts-route-projection.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 57.373496
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "task-requests",
+      "command": "npm run test:task-requests",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 268.157316
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "checkout-idempotency",
+      "command": "npm run test:checkout-idempotency",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:16Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 22,
+        "suites": 0,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 483.486175
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    },
+    {
+      "name": "seller-repair-checkout",
+      "command": "npm run test:seller-repair-checkout",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:16Z",
+      "finished_at": "2026-12-10T11:10:17Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 54,
+        "suites": 0,
+        "pass": 53,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "duration_ms": 482.319466
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml",
+      "skipped_tests": [
+        {
+          "evidence_class": "LIVE",
+          "name": "createSellerRepairCheckoutSession surfaces Stripe failures",
+          "reason": "Stripe not configured"
+        }
+      ]
+    },
+    {
+      "name": "verified-feed",
+      "command": "npm run test:verified-feed",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:17Z",
+      "finished_at": "2026-12-10T11:10:17Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 28,
+        "suites": 0,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 208.40178
+      },
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "workflow": ".github/workflows/grand-phase-staging.yml"
+    }
+  ]
+}

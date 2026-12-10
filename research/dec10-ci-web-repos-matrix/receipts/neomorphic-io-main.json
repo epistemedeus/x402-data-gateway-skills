@@ -1,0 +1,365 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "evidence_class": "LIVE",
+  "runner": {
+    "evidence_class": "LIVE",
+    "host": "cursor-cloud-vm",
+    "node": "v22.23.5",
+    "node_path": "/exec-daemon/node",
+    "npm": "10.9.9",
+    "python": "3.12.3",
+    "note": "Workflow files request Node 22.23.4 on ein-llc-lean and Node 22 on samedaydesk and neomorphic-io. This run used the VM Node above. Node and npm are not in the same bin directory."
+  },
+  "repo": {
+    "name": "epistemedeus/neomorphic-io",
+    "html_url": "https://github.com/epistemedeus/neomorphic-io",
+    "private": true,
+    "default_branch": "main",
+    "pushed_at": "2026-12-10T09:18:20Z",
+    "github_evidence_class": "LIVE",
+    "ref": "main",
+    "sha": "c37add1c15f7c496b9247b998b2478091754f590",
+    "committer_time": "2026-12-10T01:18:20-08:00",
+    "subject": "Merge pull request #593 from epistemedeus/codex/neo-webmcp-crawl-fix-20261210",
+    "engines_node": "22.x",
+    "engines_evidence_class": "FILE_ON_MAIN",
+    "staging_node": "22",
+    "staging_node_evidence_class": "FILE_ON_MAIN",
+    "staging_node_file": ".github/workflows/grand-phase-staging.yml"
+  },
+  "not_run": [
+    {
+      "evidence_class": "LIVE",
+      "workflow_evidence_class": "FILE_ON_MAIN",
+      "item": "grand-phase-staging.yml postgresql-16 and chrome-configured jobs were not run"
+    }
+  ],
+  "failing_tests_file": "failures/neomorphic-io-main.json",
+  "root_test_classification_counts": {
+    "environment-blocked": 33,
+    "preexisting-assertion": 11
+  },
+  "preexisting_assertion_count": 11,
+  "environment_blocked_count": 33,
+  "checks": [
+    {
+      "name": "install",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:07:06Z",
+      "finished_at": "2026-12-10T11:07:12Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": "added 208 packages in 5s"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:07:49Z",
+      "finished_at": "2026-12-10T11:07:50Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "ok": true,
+        "files": 2749,
+        "sources": 5909,
+        "inventory": "b8e8a5dcc04c0f0f49536f62e0f0118ea4337ff5321148850de3837e298c10a1",
+        "git": true
+      },
+      "script_evidence_class": "FILE_ON_MAIN",
+      "script": "node scripts/grand-phase-publication.mjs verify"
+    },
+    {
+      "name": "root-typecheck",
+      "command": "npm run typecheck",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:08:17Z",
+      "finished_at": "2026-12-10T11:08:17Z",
+      "exit_code": 1,
+      "status": "missing-script",
+      "summary": "npm error Missing script: typecheck",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "note": "Root package.json has no typecheck script. Pack-level tsc scripts exist and were not run as a repo-wide typecheck. pretest did run tsc for @neomorphic/task-memory-contract before the canonical npm test."
+    },
+    {
+      "name": "npm-test",
+      "command": "npm test",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:08:17Z",
+      "finished_at": "2026-12-10T11:08:29Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": "Python 3.14 Hermes interpreter is not enrolled. Attempted the declared interpreter, python3.14 on PATH, and uv on PATH. No installer was downloaded.",
+      "classification": "environment-blocked",
+      "script_evidence_class": "FILE_ON_MAIN",
+      "script": "node scripts/normal-release.mjs",
+      "pretest": "node scripts/task-square/prepare-exact-contract.mjs installed 7 packages and built @neomorphic/task-memory-contract with tsc",
+      "hermes_pin": "2f80ae0a6a91932b1808a53f9c55f8b3f313d6cc",
+      "hermes_repo": "https://github.com/NousResearch/hermes-agent",
+      "note": "Canonical npm test stopped before the FILE_ON_MAIN CHAIN. No installer was downloaded. The CHAIN commands below were run directly and are a continuation, not a successful npm test."
+    },
+    {
+      "name": "task-memory-contract",
+      "command": "npm run test:task-memory-contract",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:13Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 20,
+        "suites": 0,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 259.334983
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "work-board",
+      "command": "npm run test:work-board",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 12,
+        "suites": 0,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 96.024768
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "town-square",
+      "command": "npm run test:town-square",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:14Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 85.176866
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "capability-market",
+      "command": "npm run test:capability-market",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:14Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 26,
+        "suites": 0,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 139.144339
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "scale-compose",
+      "command": "npm run test:scale-compose",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 103.805625
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "shared-task",
+      "command": "npm run test:shared-task",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:15Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 54.242581
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "complete-effort",
+      "command": "npm run test:complete-effort",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:15Z",
+      "finished_at": "2026-12-10T11:10:17Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 38,
+        "suites": 0,
+        "pass": 38,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1586.622318
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "chain_file": "scripts/normal-release.mjs"
+    },
+    {
+      "name": "root-node-test-shallow-clone",
+      "command": "node --test --test-concurrency=1 tests/accepted-work-hosted-build.test.mjs tests/acquisition-diagnostics.test.mjs tests/acquisition-source-succession-publication.test.mjs tests/agent402-public-recipe.test.mjs tests/agent-task-kit-archive.test.mjs tests/bounty-discovery-acquisition.test.mjs tests/bounty-discovery-layout.test.mjs tests/bounty-discovery-static.test.mjs tests/bounty-discovery.test.mjs tests/bounty-economics-evaluation.test.mjs tests/bounty-economics-preview.test.mjs tests/build-artifact-scan.test.mjs tests/caller-composition-delivery-100258.test.mjs tests/caller-result-0.1.1-parts.test.mjs tests/caller-result-0.1.1-static.test.mjs tests/capability-market.test.mjs tests/capability-preflight-acquisition.test.mjs tests/capability-preflight-layout.test.mjs tests/capability-preflight.test.mjs tests/change-monitor-acquisition-sidecar.test.mjs tests/commons-layout.test.mjs tests/compatibility-envelope-acquisition.test.mjs tests/complete-effort-release.test.mjs tests/continuity-client-account-acquisition.test.mjs tests/continuity-client-distribution.test.mjs tests/cooperative-artifact-handback.test.mjs tests/correspondence-client.test.mjs tests/correspondence-mcp.test.mjs tests/correspondence-session.test.mjs tests/correspondence-workbench.test.mjs tests/current-acquisition-join.test.mjs tests/current-diagnostic-binding.test.mjs tests/current-release-contract.test.mjs tests/declared-publication.test.mjs tests/delivery-contract-dispatch.test.mjs tests/dify-publication-git-context.test.mjs tests/dify-received-publication.test.mjs tests/dify-table-csv-publication.test.mjs tests/dify-table-successor.test.mjs tests/empty-data-current-binding.test.mjs tests/event-contract-diagnose-0.1.0.test.mjs tests/exchange-townsquare-acquisition.test.mjs tests/exchange-townsquare.test.mjs tests/external-job-intake-acquisition.test.mjs tests/external-job-intake.test.mjs tests/finding-checkout.test.mjs tests/first-job-successor-binding.test.mjs tests/generated-downloads-gitignore.test.mjs tests/ghost-continuity-archive-boundary.test.mjs tests/ghost-continuity-publication.test.mjs tests/historical-input-lifecycle.test.mjs tests/homepage-designs.test.mjs tests/installed-activation-acquisition.test.mjs tests/integrated-library-delivery.test.mjs tests/interface-change.test.mjs tests/keep-list.test.mjs tests/l09-current-promotion.test.mjs tests/lab-bridge-origins.test.mjs tests/lab-root-route.test.mjs tests/library-portable-install.test.mjs tests/library-publication.test.mjs tests/lockfile-pin-delta-acquisition.test.mjs tests/machine-first-visitor-handoff.test.mjs tests/machine-navigation.test.mjs tests/machine-successor-projection.test.mjs tests/market-field-notes.test.mjs tests/measured-runtime-current-binding.test.mjs tests/merchant-consumer-mapping.test.mjs tests/moltjobs-openai-agents.test.mjs tests/n4-compat-transfer.test.mjs tests/n67-helper-pin.test.mjs tests/n67-result-import-roundtrip.test.mjs tests/n-bty-003-preflight.test.mjs tests/n-bty-003.test.mjs tests/neomorphic-cli-release-publication.test.mjs tests/normal-contract-inputs.test.mjs tests/normal-release.test.mjs tests/observatory-adversarial.test.mjs tests/observatory-measurement.test.mjs tests/observatory-operator-decision.test.mjs tests/observatory-paid-activity.test.mjs tests/opportunity-asset-match-100172.test.mjs tests/opportunity-continuation.test.mjs tests/opportunity-entry-222200.test.mjs tests/opportunity-hosted-config-222000.test.mjs tests/opportunity-hosted-delivery.test.mjs tests/opportunity-preflight.test.mjs tests/outside-operator-first-job.test.mjs tests/pack-received-useful-work.test.mjs tests/permissions-policy.test.mjs tests/prebuild-process-boundary.test.mjs tests/preserved-install-metadata.test.mjs tests/preserved-publication.test.mjs tests/preview-journey-fixture.test.mjs tests/private-preview-result.test.mjs tests/product-purity.test.mjs tests/proof-of-execution.test.mjs tests/public-delivery-finish-100160.test.mjs tests/public-download-host-policy.test.mjs tests/public-download-output-isolation.test.mjs tests/public-download-receiving.test.mjs tests/public-module-declarations.test.mjs tests/public-private-material.test.mjs tests/public-source-discovery-join.test.mjs tests/published-surface.test.mjs tests/qualified-current-acquisition.test.mjs tests/qualified-participation-publication.test.mjs tests/query-key-1.1.0.test.mjs tests/query-key-reuse.test.mjs tests/received-runtime-budget.root.test.mjs tests/received-useful-work-caller.test.mjs tests/received-useful-work-execution-contract.test.mjs tests/received-useful-work-task-metadata.test.mjs tests/received-useful-work.test.mjs tests/reconciliation.test.mjs tests/record-lab.test.mjs tests/residual-consumer-publication.test.mjs tests/restart-reload-persist.test.mjs tests/reward-receiving-lifecycle.test.mjs tests/reward-receiving-proof.test.mjs tests/route-lock-publication-lifecycle.test.mjs tests/route-lock-receipt-public.test.mjs tests/route-lock-release-downloads.test.mjs tests/route-publication.test.mjs tests/route-release-decision-boundary.test.mjs tests/route-release-decision-cache.test.mjs tests/route-release-decision-proof.test.mjs tests/route-release-decision-receipt.test.mjs tests/route-release-decision.test.mjs tests/runtime-dependency-decision.test.mjs tests/s52-first-job-acquisition.test.mjs tests/s52-first-job-cli.test.mjs tests/scale-compose.test.mjs tests/seller-audit-buyer-acquisition.test.mjs tests/seo.test.mjs tests/share-images.test.mjs tests/site.test.mjs tests/task-distribution-public-caller.test.mjs tests/task-kit-continue.test.mjs tests/task-square-import-n64.test.mjs tests/task-square-import.test.mjs tests/task-square.test.mjs tests/town-square.test.mjs tests/trial-request.test.mjs tests/trial-review.test.mjs tests/unfunded-entry-acquisition.test.mjs tests/unfunded-entry-availability.test.mjs tests/unfunded-entry-participation-adoption.test.mjs tests/unfunded-entry-release-consumer.test.mjs tests/usdc-escrow-machine-work.test.mjs tests/visitor-discovery.test.mjs tests/wallet-market-client-distribution.test.mjs tests/well-known-skill-install.test.mjs tests/work-card-example.test.mjs tests/x402-request-binding.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:10:17Z",
+      "finished_at": "2026-12-10T11:14:11Z",
+      "exit_code": 1,
+      "status": "superseded",
+      "summary": {
+        "tests": 699,
+        "suites": 2,
+        "pass": 616,
+        "fail": 80,
+        "cancelled": 0,
+        "skipped": 3,
+        "todo": 0,
+        "duration_ms": 234232.985889
+      },
+      "authoritative": false,
+      "note": "This attempt ran before git fetch --unshallow. Failures included missing git objects. It is not the failing-test list. The full-history rerun supersedes it."
+    },
+    {
+      "name": "root-node-test-full-history",
+      "command": "node --test --test-concurrency=1 tests/*.test.mjs",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:19:22Z",
+      "finished_at": "2026-12-10T11:24:23Z",
+      "exit_code": 1,
+      "status": "fail",
+      "summary": {
+        "tests": 887,
+        "suites": 2,
+        "pass": 840,
+        "fail": 44,
+        "cancelled": 0,
+        "skipped": 3,
+        "todo": 0,
+        "duration_ms": 300336.141539
+      },
+      "authoritative": true,
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN",
+      "unshallow_done": "2026-12-10T11:18:02Z",
+      "shallow_repository": false,
+      "skipped_tests": [
+        {
+          "evidence_class": "LIVE",
+          "name": "routes agree on the stored decisions when the pins are present",
+          "reason": "upstream checkouts are not configured"
+        },
+        {
+          "evidence_class": "LIVE",
+          "name": "copy-in matches the middleware request path on every caller document",
+          "reason": "upstream checkouts are not configured"
+        },
+        {
+          "evidence_class": "LIVE",
+          "name": "a dirty or untracked package file is pin_mismatch",
+          "reason": "upstream checkouts are not configured"
+        }
+      ],
+      "note": "Skipped tests say upstream checkouts are not configured. That is an environment skip, not demand or revenue."
+    },
+    {
+      "name": "regression-corpus",
+      "command": "npm run test:regression-corpus",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:14:11Z",
+      "finished_at": "2026-12-10T11:14:12Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 19,
+        "suites": 0,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1226.969164
+      },
+      "continuation": true,
+      "chain_evidence_class": "FILE_ON_MAIN"
+    },
+    {
+      "name": "keep-list",
+      "command": "npm run test:keep-list",
+      "evidence_class": "LIVE",
+      "started_at": "2026-12-10T11:14:12Z",
+      "finished_at": "2026-12-10T11:14:13Z",
+      "exit_code": 0,
+      "status": "pass",
+      "summary": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 261.306952
+      },
+      "continuation": true,
+      "note": "test:keep-list is in grand-phase-staging.yml and is not in the normal-release.mjs CHAIN.",
+      "workflow_evidence_class": "FILE_ON_MAIN"
+    }
+  ]
+}

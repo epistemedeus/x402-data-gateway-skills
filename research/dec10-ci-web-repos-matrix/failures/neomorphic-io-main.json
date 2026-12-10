@@ -1,0 +1,428 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "audience": [
+    "Cursor CI Engineer",
+    "Cash and 5472 Engineer"
+  ],
+  "repo": "epistemedeus/neomorphic-io",
+  "ref": "main",
+  "sha": "c37add1c15f7c496b9247b998b2478091754f590",
+  "evidence_class": "LIVE",
+  "note": "Authoritative root unit test is the full-history rerun after git fetch --unshallow. Enrollment, pg, apache2, and npx-shim failures are environment-blocked because canonical npm test stopped before Hermes enrollment and root install does not provide those inputs. They are not demand or revenue.",
+  "synthetic_qa_note": "Synthetic QA probes are not outside demand or revenue. Activation-revenue file names in the ein-llc-lean list are source-graph assertion failures, not demand or revenue measurements.",
+  "preexisting_assertion_failures": [
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/cooperative-artifact-handback.test.mjs",
+      "location": "tests/cooperative-artifact-handback.test.mjs:168:1",
+      "name": "serial specimen completes the voluntary artifact handoff with one recovered delivery",
+      "error_class": "assertion",
+      "error": "Expected values to be strictly equal:  false !== true "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/machine-first-visitor-handoff.test.mjs",
+      "location": "tests/machine-first-visitor-handoff.test.mjs:151:1",
+      "name": "serial specimen executes the published handoff with one dropped committed response",
+      "error_class": "assertion",
+      "error": "Expected values to be strictly equal:  false !== true "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/product-purity.test.mjs",
+      "location": "tests/product-purity.test.mjs:289:1",
+      "name": "product paths admit only the explicit historical and received-source evidence",
+      "error_class": "assertion",
+      "error": "review evidence belongs on the evidence branch: RESULT.md, dist/downloads/lockfile-pin-delta/0.1.0/package/RECEIPT.md, docs/effort-integration-20260922/RESULT.md, docs/interval-public-acquisition-224500/RESULT.md, docs/lab/wave-6-shim-exp010/RESULT.md, docs/lifecycle-integration-20260922/RESULT.md, docs/receiving/h122010-machine-successor-20261103/RESULT.md, docs/receiving/h124010-cooperative-artifact-handback-20261103/RESULT.md, docs/receiving/h136010-accepted-work-release-2..."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/product-purity.test.mjs",
+      "location": "tests/product-purity.test.mjs:338:1",
+      "name": "publication sidecars stay free of secrets and human copy",
+      "error_class": "assertion",
+      "error": "Expected values to be strictly deep-equal: + actual - expected  + [ +   { +     kind: 'wrong-surface', +     path: 'RESULT.md', +     reason: 'unadmitted-evidence' +   }, +   { +     kind: 'wrong-surface', +     path: 'docs/lab/wave-6-shim-exp010/RESULT.md', +     reason: 'unadmitted-evidence' +   }, +   { +     kind: 'wrong-surface', +     path: 'packages/commons-contract/examples/SELLER-ACCEPTANCE.md', +     reason: 'unadmitted-evidence' +   }, +   { +     kind: 'wrong-surf..."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/published-surface.test.mjs",
+      "location": "tests/published-surface.test.mjs:144:1",
+      "name": "every HTML page publishes JSON-LD, Open Graph, and a Twitter summary card",
+      "error_class": "assertion",
+      "error": "missing JSON-LD"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/received-useful-work-caller.test.mjs",
+      "location": "tests/received-useful-work-caller.test.mjs:396:1",
+      "name": "two stripped caller processes run the five received libraries",
+      "error_class": "assertion",
+      "error": "{ \"ok\": false, \"executionMode\": \"caller\", \"qualified\": { \"schema\": \"neomorphic.received-useful-work.qualification.v1\", \"executionMode\": \"caller\", \"installedCommand\": \"scripts/dispatch.mjs\", \"nativeProviderRoute\": \"/.well-known/skills/received-useful-work/SKILL.md\", \"paymentAuthority\": \"none\", \"claimAuthority\": \"none\", \"paymentPermitted\": false, \"catalogMutation\": false, \"acceptedDerivativeReceived\": false, \"customerExecution\": \"unknown\", \"now\": \"2026-12-10T11:23:09.138Z\", \"ok..."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/route-release-decision-proof.test.mjs",
+      "location": "tests/route-release-decision-proof.test.mjs:285:1",
+      "name": "one unpaid merchant 402 is mapped without invented terms",
+      "error_class": "assertion",
+      "error": "live merchant 402 challenge differed from the expected fixture; payment challenge token omitted"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/seo.test.mjs",
+      "location": "tests/seo.test.mjs:81:1",
+      "name": "sitemap loc values are the canonical indexable HTML routes and omit noindex pages",
+      "error_class": "assertion",
+      "error": "/commons/q/a2a/a2a/agent-card-signature-canonicalization/ + actual - expected  + 'https://neomorphic.io/commons/k/ku_ade51bbd28ac888620cb80f7526d746c/' - 'https://neomorphic.io/commons/q/a2a/a2a/agent-card-signature-canonicalization/' "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/seo.test.mjs",
+      "location": "tests/seo.test.mjs:133:1",
+      "name": "JSON-LD graphs parse, keep stable identifiers, and do not repeat @id values on a page",
+      "error_class": "assertion",
+      "error": "Cannot read properties of undefined (reading '@id')"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/site.test.mjs",
+      "location": "tests/site.test.mjs:443:1",
+      "name": "indexable HTML pages publish one HTTPS canonical matching the built path",
+      "error_class": "assertion",
+      "error": "Expected values to be strictly equal: + actual - expected  + 'https://neomorphic.io/commons/k/ku_ade51bbd28ac888620cb80f7526d746c/' - 'https://neomorphic.io/commons/q/a2a/a2a/agent-card-signature-canonicalization/' "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "tests/site.test.mjs",
+      "location": "tests/site.test.mjs:614:1",
+      "name": "private project material and source documents are not shipped",
+      "error_class": "assertion",
+      "error": "Expected values to be strictly deep-equal: + actual - expected  [ '.well-known/skills/received-useful-work/SKILL.md', '.well-known/skills/route-lock-receipt/SKILL.md', '.well-known/skills/unfunded-entry/SKILL.md', +   'build/index.md', +   'commons/index.md', +   'commons/k/ku_0074819cc0e8eb49a18eee80124243a5.md', +   'commons/k/ku_00ab4ea9890378579689b2ef133d3140.md', +   'commons/k/ku_02388e9211a4ec60ca4c14fa68fc7fa3.md', +   'commons/k/ku_02fbbc4101c8553d57ff7a5a02d8b5cd.m..."
+    }
+  ],
+  "environment_blocked": [
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/bounty-discovery-layout.test.mjs",
+      "location": "tests/bounty-discovery-layout.test.mjs:27:1",
+      "name": "bounty discovery redirects to the laboratory, whose layout at 1440, 390 and 320 does not overflow",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/bounty-discovery-static.test.mjs",
+      "location": "tests/bounty-discovery-static.test.mjs:14:1",
+      "name": "unauthenticated static consumer gets page, JSON snapshot, and extractable archive",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/current-release-contract.test.mjs",
+      "location": "tests/current-release-contract.test.mjs:34:1",
+      "name": "retired public pages return their single current redirect and a usable replacement",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/current-release-contract.test.mjs",
+      "location": "tests/current-release-contract.test.mjs:63:1",
+      "name": "current machine HTTP, declared downloads and cold offline CLI follow the sealed edition",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/dify-table-successor.test.mjs",
+      "location": "tests/dify-table-successor.test.mjs:753:1",
+      "name": "profile publisher reproduces the public 0.1.1 commit from the prepared descriptor",
+      "error_class": "declared-input-missing",
+      "error": "Run npm test to enroll the pinned public source before the isolated publisher tests"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/dify-table-successor.test.mjs",
+      "location": "tests/dify-table-successor.test.mjs:817:1",
+      "name": "0.1.2 candidate prepares and publishes the archive tree on the public parent",
+      "error_class": "declared-input-missing",
+      "error": "Run npm test to enroll the pinned public source before the isolated publisher tests"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/empty-data-current-binding.test.mjs",
+      "location": "tests/empty-data-current-binding.test.mjs:60:1",
+      "name": "the installed predecessor stays selected and the successor descriptor is immutable",
+      "error_class": "declared-input-missing",
+      "error": "PILOT_SDS_GIT is required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/lab-root-route.test.mjs",
+      "location": "tests/lab-root-route.test.mjs:140:3",
+      "name": "Apache serves the Lab root and keeps legacy redirects for .htaccess",
+      "error_class": "apache2-missing",
+      "error": "spawn /usr/sbin/apache2 failed with ENOENT"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/lab-root-route.test.mjs",
+      "location": "tests/lab-root-route.test.mjs:140:3",
+      "name": "Apache serves the Lab root and keeps legacy redirects for dist/.htaccess",
+      "error_class": "apache2-missing",
+      "error": "spawn /usr/sbin/apache2 failed with ENOENT"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/measured-runtime-current-binding.test.mjs",
+      "location": "tests/measured-runtime-current-binding.test.mjs:93:3",
+      "name": "the measured runtime is a distinct source-qualified binding and the installed predecessor stays current",
+      "error_class": "declared-input-missing",
+      "error": "PILOT_MEASURED_SDS_GIT is required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/n4-compat-transfer.test.mjs",
+      "location": "tests/n4-compat-transfer.test.mjs:157:1",
+      "name": "historical hosted evidence stays frozen and the current preview retains its exact archive",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/n4-compat-transfer.test.mjs",
+      "location": "tests/n4-compat-transfer.test.mjs:191:1",
+      "name": "starlette alone runs the copy-in and the package import names x402",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE, QUERY_KEY_MIDDLE, and QUERY_KEY_CURRENT are required  false !== true "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/normal-contract-inputs.test.mjs",
+      "location": "tests/normal-contract-inputs.test.mjs:9:1",
+      "name": "normal enrollment binds each upstream role to its declared commit",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/normal-contract-inputs.test.mjs",
+      "location": "tests/normal-contract-inputs.test.mjs:19:1",
+      "name": "a supplied wrong checkout is refused before fetching or replacing it",
+      "error_class": "declared-input-missing",
+      "error": "FILE_ON_MAIN: the test binds supplied to process.env.QUERY_KEY_MIDDLE and assert.ok(supplied) failed. That declared checkout was not in the environment."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/normal-contract-inputs.test.mjs",
+      "location": "tests/normal-contract-inputs.test.mjs:35:1",
+      "name": "a supplied public source with a changed tag is refused without repairing it",
+      "error_class": "declared-input-missing",
+      "error": "The expression evaluated to a falsy value:  assert.ok(process.env.DIFY_PUBLIC_GIT) "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/normal-release.test.mjs",
+      "location": "tests/normal-release.test.mjs:344:1",
+      "name": "the live Node 22 prefix and declared Hermes enrollment are the normal runtime",
+      "error_class": "runner-node-npm-split",
+      "error": "FILE_ON_MAIN: the test requires compatibleNode to reuse node, npm, and npx from the same directory. Node is /exec-daemon/node and npm is not in that directory. Canonical npm test also stopped before Hermes enrollment."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/permissions-policy.test.mjs",
+      "location": "tests/permissions-policy.test.mjs:14:1",
+      "name": "actual Apache header producer sends plain origin quotes and Chrome accepts the policy",
+      "error_class": "apache2-missing",
+      "error": "spawn /usr/sbin/apache2 failed with ENOENT"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/preview-journey-fixture.test.mjs",
+      "location": "tests/preview-journey-fixture.test.mjs:1:1",
+      "name": "tests/preview-journey-fixture.test.mjs",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/public-download-host-policy.test.mjs",
+      "location": "tests/public-download-host-policy.test.mjs:96:1",
+      "name": "terminal and browser root consumers keep their original bytes in either order",
+      "error_class": "missing-package-pg",
+      "error": "Cannot find package pg. stderr imported it from services/house/src/store.mjs. FILE_ON_MAIN: pg is not in the root package.json; it is a dependency of services/house, services/earned-work, services/correspondence, and experiments/future-100407. Root npm ci does not install those packages."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/qualified-current-acquisition.test.mjs",
+      "location": "tests/qualified-current-acquisition.test.mjs:26:1",
+      "name": "the immutable 0.3.0 descriptor is the received Git object and claims no release authority",
+      "error_class": "temporary-source-git-show-failed",
+      "error": "git show failed inside a temporary source checkout. The named object is not in the neomorphic-io object database after the full-history fetch."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-1.1.0.test.mjs",
+      "location": "tests/query-key-1.1.0.test.mjs:114:1",
+      "name": "cold archive commands execute the three pins and refuse a bad input",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE, QUERY_KEY_MIDDLE, and QUERY_KEY_CURRENT are required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-1.1.0.test.mjs",
+      "location": "tests/query-key-1.1.0.test.mjs:225:1",
+      "name": "mounted middleware keeps bare and blank apart on loopback",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE, QUERY_KEY_MIDDLE, and QUERY_KEY_CURRENT are required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-1.1.0.test.mjs",
+      "location": "tests/query-key-1.1.0.test.mjs:279:1",
+      "name": "caller input is executed on the three pins and mounted on loopback",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE, QUERY_KEY_MIDDLE, and QUERY_KEY_CURRENT are required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-reuse.test.mjs",
+      "location": "tests/query-key-reuse.test.mjs:125:1",
+      "name": "pinned checkouts execute every case in one process and do not invent a successor",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BEFORE and QUERY_KEY_AFTER are required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-reuse.test.mjs",
+      "location": "tests/query-key-reuse.test.mjs:180:1",
+      "name": "installed fence refuses the empty string and accepts the same corpus once that string is nonempty",
+      "error_class": "declared-input-missing",
+      "error": "QUERY_KEY_BASELINE_GIT is required"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/query-key-reuse.test.mjs",
+      "location": "tests/query-key-reuse.test.mjs:304:1",
+      "name": "a commit identifier is not advertised as a checkout argument",
+      "error_class": "declared-input-missing",
+      "error": "supplied checkout missing"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/received-useful-work.test.mjs",
+      "location": "tests/received-useful-work.test.mjs:1:1",
+      "name": "tests/received-useful-work.test.mjs",
+      "error_class": "declared-input-missing",
+      "error": "file://hermes-enrollment.mjs:9\n  const error = new Error(code);\n                ^\nError: hermes_not_enrolled\n    at fail (file://hermes-enrollment.mjs:9:17)\n    at resolveHermesEnrollment (file://hermes-enrollment.mjs:139:9)\n    at file://received-useful-work.test.mjs:76:26 {\n  code: 'hermes_not_enrolled',\n  failures: [\n    {\n      root: '/tmp/sol344-hermes-source',\n      reason: 'skills_guard_missing'\n    }\n  ]\n}\nNode.js v22.23.5"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/route-lock-receipt-public.test.mjs",
+      "location": "tests/route-lock-receipt-public.test.mjs:253:1",
+      "name": "cold Hermes install maps the live unpaid merchant challenge without Git credentials",
+      "error_class": "declared-input-missing",
+      "error": "HERMES_SOURCE_ROOT is required  false !== true "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/route-lock-receipt-public.test.mjs",
+      "location": "tests/route-lock-receipt-public.test.mjs:424:1",
+      "name": "explicit Hermes enrollment rejects a missing scanner and a different pin",
+      "error_class": "declared-input-missing",
+      "error": "HERMES_PYTHON is required  false !== true "
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/route-release-decision-proof.test.mjs",
+      "location": "tests/route-release-decision-proof.test.mjs:84:1",
+      "name": "skills add installs the served archive exactly, and the deployment URL stays untested",
+      "error_class": "npx-shell-shim",
+      "error": "Node parsed /exec-daemon/npx as JavaScript. That path is a shell shim, and node and npm are not in the same bin directory."
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/well-known-skill-install.test.mjs",
+      "location": "tests/well-known-skill-install.test.mjs:98:1",
+      "name": "a blocked private skill URL refuses without a fetch, and an allowed URL installs the guarded bytes",
+      "error_class": "declared-input-missing",
+      "error": "hermes_not_enrolled"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/x402-request-binding.test.mjs",
+      "location": "tests/x402-request-binding.test.mjs:235:1",
+      "name": "cold extract runs both implementations, records the replay boundary, and refuses every code",
+      "error_class": "declared-input-missing",
+      "error": "supplied checkout or interpreter missing"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "environment-blocked",
+      "file": "tests/x402-request-binding.test.mjs",
+      "location": "tests/x402-request-binding.test.mjs:545:1",
+      "name": "pinned PR443 caller inputs stay outside this archive and run here",
+      "error_class": "declared-input-missing",
+      "error": "supplied checkout or interpreter missing"
+    }
+  ],
+  "counts": {
+    "preexisting_assertion": 11,
+    "environment_blocked": 33,
+    "by_error_class": {
+      "apache2-missing": 3,
+      "assertion": 11,
+      "declared-input-missing": 20,
+      "missing-package-pg": 7,
+      "npx-shell-shim": 1,
+      "runner-node-npm-split": 1,
+      "temporary-source-git-show-failed": 1
+    }
+  }
+}

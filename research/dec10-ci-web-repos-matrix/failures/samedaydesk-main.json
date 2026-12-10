@@ -1,0 +1,22 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "audience": [
+    "Cursor CI Engineer",
+    "Cash and 5472 Engineer"
+  ],
+  "repo": "epistemedeus/samedaydesk",
+  "ref": "main",
+  "sha": "7b8f218f9a629e6ecc4a140a6851ec0832c13939",
+  "evidence_class": "LIVE",
+  "note": "No failing unit tests in the commands that ran. One seller-repair test was skipped because Stripe was not configured. Root npm test and npm run typecheck are missing scripts.",
+  "synthetic_qa_note": "Synthetic QA probes are not outside demand or revenue. Activation-revenue file names in the ein-llc-lean list are source-graph assertion failures, not demand or revenue measurements.",
+  "preexisting_assertion_failures": [],
+  "environment_blocked": [],
+  "counts": {
+    "preexisting_assertion": 0,
+    "environment_blocked": 0,
+    "by_error_class": {}
+  }
+}

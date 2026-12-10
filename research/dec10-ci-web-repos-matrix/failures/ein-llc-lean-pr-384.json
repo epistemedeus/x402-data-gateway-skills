@@ -1,0 +1,549 @@
+{
+  "schema": "ci-web-repos-matrix/1",
+  "role": "CI-Web-Repos-Matrix",
+  "generated_at": "2026-12-10T11:37:31Z",
+  "audience": [
+    "Cursor CI Engineer",
+    "Cash and 5472 Engineer"
+  ],
+  "repo": "epistemedeus/ein-llc-lean",
+  "ref": "pr-384",
+  "sha": "ee1cdb436ad76cc00c7573a95c5724849aad4ce8",
+  "evidence_class": "LIVE",
+  "note": "Current product failures are api-server source-graph assertions from the first npm test segment and continuation segments 3 and 4. The ein-llc package test before build is superseded by the post-build full-history pass and is not listed here. Source messages were ASCII-normalized. Assertion identity matches main.",
+  "synthetic_qa_note": "Synthetic QA probes are not outside demand or revenue. Activation-revenue file names in the ein-llc-lean list are source-graph assertion failures, not demand or revenue measurements.",
+  "preexisting_assertion_failures": [
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/agent-journey.test.ts",
+      "location": "artifacts/api-server/tests/agent-journey.test.ts:434:1",
+      "name": "live MCP and HTTP calls reproduce the agent funnel and reject an email-shaped client",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:25:1",
+      "name": "public origins are explicit and link-producing handlers fail before mutation",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:67:1",
+      "name": "configured origins preserve exact web/app checkout arguments and are used before claim",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:92:1",
+      "name": "published OpenAPI validates and covers real route requests, security and response fixtures",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:178:1",
+      "name": "unverified intended email cannot claim before the verified recipient",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:666:1",
+      "name": "incomplete prepare without intendedEmail issues no claim token",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:678:1",
+      "name": "wrong user first cannot claim; intended user then succeeds",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:720:1",
+      "name": "client-supplied uid cannot override intended email recipient",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1070:1",
+      "name": "missing or blank JWT_SECRET cannot mint a predictable claim credential",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1111:1",
+      "name": "valid JWT_SECRET keeps concurrent claim tokens stable and domain-separated",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1161:1",
+      "name": "claimed and foreign-recipient prepare retries omit the claim token",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1200:1",
+      "name": "prepare identity returns the same claim token on concurrent recover",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1378:1",
+      "name": "revoked and expired grants fail status; issue/list/revoke through routes",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/amendment-regressions.test.ts",
+      "location": "artifacts/api-server/tests/amendment-regressions.test.ts:1512:1",
+      "name": "stored grant principal must equal the application owner before status is read",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:93:1",
+      "name": "explicit entitlement and actual formed company identity; older orders remain untouched",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:99:1",
+      "name": "free save requires a verified owner, excludes injected provenance, and never creates an order",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:136:1",
+      "name": "personal mail can sign self-stated, and a confirmed package keeps separate provenance",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:157:1",
+      "name": "canonical account lookup recovers a discarded create reply and allows just one concurrent replacement",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:189:1",
+      "name": "official MCP wire drafts without storage, checks by header, and offers no signing authority",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:230:1",
+      "name": "owner auth, status-only tokens, cross-owner, cross-order and wrong grant scope refuse",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:238:1",
+      "name": "random unique printed reference is independent of private grant id and collision is bounded",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:245:1",
+      "name": "sign exactly an edited unsaved letter with NFKC owner name, original time and one 128-bit key",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:254:1",
+      "name": "whole-letter identity, schema and contradictory permissions are server checked",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:260:1",
+      "name": "wrong and absent key have identical status shape/headers and never leak original, key or grant",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:272:1",
+      "name": "public original reveals altered copies; immutable machine copy never freezes status",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:279:1",
+      "name": "UTC start/end boundaries include pending and expiry is the next UTC day",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:285:1",
+      "name": "one company across orders needs explicit replacement and creation alone never revokes",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:293:1",
+      "name": "concurrent create/sign/revoke and exact lost reply recovery retain one authority",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:299:1",
+      "name": "stored-effect/lost transaction reply is received through original operation and key",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:306:1",
+      "name": "server has no PDF route; panel print and machine copy are the document paths",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:314:1",
+      "name": "replacement context is recovered from fresh authenticated reads and replies, never public originals",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:328:1",
+      "name": "public requests share the same trusted-IP rate limit regardless of key",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:338:1",
+      "name": "different concurrent creation operations share one company draft, not a second letter",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:342:1",
+      "name": "a company rename across orders cannot evade the company-wide current record",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:349:1",
+      "name": "existing grant revoke and letter sign serialize; neither can revive a revoked record",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:356:1",
+      "name": "generic status-grant lists remain redacted and existing status tokens never gain letter scope",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:364:1",
+      "name": "public no-key and wrong-key perform the same two reads; query keys grant no access",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:370:1",
+      "name": "one-calendar-year rule and calendar dates refuse invalid or overlong sign inputs",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/authority-letter.test.ts",
+      "location": "artifacts/api-server/tests/authority-letter.test.ts:392:1",
+      "name": "keyed attachments preserve the exact immutable legacy terms and do not change shared grants",
+      "error_class": "unmapped-source-dependency",
+      "error": "unmapped source dependency ../../../ein-llc/src/site/lib/agent-mcp-surface.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/client-reference-id.test.ts",
+      "location": "artifacts/api-server/tests/client-reference-id.test.ts:329:1",
+      "name": "real checkout routes keep retries stable and price/identity server-owned",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/client-reference-id.test.ts",
+      "location": "artifacts/api-server/tests/client-reference-id.test.ts:364:1",
+      "name": "real checkout rejects unready purchasers and excludes new landing metadata",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/client-reference-id.test.ts",
+      "location": "artifacts/api-server/tests/client-reference-id.test.ts:384:1",
+      "name": "second application id produces a distinct payment idempotency key",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/creation-origin.test.ts",
+      "location": "artifacts/api-server/tests/creation-origin.test.ts:199:1",
+      "name": "spoofed client creationOrigin is ignored on prepare route and store create",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../../../ein-llc/src/site/lib/agent-paid-intake.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/creation-origin.test.ts",
+      "location": "artifacts/api-server/tests/creation-origin.test.ts:336:1",
+      "name": "untrusted schema/input: allowlistedPreparation never admits creationOrigin; OpenAPI prepare omits it",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../../../ein-llc/src/site/lib/agent-paid-intake.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/duns.test.ts",
+      "location": "artifacts/api-server/tests/duns.test.ts:262:1",
+      "name": "the reused actual admin guard fails closed for unset identities and unverified email aliases",
+      "error_class": "unexpected-auth-dependency",
+      "error": "Unexpected auth dependency"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/journey-facts.test.ts",
+      "location": "artifacts/api-server/tests/journey-facts.test.ts:588:1",
+      "name": "mounted signup, checkout, and two paid provider events are one low-trust economic payment",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/journey-facts.test.ts",
+      "location": "artifacts/api-server/tests/journey-facts.test.ts:737:1",
+      "name": "unknown source, existing user, email failure, and bad evidence stay explicit",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/journey-facts.test.ts",
+      "location": "artifacts/api-server/tests/journey-facts.test.ts:822:1",
+      "name": "owner QA, declared agent, contradictory sessions, and guessed sessions do not merge subjects",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/journey-facts.test.ts",
+      "location": "artifacts/api-server/tests/journey-facts.test.ts:877:1",
+      "name": "foreign attempt, kind collision, unpaid provider events, and spoofed purchase do not count a sale",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/journey-facts.test.ts",
+      "location": "artifacts/api-server/tests/journey-facts.test.ts:1004:1",
+      "name": "journey side-write failure does not fail signup, checkout, or a paid webhook",
+      "error_class": "unexpected-import",
+      "error": "unexpected import ../lib/email-verification"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/instrumentation-125550-mcp.test.ts",
+      "location": "artifacts/api-server/tests/instrumentation-125550-mcp.test.ts:112:1",
+      "name": "mounted MCP separates malformed and discovery calls from an assessment",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/instrumentation-125550-mcp.test.ts",
+      "location": "artifacts/api-server/tests/instrumentation-125550-mcp.test.ts:181:1",
+      "name": "the shared MCP wrapper stores telemetry for all five data-read tools",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/instrumentation-125550-routes.test.ts",
+      "location": "artifacts/api-server/tests/instrumentation-125550-routes.test.ts:202:1",
+      "name": "mounted assess, incomplete prepare, claimable prepare, and claim write distinct activation facts",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts",
+      "location": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts:173:1",
+      "name": "mounted MCP stores the operation status and only the server reasons",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts",
+      "location": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts:372:1",
+      "name": "transport rate refusal and tool budget refusal stay distinct",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts",
+      "location": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts:407:1",
+      "name": "tool-level missing client is a stored 503 reason and does not echo arguments",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts",
+      "location": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts:458:1",
+      "name": "old and hostile stored facts stay unknown or drop the caller label",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    },
+    {
+      "evidence_class": "LIVE",
+      "classification": "preexisting-assertion",
+      "file": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts",
+      "location": "artifacts/api-server/tests/discovery-diagnostics-131200.test.ts:500:1",
+      "name": "one repeated stored document contributes one discovery row and shows the cap",
+      "error_class": "unexpected-import",
+      "error": "unexpected import resend from resend.ts"
+    }
+  ],
+  "environment_blocked": [],
+  "counts": {
+    "preexisting_assertion": 58,
+    "environment_blocked": 0,
+    "by_error_class": {
+      "unexpected-auth-dependency": 1,
+      "unexpected-import": 32,
+      "unmapped-source-dependency": 25
+    }
+  }
+}
