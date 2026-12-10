@@ -1,0 +1,20 @@
+pipeline_start 2026-12-10T11:08:39Z
+stage=toolchain-probe state=running start=2026-12-10T11:08:39Z
+stage=toolchain-probe state=done exit=0 elapsed_seconds=0 end=2026-12-10T11:08:39Z
+stage=sdk-install state=running start=2026-12-10T11:08:39Z
+stage=sdk-install state=done exit=0 elapsed_seconds=14 end=2026-12-10T11:08:53Z
+stage=sdk-verify state=running start=2026-12-10T11:08:53Z
+stage=sdk-verify state=done exit=0 elapsed_seconds=1 end=2026-12-10T11:08:54Z
+stage=npm-ci state=running start=2026-12-10T11:08:54Z
+stage=npm-ci state=done exit=0 elapsed_seconds=19 end=2026-12-10T11:09:13Z
+stage=expo-prebuild-help state=running start=2026-12-10T11:09:13Z
+stage=expo-prebuild-help state=done exit=0 elapsed_seconds=1 end=2026-12-10T11:09:14Z
+stage=expo-prebuild state=running start=2026-12-10T11:09:14Z
+stage=expo-prebuild state=done exit=0 elapsed_seconds=2 end=2026-12-10T11:09:16Z
+stage=prebuild-inspect state=running start=2026-12-10T11:09:16Z
+stage=prebuild-inspect state=done exit=0 elapsed_seconds=0 end=2026-12-10T11:09:16Z
+stage=gradle-bundleRelease state=running start=2026-12-10T11:09:16Z
+stage=elf-check state=done exit=127 elapsed_seconds=0 end=2026-12-10T11:30:20Z
+stage=elf-check state=done exit=0 elapsed_seconds=1 start=2026-12-10T11:30:56Z end=2026-12-10T11:30:57Z
+stage=elf-check-relative state=done exit=0 elapsed_seconds=1 start=2026-12-10T11:31:10Z end=2026-12-10T11:31:11Z
+manual_note utc=2026-12-10T11:34:08Z runner_ended_before_gradle_stage_close log_result=BUILD_SUCCESSFUL elf_relative_exit=0 artifact_committed=false

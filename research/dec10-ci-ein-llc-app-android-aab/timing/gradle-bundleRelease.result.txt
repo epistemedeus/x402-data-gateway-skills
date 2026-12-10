@@ -1,0 +1,13 @@
+evidence_class: LIVE
+command: ./gradlew :app:bundleRelease --no-daemon
+working_directory: android
+wrapper: timeout 120m
+timeout_fired: false
+stage_start_utc: 2026-12-10T11:09:16Z
+log_success_utc: 2026-12-10T11:26:12Z
+elapsed_seconds: 1016
+gradle_log_line: BUILD SUCCESSFUL in 16m 56s
+actionable_tasks: 990 actionable tasks: 990 executed
+process_exit_code: unrecorded
+process_exit_evidence: insufficient-evidence
+note: The runner process ended after the success line and before it wrote a stage exit code. The AAB file remained.

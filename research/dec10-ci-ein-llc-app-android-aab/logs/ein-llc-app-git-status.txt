@@ -1,0 +1,5 @@
+utc=2026-12-10T11:33:28Z
+command=git -C ein-llc-app status --short
+end_status
+command=git -C ein-llc-app diff --stat
+end_diff

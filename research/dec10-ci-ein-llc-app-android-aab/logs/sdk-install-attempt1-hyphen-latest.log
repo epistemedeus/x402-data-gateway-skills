@@ -1,0 +1,16 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  1449    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+unzip:  cannot find or open /tmp/aab-ci/commandlinetools-linux-latest.zip, /tmp/aab-ci/commandlinetools-linux-latest.zip.zip or /tmp/aab-ci/commandlinetools-linux-latest.zip.ZIP.
+mv: cannot stat '/home/ubuntu/android-sdk/cmdline-tools/cmdline-tools': No such file or directory
+sdkmanager=
+bash: line 14: sdkmanager: command not found
+--- licenses tail ---
+timeout: failed to run command ‘sdkmanager’: No such file or directory
+bash: line 20: sdkmanager: command not found
+--- list_installed ---
+bash: line 22: sdkmanager: command not found
+--- platform source.properties ---
+find: ‘/home/ubuntu/android-sdk/platforms’: No such file or directory
+find: ‘/home/ubuntu/android-sdk/build-tools’: No such file or directory

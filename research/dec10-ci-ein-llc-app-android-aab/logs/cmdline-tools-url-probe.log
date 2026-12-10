@@ -1,0 +1,13 @@
+probe_utc=2026-12-10T11:08:39Z
+--- hyphen ---
+HTTP/2 404 
+content-length: 1449
+content-type: text/html; charset=utf-8
+--- underscore ---
+HTTP/2 200 
+content-type: application/zip
+content-length: 172115615
+--- revision 24.0 archive from repository2-1.xml ---
+HTTP/2 200 
+content-type: application/zip
+content-length: 172115615

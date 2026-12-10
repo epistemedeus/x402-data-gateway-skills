@@ -1,0 +1,32 @@
+inspect_utc=2026-12-10T11:09:16Z
+--- local.properties ---
+absent
+--- gradle-wrapper.properties distribution ---
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.4.1-bin.zip
+networkTimeout=10000
+--- ndk and sdk lines ---
+/agent/repos/ein-llc-app/android/app/build.gradle:85:    ndkVersion rootProject.ext.ndkVersion
+/agent/repos/ein-llc-app/android/app/build.gradle:87:    buildToolsVersion rootProject.ext.buildToolsVersion
+/agent/repos/ein-llc-app/android/app/build.gradle:88:    compileSdk rootProject.ext.compileSdkVersion
+/agent/repos/ein-llc-app/android/app/build.gradle:93:        minSdkVersion rootProject.ext.minSdkVersion
+/agent/repos/ein-llc-app/android/app/build.gradle:94:        targetSdkVersion rootProject.ext.targetSdkVersion
+/agent/repos/ein-llc-app/android/gradle.properties:79:android.minSdkVersion=26
+/agent/repos/ein-llc-app/android/gradle.properties:80:android.compileSdkVersion=37
+/agent/repos/ein-llc-app/android/gradle.properties:81:android.targetSdkVersion=36
+/agent/repos/ein-llc-app/android/gradle.properties:82:android.buildToolsVersion=37.0.0
+--- signing lines redacted ---
+/agent/repos/ein-llc-app/android/app/build.gradle:100:    signingConfigs {
+/agent/repos/ein-llc-app/android/app/build.gradle:102:            storeFile file('debug.keystore')
+/agent/repos/ein-llc-app/android/app/build.gradle:103:            storePassword=<redacted>
+/agent/repos/ein-llc-app/android/app/build.gradle:104:            keyAlias 'androiddebugkey'
+/agent/repos/ein-llc-app/android/app/build.gradle:105:            keyPassword=<redacted>
+/agent/repos/ein-llc-app/android/app/build.gradle:110:            signingConfig signingConfigs.debug
+/agent/repos/ein-llc-app/android/app/build.gradle:115:            signingConfig signingConfigs.debug
+--- memory before gradle decision ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       1.3Gi        11Mi       3.6Gi       4.6Gi
+Swap:             0B          0B          0B
+MemAvailable:    4777796 kB
+balloon_inflate 2621440
+balloon_deflate 0
+--- tracked status after prebuild ---

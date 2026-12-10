@@ -1,0 +1,64 @@
+probe_utc=2026-12-10T11:08:39Z
+uname=Linux 6.18.67+ x86_64
+nproc=4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        10Gi       4.1Gi        11Mi       1.1Gi       4.9Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdc        254G  7.1G  247G   3% /
+initial_node_path=/exec-daemon/node
+initial_node_version=v22.23.5
+selected_node_path=/home/ubuntu/.nvm/versions/node/v22.23.4/bin/node
+selected_node_version=v22.23.4
+selected_npm_path=/home/ubuntu/.nvm/versions/node/v22.23.4/bin/npm
+selected_npm_version=10.9.9
+java_path=/usr/lib/jvm/java-21-openjdk-amd64/bin/java
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+ANDROID_HOME=/home/ubuntu/android-sdk
+ANDROID_SDK_ROOT=/home/ubuntu/android-sdk
+CI=true
+EXPO_NO_TELEMETRY=1
+EXPO_NO_DOTENV=1
+EIN_ANDROID_PRODUCTION=unset
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+javac 21.0.13.0.3
+GNU readelf (GNU Binutils for Ubuntu) 2.42
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+sdkmanager_before=absent
+android_sdk_dir=present
+binutils 2.42-4ubuntu2.10
+openjdk-21-jdk 21.0.13.0.3+1-1~24.04.1
+openjdk-21-jdk-headless 21.0.13.0.3+1-1~24.04.1
+openjdk-21-jre-headless 21.0.13.0.3+1-1~24.04.1
+unzip 6.0-28ubuntu4.1
+--- source checkout ---
+v2
+ce45a3e719d5101bcd396e7381a7296d1f711655
+ce45a3e719d5101bcd396e7381a7296d1f711655
+2026-12-10 02:41:41 -0800
+Merge pull request #37 from epistemedeus/opus/deps-expo58-patch-20261210
+--- workflows on v2 checkout ---
+ci.yml
+ios-testflight.yml
+nf3-nf4-release-harnesses.yml
+--- tracked status before build ---
+--- ulimit ---
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 63990
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 524288
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 63990
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited

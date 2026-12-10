@@ -1,0 +1,82 @@
+verify_utc=2026-12-10T11:08:53Z
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+1.1.17123800 (Android CLI)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Installed packages:
+  build-tools/36.0.0             36.0.0                      Android SDK Build-Tools 36             
+  build-tools/37.0.0             37.0.0                      Android SDK Build-Tools 37             
+  cmdline-tools/latest           unknown   ->        24.0.0  Android SDK Command-line Tools (latest)
+  platform-tools                 37.0.3                      Android SDK Platform-Tools             
+  platforms/android-36           2.0.0                       Android SDK Platform 36                
+  platforms/android-37.0         2.0.0                       Android SDK Platform 37.0              
+--- dirs ---
+/home/ubuntu/android-sdk/build-tools
+/home/ubuntu/android-sdk/build-tools/36.0.0
+/home/ubuntu/android-sdk/build-tools/36.0.0/lib
+/home/ubuntu/android-sdk/build-tools/36.0.0/lib64
+/home/ubuntu/android-sdk/build-tools/36.0.0/lld-bin
+/home/ubuntu/android-sdk/build-tools/36.0.0/renderscript
+/home/ubuntu/android-sdk/build-tools/37.0.0
+/home/ubuntu/android-sdk/build-tools/37.0.0/lib
+/home/ubuntu/android-sdk/build-tools/37.0.0/lib64
+/home/ubuntu/android-sdk/build-tools/37.0.0/lld-bin
+/home/ubuntu/android-sdk/build-tools/37.0.0/renderscript
+/home/ubuntu/android-sdk/platforms
+/home/ubuntu/android-sdk/platforms/android-36
+/home/ubuntu/android-sdk/platforms/android-36/data
+/home/ubuntu/android-sdk/platforms/android-36/optional
+/home/ubuntu/android-sdk/platforms/android-36/skins
+/home/ubuntu/android-sdk/platforms/android-36/templates
+/home/ubuntu/android-sdk/platforms/android-37.0
+/home/ubuntu/android-sdk/platforms/android-37.0/data
+/home/ubuntu/android-sdk/platforms/android-37.0/optional
+/home/ubuntu/android-sdk/platforms/android-37.0/skins
+/home/ubuntu/android-sdk/platforms/android-37.0/templates
+--- source.properties ---
+/home/ubuntu/android-sdk/platforms/android-36/source.properties
+Pkg.Desc=Android SDK Platform 16
+Pkg.UserSrc=false
+Platform.Version=16
+Platform.CodeName=
+Pkg.Revision=2
+AndroidVersion.ApiLevel=36
+AndroidVersion.ExtensionLevel=17
+AndroidVersion.IsBaseSdk=true
+Layoutlib.Api=15
+Layoutlib.Revision=1
+Platform.MinToolsRev=22
+/home/ubuntu/android-sdk/platforms/android-37.0/source.properties
+Pkg.Desc=Android SDK Platform 17
+Pkg.UserSrc=false
+Platform.Version=17
+Platform.CodeName=
+Pkg.Revision=2
+AndroidVersion.ApiLevel=37.0
+AndroidVersion.CodeName=
+AndroidVersion.ExtensionLevel=22
+AndroidVersion.IsBaseSdk=true
+AndroidVersion.PreviewSdkInt=0
+AndroidVersion.BetaVersion=
+Layoutlib.Api=15
+Layoutlib.Revision=1
+Platform.MinToolsRev=22
+/home/ubuntu/android-sdk/build-tools/37.0.0/source.properties
+Pkg.UserSrc=false
+Pkg.Revision=37.0.0
+/home/ubuntu/android-sdk/build-tools/36.0.0/source.properties
+Pkg.UserSrc=false
+Pkg.Revision=36.0.0
+#Pkg.Revision=36.0.0 rc5

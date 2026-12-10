@@ -1,0 +1,104 @@
+zip_url=https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  164M    0  2954    0     0  26301      0  1:49:04 --:--:--  1:49:04 26141 26  164M   26 42.8M    0     0  38.7M      0  0:00:04  0:00:01  0:00:03 38.7M 81  164M   81  134M    0     0  63.6M      0  0:00:02  0:00:02 --:--:-- 63.6M100  164M  100  164M    0     0  66.7M      0  0:00:02  0:00:02 --:--:-- 66.7M
+sha1=004febf4fc1c08a429c3a8bb9811ce5b48c69652  /tmp/aab-ci/commandlinetools-linux-17093898_latest.zip
+bytes=172115615
+sdkmanager=/home/ubuntu/android-sdk/cmdline-tools/latest/bin/sdkmanager
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Downloading Android CLI...
+Unpacking embedded installation...
+
+Terms of Service and License Agreement for the Android Software Development Kit
+
+https://developer.android.com/studio/terms
+
+Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+
+https://policies.google.com/privacy
+
+Disable Android CLI metrics collection by using the --no-metrics flag.
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+Dec 10, 2026 11:08:44 AM java.util.prefs.FileSystemPreferences setupUserRoot
+INFO: Created user preferences directory.
+1.1.17123800 (Android CLI)
+--- licenses tail ---
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Warning: The --licenses option is no longer needed.
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+...dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip [##########] 100% (   9.1 MB/   9.1 MB) ETA: ----- 
+https://dl.google.com/android/repository/platform-36_r02.zip [##################] 100% (  62.8 MB/  62.8 MB) ETA: ----- 
+https://dl.google.com/android/repository/platform-37.0_r02.zip [################] 100% (  64.2 MB/  64.2 MB) ETA: ----- 
+https://dl.google.com/android/repository/build-tools_r36_linux.zip [############] 100% (  60.8 MB/  60.8 MB) ETA: ----- 
+https://dl.google.com/android/repository/build-tools_r37_linux.zip [############] 100% (  63.1 MB/  63.1 MB) ETA: ----- 
+Unzipping platform-tools... [###################################################] 100% (  21.8 MB/  21.8 MB) ETA: ----- 
+Unzipping platforms/android-36... [#############################################] 100% ( 101.3 MB/ 101.3 MB) ETA: ----- 
+Unzipping platforms/android-37.0... [###########################################] 100% ( 119.2 MB/ 119.2 MB) ETA: ----- 
+Unzipping build-tools/36.0.0... [###############################################] 100% ( 146.0 MB/ 146.0 MB) ETA: ----- 
+Unzipping build-tools/37.0.0... [###############################################] 100% ( 150.7 MB/ 150.7 MB) ETA: ----- 
+sdkmanager_install_exit=0
+--- list_installed ---
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Installed packages:
+  build-tools/36.0.0             36.0.0                      Android SDK Build-Tools 36             
+  build-tools/37.0.0             37.0.0                      Android SDK Build-Tools 37             
+  cmdline-tools/latest           unknown   ->        24.0.0  Android SDK Command-line Tools (latest)
+  platform-tools                 37.0.3                      Android SDK Platform-Tools             
+  platforms/android-36           2.0.0                       Android SDK Platform 36                
+  platforms/android-37.0         2.0.0                       Android SDK Platform 37.0              
+--- platform source.properties ---
+/home/ubuntu/android-sdk/platforms/android-36/source.properties
+Pkg.Desc=Android SDK Platform 16
+Pkg.UserSrc=false
+Platform.Version=16
+Platform.CodeName=
+Pkg.Revision=2
+AndroidVersion.ApiLevel=36
+AndroidVersion.ExtensionLevel=17
+AndroidVersion.IsBaseSdk=true
+Layoutlib.Api=15
+Layoutlib.Revision=1
+Platform.MinToolsRev=22
+/home/ubuntu/android-sdk/platforms/android-37.0/source.properties
+Pkg.Desc=Android SDK Platform 17
+Pkg.UserSrc=false
+Platform.Version=17
+Platform.CodeName=
+Pkg.Revision=2
+AndroidVersion.ApiLevel=37.0
+AndroidVersion.CodeName=
+AndroidVersion.ExtensionLevel=22
+AndroidVersion.IsBaseSdk=true
+AndroidVersion.PreviewSdkInt=0
+AndroidVersion.BetaVersion=
+Layoutlib.Api=15
+Layoutlib.Revision=1
+Platform.MinToolsRev=22
+/home/ubuntu/android-sdk/build-tools/37.0.0/source.properties
+Pkg.UserSrc=false
+Pkg.Revision=37.0.0
+/home/ubuntu/android-sdk/build-tools/36.0.0/source.properties
+Pkg.UserSrc=false
+Pkg.Revision=36.0.0
+#Pkg.Revision=36.0.0 rc5

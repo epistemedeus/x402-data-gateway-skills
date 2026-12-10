@@ -1,0 +1,17 @@
+evidence_class: LIVE
+command: bash scripts/check-android-release.sh android/app/build/outputs/bundle/release/app-release.aab
+working_directory: ein-llc-app checkout root
+source_repo: epistemedeus/ein-llc-app
+source_branch: v2
+source_commit: ce45a3e719d5101bcd396e7381a7296d1f711655
+exit_code: 0
+start_utc: 2026-12-10T11:31:10Z
+end_utc: 2026-12-10T11:31:11Z
+elapsed_seconds: 1
+artifact_relative_path: android/app/build/outputs/bundle/release/app-release.aab
+artifact_bytes: 102576187
+artifact_sha256: 83b33f0a06b14baaf47e5d7592eb53ddbe822f91a1e19bb954a4d1ae7b20e931
+artifact_committed: false
+--- command output ---
+Checking 16 KB ELF LOAD segment alignment in: android/app/build/outputs/bundle/release/app-release.aab
+PASS: Verified 16 KB ELF alignment across 64 native libraries in android/app/build/outputs/bundle/release/app-release.aab.
