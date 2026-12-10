@@ -1,0 +1,394 @@
+{
+  "role": "Cold-Buyer-Playwright-Sweep",
+  "plan": "Root Plan 35 P4-A",
+  "sites": ["https://ein.llc", "https://samedaydesk.com"],
+  "repoBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "demandOrRevenue": false,
+  "xPilotQaHeaderSent": false,
+  "cardDataEntered": false,
+  "paymentSubmitted": false,
+  "accountSubmitted": false,
+  "run": {
+    "mainPassStartedAt": "2026-12-10T10:05:29.607Z",
+    "mainPassFinishedAt": "2026-12-10T10:10:34.906Z",
+    "checkFreeFollowUpFileTime": "2026-12-10T10:13:06.710796Z",
+    "mobileMenuAccountPassFinishedBy": "2026-12-10T10:14:47Z",
+    "playwright": "1.57.0",
+    "chromium": "143.0.7499.4",
+    "headless": true,
+    "location": "Cursor Cloud VM"
+  },
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 375,
+      "height": 812,
+      "deviceScaleFactor": 2,
+      "isMobile": true
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false
+    }
+  ],
+  "thresholds": {
+    "slowLcpMs": 2500,
+    "poorLcpMs": 4000
+  },
+  "redactions": [
+    "Stripe Checkout session ids omitted",
+    "Stripe publishable key seen in a frame hash omitted",
+    "No card numbers were present to store"
+  ],
+  "offers": [
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "149 USD",
+      "visibleLabel": "149 USD",
+      "href": "/checkout?offer=agent_workflow",
+      "landing": "signup",
+      "stripeReached": false,
+      "quotedAmount": "149 USD",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "349 USD",
+      "visibleLabel": "349 USD",
+      "href": "/checkout?offer=agent_mcp_server",
+      "landing": "signup",
+      "stripeReached": false,
+      "quotedAmount": "349 USD",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "499 USD",
+      "visibleLabel": "499 USD",
+      "href": "/care/buy?offer=machine_payment_route",
+      "landing": "stripe-checkout",
+      "stripeReached": true,
+      "stripeMode": "live",
+      "stripeAmountText": "$499.00",
+      "stripeHeading": "Get paid by AI agents",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "999 USD",
+      "visibleLabel": "999 USD",
+      "href": "/care/buy?offer=agent_storefront",
+      "landing": "stripe-checkout",
+      "stripeReached": true,
+      "stripeMode": "live",
+      "stripeAmountText": "$999.00",
+      "stripeHeading": "A shop AI agents can buy from",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "100 USD/mo",
+      "visibleLabel": "100 USD/mo",
+      "href": "/care/buy?offer=keep_it_working",
+      "landing": "stripe-checkout",
+      "stripeReached": true,
+      "stripeMode": "live",
+      "stripeAmountText": "$100.00 per month",
+      "stripeHeading": "Subscribe to Keep it working",
+      "careButtonText": "Continue to pay 100 USD",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "samedaydesk.com",
+      "requestedLabel": "extra grid card, not one of the five named offers",
+      "visibleLabel": "249 USD",
+      "href": "/care/buy?offer=agent_front_door",
+      "landing": "stripe-checkout",
+      "stripeReached": true,
+      "stripeMode": "live",
+      "stripeAmountText": "$249.00",
+      "stripeHeading": "One line for your customers' AI",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "ein.llc",
+      "requestedLabel": "EIN full service",
+      "visibleLabel": "299 USD plus state filing fee",
+      "defaultState": "Wyoming",
+      "defaultStateFee": "100 USD",
+      "defaultTotal": "399 USD",
+      "wasLabel": "479 USD",
+      "landing": "signup",
+      "stripeReached": false,
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    },
+    {
+      "site": "ein.llc",
+      "requestedLabel": "EIN only",
+      "visibleLabel": "149 USD",
+      "wasLabel": "199 USD",
+      "totalOnSignup": "149 USD",
+      "landing": "signup",
+      "stripeReached": false,
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence"
+    }
+  ],
+  "lcpMs": [
+    {"id": "sdd-home", "viewport": "mobile", "ms": 424, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-home", "viewport": "desktop", "ms": 512, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-signup-149", "viewport": "mobile", "ms": 320, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-signup-149", "viewport": "desktop", "ms": 324, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-signup-349", "viewport": "mobile", "ms": 316, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-signup-349", "viewport": "desktop", "ms": 292, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-care-499", "viewport": "mobile", "ms": 244, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-499", "viewport": "desktop", "ms": 100, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-999", "viewport": "mobile", "ms": 248, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-999", "viewport": "desktop", "ms": 420, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-100mo", "viewport": "mobile", "ms": 320, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-100mo", "viewport": "desktop", "ms": 276, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-249", "viewport": "mobile", "ms": 240, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-care-249", "viewport": "desktop", "ms": 284, "documentHost": "samedaydesk.com", "note": "care page before Stripe hop"},
+    {"id": "sdd-header-signup", "viewport": "desktop", "ms": 416, "documentHost": "samedaydesk.com"},
+    {"id": "sdd-header-login", "viewport": "desktop", "ms": 396, "documentHost": "samedaydesk.com"},
+    {"id": "ein-home", "viewport": "mobile", "ms": 192, "documentHost": "ein.llc"},
+    {"id": "ein-home", "viewport": "desktop", "ms": 208, "documentHost": "ein.llc"},
+    {"id": "ein-full-service-signup", "viewport": "mobile", "ms": 200, "documentHost": "ein.llc"},
+    {"id": "ein-full-service-signup", "viewport": "desktop", "ms": 312, "documentHost": "ein.llc"},
+    {"id": "ein-only-signup", "viewport": "mobile", "ms": 288, "documentHost": "ein.llc"},
+    {"id": "ein-only-signup", "viewport": "desktop", "ms": 284, "documentHost": "ein.llc"},
+    {"id": "ein-pricing-from-banner", "viewport": "mobile", "ms": 80, "documentHost": "ein.llc"},
+    {"id": "ein-pricing-from-banner", "viewport": "desktop", "ms": 136, "documentHost": "ein.llc"},
+    {"id": "ein-pricing-direct", "viewport": "mobile", "ms": 432, "documentHost": "ein.llc"},
+    {"id": "ein-pricing-direct", "viewport": "desktop", "ms": 176, "documentHost": "ein.llc"},
+    {"id": "ein-login", "viewport": "mobile", "ms": 188, "documentHost": "ein.llc"},
+    {"id": "ein-login", "viewport": "desktop", "ms": 252, "documentHost": "ein.llc"},
+    {"id": "ein-home-get-started-signup", "viewport": "mobile", "ms": 184, "documentHost": "ein.llc"},
+    {"id": "ein-home-get-started-signup", "viewport": "desktop", "ms": 216, "documentHost": "ein.llc"}
+  ],
+  "lcpSummary": {
+    "measuredMaxMs": 512,
+    "measuredMaxId": "sdd-home desktop",
+    "anySlow": false,
+    "anyPoor": false,
+    "stripePageLcp": "insufficient-evidence"
+  },
+  "network": {
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "httpStatus400OrHigherCount": 0,
+    "abortedRequestPaths": [
+      "https://samedaydesk.com/api/pulse/journey",
+      "https://ein.llc/api/journey/events",
+      "https://www.google-analytics.com/g/collect"
+    ],
+    "abortedErrorText": "net::ERR_ABORTED",
+    "abortedInterpretation": "insufficient-evidence"
+  },
+  "findings": [
+    {
+      "id": "sdd-149-349-account-wall",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile", "desktop"],
+      "summary": "Buy 149 USD and Buy 349 USD return HTTP 200 for the checkout URL, then the address bar shows the signup URL with the offer and a next query pointing back at checkout. The page title stays Checkout while the heading is Create your account. Email and password are required and were left empty.",
+      "reproduction": [
+        "Open https://samedaydesk.com/ at 375x812 or 1440x900.",
+        "Click the buy link whose href contains agent_workflow, or the one that contains agent_mcp_server.",
+        "Stop on the create-account form. Do not submit it."
+      ]
+    },
+    {
+      "id": "sdd-stripe-live-checkout",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile", "desktop"],
+      "summary": "Continue to pay on the 499, 999, 249, and 100 USD/mo care pages opens Stripe live-mode Checkout with an empty receipt email. Amounts on Stripe were $499.00, $999.00, $249.00, and $100.00 per month. Pay was not clicked.",
+      "reproduction": [
+        "Open https://samedaydesk.com/.",
+        "Click Buy 499 USD, Buy 999 USD, Buy 249 USD, or Start 100 USD/mo.",
+        "On the care page, leave Receipt email empty and click Continue to pay.",
+        "Stop on checkout.stripe.com. Do not enter a card and do not click Pay."
+      ]
+    },
+    {
+      "id": "sdd-100mo-button-label",
+      "evidenceClass": "LIVE",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile", "desktop"],
+      "summary": "The care page says 100 USD each month. The button says Continue to pay 100 USD. The Stripe page says $100.00 per month.",
+      "reproduction": [
+        "Open https://samedaydesk.com/care/buy?offer=keep_it_working.",
+        "Read the price line and the continue button.",
+        "Click Continue to pay and read the Stripe amount. Do not pay."
+      ]
+    },
+    {
+      "id": "sdd-mobile-stripe-pay-control-clip",
+      "evidenceClass": "LIVE",
+      "site": "checkout.stripe.com",
+      "viewports": ["mobile"],
+      "summary": "At 375x812 CSS pixels (screenshot 750x1624), the wide blue bottom control is 47.5 CSS pixels tall and fully inside the viewport on the 499 and 249 Stripe pages. On the 999 page only 18.5 CSS pixels of that control are inside the viewport. On the 100 USD/mo page only 12.5 CSS pixels are inside. Both shorter controls run into the bottom edge.",
+      "reproduction": [
+        "From the care page, click Continue to pay with an empty receipt email.",
+        "On the Stripe page at 375x812, measure the blue control at the bottom edge.",
+        "Do not click Pay."
+      ]
+    },
+    {
+      "id": "sdd-usdc-and-bank-disabled",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile", "desktop"],
+      "summary": "Pay with USDC is disabled while the receipt email is empty on the 499, 999, 249, and 100 USD/mo care pages. Pay by bank transfer is disabled on the 100 USD/mo page, where Email for your invoice is required and was left empty. No email was typed.",
+      "reproduction": [
+        "Open a /care/buy offer page.",
+        "Leave both email fields empty.",
+        "Observe the disabled attribute on Pay with USDC and, for keep_it_working, on Pay by bank transfer.",
+        "Do not type an email."
+      ]
+    },
+    {
+      "id": "sdd-mobile-menu-account-links",
+      "evidenceClass": "LIVE",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile"],
+      "summary": "On the first screen of the mobile menu, Sign in and Get started are below the viewport. Their top is y=833.25 in an 812-tall viewport, and each is 48 CSS pixels tall. After scroll they land on /login and /signup. A display:none duplicate of each link also exists and is not the visible control.",
+      "reproduction": [
+        "Open https://samedaydesk.com/ at 375x812.",
+        "Click Menu.",
+        "The first screen shows Services, How it works, Free tool, Agent payments, Receipts, and agent instructions.",
+        "Scroll the menu to the Sign in and Get started row and click one of them.",
+        "Stop before submitting the account form."
+      ]
+    },
+    {
+      "id": "sdd-header-account-desktop",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "samedaydesk.com",
+      "viewports": ["desktop"],
+      "summary": "Header Get started opens /signup with no offer query. Header Sign in opens /login. Neither form was submitted.",
+      "reproduction": [
+        "Open https://samedaydesk.com/ at 1440x900.",
+        "Click Get started or Sign in.",
+        "Stop on the form."
+      ]
+    },
+    {
+      "id": "sdd-check-free-empty",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "samedaydesk.com",
+      "viewports": ["mobile", "desktop"],
+      "summary": "Check it free with an empty yourwebsite.com field stays on https://samedaydesk.com/. On desktop the field is not required, validationMessage stays empty, and aria-invalid stays unset. A completed check was not observed.",
+      "reproduction": [
+        "Open https://samedaydesk.com/.",
+        "Leave the site field empty.",
+        "Click Check it free.",
+        "Read the URL and the input validationMessage."
+      ]
+    },
+    {
+      "id": "ein-full-service-quote",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "ein.llc",
+      "viewports": ["mobile", "desktop"],
+      "summary": "START YOUR COMPANY and GET STARTED stop on a create-account page. For the default Wyoming quote the page shows service 299 USD, filing fee 100 USD, and total 399 USD. Copy says the buyer pays after review. The account form was not submitted.",
+      "reproduction": [
+        "Open https://ein.llc/.",
+        "Click START YOUR COMPANY.",
+        "Read the order total.",
+        "Do not click SIGN UP or CONTINUE WITH GOOGLE."
+      ]
+    },
+    {
+      "id": "ein-only-149",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "ein.llc",
+      "viewports": ["mobile", "desktop"],
+      "summary": "ORDER EIN ONLY stops on a create-account page showing was 199 USD, price 149 USD, and total 149 USD. Copy says pay happens after review, then Form SS-4 is filed. The account form was not submitted.",
+      "reproduction": [
+        "Open https://ein.llc/.",
+        "Click ORDER EIN ONLY.",
+        "Read the total.",
+        "Do not submit the account form."
+      ]
+    },
+    {
+      "id": "ein-pricing-state-change",
+      "evidenceClass": "LIVE",
+      "site": "ein.llc",
+      "viewports": ["mobile", "desktop"],
+      "summary": "On /pricing the state select has 51 options and defaults to Wyoming: fee 100 USD, total 399 USD, GET STARTED href contains state=WY. Selecting Delaware updates the fee to 110 USD, the total to 409 USD, and the GET STARTED href to state=DE. ORDER EIN ONLY href does not change.",
+      "reproduction": [
+        "Open https://ein.llc/pricing.",
+        "Read the total beside the state select.",
+        "Select Delaware.",
+        "Read the total and the GET STARTED href.",
+        "Do not click GET STARTED in this step if you only need the quote."
+      ]
+    },
+    {
+      "id": "ein-login-and-see-pricing",
+      "evidenceClass": "LIVE",
+      "chargeStep": "insufficient-evidence",
+      "site": "ein.llc",
+      "viewports": ["mobile", "desktop"],
+      "summary": "See pricing opens /pricing with HTTP 200. LOG IN opens the welcome-back form. SIGN IN was not clicked.",
+      "reproduction": [
+        "Open https://ein.llc/.",
+        "Click See pricing, then in a fresh visit click LOG IN.",
+        "Stop on the login form."
+      ]
+    },
+    {
+      "id": "console-and-http",
+      "evidenceClass": "LIVE",
+      "site": "both",
+      "viewports": ["mobile", "desktop"],
+      "summary": "Console errors 0. Page errors 0. HTTP responses at status 400 or higher: 0. net::ERR_ABORTED on pulse, journey events, and Google Analytics collect is insufficient-evidence of a user-visible failure.",
+      "reproduction": [
+        "Repeat any journey in this file with a response listener for status >= 400 and a console listener for type error."
+      ]
+    },
+    {
+      "id": "lcp",
+      "evidenceClass": "LIVE",
+      "site": "both",
+      "viewports": ["mobile", "desktop"],
+      "summary": "The slowest measured merchant-document LCP was 512 ms on the SameDayDesk desktop home. None of the measured values exceeded 2500 ms. Stripe-page LCP was not measured.",
+      "reproduction": [
+        "Install a PerformanceObserver for largest-contentful-paint before navigation.",
+        "Read the last entry after DOM content loads.",
+        "Read it on the merchant page before clicking Continue to pay."
+      ]
+    },
+    {
+      "id": "layout-home",
+      "evidenceClass": "LIVE",
+      "site": "both",
+      "viewports": ["mobile", "desktop"],
+      "summary": "In-viewport controls were not covered by another element at hit test. Page-level horizontal overflow was 0 or -10 CSS pixels. One empty paragraph on the ein.llc mobile page extends past x=375 deep below the fold and does not create horizontal scroll.",
+      "reproduction": [
+        "At each viewport, elementFromPoint the center of each in-viewport link and button.",
+        "Compare documentElement.scrollWidth with clientWidth."
+      ]
+    }
+  ]
+}
