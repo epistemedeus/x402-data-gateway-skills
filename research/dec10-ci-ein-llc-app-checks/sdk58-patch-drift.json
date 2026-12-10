@@ -1,0 +1,279 @@
+{
+  "schema": "x402-sdk58-patch-drift/v1",
+  "evidenceNote": "Every object has evidenceClass. incomplete items use insufficient-evidence.",
+  "mainLine": {
+    "evidenceClass": "FILE_ON_MAIN",
+    "sha": "7016b25c33a9e5eced09a7b813b83db5a5e80f3b",
+    "expo": "~56.0.12",
+    "reactNative": "0.85.3",
+    "suiteRun": false,
+    "note": "The requested suites were not run on main. SDK 58 is the v2 line."
+  },
+  "patchCommit": {
+    "evidenceClass": "PR-FILE",
+    "sha": "11a44d8ca9667768883e7a0922f00aeccf9a8ee0",
+    "date": "2026-12-10 09:56:35 +0000",
+    "subject": "Deps: Expo SDK 58 patch releases (expo install --fix)",
+    "parent": "762f8ba73cd3da80297c29bf5a907c813acde940",
+    "files": [
+      "package.json",
+      "package-lock.json"
+    ],
+    "tree": "a9d04b4df44552ccd92f71eaab9aa2d6c39dee90",
+    "ancestorOfCurrentV2": true,
+    "packageJsonChanges": [
+      {
+        "package": "@expo/metro-runtime",
+        "to": "~58.0.19"
+      },
+      {
+        "package": "expo",
+        "to": "~58.1.2"
+      },
+      {
+        "package": "expo-router",
+        "to": "~58.0.35"
+      },
+      {
+        "package": "expo-secure-store",
+        "to": "~58.0.4"
+      },
+      {
+        "package": "expo-status-bar",
+        "to": "~58.0.6"
+      },
+      {
+        "package": "react-native",
+        "to": "0.88.2"
+      },
+      {
+        "package": "react-native-screens",
+        "to": "~4.31.0"
+      }
+    ],
+    "expoFileSystemDirectRangeUnchanged": "~58.0.16"
+  },
+  "commitMessageClaim": {
+    "evidenceClass": "source_claim",
+    "text": "Doctor's version check passes again (CI run 48517645585). VM gate: expo-doctor 20/20, tsc clean, lint 0 errors, npm test 183/183, web export builds, design-stills walk 72/72 scenes.",
+    "contradiction": {
+      "evidenceClass": "LIVE",
+      "runId": 48517645585,
+      "jobId": 149051793888,
+      "headSha": "18251988e975c294beb5fdcdece840e7687747e1",
+      "expoDoctorStep": "failure",
+      "started": "2026-12-10T09:45:15Z",
+      "completed": "2026-12-10T09:45:17Z",
+      "summary": "19/20 checks passed. 1 checks failed. 8 packages out of date.",
+      "patchCommitIsAfterThisFailure": true
+    },
+    "designStills72": {
+      "evidenceClass": "insufficient-evidence",
+      "note": "This VM did not run a 72-scene design-stills walk. The claim is not confirmed here."
+    },
+    "localPatchTree": {
+      "evidenceClass": "LIVE",
+      "sha": "ce45a3e719d5101bcd396e7381a7296d1f711655",
+      "sameTreeAsPatch": true,
+      "npmTest": "183 pass, 0 fail",
+      "expoDoctor": "20/20",
+      "export": "Exported: dist",
+      "githubRun": {
+        "id": 48527670015,
+        "number": 125,
+        "conclusion": "cancelled",
+        "jobStepsRead": false
+      }
+    }
+  },
+  "historicalDoctorTable": {
+    "evidenceClass": "LIVE",
+    "sameTableOnJobs": [
+      149051793888,
+      149070892170
+    ],
+    "check": "Check that packages match versions required by installed Expo SDK",
+    "minor": [
+      {
+        "package": "react-native-screens",
+        "expected": "~4.31.0",
+        "found": "4.30.1"
+      }
+    ],
+    "patch": [
+      {
+        "package": "@expo/metro-runtime",
+        "expected": "~58.0.19",
+        "found": "58.0.18"
+      },
+      {
+        "package": "expo",
+        "expected": "~58.1.2",
+        "found": "58.1.1"
+      },
+      {
+        "package": "expo-file-system",
+        "expected": "~58.0.17",
+        "found": "58.0.16"
+      },
+      {
+        "package": "expo-router",
+        "expected": "~58.0.35",
+        "found": "58.0.34"
+      },
+      {
+        "package": "expo-secure-store",
+        "expected": "~58.0.4",
+        "found": "58.0.3"
+      },
+      {
+        "package": "expo-status-bar",
+        "expected": "~58.0.6",
+        "found": "58.0.5"
+      },
+      {
+        "package": "react-native",
+        "expected": "0.88.2",
+        "found": "0.88.1"
+      }
+    ],
+    "count": "8 packages out of date",
+    "advice": "Use npx expo install --check to review and upgrade your dependencies."
+  },
+  "currentDeclaredRanges": {
+    "evidenceClass": "PR-FILE",
+    "sha": "f637cca71096ee70404d305ba9efd31b99d21396",
+    "ranges": {
+      "expo": "~58.1.2",
+      "expo-file-system": "~58.0.16",
+      "@expo/metro-runtime": "~58.0.19",
+      "expo-router": "~58.0.35",
+      "expo-secure-store": "~58.0.4",
+      "expo-status-bar": "~58.0.6",
+      "react-native": "0.88.2",
+      "react-native-screens": "~4.31.0",
+      "react-native-web": "^0.21.4",
+      "@stripe/stripe-react-native": "^0.85.1"
+    }
+  },
+  "currentLock": {
+    "evidenceClass": "PR-FILE",
+    "expo": "58.1.2",
+    "expoDependsOnExpoFileSystem": "~58.0.17",
+    "expoFileSystemResolved": "58.0.17",
+    "expoFileSystemTarball": "https://registry.npmjs.org/expo-file-system/-/expo-file-system-58.0.17.tgz",
+    "stripeReactNative": "0.85.1",
+    "reactNativeWeb": "0.21.4"
+  },
+  "semver": {
+    "evidenceClass": "LIVE",
+    "checks": [
+      {
+        "version": "58.0.17",
+        "range": "~58.0.16",
+        "satisfies": true
+      },
+      {
+        "version": "58.0.17",
+        "range": "~58.0.17",
+        "satisfies": true
+      },
+      {
+        "version": "0.85.1",
+        "range": "^0.85.1",
+        "satisfies": true
+      },
+      {
+        "version": "0.85.1",
+        "range": "0.81.0",
+        "satisfies": false
+      },
+      {
+        "version": "0.21.4",
+        "range": "^0.21.4",
+        "satisfies": true
+      },
+      {
+        "version": "0.21.4",
+        "range": "~0.21.4",
+        "satisfies": true
+      }
+    ]
+  },
+  "expoInstallCheck": {
+    "evidenceClass": "LIVE",
+    "sha": "f637cca71096ee70404d305ba9efd31b99d21396",
+    "command": "npx expo install --check --json",
+    "exit": 0,
+    "stdout": {
+      "dependencies": [],
+      "upToDate": true
+    }
+  },
+  "publicCatalog": {
+    "evidenceClass": "LIVE",
+    "url": "https://api.expo.dev/v2/sdks/58.0.0/native-modules",
+    "method": "GET",
+    "userAgentContact": "contact@neomorphic.io",
+    "status": 200,
+    "date": "Thu, 10 Dec 2026 11:09:29 GMT",
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 25376,
+    "dataRows": 124,
+    "ranges": {
+      "expo-file-system": "~58.0.17",
+      "expo-router": "~58.0.35",
+      "react-native": "0.88.2",
+      "react-native-screens": "~4.31.0",
+      "react-native-web": "~0.21.4",
+      "@stripe/stripe-react-native": "0.81.0"
+    },
+    "rangeStringDifferencesThatDoNotFailDoctor": [
+      {
+        "package": "expo-file-system",
+        "declared": "~58.0.16",
+        "locked": "58.0.17",
+        "catalog": "~58.0.17",
+        "lockedSatisfiesDeclared": true,
+        "lockedSatisfiesCatalog": true
+      },
+      {
+        "package": "react-native-web",
+        "declared": "^0.21.4",
+        "locked": "0.21.4",
+        "catalog": "~0.21.4",
+        "lockedSatisfiesDeclared": true,
+        "lockedSatisfiesCatalog": true
+      },
+      {
+        "package": "@stripe/stripe-react-native",
+        "declared": "^0.85.1",
+        "locked": "0.85.1",
+        "catalog": "0.81.0",
+        "lockedSatisfiesDeclared": true,
+        "lockedSatisfiesCatalog": false,
+        "action": "Do not downgrade stripe to the catalog string. expo install --check reported upToDate true."
+      }
+    ]
+  },
+  "ancestry": [
+    {
+      "sha": "18251988e975c294beb5fdcdece840e7687747e1",
+      "evidenceClass": "LIVE",
+      "inClone": true,
+      "ancestorOfCurrentPlayA": false,
+      "ancestorOfCurrentV2": false
+    },
+    {
+      "sha": "0284a5620b32a780a8ea9f1ce8c8f8f47b6be15f",
+      "evidenceClass": "insufficient-evidence",
+      "inClone": false,
+      "note": "The job records this head SHA. The object was not in the read-only clone, so ancestry was not tested."
+    }
+  ],
+  "currentDoctor": {
+    "evidenceClass": "LIVE",
+    "onCurrentTips": "20/20 checks passed. No issues detected!",
+    "action": "Do not reopen the 8-package doctor failure against the current tips. Optional only: npx expo install expo-file-system rewrites the direct range to ~58.0.17. The installed copy is already 58.0.17 because expo 58.1.2 depends on ~58.0.17."
+  }
+}

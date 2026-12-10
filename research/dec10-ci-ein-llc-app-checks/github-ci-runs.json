@@ -1,0 +1,252 @@
+{
+  "schema": "x402-github-ci-runs/v1",
+  "sourceRepo": "epistemedeus/ein-llc-app",
+  "workflow": {
+    "evidenceClass": "PR-FILE",
+    "path": ".github/workflows/ci.yml",
+    "blob": "1063deeff0feb622051a8dc8f882dfdfccd94e7e",
+    "onShas": [
+      "ce45a3e719d5101bcd396e7381a7296d1f711655",
+      "f637cca71096ee70404d305ba9efd31b99d21396"
+    ],
+    "triggers": [
+      "push main",
+      "push v2",
+      "pull_request main",
+      "pull_request v2"
+    ],
+    "concurrencyGroup": "ci-${{ github.ref }}",
+    "cancelInProgress": true,
+    "checksJob": "Typecheck, Lint, Unit Tests & Web Stills",
+    "checksTimeoutMinutes": 15,
+    "privateRunsOn": [
+      "self-hosted",
+      "Linux",
+      "X64",
+      "pilot-private-ci",
+      "pilot-linux-ci"
+    ],
+    "node": 22,
+    "checksCommands": [
+      "npm ci",
+      "npm run typecheck",
+      "npm run lint",
+      "npm test",
+      "npx expo-doctor",
+      "npx expo export -p web",
+      "npx playwright install chromium",
+      "npm run test:screenshots"
+    ],
+    "androidJob": "Android Release AAB (API 36 / 16 KB)",
+    "androidNote": "Not run on this VM. No aab or apk was produced or committed."
+  },
+  "githubReadsAfter": "2026-12-10T11:20:53Z",
+  "evidenceClass": "LIVE",
+  "runnerNameOnCompletedJobs": "pilot-ein-llc-app-grok-20261203",
+  "runs": [
+    {
+      "id": 48517645585,
+      "branch": "opus/play-a-20261210",
+      "headSha": "18251988e975c294beb5fdcdece840e7687747e1",
+      "jobId": 149051793888,
+      "jobName": "Typecheck, Lint, Unit Tests & Web Stills",
+      "conclusion": "failure",
+      "createdAt": "2026-12-10T09:44:20Z",
+      "completedAt": "2026-12-10T09:45:20Z",
+      "failingStep": "Expo Doctor",
+      "failingStepWindow": [
+        "2026-12-10T09:45:15Z",
+        "2026-12-10T09:45:17Z"
+      ],
+      "unitTests": "186 pass, 0 fail",
+      "laterSteps": "export and screenshots skipped",
+      "log": "19/20 checks passed. 8 packages out of date. See sdk58-patch-drift.json."
+    },
+    {
+      "id": 48523161898,
+      "branch": "opus/play-a-20261210",
+      "headSha": "0284a5620b32a780a8ea9f1ce8c8f8f47b6be15f",
+      "jobId": 149070892170,
+      "jobName": "Typecheck, Lint, Unit Tests & Web Stills",
+      "conclusion": "failure",
+      "createdAt": "2026-12-10T10:15:52Z",
+      "completedAt": "2026-12-10T10:17:30Z",
+      "failingStep": "Expo Doctor",
+      "failingStepWindow": [
+        "2026-12-10T10:17:24Z",
+        "2026-12-10T10:17:26Z"
+      ],
+      "unitTests": "186 pass, 0 fail",
+      "laterSteps": "export and screenshots skipped",
+      "log": "Same 8-package table as run 48517645585.",
+      "ancestry": "insufficient-evidence. Commit object was not in the clone."
+    },
+    {
+      "id": 48524147751,
+      "branch": "opus/play-a-20261210",
+      "headSha": "37d55ac1d1cabd9431e026ffe73a6fbc4cd6b657",
+      "jobId": 149074324089,
+      "jobName": "Typecheck, Lint, Unit Tests & Web Stills",
+      "conclusion": "failure",
+      "createdAt": "2026-12-10T10:21:32Z",
+      "completedAt": "2026-12-10T10:22:28Z",
+      "expoDoctor": "success",
+      "export": "success",
+      "failingStep": "Capture Playwright web screenshots",
+      "failingStepWindow": [
+        "2026-12-10T10:22:08Z",
+        "2026-12-10T10:22:24Z"
+      ],
+      "localRepro": "npm run test:screenshots exit 1 on this VM"
+    },
+    {
+      "id": 48527802611,
+      "branch": "opus/play-c-20261210",
+      "headSha": "0207bbb83f303086935702850ab81f8afc4230d3",
+      "jobId": 149087029282,
+      "jobName": "Typecheck, Lint, Unit Tests & Web Stills",
+      "conclusion": "failure",
+      "createdAt": "2026-12-10T10:42:31Z",
+      "completedAt": "2026-12-10T10:47:01Z",
+      "unitTests": "190 pass, 0 fail",
+      "expoDoctor": "20/20 checks passed. No issues detected!",
+      "export": "Exported: dist",
+      "failingStep": "Capture Playwright web screenshots",
+      "failingStepWindow": [
+        "2026-12-10T10:46:40Z",
+        "2026-12-10T10:46:56Z"
+      ],
+      "assertion": "AssertionError [ERR_ASSERTION]: en/568/1 initial viewport starts at the safe-area edge: {\"top\":48,\"bottom\":16,\"viewportTop\":90,\"viewportBottom\":453,\"statusAreaHitsContent\":false,\"fontSize\":27,\"scrollTop\":0,\"footerTop\":482,\"footerBottom\":536,\"screenBottom\":568}"
+    },
+    {
+      "id": 48531337521,
+      "branch": "opus/play-a-20261210",
+      "headSha": "9e92bc4ff3d7716c079c806b974152fb8ed08e2b",
+      "jobId": 149099237378,
+      "jobName": "Typecheck, Lint, Unit Tests & Web Stills",
+      "conclusion": "failure",
+      "createdAt": "2026-12-10T11:02:55Z",
+      "completedAt": "2026-12-10T11:10:02Z",
+      "failingStep": "Set up runner",
+      "failingStepWindow": [
+        "2026-12-10T11:03:00Z",
+        "2026-12-10T11:09:58Z"
+      ],
+      "log": "Process completed with exit code 137.",
+      "productSteps": "checkout, npm ci, typecheck, lint, unit tests, doctor, export, playwright, and screenshots were skipped",
+      "uploadStep": "success, and the log said no files were found at artifacts/screenshots",
+      "androidJob": {
+        "id": 149103566641,
+        "conclusion": "skipped",
+        "name": "Android Release AAB (API 36 / 16 KB)"
+      },
+      "local": "Requested commands and screenshots passed on this SHA. This red X is the runner hook, not the viewport assertion."
+    },
+    {
+      "id": 48531350829,
+      "branch": "opus/play-c-20261210",
+      "headSha": "e175db650f636b0040e7099992347e02c2e5382a",
+      "checksJob": {
+        "id": 149099284083,
+        "name": "Typecheck, Lint, Unit Tests & Web Stills",
+        "conclusion": "success",
+        "createdAt": "2026-12-10T11:03:00Z",
+        "startedAt": "2026-12-10T11:10:04Z",
+        "completedAt": "2026-12-10T11:16:10Z",
+        "screenshots": [
+          "2026-12-10T11:14:21Z",
+          "2026-12-10T11:16:04Z"
+        ],
+        "everyChecksStep": "success"
+      },
+      "androidJob": {
+        "id": 149107252967,
+        "name": "Android Release AAB (API 36 / 16 KB)",
+        "status": "queued",
+        "createdAt": "2026-12-10T11:16:11Z",
+        "labels": [
+          "self-hosted",
+          "Linux",
+          "X64",
+          "pilot-private-ci",
+          "pilot-android-ci"
+        ],
+        "note": "Queued is not a checks failure. This VM did not build the AAB."
+      }
+    },
+    {
+      "id": 48532590033,
+      "number": 130,
+      "event": "pull_request",
+      "branch": "opus/play-b-20261210",
+      "headSha": "ac3e580ae8a8ebca797484edbd9fdf031e6119bb",
+      "status": "pending",
+      "createdAt": "2026-12-10T11:10:01Z",
+      "job": {
+        "id": 149103562857,
+        "status": "queued",
+        "steps": [],
+        "name": "Typecheck, Lint, Unit Tests & Web Stills"
+      },
+      "local": "Requested commands passed. Screenshots were not run on this SHA."
+    },
+    {
+      "id": 48532797769,
+      "number": 133,
+      "event": "push",
+      "branch": "v2",
+      "headSha": "f637cca71096ee70404d305ba9efd31b99d21396",
+      "status": "queued",
+      "createdAt": "2026-12-10T11:11:10Z",
+      "updatedAt": "2026-12-10T11:11:12Z",
+      "job": {
+        "id": 149104270862,
+        "status": "queued",
+        "startedAt": "2026-12-10T11:11:12Z",
+        "steps": [],
+        "runnerName": ""
+      },
+      "stillQueuedAt": "the workflow-run list read after 2026-12-10T11:20:53Z",
+      "local": "Requested commands and screenshots passed on this SHA."
+    },
+    {
+      "id": 48532770344,
+      "number": 132,
+      "event": "push",
+      "branch": "v2",
+      "headSha": "a0240d8978e1d3302153de359f2d7445e904f641",
+      "displayTitle": "Merge pull request #36 from epistemedeus/opus/play-b-20261210",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-10T11:11:01Z",
+      "jobStepsRead": false,
+      "evidenceClass": "LIVE"
+    },
+    {
+      "id": 48532743111,
+      "number": 131,
+      "event": "push",
+      "branch": "v2",
+      "headSha": "a9f18ed293201f92058f56d0708d722772aa7cfd",
+      "displayTitle": "Merge pull request #35 from epistemedeus/opus/play-a-20261210",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-10T11:10:51Z",
+      "jobStepsRead": false,
+      "evidenceClass": "LIVE"
+    },
+    {
+      "id": 48527670015,
+      "number": 125,
+      "event": "push",
+      "branch": "v2",
+      "headSha": "ce45a3e719d5101bcd396e7381a7296d1f711655",
+      "displayTitle": "Merge pull request #37 from epistemedeus/opus/deps-expo58-patch-20261210",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-12-10T10:41:45Z",
+      "jobStepsRead": false,
+      "note": "Conclusion is cancelled. The cancelling event was not read. Local requested commands on this SHA passed."
+    }
+  ]
+}

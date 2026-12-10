@@ -1,0 +1,682 @@
+{
+  "schema": "x402-ci-ein-llc-app-checks/v1",
+  "role": "CI-ein-llc-app-Checks",
+  "sourceRepo": "epistemedeus/ein-llc-app",
+  "sourceAccess": "read-only",
+  "receiptRepo": "epistemedeus/x402-data-gateway-skills",
+  "receiptBranch": "research/dec10-ci-ein-llc-app-checks",
+  "prSubmitted": false,
+  "pushedSourceRepo": false,
+  "host": "Cursor Cloud VM",
+  "notRunOn": "self-hosted runner pilot-ein-llc-app-grok-20261203",
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "expoDoctorVersion": "1.21.9",
+  "tipReadAt": "2026-12-10T11:20:53Z",
+  "environment": {
+    "CI": "1",
+    "EXPO_NO_TELEMETRY": "1",
+    "EXPO_NO_DOTENV": "1"
+  },
+  "npmCiNote": {
+    "evidenceClass": "LIVE",
+    "requested": "npm ci",
+    "ran": "npm ci --no-audit --no-fund",
+    "effect": "The extra flags skip the audit and fund steps. Every install printed added 958 packages and exited 0."
+  },
+  "listingsStdout": {
+    "evidenceClass": "LIVE",
+    "sha256": "d032339cd2799540b7ae7c8cb626c55bacceb4af56b4d4fa588c27a6bf56d4b6",
+    "identicalOnAllEightSuites": true,
+    "body": {
+      "schema": "play-store-listings/v1",
+      "status": "pass",
+      "mainListings": 12,
+      "customListings": 25,
+      "customTranslations": 50,
+      "issues": []
+    }
+  },
+  "lint": {
+    "evidenceClass": "LIVE",
+    "exit": 0,
+    "problems": 6,
+    "errors": 0,
+    "warnings": 6,
+    "sameOnAllEightSuites": true,
+    "locations": [
+      {
+        "file": "src/analytics/analytics.ts",
+        "line": 33,
+        "rule": "unused eslint-disable no-console"
+      },
+      {
+        "file": "src/analytics/analytics.web.ts",
+        "line": 14,
+        "rule": "unused eslint-disable no-console"
+      },
+      {
+        "file": "src/analytics/analytics.web.ts",
+        "line": 23,
+        "rule": "unused eslint-disable no-console"
+      },
+      {
+        "file": "src/i18n/index.ts",
+        "line": 53,
+        "rule": "import/no-named-as-default-member"
+      },
+      {
+        "file": "src/i18n/index.ts",
+        "line": 76,
+        "rule": "import/no-named-as-default-member"
+      },
+      {
+        "file": "src/i18n/index.ts",
+        "line": 84,
+        "rule": "import/no-named-as-default-member"
+      }
+    ],
+    "note": "CI runs npm run lint and the ESLint step succeeded on the GitHub jobs that reached it. These warnings did not fail the job."
+  },
+  "packageIdentity": {
+    "evidenceClass": "PR-FILE",
+    "packageJsonBlob": "057c00dddd5751ff69560a938aded7a49da5abc3",
+    "packageLockBlob": "352bd2a3cec47d69eb298d34254d75fe31a51c06",
+    "sameOn": [
+      "f637cca71096ee70404d305ba9efd31b99d21396",
+      "9e92bc4ff3d7716c079c806b974152fb8ed08e2b",
+      "ac3e580ae8a8ebca797484edbd9fdf031e6119bb",
+      "e175db650f636b0040e7099992347e02c2e5382a",
+      "11a44d8ca9667768883e7a0922f00aeccf9a8ee0"
+    ]
+  },
+  "syntheticQa": "Synthetic QA probes are not outside demand and are not revenue.",
+  "suites": [
+    {
+      "label": "v2-before-play-merges",
+      "sha": "ce45a3e719d5101bcd396e7381a7296d1f711655",
+      "isTipAt": null,
+      "isCurrentTip": false,
+      "commitDate": "2026-12-10 02:41:41 -0800",
+      "subject": "Merge pull request #37 from epistemedeus/opus/deps-expo58-patch-20261210",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:02:47Z",
+        "finished": "2026-12-10T11:04:58Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 183,
+          "pass": 183,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Tree a9d04b4df44552ccd92f71eaab9aa2d6c39dee90, same tree as patch commit 11a44d8ca9667768883e7a0922f00aeccf9a8ee0.",
+        "Not the v2 tip at the ls-remote read.",
+        "Screenshots were not run on this SHA."
+      ]
+    },
+    {
+      "label": "play-a-37d55ac",
+      "sha": "37d55ac1d1cabd9431e026ffe73a6fbc4cd6b657",
+      "isTipAt": null,
+      "isCurrentTip": false,
+      "commitDate": "2026-12-10 10:20:43 +0000",
+      "subject": "Design stills: paywall preview states (ready, declined, canceled) and query-safe routes",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:02:49Z",
+        "finished": "2026-12-10T11:04:58Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 186,
+          "pass": 186,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Not an ancestor of the current play-a tip. merge-base with the tip is the patch commit.",
+        "Requested commands passed. npm run test:screenshots exited 1. See diagnosis."
+      ]
+    },
+    {
+      "label": "play-b-c0b3e2b",
+      "sha": "c0b3e2b879ded016b40a3a6d63da0acba5c3b676",
+      "isTipAt": null,
+      "isCurrentTip": false,
+      "commitDate": "2026-12-10 10:20:44 +0000",
+      "subject": "Paywall cut 4: a decline or a closed sheet is never a dead end",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:02:52Z",
+        "finished": "2026-12-10T11:04:58Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 184,
+          "pass": 184,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Not the play-b tip at the ls-remote read.",
+        "Screenshots were not run on this SHA."
+      ]
+    },
+    {
+      "label": "play-c-0207bbb",
+      "sha": "0207bbb83f303086935702850ab81f8afc4230d3",
+      "isTipAt": null,
+      "isCurrentTip": false,
+      "commitDate": "2026-12-10 10:40:19 +0000",
+      "subject": "Play round C: name on the welcome, country unlocks, owner chips, struck-seal route line, reminder ask",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:02:54Z",
+        "finished": "2026-12-10T11:04:58Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 190,
+          "pass": 190,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Not an ancestor of the current play-c tip. merge-base with the tip is the patch commit.",
+        "Requested commands passed. Screenshots were not re-run locally. GitHub screenshot step failed. See diagnosis."
+      ]
+    },
+    {
+      "label": "play-a-tip",
+      "sha": "9e92bc4ff3d7716c079c806b974152fb8ed08e2b",
+      "isTipAt": "2026-12-10T11:20:53Z",
+      "isCurrentTip": true,
+      "commitDate": "2026-12-10 10:45:12 +0000",
+      "subject": "Web contract: with a pinned header, check it starts at the safe-area edge and the scroll starts under it",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:08:45Z",
+        "finished": "2026-12-10T11:09:23Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 186,
+          "pass": 186,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Current opus/play-a-20261210 tip.",
+        "Ancestor of v2 tip f637cca.",
+        "npm run test:screenshots exit 0. GitHub checks job failed at runner setup, exit 137, before checkout."
+      ]
+    },
+    {
+      "label": "play-c-tip-parallel",
+      "sha": "e175db650f636b0040e7099992347e02c2e5382a",
+      "isTipAt": "2026-12-10T11:20:53Z",
+      "isCurrentTip": true,
+      "commitDate": "2026-12-10 11:02:38 +0000",
+      "subject": "Play round C fixes: one-country card with its unlocks above the fold, reminder ask last, welcome body above the footer",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:08:45Z",
+        "finished": "2026-12-10T11:09:23Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 1,
+          "evidenceClass": "LIVE",
+          "tests": 190,
+          "pass": 189,
+          "fail": 1,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Current opus/play-c-20261210 tip.",
+        "Ancestor of v2 tip f637cca.",
+        "The one failure is the install-referrer overlap described in the diagnosis. Doctor, export, and listings still exited 0 on this run.",
+        "A later serial npm test on the same tree exited 0 with 190 pass and 0 fail. stdout mtime 2026-12-10 11:10:44 +0000.",
+        "npm run test:screenshots exit 0. stdout mtime 2026-12-10 11:13:40 +0000."
+      ]
+    },
+    {
+      "label": "play-b-tip",
+      "sha": "ac3e580ae8a8ebca797484edbd9fdf031e6119bb",
+      "isTipAt": "2026-12-10T11:20:53Z",
+      "isCurrentTip": true,
+      "commitDate": "2026-12-10 11:07:29 +0000",
+      "subject": "Paywall cut 4: a decline or a closed sheet is never a dead end",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:12:36Z",
+        "finished": "2026-12-10T11:13:23Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 187,
+          "pass": 187,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Current opus/play-b-20261210 tip.",
+        "Ancestor of v2 tip f637cca.",
+        "Screenshots were not run on this SHA. The merged v2 tip, which contains this commit, passed screenshots."
+      ]
+    },
+    {
+      "label": "v2-tip",
+      "sha": "f637cca71096ee70404d305ba9efd31b99d21396",
+      "isTipAt": "2026-12-10T11:20:53Z",
+      "isCurrentTip": true,
+      "commitDate": "2026-12-10 03:11:07 -0800",
+      "subject": "Merge pull request #38 from epistemedeus/opus/play-c-20261210",
+      "evidenceClass": "LIVE",
+      "window": {
+        "started": "2026-12-10T11:12:36Z",
+        "finished": "2026-12-10T11:13:24Z"
+      },
+      "commands": [
+        {
+          "command": "npm ci --no-audit --no-fund",
+          "requested": "npm ci",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "added 958 packages"
+        },
+        {
+          "command": "npm run typecheck",
+          "exit": 0,
+          "evidenceClass": "LIVE"
+        },
+        {
+          "command": "npm run lint",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "6 problems, 0 errors, 6 warnings"
+        },
+        {
+          "command": "npm test",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "tests": 190,
+          "pass": 190,
+          "fail": 0,
+          "suites": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        {
+          "command": "npx expo-doctor",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "20/20 checks passed. No issues detected!"
+        },
+        {
+          "command": "npx expo export -p web",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "Exported: dist"
+        },
+        {
+          "command": "node scripts/play-compliance/validate-listings.mjs",
+          "exit": 0,
+          "evidenceClass": "LIVE",
+          "detail": "identical stdout on every suite"
+        }
+      ],
+      "notes": [
+        "Current v2 tip. Tree 90e4aad26540db5f689747bb5c3bc3d8243d93d3.",
+        "Contains the play-a, play-b, and play-c tip commits as ancestors.",
+        "npm run test:screenshots exit 0. stdout mtime 2026-12-10 11:20:07 +0000. Last line: All 5 web routes verified cleanly.",
+        "GitHub run 48532797769 was still queued after 2026-12-10T11:20:53Z."
+      ]
+    }
+  ],
+  "extraCommands": [
+    {
+      "command": "npm run test:screenshots",
+      "evidenceClass": "LIVE",
+      "why": "Diagnose the CI screenshot step. Not one of the seven requested commands.",
+      "results": [
+        {
+          "sha": "37d55ac1d1cabd9431e026ffe73a6fbc4cd6b657",
+          "exit": 1
+        },
+        {
+          "sha": "9e92bc4ff3d7716c079c806b974152fb8ed08e2b",
+          "exit": 0
+        },
+        {
+          "sha": "e175db650f636b0040e7099992347e02c2e5382a",
+          "exit": 0
+        },
+        {
+          "sha": "f637cca71096ee70404d305ba9efd31b99d21396",
+          "exit": 0
+        }
+      ],
+      "notRun": [
+        "ce45a3e719d5101bcd396e7381a7296d1f711655",
+        "c0b3e2b879ded016b40a3a6d63da0acba5c3b676",
+        "0207bbb83f303086935702850ab81f8afc4230d3",
+        "ac3e580ae8a8ebca797484edbd9fdf031e6119bb"
+      ]
+    },
+    {
+      "command": "npx expo install --check --json",
+      "evidenceClass": "LIVE",
+      "sha": "f637cca71096ee70404d305ba9efd31b99d21396",
+      "exit": 0,
+      "stdout": {
+        "dependencies": [],
+        "upToDate": true
+      },
+      "when": "after the v2-tip suite, on that worktree"
+    }
+  ]
+}
