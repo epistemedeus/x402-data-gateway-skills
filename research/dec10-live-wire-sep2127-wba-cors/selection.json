@@ -1,0 +1,1097 @@
+{
+  "available_concrete": {
+    "mcp": 79,
+    "mpp": 32,
+    "x402": 86
+  },
+  "endpoint_count": 100,
+  "endpoint_target": 100,
+  "endpoints": [
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://compare.ac/api/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-001",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://compare.ac/api/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://api.inference.sh/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-002",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://api.inference.sh/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mizan.ac/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-003",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mizan.ac/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.snag.ac/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-004",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.snag.ac/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://tandem.ac/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-005",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://tandem.ac/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://apexai.academy/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-006",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://apexai.academy/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://ase.academy/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-007",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://ase.academy/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://jasonlau.academy/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-008",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://jasonlau.academy/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://googleads-mcp.mycontent.academy/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-009",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://googleads-mcp.mycontent.academy/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://api.serviceengineer.academy/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-010",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://api.serviceengineer.academy/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://app.apogee.ad/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-011",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://app.apogee.ad/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.getle.ad/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-012",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.getle.ad/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://app.inside.ad/api/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-013",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://app.inside.ad/api/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.pantheon.ad/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-014",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.pantheon.ad/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://api.tide.ad/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-015",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://api.tide.ad/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.tributs.ad/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-016",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.tributs.ad/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://alexeysound.ae/agent.php/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-017",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://alexeysound.ae/agent.php",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://www.beachclubs.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-018",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://www.beachclubs.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://begad.ae/api/agent/mcp/account/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-019",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://begad.ae/api/agent/mcp/account",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://tax.brainy.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-020",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://tax.brainy.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://tipline.brainy.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-021",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://tipline.brainy.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://48.brainy.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-022",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://48.brainy.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://prices.brainy.ae/mcp/v2/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-023",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://prices.brainy.ae/mcp/v2",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.datadubai.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-024",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.datadubai.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.discond.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-025",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.discond.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://easyvoice.ae/api/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-026",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://easyvoice.ae/api/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://employerofrecord.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-027",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://employerofrecord.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.framerfy.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-028",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.framerfy.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://genosys.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-029",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://genosys.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.grovisor.ae/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-030",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.grovisor.ae/",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mrk.ae/api/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-031",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mrk.ae/api/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://plantguide.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-032",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://plantguide.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.projectory.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-033",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.projectory.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://propick.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-034",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://propick.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://fenlight.waggle.ae/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-035",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://fenlight.waggle.ae/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://vera.waggle.ae/v1/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-036",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://vera.waggle.ae/v1/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.avioverse.aero/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-037",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.avioverse.aero/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://events.aero/mcp/events/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-038",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://events.aero/mcp/events",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://divisi.africa/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-039",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://divisi.africa/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.lomi.africa/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-040",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.lomi.africa/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.startuplist.africa/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-041",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.startuplist.africa",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://api.ugc.africa/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-042",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://api.ugc.africa/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://www.hood.ag/api/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-043",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://www.hood.ag/api/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://mcp.kaswari.ag/ag/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-044",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://mcp.kaswari.ag/ag",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mcp",
+      "server_card_query_dropped": false,
+      "server_card_url": "https://www.almostimpossible.agency/mcp/server-card",
+      "source_file": "conformance-index/targets.json",
+      "source_id": "mcp-045",
+      "source_label": "https://registry.modelcontextprotocol.io/v0/servers?version=latest&limit=100",
+      "url": "https://www.almostimpossible.agency/mcp",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-001",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://x402.klimalabs.com/api/catalog",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-002",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://x402.ottoai.services/crypto-news",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-003",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://api.agentmasterdata.com/v1/reference-data/software-end-of-life",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-004",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://twitter.use.x402atlas.com/search",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-005",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://scvd.store/api/buy/spot_check",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-006",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://news.apitoll.cloud/v1/cointelegraph/news",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-007",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://api.402rates.com/v1/ping",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-008",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://convert.guru/api/x402/v1/detect-file-type",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-009",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://pool.linkrra.com/api/billing/x402/chat/completions",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-010",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://agents.dyoeway.org/verify",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-011",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://agent.massive.com/v2/reference/news",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-012",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://hypernatt.com/api/m2m/liq-radar",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-013",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://cheaptokens.ai/api/buy",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-014",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://app.fortiblox.com/api/tokens",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-015",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://paid-md.hihat.workers.dev/md",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-016",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://agent.massive.com/v2/snapshot/locale/us/markets/stocks/tickers",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-017",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://oden.on1.uno/compile-check",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-018",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://oden.on1.uno/verify",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-019",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://mpp.hyreagent.fun/trenches/new-tokens",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-020",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://sigcheckbase.pythonanywhere.com/review",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-021",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://synap402.com/api/billing/x402/chat/completions",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-022",
+      "source_label": "research/wave-9-commons-batch15/REPORT.md",
+      "url": "https://apexfaucet.xyz/api/agents/autoregister",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-025",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://keyring-agent.blockchhub.link/api/send-native",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-026",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-027",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-028",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://x402.tbs-digital.com/weather/current",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-029",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://www.api-xpay.com/x402/quote",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-030",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://api.agents-trust.com/recommend",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-031",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://api.exa.ai/search",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-032",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://blockrun.ai/api/v1/chat/completions",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-033",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://glim.sh/api/v1/twitter/search",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-034",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://x402.telnyx.com/v1/chat/completions/_t/deepseek-v4.1-flash",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-035",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://proxy.aproxpay.com/v1/session",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-036",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "x402",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/targets.json",
+      "source_id": "x402-037",
+      "source_label": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100&offset=0",
+      "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-001",
+      "source_label": "mpp-catalog",
+      "url": "https://agents.allium.so/api/v1/developer/tokens/search",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-002",
+      "source_label": "mpp-catalog",
+      "url": "https://anthropic.mpp.tempo.xyz/v1/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-003",
+      "source_label": "mpp-catalog",
+      "url": "https://api.aisa.one/apis/v1/airbnb/search",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-004",
+      "source_label": "mpp-catalog",
+      "url": "https://api.apex-db.org/v1/apex",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-005",
+      "source_label": "mpp-catalog",
+      "url": "https://api.exa.ai/.well-known/mpp.json",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-006",
+      "source_label": "mpp-catalog",
+      "url": "https://api.inference.boundless.network/mpp/v1/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-007",
+      "source_label": "mpp-catalog",
+      "url": "https://api.nansen.ai/api/v1/account",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-008",
+      "source_label": "mpp-catalog",
+      "url": "https://api.recallradar.dev/v1/recalls",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-009",
+      "source_label": "mpp-catalog",
+      "url": "https://api.rxatlas.dev/v1/drugs",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-011",
+      "source_label": "mpp-catalog",
+      "url": "https://api.trialbase-db.org/v1/trials",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-012",
+      "source_label": "mpp-catalog",
+      "url": "https://assemblyai.mpp.tempo.xyz/v1/audio/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-014",
+      "source_label": "mpp-catalog",
+      "url": "https://dripstack.xyz/api/v1/publications",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-015",
+      "source_label": "mpp-catalog",
+      "url": "https://elevenlabs.mpp.tempo.xyz/v1/audio/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-016",
+      "source_label": "mpp-catalog",
+      "url": "https://fish-audio.mpp.tempo.xyz/v1/audio/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-017",
+      "source_label": "mpp-catalog",
+      "url": "https://goflightlabs.mpp.tempo.xyz/flights",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-018",
+      "source_label": "mpp-catalog",
+      "url": "https://heygen.mpp.tempo.xyz/v1/videos/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-019",
+      "source_label": "mpp-catalog",
+      "url": "https://kicksdb.mpp.tempo.xyz/v3/stockx/products",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-020",
+      "source_label": "mpp-catalog",
+      "url": "https://kling.mpp.tempo.xyz/v1/videos/models",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-021",
+      "source_label": "mpp-catalog",
+      "url": "https://laso.finance/get-card",
+      "url_evidence": "FILE_ON_MAIN"
+    },
+    {
+      "protocol": "mpp",
+      "server_card_query_dropped": false,
+      "server_card_url": null,
+      "source_file": "conformance-index/index-2026-12-03-v5.json",
+      "source_id": "mpp-022",
+      "source_label": "mpp-catalog",
+      "url": "https://microsoft-ai.mpp.tempo.xyz/v1/audio/models",
+      "url_evidence": "FILE_ON_MAIN"
+    }
+  ],
+  "evidence": "FILE_ON_MAIN",
+  "excluded": [
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "x402",
+      "reason": "non_concrete_path",
+      "source_id": "x402-052",
+      "url": "https://x402.asterpay.io/v1/agent/deep-analysis/:address"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "x402",
+      "reason": "non_concrete_path",
+      "source_id": "x402-083",
+      "url": "https://surf.cascade.fyi/api/v1/twitter/users/:ref/followers"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-010",
+      "url": "https://api.tempo.xyz/gecko/:chainId/assets/:address"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-013",
+      "url": "https://codestorage.mpp.tempo.xyz/repos/:id"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-024",
+      "url": "https://mpp.alchemy.com/:network/nft/v3/:endpoint"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-027",
+      "url": "https://mpp.pinata.cloud/v1/pin/public/:cid"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-032",
+      "url": "https://stablephone.dev/api/call/:id"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-034",
+      "url": "https://stablestudio.dev/api/jobs/:jobId"
+    },
+    {
+      "evidence": "FILE_ON_MAIN",
+      "protocol": "mpp",
+      "reason": "non_concrete_path",
+      "source_id": "mpp-037",
+      "url": "https://storage.mpp.tempo.xyz/:key+"
+    }
+  ],
+  "excluded_count": 9,
+  "filled": {
+    "mcp": 45,
+    "mpp": 20,
+    "x402": 35
+  },
+  "requested_quotas": {
+    "mcp": 45,
+    "mpp": 20,
+    "x402": 35
+  },
+  "rules": {
+    "https_only": true,
+    "paid": false,
+    "post": false,
+    "skip_credential_query": true,
+    "skip_non_global_literals": true,
+    "skip_template_paths": true
+  },
+  "source_files_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+}
