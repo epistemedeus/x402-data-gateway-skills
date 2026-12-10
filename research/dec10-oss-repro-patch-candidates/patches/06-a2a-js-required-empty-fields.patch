@@ -1,0 +1,94 @@
+diff --git a/src/signature.ts b/src/signature.ts
+index 86c9e96..e592353 100644
+--- a/src/signature.ts
++++ b/src/signature.ts
+@@ -231,8 +231,18 @@ export function canonicalizeAgentCard(
+   delete normalized.signatures;
+ 
+   const cleaned = cleanEmpty(normalized);
+-  if (!cleaned) {
+-    return '{}';
++  const record =
++    cleaned !== null && typeof cleaned === 'object' && !Array.isArray(cleaned)
++      ? (cleaned as Record<string, unknown>)
++      : {};
++  // Spec section 8.4.1 rule 1: REQUIRED fields stay present even when the
++  // value is the protobuf default. ProtoJSON and cleanEmpty both drop them.
++  // Optional empty fields stay omitted.
++  if (!Object.prototype.hasOwnProperty.call(record, 'description')) {
++    record.description = '';
+   }
+-  return jcsStringify(cleaned);
++  if (!Object.prototype.hasOwnProperty.call(record, 'skills')) {
++    record.skills = [];
++  }
++  return jcsStringify(record);
+ }
+diff --git a/test/signature.spec.ts b/test/signature.spec.ts
+index 5aa4a0e..9210ebc 100644
+--- a/test/signature.spec.ts
++++ b/test/signature.spec.ts
+@@ -50,6 +50,51 @@ describe('Agent Card Signature', () => {
+   });
+ 
+   describe('canonicalizeAgentCard', () => {
++    it('keeps REQUIRED empty description and skills', () => {
++      const canonical = canonicalizeAgentCard({
++        name: 'N',
++        description: '',
++        version: '1.0.0',
++        skills: [],
++        defaultInputModes: ['text/plain'],
++        defaultOutputModes: ['text/plain'],
++        supportedInterfaces: [
++          {
++            url: 'https://example.com/a2a/v1',
++            protocolBinding: 'JSONRPC',
++            protocolVersion: '1.0',
++          },
++        ],
++        capabilities: { streaming: false, pushNotifications: false, extensions: [] },
++      });
++      const parsed = JSON.parse(canonical) as { description?: string; skills?: unknown[] };
++      expect(parsed.description).toBe('');
++      expect(parsed.skills).toEqual([]);
++    });
++
++    it('matches the non-empty worked example in spec section 8.4.1', () => {
++      const specExample =
++        '{"capabilities":{"pushNotifications":false,"streaming":false},"defaultInputModes":["text/plain"],"defaultOutputModes":["text/plain"],"description":"An example agent that echoes messages.","name":"Example Agent","skills":[{"description":"Echoes the input.","id":"echo","name":"Echo","tags":["echo"]}],"supportedInterfaces":[{"protocolBinding":"JSONRPC","protocolVersion":"1.0","url":"https://example.com/a2a/v1"}],"version":"1.0.0"}';
++      expect(
++        canonicalizeAgentCard({
++          name: 'Example Agent',
++          description: 'An example agent that echoes messages.',
++          supportedInterfaces: [
++            {
++              url: 'https://example.com/a2a/v1',
++              protocolBinding: 'JSONRPC',
++              protocolVersion: '1.0',
++            },
++          ],
++          version: '1.0.0',
++          capabilities: { streaming: false, pushNotifications: false, extensions: [] },
++          defaultInputModes: ['text/plain'],
++          defaultOutputModes: ['text/plain'],
++          skills: [{ id: 'echo', name: 'Echo', description: 'Echoes the input.', tags: ['echo'] }],
++        }),
++      ).toBe(specExample);
++    });
++
+     it('should remove empty values and sort keys recursively (JCS)', () => {
+       const input = {
+         name: 'Example Agent',
+@@ -72,8 +117,9 @@ describe('Agent Card Signature', () => {
+       const result = canonicalizeAgentCard(input);
+       const parsed = JSON.parse(result);
+ 
+-      expect(parsed.description).toBeUndefined();
+-      expect(parsed.skills).toBeUndefined();
++      // description and skills are REQUIRED, so an explicit empty value stays.
++      expect(parsed.description).toBe('');
++      expect(parsed.skills).toEqual([]);
+       expect(parsed.defaultInputModes).toBeUndefined();
+ 
+       expect(parsed.name).toBe('Example Agent');

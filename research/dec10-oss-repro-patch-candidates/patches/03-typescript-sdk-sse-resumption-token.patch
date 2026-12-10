@@ -1,0 +1,59 @@
+diff --git a/packages/client/src/client/streamableHttp.ts b/packages/client/src/client/streamableHttp.ts
+--- a/packages/client/src/client/streamableHttp.ts
++++ b/packages/client/src/client/streamableHttp.ts
+@@ -778,4 +778,7 @@
+         const isIntentionalAbort = (): boolean => this._abortController?.signal.aborted === true || requestSignal?.aborted === true;
+ 
+-        let lastEventId: string | undefined;
++        // Seed from the token this stream was opened with. A reconnect that
++        // sees no new id must resend that token. Starting from undefined drops
++        // it, and the next GET is no longer a resume.
++        let lastEventId: string | undefined = options.resumptionToken;
+         // Track whether we've received a priming event (event with ID)
+diff --git a/packages/client/test/client/resumptionToken.test.ts b/packages/client/test/client/resumptionToken.test.ts
+new file mode 100644
+index 0000000..33790cf
+--- /dev/null
++++ b/packages/client/test/client/resumptionToken.test.ts
+@@ -0,0 +1,41 @@
++import { StreamableHTTPClientTransport } from '../../src/client/streamableHttp';
++
++function headerGet(init: RequestInit | undefined, name: string): string | null {
++    return new Headers(init?.headers).get(name);
++}
++
++describe('SSE resumption token', () => {
++    it('keeps the resumption token when a resumed stream ends before any event id', async () => {
++        const lastEventIds: Array<string | null> = [];
++        const fetchImpl = async (_url: string | URL | Request, init?: RequestInit) => {
++            if (init?.method === 'GET') {
++                lastEventIds.push(headerGet(init, 'last-event-id'));
++                if (lastEventIds.length >= 2) {
++                    return new Response(null, { status: 405, statusText: 'Method Not Allowed' });
++                }
++                const stream = new ReadableStream<Uint8Array>({
++                    start(controller) {
++                        controller.close();
++                    }
++                });
++                return new Response(stream, {
++                    status: 200,
++                    headers: { 'content-type': 'text/event-stream' }
++                });
++            }
++            return new Response('no', { status: 500 });
++        };
++        const transport = new StreamableHTTPClientTransport(new URL('http://127.0.0.1:9/mcp'), {
++            fetch: fetchImpl,
++            reconnectionScheduler: reconnect => {
++                queueMicrotask(reconnect);
++            }
++        });
++        await transport.start();
++        await transport.resumeStream('event-1');
++        await new Promise(resolve => setTimeout(resolve, 50));
++        await transport.close();
++        expect(lastEventIds[0]).toBe('event-1');
++        expect(lastEventIds[1]).toBe('event-1');
++    });
++});

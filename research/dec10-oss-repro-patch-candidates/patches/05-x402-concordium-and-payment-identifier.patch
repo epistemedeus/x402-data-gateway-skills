@@ -1,0 +1,425 @@
+diff --git a/oss-repro-regression/concordium-finalization.test.ts b/oss-repro-regression/concordium-finalization.test.ts
+new file mode 100644
+index 0000000..0d60754
+--- /dev/null
++++ b/oss-repro-regression/concordium-finalization.test.ts
+@@ -0,0 +1,44 @@
++import path from "node:path";
++import { pathToFileURL } from "node:url";
++import { beforeEach, expect, it } from "vitest";
++import { grpcState } from "./stubs/concordium-nodejs";
++
++const signerUrl = pathToFileURL(
++  path.resolve(
++    import.meta.dirname,
++    "../typescript/packages/mechanisms/concordium/src/signer.ts",
++  ),
++).href;
++
++const TX_HASH = "ab".repeat(32);
++
++beforeEach(() => {
++  grpcState.waitCalls = 0;
++  grpcState.mode = "not-found-once";
++});
++
++it("retries Concordium finalization when the node says the transaction is not found", async () => {
++  const { toConcordiumFacilitatorSigner } = await import(signerUrl);
++  const signer = toConcordiumFacilitatorSigner(
++    "4FmiTW2L4RvCsSVTjFAavYvrgnPLGNj43eiwPYmbhNqtAcMbWW",
++    "not-a-real-key",
++    { host: "127.0.0.1", port: 9, useTls: false },
++  );
++  await expect(signer.waitForFinalization(TX_HASH)).resolves.toMatchObject({
++    txHash: TX_HASH,
++    status: "finalized",
++  });
++  expect(grpcState.waitCalls).toBeGreaterThanOrEqual(2);
++});
++
++it("does not retry Concordium finalization on a different error", async () => {
++  grpcState.mode = "other-error";
++  const { toConcordiumFacilitatorSigner } = await import(signerUrl);
++  const signer = toConcordiumFacilitatorSigner(
++    "4FmiTW2L4RvCsSVTjFAavYvrgnPLGNj43eiwPYmbhNqtAcMbWW",
++    "not-a-real-key",
++    { host: "127.0.0.1", port: 9, useTls: false },
++  );
++  await expect(signer.waitForFinalization(TX_HASH)).rejects.toThrow("deadline exceeded");
++  expect(grpcState.waitCalls).toBe(1);
++});
+diff --git a/oss-repro-regression/fetch-recovery.test.ts b/oss-repro-regression/fetch-recovery.test.ts
+new file mode 100644
+index 0000000..b9667e3
+--- /dev/null
++++ b/oss-repro-regression/fetch-recovery.test.ts
+@@ -0,0 +1,91 @@
++import path from "node:path";
++import { pathToFileURL } from "node:url";
++import { expect, it } from "vitest";
++
++const fetchUrl = pathToFileURL(
++  path.resolve(import.meta.dirname, "../typescript/packages/http/fetch/src/index.ts"),
++).href;
++
++function paymentIdentifier(payload: {
++  extensions?: Record<string, unknown>;
++  payload?: Record<string, unknown>;
++}): unknown {
++  return payload.extensions?.["payment-identifier"] ?? payload.payload?.paymentIdentifier ?? null;
++}
++
++it("ties a recovered payment retry to the same payment identifier", async () => {
++  const { wrapFetchWithPayment } = await import(fetchUrl);
++  const payloads: Array<{
++    id: string;
++    extensions?: Record<string, unknown>;
++    payload?: Record<string, unknown>;
++  }> = [];
++  const client = {
++    async createPaymentPayload() {
++      const payload = {
++        id: `payload-${payloads.length + 1}`,
++        x402Version: 2,
++        accepted: { scheme: "exact" },
++      };
++      payloads.push(payload);
++      return payload;
++    },
++  };
++  let calls = 0;
++  const fetchImpl = async () => {
++    calls += 1;
++    if (calls === 1) {
++      return new Response(
++        JSON.stringify({
++          x402Version: 2,
++          resource: { url: "https://example.test/paid" },
++          accepts: [{ scheme: "exact", network: "eip155:8453", amount: "1", asset: "0xusdc" }],
++        }),
++        { status: 402, headers: { "content-type": "application/json" } },
++      );
++    }
++    return new Response("ok", { status: 200 });
++  };
++  const paid = wrapFetchWithPayment(fetchImpl as typeof fetch, client as never);
++  const response = await paid("https://example.test/paid");
++  expect(response.status).toBe(200);
++  expect(payloads.length).toBe(2);
++  expect(paymentIdentifier(payloads[0])).toBeTruthy();
++  expect(paymentIdentifier(payloads[1])).toBe(paymentIdentifier(payloads[0]));
++});
++
++it("reuses an identifier the first payload already carries", async () => {
++  const { wrapFetchWithPayment } = await import(fetchUrl);
++  const shared = "pay_existing_identifier_1";
++  const payloads: Array<{ extensions?: Record<string, unknown> }> = [];
++  const client = {
++    async createPaymentPayload() {
++      const payload =
++        payloads.length === 0
++          ? { id: "first", x402Version: 2, extensions: { "payment-identifier": shared } }
++          : { id: "second", x402Version: 2 };
++      payloads.push(payload);
++      return payload;
++    },
++  };
++  let calls = 0;
++  const fetchImpl = async () => {
++    calls += 1;
++    if (calls === 1) {
++      return new Response(
++        JSON.stringify({
++          x402Version: 2,
++          resource: { url: "https://example.test/paid" },
++          accepts: [{ scheme: "exact", network: "eip155:8453", amount: "1", asset: "0xusdc" }],
++        }),
++        { status: 402, headers: { "content-type": "application/json" } },
++      );
++    }
++    return new Response("ok", { status: 200 });
++  };
++  const paid = wrapFetchWithPayment(fetchImpl as typeof fetch, client as never);
++  const response = await paid("https://example.test/paid");
++  expect(response.status).toBe(200);
++  expect(paymentIdentifier(payloads[0])).toBe(shared);
++  expect(paymentIdentifier(payloads[1])).toBe(shared);
++});
+diff --git a/oss-repro-regression/package.json b/oss-repro-regression/package.json
+new file mode 100644
+index 0000000..b24f635
+--- /dev/null
++++ b/oss-repro-regression/package.json
+@@ -0,0 +1,12 @@
++{
++  "name": "x402-oss-repro-regression",
++  "private": true,
++  "type": "module",
++  "description": "Regression tests for the Concordium finalization retry and the shared payment identifier. Concordium and @x402/core are stubbed.",
++  "scripts": {
++    "test": "vitest run"
++  },
++  "devDependencies": {
++    "vitest": "3.2.4"
++  }
++}
+diff --git a/oss-repro-regression/stubs/concordium-nodejs.ts b/oss-repro-regression/stubs/concordium-nodejs.ts
+new file mode 100644
+index 0000000..47beb03
+--- /dev/null
++++ b/oss-repro-regression/stubs/concordium-nodejs.ts
+@@ -0,0 +1,35 @@
++export const grpcState = {
++  waitCalls: 0,
++  mode: "not-found-once" as "not-found-once" | "other-error",
++};
++
++export class ConcordiumGRPCNodeClient {
++  constructor(
++    public host: string,
++    public port: number,
++    public creds: unknown,
++  ) {}
++
++  async waitForTransactionFinalization(_hash: unknown, _timeoutMs: number) {
++    grpcState.waitCalls += 1;
++    if (grpcState.mode === "other-error") {
++      throw new Error("deadline exceeded");
++    }
++    if (grpcState.waitCalls === 1) {
++      throw new Error("transaction not found.");
++    }
++  }
++
++  async getBlockItemStatus(_hash: unknown) {
++    return { status: "finalized" };
++  }
++}
++
++export const credentials = {
++  createSsl() {
++    return { tls: true };
++  },
++  createInsecure() {
++    return { tls: false };
++  },
++};
+diff --git a/oss-repro-regression/stubs/concordium-sdk.ts b/oss-repro-regression/stubs/concordium-sdk.ts
+new file mode 100644
+index 0000000..564b4a0
+--- /dev/null
++++ b/oss-repro-regression/stubs/concordium-sdk.ts
+@@ -0,0 +1,25 @@
++export const AccountAddress = {
++  fromBase58(address: string) {
++    return {
++      toString() {
++        return address;
++      },
++    };
++  },
++};
++
++export function buildBasicAccountSigner(_key: string) {
++  return { kind: "stub-signer" };
++}
++
++export const TransactionHash = {
++  fromHexString(hex: string) {
++    return { hex };
++  },
++};
++
++export const CcdAmount = {};
++export const AccountInfo = {};
++export const Token = {};
++export const TokenId = {};
++export type AccountSigner = { kind: string };
+diff --git a/oss-repro-regression/stubs/concordium-transactions.ts b/oss-repro-regression/stubs/concordium-transactions.ts
+new file mode 100644
+index 0000000..29dd124
+--- /dev/null
++++ b/oss-repro-regression/stubs/concordium-transactions.ts
+@@ -0,0 +1 @@
++export const Transaction = {};
+diff --git a/oss-repro-regression/stubs/x402-client.ts b/oss-repro-regression/stubs/x402-client.ts
+new file mode 100644
+index 0000000..0dc131a
+--- /dev/null
++++ b/oss-repro-regression/stubs/x402-client.ts
+@@ -0,0 +1,25 @@
++export class x402Client {}
++
++export class x402HTTPClient {
++  constructor(public inner?: unknown) {}
++
++  getPaymentRequiredResponse(_getHeader: unknown, body: unknown) {
++    return body;
++  }
++
++  async handlePaymentRequired() {
++    return undefined;
++  }
++
++  encodePaymentSignatureHeader(payload: { id?: string }) {
++    return { "PAYMENT-SIGNATURE": payload.id ?? "unsigned" };
++  }
++
++  async processPaymentResult() {
++    return { recovered: true };
++  }
++}
++
++export function x402ClientConfig() {
++  return {};
++}
+diff --git a/oss-repro-regression/stubs/x402-http.ts b/oss-repro-regression/stubs/x402-http.ts
+new file mode 100644
+index 0000000..d0e74b4
+--- /dev/null
++++ b/oss-repro-regression/stubs/x402-http.ts
+@@ -0,0 +1,5 @@
++export const MAX_CONTROL_PLANE_RESPONSE_BYTES = 1_000_000;
++
++export async function readLimitedText(response: Response, _limit: number) {
++  return response.text();
++}
+diff --git a/oss-repro-regression/stubs/x402-types.ts b/oss-repro-regression/stubs/x402-types.ts
+new file mode 100644
+index 0000000..8c5ab4c
+--- /dev/null
++++ b/oss-repro-regression/stubs/x402-types.ts
+@@ -0,0 +1 @@
++export type PaymentRequired = Record<string, unknown>;
+diff --git a/oss-repro-regression/vitest.config.ts b/oss-repro-regression/vitest.config.ts
+new file mode 100644
+index 0000000..f00232d
+--- /dev/null
++++ b/oss-repro-regression/vitest.config.ts
+@@ -0,0 +1,23 @@
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++import { defineConfig } from "vitest/config";
++
++const here = path.dirname(fileURLToPath(import.meta.url));
++
++export default defineConfig({
++  test: {
++    environment: "node",
++    include: ["**/*.test.ts"],
++    testTimeout: 15000,
++  },
++  resolve: {
++    alias: {
++      "@concordium/web-sdk/nodejs": path.join(here, "stubs/concordium-nodejs.ts"),
++      "@concordium/web-sdk/transactions": path.join(here, "stubs/concordium-transactions.ts"),
++      "@concordium/web-sdk": path.join(here, "stubs/concordium-sdk.ts"),
++      "@x402/core/client": path.join(here, "stubs/x402-client.ts"),
++      "@x402/core/http": path.join(here, "stubs/x402-http.ts"),
++      "@x402/core/types": path.join(here, "stubs/x402-types.ts"),
++    },
++  },
++});
+diff --git a/typescript/packages/http/fetch/src/index.ts b/typescript/packages/http/fetch/src/index.ts
+--- a/typescript/packages/http/fetch/src/index.ts
++++ b/typescript/packages/http/fetch/src/index.ts
+@@ -3,4 +3,38 @@
+ import { type PaymentRequired } from "@x402/core/types";
+ 
++const PAYMENT_IDENTIFIER_EXTENSION = "payment-identifier";
++
++type PaymentIdentifierCarrier = {
++  extensions?: Record<string, unknown>;
++  payload?: Record<string, unknown>;
++};
++
++function readPaymentIdentifier(payload: PaymentIdentifierCarrier): unknown {
++  const fromExtensions = payload.extensions?.[PAYMENT_IDENTIFIER_EXTENSION];
++  if (fromExtensions != null) {
++    return fromExtensions;
++  }
++  const inner = payload.payload?.paymentIdentifier;
++  return inner ?? null;
++}
++
++/**
++ * Stamp one payment identifier onto `payload` when it has none.
++ * A recovery retry passes the identifier from the payload already sent
++ * so both payloads name the same intent.
++ */
++function bindPaymentIdentifier(payload: PaymentIdentifierCarrier, shared?: unknown): unknown {
++  const current = readPaymentIdentifier(payload);
++  const identifier =
++    shared ?? current ?? `pay_${globalThis.crypto.randomUUID().replace(/-/g, "")}`;
++  if (current !== identifier) {
++    payload.extensions = {
++      ...(payload.extensions ?? {}),
++      [PAYMENT_IDENTIFIER_EXTENSION]: identifier,
++    };
++  }
++  return identifier;
++}
++
+ /**
+  * Caps a 402 that will be returned to the caller. Paid resource payloads are left
+@@ -128,4 +128,5 @@
+     try {
+       paymentPayload = await client.createPaymentPayload(paymentRequired);
++      bindPaymentIdentifier(paymentPayload);
+     } catch (error) {
+       throw Object.assign(
+@@ -162,3 +162,5 @@
+       const freshPayload = await client.createPaymentPayload(paymentRequired);
++      // Keep the identifier from the payload already sent.
++      bindPaymentIdentifier(freshPayload, readPaymentIdentifier(paymentPayload));
+       const retryHeaders = httpClient.encodePaymentSignatureHeader(freshPayload);
+       const retryRequest = clonedRequest;
+diff --git a/typescript/packages/mechanisms/concordium/src/signer.ts b/typescript/packages/mechanisms/concordium/src/signer.ts
+--- a/typescript/packages/mechanisms/concordium/src/signer.ts
++++ b/typescript/packages/mechanisms/concordium/src/signer.ts
+@@ -148,3 +148,20 @@
+ }
+ 
++/**
++ * True when `waitForTransactionFinalization` failed because the node has not
++ * seen the transaction yet. The concordium SDK rejects that case with
++ * message `transaction not found.` and gRPC status NOT_FOUND (code 5).
++ */
++function isTransactionNotFound(error: unknown): boolean {
++  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
++  if (/transaction not found/i.test(message)) {
++    return true;
++  }
++  if (typeof error === "object" && error !== null && "code" in error) {
++    const code = (error as { code?: unknown }).code;
++    return code === 5 || code === "NOT_FOUND";
++  }
++  return false;
++}
++
+ /**
+@@ -205,6 +205,22 @@
+     async waitForFinalization(txHash: string, timeoutMs = 60_000): Promise<TransactionInfo> {
+       const hash = TransactionHash.fromHexString(txHash);
+-
+-      await grpcClient.waitForTransactionFinalization(hash, timeoutMs);
++      const deadline = Date.now() + timeoutMs;
++
++      // The node SDK rejects immediately with NOT_FOUND when the transaction
++      // is not visible yet. Retry that case until timeoutMs elapses. Other
++      // errors, including an on-chain failure after the wait returns, are not retried.
++      for (;;) {
++        const remaining = Math.max(1, deadline - Date.now());
++        try {
++          await grpcClient.waitForTransactionFinalization(hash, remaining);
++          break;
++        } catch (error) {
++          const timeLeft = deadline - Date.now();
++          if (!isTransactionNotFound(error) || timeLeft <= 0) {
++            throw error;
++          }
++          await new Promise((resolve) => setTimeout(resolve, Math.min(100, timeLeft)));
++        }
++      }
+ 
+       const blockStatus = await grpcClient.getBlockItemStatus(hash);
