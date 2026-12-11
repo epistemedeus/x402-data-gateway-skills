@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Extracted pages",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Page dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

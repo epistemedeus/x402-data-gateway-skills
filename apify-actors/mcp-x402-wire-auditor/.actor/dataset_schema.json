@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string" },
+      "origin": { "type": ["string", "null"] },
+      "score": { "type": "integer" },
+      "grade": { "type": "string" },
+      "catalogStatus": { "type": ["integer", "null"] },
+      "serverCardStatus": { "type": ["integer", "null"] },
+      "a2aStatus": { "type": ["integer", "null"] },
+      "registrationStatus": { "type": ["integer", "null"] },
+      "paymentRequiredLineBytes": { "type": ["integer", "null"] },
+      "blockerCount": { "type": "integer" },
+      "checks": { "type": ["object", "null"] },
+      "fixSnippets": { "type": ["object", "null"] },
+      "charged": { "type": "boolean" },
+      "error": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per endpoint with the wire score and the status codes buyers scan first.",
+      "transformation": {
+        "fields": ["url", "score", "grade", "catalogStatus", "serverCardStatus", "a2aStatus", "registrationStatus", "paymentRequiredLineBytes", "blockerCount", "charged", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "score": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "catalogStatus": { "label": "ai-catalog", "format": "number" },
+          "serverCardStatus": { "label": "Server card", "format": "number" },
+          "a2aStatus": { "label": "A2A card", "format": "number" },
+          "registrationStatus": { "label": "ERC-8004", "format": "number" },
+          "paymentRequiredLineBytes": { "label": "PAYMENT-REQUIRED line bytes", "format": "number" },
+          "blockerCount": { "label": "ChatGPT blockers", "format": "number" },
+          "charged": { "label": "Charged", "format": "boolean" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

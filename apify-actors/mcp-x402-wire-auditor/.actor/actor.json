@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-x402-wire-auditor",
+  "title": "MCP, x402, and A2A Wire Auditor",
+  "description": "Score public MCP server cards, SEP-2127 catalogs, x402 payment headers, A2A agent cards, and ERC-8004 registrations, then return copy-paste fixes.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "generatedBy": "Cursor with Grok 4.7"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "usesStandbyMode": false,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

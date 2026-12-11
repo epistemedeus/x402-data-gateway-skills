@@ -1,0 +1,17 @@
+{
+  "name": "ai-web-markdown-lead-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fetch public HTTPS pages and return LLM-ready Markdown, contacts, pricing, and tech signals.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.5.0"
+  }
+}

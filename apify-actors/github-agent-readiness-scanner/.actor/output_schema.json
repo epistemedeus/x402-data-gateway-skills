@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Repository scans",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Scan dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

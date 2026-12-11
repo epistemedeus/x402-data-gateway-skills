@@ -1,0 +1,46 @@
+{
+  "title": "AI Website Markdown and Lead Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "HTTPS URLs",
+      "type": "array",
+      "description": "Public HTTPS pages to fetch. Company homepages, pricing pages, and docs all work. Maximum 500 URLs per run. HTTP and private hosts are skipped.",
+      "editor": "stringList",
+      "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "string"
+      }
+    },
+    "extractContacts": {
+      "title": "Extract public contacts",
+      "type": "boolean",
+      "description": "Collect email addresses, social profile links, and contact-page links that the page already publishes.",
+      "default": true
+    },
+    "extractPricing": {
+      "title": "Extract pricing signals",
+      "type": "boolean",
+      "description": "Collect pricing links, visible currency amounts, and Schema.org Offer blocks.",
+      "default": true
+    },
+    "extractTechSignals": {
+      "title": "Extract tech signals",
+      "type": "boolean",
+      "description": "Note the generator meta tag, Server header, and known script hosts such as Stripe, Cloudflare, and WordPress.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "How many pages to fetch at once. Range 1 to 10.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": ["urls"]
+}
