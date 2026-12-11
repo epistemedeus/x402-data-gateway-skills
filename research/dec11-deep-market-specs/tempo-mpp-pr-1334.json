@@ -1,0 +1,377 @@
+{
+  "pull": {
+    "name": "gh-pr-1334",
+    "url": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:21 GMT",
+    "bytes": 17543,
+    "sha256": "b8ddccfd64783ae7e76710f1a6fb31dd53a4fc0101f8246a79f7440764420805",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "statusEndpoint": {
+    "name": "gh-1334-status",
+    "url": "https://api.github.com/repos/tempoxyz/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/status",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+    "bytes": 5013,
+    "sha256": "6c5a4b37cd3b0b26cbd5f3f3ac67f49077177a648fc3c39f7de8c2729d41950e",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "forkChecks": {
+    "name": "gh-1334-fork-checks",
+    "url": "https://api.github.com/repos/epistemedeus/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/check-runs",
+    "queryStripped": true,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+    "bytes": 33,
+    "sha256": "e83cfac35507982a40cfeb776ce85aa0367e7646f81fe857df4a6c841ea8a170",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "baseChecksRateLimited": {
+    "name": "gh-1334-checks",
+    "url": "https://api.github.com/repos/tempoxyz/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/check-runs",
+    "queryStripped": true,
+    "status": 403,
+    "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+    "bytes": 277,
+    "sha256": "3b1239491bd9478234e2a935ab2f549ce98e86862c9fcacc183f47007835cb67",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "number": 1334,
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "mergeable": true,
+  "mergeableState": "unstable",
+  "title": "feat(directory): add SameDayDesk payment checks",
+  "createdAt": "2026-12-03T20:12:50Z",
+  "updatedAt": "2026-12-03T21:55:50Z",
+  "closedAt": null,
+  "mergedAt": null,
+  "commits": 2,
+  "additions": 39,
+  "deletions": 0,
+  "changedFiles": 1,
+  "issueCommentCount": 1,
+  "reviewCommentCount": 0,
+  "labelCount": 0,
+  "requestedReviewerCount": 0,
+  "headSha": "fce83f62c51afb881419216e5293837832f3978b",
+  "headRef": "codex/demand-a-fork-recovery-20261203t2002",
+  "headRepoFork": true,
+  "baseSha": "1b97ce25b682c54bc857cbe084bf6271decde95b",
+  "baseRef": "main",
+  "files": [
+    {
+      "filename": "schemas/services.ts",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 0,
+      "sha": "e3063d82415a307a583ecacf7840bd39abab8808"
+    }
+  ],
+  "commitStatuses": [
+    {
+      "context": "Vercel",
+      "state": "failure",
+      "createdAt": "2026-12-03T21:55:54Z",
+      "description": "Authorization required to deploy."
+    }
+  ],
+  "combinedState": "failure",
+  "combinedTotal": 1,
+  "forkCheckTotal": 0,
+  "reviews": [
+    {
+      "state": "COMMENTED",
+      "submittedAt": "2026-12-03T20:12:54Z",
+      "commitId": "aa8eae6379911ebf969fc6e1529c5bc364f56ec1"
+    }
+  ],
+  "mainSha": "b99c96cfea0bd945fb6b6c6765f05802df54666b",
+  "mainRef": {
+    "name": "gh-mpp-ref",
+    "url": "https://api.github.com/repos/tempoxyz/mpp/git/ref/heads/main",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+    "bytes": 322,
+    "sha256": "6294f67c5f690065085f1da2a1d6414a2e3e416e84de984b4c1555146611f23a",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "mergedSearch": {
+    "name": "gh-search-merged",
+    "url": "https://api.github.com/search/issues",
+    "queryStripped": true,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 49272,
+    "sha256": "dbad35d438c38a8af0e37ccc818724d7b3eead9750577f916256a1f59722fa54",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "mergedSearchTotal": 874,
+  "tenMerged": [
+    {
+      "number": 1371,
+      "title": "fix(layout): narrow outline column and widen content",
+      "closedAt": "2026-12-10T00:29:25Z",
+      "updatedAt": "2026-12-10T00:29:28Z"
+    },
+    {
+      "number": 1369,
+      "title": "docs(identity): split identity into provider pages",
+      "closedAt": "2026-12-09T23:45:54Z",
+      "updatedAt": "2026-12-09T23:45:57Z"
+    },
+    {
+      "number": 1360,
+      "title": "docs(identity): add x401",
+      "closedAt": "2026-12-09T18:05:37Z",
+      "updatedAt": "2026-12-09T18:05:37Z"
+    },
+    {
+      "number": 1358,
+      "title": "docs(mpp-vs-x402): add code samples for running MPP alongside x402",
+      "closedAt": "2026-12-08T00:34:19Z",
+      "updatedAt": "2026-12-08T00:34:21Z"
+    },
+    {
+      "number": 1357,
+      "title": "feat(header): group Docs, SDKs and spec under a Docs menu",
+      "closedAt": "2026-12-07T20:35:53Z",
+      "updatedAt": "2026-12-07T20:35:56Z"
+    },
+    {
+      "number": 1356,
+      "title": "docs: improve page titles, descriptions and structured data for search",
+      "closedAt": "2026-12-07T20:17:22Z",
+      "updatedAt": "2026-12-07T20:23:41Z"
+    },
+    {
+      "number": 1342,
+      "title": "Retire four All DB pay-per-call directory listings",
+      "closedAt": "2026-12-07T20:05:08Z",
+      "updatedAt": "2026-12-07T20:05:08Z"
+    },
+    {
+      "number": 1341,
+      "title": "chore(services): point Conduit docs at its discovery endpoints",
+      "closedAt": "2026-12-07T20:05:00Z",
+      "updatedAt": "2026-12-07T20:05:01Z"
+    },
+    {
+      "number": 1347,
+      "title": "docs(extensions): add @fidemcheck/mppx-guard",
+      "closedAt": "2026-12-07T20:04:40Z",
+      "updatedAt": "2026-12-07T20:04:40Z"
+    },
+    {
+      "number": 1348,
+      "title": "feat(services): add Architect Inference",
+      "closedAt": "2026-12-07T20:01:26Z",
+      "updatedAt": "2026-12-07T20:01:26Z"
+    }
+  ],
+  "closedPage": {
+    "name": "gh-mpp-closed",
+    "url": "https://api.github.com/repos/tempoxyz/mpp/pulls",
+    "queryStripped": true,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+    "bytes": 267145,
+    "sha256": "80642a5fd808170af157577e08793a9ce357a3639803dc3482c6f15a4f1f3b9f",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "closedPageRows": [
+    {
+      "number": 1296,
+      "title": "feat(services): list DexPaprika in the MPP directory",
+      "mergedAt": null,
+      "closedAt": "2026-12-11T09:03:49Z",
+      "updatedAt": "2026-12-11T09:03:49Z",
+      "draft": false
+    },
+    {
+      "number": 1297,
+      "title": "feat(services): add Mare Liberum",
+      "mergedAt": null,
+      "closedAt": "2026-12-11T09:03:47Z",
+      "updatedAt": "2026-12-11T09:03:47Z",
+      "draft": false
+    },
+    {
+      "number": 1294,
+      "title": "feat(services): add SpecStream",
+      "mergedAt": null,
+      "closedAt": "2026-12-10T09:04:11Z",
+      "updatedAt": "2026-12-10T09:04:11Z",
+      "draft": false
+    },
+    {
+      "number": 1295,
+      "title": "Add FMF Tools Utilities to service directory",
+      "mergedAt": null,
+      "closedAt": "2026-12-10T09:04:08Z",
+      "updatedAt": "2026-12-10T09:04:09Z",
+      "draft": false
+    },
+    {
+      "number": 1371,
+      "title": "fix(layout): narrow outline column and widen content",
+      "mergedAt": "2026-12-10T00:29:25Z",
+      "closedAt": "2026-12-10T00:29:25Z",
+      "updatedAt": "2026-12-10T00:29:28Z",
+      "draft": false
+    },
+    {
+      "number": 1369,
+      "title": "docs(identity): split identity into provider pages",
+      "mergedAt": "2026-12-09T23:45:54Z",
+      "closedAt": "2026-12-09T23:45:54Z",
+      "updatedAt": "2026-12-09T23:45:57Z",
+      "draft": false
+    },
+    {
+      "number": 1360,
+      "title": "docs(identity): add x401",
+      "mergedAt": "2026-12-09T18:05:37Z",
+      "closedAt": "2026-12-09T18:05:37Z",
+      "updatedAt": "2026-12-09T18:05:37Z",
+      "draft": false
+    },
+    {
+      "number": 1367,
+      "title": "feat(services): add FMF Tools",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T16:36:16Z",
+      "updatedAt": "2026-12-09T16:36:16Z",
+      "draft": false
+    },
+    {
+      "number": 1280,
+      "title": "Add Willow Rock Data Tools service",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:38Z",
+      "updatedAt": "2026-12-09T09:04:38Z",
+      "draft": false
+    },
+    {
+      "number": 1281,
+      "title": "feat(services): add Hermoso",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:36Z",
+      "updatedAt": "2026-12-09T09:04:36Z",
+      "draft": false
+    },
+    {
+      "number": 1282,
+      "title": "Add Control-plane + Tempo data service",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:34Z",
+      "updatedAt": "2026-12-09T09:04:34Z",
+      "draft": false
+    },
+    {
+      "number": 1283,
+      "title": "Add Public Records data service",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:32Z",
+      "updatedAt": "2026-12-09T09:04:32Z",
+      "draft": false
+    },
+    {
+      "number": 1284,
+      "title": "services: add Cvedo UK job data",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:29Z",
+      "updatedAt": "2026-12-09T09:04:29Z",
+      "draft": false
+    },
+    {
+      "number": 1285,
+      "title": "Add Ludo.ai (game asset generation, credit top-ups)",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:27Z",
+      "updatedAt": "2026-12-09T09:04:27Z",
+      "draft": false
+    },
+    {
+      "number": 1287,
+      "title": "Add Doc Tools for Agents (PDF, Office, audio, OCR) via MPP to service directory",
+      "mergedAt": null,
+      "closedAt": "2026-12-09T09:04:25Z",
+      "updatedAt": "2026-12-09T09:04:25Z",
+      "draft": false
+    }
+  ],
+  "staleWorkflow": {
+    "name": "wf-stale-service",
+    "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/stale-service-prs.yml",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:18:49 GMT",
+    "bytes": 2174,
+    "sha256": "30a90a1e63a2b729c0f2fc08940c7acb530cb057c7a3682294d93b02af33829f",
+    "contentType": "text/plain; charset=utf-8"
+  },
+  "staleRule": {
+    "cron": "0 9 * * *",
+    "label": "service-directory",
+    "minAgeDays": 14
+  },
+  "template": {
+    "name": "service-template",
+    "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/PULL_REQUEST_TEMPLATE/service.md",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+    "bytes": 938,
+    "sha256": "ddeb81d807a9fa4736e539b0774717b5763c5750fa013b79f9cc2546afc22c56",
+    "contentType": "text/plain; charset=utf-8"
+  },
+  "templateChecks": [
+    "schemas/services.ts",
+    "pnpm generate:discovery",
+    "pnpm check:types",
+    "pnpm build"
+  ],
+  "discoveryDocRedirect": {
+    "name": "mpp-discovery-doc",
+    "url": "https://mpp.dev/protocol/discovery",
+    "queryStripped": false,
+    "status": 308,
+    "date": "Fri, 11 Dec 2026 12:21:08 GMT",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contentType": null
+  },
+  "discoveryDoc": {
+    "name": "mpp-ext-discovery",
+    "url": "https://mpp.dev/extensions/discovery",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:21:20 GMT",
+    "bytes": 15242,
+    "sha256": "24072a0730e5a30f6540499896ec2188183316871644f12ca34f5b5028ac786f",
+    "contentType": "text/markdown; charset=utf-8"
+  },
+  "discoveryListing": {
+    "document": "GET /openapi.json",
+    "openapi": "3.1.0",
+    "serviceExtension": "x-service-info",
+    "operationExtension": "x-payment-info",
+    "offerFields": [
+      "amount",
+      "currency",
+      "description",
+      "intent",
+      "method"
+    ],
+    "registries": [
+      "MPPScan manual register",
+      "curated mpp.dev/services submission guide"
+    ]
+  }
+}

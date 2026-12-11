@@ -1,0 +1,217 @@
+{
+  "topics": [
+    {
+      "name": "topic-1403291",
+      "url": "https://community.openai.com/t/1403291.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+      "bytes": 24149,
+      "sha256": "fa5e4ab71d60a03289267447229f2ff7bd6c291e509fac403764714e31072ff5",
+      "id": 1403291,
+      "posts": 2,
+      "views": 205,
+      "createdAt": "2026-10-04T21:01:50.399Z",
+      "lastPostedAt": "2026-11-18T15:04:51.339Z",
+      "closed": false,
+      "tags": [
+        "custom-gpt",
+        "mcp",
+        "gpt-actions"
+      ]
+    },
+    {
+      "name": "topic-1425945",
+      "url": "https://community.openai.com/t/1425945.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:09 GMT",
+      "bytes": 31747,
+      "sha256": "2b6ad7b0f45eec121c715005668b56420b97e2bf1997ceb9b9f249b1933a1270",
+      "id": 1425945,
+      "posts": 5,
+      "views": 76,
+      "createdAt": "2026-12-05T23:11:40.222Z",
+      "lastPostedAt": "2026-12-09T10:55:25.080Z",
+      "closed": false,
+      "tags": [
+        "chatgpt-plugin"
+      ]
+    }
+  ],
+  "npmExactName": {
+    "name": "npm-exact-gpt-action",
+    "url": "https://registry.npmjs.org/gpt-action-to-mcp",
+    "status": 404,
+    "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+    "bytes": 21,
+    "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+  },
+  "ownRepoNameLookup": {
+    "name": "gh-repo-gpt-action-to-mcp",
+    "url": "https://api.github.com/repos/epistemedeus/gpt-action-to-mcp",
+    "status": 404,
+    "date": "Fri, 11 Dec 2026 12:08:24 GMT",
+    "bytes": 118,
+    "sha256": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9"
+  },
+  "repoNameSearch": {
+    "name": "gh-search-name-gpt",
+    "url": "https://api.github.com/search/repositories",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 5644,
+    "sha256": "d4f710400c8e5c4ba0d9b5118e6fed6fae7e091c62f16b61c14d73559b36b432",
+    "totalCount": 1,
+    "incomplete": false
+  },
+  "openapiNameSearch": {
+    "name": "gh-search-name-openapi",
+    "url": "https://api.github.com/search/repositories",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 45727,
+    "sha256": "7489744e3a171659c7d7638967b0eea12a45cb9bd7a9c341af29199a66d803f7",
+    "totalCount": 117,
+    "incomplete": false,
+    "pageSize": 8
+  },
+  "broadSearch": {
+    "name": "gh-search-gpt-action",
+    "url": "https://api.github.com/search/repositories",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:24 GMT",
+    "bytes": 46988,
+    "sha256": "0c64fabdd114bb72bc4872feda4fc0d54285ed916895ed86a0edf3a3339dbf6f",
+    "totalCount": 8,
+    "incomplete": false
+  },
+  "readmesFetched": [
+    {
+      "repoId": 1464397210,
+      "name": "action2mcp",
+      "stars": 0,
+      "pushedAt": "2026-12-11T00:04:11Z",
+      "language": "JavaScript",
+      "license": null,
+      "readme": {
+        "name": "readme-action2mcp",
+        "url": "https://raw.githubusercontent.com/ak10082247-max/action2mcp/main/README.md",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+        "bytes": 2121,
+        "sha256": "c1971317ee10ef0175c4e218214bcdeeedb53e662f55e569ac6558d2c8786cf6"
+      },
+      "readmeClaims": [
+        "OpenAPI 3.0 and 3.1 to a Cloudflare remote MCP server",
+        "emits tools/list and a SKILL.md file",
+        "maps x-openai-isConsequential when that extension is present",
+        "converts header parameters into tool input schema",
+        "hosted path embeds a token",
+        "forwards bearer and API-key credentials",
+        "states a Feb 11, 2027 extension date"
+      ]
+    },
+    {
+      "repoId": 1433855413,
+      "name": "gpt-action-to-mcp",
+      "stars": 0,
+      "pushedAt": "2026-10-26T03:25:25Z",
+      "language": "JavaScript",
+      "license": "MIT",
+      "readme": {
+        "name": "readme-brasspage",
+        "url": "https://raw.githubusercontent.com/brasspage/gpt-action-to-mcp/main/README.md",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+        "bytes": 2214,
+        "sha256": "7bcb47002b68a915937302263b95a418cd04868027df66dfc3eeb8d5ec520901"
+      },
+      "readmeClaims": [
+        "GET path and query parameters only",
+        "a POST body or a header parameter throws when the worker loads",
+        "API key is a worker secret, not a tool argument",
+        "not checked inside a plugin"
+      ]
+    },
+    {
+      "repoId": 941275285,
+      "name": "MCP-actions-adapter",
+      "stars": 26,
+      "pushedAt": "2025-12-02T16:53:40Z",
+      "language": "Python",
+      "license": "MIT",
+      "readme": {
+        "name": "readme-mcp-actions",
+        "url": "https://raw.githubusercontent.com/SecretiveShell/MCP-actions-adapter/master/README.md",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+        "bytes": 841,
+        "sha256": "23e616a864e6dc2e508dc57d0548603d732c3e5370a8af9123772184ed447557"
+      },
+      "readmeClaims": [
+        "opposite direction: MCP server to a GPT actions schema"
+      ]
+    }
+  ],
+  "openapiNameSearchFirstPage": [
+    {
+      "id": 945363614,
+      "name": "openapi-mcp-generator",
+      "stars": 651,
+      "pushedAt": "2026-11-19T17:45:23Z",
+      "language": "TypeScript",
+      "license": "MIT"
+    },
+    {
+      "id": 959594813,
+      "name": "openapi-to-mcpserver",
+      "stars": 297,
+      "pushedAt": "2026-12-10T08:27:12Z",
+      "language": "Go",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": 971491260,
+      "name": "openapi-to-mcp",
+      "stars": 35,
+      "pushedAt": "2025-07-15T11:21:08Z",
+      "language": "C#",
+      "license": "MIT"
+    },
+    {
+      "id": 1152819306,
+      "name": "openapi-to-mcp",
+      "stars": 16,
+      "pushedAt": "2026-02-21T18:57:25Z",
+      "language": "TypeScript",
+      "license": "MIT"
+    }
+  ],
+  "npmConvertersOnFirstOpenApiPage": [
+    {
+      "name": "openwire",
+      "version": "1.2.1",
+      "date": "2026-11-21T04:46:14.921Z"
+    },
+    {
+      "name": "@powerduck/openapi-mcp-server",
+      "version": "1.3.10",
+      "date": "2026-11-07T21:14:10.911Z"
+    },
+    {
+      "name": "openapi-mcp-generator",
+      "version": "5.0.1",
+      "date": "2026-10-24T21:53:41.738Z"
+    },
+    {
+      "name": "omni-mcp-gateway",
+      "version": "0.1.2",
+      "date": "2026-10-29T21:13:25.941Z"
+    },
+    {
+      "name": "@orval/mcp",
+      "version": "8.52.0",
+      "date": "2026-12-05T18:59:18.698Z"
+    }
+  ],
+  "readmeNotFetchedForGenericConverters": true
+}

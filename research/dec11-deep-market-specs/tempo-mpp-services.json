@@ -1,0 +1,550 @@
+{
+  "source": {
+    "name": "mpp-services",
+    "url": "https://mpp.dev/api/services",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:00 GMT",
+    "bytes": 591738,
+    "sha256": "80993d7c3c67d9b5f8f0376dba23698652c5f57ea9565ec87730cdc5fee148a0",
+    "contentType": "application/json"
+  },
+  "version": 1,
+  "services": 141,
+  "uniqueIds": 141,
+  "uniqueRealms": 79,
+  "categories": [
+    [
+      "data",
+      73
+    ],
+    [
+      "ai",
+      36
+    ],
+    [
+      "web",
+      31
+    ],
+    [
+      "search",
+      19
+    ],
+    [
+      "social",
+      13
+    ],
+    [
+      "blockchain",
+      12
+    ],
+    [
+      "compute",
+      7
+    ],
+    [
+      "media",
+      7
+    ],
+    [
+      "storage",
+      4
+    ]
+  ],
+  "categoryAssignments": 202,
+  "tagsTop": [
+    [
+      "enrichment",
+      21
+    ],
+    [
+      "scraping",
+      13
+    ],
+    [
+      "search",
+      13
+    ],
+    [
+      "llm",
+      12
+    ],
+    [
+      "ai",
+      12
+    ],
+    [
+      "company",
+      10
+    ],
+    [
+      "web-search",
+      9
+    ],
+    [
+      "data",
+      9
+    ],
+    [
+      "extraction",
+      9
+    ],
+    [
+      "people",
+      9
+    ],
+    [
+      "email",
+      8
+    ],
+    [
+      "chat",
+      8
+    ],
+    [
+      "tts",
+      7
+    ],
+    [
+      "verification",
+      6
+    ],
+    [
+      "automation",
+      6
+    ],
+    [
+      "research",
+      6
+    ],
+    [
+      "agents",
+      6
+    ],
+    [
+      "openrouter",
+      6
+    ],
+    [
+      "audio",
+      5
+    ],
+    [
+      "jobs",
+      4
+    ]
+  ],
+  "integrations": [
+    [
+      "third-party",
+      99
+    ],
+    [
+      "first-party",
+      42
+    ]
+  ],
+  "statuses": [
+    [
+      "active",
+      139
+    ],
+    [
+      "maintenance",
+      1
+    ],
+    [
+      "beta",
+      1
+    ]
+  ],
+  "railSets": [
+    [
+      "tempo",
+      129
+    ],
+    [
+      "stripe,tempo",
+      8
+    ],
+    [
+      "evm",
+      2
+    ],
+    [
+      "stripe",
+      2
+    ]
+  ],
+  "serviceHostTop": [
+    [
+      "orthogonal.com",
+      42
+    ],
+    [
+      "paywithlocus.com",
+      33
+    ],
+    [
+      "tempo.xyz",
+      23
+    ],
+    [
+      "aisa.one",
+      1
+    ],
+    [
+      "fly.dev",
+      1
+    ],
+    [
+      "laso.finance",
+      1
+    ],
+    [
+      "val.run",
+      1
+    ],
+    [
+      "agentmail.to",
+      1
+    ],
+    [
+      "allium.so",
+      1
+    ],
+    [
+      "architect.co",
+      1
+    ],
+    [
+      "boundless.network",
+      1
+    ],
+    [
+      "browserbase.com",
+      1
+    ]
+  ],
+  "uniqueServiceHosts": 46,
+  "docsPresent": [
+    [
+      "homepage",
+      140
+    ],
+    [
+      "llmsTxt",
+      72
+    ],
+    [
+      "apiReference",
+      36
+    ]
+  ],
+  "supportsMach": [
+    [
+      "absent",
+      119
+    ],
+    [
+      "true",
+      22
+    ]
+  ],
+  "endpoints": 1610,
+  "endpointMethods": [
+    [
+      "POST",
+      929
+    ],
+    [
+      "GET",
+      640
+    ],
+    [
+      "DELETE",
+      27
+    ],
+    [
+      "PATCH",
+      10
+    ],
+    [
+      "PUT",
+      3
+    ],
+    [
+      "HEAD",
+      1
+    ]
+  ],
+  "paidEndpointPayments": 1412,
+  "paymentsMissingAmount": 343,
+  "paymentMethods": [
+    [
+      "tempo",
+      1398
+    ],
+    [
+      "evm",
+      11
+    ],
+    [
+      "stripe",
+      3
+    ]
+  ],
+  "paymentIntents": [
+    [
+      "charge",
+      1346
+    ],
+    [
+      "session",
+      66
+    ]
+  ],
+  "decimals": [
+    [
+      "6",
+      1409
+    ],
+    [
+      "2",
+      3
+    ]
+  ],
+  "unitType": [
+    [
+      "request",
+      780
+    ],
+    [
+      "None",
+      629
+    ],
+    [
+      "url",
+      1
+    ],
+    [
+      "minute",
+      1
+    ],
+    [
+      "session",
+      1
+    ]
+  ],
+  "dynamic": [
+    [
+      "absent",
+      1161
+    ],
+    [
+      "true",
+      251
+    ]
+  ],
+  "amountTop": [
+    [
+      "20000",
+      169
+    ],
+    [
+      "10000",
+      118
+    ],
+    [
+      "40000",
+      89
+    ],
+    [
+      "5000",
+      74
+    ],
+    [
+      "60000",
+      59
+    ],
+    [
+      "30000",
+      56
+    ],
+    [
+      "12000",
+      39
+    ],
+    [
+      "8000",
+      38
+    ],
+    [
+      "1000",
+      24
+    ],
+    [
+      "500",
+      23
+    ],
+    [
+      "50000",
+      21
+    ],
+    [
+      "440",
+      20
+    ],
+    [
+      "2000",
+      19
+    ],
+    [
+      "880000",
+      19
+    ],
+    [
+      "3000",
+      13
+    ]
+  ],
+  "distinctAmounts": 107,
+  "currencyAddressValues": 1409,
+  "distinctCurrencyAddresses": 3,
+  "currencyOther": [
+    [
+      "usd",
+      3
+    ]
+  ],
+  "publishedSchemaRequired": {
+    "document": [
+      "version",
+      "services"
+    ],
+    "service": [
+      "id",
+      "name",
+      "serviceUrl",
+      "endpoints",
+      "methods"
+    ],
+    "endpoint": [
+      "method",
+      "path"
+    ],
+    "endpointPayment": [
+      "intent",
+      "method"
+    ],
+    "paymentMethod": [
+      "intents"
+    ]
+  },
+  "sourceServiceRequired": [
+    "id",
+    "name",
+    "url",
+    "serviceUrl",
+    "description",
+    "categories",
+    "integration",
+    "tags",
+    "realm",
+    "intent",
+    "payments",
+    "endpoints"
+  ],
+  "sourceEndpointRequired": [
+    "route",
+    "desc"
+  ],
+  "sourcePaymentRequired": [
+    "method",
+    "currency",
+    "decimals"
+  ],
+  "schemaFile": {
+    "name": "disc-schema",
+    "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/schemas/discovery.schema.json",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+    "bytes": 9975,
+    "sha256": "6b48767357de93e93c0f0c48eb7f23deb1e8f4329dacfeae5a26276db854760c",
+    "contentType": "text/plain; charset=utf-8"
+  },
+  "sourceFile": {
+    "name": "mpp-services-ts",
+    "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/schemas/services.ts",
+    "queryStripped": false,
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+    "bytes": 373246,
+    "sha256": "c00087eb06999a0f4a58aeb6f64433e0c54ddf82763762bb7d6358f23dc14e1c",
+    "contentType": "text/plain; charset=utf-8"
+  },
+  "brandNeedleCounts": {
+    "samedaydesk": 0,
+    "neomorphic": 0,
+    "ein.llc": 0,
+    "ein-llc": 0
+  },
+  "decimals6AmountTop": [
+    [
+      "20000",
+      169
+    ],
+    [
+      "10000",
+      118
+    ],
+    [
+      "40000",
+      89
+    ],
+    [
+      "5000",
+      74
+    ],
+    [
+      "60000",
+      59
+    ],
+    [
+      "30000",
+      56
+    ],
+    [
+      "12000",
+      39
+    ],
+    [
+      "8000",
+      38
+    ],
+    [
+      "1000",
+      24
+    ],
+    [
+      "500",
+      23
+    ],
+    [
+      "50000",
+      21
+    ],
+    [
+      "440",
+      20
+    ]
+  ],
+  "decimals2Amount": [
+    [
+      "50",
+      1
+    ]
+  ],
+  "decimals2MissingAmount": 2
+}

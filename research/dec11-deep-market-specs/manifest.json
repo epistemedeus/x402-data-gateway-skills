@@ -1,0 +1,854 @@
+{
+  "requests": [
+    {
+      "name": "mpp-services",
+      "url": "https://mpp.dev/api/services",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:00 GMT",
+      "bytes": 591738,
+      "sha256": "80993d7c3c67d9b5f8f0376dba23698652c5f57ea9565ec87730cdc5fee148a0",
+      "contentType": "application/json"
+    },
+    {
+      "name": "gh-pr-1334",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:21 GMT",
+      "bytes": 17543,
+      "sha256": "b8ddccfd64783ae7e76710f1a6fb31dd53a4fc0101f8246a79f7440764420805",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-pr-1334-issue-comments",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/issues/1334/comments",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:21 GMT",
+      "bytes": 4244,
+      "sha256": "cda4d5fd4de03266119b6a082fe0b941d020af99e5993571a61327a388b21252",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-pr-1334-review-comments",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334/comments",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:21 GMT",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-pr-1334-reviews",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334/reviews",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:21 GMT",
+      "bytes": 1792,
+      "sha256": "cf6a74f695ada5aa6ccf62e7302e56d9447a0dc69e1c6f2688f82efa956b522d",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-pr-1334-files",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334/files",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+      "bytes": 2149,
+      "sha256": "e0083acf4ed5996b850526150274fc771276a48b56370b3bc3100dc8ef43673b",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-mpp-closed",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/pulls",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+      "bytes": 267145,
+      "sha256": "80642a5fd808170af157577e08793a9ce357a3639803dc3482c6f15a4f1f3b9f",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-1334-status",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/status",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+      "bytes": 5013,
+      "sha256": "6c5a4b37cd3b0b26cbd5f3f3ac67f49077177a648fc3c39f7de8c2729d41950e",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-1334-fork-checks",
+      "url": "https://api.github.com/repos/epistemedeus/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/check-runs",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+      "bytes": 33,
+      "sha256": "e83cfac35507982a40cfeb776ce85aa0367e7646f81fe857df4a6c841ea8a170",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-1334-checks",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/commits/fce83f62c51afb881419216e5293837832f3978b/check-runs",
+      "queryStripped": true,
+      "status": 403,
+      "date": "Fri, 11 Dec 2026 12:15:19 GMT",
+      "bytes": 277,
+      "sha256": "3b1239491bd9478234e2a935ab2f549ce98e86862c9fcacc183f47007835cb67",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-search-merged",
+      "url": "https://api.github.com/search/issues",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 49272,
+      "sha256": "dbad35d438c38a8af0e37ccc818724d7b3eead9750577f916256a1f59722fa54",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-mpp-ref",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/git/ref/heads/main",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+      "bytes": 322,
+      "sha256": "6294f67c5f690065085f1da2a1d6414a2e3e416e84de984b4c1555146611f23a",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-mpp-schemas",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/contents/schemas",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+      "bytes": 4779,
+      "sha256": "304c9fbc74a45c809fa227eb842c463754016f263f5d298a83121049c65a3c72",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-mpp-workflows",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/contents/.github/workflows",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+      "bytes": 13662,
+      "sha256": "e015d0ceeec9ab02627dc96efdbe5d7b450c8798b080d085d9bc6a6cba032ce0",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-mpp-protection",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/branches/main/protection",
+      "queryStripped": false,
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 120,
+      "sha256": "b7dbd173f33b19650f61b1c528737e2037cf768d90076fdfce5d32541765e29e",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-1296-comments",
+      "url": "https://api.github.com/repos/tempoxyz/mpp/issues/1296/comments",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+      "bytes": 16923,
+      "sha256": "5e0325d787dd9d8069a3e51099a3605dc4bd54e18ec7c39acac19094142f5374",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "mpp-services-ts",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/schemas/services.ts",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 373246,
+      "sha256": "c00087eb06999a0f4a58aeb6f64433e0c54ddf82763762bb7d6358f23dc14e1c",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "disc-schema",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/schemas/discovery.schema.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+      "bytes": 9975,
+      "sha256": "6b48767357de93e93c0f0c48eb7f23deb1e8f4329dacfeae5a26276db854760c",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "service-template",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/PULL_REQUEST_TEMPLATE/service.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+      "bytes": 938,
+      "sha256": "ddeb81d807a9fa4736e539b0774717b5763c5750fa013b79f9cc2546afc22c56",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "wf-stale-service",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/stale-service-prs.yml",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:49 GMT",
+      "bytes": 2174,
+      "sha256": "30a90a1e63a2b729c0f2fc08940c7acb530cb057c7a3682294d93b02af33829f",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "wf-service-guide",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/service-pr-guide.yml",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+      "bytes": 1425,
+      "sha256": "bfa4a10a92ba939826a9dd9d589a028ba66cf6dea7c30c279e907abf95181124",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "wf-changed",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/changed-services.yml",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+      "bytes": 4495,
+      "sha256": "16f0d2cd7cabd0abd2b6086526ed5f47c05dd581af722d6c44766285600ff01a",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "wf-ci",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/ci.yml",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+      "bytes": 5374,
+      "sha256": "99b5db7d72107162232df4eb017e537859ff69202f8f0c16cf487b32820b0ddc",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "wf-health",
+      "url": "https://raw.githubusercontent.com/tempoxyz/mpp/main/.github/workflows/service-health.yml",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:18:50 GMT",
+      "bytes": 1490,
+      "sha256": "6392e96a0445acf717e8942ea97789f1e537f05833ee98bc901e3c03d7145e3e",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "mpp-discovery-doc",
+      "url": "https://mpp.dev/protocol/discovery",
+      "queryStripped": false,
+      "status": 308,
+      "date": "Fri, 11 Dec 2026 12:21:08 GMT",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contentType": null
+    },
+    {
+      "name": "mpp-ext-discovery",
+      "url": "https://mpp.dev/extensions/discovery",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:21:20 GMT",
+      "bytes": 15242,
+      "sha256": "24072a0730e5a30f6540499896ec2188183316871644f12ca34f5b5028ac786f",
+      "contentType": "text/markdown; charset=utf-8"
+    },
+    {
+      "name": "bazaar-search-samedaydesk",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:06 GMT",
+      "bytes": 18088,
+      "sha256": "615e541b3cba991e14244ffde4c0549ce91ffd597bf160565f78615aa689bcb3",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-search-agents-host",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:06 GMT",
+      "bytes": 18088,
+      "sha256": "0f12938a1033904a00287f4c956a41681914710b15dc3ff9f555858eb9dcc143",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-resources-probe",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 351405,
+      "sha256": "f87f0105d211593534394102ca1c96b94548f255400ee33c4112d85c6c478920",
+      "contentType": "application/json"
+    },
+    {
+      "name": "sds-x402",
+      "url": "https://agents.samedaydesk.com/.well-known/x402",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 64608,
+      "sha256": "dce8dae1c1d5f539fb200b4cf1dcf133016a801a4123f031c20f2df3e48894f8",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "sds-actions",
+      "url": "https://agents.samedaydesk.com/api/actions",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 122661,
+      "sha256": "9a768b4cc34440e101df444313e8c07368719e2cac1ec8c2cf1469f8c4c0a6b3",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "bazaar-seller-doc",
+      "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 21350,
+      "sha256": "d86f15e66859132acdeb225fdb5a36e159f6b3d376143a98d01902e624590fb9",
+      "contentType": "text/markdown; charset=utf-8"
+    },
+    {
+      "name": "bazaar-spec",
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 25617,
+      "sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ai-spec",
+      "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/specification/ai-catalog.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 105178,
+      "sha256": "43fdd276239ca52ebc6d0d989227c005af26af7326ac8118a5b7077c5647fe3b",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ai-example",
+      "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/specification/examples/ai-catalog.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 2609,
+      "sha256": "2c6c0e47cdca76ff08f6b1efd8ad019ce6652231beac6fc64aa751c0e693f7d2",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ai-readme",
+      "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/README.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 6517,
+      "sha256": "15074ae666e7d03cb62350b4c22b68b403dd4c5646cd9ef799d034af3f83583e",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ai-adr-0026",
+      "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/adr/0026-remove-host-trust-manifests.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 4830,
+      "sha256": "2dc0d71098ec473d961c8a8d88d3b153c3e0b4a82200b491b6a6e944ad714d24",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ext-discovery",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 13590,
+      "sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ext-schema",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 16893,
+      "sha256": "8d17e2236f975a55d06ec2e6ff38f888fe656d51550e0ee4714ead8c3f610128",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "ext-minimal",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/examples/ServerCard/valid/minimal.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 196,
+      "sha256": "cbfaa438626204593dc4eae0b7d0c125cf0e925fba9ad1ee659dfd8aaf71373a",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "sep-2127-md",
+      "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 18365,
+      "sha256": "3e2c6d76ad23637b4b9fa248f7825c91e9d700477fc7a0921130d698210c125a",
+      "contentType": "text/markdown; charset=utf-8"
+    },
+    {
+      "name": "static-server-card-schema",
+      "url": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "queryStripped": false,
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 9379,
+      "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "name": "gh-ai-catalog-repo",
+      "url": "https://api.github.com/repos/Agent-Card/ai-catalog",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+      "bytes": 6353,
+      "sha256": "31a25991db85a551fb4e5b0c023b87ed2ac5f21e2e9074dea8c3e47a8929b5b5",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-ai-catalog-tree",
+      "url": "https://api.github.com/repos/Agent-Card/ai-catalog/git/trees/HEAD",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+      "bytes": 21975,
+      "sha256": "327dc171181aea89ee3df7343897466a30b087b1134dfe10224228b86a6b3490",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-ai-ref",
+      "url": "https://api.github.com/repos/Agent-Card/ai-catalog/git/ref/heads/main",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+      "bytes": 340,
+      "sha256": "eced324e896f11a2b2efbad52b66173df3c01ea9d04c0c3795433e1d290692de",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "ai-atom",
+      "url": "https://github.com/Agent-Card/ai-catalog/commits/main.atom",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+      "bytes": 20271,
+      "sha256": "ad0e63ea9c41eefa75aecfdfb64ff5c6c170c4bbabce3cc29efab1e003d3281e",
+      "contentType": "application/atom+xml; charset=utf-8"
+    },
+    {
+      "name": "gh-ext-repo",
+      "url": "https://api.github.com/repos/modelcontextprotocol/ext-server-card",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:23 GMT",
+      "bytes": 7260,
+      "sha256": "dec5d3ab8450ae0c71de2c3838482a5c8ca46034aae0eac972f3215163a4da00",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-ext-tree",
+      "url": "https://api.github.com/repos/modelcontextprotocol/ext-server-card/git/trees/HEAD",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:23 GMT",
+      "bytes": 8178,
+      "sha256": "c73dda5bf5379332752f4a8ab8fdcb195d2ecc093b31c480c2b2c0a7f7142f81",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "ext-atom",
+      "url": "https://github.com/modelcontextprotocol/ext-server-card/commits/main.atom",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+      "bytes": 47125,
+      "sha256": "14b562a29688a42356db90b2d9e95e90c17246974b68c512798d679cb2eba99b",
+      "contentType": "application/atom+xml; charset=utf-8"
+    },
+    {
+      "name": "registry-page",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:11 GMT",
+      "bytes": 87699,
+      "sha256": "26d188b9fd093214331daff596cd36d37f55e9aae5562d5b8793e0a7dcbb56b2",
+      "contentType": "application/json"
+    },
+    {
+      "name": "erc8004-raw",
+      "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 24470,
+      "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "erc8004-eip",
+      "url": "https://eips.ethereum.org/EIPS/eip-8004",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 74013,
+      "sha256": "8f293d534475249fab246624438a2650ce19e2d56b7706ae7977180463f70e17",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "name": "erc8004-contracts-readme",
+      "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/master/README.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+      "bytes": 24943,
+      "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "gh-erc8004-contents",
+      "url": "https://api.github.com/repos/ethereum/ERCs/contents/ERCS/erc-8004.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:23 GMT",
+      "bytes": 34504,
+      "sha256": "c5cd36714953dc15bc52073fbc9c0e2da4ae77ce6a4016c33855049fa28f21a2",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-erc8004-commits",
+      "url": "https://api.github.com/repos/ethereum/ERCs/commits",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:23 GMT",
+      "bytes": 3457,
+      "sha256": "93f0755eac58fa0b242ab0f49fd947b16736974ddf8be667157c6d8877c43ee7",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-erc8004-contracts-root",
+      "url": "https://api.github.com/repos/erc-8004/erc-8004-contracts/contents/",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:23 GMT",
+      "bytes": 12347,
+      "sha256": "f5404d74002b329583289214db8f700858eabdec181b2b97d80d8a0fadac5fd6",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "scan-global",
+      "url": "https://api.8004scan.io/api/v1/stats/global",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+      "bytes": 21000,
+      "sha256": "8201d09601311af693b7b660f89e48d49d3a188de046b619ee297b71f7607595",
+      "contentType": "application/json"
+    },
+    {
+      "name": "scan-public-stats",
+      "url": "https://8004scan.io/api/v1/public/stats",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+      "bytes": 21114,
+      "sha256": "e17e38bb2bc9516811d16c2a9fbad8021fed5229fa87d9eca8648b986cb4a774",
+      "contentType": "application/json"
+    },
+    {
+      "name": "scan-validators",
+      "url": "https://api.8004scan.io/api/v1/validators",
+      "queryStripped": false,
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "contentType": "application/json"
+    },
+    {
+      "name": "scan-validators-public",
+      "url": "https://8004scan.io/api/v1/public/validators",
+      "queryStripped": false,
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 17236,
+      "sha256": "47df70d53ac2d77593b43d1aec865e420d47f8fda84a530616fed9cc9ed8b7f7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "name": "site-8004",
+      "url": "https://www.8004.org/",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+      "bytes": 1885,
+      "sha256": "d4abecbe1f8fa546cdd78bc7b1133d6ceef3e5a1b2957d9291b0e9dc92e1f836",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "name": "topic-1403291",
+      "url": "https://community.openai.com/t/1403291.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+      "bytes": 24149,
+      "sha256": "fa5e4ab71d60a03289267447229f2ff7bd6c291e509fac403764714e31072ff5",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "topic-1425945",
+      "url": "https://community.openai.com/t/1425945.json",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:09 GMT",
+      "bytes": 31747,
+      "sha256": "2b6ad7b0f45eec121c715005668b56420b97e2bf1997ceb9b9f249b1933a1270",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "npm-gpt-action",
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:09 GMT",
+      "bytes": 12293,
+      "sha256": "7a06f9e1c19fb8db9a5f4af9fc5f444af7e0a1a969071a77ab0691632330781a",
+      "contentType": "application/json"
+    },
+    {
+      "name": "npm-openapi-mcp",
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:10 GMT",
+      "bytes": 22357,
+      "sha256": "84579ef43d7b3d3e38036583b8c1dd3f5e3dc93996bd156d36184236a600b951",
+      "contentType": "application/json"
+    },
+    {
+      "name": "npm-exact-gpt-action",
+      "url": "https://registry.npmjs.org/gpt-action-to-mcp",
+      "queryStripped": false,
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 21,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "contentType": "application/json"
+    },
+    {
+      "name": "gh-search-gpt-action",
+      "url": "https://api.github.com/search/repositories",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:08:24 GMT",
+      "bytes": 46988,
+      "sha256": "0c64fabdd114bb72bc4872feda4fc0d54285ed916895ed86a0edf3a3339dbf6f",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-search-name-gpt",
+      "url": "https://api.github.com/search/repositories",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 5644,
+      "sha256": "d4f710400c8e5c4ba0d9b5118e6fed6fae7e091c62f16b61c14d73559b36b432",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-search-name-openapi",
+      "url": "https://api.github.com/search/repositories",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+      "bytes": 45727,
+      "sha256": "7489744e3a171659c7d7638967b0eea12a45cb9bd7a9c341af29199a66d803f7",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "gh-repo-gpt-action-to-mcp",
+      "url": "https://api.github.com/repos/epistemedeus/gpt-action-to-mcp",
+      "queryStripped": false,
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:08:24 GMT",
+      "bytes": 118,
+      "sha256": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "name": "readme-action2mcp",
+      "url": "https://raw.githubusercontent.com/ak10082247-max/action2mcp/main/README.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 2121,
+      "sha256": "c1971317ee10ef0175c4e218214bcdeeedb53e662f55e569ac6558d2c8786cf6",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "readme-brasspage",
+      "url": "https://raw.githubusercontent.com/brasspage/gpt-action-to-mcp/main/README.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+      "bytes": 2214,
+      "sha256": "7bcb47002b68a915937302263b95a418cd04868027df66dfc3eeb8d5ec520901",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "readme-mcp-actions",
+      "url": "https://raw.githubusercontent.com/SecretiveShell/MCP-actions-adapter/master/README.md",
+      "queryStripped": false,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 841,
+      "sha256": "23e616a864e6dc2e508dc57d0548603d732c3e5370a8af9123772184ed447557",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "bazaar-off-14500",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:25 GMT",
+      "bytes": 447054,
+      "sha256": "03e23c2660dac3252049e0fd642358dc1a18a1fe97ea104749a1cd84b99fb2a2",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-19400",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:26 GMT",
+      "bytes": 225865,
+      "sha256": "417fe50512d964cdb017b9f056c0552e4a2d6f2fa9df9d61efe9ca8809137e05",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-24200",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:26 GMT",
+      "bytes": 385108,
+      "sha256": "8d4e1eb951b0b2af1f2ed6a75cc9b6572756428b91aa1ae4273a6a841c68a8f1",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-29100",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:26 GMT",
+      "bytes": 256789,
+      "sha256": "071a9d5ca544ae814588f4f9f07c09fd20e8ff7ef1c1816dda65886b6451f72b",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-33900",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:27 GMT",
+      "bytes": 247732,
+      "sha256": "74fa6abca87a647e3b27c18acf863242798ad1aafba962fa9c99f4a93fa42e62",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-38800",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:27 GMT",
+      "bytes": 408753,
+      "sha256": "64a6ea22f85b4a4754b4628574f7cc78bbb1f86e7e5fb0abae65f68e942cbe60",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-43600",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:27 GMT",
+      "bytes": 144011,
+      "sha256": "4afdb8fe2dd19f2b5bc1180e2ad9aa18a62cb0862631a676ecc47960f806c9e7",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-4800",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:25 GMT",
+      "bytes": 409492,
+      "sha256": "e47369e7414f81ab76651279c8bb521305535741e28ba576344cdb587e9dad32",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-48446",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:27 GMT",
+      "bytes": 226637,
+      "sha256": "c1393a362253c824aee004b3b4cc85d0d6278c80f28094f60b89f0d76a59dff9",
+      "contentType": "application/json"
+    },
+    {
+      "name": "bazaar-off-9700",
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:25 GMT",
+      "bytes": 305310,
+      "sha256": "2003fe9045a24a10867f0f66da8182639d9766d6f4494a817fa76cda47449978",
+      "contentType": "application/json"
+    },
+    {
+      "name": "registry-page-2",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:28 GMT",
+      "bytes": 84485,
+      "sha256": "08714f514eb22b6a86d731c50728a9f43075bfdd44c1e251a8e52316bdb1a77a",
+      "contentType": "application/json"
+    },
+    {
+      "name": "registry-page-3",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+      "queryStripped": true,
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 12:15:28 GMT",
+      "bytes": 119666,
+      "sha256": "4afbc7b64ffe8cae3c68a1afaaaacd8b7e8c6f36b4e82c93bc81b7662f7f2029",
+      "contentType": "application/json"
+    }
+  ]
+}

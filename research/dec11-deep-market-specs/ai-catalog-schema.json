@@ -1,0 +1,136 @@
+{
+  "verdict": {
+    "specVersion": "0.9",
+    "onePointZero": "Planned final specification value. Not an alias for 0.9.",
+    "host": "optional",
+    "hostRequiredWhenPresent": [
+      "displayName"
+    ],
+    "hostOptionalMembers": [
+      "identifier",
+      "documentationUrl",
+      "logoUrl"
+    ],
+    "catalogRequired": [
+      "specVersion",
+      "entries"
+    ],
+    "catalogOptional": [
+      "host",
+      "extensions",
+      "signature",
+      "additionalSignatures"
+    ],
+    "entryRequired": [
+      "identifier",
+      "type"
+    ],
+    "entryContent": "exactly one of url or data",
+    "type": "open string",
+    "mcpEntryType": "application/mcp-server-card+json",
+    "catalogMediaType": "application/ai-catalog+json",
+    "serverCardRequired": [
+      "$schema",
+      "description",
+      "name",
+      "version"
+    ],
+    "serverCardSchemaUrl": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    "serverCardHasSpecVersion": false,
+    "serverCardHasHost": false
+  },
+  "spec": {
+    "name": "ai-spec",
+    "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/specification/ai-catalog.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 105178,
+    "sha256": "43fdd276239ca52ebc6d0d989227c005af26af7326ac8118a5b7077c5647fe3b"
+  },
+  "readme": {
+    "name": "ai-readme",
+    "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/README.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 6517,
+    "sha256": "15074ae666e7d03cb62350b4c22b68b403dd4c5646cd9ef799d034af3f83583e"
+  },
+  "example": {
+    "name": "ai-example",
+    "url": "https://raw.githubusercontent.com/Agent-Card/ai-catalog/main/specification/examples/ai-catalog.json",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:21 GMT",
+    "bytes": 2609,
+    "sha256": "2c6c0e47cdca76ff08f6b1efd8ad019ce6652231beac6fc64aa751c0e693f7d2"
+  },
+  "exampleSpecVersion": "0.9",
+  "catalogCommit": "579333fa30f843e7573deab9e2b2aa6b1b28f2a2",
+  "catalogCommitUpdated": "2026-12-10T19:29:48Z",
+  "catalogRef": {
+    "name": "gh-ai-ref",
+    "url": "https://api.github.com/repos/Agent-Card/ai-catalog/git/ref/heads/main",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:20 GMT",
+    "bytes": 340,
+    "sha256": "eced324e896f11a2b2efbad52b66173df3c01ea9d04c0c3795433e1d290692de"
+  },
+  "catalogRepo": {
+    "name": "gh-ai-catalog-repo",
+    "url": "https://api.github.com/repos/Agent-Card/ai-catalog",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:22 GMT",
+    "bytes": 6353,
+    "sha256": "31a25991db85a551fb4e5b0c023b87ed2ac5f21e2e9074dea8c3e47a8929b5b5"
+  },
+  "catalogPushedAt": "2026-12-10T19:30:27Z",
+  "catalogStars": 256,
+  "discoveryDraft": {
+    "name": "ext-discovery",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+    "bytes": 13590,
+    "sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18"
+  },
+  "discoveryExamplesSpecVersion": "1.0",
+  "serverCardSchema": {
+    "name": "ext-schema",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+    "bytes": 16893,
+    "sha256": "8d17e2236f975a55d06ec2e6ff38f888fe656d51550e0ee4714ead8c3f610128"
+  },
+  "minimalExample": {
+    "name": "ext-minimal",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/examples/ServerCard/valid/minimal.json",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+    "bytes": 196,
+    "sha256": "cbfaa438626204593dc4eae0b7d0c125cf0e925fba9ad1ee659dfd8aaf71373a"
+  },
+  "staticSchema": {
+    "name": "static-server-card-schema",
+    "url": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    "status": 404,
+    "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+    "bytes": 9379,
+    "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368"
+  },
+  "sepMarkdown": {
+    "name": "sep-2127-md",
+    "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:15:23 GMT",
+    "bytes": 18365,
+    "sha256": "3e2c6d76ad23637b4b9fa248f7825c91e9d700477fc7a0921130d698210c125a"
+  },
+  "extTreeShaField": "28db12c9b4a379489d46e49bf1bd4a991f05c9b7",
+  "extAtomNewestCommit": "28db12c9b4a379489d46e49bf1bd4a991f05c9b7",
+  "extAtomUpdated": "2026-11-19T00:11:33Z",
+  "extRepoPushedAt": "2026-12-10T12:43:05Z",
+  "extStars": 27,
+  "extLicense": "Apache-2.0",
+  "discoveryBlob": "b169a78da6729978d0ff6397ae7843f8929bc420",
+  "schemaBlob": "7da60a1e772378092c939d846bcba96a5c6492e1"
+}

@@ -1,0 +1,147 @@
+{
+  "spec": {
+    "name": "erc8004-raw",
+    "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+    "bytes": 24470,
+    "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9"
+  },
+  "eipHtml": {
+    "name": "erc8004-eip",
+    "url": "https://eips.ethereum.org/EIPS/eip-8004",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+    "bytes": 74013,
+    "sha256": "8f293d534475249fab246624438a2650ce19e2d56b7706ae7977180463f70e17"
+  },
+  "contractsReadme": {
+    "name": "erc8004-contracts-readme",
+    "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/master/README.md",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:07 GMT",
+    "bytes": 24943,
+    "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb"
+  },
+  "specBlob": "7653a80922c0bf0243669f30e7a2d4aabfe006aa",
+  "specCommit": "503591a6e80e6e1affdd6403341e25269141f046",
+  "specCommitDate": "2026-01-25T18:11:58Z",
+  "registrationType": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "domainFile": "https://{endpoint-domain}/.well-known/agent-registration.json",
+  "domainFileMinimum": [
+    "registrations"
+  ],
+  "registrationEntryRequired": [
+    "agentId",
+    "agentRegistry"
+  ],
+  "validationRequest": [
+    "validatorAddress",
+    "agentId",
+    "requestURI",
+    "requestHash"
+  ],
+  "validationRequestCaller": "owner or operator of agentId",
+  "requestHash": "keccak256 of the request payload",
+  "validationResponse": [
+    "requestHash",
+    "response",
+    "responseURI",
+    "responseHash",
+    "tag"
+  ],
+  "validationResponseMandatory": [
+    "requestHash",
+    "response"
+  ],
+  "responseRange": "uint8 0 to 100",
+  "responseUriMeaning": "optional off-chain evidence",
+  "responseHashMeaning": "commitment when the resource is not on IPFS; algorithm not named in the validation section",
+  "namedFileHash": "KECCAK-256 of file bytes, named for feedback appendResponse, not for validation responseHash",
+  "validationJsonSchema": null,
+  "readmeJsonSections": [
+    "registration file",
+    "feedback file"
+  ],
+  "readmeValidationStatus": "under active update",
+  "global": {
+    "name": "scan-global",
+    "url": "https://api.8004scan.io/api/v1/stats/global",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+    "bytes": 21000,
+    "sha256": "8201d09601311af693b7b660f89e48d49d3a188de046b619ee297b71f7607595"
+  },
+  "publicStats": {
+    "name": "scan-public-stats",
+    "url": "https://8004scan.io/api/v1/public/stats",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:08:08 GMT",
+    "bytes": 21114,
+    "sha256": "e17e38bb2bc9516811d16c2a9fbad8021fed5229fa87d9eca8648b986cb4a774"
+  },
+  "counters": {
+    "totalAgents": 2590460,
+    "totalUsers": 3696589,
+    "totalValidators": 0,
+    "totalFeedbacks": 5593123,
+    "totalValidations": 0,
+    "dailyNewAgents": 11103,
+    "dailyValidations": 0,
+    "averageValidationScore": null,
+    "publicMatchesGlobal": true,
+    "protocolDistribution": {
+      "mcp": 56596,
+      "a2a": 1707971,
+      "unknown": 825856
+    },
+    "protocolSum": 2590423,
+    "registrationStats": {
+      "total": 4822,
+      "resolved": 4306,
+      "unresolved": 516,
+      "owner_verified": 2953,
+      "reciprocal_verified": 301
+    },
+    "chainStatsLength": 60,
+    "chainAgentSum": 2574238,
+    "chainRowsHaveValidatorField": false
+  },
+  "listEndpoints404": [
+    {
+      "name": "scan-validators",
+      "url": "https://api.8004scan.io/api/v1/validators",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d"
+    },
+    {
+      "name": "scan-validators-public",
+      "url": "https://8004scan.io/api/v1/public/validators",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 12:15:24 GMT",
+      "bytes": 17236,
+      "sha256": "47df70d53ac2d77593b43d1aec865e420d47f8fda84a530616fed9cc9ed8b7f7"
+    }
+  ],
+  "site": {
+    "name": "site-8004",
+    "url": "https://www.8004.org/",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 12:21:09 GMT",
+    "bytes": 1885,
+    "sha256": "d4abecbe1f8fa546cdd78bc7b1133d6ceef3e5a1b2957d9291b0e9dc92e1f836"
+  },
+  "day1Evidence": {
+    "specRequiresJsonShape": false,
+    "readyWhen": "HTTPS GET returns one stable body. If responseHash is set, the same-document file-hash convention is keccak256 of those exact bytes. Do not put the hash inside the hashed body.",
+    "suggestedJoinKeys": [
+      "requestHash",
+      "response",
+      "tag",
+      "evidence"
+    ],
+    "suggestedJoinIsNotASpecSchema": true
+  }
+}
