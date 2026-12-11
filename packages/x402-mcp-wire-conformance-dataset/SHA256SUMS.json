@@ -1,0 +1,75 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "LICENSE-CC0",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "bytes": 1067,
+      "sha256": "666ddfed2086ffba2713729245f7267792116cc7a4bcaa543e276a908f24c021"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3715,
+      "sha256": "5a87db4c4f66dd6f7998c47778eafb55081abface11783356cecb42097b9aa50"
+    },
+    {
+      "path": "data/cors-expose.json",
+      "bytes": 4436,
+      "sha256": "1423ec410889d4d82e80cf28aa1d2c90ef09b0990fa683c57cb96be4ccc7c80b"
+    },
+    {
+      "path": "data/cross-protocol-benchmark.json",
+      "bytes": 5893,
+      "sha256": "9f55e4b59b6b4de5f14243285beae7b65c3e2d20d212814e3d96c7fdad58db97"
+    },
+    {
+      "path": "data/header-bytes.json",
+      "bytes": 14130,
+      "sha256": "8943cad4d089197dfdf24384433ab259c4a1fdf728a7453d3d654e59704e68a4"
+    },
+    {
+      "path": "data/sep-2127-migration.json",
+      "bytes": 7695,
+      "sha256": "85d82cf17964bc49e243ab1a6388132483441880f26b41e29f2584cec234830a"
+    },
+    {
+      "path": "schema/cors-expose.schema.json",
+      "bytes": 6474,
+      "sha256": "879cff59a3fa28315975f9666fc41c37c76ee87269ad6c964d489e6da8aa7445"
+    },
+    {
+      "path": "schema/cross-protocol-benchmark.schema.json",
+      "bytes": 22877,
+      "sha256": "b3049338de7e98404170931b00ccf092db29415eb59ea0703c210f96b1dd1a1f"
+    },
+    {
+      "path": "schema/header-bytes.schema.json",
+      "bytes": 15301,
+      "sha256": "1f4150aa99fcab6d10d552419e56776c0a0e3ad7d5b798b692feb210a6719242"
+    },
+    {
+      "path": "schema/json-schema-document.schema.json",
+      "bytes": 716,
+      "sha256": "acc00be3c2543651ed4fad63fe589e3ff8bb506e58cf0107bdac1f6dc0ec4b0a"
+    },
+    {
+      "path": "schema/sep-2127-migration.schema.json",
+      "bytes": 9886,
+      "sha256": "67622fc57cb6dd087e71ef8e09ee4d8d7dfd31b662caeb32292350f55f7796b9"
+    },
+    {
+      "path": "schema/sha256sums.schema.json",
+      "bytes": 1110,
+      "sha256": "2faba5bc2f952bdbb04486d9f4402163a6cb2823feb10738ff151326c561b781"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "bytes": 12543,
+      "sha256": "4cc131cc8a486d2c6447b9323dfa899b991b56ca610de4cf5adaebf9ae8769f5"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "x402-mcp-wire-conformance-dataset",
+  "version": "1.0.0",
+  "description": "CC0-1.0 measurements of x402 header size, browser CORS expose lists, MCP server cards, and public x402, MPP, and MCP registry counts. The verifier is MIT.",
+  "license": "(MIT OR CC0-1.0)",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "main": "scripts/verify.mjs",
+  "files": [
+    "LICENSE-MIT",
+    "LICENSE-CC0",
+    "README.md",
+    "SHA256SUMS.json",
+    "data",
+    "schema",
+    "scripts/verify.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/verify.test.mjs"
+  },
+  "author": "Neomorphic <contact@neomorphic.io>"
+}

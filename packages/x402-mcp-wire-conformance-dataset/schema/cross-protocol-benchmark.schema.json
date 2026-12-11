@@ -1,0 +1,866 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "license",
+    "schema_version",
+    "snapshot_date",
+    "erc8004",
+    "mpp",
+    "bazaar",
+    "mcp_registry",
+    "conformance_index"
+  ],
+  "properties": {
+    "document": {
+      "type": "string",
+      "const": "cross-protocol-benchmark"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC0-1.0"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "const": "2026-12-11"
+    },
+    "erc8004": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validators",
+        "validations",
+        "observations"
+      ],
+      "properties": {
+        "validators": {
+          "type": "integer",
+          "const": 0
+        },
+        "validations": {
+          "type": "integer",
+          "const": 0
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observed_at",
+              "date_header",
+              "endpoint",
+              "http_status",
+              "agents",
+              "feedbacks",
+              "users",
+              "validators",
+              "validations"
+            ],
+            "properties": {
+              "observed_at": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "date_header": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$"
+              },
+              "endpoint": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^https://"
+              },
+              "http_status": {
+                "type": "integer",
+                "const": 200
+              },
+              "body_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "agents": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "feedbacks": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "users": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "validators": {
+                "type": "integer",
+                "const": 0
+              },
+              "validations": {
+                "type": "integer",
+                "const": 0
+              },
+              "chains": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "chain_agent_sum": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "protocol_distribution": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "a2a",
+                  "mcp",
+                  "unknown"
+                ],
+                "properties": {
+                  "a2a": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "mcp": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unknown": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "endpoints_matched": {
+                "type": "boolean"
+              }
+            }
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "mpp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endpoint",
+        "observed_at",
+        "date_header",
+        "http_status",
+        "body_bytes",
+        "body_sha256",
+        "version",
+        "services",
+        "services_with_dates",
+        "baseline_2026_12_04"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "observed_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "date_header": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$"
+        },
+        "http_status": {
+          "type": "integer",
+          "const": 200
+        },
+        "body_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "body_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "services": {
+          "type": "integer",
+          "const": 141
+        },
+        "services_with_dates": {
+          "type": "integer",
+          "const": 0
+        },
+        "baseline_2026_12_04": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "services",
+            "body_bytes",
+            "body_sha256"
+          ],
+          "properties": {
+            "services": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "body_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "body_sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "bazaar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endpoint",
+        "x402_version",
+        "ignored_limit_query",
+        "page_limit",
+        "page_offset",
+        "reads",
+        "resources",
+        "seller_discovery_doc",
+        "bazaar_extension_doc"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "x402_version": {
+          "type": "integer",
+          "const": 2
+        },
+        "ignored_limit_query": {
+          "type": "boolean",
+          "const": true
+        },
+        "page_limit": {
+          "type": "integer",
+          "const": 20
+        },
+        "page_offset": {
+          "type": "integer",
+          "const": 0
+        },
+        "reads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observed_at",
+              "resources"
+            ],
+            "properties": {
+              "observed_at": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "date_header": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$"
+              },
+              "resources": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "resources": {
+          "type": "integer",
+          "const": 48532
+        },
+        "seller_discovery_doc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "observed_at",
+            "http_status",
+            "bytes",
+            "sha256",
+            "bytes_on_2026_12_10",
+            "sha256_on_2026_12_10",
+            "evict_count",
+            "breaking_count"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^https://"
+            },
+            "observed_at": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            },
+            "http_status": {
+              "type": "integer",
+              "const": 200
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes_on_2026_12_10": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256_on_2026_12_10": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evict_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "breaking_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "bazaar_extension_doc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "observed_at",
+            "http_status",
+            "bytes",
+            "sha256",
+            "unchanged_from"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^https://"
+            },
+            "observed_at": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            },
+            "http_status": {
+              "type": "integer",
+              "const": 200
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "unchanged_from": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        }
+      }
+    },
+    "mcp_registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endpoint",
+        "page_length_is_not_the_census",
+        "limit_1_metadata_count",
+        "limit_1_next_cursor_present",
+        "limit_1_observed_at",
+        "dec10_full_walk_total_not_recounted",
+        "partial_walk_rows",
+        "partial_walk_stamped_2026_12_11",
+        "partial_walk_stamped_2026_12_10",
+        "partial_walk_next_cursor_present",
+        "updated_since_2026_12_11_sample_rows",
+        "updated_since_2026_12_11_all_stamped_that_day",
+        "updated_since_2026_12_11_next_cursor_present",
+        "updated_since_2026_12_11_observed_at"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "page_length_is_not_the_census": {
+          "type": "boolean",
+          "const": true
+        },
+        "limit_1_metadata_count": {
+          "type": "integer",
+          "const": 1
+        },
+        "limit_1_next_cursor_present": {
+          "type": "boolean",
+          "const": true
+        },
+        "limit_1_observed_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "dec10_full_walk_total_not_recounted": {
+          "type": "integer",
+          "const": 82270
+        },
+        "partial_walk_rows": {
+          "type": "integer",
+          "const": 400
+        },
+        "partial_walk_stamped_2026_12_11": {
+          "type": "integer",
+          "const": 89
+        },
+        "partial_walk_stamped_2026_12_10": {
+          "type": "integer",
+          "const": 311
+        },
+        "partial_walk_next_cursor_present": {
+          "type": "boolean",
+          "const": true
+        },
+        "updated_since_2026_12_11_sample_rows": {
+          "type": "integer",
+          "const": 10
+        },
+        "updated_since_2026_12_11_all_stamped_that_day": {
+          "type": "boolean",
+          "const": true
+        },
+        "updated_since_2026_12_11_next_cursor_present": {
+          "type": "boolean",
+          "const": true
+        },
+        "updated_since_2026_12_11_observed_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "conformance_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "endpoint",
+        "schema_name",
+        "artifact",
+        "index_date",
+        "generated_at",
+        "refetched_at",
+        "date_header",
+        "http_status",
+        "body_bytes",
+        "body_sha256",
+        "entries",
+        "http_status_observed",
+        "measured",
+        "pass",
+        "warn",
+        "fail",
+        "delta",
+        "bazaar_header_ready",
+        "by_protocol",
+        "mcp_initialize",
+        "webmcp"
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "schema_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "const": "2026-12-03-v4"
+        },
+        "index_date": {
+          "type": "string",
+          "const": "2026-12-03"
+        },
+        "generated_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "refetched_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "date_header": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$"
+        },
+        "http_status": {
+          "type": "integer",
+          "const": 200
+        },
+        "body_bytes": {
+          "type": "integer",
+          "const": 28254
+        },
+        "body_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "entries": {
+          "type": "integer",
+          "const": 386
+        },
+        "http_status_observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "measured": {
+          "type": "integer",
+          "const": 386
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "before_targets",
+            "after_targets",
+            "added_targets",
+            "baseline_date"
+          ],
+          "properties": {
+            "before_targets": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "after_targets": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "added_targets": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "baseline_date": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        },
+        "bazaar_header_ready": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "http_402",
+            "ready",
+            "not_ready",
+            "percent"
+          ],
+          "properties": {
+            "http_402": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ready": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_ready": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "percent": {
+              "type": "number"
+            }
+          }
+        },
+        "by_protocol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x402",
+            "mcp",
+            "a2a",
+            "storefront"
+          ],
+          "properties": {
+            "x402": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "measured",
+                "pass",
+                "warn",
+                "fail",
+                "fail_percent"
+              ],
+              "properties": {
+                "measured": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pass": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warn": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "mcp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "measured",
+                "pass",
+                "warn",
+                "fail",
+                "fail_percent"
+              ],
+              "properties": {
+                "measured": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pass": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warn": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "a2a": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "measured",
+                "pass",
+                "warn",
+                "fail",
+                "fail_percent"
+              ],
+              "properties": {
+                "measured": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pass": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warn": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "storefront": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "measured",
+                "pass",
+                "warn",
+                "fail",
+                "fail_percent"
+              ],
+              "properties": {
+                "measured": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pass": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warn": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail_percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        },
+        "mcp_initialize": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "accepted",
+            "protocol_version",
+            "tools_call_sent",
+            "paid"
+          ],
+          "properties": {
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "protocol_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tools_call_sent": {
+              "type": "boolean",
+              "const": false
+            },
+            "paid": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        },
+        "webmcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fetched",
+            "live_http_200",
+            "canonical_document",
+            "deprecated_navigator",
+            "both",
+            "absent",
+            "unimplemented_percent"
+          ],
+          "properties": {
+            "fetched": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "live_http_200": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "canonical_document": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deprecated_navigator": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "both": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "absent": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unimplemented_percent": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cross-protocol-benchmark.v1",
+  "title": "x402, MPP, and MCP registry snapshot",
+  "description": "11 Dec 2026 public registry counts and the conformance index aggregate."
+}

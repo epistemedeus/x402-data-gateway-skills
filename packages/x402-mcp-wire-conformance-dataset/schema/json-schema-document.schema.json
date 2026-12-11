@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "$schema",
+    "$id",
+    "title",
+    "type"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "$id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "json-schema-document.v1",
+  "title": "JSON Schema document",
+  "description": "Every schema file in this package is a JSON object with a declared type."
+}

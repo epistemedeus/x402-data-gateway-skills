@@ -1,0 +1,133 @@
+{
+  "document": "cors-expose",
+  "license": "CC0-1.0",
+  "schema_version": 1,
+  "required_expose_names": [
+    "PAYMENT-REQUIRED",
+    "PAYMENT-RESPONSE",
+    "X-PAYMENT-RESPONSE",
+    "WWW-Authenticate",
+    "Payment-Receipt"
+  ],
+  "name_match": "case-insensitive",
+  "star_token": {
+    "names_payment_required": false,
+    "credentialed_request": "A star is a literal header name and does not expose PAYMENT-REQUIRED.",
+    "non_credentialed_request": "Fetch exposes every response header when the list contains a star and credentials mode is not include.",
+    "transport_rule": "Name the headers. A star does not cover PAYMENT-REQUIRED or PAYMENT-RESPONSE on a credentialed request."
+  },
+  "transport_spec": {
+    "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md",
+    "bytes": 10919,
+    "sha256": "7f8b046916e78ba02b986a6738c63d757613fa45e2746c8382c5b51e3aad506c",
+    "must_expose": [
+      "PAYMENT-REQUIRED",
+      "PAYMENT-RESPONSE"
+    ],
+    "expose_when_serving_v1": [
+      "X-PAYMENT-RESPONSE"
+    ],
+    "allow_header_for_the_retry": "PAYMENT-SIGNATURE",
+    "allow_header_when_serving_v1": "X-PAYMENT",
+    "www_authenticate_in_that_section": false,
+    "payment_receipt_in_that_section": false
+  },
+  "safelisted_response_headers": [
+    "Cache-Control",
+    "Content-Language",
+    "Content-Length",
+    "Content-Type",
+    "Expires",
+    "Last-Modified",
+    "Pragma"
+  ],
+  "failure_patterns": [
+    {
+      "id": "status_visible_header_hidden",
+      "what_the_browser_shows": "HTTP 402",
+      "what_get_response_header_returns": "null",
+      "cause": "PAYMENT-REQUIRED is not CORS-safelisted, and Access-Control-Expose-Headers does not name it."
+    },
+    {
+      "id": "allow_origin_present_expose_absent",
+      "cause": "Access-Control-Allow-Origin already covers the calling origin or is a star, and the expose list still omits PAYMENT-REQUIRED. The script can see the status and still cannot read the challenge."
+    },
+    {
+      "id": "expose_present_allow_origin_absent",
+      "cause": "The expose list names PAYMENT-REQUIRED and Access-Control-Allow-Origin does not cover the calling origin. The browser still hides the response."
+    },
+    {
+      "id": "curl_false_pass",
+      "cause": "curl prints PAYMENT-REQUIRED even when Access-Control-Expose-Headers omits it. A browser does not."
+    },
+    {
+      "id": "preflight_priced",
+      "cause": "OPTIONS requires payment, or Access-Control-Allow-Headers omits PAYMENT-SIGNATURE. The browser reports a network error and no status."
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "index_v4_http_402",
+      "observed_on": "2026-12-03",
+      "http_402": 133,
+      "cors_expose_headers_missing": 89,
+      "expose_finding_absent": 44,
+      "bazaar_header_ready": 127,
+      "bazaar_header_ready_and_expose_missing": 86,
+      "index_finding_count_same_code": 89
+    },
+    {
+      "id": "bazaar_ready_402_2026_12_03",
+      "observed_on": "2026-12-03",
+      "responses": 60,
+      "omits_payment_required": 42,
+      "names_payment_required": 18,
+      "allow_origin_covers_probe_and_still_omits_payment_required": 4,
+      "names_payment_required_and_omits_allow_origin": 2
+    },
+    {
+      "id": "probe_2026_12_10_all_live",
+      "observed_on": "2026-12-10",
+      "live_responses": 536,
+      "expose_header_present": 195,
+      "expose_header_absent": 341,
+      "names_payment_required": 74,
+      "names_payment_response": 69,
+      "names_www_authenticate": 128,
+      "star_token": 0,
+      "http_402": 33,
+      "http_402_names_payment_required": 15,
+      "http_402_names_payment_response": 14,
+      "http_402_names_www_authenticate": 8,
+      "x_payment_response_counted": false,
+      "payment_receipt_counted": false
+    }
+  ],
+  "gateway": {
+    "host": "agents.samedaydesk.com",
+    "observed_at": "2026-12-11T10:46:39Z",
+    "routes_observed": 5,
+    "http_status": 402,
+    "allow_origin": "*",
+    "expose_names": [
+      "PAYMENT-REQUIRED",
+      "PAYMENT-RESPONSE",
+      "X-PAYMENT-RESPONSE",
+      "WWW-Authenticate",
+      "Payment-Receipt"
+    ],
+    "mcp_get": {
+      "path": "/mcp",
+      "observed_at": "2026-12-11T10:58:47Z",
+      "http_status": 200,
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin": "*"
+    }
+  }
+}

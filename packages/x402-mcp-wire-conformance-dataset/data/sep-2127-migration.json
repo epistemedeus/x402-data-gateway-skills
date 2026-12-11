@@ -1,0 +1,214 @@
+{
+  "document": "sep-2127-migration",
+  "license": "CC0-1.0",
+  "schema_version": 1,
+  "observed_at": "2026-12-11T10:57:07Z",
+  "paths": {
+    "canonical_server_card": "Append /server-card to the MCP streamable HTTP path. Drop the query string. Do not append it to an x402 or MPP resource URL.",
+    "ai_catalog": "/.well-known/ai-catalog.json",
+    "legacy_server_card_json": "/.well-known/mcp/server-card.json",
+    "unsuffixed_server_card": "/.well-known/mcp/server-card"
+  },
+  "media_types": {
+    "server_card": "application/mcp-server-card+json",
+    "ai_catalog": "application/ai-catalog+json",
+    "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json"
+  },
+  "spec_fetches": [
+    {
+      "role": "sep_2127",
+      "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "observed_on": "2026-12-11",
+      "date_header": "Fri, 11 Dec 2026 10:57:37 GMT",
+      "http_status": 200,
+      "bytes": 18365,
+      "sha256": "3e2c6d76ad23637b4b9fa248f7825c91e9d700477fc7a0921130d698210c125a",
+      "needles": {
+        "well_known_ai_catalog_json": 2,
+        "server_card_path": 2,
+        "server_card_json": 0,
+        "deprecated": 0,
+        "mcp_server_card_media_type": 0
+      }
+    },
+    {
+      "role": "sep_2127_previous_fetch",
+      "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "observed_on": "2026-12-10",
+      "http_status": 200,
+      "bytes": 17982,
+      "sha256": "7540635a67f15c381eaafe93bc22a500b15126bcedd539428c0ac5839fb14d21",
+      "needles": {
+        "well_known_ai_catalog_json": 2,
+        "server_card_path": 2,
+        "server_card_json": 0,
+        "deprecated": 0
+      }
+    },
+    {
+      "role": "discovery_md",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+      "observed_on": "2026-12-11",
+      "date_header": "Fri, 11 Dec 2026 10:57:52 GMT",
+      "http_status": 200,
+      "bytes": 13590,
+      "sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18",
+      "unchanged_from": "2026-12-10",
+      "needles": {
+        "well_known_ai_catalog_json": 4,
+        "well_known_mcp_server_card": 1,
+        "server_card_path": 12,
+        "server_card_json": 0,
+        "deprecated": 0
+      }
+    }
+  ],
+  "five_host_result": {
+    "hosts_checked": 5,
+    "canonical_server_card_http_200": 0,
+    "ai_catalog_http_200": 0,
+    "legacy_server_card_json_http_200": 5,
+    "unsuffixed_server_card_http_200": 0,
+    "legacy_media_type_matches": 5
+  },
+  "hosts": [
+    {
+      "host": "neomorphic.io",
+      "server_name": "io.github.epistemedeus/neomorphic-commons",
+      "server_version": "1.0.0",
+      "mcp_url": "https://api.neomorphic.io/commons/mcp",
+      "remote_type": "streamable-http",
+      "protocol_versions_field_present": false,
+      "protocol_versions": [],
+      "server_card_status": 404,
+      "ai_catalog_status": 404,
+      "legacy_server_card_json_status": 200,
+      "unsuffixed_server_card_status": 404,
+      "legacy_media_type": "application/mcp-server-card+json",
+      "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "resource_get_status": 301,
+      "resource_get_path": "/mcp"
+    },
+    {
+      "host": "api.neomorphic.io",
+      "server_name": "io.github.epistemedeus/neomorphic-commons",
+      "server_version": "1.0.0",
+      "mcp_url": "https://api.neomorphic.io/commons/mcp",
+      "remote_type": "streamable-http",
+      "protocol_versions_field_present": false,
+      "protocol_versions": [],
+      "server_card_status": 404,
+      "ai_catalog_status": 404,
+      "legacy_server_card_json_status": 200,
+      "unsuffixed_server_card_status": 404,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "resource_get_status": 406,
+      "resource_get_path": "/commons/mcp",
+      "resource_get_condition": "GET without Accept: text/event-stream"
+    },
+    {
+      "host": "samedaydesk.com",
+      "server_name": "samedaydesk-agent-tools",
+      "server_version": "1.2.0",
+      "mcp_url": "https://samedaydesk.com/mcp",
+      "remote_type": "streamable-http",
+      "protocol_versions_field_present": true,
+      "protocol_versions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "server_card_status": 404,
+      "ai_catalog_status": 404,
+      "legacy_server_card_json_status": 200,
+      "unsuffixed_server_card_status": 404,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json"
+    },
+    {
+      "host": "agents.samedaydesk.com",
+      "server_name": "io.github.epistemedeus/x402-data-gateway",
+      "server_version": "1.23.55",
+      "mcp_url": "https://agents.samedaydesk.com/mcp",
+      "remote_type": "streamable-http",
+      "protocol_versions_field_present": true,
+      "protocol_versions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05",
+        "2024-10-07"
+      ],
+      "server_card_status": 404,
+      "ai_catalog_status": 404,
+      "legacy_server_card_json_status": 200,
+      "unsuffixed_server_card_status": 404,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "resource_get_status": 200,
+      "resource_get_path": "/mcp"
+    },
+    {
+      "host": "ein.llc",
+      "server_name": "io.github.epistemedeus/ein-llc",
+      "server_version": "2026.12.3",
+      "mcp_url": "https://ein.llc/mcp",
+      "remote_type": "streamable-http",
+      "protocol_versions_field_present": true,
+      "protocol_versions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ],
+      "server_card_status": 404,
+      "ai_catalog_status": 404,
+      "legacy_server_card_json_status": 200,
+      "unsuffixed_server_card_status": 404,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "card_schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "resource_get_status": 405,
+      "resource_get_path": "/mcp"
+    }
+  ],
+  "wider_sample_2026_12_10": {
+    "window_start": "2026-12-10T10:11:19Z",
+    "window_end": "2026-12-10T10:11:45Z",
+    "http_version": "HTTP/1.1",
+    "roles": [
+      {
+        "role": "server_card",
+        "urls": 45,
+        "http_200": 6,
+        "media_type_match": 2
+      },
+      {
+        "role": "ai_catalog",
+        "urls": 97,
+        "http_200": 13,
+        "media_type_match": 3
+      },
+      {
+        "role": "legacy_server_card_json",
+        "urls": 97,
+        "http_200": 21,
+        "media_type_match": 2
+      },
+      {
+        "role": "unsuffixed_server_card",
+        "urls": 97,
+        "http_200": 3,
+        "media_type_match": 0
+      }
+    ]
+  },
+  "migration_order": [
+    "Keep serving /.well-known/mcp/server-card.json with the same JSON body and media type application/mcp-server-card+json.",
+    "Add <mcp-url>/server-card with that same body and media type.",
+    "Add /.well-known/ai-catalog.json with media type application/ai-catalog+json and one entry whose URL is the canonical server card.",
+    "Leave the unsuffixed /.well-known/mcp/server-card path as a separate route. On these five hosts it returned 404 while the .json path returned 200.",
+    "Use one server name, one version, and one remote URL in both documents."
+  ]
+}

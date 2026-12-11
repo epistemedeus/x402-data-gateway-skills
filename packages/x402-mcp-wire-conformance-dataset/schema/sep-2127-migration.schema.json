@@ -1,0 +1,387 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "license",
+    "schema_version",
+    "observed_at",
+    "paths",
+    "media_types",
+    "spec_fetches",
+    "five_host_result",
+    "hosts",
+    "wider_sample_2026_12_10",
+    "migration_order"
+  ],
+  "properties": {
+    "document": {
+      "type": "string",
+      "const": "sep-2127-migration"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC0-1.0"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_server_card",
+        "ai_catalog",
+        "legacy_server_card_json",
+        "unsuffixed_server_card"
+      ],
+      "properties": {
+        "canonical_server_card": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ai_catalog": {
+          "type": "string",
+          "const": "/.well-known/ai-catalog.json"
+        },
+        "legacy_server_card_json": {
+          "type": "string",
+          "const": "/.well-known/mcp/server-card.json"
+        },
+        "unsuffixed_server_card": {
+          "type": "string",
+          "const": "/.well-known/mcp/server-card"
+        }
+      }
+    },
+    "media_types": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "server_card",
+        "ai_catalog",
+        "card_schema"
+      ],
+      "properties": {
+        "server_card": {
+          "type": "string",
+          "const": "application/mcp-server-card+json"
+        },
+        "ai_catalog": {
+          "type": "string",
+          "const": "application/ai-catalog+json"
+        },
+        "card_schema": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        }
+      }
+    },
+    "spec_fetches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "url",
+          "observed_on",
+          "http_status",
+          "bytes",
+          "sha256",
+          "needles"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://"
+          },
+          "observed_on": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "date_header": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT$"
+          },
+          "http_status": {
+            "type": "integer",
+            "const": 200
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "needles": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "well_known_ai_catalog_json": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "server_card_path": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "server_card_json": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deprecated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mcp_server_card_media_type": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "well_known_mcp_server_card": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "unchanged_from": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "five_host_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hosts_checked",
+        "canonical_server_card_http_200",
+        "ai_catalog_http_200",
+        "legacy_server_card_json_http_200",
+        "unsuffixed_server_card_http_200",
+        "legacy_media_type_matches"
+      ],
+      "properties": {
+        "hosts_checked": {
+          "type": "integer",
+          "const": 5
+        },
+        "canonical_server_card_http_200": {
+          "type": "integer",
+          "const": 0
+        },
+        "ai_catalog_http_200": {
+          "type": "integer",
+          "const": 0
+        },
+        "legacy_server_card_json_http_200": {
+          "type": "integer",
+          "const": 5
+        },
+        "unsuffixed_server_card_http_200": {
+          "type": "integer",
+          "const": 0
+        },
+        "legacy_media_type_matches": {
+          "type": "integer",
+          "const": 5
+        }
+      }
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "host",
+          "server_name",
+          "server_version",
+          "mcp_url",
+          "remote_type",
+          "protocol_versions_field_present",
+          "protocol_versions",
+          "server_card_status",
+          "ai_catalog_status",
+          "legacy_server_card_json_status",
+          "unsuffixed_server_card_status",
+          "legacy_media_type",
+          "card_schema"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "server_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "server_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mcp_url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://"
+          },
+          "remote_type": {
+            "type": "string",
+            "const": "streamable-http"
+          },
+          "protocol_versions_field_present": {
+            "type": "boolean"
+          },
+          "protocol_versions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "server_card_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "ai_catalog_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "legacy_server_card_json_status": {
+            "type": "integer",
+            "const": 200
+          },
+          "unsuffixed_server_card_status": {
+            "type": "integer",
+            "const": 404
+          },
+          "legacy_media_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "card_schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource_get_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "resource_get_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/"
+          },
+          "resource_get_condition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "wider_sample_2026_12_10": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_start",
+        "window_end",
+        "http_version",
+        "roles"
+      ],
+      "properties": {
+        "window_start": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "window_end": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "http_version": {
+          "type": "string",
+          "const": "HTTP/1.1"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "urls",
+              "http_200",
+              "media_type_match"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "urls": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "http_200": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "media_type_match": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "migration_order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 5,
+      "maxItems": 5
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sep-2127-migration.v1",
+  "title": "Final SEP-2127 server card migration record",
+  "description": "Canonical and legacy server-card paths, with the 11 Dec 2026 status of five hosts."
+}

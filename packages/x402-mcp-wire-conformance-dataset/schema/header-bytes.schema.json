@@ -1,0 +1,579 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "license",
+    "schema_version",
+    "byte_accounting",
+    "limits",
+    "taxonomy",
+    "bazaar_budget_rules",
+    "cohorts",
+    "probe_2026_12_10_all_live_responses",
+    "index_finding_counts_2026_12_03_v4",
+    "gateway_host",
+    "gateway_routes"
+  ],
+  "properties": {
+    "document": {
+      "type": "string",
+      "const": "header-bytes"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC0-1.0"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "byte_accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_bytes",
+        "line_bytes",
+        "header_block_bytes",
+        "wire_encoding"
+      ],
+      "properties": {
+        "value_bytes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_bytes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "header_block_bytes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wire_encoding": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safe_budget_bytes",
+        "safe_budget_applies_to",
+        "max_value_bytes_that_keeps_the_line_inside_the_safe_budget",
+        "value_bytes_at_6500_line_bytes",
+        "value_bytes_at_6500_band",
+        "documented_field_line_fail_bytes",
+        "max_value_bytes_at_or_under_the_8190_line",
+        "value_bytes_at_8171_line_bytes",
+        "header_block_fail_at_or_over_bytes",
+        "nginx_large_client_header_buffers_default",
+        "nginx_client_header_buffer_size_default",
+        "nginx_proxy_buffer_size_default",
+        "node_22_24_0_max_header_size_bytes",
+        "aiohttp_executed"
+      ],
+      "properties": {
+        "safe_budget_bytes": {
+          "type": "integer",
+          "const": 6500
+        },
+        "safe_budget_applies_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_value_bytes_that_keeps_the_line_inside_the_safe_budget": {
+          "type": "integer",
+          "const": 6480
+        },
+        "value_bytes_at_6500_line_bytes": {
+          "type": "integer",
+          "const": 6520
+        },
+        "value_bytes_at_6500_band": {
+          "type": "string",
+          "const": "warn"
+        },
+        "documented_field_line_fail_bytes": {
+          "type": "integer",
+          "const": 8190
+        },
+        "max_value_bytes_at_or_under_the_8190_line": {
+          "type": "integer",
+          "const": 8170
+        },
+        "value_bytes_at_8171_line_bytes": {
+          "type": "integer",
+          "const": 8191
+        },
+        "header_block_fail_at_or_over_bytes": {
+          "type": "integer",
+          "const": 8192
+        },
+        "nginx_large_client_header_buffers_default": {
+          "type": "string",
+          "const": "4 8k"
+        },
+        "nginx_client_header_buffer_size_default": {
+          "type": "string",
+          "const": "1k"
+        },
+        "nginx_proxy_buffer_size_default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_22_24_0_max_header_size_bytes": {
+          "type": "integer",
+          "const": 16384
+        },
+        "aiohttp_executed": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "bazaar_budget_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keep_extension",
+        "info_and_schema_must_be_objects",
+        "tag_cap",
+        "tag_max_chars",
+        "tag_charset",
+        "header_accept_extra_keys_on_the_gateway",
+        "facilitator_keeps_first_valid_tags",
+        "count_bytes_before_any_tag_truncation"
+      ],
+      "properties": {
+        "keep_extension": {
+          "type": "string",
+          "const": "extensions.bazaar"
+        },
+        "info_and_schema_must_be_objects": {
+          "type": "boolean",
+          "const": true
+        },
+        "tag_cap": {
+          "type": "integer",
+          "const": 5
+        },
+        "tag_max_chars": {
+          "type": "integer",
+          "const": 32
+        },
+        "tag_charset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "header_accept_extra_keys_on_the_gateway": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "facilitator_keeps_first_valid_tags": {
+          "type": "integer",
+          "const": 5
+        },
+        "count_bytes_before_any_tag_truncation": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "cohorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "observed_on",
+          "population",
+          "responses",
+          "with_payment_required_value",
+          "value_bytes",
+          "value_buckets",
+          "classes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "observed_on": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "population": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "responses": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "with_payment_required_value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value_bytes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "p10",
+              "p25",
+              "p50",
+              "p75",
+              "p90",
+              "max",
+              "percentile_method"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p10": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p25": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p50": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p75": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p90": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "percentile_method": {
+                "type": "string",
+                "const": "nearest_rank_round_n_minus_1"
+              }
+            }
+          },
+          "value_buckets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "min_bytes",
+                "max_bytes",
+                "count"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "min_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "classes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value_and_line_within_budget_block_under_8192",
+              "value_within_budget_block_at_or_over_8192",
+              "value_over_budget_line_at_or_under_8190_block_under_8192",
+              "value_over_budget_line_at_or_under_8190_block_at_or_over_8192",
+              "line_over_8190"
+            ],
+            "properties": {
+              "value_and_line_within_budget_block_under_8192": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "value_within_budget_block_at_or_over_8192": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "value_over_budget_line_at_or_under_8190_block_under_8192": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "value_over_budget_line_at_or_under_8190_block_at_or_over_8192": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "line_over_8190": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "probe_2026_12_10_all_live_responses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "live_responses",
+        "task_8192_pass",
+        "task_8192_fail",
+        "rule",
+        "passes_include_non_402",
+        "failures_are_all_http_402"
+      ],
+      "properties": {
+        "live_responses": {
+          "type": "integer",
+          "const": 536
+        },
+        "task_8192_pass": {
+          "type": "integer",
+          "const": 523
+        },
+        "task_8192_fail": {
+          "type": "integer",
+          "const": 13
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passes_include_non_402": {
+          "type": "boolean",
+          "const": true
+        },
+        "failures_are_all_http_402": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "index_finding_counts_2026_12_03_v4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header_block_over_8190",
+        "payment_required_line_over_limit",
+        "payment_required_value_over_limit",
+        "payment_required_line_near_limit",
+        "payment_required_absent"
+      ],
+      "properties": {
+        "header_block_over_8190": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payment_required_line_over_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payment_required_value_over_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payment_required_line_near_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payment_required_absent": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "gateway_host": {
+      "type": "string",
+      "const": "agents.samedaydesk.com"
+    },
+    "gateway_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route",
+          "http_status",
+          "observed_at",
+          "lengths_rechecked_at",
+          "value_sha256_changed",
+          "value_bytes",
+          "line_bytes",
+          "header_block_bytes",
+          "x402_version",
+          "extensions_bazaar",
+          "extension_keys",
+          "expose_names",
+          "allow_origin_star",
+          "schema_query_properties",
+          "example_query_keys",
+          "schema_error_key_present"
+        ],
+        "properties": {
+          "route": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/[a-z0-9./-]+$"
+          },
+          "http_status": {
+            "type": "integer",
+            "const": 402
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "lengths_rechecked_at": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "value_sha256_changed": {
+            "type": "boolean"
+          },
+          "value_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6480
+          },
+          "line_bytes": {
+            "type": "integer",
+            "minimum": 21,
+            "maximum": 6500
+          },
+          "header_block_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8191
+          },
+          "x402_version": {
+            "type": "integer",
+            "const": 2
+          },
+          "extensions_bazaar": {
+            "type": "boolean",
+            "const": true
+          },
+          "extension_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "expose_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "allow_origin_star": {
+            "type": "boolean",
+            "const": true
+          },
+          "schema_query_properties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "example_query_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "schema_error_key_present": {
+            "type": "boolean"
+          },
+          "manifest_query_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 5
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "header-bytes.v1",
+  "title": "PAYMENT-REQUIRED header byte distribution",
+  "description": "Anonymized header size cohorts and the 11 Dec 2026 gateway routes."
+}
