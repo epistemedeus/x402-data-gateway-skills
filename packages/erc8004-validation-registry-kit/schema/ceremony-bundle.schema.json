@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agentId",
+    "anonymizedRegistration",
+    "broadcast",
+    "calls",
+    "checklist",
+    "receiptBytes",
+    "registration",
+    "requestBytes",
+    "requestHash",
+    "requestURI",
+    "response",
+    "responseHash",
+    "responseURI",
+    "schema",
+    "secretsIncluded",
+    "tag",
+    "to",
+    "unsigned",
+    "validatorAddress"
+  ],
+  "properties": {
+    "schema": { "const": "neomorphic.erc8004.ceremony-bundle.v1" },
+    "broadcast": { "const": false },
+    "unsigned": { "const": true },
+    "secretsIncluded": { "const": false },
+    "to": { "$ref": "#/$defs/destination" },
+    "requestHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+    "responseHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+    "requestURI": { "type": "string", "pattern": "^(https://|ipfs://)\\S+$" },
+    "responseURI": { "type": "string", "pattern": "^(https://|ipfs://)\\S+$" },
+    "tag": {
+      "enum": [
+        "wire-conformance-v1",
+        "sep2127-v1",
+        "x402-budget-v1",
+        "mpp-challenge-v1",
+        "a2a-card-v1",
+        "mcp-safety-v1"
+      ]
+    },
+    "response": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "agentId": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "validatorAddress": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+    "requestBytes": { "type": "string", "minLength": 2 },
+    "receiptBytes": { "type": "string", "minLength": 2 },
+    "registration": { "type": "object" },
+    "anonymizedRegistration": { "type": "object" },
+    "calls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validationRequest", "validationResponse"],
+      "properties": {
+        "validationRequest": { "$ref": "#/$defs/call" },
+        "validationResponse": { "$ref": "#/$defs/call" }
+      }
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["broadcast", "items", "schema", "secretsIncluded", "source", "unsigned"],
+      "properties": {
+        "schema": { "const": "neomorphic.erc8004.ceremony-checklist.v1" },
+        "broadcast": { "const": false },
+        "unsigned": { "const": true },
+        "secretsIncluded": { "const": false },
+        "source": { "const": "templates/first-validator-ceremony-checklist.json" },
+        "items": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "pass", "text"],
+            "properties": {
+              "id": {
+                "enum": [
+                  "read-registration",
+                  "request-hash",
+                  "response-hash",
+                  "validation-tag",
+                  "destination",
+                  "local-sign",
+                  "no-key-export",
+                  "hold-broadcast"
+                ]
+              },
+              "text": { "type": "string", "minLength": 8 },
+              "pass": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "destination": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^0x[0-9a-f]{40}$" }
+      ]
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["broadcast", "data", "name", "selector", "signature", "to", "unsigned"],
+      "properties": {
+        "broadcast": { "const": false },
+        "unsigned": { "const": true },
+        "to": { "$ref": "#/$defs/destination" },
+        "name": { "type": "string", "minLength": 3 },
+        "selector": { "type": "string", "pattern": "^0x[0-9a-f]{8}$" },
+        "signature": { "type": "string", "minLength": 10 },
+        "data": { "type": "string", "pattern": "^0x[0-9a-f]+$", "minLength": 10 }
+      }
+    }
+  }
+}
