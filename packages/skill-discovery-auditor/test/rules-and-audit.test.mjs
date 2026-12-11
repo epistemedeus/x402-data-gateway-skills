@@ -244,7 +244,10 @@ test("repo auditor reads this repository skills directory without copying skill 
   assert.equal(report.skills.every((skill) => skill.findings.includes("category_missing")), true);
   assert.equal(report.installableCount, 0);
   assert.equal(report.slugCollisions.length, 0);
-  assert.equal(report.context7.present, false);
+  assert.equal(report.context7.present, true);
+  assert.equal(report.context7.ok, false);
+  assert.ok(report.context7.findings.includes("email"));
+  assert.equal(report.context7.snippetDensity.band, "dense");
   assert.deepEqual(report.categoryCoverage.used, []);
   assert.equal(report.categoryCoverage.missing.length, CLAWHUB_CATEGORY_SLUGS.length);
   for (const skill of report.skills) {
@@ -253,7 +256,7 @@ test("repo auditor reads this repository skills directory without copying skill 
   }
   const web = report.skills.find((skill) => skill.path === "skills/web-extract/SKILL.md");
   const commerce = report.skills.find((skill) => skill.path === "skills/samedaydesk-machine-commerce/SKILL.md");
-  assert.ok(web.findings.includes("en_dash"));
+  assert.deepEqual(web.findings, ["category_missing"]);
   assert.ok(commerce.findings.includes("en_dash"));
   assert.equal(report.skills.some((skill) => skill.findings.includes("email")), true);
   const packed = JSON.stringify(report);

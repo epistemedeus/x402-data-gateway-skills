@@ -714,10 +714,24 @@
       "used": []
     },
     "context7": {
-      "present": false
+      "findings": [
+        "email"
+      ],
+      "ok": false,
+      "present": true,
+      "sha256": "0e606a69262e145fca18ba3bf7e96959fb45279be892e976f3037424b46d1de5",
+      "snippetDensity": {
+        "band": "dense",
+        "descriptionChars": 165,
+        "excludeFolderCount": 9,
+        "folderCount": 18,
+        "ruleChars": 234,
+        "ruleCount": 4,
+        "rulesShare": 0.5865
+      }
     },
     "installableCount": 0,
-    "manifestSha256": "3098305e24e50fff35941a918cdcbf0fdf14c0d52fa0de671b6df1b60d0f80f9",
+    "manifestSha256": "d3971db98934d1e566b31ddccfecd6bc4e299c1195751537474a6981b110a6b6",
     "schemaVersion": "1.0.0",
     "skillCount": 32,
     "skills": [
@@ -730,7 +744,7 @@
         "installability": "blocked",
         "name": "a2a-card-lint",
         "path": "skills/a2a-card-lint/SKILL.md",
-        "sha256": "4950abc0a52e6e19b73166d6f3833f0ee2852d80c88db0c71d533928bea257a3"
+        "sha256": "c3d6c69146ca109c2cdc0e5f12113ccea8fcb1a7a91ad0056873650522b06975"
       },
       {
         "categories": [],
@@ -741,7 +755,7 @@
         "installability": "blocked",
         "name": "acp-feed-lint",
         "path": "skills/acp-feed-lint/SKILL.md",
-        "sha256": "f3a7340e9ac4f7d2c7dbae3ec1bc9f5529f5de0ac8bd19f87429678562fc776c"
+        "sha256": "8fc2e76987e40c3221f06a8ac4f4a3b3249cdf8a0aa18ad77dcda1df4f947cbb"
       },
       {
         "categories": [],
@@ -762,7 +776,7 @@
         "installability": "blocked",
         "name": "agent-storefront-lint",
         "path": "skills/agent-storefront-lint/SKILL.md",
-        "sha256": "4f792f55d1125fd4afd5c8c9dcdc9c728cc649d24eb7aaeb1ad1c516828dd8e5"
+        "sha256": "04c4427ff79686ad6ea2719148d3f9c309dce64cd34758b939804589947bf964"
       },
       {
         "categories": [],
@@ -834,7 +848,7 @@
         "installability": "blocked",
         "name": "mcp-registry-lint",
         "path": "skills/mcp-registry-lint/SKILL.md",
-        "sha256": "546ac3295a90233c09442a110d8399c57b44bd406d2f60e07c9e4b77b87603f5"
+        "sha256": "599bebda740fd069cd161c1054f2c1868ead2d0223621f40df4476b4e81d030e"
       },
       {
         "categories": [],
@@ -845,7 +859,7 @@
         "installability": "blocked",
         "name": "mcp-wire-check",
         "path": "skills/mcp-wire-check/SKILL.md",
-        "sha256": "1e0c10964618b98c35974817203f4487fa27ee9424c362d4dbb449a5dafc7000"
+        "sha256": "d632be742dddda6830283bdd438f92cdd9b141738286414120678067b87641bd"
       },
       {
         "categories": [],
@@ -877,7 +891,7 @@
         "installability": "blocked",
         "name": "neomorphic-lab-doctor",
         "path": "skills/neomorphic-lab-doctor/SKILL.md",
-        "sha256": "c05ef986a4b7db915a3928dae344dd69355f77e791472977c74f24c8af354a74"
+        "sha256": "458cb189f34bed4858dee560c00442c92cdfd632f937c9e5006daa0bbb5a5902"
       },
       {
         "categories": [],
@@ -1004,13 +1018,12 @@
       {
         "categories": [],
         "findings": [
-          "category_missing",
-          "en_dash"
+          "category_missing"
         ],
         "installability": "blocked",
         "name": "web-extract",
         "path": "skills/web-extract/SKILL.md",
-        "sha256": "def219426c43d370b5203067fc32492a85be998972c480379d4bc83255c0f16e"
+        "sha256": "6160c1ec917c15408a40df755f861127bf626d5f5241fccc999eafa3113b79e4"
       },
       {
         "categories": [],
@@ -1021,7 +1034,7 @@
         "installability": "blocked",
         "name": "webmcp-lint",
         "path": "skills/webmcp-lint/SKILL.md",
-        "sha256": "436145ef7904f76c2fd8a964a12feb01240781b6c01f347f52651eb342a4e49d"
+        "sha256": "fa3a5545a34cc09d39e7f9182c181a5ea32940faed18eed326b8a99ac4b231c4"
       },
       {
         "categories": [],
@@ -1032,7 +1045,7 @@
         "installability": "blocked",
         "name": "x402-bazaar-check",
         "path": "skills/x402-bazaar-check/SKILL.md",
-        "sha256": "770e3f8070bed562ac5403e23dcfbc337eb885ba3cbf1485e1f731da4cfd5662"
+        "sha256": "32274527be45485383b077a264702efd2aca0e942fd92e0eba8d5a547d1bd158"
       },
       {
         "categories": [],
@@ -1043,7 +1056,7 @@
         "installability": "blocked",
         "name": "x402-cors-and-tags-check",
         "path": "skills/x402-cors-and-tags-check/SKILL.md",
-        "sha256": "77e4a49b597c656624adf8856d24458b198895cb14937d029d81816532c430ee"
+        "sha256": "d5f9b5f4c43c9af2f07dbc92dd52d013d0bd3019c40671466cad83e4d24676fc"
       },
       {
         "categories": [],
@@ -1054,7 +1067,7 @@
         "installability": "blocked",
         "name": "x402-wire-watch",
         "path": "skills/x402-wire-watch/SKILL.md",
-        "sha256": "725329b05ee6eeb0c4bb90fbf3f13d32314320824030a62826f0b096c7963d77"
+        "sha256": "d17ce2814803ab4ad01c7ba09fb076f5282bd82f7c0878d47f3bb9a7d6306ec6"
       }
     ],
     "slugCollisions": []
