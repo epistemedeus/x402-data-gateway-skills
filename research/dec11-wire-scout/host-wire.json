@@ -1,0 +1,213 @@
+{
+  "canonical_final_sep2127": "0 of 5 hosts returned <mcp-url>/server-card or /.well-known/ai-catalog.json",
+  "legacy_server_card_json": "5 of 5 returned HTTP 200",
+  "observed_at": "2026-12-11T10:57:07Z",
+  "date_header": "Fri, 11 Dec 2026 10:57:07 GMT",
+  "hosts": [
+    {
+      "host": "neomorphic.io",
+      "server_card": 404,
+      "ai_catalog": 404,
+      "legacy_server_card_json": 200,
+      "legacy_media_type": "application/mcp-server-card+json",
+      "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "name": "io.github.epistemedeus/neomorphic-commons",
+      "version": "1.0.0",
+      "remote": "https://api.neomorphic.io/commons/mcp",
+      "remote_type": "streamable-http",
+      "supported_protocol_versions": null,
+      "website": "https://neomorphic.io/commons/",
+      "mcp_get": {
+        "url": "https://neomorphic.io/mcp",
+        "status": 301,
+        "location": "https://neomorphic.io/docs/",
+        "date_header": "Fri, 11 Dec 2026 10:46:37 GMT"
+      },
+      "x402_well_known": {
+        "status": 200,
+        "version": 1,
+        "resources": 0,
+        "note": "No payable resources are published at this origin."
+      }
+    },
+    {
+      "host": "api.neomorphic.io",
+      "apex": {
+        "url": "https://api.neomorphic.io/",
+        "status": 404,
+        "date_header": "Fri, 11 Dec 2026 10:57:07 GMT",
+        "body": {
+          "ok": false,
+          "error": "not_found",
+          "next": "https://neomorphic.io/start.md"
+        }
+      },
+      "server_card": 404,
+      "ai_catalog": 404,
+      "legacy_server_card_json": 200,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "name": "io.github.epistemedeus/neomorphic-commons",
+      "version": "1.0.0",
+      "remote": "https://api.neomorphic.io/commons/mcp",
+      "remote_type": "streamable-http",
+      "mcp_get": {
+        "url": "https://api.neomorphic.io/mcp",
+        "status": 404,
+        "date_header": "Fri, 11 Dec 2026 10:57:08 GMT"
+      },
+      "commons_mcp_get": {
+        "url": "https://api.neomorphic.io/commons/mcp",
+        "status": 406,
+        "date_header": "Fri, 11 Dec 2026 10:46:38 GMT",
+        "note": "GET without an event-stream Accept. A follow-up with Accept text/event-stream and MCP-Protocol-Version 2025-11-25 returned curl exit 28 and 0 bytes inside an 8 second cap."
+      },
+      "commons_server_card": 404,
+      "x402_well_known": 404,
+      "lab": {
+        "conformance_index": {
+          "url": "https://api.neomorphic.io/api/lab/v1/conformance-index",
+          "status": 200,
+          "date_header": "Fri, 11 Dec 2026 10:46:38 GMT",
+          "body_bytes": 28254,
+          "schema": "neomorphic.lab.conformance-index.v1",
+          "artifact": "2026-12-03-v4",
+          "generated_at": "2026-12-03T08:46:20Z",
+          "index_date": "2026-12-03",
+          "entries": 386,
+          "delta": {
+            "before_targets": 254,
+            "after_targets": 386,
+            "added_targets": 132,
+            "baseline_date": "2026-12-03"
+          },
+          "bazaar_header_ready": {
+            "http402": 133,
+            "ready": 127,
+            "not_ready": 6,
+            "percent": 95.5
+          },
+          "contact": "contact@neomorphic.io",
+          "note": "The endpoint is live. The artifact is the Dec 3 snapshot."
+        },
+        "doctor": {
+          "url": "https://api.neomorphic.io/api/lab/v1/doctor",
+          "status": 200,
+          "date_header": "Fri, 11 Dec 2026 10:57:07 GMT",
+          "mounted": true,
+          "schema": "neomorphic.lab.experiment-endpoint.v1",
+          "experiment_status": "building",
+          "next_review_at": "2026-12-05T18:00:00Z",
+          "note": "nextReviewAt is already past on Dec 11."
+        }
+      }
+    },
+    {
+      "host": "samedaydesk.com",
+      "role": "apex product host",
+      "server_card": 404,
+      "ai_catalog": 404,
+      "legacy_server_card_json": 200,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "name": "samedaydesk-agent-tools",
+      "version": "1.2.0",
+      "remote": "https://samedaydesk.com/mcp",
+      "remote_type": "streamable-http",
+      "supported_protocol_versions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "website": "https://samedaydesk.com",
+      "x402_well_known": 404,
+      "pricing": 404,
+      "present": [
+        "llms.txt",
+        "billing.md",
+        "skill.md",
+        "openapi.json",
+        "agent-card.json",
+        "agent registration"
+      ],
+      "agent_card": {
+        "name": "SameDayDesk",
+        "version": "1.2.0",
+        "documentation_url": "https://agents.samedaydesk.com/openapi.json"
+      }
+    },
+    {
+      "host": "agents.samedaydesk.com",
+      "role": "x402 data gateway",
+      "server_card": 404,
+      "ai_catalog": 404,
+      "legacy_server_card_json": 200,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "name": "io.github.epistemedeus/x402-data-gateway",
+      "version": "1.23.55",
+      "remote": "https://agents.samedaydesk.com/mcp",
+      "remote_type": "streamable-http",
+      "supported_protocol_versions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05",
+        "2024-10-07"
+      ],
+      "website": "https://agents.samedaydesk.com/",
+      "mcp_get": {
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:58:47 GMT",
+        "content_type": "application/json; charset=utf-8",
+        "access_control_allow_origin": "*",
+        "access_control_expose_headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt"
+      },
+      "x402_well_known": {
+        "status": 200,
+        "x402_version": 2,
+        "items": 27
+      },
+      "actions": {
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:46:38 GMT",
+        "actions": 25,
+        "free_recipes": 2,
+        "service": "SameDayDesk machine commerce gateway"
+      },
+      "pricing": {
+        "status": 404,
+        "next": "/.well-known/x402"
+      },
+      "billing_md": 404
+    },
+    {
+      "host": "ein.llc",
+      "server_card": 404,
+      "ai_catalog": 404,
+      "legacy_server_card_json": 200,
+      "legacy_media_type": "application/mcp-server-card+json; charset=utf-8",
+      "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+      "name": "io.github.epistemedeus/ein-llc",
+      "version": "2026.12.3",
+      "remote": "https://ein.llc/mcp",
+      "remote_type": "streamable-http",
+      "supported_protocol_versions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ],
+      "website": "https://ein.llc/start.md",
+      "mcp_get": {
+        "status": 405,
+        "date_header": "Fri, 11 Dec 2026 10:58:47 GMT",
+        "content_type": "application/problem+json; charset=utf-8",
+        "allow": "POST"
+      },
+      "x402_well_known": 404,
+      "note": "Formation-guide prose on llms.txt is not a SameDayDesk price list."
+    }
+  ]
+}

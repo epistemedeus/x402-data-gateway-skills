@@ -1,0 +1,39 @@
+{
+  "scout": "dec11-wire-scout",
+  "track": "phase2-track-5a-wave1",
+  "branch": "research/dec11-gpt-action-wire-scout",
+  "base_commit": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "window_utc": {
+    "start": "2026-12-11T10:46:37Z",
+    "end": "2026-12-11T10:59:29Z"
+  },
+  "methods": [
+    "GET"
+  ],
+  "post_requests": 0,
+  "paid": false,
+  "posted": false,
+  "pr_submitted": false,
+  "qa_marker": "X-Pilot-QA: 1",
+  "probe_identity": "cursor-fleet-readonly/1.0 (contact@neomorphic.io)",
+  "contact": "contact@neomorphic.io",
+  "omitted": [
+    "payment header values",
+    "payee values",
+    "asset contract addresses",
+    "checkout URLs",
+    "forum handles",
+    "agent registration ids",
+    "raw query strings that embed sample addresses"
+  ],
+  "files": [
+    "SYNTHESIS.md",
+    "manifest.json",
+    "gpt-retirement.json",
+    "bug-shapes.json",
+    "host-wire.json",
+    "payment-402.json",
+    "catalog.json",
+    "registries.json"
+  ]
+}

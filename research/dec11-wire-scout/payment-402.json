@@ -1,0 +1,222 @@
+{
+  "method": "GET HTTP/1.1, Accept-Encoding identity, Origin https://example.com",
+  "encoding": "PAYMENT-REQUIRED value is base64 JSON. A raw JSON parse of the header fails. Prefix eyJ4NDAyVmVy decodes to the start of an x402Version object.",
+  "byte_method": "Value bytes are the header value after the colon and one leading space. Field-line bytes add the name, the colon-space, and the CRLF, which is value bytes plus 20 for this header name. Header-block bytes are the status line, field lines, and the terminating blank line, from the 10:46:39 GMT dump.",
+  "bands": {
+    "pass_value_at_most": 6500,
+    "warn_value": "6501-8190",
+    "fail_above": 8190,
+    "task_fail_if_any_above": 8192
+  },
+  "hash_note": "Value lengths matched between 10:46:39 GMT and 10:55:52 GMT. SHA-256 of the value changed, so the header carries a varying field. Lengths are the stable measurement. Raw values were not stored.",
+  "body_vs_header": "The JSON body and the decoded header both carry extensions.bazaar. Header accept extra keys are name and version. The body extra also includes serviceName SameDayDesk and a tags array of length 5. Payee and asset fields are present. Their values were not stored.",
+  "routes": [
+    {
+      "url": "https://agents.samedaydesk.com/commerce/payment-offer-preflight",
+      "status": 402,
+      "date_header_lengths": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "date_header_decode": "Fri, 11 Dec 2026 10:55:52 GMT",
+      "value_bytes": 4720,
+      "line_bytes": 4740,
+      "header_block_bytes": 6270,
+      "band": "PASS",
+      "sha256_1046": "a429273e7748acfb51fdbbfda2187a95a1f3a68603a489af264e35b8615fcd77",
+      "sha256_1055": "5f609286d18b2aa4d014e0bc4a87a42eec48186de39ae759ff3deef26814629d",
+      "x402_version": 2,
+      "bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "error_present": true,
+      "amount_atomic": "5000",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "max_timeout_seconds": 300,
+      "asset_name": "USD Coin",
+      "schema_query_properties": [
+        "url"
+      ],
+      "schema_query_required": [
+        "url"
+      ],
+      "example_query_keys": [
+        "url"
+      ],
+      "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+      "access_control_allow_origin": "*"
+    },
+    {
+      "url": "https://agents.samedaydesk.com/commerce/seller-integrity-audit",
+      "status": 402,
+      "date_header_lengths": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "date_header_decode": "Fri, 11 Dec 2026 10:55:52 GMT",
+      "value_bytes": 4924,
+      "line_bytes": 4944,
+      "header_block_bytes": 6437,
+      "band": "PASS",
+      "sha256_1046": "4f6722ba2a2369f8decbabad378a7935fcfaee7f4f7783e8865a3ba2703c8d87",
+      "sha256_1055": "b3ba878ad153059fba62e1f56173b7ec7721d47f7c619943beaec3c19df962ee",
+      "x402_version": 2,
+      "bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "error_present": false,
+      "amount_atomic": "10000",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "max_timeout_seconds": 300,
+      "asset_name": "USD Coin",
+      "schema_query_properties": [
+        "method",
+        "origin",
+        "referral",
+        "requireBazaar",
+        "requiredPaths",
+        "route"
+      ],
+      "schema_query_required": [
+        "origin",
+        "route"
+      ],
+      "example_query_keys": [
+        "origin",
+        "route"
+      ],
+      "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+      "access_control_allow_origin": "*"
+    },
+    {
+      "url": "https://agents.samedaydesk.com/commerce/contract-qualified-search",
+      "status": 402,
+      "date_header_lengths": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "date_header_decode": "Fri, 11 Dec 2026 10:55:52 GMT",
+      "value_bytes": 4912,
+      "line_bytes": 4932,
+      "header_block_bytes": 6433,
+      "band": "PASS",
+      "sha256_1046": "a3409a7b3458d6d9037a674cf4bac1bfae57d68b335fd7b9277928d7f8858183",
+      "sha256_1055": "dea677e4e4170c70123a232c3a38472d576a046ed29a0ec7169f738ebc32cfb5",
+      "x402_version": 2,
+      "bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "error_present": true,
+      "amount_atomic": "10000",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "max_timeout_seconds": 300,
+      "asset_name": "USD Coin",
+      "schema_query_properties": [
+        "limit",
+        "maxPriceDisplayUnits",
+        "query",
+        "requiredPaths"
+      ],
+      "schema_query_required": [
+        "query",
+        "requiredPaths"
+      ],
+      "example_query_keys": [
+        "query",
+        "requiredPaths"
+      ],
+      "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+      "access_control_allow_origin": "*"
+    },
+    {
+      "url": "https://agents.samedaydesk.com/chain/transaction-receipt",
+      "status": 402,
+      "date_header_lengths": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "date_header_decode": "Fri, 11 Dec 2026 10:55:52 GMT",
+      "value_bytes": 4880,
+      "line_bytes": 4900,
+      "header_block_bytes": 6388,
+      "band": "PASS",
+      "sha256_1046": "784076085f2dea8394e26b632ba6b7216d6f6dff9c2b094aa0bdc36eeed9e413",
+      "sha256_1055": "cf575fa57454ce941d332966328821b8f686403d6d7b18a9b0d22ef861aa2bf5",
+      "x402_version": 2,
+      "bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "error_present": true,
+      "amount_atomic": "2000",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "max_timeout_seconds": 300,
+      "asset_name": "USD Coin",
+      "schema_query_properties": [
+        "network",
+        "transactionHash"
+      ],
+      "schema_query_required": [
+        "transactionHash"
+      ],
+      "example_query_keys": [
+        "transactionHash"
+      ],
+      "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+      "access_control_allow_origin": "*"
+    },
+    {
+      "url": "https://agents.samedaydesk.com/distribution/agent-surface-budget-audit",
+      "status": 402,
+      "date_header_lengths": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "date_header_decode": "Fri, 11 Dec 2026 10:55:52 GMT",
+      "value_bytes": 4608,
+      "line_bytes": 4628,
+      "header_block_bytes": 6142,
+      "band": "PASS",
+      "sha256_1046": "9160759581a2bf97fd7e0b770cdc5ac726fcf616c1886e6cff722d3a09fdc75f",
+      "sha256_1055": "4c8e83d7108df0d9e59fff4b85376f368a8619d23ed96af58789dec514c2f5b0",
+      "x402_version": 2,
+      "bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "error_present": true,
+      "amount_atomic": "10000",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "max_timeout_seconds": 300,
+      "asset_name": "USD Coin",
+      "schema_query_properties": [
+        "origin"
+      ],
+      "schema_query_required": [
+        "origin"
+      ],
+      "example_query_keys": [
+        "origin"
+      ],
+      "manifest_resource_query_names": [
+        "mcpBudgetBytes",
+        "mcpPath",
+        "openApiBudgetBytes",
+        "openApiPath",
+        "origin",
+        "surfaceMode"
+      ],
+      "note": "The 402 bazaar schema lists origin only. The same route's resource URL on /.well-known/x402 still carries six query names.",
+      "expose": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, WWW-Authenticate, Payment-Receipt",
+      "access_control_allow_origin": "*"
+    }
+  ]
+}

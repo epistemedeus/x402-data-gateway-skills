@@ -1,0 +1,266 @@
+{
+  "apex_usd_offers": {
+    "host": "samedaydesk.com",
+    "sources": [
+      "https://samedaydesk.com/llms.txt",
+      "https://samedaydesk.com/billing.md",
+      "https://samedaydesk.com/skill.md",
+      "https://samedaydesk.com/.well-known/agent-card.json"
+    ],
+    "pricing_route": {
+      "url": "https://samedaydesk.com/pricing",
+      "status": 404,
+      "date_header": "Fri, 11 Dec 2026 10:46:38 GMT"
+    },
+    "x402_route": {
+      "url": "https://samedaydesk.com/.well-known/x402",
+      "status": 404
+    },
+    "offers": [
+      {
+        "id": "agent_workflow",
+        "cents": 14900,
+        "currency": "usd",
+        "checkout_path": "/checkout?offer=agent_workflow"
+      },
+      {
+        "id": "agent_front_door",
+        "cents": 24900,
+        "currency": "usd",
+        "checkout_path": "/care/buy?offer=agent_front_door"
+      },
+      {
+        "id": "agent_mcp_server",
+        "cents": 34900,
+        "currency": "usd",
+        "checkout_path": "/checkout?offer=agent_mcp_server"
+      },
+      {
+        "id": "machine_payment_route",
+        "cents": 49900,
+        "currency": "usd",
+        "checkout_path": "/care/buy?offer=machine_payment_route"
+      },
+      {
+        "id": "agent_storefront",
+        "cents": 99900,
+        "currency": "usd",
+        "checkout_path": "/care/buy?offer=agent_storefront"
+      },
+      {
+        "id": "keep_it_working",
+        "cents": 10000,
+        "currency": "usd",
+        "interval": "month",
+        "checkout_path": "/care/buy?offer=keep_it_working"
+      },
+      {
+        "id": "seller_conformance_report",
+        "cents": 49000,
+        "currency": "usd",
+        "path": "/x402/seller-conformance"
+      }
+    ],
+    "skill_md_extra": {
+      "name": "Fix Pack",
+      "amount_usd": 39,
+      "checkout_url_stored": false
+    },
+    "disallowed_low_tier_49_present": false
+  },
+  "gateway_usdc": {
+    "host": "agents.samedaydesk.com",
+    "service": "SameDayDesk machine commerce gateway",
+    "manifest_url": "https://agents.samedaydesk.com/.well-known/x402",
+    "manifest_fetched_at": "2026-12-11T10:56:40Z",
+    "x402_version": 2,
+    "items": 27,
+    "last_updated_unix": 1796986600,
+    "last_updated_utc": "2026-12-11T10:56:40Z",
+    "last_updated_note": "The unix field converted to the same second as the fetch. It is a request-time stamp.",
+    "actions_url": "https://agents.samedaydesk.com/api/actions",
+    "actions_len": 25,
+    "actions_price_reread": "priceUsdc and priceAtomicUsdc matched the manifest amounts for all 25 action routes",
+    "free_recipes": [
+      {
+        "method": "POST",
+        "route": "/recipes/page-change",
+        "charged": false
+      },
+      {
+        "method": "GET",
+        "route": "/recipes/careers-board-cold",
+        "charged": false
+      }
+    ],
+    "manifest_only_routes": [
+      {
+        "method": "GET",
+        "path": "/commerce/ein-intake-precheck",
+        "amount_atomic": "1000"
+      },
+      {
+        "method": "GET",
+        "path": "/gateway/commerce/payment-offer-preflight",
+        "amount_atomic": "5000"
+      }
+    ],
+    "actions": [
+      {
+        "method": "GET",
+        "path": "/extract",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      },
+      {
+        "method": "GET",
+        "path": "/read",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      },
+      {
+        "method": "GET",
+        "path": "/scan",
+        "amount_atomic": "200000",
+        "price_usdc": 0.2
+      },
+      {
+        "method": "GET",
+        "path": "/schemaforge",
+        "amount_atomic": "250000",
+        "price_usdc": 0.25
+      },
+      {
+        "method": "GET",
+        "path": "/enrich",
+        "amount_atomic": "50000",
+        "price_usdc": 0.05
+      },
+      {
+        "method": "GET",
+        "path": "/wallet-enrich",
+        "amount_atomic": "50000",
+        "price_usdc": 0.05
+      },
+      {
+        "method": "GET",
+        "path": "/deep-audit",
+        "amount_atomic": "250000",
+        "price_usdc": 0.25
+      },
+      {
+        "method": "GET",
+        "path": "/defi/morpho-position",
+        "amount_atomic": "20000",
+        "price_usdc": 0.02
+      },
+      {
+        "method": "GET",
+        "path": "/defi/morpho-protection",
+        "amount_atomic": "100000",
+        "price_usdc": 0.1
+      },
+      {
+        "method": "GET",
+        "path": "/defi/morpho-market-underwrite",
+        "amount_atomic": "250000",
+        "price_usdc": 0.25
+      },
+      {
+        "method": "GET",
+        "path": "/defi/morpho-preliquidation-replay",
+        "amount_atomic": "100000",
+        "price_usdc": 0.1
+      },
+      {
+        "method": "GET",
+        "path": "/work/opportunity-preflight",
+        "amount_atomic": "50000",
+        "price_usdc": 0.05
+      },
+      {
+        "method": "GET",
+        "path": "/distribution/agent-discoverability-audit",
+        "amount_atomic": "50000",
+        "price_usdc": 0.05
+      },
+      {
+        "method": "GET",
+        "path": "/commerce/payment-offer-preflight",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      },
+      {
+        "method": "GET",
+        "path": "/commerce/settlement-proof",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      },
+      {
+        "method": "GET",
+        "path": "/chain/transaction-receipt",
+        "amount_atomic": "2000",
+        "price_usdc": 0.002
+      },
+      {
+        "method": "GET",
+        "path": "/chain/solana-transaction-receipt",
+        "amount_atomic": "2000",
+        "price_usdc": 0.002
+      },
+      {
+        "method": "POST",
+        "path": "/security/wallet-policy-conformance",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "POST",
+        "path": "/security/stateful-wallet-policy-conformance",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "GET",
+        "path": "/commerce/seller-integrity-audit",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "GET",
+        "path": "/commerce/contract-qualified-search",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "GET",
+        "path": "/distribution/agent-surface-budget-audit",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "GET",
+        "path": "/data/careers-board",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      },
+      {
+        "method": "POST",
+        "path": "/extract/batch",
+        "amount_atomic": "10000",
+        "price_usdc": 0.01
+      },
+      {
+        "method": "POST",
+        "path": "/lockfile-pin-delta",
+        "amount_atomic": "5000",
+        "price_usdc": 0.005
+      }
+    ]
+  },
+  "ownership": {
+    "samedaydesk.com": "USD offer catalog, MCP name samedaydesk-agent-tools, llms.txt, billing.md, skill.md, openapi.json, agent card. No x402 manifest.",
+    "agents.samedaydesk.com": "USDC action catalog, 27-item x402 manifest, HTTP 402 routes, gateway OpenAPI and MPP OpenAPI.",
+    "ein.llc": "Separate formation product. Its public pages are not SameDayDesk tiers."
+  }
+}

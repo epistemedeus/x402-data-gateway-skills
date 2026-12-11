@@ -1,0 +1,271 @@
+{
+  "erc8004": {
+    "validators": 0,
+    "validations": 0,
+    "dec4_baseline_cited_by_index": {
+      "agents_about": 2568742,
+      "feedbacks": 4842391,
+      "validators": 0
+    },
+    "observations": [
+      {
+        "url": "https://api.8004scan.io/api/v1/stats/global",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+        "body_bytes": 20997,
+        "total_agents": 2590297,
+        "total_feedbacks": 5593102,
+        "total_validators": 0,
+        "total_validations": 0,
+        "total_users": 3696400,
+        "chain_stats_len": 60,
+        "chain_agents_sum": 2574112,
+        "protocol_distribution": {
+          "a2a": 1707902,
+          "mcp": 56596,
+          "unknown": 825799
+        }
+      },
+      {
+        "url": "https://8004scan.io/api/v1/public/stats",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:50:18 GMT",
+        "total_agents": 2590303,
+        "total_feedbacks": 5593102,
+        "total_validators": 0,
+        "total_validations": 0,
+        "total_users": 3696408,
+        "note": "Earlier follow-up. Endpoints disagreed by a few agents."
+      },
+      {
+        "urls": [
+          "https://api.8004scan.io/api/v1/stats/global",
+          "https://8004scan.io/api/v1/public/stats"
+        ],
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:56:17 GMT",
+        "total_agents": 2590317,
+        "total_feedbacks": 5593104,
+        "total_validators": 0,
+        "total_validations": 0,
+        "total_users": 3696425,
+        "note": "Both endpoints matched at this minute."
+      }
+    ],
+    "www_redirect": {
+      "url": "https://www.8004scan.io/api/v1/public/stats",
+      "status": 308,
+      "date_header": "Fri, 11 Dec 2026 10:46:39 GMT"
+    }
+  },
+  "tempo_mpp": {
+    "services": {
+      "url": "https://mpp.dev/api/services",
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:58:04 GMT",
+      "body_bytes": 591738,
+      "body_sha256": "80993d7c3c67d9b5f8f0376dba23698652c5f57ea9565ec87730cdc5fee148a0",
+      "services_len": 141,
+      "version": 1,
+      "dated_count": 0,
+      "brand_hits": [],
+      "dec4_baseline": {
+        "services": 144,
+        "body_bytes": 595961,
+        "body_sha256": "d763c3dd33f45c280298eabc6b4f9a9470ef94a18404cff18a17f9412218f0ea"
+      }
+    },
+    "pull_1334": {
+      "url": "https://github.com/tempoxyz/mpp/pull/1334",
+      "api": "https://api.github.com/repos/tempoxyz/mpp/pulls/1334",
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:56:17 GMT",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "title": "feat(directory): add SameDayDesk payment checks",
+      "comments": 1,
+      "created_at": "2026-12-03T20:12:50Z",
+      "updated_at": "2026-12-03T21:55:50Z",
+      "closed_at": null,
+      "note": "No Dec 11 movement. SameDayDesk is absent from the live services catalog. The pull request body was not copied."
+    }
+  },
+  "mcp_registry": {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "page_count_is_not_the_total": {
+      "request": "limit=1&version=latest",
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "metadata_count": 1,
+      "next_cursor_present": true
+    },
+    "updated_since_dec10_first_page": {
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+      "rows": 100,
+      "stamped_2026_12_11": 29,
+      "stamped_2026_12_10": 70,
+      "next_cursor_present": true
+    },
+    "partial_walk": {
+      "rows": 400,
+      "stamped_2026_12_11": 89,
+      "stamped_2026_12_10": 311,
+      "next_cursor_present": true,
+      "pilot_namespace_hits": 0,
+      "note": "Lower bound from a four-page walk in this scout. Not a recount of the Dec 10 total of 82270."
+    },
+    "updated_since_dec11_sample": {
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:57:29 GMT",
+      "metadata_count": 10,
+      "next_cursor_present": true,
+      "rows": [
+        {
+          "name": "ag.rainbow/swap",
+          "version": "1.0.0",
+          "updated_at": "2026-12-11T06:38:14.373847Z"
+        },
+        {
+          "name": "ai.agilex.service/docs",
+          "version": "1.11.0",
+          "updated_at": "2026-12-11T10:10:27.13932Z"
+        },
+        {
+          "name": "ai.aistlabs/aistlabs",
+          "version": "1.88.0",
+          "updated_at": "2026-12-11T10:45:45.059587Z"
+        },
+        {
+          "name": "ai.anywhereintelligence/switchboard",
+          "version": "1.1.128",
+          "updated_at": "2026-12-11T10:47:32.497817Z"
+        },
+        {
+          "name": "ai.azwell.apps.cytric/cytrix",
+          "version": "1.2.0",
+          "updated_at": "2026-12-11T06:46:13.402984Z"
+        },
+        {
+          "name": "ai.botpatch/issues",
+          "version": "0.3.0",
+          "updated_at": "2026-12-11T02:11:34.596806Z"
+        },
+        {
+          "name": "ai.cappz/cappz-market",
+          "version": "16.10.3",
+          "updated_at": "2026-12-11T03:59:12.462101Z"
+        },
+        {
+          "name": "ai.confs/confs-ai",
+          "version": "1.3.0",
+          "updated_at": "2026-12-11T08:42:44.032802Z"
+        }
+      ]
+    }
+  },
+  "bazaar": {
+    "search": [
+      {
+        "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search?query=samedaydesk.com",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+        "confirmed_again": "Fri, 11 Dec 2026 10:56:17 GMT",
+        "resources": 5,
+        "partial_results": false,
+        "search_method": "hybrid",
+        "x402_version": 2,
+        "dec10_audit_resources": 4,
+        "paths": [
+          "/read",
+          "/chain/transaction-receipt",
+          "/commerce/payment-offer-preflight",
+          "/distribution/agent-surface-budget-audit",
+          "/commerce/contract-qualified-search"
+        ],
+        "last_updated_min": "2026-12-04T03:01:56.554Z",
+        "last_updated_max": "2026-12-10T13:42:20.37Z",
+        "note": "The fifth resource, /read, was indexed on Dec 10. It is not a Dec 11 index event."
+      },
+      {
+        "query": "neomorphic.io",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+        "resources": 0,
+        "partial_results": false
+      },
+      {
+        "query": "ein.llc",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+        "resources": 0,
+        "partial_results": false
+      }
+    ],
+    "resources_page": {
+      "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1",
+      "status": 200,
+      "ignored_limit": true,
+      "pagination_at_1046": {
+        "limit": 20,
+        "offset": 0,
+        "total": 48528
+      },
+      "pagination_at_1056": {
+        "date_header": "Fri, 11 Dec 2026 10:56:18 GMT",
+        "limit": 20,
+        "offset": 0,
+        "total": 48532
+      },
+      "x402_version": 2,
+      "note": "No Dec 10 global total was stored, so there is no whole-catalog delta versus Dec 10."
+    },
+    "docs": [
+      {
+        "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:57:38 GMT",
+        "body_bytes": 21350,
+        "body_sha256": "d86f15e66859132acdeb225fdb5a36e159f6b3d376143a98d01902e624590fb9",
+        "dec10_body_bytes": 20969,
+        "dec10_sha256": "99a1952e9da6b848f948b7cfff4a739b136456aa2e9320454682a4ed0c287c81",
+        "evict": 0,
+        "breaking": 0
+      },
+      {
+        "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:57:52 GMT",
+        "body_bytes": 25617,
+        "body_sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+        "unchanged_vs_dec10": true
+      },
+      {
+        "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:57:37 GMT",
+        "body_bytes": 18365,
+        "body_sha256": "3e2c6d76ad23637b4b9fa248f7825c91e9d700477fc7a0921130d698210c125a",
+        "dec10_body_bytes": 17982,
+        "dec10_sha256": "7540635a67f15c381eaafe93bc22a500b15126bcedd539428c0ac5839fb14d21",
+        "needles": {
+          "/.well-known/ai-catalog.json": 2,
+          "/server-card": 2,
+          "server-card.json": 0,
+          "deprecated": 0,
+          "application/mcp-server-card+json": 0
+        },
+        "breaking_hit": "The single hit is the generic sentence that breaking changes require a new extension identifier."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+        "status": 200,
+        "date_header": "Fri, 11 Dec 2026 10:57:52 GMT",
+        "body_bytes": 13590,
+        "body_sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18",
+        "unchanged_vs_dec10": true
+      }
+    ]
+  }
+}

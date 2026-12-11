@@ -1,0 +1,115 @@
+{
+  "observed_date_header": "Fri, 11 Dec 2026 10:59:29 GMT",
+  "articles": [
+    {
+      "url": "https://help.openai.com/en/articles/20001519",
+      "also_fetched": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "status": 200,
+      "visible_updated": "8 days ago",
+      "html_byte_length_moved_during_scout": true,
+      "sentences": [
+        "Custom GPTs are scheduled to retire on Dec 11, 2026.",
+        "FedRAMP workspaces and affected Enterprise workspaces with a qualifying, approved deferral have a retirement date of Feb 28, 2027.",
+        "A retirement deferral by itself does not preserve eligibility to create new GPTs.",
+        "Oct 26, 2026: New GPT creation ended for affected Enterprise workspaces, with the exception of FedRAMP workspaces.",
+        "Migration uses the GPT's latest published version. Drafts and unpublished edits do not transfer.",
+        "After a GPT is migrated, the original remains usable until retirement but becomes read-only.",
+        "GPT custom actions do not transfer through the migration workflow. Features that depend on them will not work in the plugin until you set up a replacement.",
+        "Rebuilding the connection may require a custom MCP server."
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts",
+      "status": 200,
+      "visible_updated": "4 days ago",
+      "sentences": [
+        "A GPT can use either apps or actions, but not both at the same time.",
+        "If the flag is omitted, GET operations default to false and all other HTTP methods default to true.",
+        "true requires user approval every time the action runs and removes the Always allow option. false offers an Always allow option.",
+        "If no domains are allowed, you cannot use actions.",
+        "Actions are not available for Pro mode. The model selector shows only non-Pro models that support actions.",
+        "Custom actions do not transfer automatically when a GPT is migrated to a plugin.",
+        "API key authentication can be Basic, Bearer, or Custom header. OAuth is the user-account option.",
+        "The live article does not mention oneOf, anyOf, allOf, a 1 MB schema cap, or a 30 operation cap."
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt",
+      "status": 200,
+      "visible_updated": "yesterday",
+      "sentences": [
+        "A GPT can use either apps or actions, but not both at the same time.",
+        "The page uses the phrase December 11 for the standard retirement date."
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      "status": 200,
+      "date_header": "Fri, 11 Dec 2026 10:58:10 GMT",
+      "content_type": "text/markdown; charset=utf-8",
+      "body_bytes": 7022,
+      "body_sha256": "cbfba73eda4418a3bc6c6fba9edab5ba3a0dab54a4133bae0d33fa30b68d34fe",
+      "sentence": "Tools without readOnlyHint are treated as write actions."
+    }
+  ],
+  "community": [
+    {
+      "url": "https://community.openai.com/t/custom-gpt-retirement-why-are-plus-subscribers-losing-existing-api-integration-capabilities/1424179.json",
+      "status": 200,
+      "created_at": "2026-12-02T21:49:58.280Z",
+      "last_posted_at": "2026-12-02T21:49:58.369Z",
+      "posts_count": 1,
+      "shape": "Plus subscriber reports a read-only REST action and the migration warning that custom-action features will not work. No later reply was in the topic."
+    },
+    {
+      "url": "https://community.openai.com/t/custom-gpt-plugin-migration-removed-critical-action-integration-with-no-supported-credential-replacement/1403291.json",
+      "status": 200,
+      "created_at": "2026-10-04T21:01:50.399Z",
+      "last_posted_at": "2026-11-18T15:04:51.339Z",
+      "posts_count": 2,
+      "shape": "A working Action used a custom API-key header. After migration, bearer token env var is documented and the plugin creator has no owner secret field. The Nov 18 reply says the authentication blocker is still under review."
+    },
+    {
+      "url": "https://community.openai.com/t/skill-only-plugins-acceptance/1425945.json",
+      "status": 200,
+      "created_at": "2026-12-05T23:11:40.222Z",
+      "last_posted_at": "2026-12-09T10:55:25.080Z",
+      "posts_count": 5,
+      "shape": "Upload message: skills-only plugins are not being accepted. A Dec 8 reply says ChatGPT supports skills-only plugins and cannot confirm whether the restriction is temporary. A Dec 9 post confirms the same upload message."
+    },
+    {
+      "url": "https://community.openai.com/t/clarification-needed-custom-gpt-migration-path-for-personal-plus-accounts/1397897.json",
+      "status": 200,
+      "created_at": "2026-09-15T20:39:45.784Z",
+      "last_posted_at": "2026-11-03T18:43:15.298Z",
+      "posts_count": 6,
+      "shape": "Actions do not migrate. Rebuild as a supported app or custom MCP. Plan notes in the thread: skills documented for Business, Enterprise, Healthcare, and Edu; full MCP limited to Business and Enterprise or Edu; Pro has read and fetch via developer mode."
+    },
+    {
+      "url": "https://community.openai.com/t/custom-gpts-action-openapi-3-0-specification-limited-support-oneof-anyof-allof/581015.json",
+      "status": 200,
+      "created_at": "2024-01-10T15:06:13.292Z",
+      "last_posted_at": "2024-10-10T10:40:52.349Z",
+      "posts_count": 8,
+      "shape": "Historical. oneOf, anyOf, and allOf can internal-error on paste or drop composed properties at execution. Not a Dec 11 post. The Dec 11 help page does not restate this limit."
+    },
+    {
+      "url": "https://community.openai.com/t/actions-openapi-limitations/934785.json",
+      "status": 200,
+      "created_at": "2024-09-10",
+      "last_posted_at": "2024-09-10",
+      "posts_count": 1,
+      "shape": "Historical claim of a 1 MB schema cap and a 30 operation cap. The Dec 11 help page does not restate either cap."
+    },
+    {
+      "url": "https://community.openai.com/t/openai-s-custom-gpt-plugin-migration-raises-access-concerns/1399984.json",
+      "status": 200,
+      "created_at": "2026-09-23T00:04:51.404Z",
+      "last_posted_at": "2026-12-10T12:35:01.434Z",
+      "posts_count": 115,
+      "print_true_status": 422,
+      "shape": "Still active on Dec 10. No Dec 11 post was captured. print=true returned HTTP 422. Post bodies were not stored."
+    }
+  ],
+  "github_issue_search": "Reviewed GitHub issue searches did not isolate a primary OpenAI issue or a concrete Dec 11 OpenAPI schema failure. The concrete reports are on the OpenAI Developer Community."
+}

@@ -1,0 +1,88 @@
+{
+  "consumers": [
+    "track1-gpt-action-to-mcp",
+    "track4-sofa-tils"
+  ],
+  "shapes": [
+    {
+      "id": "actions-do-not-transfer",
+      "evidence_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "Custom actions do not transfer. Features that depend on them will not work in the plugin until a replacement is set up. The FAQ says rebuilding may require a custom MCP server.",
+      "test_hint": "Track 1 must emit a new MCP server. An import that keeps the old operations is a failed migration."
+    },
+    {
+      "id": "published-snapshot-then-readonly",
+      "evidence_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "Migration uses the latest published version. Drafts and unpublished edits do not transfer. After migration the original stays usable until retirement and becomes read-only.",
+      "test_hint": "Convert the published snapshot. Surface a warning when the source has unpublished edits."
+    },
+    {
+      "id": "retirement-still-scheduled",
+      "evidence_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "At 10:59 UTC on Dec 11 the FAQ still says Custom GPTs are scheduled to retire that day. The visible updated line says 8 days ago. FedRAMP and an approved Enterprise deferral use Feb 28, 2027, and a deferral does not keep new-GPT creation. Enterprise creation ended Oct 26, 2026, except FedRAMP.",
+      "test_hint": "TIL must not claim a completed hard shutdown. Branch expected behavior by plan and deferral."
+    },
+    {
+      "id": "omitted-consequential-defaults-by-method",
+      "evidence_url": "https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "Omitted x-openai-isConsequential: GET defaults to false and every other method defaults to true. true removes Always allow. false offers Always allow.",
+      "test_hint": "Never collapse methods into one tool. Map GET false to readOnlyHint and other methods to a confirmation or destructive hint."
+    },
+    {
+      "id": "custom-header-auth-not-portable",
+      "evidence_url": "https://community.openai.com/t/custom-gpt-plugin-migration-removed-critical-action-integration-with-no-supported-credential-replacement/1403291.json",
+      "http_status": 200,
+      "observed_at": "2026-11-18T15:04:51.339Z",
+      "shape": "API key auth may be Basic, Bearer, or a custom header. A production Action used a custom header. The plugin path documents a bearer token env var and has no owner secret field.",
+      "test_hint": "Flag non-portable auth. Do not place a secret in the MCP URL."
+    },
+    {
+      "id": "plus-plan-gap",
+      "evidence_url": "https://community.openai.com/t/custom-gpt-retirement-why-are-plus-subscribers-losing-existing-api-integration-capabilities/1424179.json",
+      "http_status": 200,
+      "observed_at": "2026-12-02T21:49:58.369Z",
+      "shape": "A Plus subscriber hits the migration warning that action features will not work, and private remote MCP is not the Plus replacement. Related plan notes are in topic 1397897, last post 2026-11-03.",
+      "test_hint": "Emit a plan warning when the source GPT is a Plus account with actions."
+    },
+    {
+      "id": "apps-xor-actions",
+      "evidence_url": "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "A GPT can use either apps or actions, but not both at the same time. The actions article repeats the same sentence.",
+      "test_hint": "Reject a source that declares both an app connection and actions, or split them into two plugins."
+    },
+    {
+      "id": "missing-readonly-hint-is-a-write",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:58:10Z",
+      "shape": "ChatGPT respects readOnlyHint. Tools without this hint are treated as write actions.",
+      "test_hint": "Set readOnlyHint on every converted tool. A missing hint is a write."
+    },
+    {
+      "id": "skill-only-upload-rejected",
+      "evidence_url": "https://community.openai.com/t/skill-only-plugins-acceptance/1425945.json",
+      "http_status": 200,
+      "observed_at": "2026-12-09T10:55:25.080Z",
+      "shape": "A skills-only plugin upload can be rejected with the message that skills-only plugins are not being accepted. A Dec 8 reply says ChatGPT supports skills-only plugins and cannot confirm whether the restriction is temporary.",
+      "test_hint": "A converter that emits instructions and no tools can hit this upload failure. Last captured post is Dec 9, not Dec 11."
+    },
+    {
+      "id": "valid-schema-still-cannot-run",
+      "evidence_url": "https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts",
+      "http_status": 200,
+      "observed_at": "2026-12-11T10:59:29Z",
+      "shape": "A valid schema still cannot run when zero action domains are allowlisted, and Pro mode hides action-capable models. Composition keywords oneOf, anyOf, and allOf are a 2024 community failure mode, last post 2024-10-10, and are not restated on the Dec 11 help page.",
+      "test_hint": "Check the domain allowlist and the model mode before blaming the schema. Reject or flatten composition with an explicit error. Do not cite a 1 MB cap or a 30 operation cap as a Dec 11 fact."
+    }
+  ]
+}
