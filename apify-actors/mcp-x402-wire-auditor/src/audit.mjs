@@ -5,6 +5,11 @@ import { badgeUrlFor, repairFields, repairFor, WIRE_CHECK_URL } from './repair.m
 const HOST_EVENT = 'host-audited';
 const LINE_LIMIT = 8190;
 const WARN_LIMIT = 6500;
+const LLMS_STORE_BYTES = 131072;
+const LLMS_COUNT_CAP = 262144;
+const LLMS_BYTE_BUDGET = 100000;
+const LLMS_OVERSIZE_PENALTY = 15;
+const DISCOVERY_REPAIR_URL = 'https://samedaydesk.com/care/buy?offer=agent_front_door';
 const BIDI = /[\u202A-\u202E\u2066-\u2069\u200B-\u200F\uFEFF]/;
 const LOCAL_URL = /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::\d+)?(?:[/?#]|$)/i;
 
@@ -192,6 +197,69 @@ function namedDoc(result, extraOk) {
   return { status: result?.status ?? null, name, ok };
 }
 
+function formatGrouped(value) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function llmsText(result) {
+  if (!result || result.status !== 200) return false;
+  const body = String(result.body || '').trim();
+  if (!body) return false;
+  const head = body.slice(0, 240).toLowerCase();
+  if (head.startsWith('<!doctype') || head.startsWith('<html') || head.includes('<head>')) return false;
+  return true;
+}
+
+function llmsByteLength(result) {
+  if (result && Number.isSafeInteger(result.byteLength) && result.byteLength >= 0) return result.byteLength;
+  return Buffer.byteLength(result?.body || '');
+}
+
+function llmsPresence(result) {
+  const pass = llmsText(result);
+  const status = result?.status ?? 0;
+  return {
+    id: 'llms_txt',
+    status,
+    pass,
+    detail: pass ? 'HTTP 200 text' : `HTTP ${status}`,
+  };
+}
+
+function llmsOversizedCheck(result) {
+  const byteLength = llmsByteLength(result);
+  const oversized = Boolean(result && result.status === 200 && byteLength > LLMS_BYTE_BUDGET);
+  if (!oversized) {
+    const detail = result && result.status === 200
+      ? `HTTP 200, ${formatGrouped(byteLength)} bytes within the 100,000 byte budget.`
+      : 'No oversized llms.txt. The 100,000 byte budget applies to HTTP 200.';
+    return {
+      id: 'llms_txt_oversized',
+      pass: true,
+      skipped: false,
+      points: 0,
+      earned: 0,
+      detail,
+      ...(result && result.status === 200 ? { byteLength } : {}),
+    };
+  }
+  const detail = [
+    `context-bloat: ${formatGrouped(byteLength)} bytes > 100,000 byte budget.`,
+    'Keep /llms.txt as a compact index under 100 KB and put verbose docs at /llms-full.txt.',
+    'Keep an index in the first 80,000 characters.',
+    `Discovery repair: One line for your customers' AI (${DISCOVERY_REPAIR_URL}).`,
+  ].join(' ');
+  return {
+    id: 'llms_txt_oversized',
+    pass: false,
+    skipped: false,
+    points: LLMS_OVERSIZE_PENALTY,
+    earned: -LLMS_OVERSIZE_PENALTY,
+    detail,
+    byteLength,
+  };
+}
+
 function paymentCheck(result) {
   const value = result?.headers?.get?.('payment-required') || null;
   const sizes = headerBytes(value);
@@ -280,7 +348,7 @@ function applyPoints(checks, preflight) {
 
 async function auditEndpoint(pageUrl, settings, options) {
   const origin = new URL(pageUrl).origin;
-  const [catalogResult, cardResult, agentCard, legacyAgent, registration, payment] = await Promise.all([
+  const [catalogResult, cardResult, agentCard, legacyAgent, registration, payment, llmsResult] = await Promise.all([
     fetchJson(new URL('/.well-known/ai-catalog.json', origin).href, options),
     firstJson([
       new URL('/mcp/server-card', origin).href,
@@ -290,6 +358,13 @@ async function auditEndpoint(pageUrl, settings, options) {
     fetchJson(new URL('/.well-known/agent.json', origin).href, options),
     fetchJson(new URL('/.well-known/agent-registration.json', origin).href, options),
     fetchPublic(pageUrl, { ...options, accept: '*/*', maxBytes: 200_000 }),
+    fetchPublic(new URL('/llms.txt', origin).href, {
+      ...options,
+      accept: 'text/plain, text/markdown, */*;q=0.1',
+      maxBytes: LLMS_STORE_BYTES,
+      countCap: LLMS_COUNT_CAP,
+      measure: true,
+    }),
   ]);
   const a2aResult = agentCard.json ? agentCard : legacyAgent;
   const catalog = catalogCheck(catalogResult);
@@ -307,6 +382,8 @@ async function auditEndpoint(pageUrl, settings, options) {
     ok: Array.isArray(registrationList),
   };
   const x402 = paymentCheck(payment);
+  const llmsTxt = llmsPresence(llmsResult);
+  const llmsTxtOversized = llmsOversizedCheck(llmsResult);
   const chatDocuments = [catalogResult.json, cardResult.json, a2aResult.json, registration.json].filter(Boolean);
   const blockers = settings.checkChatGptPreflight
     ? blockersFor({
@@ -322,6 +399,8 @@ async function auditEndpoint(pageUrl, settings, options) {
     a2aAgentCard: a2a,
     erc8004Registration: registrationCheck,
     x402,
+    llmsTxt,
+    llmsTxtOversized,
     chatGptPreflight: { enabled: settings.checkChatGptPreflight, blockers },
   };
   const scored = applyPoints({
@@ -332,6 +411,9 @@ async function auditEndpoint(pageUrl, settings, options) {
     x402,
     chatGpt: checks.chatGptPreflight,
   }, settings.checkChatGptPreflight);
+  const penalty = llmsTxtOversized.pass ? 0 : LLMS_OVERSIZE_PENALTY;
+  const score = Math.max(0, scored.score - penalty);
+  const earnedPoints = Math.max(0, scored.earned - penalty);
   const failures = [];
   if (!catalog.ok) failures.push('Publish /.well-known/ai-catalog.json with specVersion 0.9 or 1.0 and at least one entry that sets url or data, not both.');
   if (!catalog.hostDisplayName) failures.push('Add host.displayName when the catalog includes a host object.');
@@ -341,14 +423,15 @@ async function auditEndpoint(pageUrl, settings, options) {
   if (!registrationCheck.ok) failures.push('Publish /.well-known/agent-registration.json with a registrations array.');
   if (!x402.ok) failures.push('Return HTTP 402 with a JSON object in PAYMENT-REQUIRED, and keep the header line at or under 8190 bytes.');
   if (x402.corsApplies && !x402.corsExposesPaymentHeaders) failures.push('Set Access-Control-Expose-Headers to name PAYMENT-REQUIRED and PAYMENT-RESPONSE. A bare star does not count.');
+  if (!llmsTxtOversized.pass) failures.push('Keep /llms.txt as a compact index under 100 KB and put verbose docs at /llms-full.txt. Keep an index in the first 80,000 characters.');
   for (const blocker of blockers) failures.push(blocker.message);
   const repair = repairFor(checks);
   return toDatasetItem({
     url: pageUrl,
     origin,
-    score: scored.score,
-    grade: scored.grade,
-    earnedPoints: scored.earned,
+    score,
+    grade: grade(score),
+    earnedPoints,
     applicablePoints: scored.applicable,
     catalogStatus: catalog.status,
     serverCardStatus: serverCard.status,

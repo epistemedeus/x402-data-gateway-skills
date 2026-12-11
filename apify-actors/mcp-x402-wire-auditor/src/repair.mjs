@@ -39,6 +39,7 @@ export const REPAIR_TIERS = {
   cors_missing_payment_required: PAID_RAIL,
   x402_header_over_6500: PAID_RAIL,
   x402_header_overflow_8192: PAID_RAIL,
+  llms_txt_oversized: FRONT_DOOR,
   x402_missing_bazaar_extension: {
     usd: 999,
     offerId: 'agent_storefront',
@@ -80,6 +81,9 @@ export function repairFor(checks) {
   if (card?.tools && card.tools.ok === false) pushCode(codes, 'mcp_missing_readonly_hint');
   if (checks?.a2aAgentCard && checks.a2aAgentCard.ok === false) {
     pushCode(codes, 'a2a_invalid_or_missing_card');
+  }
+  if (checks?.llmsTxtOversized && checks.llmsTxtOversized.pass === false) {
+    pushCode(codes, 'llms_txt_oversized');
   }
   if (payment?.over6500) pushCode(codes, 'x402_header_over_6500');
   if (payment?.over8190) pushCode(codes, 'x402_header_overflow_8192');
