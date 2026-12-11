@@ -1,7 +1,8 @@
 import { classifyUrl, fetchPublic } from './http.mjs';
 import { fixesFor } from './fixes.mjs';
+import { badgeUrlFor, repairFields, repairFor, WIRE_CHECK_URL } from './repair.mjs';
 
-const PAGE_EVENT = 'endpoint-audited';
+const HOST_EVENT = 'host-audited';
 const LINE_LIMIT = 8190;
 const WARN_LIMIT = 6500;
 const BIDI = /[\u202A-\u202E\u2066-\u2069\u200B-\u200F\uFEFF]/;
@@ -195,9 +196,11 @@ function paymentCheck(result) {
   const value = result?.headers?.get?.('payment-required') || null;
   const sizes = headerBytes(value);
   let jsonObject = false;
+  let bazaarPresent = false;
   if (value) {
     const parsed = parseJson(value);
     jsonObject = parsed.ok;
+    bazaarPresent = jsonObject && parsed.value?.extensions?.bazaar != null;
   }
   const over6500 = (sizes.valueBytes != null && sizes.valueBytes > WARN_LIMIT) || (sizes.lineBytes != null && sizes.lineBytes > WARN_LIMIT);
   const over8190 = (sizes.valueBytes != null && sizes.valueBytes > LINE_LIMIT) || (sizes.lineBytes != null && sizes.lineBytes > LINE_LIMIT);
@@ -208,6 +211,7 @@ function paymentCheck(result) {
     paymentRequiredBytes: sizes.valueBytes,
     paymentRequiredLineBytes: sizes.lineBytes,
     jsonObject,
+    bazaarPresent,
     over6500,
     over8190,
     corsExposesPaymentHeaders: corsOk,
@@ -338,7 +342,8 @@ async function auditEndpoint(pageUrl, settings, options) {
   if (!x402.ok) failures.push('Return HTTP 402 with a JSON object in PAYMENT-REQUIRED, and keep the header line at or under 8190 bytes.');
   if (x402.corsApplies && !x402.corsExposesPaymentHeaders) failures.push('Set Access-Control-Expose-Headers to name PAYMENT-REQUIRED and PAYMENT-RESPONSE. A bare star does not count.');
   for (const blocker of blockers) failures.push(blocker.message);
-  return {
+  const repair = repairFor(checks);
+  return toDatasetItem({
     url: pageUrl,
     origin,
     score: scored.score,
@@ -351,12 +356,73 @@ async function auditEndpoint(pageUrl, settings, options) {
     registrationStatus: registrationCheck.status,
     paymentRequiredLineBytes: x402.paymentRequiredLineBytes,
     blockerCount: blockers.length,
+    badgeUrl: badgeUrlFor(pageUrl),
+    wireCheckUrl: WIRE_CHECK_URL,
+    ...repairFields(repair),
     checks,
     fixSnippets: settings.includeFixSnippets ? fixesFor(failures) : null,
     error: null,
     charged: false,
     fetchedAt: new Date().toISOString(),
-  };
+  });
+}
+
+export const OUTPUT_KEYS = [
+  'url',
+  'origin',
+  'score',
+  'grade',
+  'earnedPoints',
+  'applicablePoints',
+  'catalogStatus',
+  'serverCardStatus',
+  'a2aStatus',
+  'registrationStatus',
+  'paymentRequiredLineBytes',
+  'blockerCount',
+  'badgeUrl',
+  'wireCheckUrl',
+  'repairUsd',
+  'repairName',
+  'repairOffer',
+  'repairCheckoutUrl',
+  'checks',
+  'fixSnippets',
+  'repair',
+  'charged',
+  'error',
+  'fetchedAt',
+];
+
+export function toDatasetItem(item) {
+  const out = {};
+  for (const key of OUTPUT_KEYS) out[key] = item[key] === undefined ? null : item[key];
+  return out;
+}
+
+function rejectedItem(url, reason) {
+  return toDatasetItem({
+    url,
+    origin: null,
+    score: 0,
+    grade: 'F',
+    earnedPoints: 0,
+    applicablePoints: 0,
+    catalogStatus: null,
+    serverCardStatus: null,
+    a2aStatus: null,
+    registrationStatus: null,
+    paymentRequiredLineBytes: null,
+    blockerCount: 0,
+    badgeUrl: badgeUrlFor(url),
+    wireCheckUrl: WIRE_CHECK_URL,
+    ...repairFields(null),
+    checks: null,
+    fixSnippets: null,
+    error: reason,
+    charged: false,
+    fetchedAt: new Date().toISOString(),
+  });
 }
 
 function roomFor(result, eventName) {
@@ -376,50 +442,40 @@ export async function run(input, runtime, options = {}) {
     checkChatGptPreflight: input?.checkChatGptPreflight !== false,
     includeFixSnippets: input?.includeFixSnippets !== false,
   };
-  const started = await runtime.charge({ eventName: 'actor-start', idempotencyKey: 'actor-start' });
-  if (started.chargedCount !== 1) {
-    runtime.log.warning('Spending limit is below the actor start price. No endpoints were audited.');
-    return;
-  }
   const planned = [];
   for (const raw of accepted) {
     const classified = classifyUrl(raw, fetchOptions);
     if (!classified.ok) {
-      await runtime.pushData({
-        url: raw,
-        origin: null,
-        score: 0,
-        grade: 'F',
-        earnedPoints: 0,
-        applicablePoints: 0,
-        catalogStatus: null,
-        serverCardStatus: null,
-        a2aStatus: null,
-        registrationStatus: null,
-        paymentRequiredLineBytes: null,
-        blockerCount: 0,
-        checks: null,
-        fixSnippets: null,
-        error: classified.reason,
-        charged: false,
-        fetchedAt: new Date().toISOString(),
-      });
+      await runtime.pushData(rejectedItem(raw, classified.reason));
       continue;
     }
     planned.push(classified.url.href);
   }
-  runtime.log.info(`Auditing ${planned.length} endpoints.`);
-  let budget = started;
+  runtime.log.info(`Auditing ${planned.length} hosts.`);
+  let budget = null;
+  let audited = 0;
   for (const pageUrl of planned) {
-    if (roomFor(budget, PAGE_EVENT) < 1) break;
+    if (budget == null && typeof runtime.canAfford === 'function' && !runtime.canAfford([HOST_EVENT])) {
+      runtime.log.warning('Spending limit is below one audited host. No hosts were billed.');
+      break;
+    }
+    if (budget != null && roomFor(budget, HOST_EVENT) < 1) break;
     const item = await auditEndpoint(pageUrl, settings, fetchOptions);
     const charge = await runtime.charge({
-      eventName: PAGE_EVENT,
-      idempotencyKey: `endpoint:${pageUrl}`,
+      eventName: HOST_EVENT,
+      idempotencyKey: `host:${pageUrl}`,
     });
-    item.charged = charge.chargedCount === 1;
+    if (charge.chargedCount !== 1) {
+      runtime.log.warning('Spending limit reached. This host was not billed.');
+      break;
+    }
+    item.charged = true;
+    audited += 1;
     await runtime.pushData(item);
     budget = charge;
-    if (charge.chargedCount !== 1 || roomFor(charge, PAGE_EVENT) < 1) return;
+    if (roomFor(charge, HOST_EVENT) < 1) break;
+  }
+  if (audited === 0) {
+    throw new Error('No hosts were audited. Empty run is free.');
   }
 }

@@ -27,7 +27,7 @@ const SKILLS = [
 
 const EM = '\u2014';
 const EN = '\u2013';
-const PRICE = '$' + '49';
+const PRICE = new RegExp('\\$' + '49(?:\\.00)?\\b');
 const BAD_EMAILS = ['contact@' + 'samedaydesk.com', 'support@' + 'ein.llc'];
 const OTHER_BRAND = 'Neomorphic' + ' LLC';
 const FLOATING = '@' + 'latest';
@@ -178,7 +178,7 @@ for (const [relative, text] of texts) {
     if (BRAND_ALLOW.has(relative)) seenBrand.add(relative);
     else fail(`${relative} contains a non-canonical legal name`);
   }
-  if (text.includes(PRICE)) fail(`${relative} contains the retired price fixture`);
+  if (PRICE.test(text)) fail(`${relative} contains the retired price fixture`);
   for (const email of BAD_EMAILS) {
     if (text.includes(email)) fail(`${relative} contains ${email}`);
   }

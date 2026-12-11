@@ -1,15 +1,8 @@
 {
-  "actor-start": {
-    "eventTitle": "Actor start",
-    "eventDescription": "Charged once when the run starts with at least one endpoint.",
-    "eventPriceUsd": 0.01,
-    "isOneTimeEvent": true,
-    "isPrimaryEvent": false
-  },
-  "endpoint-audited": {
-    "eventTitle": "Endpoint audited",
-    "eventDescription": "Charged once for each endpoint audited and written to the dataset. 1,000 audits cost $10.00.",
-    "eventPriceUsd": 0.01,
+  "host-audited": {
+    "eventTitle": "Host audited",
+    "eventDescription": "Charged once for each host audited and saved to the dataset. A host is a public endpoint whose discovery files and payment response were read. Invalid, private, and non-HTTPS URLs are free. An empty run, with zero hosts audited, charges $0. This Actor does not charge actor-start, apify-actor-start, or apify-default-dataset-item. The price is $0.005 per host. 1,000 hosts cost $5.00.",
+    "eventPriceUsd": 0.005,
     "isOneTimeEvent": false,
     "isPrimaryEvent": true
   }

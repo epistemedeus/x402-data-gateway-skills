@@ -30,13 +30,13 @@ export const FIX_SNIPPETS = {
   ]
 }`,
   repairUrl: 'https://samedaydesk.com',
-  labUrl: 'https://neomorphic.io',
+  labUrl: 'https://neomorphic.io/lab/wire-check',
 };
 
 export function fixesFor(failures) {
   return {
     ...FIX_SNIPPETS,
     apply: failures,
-    repairNote: 'SameDayDesk can patch this host for you: https://samedaydesk.com',
+    repairNote: 'SameDayDesk repair tiers are $149, $249, $349, $499, and $999: https://samedaydesk.com',
   };
 }
