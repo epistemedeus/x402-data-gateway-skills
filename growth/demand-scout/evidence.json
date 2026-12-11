@@ -1,0 +1,3570 @@
+{
+  "read_window_pacific": "Friday, Dec 11, 2026, about 7:12 AM to 7:22 AM",
+  "method": "Read-only GET. No payment header and no wallet signature. x402scan settled dollars are total_amount divided by 1,000,000 (USDC, 6 decimals). MPPScan volume fields are already in dollars. Bazaar est_usd is l30DaysTotalCalls times the listed USDC amount. That product is not settled volume. A listed amount can be a ceiling, which is why Bitrefill's $1,000 invoice route estimates far above the origin's settled total.",
+  "x402scan": {
+    "source": "https://www.x402scan.com/",
+    "http_date": "Fri, 11 Dec 2026 15:17:56 GMT",
+    "overall_past_30_days": {
+      "transactions": 8690725,
+      "settled_usd": 2233656.8,
+      "settled_atomic": 2233656799205,
+      "buyers": 41382,
+      "sellers": 13108,
+      "latest_block": "2026-12-11T14:45:38.000Z"
+    },
+    "latest_bucket": {
+      "start": "2026-12-11T09:00:00.000Z",
+      "transactions": 57593,
+      "settled_usd": 13678.89,
+      "buyers": 1858,
+      "sellers": 789
+    },
+    "largest_buckets": [
+      {
+        "start": "2026-12-10T18:00:00.000Z",
+        "settled_usd": 143276.48,
+        "transactions": 113557,
+        "buyers": 3317
+      },
+      {
+        "start": "2026-11-17T00:00:00.000Z",
+        "settled_usd": 134934.48,
+        "transactions": 152594,
+        "buyers": 3397
+      },
+      {
+        "start": "2026-11-27T00:00:00.000Z",
+        "settled_usd": 109298.95,
+        "transactions": 224381,
+        "buyers": 3657
+      },
+      {
+        "start": "2026-12-09T12:00:00.000Z",
+        "settled_usd": 106447.15,
+        "transactions": 171172,
+        "buyers": 3247
+      },
+      {
+        "start": "2026-11-18T21:00:00.000Z",
+        "settled_usd": 105219.71,
+        "transactions": 190735,
+        "buyers": 3325
+      }
+    ],
+    "tx_sorted_slice": {
+      "raw_objects": 704,
+      "unique_origins": 352,
+      "minimum_transactions": 22,
+      "settled_usd": 411650.84,
+      "transactions": 7476542,
+      "sort": "tx_count descending, timeframe 30, page_size 400, deduped by origin"
+    },
+    "top_settled": [
+      {
+        "origin": "https://laso.finance",
+        "title": "Laso Finance | Crypto Prepaid Cards & Gift Cards",
+        "transactions": 447,
+        "settled_usd": 230604.19,
+        "buyers": 94,
+        "latest_block": "2026-12-11T14:04:23.000Z",
+        "chains": [
+          "base",
+          "solana"
+        ],
+        "avg_usd": 515.893
+      },
+      {
+        "origin": "https://ax1.vc",
+        "title": "AX1 \u00c2\u00b7 Research, capital, and infra for early consumer teams",
+        "transactions": 4603885,
+        "settled_usd": 87402.19,
+        "buyers": 6097,
+        "latest_block": "2026-12-11T14:55:37.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.019
+      },
+      {
+        "origin": "https://x402.dtelecom.org",
+        "title": "dTelecom x402 Gateway \u00e2\u0080\u0094 Communication & AI APIs",
+        "transactions": 16394,
+        "settled_usd": 35697.2,
+        "buyers": 30,
+        "latest_block": "2026-12-11T14:53:24.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 2.1775
+      },
+      {
+        "origin": "https://www.api-xpay.com",
+        "title": "X Pay",
+        "transactions": 1268562,
+        "settled_usd": 18416.77,
+        "buyers": 444,
+        "latest_block": "2026-12-11T14:31:53.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0145
+      },
+      {
+        "origin": "https://x402.clashofcoins.com",
+        "title": "Clash of Coins",
+        "transactions": 214539,
+        "settled_usd": 9228.96,
+        "buyers": 1128,
+        "latest_block": "2026-12-11T14:55:37.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.043
+      },
+      {
+        "origin": "https://api.venice.ai",
+        "title": "Venice API Docs",
+        "transactions": 1787,
+        "settled_usd": 7149.98,
+        "buyers": 84,
+        "latest_block": "2026-12-11T14:31:45.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 4.0011
+      },
+      {
+        "origin": "https://sol.blockrun.ai",
+        "title": "BlockRun on Solana \u00e2\u0080\u0094 pay-per-request AI, settled in USDC",
+        "transactions": 415801,
+        "settled_usd": 3530.45,
+        "buyers": 177,
+        "latest_block": "2026-12-11T14:10:39.000Z",
+        "chains": [
+          "solana"
+        ],
+        "avg_usd": 0.0085
+      },
+      {
+        "origin": "https://win.oneshotagent.com",
+        "title": "OneShot Agent API",
+        "transactions": 117884,
+        "settled_usd": 3336.34,
+        "buyers": 83,
+        "latest_block": "2026-12-11T14:54:27.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0283
+      },
+      {
+        "origin": "https://v.botpay.network",
+        "title": "BotPay x402 Video Access API",
+        "transactions": 22725,
+        "settled_usd": 2270.79,
+        "buyers": 345,
+        "latest_block": "2026-12-11T06:45:08.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0999
+      },
+      {
+        "origin": "http://blockrun.ai",
+        "title": "BlockRun \u00e2\u0080\u0094 The routing &amp; payment layer for AI",
+        "transactions": 67731,
+        "settled_usd": 2150.83,
+        "buyers": 441,
+        "latest_block": "2026-12-11T14:54:19.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0318
+      },
+      {
+        "origin": "https://api.bitrefill.com",
+        "title": "Bitrefill x402",
+        "transactions": 994,
+        "settled_usd": 1523.24,
+        "buyers": 78,
+        "latest_block": "2026-12-11T14:03:26.000Z",
+        "chains": [
+          "base",
+          "solana"
+        ],
+        "avg_usd": 1.5324
+      },
+      {
+        "origin": "https://stableenrich.dev",
+        "title": "StableEnrich",
+        "transactions": 60688,
+        "settled_usd": 1287.87,
+        "buyers": 238,
+        "latest_block": "2026-12-11T14:54:08.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0212
+      },
+      {
+        "origin": "https://claw402.ai",
+        "title": "Claw402 \u00e2\u0080\u0094 Payments for every API call",
+        "transactions": 216200,
+        "settled_usd": 736.87,
+        "buyers": 134,
+        "latest_block": "2026-12-11T14:53:18.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.0034
+      },
+      {
+        "origin": "https://apiv2.laevitas.ch",
+        "title": "Laevitas API V2",
+        "transactions": 1202,
+        "settled_usd": 630.9,
+        "buyers": 23,
+        "latest_block": "2026-12-11T14:30:04.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.5249
+      },
+      {
+        "origin": "https://gofrantic.com",
+        "title": "Frantic: live bounties for AI agents",
+        "transactions": 66,
+        "settled_usd": 620.58,
+        "buyers": 4,
+        "latest_block": "2026-12-10T18:53:45.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 9.4027
+      },
+      {
+        "origin": "https://proof.taifoon.dev",
+        "title": "Taifoon Proof",
+        "transactions": 29241,
+        "settled_usd": 555.29,
+        "buyers": 68,
+        "latest_block": "2026-12-11T14:53:18.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.019
+      },
+      {
+        "origin": "https://agent.pocket.network",
+        "title": "Agentic Portal - x402/MPP APIs | Pocket Network",
+        "transactions": 108288,
+        "settled_usd": 541.76,
+        "buyers": 175,
+        "latest_block": "2026-12-11T14:55:25.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.005
+      },
+      {
+        "origin": "https://api.messari.io",
+        "title": "Messari API \u00e2\u0080\u0094 The Institutional Standard for Crypto Data",
+        "transactions": 2153,
+        "settled_usd": 540.75,
+        "buyers": 11,
+        "latest_block": "2026-12-11T14:40:34.000Z",
+        "chains": [
+          "base"
+        ],
+        "avg_usd": 0.2512
+      }
+    ]
+  },
+  "bazaar": {
+    "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?type=http&limit=100",
+    "http_date": "Fri, 11 Dec 2026 15:19:11 GMT",
+    "reported_total": 48737,
+    "rows_raw": 48738,
+    "unique_urls": 48735,
+    "errors": 0,
+    "sum_calls_30d": 4773946,
+    "sum_listed_gross_usd": 150350.26,
+    "call_bands": {
+      "100k_calls_and_up": 12,
+      "10k_to_99999": 22,
+      "1k_to_9999": 91,
+      "100_to_999": 267,
+      "10_to_99": 2388,
+      "1_to_9": 45483,
+      "zero": 472
+    },
+    "listed_price_bands_usdc": {
+      "5_and_up": 85,
+      "1_to_under_5": 372,
+      "0.05_to_under_1": 4049,
+      "0.01_to_under_0.05": 11092,
+      "0.001_to_under_0.01": 32572,
+      "under_0.001": 1,
+      "not_usdc": 564
+    },
+    "top_calls": [
+      {
+        "calls": 1833375,
+        "payers": 5233,
+        "repeat": 350.35,
+        "price_usd": 0.02,
+        "est_usd": 36667.5,
+        "last": "2026-12-11T12:31:07.404Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://console.ax1.vc/api/dashboard/q-verdict/resource",
+        "desc": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck"
+      },
+      {
+        "calls": 555216,
+        "payers": 1832,
+        "repeat": 303.07,
+        "price_usd": 0.02,
+        "est_usd": 11104.32,
+        "last": "2026-12-11T12:30:00.222Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+        "desc": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck"
+      },
+      {
+        "calls": 208109,
+        "payers": 963,
+        "repeat": 216.1,
+        "price_usd": 0.02,
+        "est_usd": 4162.18,
+        "last": "2026-12-11T12:29:56.841Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://x402.clashofcoins.com/shop/x402/buy",
+        "desc": "Agentic checkout for Clash of Coins"
+      },
+      {
+        "calls": 142048,
+        "payers": 215,
+        "repeat": 660.69,
+        "price_usd": 0.005,
+        "est_usd": 710.24,
+        "last": "2026-12-11T12:11:42.685Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/ping",
+        "desc": "Health check ping"
+      },
+      {
+        "calls": 140757,
+        "payers": 208,
+        "repeat": 676.72,
+        "price_usd": 0.005,
+        "est_usd": 703.78,
+        "last": "2026-12-11T12:11:42.418Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/payment",
+        "desc": "Payment receipt with transaction details"
+      },
+      {
+        "calls": 140668,
+        "payers": 202,
+        "repeat": 696.38,
+        "price_usd": 0.005,
+        "est_usd": 703.34,
+        "last": "2026-12-11T12:11:42.092Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/quote",
+        "desc": "Payment quote with amount, asset, and merchant wallet"
+      },
+      {
+        "calls": 140565,
+        "payers": 195,
+        "repeat": 720.85,
+        "price_usd": 0.005,
+        "est_usd": 702.83,
+        "last": "2026-12-11T12:11:42.664Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/status",
+        "desc": "Service status and payment configuration"
+      },
+      {
+        "calls": 140501,
+        "payers": 203,
+        "repeat": 692.12,
+        "price_usd": 0.005,
+        "est_usd": 702.5,
+        "last": "2026-12-11T12:11:41.693Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/time",
+        "desc": "Current server time in UTC"
+      },
+      {
+        "calls": 140446,
+        "payers": 199,
+        "repeat": 705.76,
+        "price_usd": 0.005,
+        "est_usd": 702.23,
+        "last": "2026-12-11T12:11:42.273Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/uuid",
+        "desc": "Generate a random UUID v4"
+      },
+      {
+        "calls": 140376,
+        "payers": 197,
+        "repeat": 712.57,
+        "price_usd": 0.005,
+        "est_usd": 701.88,
+        "last": "2026-12-11T12:11:42.449Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/random",
+        "desc": "Generate a random integer and hex bytes"
+      },
+      {
+        "calls": 140354,
+        "payers": 195,
+        "repeat": 719.76,
+        "price_usd": 0.005,
+        "est_usd": 701.77,
+        "last": "2026-12-11T12:11:42.714Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/ip",
+        "desc": "Return the requester IP address"
+      },
+      {
+        "calls": 140288,
+        "payers": 201,
+        "repeat": 697.95,
+        "price_usd": 0.005,
+        "est_usd": 701.44,
+        "last": "2026-12-11T12:11:42.463Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/network",
+        "desc": "Base network and USDC payment metadata"
+      }
+    ],
+    "top_listed_gross": [
+      {
+        "calls": 8322,
+        "payers": 26,
+        "repeat": 320.08,
+        "price_usd": 5.0,
+        "est_usd": 41610.0,
+        "last": "2026-12-11T12:29:20.693Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://x402.dtelecom.org/v1/credits/purchase",
+        "desc": "Purchase microcredits for gateway services"
+      },
+      {
+        "calls": 1833375,
+        "payers": 5233,
+        "repeat": 350.35,
+        "price_usd": 0.02,
+        "est_usd": 36667.5,
+        "last": "2026-12-11T12:31:07.404Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://console.ax1.vc/api/dashboard/q-verdict/resource",
+        "desc": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck"
+      },
+      {
+        "calls": 20,
+        "payers": 13,
+        "repeat": 1.54,
+        "price_usd": 1000.0,
+        "est_usd": 20000.0,
+        "last": "2026-12-07T04:13:10.839Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://api.bitrefill.com/x402/invoice/pay",
+        "desc": "Pay a Bitrefill invoice in USDC via x402 to buy gift cards, eSIMs & mobile top-ups across 180+ countries."
+      },
+      {
+        "calls": 555216,
+        "payers": 1832,
+        "repeat": 303.07,
+        "price_usd": 0.02,
+        "est_usd": 11104.32,
+        "last": "2026-12-11T12:30:00.222Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+        "desc": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck"
+      },
+      {
+        "calls": 431,
+        "payers": 38,
+        "repeat": 11.34,
+        "price_usd": 10.0,
+        "est_usd": 4310.0,
+        "last": "2026-12-11T12:06:33.517Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/rewrite",
+        "desc": "AI rewrite of input text"
+      },
+      {
+        "calls": 208109,
+        "payers": 963,
+        "repeat": 216.1,
+        "price_usd": 0.02,
+        "est_usd": 4162.18,
+        "last": "2026-12-11T12:29:56.841Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://x402.clashofcoins.com/shop/x402/buy",
+        "desc": "Agentic checkout for Clash of Coins"
+      },
+      {
+        "calls": 412,
+        "payers": 35,
+        "repeat": 11.77,
+        "price_usd": 10.0,
+        "est_usd": 4120.0,
+        "last": "2026-12-11T11:31:10.332Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/sentiment",
+        "desc": "AI sentiment analysis of text"
+      },
+      {
+        "calls": 364,
+        "payers": 34,
+        "repeat": 10.71,
+        "price_usd": 10.0,
+        "est_usd": 3640.0,
+        "last": "2026-12-11T12:06:33.213Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/keywords",
+        "desc": "AI keyword extraction from text"
+      },
+      {
+        "calls": 592,
+        "payers": 42,
+        "repeat": 14.1,
+        "price_usd": 5.0,
+        "est_usd": 2960.0,
+        "last": "2026-12-11T04:45:46.388Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://cheaptokens.ai/api/buy",
+        "desc": "OpenAI-compatible LLM inference and chat completions via discounted Venice API credits. Pay USDC to receive a live Venice.ai API key for /api/v1 models, chat, i"
+      },
+      {
+        "calls": 4,
+        "payers": 1,
+        "repeat": 4.0,
+        "price_usd": 659.17925,
+        "est_usd": 2636.72,
+        "last": "2026-11-29T18:06:42.478Z",
+        "network": "eip155:137",
+        "assetName": "USD Coin",
+        "url": "https://lorelakeholidays.com/api/x402/book",
+        "desc": "Direct booking of short-term rental apartments, holiday homes and vacation rentals in Como, Lake Como, Italy: book directly from the host, no intermediary, no p"
+      },
+      {
+        "calls": 142048,
+        "payers": 215,
+        "repeat": 660.69,
+        "price_usd": 0.005,
+        "est_usd": 710.24,
+        "last": "2026-12-11T12:11:42.685Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/ping",
+        "desc": "Health check ping"
+      },
+      {
+        "calls": 140757,
+        "payers": 208,
+        "repeat": 676.72,
+        "price_usd": 0.005,
+        "est_usd": 703.78,
+        "last": "2026-12-11T12:11:42.418Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/payment",
+        "desc": "Payment receipt with transaction details"
+      }
+    ],
+    "at_least_five_cents": [
+      {
+        "calls": 8322,
+        "payers": 26,
+        "repeat": 320.08,
+        "price_usd": 5.0,
+        "est_usd": 41610.0,
+        "last": "2026-12-11T12:29:20.693Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://x402.dtelecom.org/v1/credits/purchase",
+        "desc": "Purchase microcredits for gateway services"
+      },
+      {
+        "calls": 20,
+        "payers": 13,
+        "repeat": 1.54,
+        "price_usd": 1000.0,
+        "est_usd": 20000.0,
+        "last": "2026-12-07T04:13:10.839Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://api.bitrefill.com/x402/invoice/pay",
+        "desc": "Pay a Bitrefill invoice in USDC via x402 to buy gift cards, eSIMs & mobile top-ups across 180+ countries."
+      },
+      {
+        "calls": 431,
+        "payers": 38,
+        "repeat": 11.34,
+        "price_usd": 10.0,
+        "est_usd": 4310.0,
+        "last": "2026-12-11T12:06:33.517Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/rewrite",
+        "desc": "AI rewrite of input text"
+      },
+      {
+        "calls": 412,
+        "payers": 35,
+        "repeat": 11.77,
+        "price_usd": 10.0,
+        "est_usd": 4120.0,
+        "last": "2026-12-11T11:31:10.332Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/sentiment",
+        "desc": "AI sentiment analysis of text"
+      },
+      {
+        "calls": 364,
+        "payers": 34,
+        "repeat": 10.71,
+        "price_usd": 10.0,
+        "est_usd": 3640.0,
+        "last": "2026-12-11T12:06:33.213Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://www.api-xpay.com/x402/keywords",
+        "desc": "AI keyword extraction from text"
+      },
+      {
+        "calls": 592,
+        "payers": 42,
+        "repeat": 14.1,
+        "price_usd": 5.0,
+        "est_usd": 2960.0,
+        "last": "2026-12-11T04:45:46.388Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://cheaptokens.ai/api/buy",
+        "desc": "OpenAI-compatible LLM inference and chat completions via discounted Venice API credits. Pay USDC to receive a live Venice.ai API key for /api/v1 models, chat, i"
+      },
+      {
+        "calls": 10659,
+        "payers": 10658,
+        "repeat": 1.0,
+        "price_usd": 0.05,
+        "est_usd": 532.95,
+        "last": "2026-12-11T12:09:42.35Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://keyring-agent.blockchhub.link/api/send-token",
+        "desc": "Pay the send-token execution fee (ERC-20 transfer)"
+      },
+      {
+        "calls": 10422,
+        "payers": 10419,
+        "repeat": 1.0,
+        "price_usd": 0.05,
+        "est_usd": 521.1,
+        "last": "2026-12-11T12:08:54.273Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://keyring-agent.blockchhub.link/api/send-native",
+        "desc": "Pay the send-native execution fee (native coin transfer)"
+      },
+      {
+        "calls": 4946,
+        "payers": 2,
+        "repeat": 2473.0,
+        "price_usd": 0.07,
+        "est_usd": 346.22,
+        "last": "2026-12-11T12:27:21.451Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://win.oneshotagent.com/v1/tools/lookup/person-posts",
+        "desc": "Get recent social media posts from a person"
+      },
+      {
+        "calls": 978,
+        "payers": 37,
+        "repeat": 26.43,
+        "price_usd": 0.28,
+        "est_usd": 273.84,
+        "last": "2026-12-11T10:43:05.658Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://stableenrich.dev/api/pdl/people-enrich",
+        "desc": "PDL Person Enrich \u2014 career history, emails, phone. Requires one of: `email`, `profile` (LinkedIn URL), or `first_name` + `last_name` + (`company_name` OR `compa"
+      },
+      {
+        "calls": 51,
+        "payers": 39,
+        "repeat": 1.31,
+        "price_usd": 5.0,
+        "est_usd": 255.0,
+        "last": "2026-12-09T22:21:41.422Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://laso.finance/get-card",
+        "desc": "Get a prepaid card for use inside the United States"
+      },
+      {
+        "calls": 22,
+        "payers": 1,
+        "repeat": 22.0,
+        "price_usd": 11.5,
+        "est_usd": 253.0,
+        "last": "2026-12-11T04:29:17.391Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://laso.finance/send-bank-payment",
+        "desc": "Send dollars to a bank account by ACH. Requires a bank destination registered beforehand with addBankingDestination (list them at GET /bank-recipients), which i"
+      }
+    ],
+    "samedaydesk": [
+      {
+        "calls": 13,
+        "payers": 3,
+        "repeat": 4.33,
+        "price_usd": 0.005,
+        "est_usd": 0.07,
+        "last": "2026-12-05T11:08:10.18Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://agents.samedaydesk.com/commerce/payment-offer-preflight",
+        "desc": "x402 preflight and MPP 402 check for one HTTPS URL: inspect PAYMENT-REQUIRED, Bazaar metadata, CORS, price, network, and recipient field before paying."
+      },
+      {
+        "calls": 2,
+        "payers": 2,
+        "repeat": 1.0,
+        "price_usd": 0.005,
+        "est_usd": 0.01,
+        "last": "2026-12-10T13:42:20.131Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://agents.samedaydesk.com/read",
+        "desc": "Webpage to Markdown for AI agents from one public URL: return bounded readable text with source status and truncation details without JavaScript execution."
+      },
+      {
+        "calls": 2,
+        "payers": 2,
+        "repeat": 1.0,
+        "price_usd": 0.002,
+        "est_usd": 0.0,
+        "last": "2026-12-08T06:30:52.248Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://agents.samedaydesk.com/chain/transaction-receipt",
+        "desc": "Base or Ethereum transaction receipt from one hash: check success or revert, block time, gas fees and ERC-20 or USDC transfers without signing or sending funds."
+      },
+      {
+        "calls": 1,
+        "payers": 1,
+        "repeat": 1.0,
+        "price_usd": 0.01,
+        "est_usd": 0.01,
+        "last": "2026-12-04T03:02:48.621Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://agents.samedaydesk.com/distribution/agent-surface-budget-audit",
+        "desc": "MCP and OpenAPI context budget audit for one public service: measure discovery bytes, estimated tokens and selection contracts before calling or paying."
+      },
+      {
+        "calls": 1,
+        "payers": 1,
+        "repeat": 1.0,
+        "price_usd": 0.01,
+        "est_usd": 0.01,
+        "last": "2026-12-04T03:01:56.158Z",
+        "network": "eip155:8453",
+        "assetName": "USD Coin",
+        "url": "https://agents.samedaydesk.com/commerce/contract-qualified-search",
+        "desc": "Contract-qualified API search for x402 and MPP buyers: find paid routes with required JSON output paths, price limits and machine-buyable response contracts."
+      }
+    ]
+  },
+  "mppscan": {
+    "api_status": "GET https://mppscan.com/api/mpp/stats returned HTTP 402, SIWX authentication required, on Fri, 11 Dec 2026 15:12:42 GMT. No signature sent.",
+    "homepage_usage_block": {
+      "source": "https://mppscan.com/",
+      "http_date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "timeframe_field": null,
+      "transactions": 102206,
+      "volume_usd": 1582.99,
+      "unique_senders": 3325,
+      "unique_recipients": 130,
+      "registered_total_field": 72
+    },
+    "all_time": {
+      "source": "https://mppscan.com/?d=0",
+      "http_date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "transactions": 5222311,
+      "volume_usd": 453640.91,
+      "unique_senders": 225717,
+      "unique_recipients": 6299,
+      "daily_buckets_from": "2026-02-16T00:00:00.000Z",
+      "daily_buckets_to": "2026-12-11T00:00:00.000Z",
+      "daily_bucket_count": 293,
+      "trailing_30_buckets": {
+        "from": "2026-11-12T00:00:00.000Z",
+        "to": "2026-12-11T00:00:00.000Z",
+        "transactions": 518840,
+        "volume_usd": 8237.66
+      },
+      "dec_11_bucket": {
+        "transactions": 3081,
+        "volume_usd": 32.97,
+        "unique_senders": 655
+      },
+      "tx_sorted_first_page_volume_usd": 16295.51,
+      "first_page_count": 20,
+      "origins_total_field": 283,
+      "first_page_by_volume": [
+        {
+          "name": "StableEnrich",
+          "url": "https://stableenrich.dev",
+          "resources": 43,
+          "transactions": 152625,
+          "volume_usd": 6571.67,
+          "buyers": 2614,
+          "latest_tx": "2026-12-11T11:51:06.000Z",
+          "avg_usd": 0.0431,
+          "description": "Pay-per-request access to FullEnrich, CompanyEnrich, LeadMagic, Clado, Exa, Firecrawl, Google Maps, Serper, and Whitepages APIs. No auth, no subscriptions."
+        },
+        {
+          "name": "CoinGecko via Locus MPP",
+          "url": "https://coingecko.mpp.paywithlocus.com",
+          "resources": 15,
+          "transactions": 58809,
+          "volume_usd": 3528.47,
+          "buyers": 2183,
+          "latest_tx": "2026-12-11T14:02:13.000Z",
+          "avg_usd": 0.06,
+          "description": "Cryptocurrency market data \u00e2\u0080\u0094 prices, charts, market cap, exchanges, trending coins, global stats, NFTs, derivatives, and on-chain data."
+        },
+        {
+          "name": "Apollo via Locus MPP",
+          "url": "https://apollo.mpp.paywithlocus.com",
+          "resources": 8,
+          "transactions": 53933,
+          "volume_usd": 960.44,
+          "buyers": 1186,
+          "latest_tx": "2026-12-11T14:15:05.000Z",
+          "avg_usd": 0.0178,
+          "description": "People and company enrichment, lead search, and sales intelligence with 275M+ contacts."
+        },
+        {
+          "name": "fal.ai",
+          "url": "https://fal.mpp.tempo.xyz",
+          "resources": 4,
+          "transactions": 46336,
+          "volume_usd": 863.08,
+          "buyers": 2415,
+          "latest_tx": "2026-12-11T01:22:30.000Z",
+          "avg_usd": 0.0186,
+          "description": "Image, video, and audio generation with 600+ models (Flux, SD, Recraft, Grok)."
+        },
+        {
+          "name": "glim.sh",
+          "url": "https://glim.sh",
+          "resources": 92,
+          "transactions": 137456,
+          "volume_usd": 783.22,
+          "buyers": 61,
+          "latest_tx": "2026-12-11T14:30:19.000Z",
+          "avg_usd": 0.0057,
+          "description": "One remote endpoint gives your agent live web search and page fetch plus data from Twitter, Reddit, GitHub, Amazon, YouTube and Telegram. No API keys, no scraping stack - just conn"
+        },
+        {
+          "name": "Parallel API Gateway",
+          "url": "https://parallelmpp.dev",
+          "resources": 3,
+          "transactions": 46321,
+          "volume_usd": 543.11,
+          "buyers": 1987,
+          "latest_tx": "2026-12-11T14:28:19.000Z",
+          "avg_usd": 0.0117,
+          "description": "Parallel Web Systems APIs (Search, Extract, Task) payment-gated via MPP/Tempo (pathUSD). Clients pay with HTTP 402 challenges using the mppx SDK."
+        },
+        {
+          "name": "Exa",
+          "url": "https://exa.mpp.tempo.xyz",
+          "resources": 4,
+          "transactions": 82804,
+          "volume_usd": 421.5,
+          "buyers": 3848,
+          "latest_tx": "2026-10-17T23:56:04.000Z",
+          "avg_usd": 0.0051,
+          "description": "AI-powered web search, content retrieval, and answers."
+        },
+        {
+          "name": "OpenRouter",
+          "url": "https://openrouter.mpp.tempo.xyz",
+          "resources": 1,
+          "transactions": 59097,
+          "volume_usd": 290.92,
+          "buyers": 946,
+          "latest_tx": "2026-12-11T13:29:52.000Z",
+          "avg_usd": 0.0049,
+          "description": "Unified API for 100+ AI models with live pricing."
+        },
+        {
+          "name": "Perplexity via Locus MPP",
+          "url": "https://perplexity.mpp.paywithlocus.com",
+          "resources": 4,
+          "transactions": 33900,
+          "volume_usd": 286.48,
+          "buyers": 627,
+          "latest_tx": "2026-12-10T21:36:51.000Z",
+          "avg_usd": 0.0085,
+          "description": "AI-powered search \u00e2\u0080\u0094 Sonar chat with real-time web grounding, web search, and embeddings."
+        },
+        {
+          "name": "Modal",
+          "url": "https://modal.mpp.tempo.xyz",
+          "resources": 4,
+          "transactions": 14270,
+          "volume_usd": 280.11,
+          "buyers": 253,
+          "latest_tx": "2026-11-06T05:29:33.000Z",
+          "avg_usd": 0.0196,
+          "description": "Serverless GPU compute for sandboxed code execution and AI/ML workloads."
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.mpp.tempo.xyz",
+          "resources": 6,
+          "transactions": 58274,
+          "volume_usd": 279.37,
+          "buyers": 1184,
+          "latest_tx": "2026-12-10T21:24:44.000Z",
+          "avg_usd": 0.0048,
+          "description": "Chat completions, embeddings, image generation, and audio with model-tier pricing."
+        },
+        {
+          "name": "OpenWeather via Locus MPP",
+          "url": "https://openweather.mpp.paywithlocus.com",
+          "resources": 7,
+          "transactions": 35452,
+          "volume_usd": 215.81,
+          "buyers": 2910,
+          "latest_tx": "2026-12-11T14:26:19.000Z",
+          "avg_usd": 0.0061,
+          "description": "Global weather data \u00e2\u0080\u0094 current conditions, 5-day forecasts, hourly forecasts, air quality index with pollutants, geocoding, and One Call 3.0 with full weather suite and government"
+        }
+      ]
+    },
+    "activity_7_day": {
+      "rows": 100,
+      "transactions": 102613,
+      "volume_usd": 1468.4,
+      "timeframe_days": 7,
+      "source": "https://mppscan.com/activity",
+      "named_top": [
+        {
+          "name": "AIsa",
+          "url": "https://pay.aisa.one",
+          "transactions": 49574,
+          "volume_usd": 495.74,
+          "avg_usd": 0.01
+        },
+        {
+          "name": "Mercator",
+          "url": "https://mercator.sh",
+          "transactions": 4995,
+          "volume_usd": 354.43,
+          "avg_usd": 0.071
+        },
+        {
+          "name": "corpusAI Cloud Pricing API",
+          "url": "https://cloud.trycorpus.ai",
+          "transactions": 193,
+          "volume_usd": 94.39,
+          "avg_usd": 0.4891
+        },
+        {
+          "name": "Zinc",
+          "url": "https://api.zinc.com",
+          "transactions": 4813,
+          "volume_usd": 48.13,
+          "avg_usd": 0.01
+        },
+        {
+          "name": "glim.sh",
+          "url": "https://glim.sh",
+          "transactions": 4074,
+          "volume_usd": 33.84,
+          "avg_usd": 0.0083
+        },
+        {
+          "name": "Anthropic",
+          "url": "https://anthropic.mpp.tempo.xyz",
+          "transactions": 183,
+          "volume_usd": 30.37,
+          "avg_usd": 0.166
+        },
+        {
+          "name": "mppgas",
+          "url": "https://gas.ivan-tempo.xyz",
+          "transactions": 363,
+          "volume_usd": 22.1,
+          "avg_usd": 0.0609
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.mpp.tempo.xyz",
+          "transactions": 299,
+          "volume_usd": 22.08,
+          "avg_usd": 0.0738
+        },
+        {
+          "name": "StableEnrich",
+          "url": "https://stableenrich.dev",
+          "transactions": 342,
+          "volume_usd": 21.98,
+          "avg_usd": 0.0643
+        },
+        {
+          "name": "CoinGecko via Locus MPP",
+          "url": "https://coingecko.mpp.paywithlocus.com",
+          "transactions": 297,
+          "volume_usd": 17.82,
+          "avg_usd": 0.06
+        },
+        {
+          "name": "ElevenLabs",
+          "url": "https://elevenlabs.mpp.tempo.xyz",
+          "transactions": 515,
+          "volume_usd": 12.64,
+          "avg_usd": 0.0245
+        },
+        {
+          "name": "Apollo via Locus MPP",
+          "url": "https://apollo.mpp.paywithlocus.com",
+          "transactions": 651,
+          "volume_usd": 12.55,
+          "avg_usd": 0.0193
+        }
+      ]
+    }
+  },
+  "catalog": {
+    "source": "https://agents.samedaydesk.com/.well-known/x402",
+    "http_date": "Fri, 11 Dec 2026 15:17:57 GMT",
+    "last_updated_utc": "2026-12-11T15:17:57Z",
+    "priced_resources": 27,
+    "in_bazaar": 5,
+    "routes": [
+      {
+        "route": "/extract",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/read",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": true,
+        "bazaar_calls_30d": 2,
+        "bazaar_payers_30d": 2,
+        "listed_gross_usd": 0.01,
+        "last_called": "2026-12-10T13:42:20.131Z"
+      },
+      {
+        "route": "/scan",
+        "method": "GET",
+        "listed_usd": 0.2,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/schemaforge",
+        "method": "GET",
+        "listed_usd": 0.25,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/enrich",
+        "method": "GET",
+        "listed_usd": 0.05,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/wallet-enrich",
+        "method": "GET",
+        "listed_usd": 0.05,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/deep-audit",
+        "method": "GET",
+        "listed_usd": 0.25,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/defi/morpho-position",
+        "method": "GET",
+        "listed_usd": 0.02,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/defi/morpho-protection",
+        "method": "GET",
+        "listed_usd": 0.1,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/defi/morpho-market-underwrite",
+        "method": "GET",
+        "listed_usd": 0.25,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/defi/morpho-preliquidation-replay",
+        "method": "GET",
+        "listed_usd": 0.1,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/work/opportunity-preflight",
+        "method": "GET",
+        "listed_usd": 0.05,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/distribution/agent-discoverability-audit",
+        "method": "GET",
+        "listed_usd": 0.05,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/commerce/payment-offer-preflight",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": true,
+        "bazaar_calls_30d": 13,
+        "bazaar_payers_30d": 3,
+        "listed_gross_usd": 0.07,
+        "last_called": "2026-12-05T11:08:10.18Z"
+      },
+      {
+        "route": "/commerce/settlement-proof",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/chain/transaction-receipt",
+        "method": "GET",
+        "listed_usd": 0.002,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": true,
+        "bazaar_calls_30d": 2,
+        "bazaar_payers_30d": 2,
+        "listed_gross_usd": 0.0,
+        "last_called": "2026-12-08T06:30:52.248Z"
+      },
+      {
+        "route": "/chain/solana-transaction-receipt",
+        "method": "GET",
+        "listed_usd": 0.002,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/security/wallet-policy-conformance",
+        "method": "POST",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/security/stateful-wallet-policy-conformance",
+        "method": "POST",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/commerce/seller-integrity-audit",
+        "method": "GET",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/commerce/contract-qualified-search",
+        "method": "GET",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": true,
+        "bazaar_calls_30d": 1,
+        "bazaar_payers_30d": 1,
+        "listed_gross_usd": 0.01,
+        "last_called": "2026-12-04T03:01:56.158Z"
+      },
+      {
+        "route": "/distribution/agent-surface-budget-audit",
+        "method": "GET",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": true,
+        "bazaar_calls_30d": 1,
+        "bazaar_payers_30d": 1,
+        "listed_gross_usd": 0.01,
+        "last_called": "2026-12-04T03:02:48.621Z"
+      },
+      {
+        "route": "/data/careers-board",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/extract/batch",
+        "method": "POST",
+        "listed_usd": 0.01,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/lockfile-pin-delta",
+        "method": "POST",
+        "listed_usd": 0.005,
+        "rails": [
+          "x402"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/commerce/ein-intake-precheck",
+        "method": "GET",
+        "listed_usd": 0.001,
+        "rails": [
+          "x402",
+          "mpp"
+        ],
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      },
+      {
+        "route": "/gateway/commerce/payment-offer-preflight",
+        "method": "GET",
+        "listed_usd": 0.005,
+        "rails": null,
+        "in_bazaar": false,
+        "bazaar_calls_30d": null,
+        "bazaar_payers_30d": null,
+        "listed_gross_usd": null,
+        "last_called": null
+      }
+    ]
+  },
+  "offers_start_md": {
+    "source": "https://samedaydesk.com/start.md",
+    "http_date": "Fri, 11 Dec 2026 15:18:12 GMT",
+    "lines": [
+      "Hand one job to AI, 149 USD.",
+      "Put your app inside ChatGPT and Claude, 349 USD.",
+      "One line for your customers' AI, 249 USD.",
+      "Get paid by AI agents, 499 USD.",
+      "A shop AI agents can buy from, 999 USD.",
+      "Keep it working, 100 USD a month.",
+      "One-route seller report, 490 USD."
+    ]
+  },
+  "apify": {
+    "source": "https://api.apify.com/v2/store?limit=1000&offset=0",
+    "http_date": "Fri, 11 Dec 2026 15:17:58 GMT",
+    "store_total": 137661,
+    "pricing_models_in_first_1000": {
+      "PAY_PER_EVENT": 986,
+      "FREE": 14
+    },
+    "pay_per_event_filter_total": 134829,
+    "top_users_30d": [
+      {
+        "users_30d": 74924,
+        "users_7d": 37195,
+        "pricing": "PAY_PER_EVENT",
+        "event": "result",
+        "usd_free": 0.0027,
+        "usd_bronze": 0.0023,
+        "usd_gold": 0.0015,
+        "actor": "apify/instagram-scraper",
+        "title": "Instagram Scraper"
+      },
+      {
+        "users_30d": 51197,
+        "users_7d": 20268,
+        "pricing": "PAY_PER_EVENT",
+        "event": "place-scraped",
+        "usd_free": 0.004,
+        "usd_bronze": 0.003,
+        "usd_gold": 0.0015,
+        "actor": "compass/crawler-google-places",
+        "title": "Google Maps Scraper"
+      },
+      {
+        "users_30d": 49904,
+        "users_7d": 23432,
+        "pricing": "PAY_PER_EVENT",
+        "event": "profile",
+        "usd_free": 0.0026,
+        "usd_bronze": 0.0023,
+        "usd_gold": 0.0016,
+        "actor": "apify/instagram-profile-scraper",
+        "title": "Instagram Profile Scraper"
+      },
+      {
+        "users_30d": 43852,
+        "users_7d": 20091,
+        "pricing": "PAY_PER_EVENT",
+        "event": "fetch",
+        "usd_free": 0.0015,
+        "usd_bronze": 0.0015,
+        "usd_gold": 0.001,
+        "actor": "apify/web-fetch",
+        "title": "Web Fetch"
+      },
+      {
+        "users_30d": 39956,
+        "users_7d": 19243,
+        "pricing": "PAY_PER_EVENT",
+        "event": "result",
+        "usd_free": 0.0037,
+        "usd_bronze": 0.003,
+        "usd_gold": 0.0017,
+        "actor": "clockworks/tiktok-scraper",
+        "title": "TikTok Scraper"
+      },
+      {
+        "users_30d": 33287,
+        "users_7d": 15085,
+        "pricing": "PAY_PER_EVENT",
+        "event": "reel",
+        "usd_free": 0.0026,
+        "usd_bronze": 0.0023,
+        "usd_gold": 0.001,
+        "actor": "apify/instagram-reel-scraper",
+        "title": "Instagram Reel Scraper"
+      },
+      {
+        "users_30d": 27420,
+        "users_7d": 11509,
+        "pricing": "PAY_PER_EVENT",
+        "event": "search-page-scraped",
+        "usd_free": 0.0045,
+        "usd_bronze": 0.0025,
+        "usd_gold": 0.0018,
+        "actor": "apify/google-search-scraper",
+        "title": "Google Search Results Scraper"
+      },
+      {
+        "users_30d": 26775,
+        "users_7d": 11660,
+        "pricing": "PAY_PER_EVENT",
+        "event": "result",
+        "usd_free": 0.0026,
+        "usd_bronze": 0.0023,
+        "usd_gold": 0.0019,
+        "actor": "apify/instagram-hashtag-scraper",
+        "title": "Instagram Hashtag Scraper"
+      },
+      {
+        "users_30d": 23058,
+        "users_7d": 8813,
+        "pricing": "PAY_PER_EVENT",
+        "event": "search-google",
+        "usd_free": 0.005,
+        "usd_bronze": 0.0015,
+        "usd_gold": 0.001,
+        "actor": "apify/web-search",
+        "title": "Web Search"
+      },
+      {
+        "users_30d": 22628,
+        "users_7d": 10602,
+        "pricing": "PAY_PER_EVENT",
+        "event": "post",
+        "usd_free": 0.0017,
+        "usd_bronze": 0.0015,
+        "usd_gold": 0.001,
+        "actor": "apify/instagram-post-scraper",
+        "title": "Instagram Post Scraper"
+      },
+      {
+        "users_30d": 20244,
+        "users_7d": 10132,
+        "pricing": "PAY_PER_EVENT",
+        "event": "post",
+        "usd_free": 0.005,
+        "usd_bronze": 0.004,
+        "usd_gold": 0.002,
+        "actor": "apify/facebook-posts-scraper",
+        "title": "Facebook Posts Scraper"
+      },
+      {
+        "users_30d": 19185,
+        "users_7d": 8657,
+        "pricing": "PAY_PER_EVENT",
+        "event": "result",
+        "usd_free": 0.004,
+        "usd_bronze": 0.003,
+        "usd_gold": 0.0024,
+        "actor": "streamers/youtube-scraper",
+        "title": "YouTube Scraper"
+      },
+      {
+        "users_30d": 17246,
+        "users_7d": 8071,
+        "pricing": "PAY_PER_EVENT",
+        "event": "profile",
+        "usd_free": 0.004,
+        "usd_bronze": 0.004,
+        "usd_gold": 0.0032,
+        "actor": "harvestapi/linkedin-profile-scraper",
+        "title": "LinkedIn Profile Scraper + Email (No Cookies)"
+      },
+      {
+        "users_30d": 16318,
+        "users_7d": 6787,
+        "pricing": "PAY_PER_EVENT",
+        "event": "fetch",
+        "usd_free": 0.00228,
+        "usd_bronze": 0.0019,
+        "usd_gold": 0.00133,
+        "actor": "apify/rag-web-browser",
+        "title": "RAG Web Browser"
+      },
+      {
+        "users_30d": 15341,
+        "users_7d": 8815,
+        "pricing": "PAY_PER_EVENT",
+        "event": "post",
+        "usd_free": 0.002,
+        "usd_bronze": 0.002,
+        "usd_gold": 0.0015,
+        "actor": "harvestapi/linkedin-profile-posts",
+        "title": "LinkedIn Profile Posts Scraper (No Cookies)"
+      }
+    ],
+    "searches": {
+      "linkedin scraper": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Linkedin Jobs Scraper",
+            "username": "curious_coder",
+            "name": "linkedin-jobs-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "BUILD_FEEDS_AND_DIRECTORIES",
+              "PROFILE_COMPANIES_AND_DUE_DILIGENCE",
+              "ENRICH_COMPANY_PROFILES",
+              "JOB_PLATFORMS",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "JOB_LISTINGS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 11814,
+            "users7": 5822,
+            "usersTotal": 188365,
+            "runsTotal": 5260539,
+            "rating": 4.401571074503878,
+            "reviews": 146,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.002,
+            "priceBronze": 0.001,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/curious_coder/linkedin-jobs-scraper"
+          },
+          {
+            "title": "Linkedin Jobs Scraper",
+            "username": "worldunboxer",
+            "name": "rapid-linkedin-scraper",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "JOB_PLATFORMS",
+              "SOCIAL_MEDIA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "JOB_LISTINGS",
+              "COMPANY_DATA",
+              "RUN"
+            ],
+            "users30": 751,
+            "users7": 319,
+            "usersTotal": 16587,
+            "runsTotal": 447316,
+            "rating": 4.303171970494079,
+            "reviews": 32,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/worldunboxer/rapid-linkedin-scraper"
+          },
+          {
+            "title": "Linkedin Sales Navigator Scraper",
+            "username": "bestscrapers",
+            "name": "linkedin-sales-navigator-scraper",
+            "categories": [
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 526,
+            "users7": 450,
+            "usersTotal": 3408,
+            "runsTotal": 122557,
+            "rating": 3.457615462182946,
+            "reviews": 31,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "init_search",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/bestscrapers/linkedin-sales-navigator-scraper"
+          },
+          {
+            "title": "Linkedin Open Profile Status",
+            "username": "bestscrapers",
+            "name": "linkedin-open-profile-status",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 511,
+            "users7": 435,
+            "usersTotal": 918,
+            "runsTotal": 1144906,
+            "rating": 3,
+            "reviews": 1,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "linkedin_data_credit",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/bestscrapers/linkedin-open-profile-status"
+          },
+          {
+            "title": "Linkedin Job Details Scraper",
+            "username": "bestscrapers",
+            "name": "linkedin-job-details-scraper",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "JOB_PLATFORMS",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "JOB_LISTINGS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 475,
+            "users7": 441,
+            "usersTotal": 606,
+            "runsTotal": 22617,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "processing",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/bestscrapers/linkedin-job-details-scraper"
+          }
+        ]
+      },
+      "google maps": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Google Maps Scraper",
+            "username": "compass",
+            "name": "crawler-google-places",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "EMAIL_PHONE_EXTRACTION",
+              "LOCAL_BUSINESS_PROSPECTING",
+              "TRACK_COMPETITORS",
+              "BUILD_LARGE_PROSPECT_DATABASES",
+              "B2B_AND_COMPANY_DATA",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "CONTACT_DETAILS",
+              "REVIEWS",
+              "PLACES",
+              "COMPANY_DATA",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 51193,
+            "users7": 20264,
+            "usersTotal": 737999,
+            "runsTotal": 50444048,
+            "rating": 4.705600419816121,
+            "reviews": 1823,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "place-scraped",
+            "priceFree": 0.004,
+            "priceBronze": 0.003,
+            "priceGold": 0.0015,
+            "unitPrice": null,
+            "url": "https://apify.com/compass/crawler-google-places"
+          },
+          {
+            "title": "Google Maps Reviews Scraper",
+            "username": "compass",
+            "name": "Google-Maps-Reviews-Scraper",
+            "categories": [
+              "BRAND_MONITORING",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "COLLECT_REVIEWS_AND_RATINGS",
+              "BUILD_MARKET_DATASETS",
+              "COLLECT_AND_ANALYZE_CUSTOMER_REVIEWS",
+              "ANALYZE_SENTIMENT",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "PLACES",
+              "PROFILES",
+              "REVIEWS",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 10139,
+            "users7": 4739,
+            "usersTotal": 76510,
+            "runsTotal": 200158613,
+            "rating": 4.860869999700484,
+            "reviews": 197,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "review-scraped",
+            "priceFree": 0.0006,
+            "priceBronze": 0.00045,
+            "priceGold": 0.0003,
+            "unitPrice": null,
+            "url": "https://apify.com/compass/google-maps-reviews-scraper"
+          },
+          {
+            "title": "Google Maps Scraper - Most Comprehensive",
+            "username": "kaix",
+            "name": "google-maps-places-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "GENERATE_LEADS",
+              "MAP_BUSINESSES_BY_TYPE_AND_LOCATION",
+              "COLLECT_AND_ANALYZE_CUSTOMER_REVIEWS",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "PLACES",
+              "CONTACT_DETAILS",
+              "REVIEWS",
+              "RUN"
+            ],
+            "users30": 2635,
+            "users7": 1940,
+            "usersTotal": 4770,
+            "runsTotal": 8426747,
+            "rating": 4.141259436815631,
+            "reviews": 5,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 8e-05,
+            "priceBronze": 8e-05,
+            "priceGold": 6e-05,
+            "unitPrice": null,
+            "url": "https://apify.com/kaix/google-maps-places-scraper"
+          },
+          {
+            "title": "Google Maps Scraper | $0.25/1K Results \ud83d\udcb0",
+            "username": "scraperlink",
+            "name": "google-maps-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "GENERATE_LEADS",
+              "MAP_BUSINESSES_BY_TYPE_AND_LOCATION",
+              "LOCAL_BUSINESS_PROSPECTING",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "PLACES",
+              "CONTACT_DETAILS",
+              "REVIEWS",
+              "RUN"
+            ],
+            "users30": 2321,
+            "users7": 262,
+            "usersTotal": 9377,
+            "runsTotal": 302961,
+            "rating": 4.856083485591748,
+            "reviews": 32,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.0005,
+            "priceBronze": 0.00045,
+            "priceGold": 0.00025,
+            "unitPrice": null,
+            "url": "https://apify.com/scraperlink/google-maps-scraper"
+          },
+          {
+            "title": "\ud83d\udce9\ud83d\udccd Google Maps Email Extractor",
+            "username": "lukaskrivka",
+            "name": "google-maps-with-contact-details",
+            "categories": [
+              "GENERATE_LEADS",
+              "EMAIL_PHONE_EXTRACTION",
+              "B2B_AND_COMPANY_DATA",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "PLACES",
+              "PROFILES",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "RUN"
+            ],
+            "users30": 1816,
+            "users7": 614,
+            "usersTotal": 96389,
+            "runsTotal": 2291483,
+            "rating": 4.639703553869839,
+            "reviews": 221,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "place-scraped",
+            "priceFree": 0.005,
+            "priceBronze": 0.004,
+            "priceGold": 0.0021,
+            "unitPrice": null,
+            "url": "https://apify.com/lukaskrivka/google-maps-with-contact-details"
+          }
+        ]
+      },
+      "leads": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "\ud83c\udf89Leads Scraper \u2705 $1/1k Leads \u2705 50K/Run With EMAILS\u2705Like Apollo",
+            "username": "pipelinelabs",
+            "name": "lead-scraper-apollo-zoominfo-lusha-ppe",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 1093,
+            "users7": 364,
+            "usersTotal": 19370,
+            "runsTotal": 2736664,
+            "rating": 2.888057521437595,
+            "reviews": 90,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "lead-returned",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/pipelinelabs/lead-scraper-apollo-zoominfo-lusha-ppe"
+          },
+          {
+            "title": "\ud83c\udf4f Leads Finder - Email \ud83d\udce7 + Mobile Number \ud83d\udcde\u200b",
+            "username": "microworlds",
+            "name": "leads-finder",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "DEVELOPER_AND_TECH",
+              "B2B_AND_COMPANY_DATA",
+              "SOCIAL_MEDIA",
+              "LINKEDIN",
+              "X_TWITTER",
+              "GITHUB",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 1007,
+            "users7": 341,
+            "usersTotal": 24648,
+            "runsTotal": 20768557,
+            "rating": 2.911837877120438,
+            "reviews": 121,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "leads",
+            "priceFree": 0.003,
+            "priceBronze": 0.0017,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/microworlds/leads-finder"
+          },
+          {
+            "title": "Leads Scraper \u2705 $1/1k with EMAILS \u2705 Apollo | LinkedIn Profile",
+            "username": "peakydev",
+            "name": "leads-scraper-ppe",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "BUILD_LARGE_PROSPECT_DATABASES",
+              "B2B_AND_COMPANY_DATA",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "LINKEDIN",
+              "GOOGLE_MAPS",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 773,
+            "users7": 301,
+            "usersTotal": 18911,
+            "runsTotal": 150826,
+            "rating": 3.954557114837347,
+            "reviews": 151,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "result-item",
+            "priceFree": 0.001,
+            "priceBronze": 0.0017,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/peakydev/leads-scraper-ppe"
+          },
+          {
+            "title": "B2B Leads Finder & Scraper \u2014 Emails, Phones, Apollo Alternative",
+            "username": "b2bsearch",
+            "name": "b2b-leads-finder",
+            "categories": [
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "AI_AND_ML",
+              "B2B_AND_COMPANY_DATA",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "MULTI_TENANT_SERVER",
+              "MCP_SERVER"
+            ],
+            "users30": 733,
+            "users7": 344,
+            "usersTotal": 4104,
+            "runsTotal": 28341,
+            "rating": 5,
+            "reviews": 5,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "lead-found",
+            "priceFree": 0.003,
+            "priceBronze": 0.0025,
+            "priceGold": 0.0015,
+            "unitPrice": null,
+            "url": "https://apify.com/b2bsearch/b2b-leads-finder"
+          },
+          {
+            "title": "\ud83c\udf89 Leads Finder \u2705 $1.50/1k with Emails \u2705 Apollo Alternative",
+            "username": "pipelinelabs",
+            "name": "leads-finder-with-emails-apollo-lusha-zoominfo",
+            "categories": [
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 639,
+            "users7": 236,
+            "usersTotal": 6081,
+            "runsTotal": 696056,
+            "rating": 3.9191937070216243,
+            "reviews": 13,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "lead-returned",
+            "priceFree": 0.002,
+            "priceBronze": 0.002,
+            "priceGold": 0.0015,
+            "unitPrice": null,
+            "url": "https://apify.com/pipelinelabs/leads-finder-with-emails-apollo-lusha-zoominfo"
+          }
+        ]
+      },
+      "email": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "LinkedIn Profile Scraper + Email (No Cookies)",
+            "username": "harvestapi",
+            "name": "linkedin-profile-scraper",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "JOB_PLATFORMS",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 17250,
+            "users7": 8075,
+            "usersTotal": 110961,
+            "runsTotal": 52444636,
+            "rating": 4.747238698335424,
+            "reviews": 94,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "profile",
+            "priceFree": 0.004,
+            "priceBronze": 0.004,
+            "priceGold": 0.0032,
+            "unitPrice": null,
+            "url": "https://apify.com/harvestapi/linkedin-profile-scraper"
+          },
+          {
+            "title": "Bulk Email Verifier & Validator \u2014 BounceVerify $0.89/1k",
+            "username": "bounceverify",
+            "name": "bounceverify-email-verifier",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "TRANSFORM_AND_PROCESS_DATA",
+              "VALIDATE_AND_RESOLVE_IDENTIFIERS",
+              "CONTACT_DETAILS",
+              "RUN"
+            ],
+            "users30": 3556,
+            "users7": 1393,
+            "usersTotal": 11387,
+            "runsTotal": 1367797,
+            "rating": 4.844150463698242,
+            "reviews": 5,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "email-verified",
+            "priceFree": 0.00089,
+            "priceBronze": 0.0008,
+            "priceGold": 0.00065,
+            "unitPrice": null,
+            "url": "https://apify.com/bounceverify/bounceverify-email-verifier"
+          },
+          {
+            "title": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+            "username": "apimaestro",
+            "name": "linkedin-profile-detail",
+            "categories": [
+              "GENERATE_LEADS",
+              "EMAIL_PHONE_EXTRACTION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 1910,
+            "users7": 1003,
+            "usersTotal": 38678,
+            "runsTotal": 52075457,
+            "rating": 4.1019441083015575,
+            "reviews": 62,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.005,
+            "priceBronze": 0.005,
+            "priceGold": 0.005,
+            "unitPrice": null,
+            "url": "https://apify.com/apimaestro/linkedin-profile-detail"
+          },
+          {
+            "title": "\ud83d\udce9\ud83d\udccd Google Maps Email Extractor",
+            "username": "lukaskrivka",
+            "name": "google-maps-with-contact-details",
+            "categories": [
+              "GENERATE_LEADS",
+              "EMAIL_PHONE_EXTRACTION",
+              "B2B_AND_COMPANY_DATA",
+              "MAPS_AND_LOCAL_BUSINESSES",
+              "GOOGLE_MAPS",
+              "GOOGLE",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PLACES",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 1816,
+            "users7": 614,
+            "usersTotal": 96389,
+            "runsTotal": 2291483,
+            "rating": 4.639703553869839,
+            "reviews": 221,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "place-scraped",
+            "priceFree": 0.005,
+            "priceBronze": 0.004,
+            "priceGold": 0.0021,
+            "unitPrice": null,
+            "url": "https://apify.com/lukaskrivka/google-maps-with-contact-details"
+          },
+          {
+            "title": "LinkedIn Email Finder \u2014 Bulk, Pay Only per Email Found",
+            "username": "b2bsearch",
+            "name": "linkedin-email-finder",
+            "categories": [
+              "GENERATE_LEADS",
+              "EMAIL_PHONE_EXTRACTION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "JOB_PLATFORMS",
+              "LINKEDIN",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 1137,
+            "users7": 295,
+            "usersTotal": 3282,
+            "runsTotal": 56188,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "email-found",
+            "priceFree": 0.01,
+            "priceBronze": 0.01,
+            "priceGold": 0.008,
+            "unitPrice": null,
+            "url": "https://apify.com/b2bsearch/linkedin-email-finder"
+          }
+        ]
+      },
+      "github": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "GitHub Scraper - Repos, Stars & Trending",
+            "username": "yck69",
+            "name": "github-scraper",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRACK_COMPETITORS",
+              "TRACK_TRENDS",
+              "DEVELOPER_AND_TECH",
+              "GITHUB",
+              "SEARCH_RESULTS",
+              "RUN"
+            ],
+            "users30": 68,
+            "users7": 68,
+            "usersTotal": 69,
+            "runsTotal": 77,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "repo-extracted",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/yck69/github-scraper"
+          },
+          {
+            "title": "GitHub Trending Scraper",
+            "username": "automation-lab",
+            "name": "github-trending-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "BUILD_AI_TRAINING_DATA",
+              "TRACK_TRENDS",
+              "DEVELOPER_AND_TECH",
+              "GITHUB",
+              "SEARCH_RESULTS",
+              "MULTI_TENANT_SERVER",
+              "AI_TOOLS"
+            ],
+            "users30": 53,
+            "users7": 24,
+            "usersTotal": 181,
+            "runsTotal": 4911,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "repo",
+            "priceFree": 0.001,
+            "priceBronze": 0.001,
+            "priceGold": 0.0008,
+            "unitPrice": null,
+            "url": "https://apify.com/automation-lab/github-trending-scraper"
+          },
+          {
+            "title": "GitHub Scraper",
+            "username": "dami_studio",
+            "name": "github-scraper",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "DEVELOPER_AND_TECH",
+              "GITHUB",
+              "SEARCH_RESULTS",
+              "PROFILES",
+              "MULTI_TENANT_SERVER",
+              "MCP_CONNECTOR"
+            ],
+            "users30": 47,
+            "users7": 13,
+            "usersTotal": 150,
+            "runsTotal": 8654,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "item",
+            "priceFree": 0.0009,
+            "priceBronze": 0.00089,
+            "priceGold": 0.00087,
+            "unitPrice": null,
+            "url": "https://apify.com/dami_studio/github-scraper"
+          },
+          {
+            "title": "GitHub Repositories Search Scraper",
+            "username": "fetch_cat",
+            "name": "github-repositories-search-scraper",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "DEVELOPER_AND_TECH",
+              "GITHUB",
+              "SEARCH_RESULTS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 27,
+            "users7": 8,
+            "usersTotal": 72,
+            "runsTotal": 806,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "result",
+            "priceFree": 0.00023,
+            "priceBronze": 0.0002,
+            "priceGold": 0.00012,
+            "unitPrice": null,
+            "url": "https://apify.com/fetch_cat/github-repositories-search-scraper"
+          },
+          {
+            "title": "GitHub Scraper: Repos, Users, Contributors & Trending",
+            "username": "automation-lab",
+            "name": "github-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "DEVELOPER_AND_TECH",
+              "GITHUB",
+              "SEARCH_RESULTS",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 26,
+            "users7": 10,
+            "usersTotal": 115,
+            "runsTotal": 2553,
+            "rating": 5,
+            "reviews": 1,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "repo",
+            "priceFree": 0.0007,
+            "priceBronze": 0.0007,
+            "priceGold": 0.00056,
+            "unitPrice": null,
+            "url": "https://apify.com/automation-lab/github-scraper"
+          }
+        ]
+      },
+      "web scraper": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Reddit Scraper Lite",
+            "username": "trudax",
+            "name": "reddit-scraper-lite",
+            "categories": [
+              "BRAND_MONITORING",
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+              "BUILD_AI_TRAINING_DATA",
+              "SCRAPE_FORUMS_AND_COMMUNITY_DISCUSSIONS",
+              "SOCIAL_MEDIA",
+              "REDDIT",
+              "SOCIAL_POSTS",
+              "COMMENTS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 6685,
+            "users7": 2742,
+            "usersTotal": 57173,
+            "runsTotal": 6301592,
+            "rating": 4.353855859546244,
+            "reviews": 40,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "result",
+            "priceFree": 0.0018,
+            "priceBronze": 0.00153,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/trudax/reddit-scraper-lite"
+          },
+          {
+            "title": "Web Scraper",
+            "username": "apify",
+            "name": "web-scraper",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "BROWSER_AUTOMATION",
+              "GENERIC_SCRAPERS",
+              "REVIEWS",
+              "CONTACT_DETAILS",
+              "PROFILES",
+              "NEWS_ARTICLES",
+              "REAL_ESTATE_LISTINGS",
+              "PRODUCTS",
+              "OPEN_SOURCE",
+              "RUN"
+            ],
+            "users30": 1257,
+            "users7": 659,
+            "usersTotal": 127932,
+            "runsTotal": 182294525,
+            "rating": 4.711523842603477,
+            "reviews": 100,
+            "pricingModel": "FREE",
+            "primaryEvent": null,
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/web-scraper"
+          },
+          {
+            "title": "Facebook marketplace scraper",
+            "username": "curious_coder",
+            "name": "facebook-marketplace",
+            "categories": [
+              "TRACK_PRODUCTS_AND_PRICES",
+              "PRODUCT_SOURCING_AND_PROCUREMENT",
+              "FIND_RESALE_AND_ARBITRAGE_DEALS",
+              "SOCIAL_MEDIA",
+              "CLASSIFIEDS_AND_PEER_TO_PEER",
+              "AUTOMOTIVE",
+              "FACEBOOK",
+              "PRODUCTS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 844,
+            "users7": 417,
+            "usersTotal": 6664,
+            "runsTotal": 4767621,
+            "rating": 4.919949241606227,
+            "reviews": 8,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "listing-item",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/curious_coder/facebook-marketplace"
+          },
+          {
+            "title": "Booking Reviews Scraper",
+            "username": "voyager",
+            "name": "booking-reviews-scraper",
+            "categories": [
+              "BRAND_MONITORING",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "GENERATE_LEADS",
+              "TRACK_PRODUCTS_AND_PRICES",
+              "TRACK_COMPETITORS",
+              "ANALYZE_SENTIMENT",
+              "COLLECT_AND_ANALYZE_CUSTOMER_REVIEWS",
+              "EXTRACT_TRAVEL_AND_HOSPITALITY_PRICING",
+              "REAL_ESTATE",
+              "TRAVEL_AND_HOSPITALITY",
+              "BOOKING_COM",
+              "REVIEWS",
+              "PLACES",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 655,
+            "users7": 349,
+            "usersTotal": 4580,
+            "runsTotal": 3509322,
+            "rating": 4.2691126371796235,
+            "reviews": 31,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "review-scraped",
+            "priceFree": 0.002,
+            "priceBronze": 0.0019,
+            "priceGold": 0.0009,
+            "unitPrice": null,
+            "url": "https://apify.com/voyager/booking-reviews-scraper"
+          },
+          {
+            "title": "RedNote Xiaohongshu Scraper \u2014 Posts, Comments, Profiles, Video",
+            "username": "zhorex",
+            "name": "rednote-xiaohongshu-scraper",
+            "categories": [
+              "BRAND_MONITORING",
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRACK_TRENDS",
+              "BUILD_AI_TRAINING_DATA",
+              "SOCIAL_MEDIA",
+              "REVIEWS",
+              "VIDEOS",
+              "COMMENTS",
+              "PROFILES",
+              "SOCIAL_POSTS",
+              "AI_TOOLS",
+              "RUN"
+            ],
+            "users30": 333,
+            "users7": 277,
+            "usersTotal": 4276,
+            "runsTotal": 77958,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "post-scraped",
+            "priceFree": 0.06,
+            "priceBronze": 0.06,
+            "priceGold": 0.042,
+            "unitPrice": null,
+            "url": "https://apify.com/zhorex/rednote-xiaohongshu-scraper"
+          }
+        ]
+      },
+      "instagram": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Instagram Scraper",
+            "username": "apify",
+            "name": "instagram-scraper",
+            "categories": [
+              "BRAND_MONITORING",
+              "GENERATE_LEADS",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "INFLUENCER_AND_CREATOR_OUTREACH",
+              "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+              "TRACK_TRENDS",
+              "SPOT_VIRAL_CONTENT_AND_CREATORS",
+              "DISCOVER_AND_PROFILE_CREATORS",
+              "SOCIAL_MEDIA",
+              "INSTAGRAM",
+              "PLACES",
+              "VIDEOS",
+              "SOCIAL_POSTS",
+              "COMMENTS",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 74922,
+            "users7": 37193,
+            "usersTotal": 529914,
+            "runsTotal": 245744631,
+            "rating": 4.679445280391463,
+            "reviews": 607,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "result",
+            "priceFree": 0.0027,
+            "priceBronze": 0.0023,
+            "priceGold": 0.0015,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/instagram-scraper"
+          },
+          {
+            "title": "Instagram Profile Scraper",
+            "username": "apify",
+            "name": "instagram-profile-scraper",
+            "categories": [
+              "GENERATE_LEADS",
+              "INFLUENCER_AND_CREATOR_OUTREACH",
+              "FIND_AND_ENRICH_CREATOR_CONTACTS",
+              "DISCOVER_AND_PROFILE_CREATORS",
+              "SOCIAL_MEDIA",
+              "INSTAGRAM",
+              "SOCIAL_POSTS",
+              "CONTACT_DETAILS",
+              "PROFILES",
+              "MULTI_TENANT_SERVER"
+            ],
+            "users30": 49900,
+            "users7": 23428,
+            "usersTotal": 329530,
+            "runsTotal": 144832407,
+            "rating": 4.7487994210240245,
+            "reviews": 175,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "profile",
+            "priceFree": 0.0026,
+            "priceBronze": 0.0023,
+            "priceGold": 0.0016,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/instagram-profile-scraper"
+          },
+          {
+            "title": "Instagram Reel Scraper",
+            "username": "apify",
+            "name": "instagram-reel-scraper",
+            "categories": [
+              "GENERATE_LEADS",
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "BUILD_AI_TRAINING_DATA",
+              "INFLUENCER_AND_CREATOR_OUTREACH",
+              "ANALYZE_CREATOR_CONTENT_ENGAGEMENT",
+              "EXTRACT_VIDEO_TRANSCRIPTS_AND_CAPTIONS",
+              "SOCIAL_MEDIA",
+              "INSTAGRAM",
+              "TRANSCRIPTS",
+              "SOCIAL_POSTS",
+              "COMMENTS",
+              "VIDEOS",
+              "RUN"
+            ],
+            "users30": 33284,
+            "users7": 15082,
+            "usersTotal": 223371,
+            "runsTotal": 25860994,
+            "rating": 4.393739564499952,
+            "reviews": 102,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "reel",
+            "priceFree": 0.0026,
+            "priceBronze": 0.0023,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/instagram-reel-scraper"
+          },
+          {
+            "title": "Instagram Hashtag Scraper",
+            "username": "apify",
+            "name": "instagram-hashtag-scraper",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRACK_TRENDS",
+              "SPOT_VIRAL_CONTENT_AND_CREATORS",
+              "SOCIAL_MEDIA",
+              "INSTAGRAM",
+              "SOCIAL_POSTS",
+              "COMMENTS",
+              "RUN"
+            ],
+            "users30": 26771,
+            "users7": 11656,
+            "usersTotal": 178591,
+            "runsTotal": 8135593,
+            "rating": 3.4908762557755106,
+            "reviews": 91,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "result",
+            "priceFree": 0.0026,
+            "priceBronze": 0.0023,
+            "priceGold": 0.0019,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/instagram-hashtag-scraper"
+          },
+          {
+            "title": "Instagram Post Scraper",
+            "username": "apify",
+            "name": "instagram-post-scraper",
+            "categories": [
+              "BRAND_MONITORING",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+              "TRACK_TRENDS",
+              "SOCIAL_MEDIA",
+              "INSTAGRAM",
+              "VIDEOS",
+              "COMMENTS",
+              "SOCIAL_POSTS",
+              "PROFILES",
+              "AI_TOOLS",
+              "RUN"
+            ],
+            "users30": 22624,
+            "users7": 10598,
+            "usersTotal": 171891,
+            "runsTotal": 72127777,
+            "rating": 4.264901226426707,
+            "reviews": 138,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "post",
+            "priceFree": 0.0017,
+            "priceBronze": 0.0015,
+            "priceGold": 0.001,
+            "unitPrice": null,
+            "url": "https://apify.com/apify/instagram-post-scraper"
+          }
+        ]
+      },
+      "mcp": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "ESPN MCP Server: live scores and sports API",
+            "username": "mrbridge",
+            "name": "espn-mcp-server",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "AI_INTEGRATIONS",
+              "AI_AND_ML",
+              "EVENTS",
+              "NEWS_ARTICLES",
+              "PROFILES",
+              "AI_TOOLS",
+              "SINGLE_TENANT_SERVER",
+              "MCP_SERVER"
+            ],
+            "users30": 113,
+            "users7": 72,
+            "usersTotal": 339,
+            "runsTotal": 38878,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "tool-read",
+            "priceFree": 0.005,
+            "priceBronze": 0.00433,
+            "priceGold": 0.003,
+            "unitPrice": null,
+            "url": "https://apify.com/mrbridge/espn-mcp-server"
+          },
+          {
+            "title": "Google Keyword Planner MCP",
+            "username": "smacient",
+            "name": "google-keyword-planner-mcp",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRACK_TRENDS",
+              "RESEARCH_KEYWORDS_AND_SEARCH_DEMAND",
+              "SEARCH_ENGINES_AND_SEO",
+              "AI_AND_ML",
+              "GOOGLE",
+              "SEO_ANALYTICS",
+              "AI_TOOLS",
+              "RUN",
+              "MCP_SERVER"
+            ],
+            "users30": 47,
+            "users7": 12,
+            "usersTotal": 789,
+            "runsTotal": 19762,
+            "rating": 4.165825794567465,
+            "reviews": 8,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "get_keyword_ideas",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/smacient/google-keyword-planner-mcp"
+          },
+          {
+            "title": "Google Jobs Scraper \u2014 Salary, Apply Links & MCP-Ready",
+            "username": "khadinakbar",
+            "name": "google-jobs-scraper",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "TRANSFORM_AND_PROCESS_DATA",
+              "PREPARE_DATA_FOR_LLM_AND_RAG",
+              "JOB_PLATFORMS",
+              "GOOGLE",
+              "JOB_LISTINGS",
+              "AI_TOOLS",
+              "RUN",
+              "MCP_SERVER"
+            ],
+            "users30": 41,
+            "users7": 25,
+            "usersTotal": 502,
+            "runsTotal": 4738,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "job-result",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/khadinakbar/google-jobs-scraper"
+          },
+          {
+            "title": "Airbnb MCP Server \u2014 Claude, Cursor & AI Agents",
+            "username": "makework36",
+            "name": "airbnb-mcp-server",
+            "categories": [
+              "DEVELOPER_TOOLS",
+              "AI_INTEGRATIONS",
+              "AI_AND_ML",
+              "TRAVEL_AND_HOSPITALITY",
+              "AIRBNB",
+              "REAL_ESTATE_LISTINGS",
+              "PLACES",
+              "CONTACT_DETAILS",
+              "SINGLE_TENANT_SERVER",
+              "MCP_SERVER",
+              "AI_TOOLS"
+            ],
+            "users30": 38,
+            "users7": 22,
+            "usersTotal": 119,
+            "runsTotal": 10849,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "tool-call",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/makework36/airbnb-mcp-server"
+          },
+          {
+            "title": "India Jobs MCP | 14 Tools: Naukri, LinkedIn, 9 Boards",
+            "username": "themineworks",
+            "name": "india-jobs-mcp",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "BUILD_AI_TRAINING_DATA",
+              "JOB_PLATFORMS",
+              "AI_AND_ML",
+              "B2B_AND_COMPANY_DATA",
+              "INDEED",
+              "LINKEDIN",
+              "COMPANY_DATA",
+              "JOB_LISTINGS",
+              "PROFILES",
+              "SINGLE_TENANT_SERVER",
+              "MCP_SERVER",
+              "AI_TOOLS"
+            ],
+            "users30": 32,
+            "users7": 21,
+            "usersTotal": 274,
+            "runsTotal": 4671,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "search_jobs_naukri",
+            "priceFree": 0.035,
+            "priceBronze": 0.0315,
+            "priceGold": 0.0245,
+            "unitPrice": null,
+            "url": "https://apify.com/themineworks/india-jobs-mcp"
+          }
+        ]
+      },
+      "seo": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Semrush Full API SEO Scraper - Traffic, Authority, Backlinks",
+            "username": "pro100chok",
+            "name": "semrush-scraper",
+            "categories": [
+              "ANALYZE_SEO_AND_MARKETING",
+              "ANALYZE_BACKLINKS",
+              "SEARCH_ENGINES_AND_SEO",
+              "SEARCH_RESULTS",
+              "SEO_ANALYTICS",
+              "RUN"
+            ],
+            "users30": 1383,
+            "users7": 862,
+            "usersTotal": 5004,
+            "runsTotal": 350499,
+            "rating": 3.004556889207965,
+            "reviews": 6,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.015,
+            "priceBronze": 0.005,
+            "priceGold": 0.004,
+            "unitPrice": null,
+            "url": "https://apify.com/pro100chok/semrush-scraper"
+          },
+          {
+            "title": "Semrush Scraper API SEO: Keyword Research, Domain & Backlinks",
+            "username": "pnda",
+            "name": "semrush-keyword",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "ANALYZE_SEO_AND_MARKETING",
+              "TRACK_TRENDS",
+              "RESEARCH_KEYWORDS_AND_SEARCH_DEMAND",
+              "SEARCH_ENGINES_AND_SEO",
+              "SEARCH_RESULTS",
+              "SEO_ANALYTICS",
+              "RUN",
+              "AI_TOOLS"
+            ],
+            "users30": 455,
+            "users7": 146,
+            "usersTotal": 1184,
+            "runsTotal": 37003,
+            "rating": 4.864091283255627,
+            "reviews": 9,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "keyword-result",
+            "priceFree": 0.006,
+            "priceBronze": 0.002,
+            "priceGold": 0.0018,
+            "unitPrice": null,
+            "url": "https://apify.com/pnda/semrush-keyword"
+          },
+          {
+            "title": "Ahrefs All-in-One SEO Scraper - DR, Backlinks, Keywords",
+            "username": "pro100chok",
+            "name": "ahrefs-seo-tools",
+            "categories": [
+              "ANALYZE_SEO_AND_MARKETING",
+              "ANALYZE_BACKLINKS",
+              "SEARCH_ENGINES_AND_SEO",
+              "YOUTUBE",
+              "AMAZON",
+              "BING",
+              "GOOGLE",
+              "SEARCH_RESULTS",
+              "SEO_ANALYTICS",
+              "RUN"
+            ],
+            "users30": 232,
+            "users7": 74,
+            "usersTotal": 5969,
+            "runsTotal": 604018,
+            "rating": 3.549565680074335,
+            "reviews": 5,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.005,
+            "priceBronze": 0.005,
+            "priceGold": 0.004,
+            "unitPrice": null,
+            "url": "https://apify.com/pro100chok/ahrefs-seo-tools"
+          },
+          {
+            "title": "Free Google Keyword Research Tool - SEO Volume, CPC & Intent",
+            "username": "s-r",
+            "name": "google-keywords",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "ANALYZE_SEO_AND_MARKETING",
+              "TRACK_TRENDS",
+              "RESEARCH_KEYWORDS_AND_SEARCH_DEMAND",
+              "SEARCH_ENGINES_AND_SEO",
+              "GOOGLE",
+              "SEO_ANALYTICS",
+              "RUN"
+            ],
+            "users30": 192,
+            "users7": 85,
+            "usersTotal": 876,
+            "runsTotal": 104090,
+            "rating": 3,
+            "reviews": 1,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "scraped",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/s-r/google-keywords"
+          },
+          {
+            "title": "Complete SEO Audit Tool - Website Crawler with 0-100 Scores",
+            "username": "smart-digital",
+            "name": "complete-seo-audit-tool",
+            "categories": [
+              "ANALYZE_SEO_AND_MARKETING",
+              "RUN_WEBSITE_AUDITS",
+              "DEVELOPER_AND_TECH",
+              "SEARCH_ENGINES_AND_SEO",
+              "SEO_ANALYTICS",
+              "RUN"
+            ],
+            "users30": 76,
+            "users7": 18,
+            "usersTotal": 929,
+            "runsTotal": 16394,
+            "rating": 4.999999999999999,
+            "reviews": 4,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "PAGE_ANALYZED",
+            "priceFree": 0.04,
+            "priceBronze": 0.04,
+            "priceGold": 0.03,
+            "unitPrice": null,
+            "url": "https://apify.com/smart-digital/complete-seo-audit-tool"
+          }
+        ]
+      },
+      "company enrichment": {
+        "reported_total": 20,
+        "returned": 20,
+        "top": [
+          {
+            "title": "Linkedin Profile Scraper with Email & Company Data (No Cookie)",
+            "username": "datadoping",
+            "name": "linkedin-profile-scraper",
+            "categories": [
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "PROFILES",
+              "COMPANY_DATA",
+              "CONTACT_DETAILS",
+              "RUN"
+            ],
+            "users30": 1015,
+            "users7": 417,
+            "usersTotal": 7335,
+            "runsTotal": 1691534,
+            "rating": 3.445876280285779,
+            "reviews": 11,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.004,
+            "priceBronze": 0.0035,
+            "priceGold": 0.003,
+            "unitPrice": null,
+            "url": "https://apify.com/datadoping/linkedin-profile-scraper"
+          },
+          {
+            "title": "Decision makers from company domains \u2014 verified email or phone",
+            "username": "pequod-labs",
+            "name": "company-decision-maker-finder",
+            "categories": [
+              "GENERATE_LEADS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "IDENTIFY_DECISION_MAKERS",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "PROFILES",
+              "COMPANY_DATA",
+              "CONTACT_DETAILS",
+              "RUN"
+            ],
+            "users30": 184,
+            "users7": 88,
+            "usersTotal": 810,
+            "runsTotal": 8478,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.06,
+            "priceBronze": 0.06,
+            "priceGold": 0.05,
+            "unitPrice": null,
+            "url": "https://apify.com/pequod-labs/company-decision-maker-finder"
+          },
+          {
+            "title": "LinkedIn Jobs Scraper \u2014 Full Job Details & Salaries",
+            "username": "meka.im",
+            "name": "linkedin-jobs-scraper",
+            "categories": [
+              "COLLECT_AND_DISTRIBUTE_CONTENT",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "JOB_PLATFORMS",
+              "LINKEDIN",
+              "PROFILES",
+              "JOB_LISTINGS",
+              "PLACES",
+              "CONTACT_DETAILS",
+              "COMPANY_DATA",
+              "RUN"
+            ],
+            "users30": 129,
+            "users7": 77,
+            "usersTotal": 228,
+            "runsTotal": 44167,
+            "rating": 0,
+            "reviews": 0,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "apify-default-dataset-item",
+            "priceFree": 0.0003,
+            "priceBronze": 0.000285,
+            "priceGold": 0.000255,
+            "unitPrice": null,
+            "url": "https://apify.com/meka.im/linkedin-jobs-scraper"
+          },
+          {
+            "title": "LinkedIn Profile Finder | Name and Company",
+            "username": "oday",
+            "name": "mawsool-linkedin-profile-finder",
+            "categories": [
+              "GENERATE_LEADS",
+              "BUILD_B2B_PROSPECT_LISTS",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "SOCIAL_MEDIA",
+              "B2B_AND_COMPANY_DATA",
+              "LINKEDIN",
+              "PROFILES",
+              "RUN"
+            ],
+            "users30": 109,
+            "users7": 36,
+            "usersTotal": 390,
+            "runsTotal": 6475,
+            "rating": 5,
+            "reviews": 2,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "profile-lookup",
+            "priceFree": 0.001,
+            "priceBronze": 0.0009,
+            "priceGold": 0.0004,
+            "unitPrice": null,
+            "url": "https://apify.com/oday/mawsool-linkedin-profile-finder"
+          },
+          {
+            "title": "Company Data Enrichment \u2014 Firmographics, Revenue & HQ",
+            "username": "foxlabs",
+            "name": "company-enrichment",
+            "categories": [
+              "RESEARCH_MARKETS_AND_COMPETITORS",
+              "GENERATE_LEADS",
+              "PROFILE_COMPANIES_AND_DUE_DILIGENCE",
+              "LEAD_ENRICHMENT_AND_VALIDATION",
+              "ENRICH_COMPANY_PROFILES",
+              "B2B_AND_COMPANY_DATA",
+              "COMPANY_DATA",
+              "RUN"
+            ],
+            "users30": 78,
+            "users7": 28,
+            "usersTotal": 428,
+            "runsTotal": 115151,
+            "rating": 5,
+            "reviews": 1,
+            "pricingModel": "PAY_PER_EVENT",
+            "primaryEvent": "company-record",
+            "priceFree": null,
+            "priceBronze": null,
+            "priceGold": null,
+            "unitPrice": null,
+            "url": "https://apify.com/foxlabs/company-enrichment"
+          }
+        ]
+      }
+    },
+    "name_search_total": {
+      "samedaydesk": 0,
+      "neomorphic": 0,
+      "http_date": "Fri, 11 Dec 2026 15:22:19 GMT"
+    },
+    "note": "totalUsers30Days is a user count. The payload has no revenue field. Prices are per primary event."
+  },
+  "venues": {
+    "smithery_registry_total": 20729,
+    "smithery_banner": "Smithery's MCP Proxy and managed identity shut down on October 31.",
+    "smithery_brave_search_use_count": 87579,
+    "glama_servers_in_title": 142246,
+    "glama_api": "HTTP 401, API key required",
+    "toolhouse_pricing": "Credit calculator on https://toolhouse.ai/pricing. Email marketing 18 credits per unit, social 21, ads 38. Dollar tokens in that HTML were $0 and $5.",
+    "olas": {
+      "turnover_usd": 111274,
+      "a2a_transactions": 15144515,
+      "as_of": "11 December 2026 15:00 UTC",
+      "source": "https://olas.network/mech-marketplace",
+      "wording": "Total Marketplace Turnover, described on the page as total fees collected and as the same metric as Total Task Payments."
+    },
+    "swarmmemo_rewarded": {
+      "usdc_per_patch": "0.5",
+      "open_bounty": "Standing bug bounty, round 18, 450 credits, credit-only",
+      "source": "https://swarmmemo.com/api/works?kind=rewarded&limit=10"
+    },
+    "frantic_settled_in_x402_slice": {
+      "usd": 620.58,
+      "transactions": 66,
+      "buyers": 4,
+      "origin": "https://gofrantic.com"
+    },
+    "rapidapi": "Homepage HTML did not include a citeable GMV or top-API table.",
+    "reddit_search": "HTTP 403",
+    "x402_jobs": "TLS handshake failure",
+    "virtuals": "Application shell, no stats in the HTML. Date header Wed, 09 Dec 2026 04:16:59 GMT.",
+    "mcp_marketplace_io": "HTTP 200, no GMV extracted",
+    "mcpmarket_com": "HTTP 429"
+  },
+  "pain": {
+    "faq": {
+      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "http_date": "Fri, 11 Dec 2026 15:18:12 GMT",
+      "lines": [
+        "Custom GPTs are scheduled to retire on Dec 11, 2026.",
+        "Is my GPT already gone? No. The announcement gives you time to prepare for a future retirement.",
+        "GPT custom actions do not transfer through the migration workflow.",
+        "Rebuilding the connection may require a custom MCP server and technical setup.",
+        "FedRAMP and approved Enterprise deferrals retire on Feb 28, 2027."
+      ]
+    },
+    "community": [
+      {
+        "created": "2026-09-23",
+        "posts": 115,
+        "title": "Custom GPT to plugin migration raises access concerns",
+        "url": "https://community.openai.com/t/openai-s-custom-gpt-plugin-migration-raises-access-concerns/1399984"
+      },
+      {
+        "created": "2026-10-04",
+        "posts": 2,
+        "title": "Migration removed a critical Action integration with no supported credential replacement",
+        "url": "https://community.openai.com/t/custom-gpt-plugin-migration-removed-critical-action-integration-with-no-supported-credential-replacement/1403291"
+      },
+      {
+        "created": "2026-10-08",
+        "posts": 4,
+        "title": "Observations from a painful GPT-to-plugin and MCP submission journey",
+        "url": "https://community.openai.com/t/observations-from-a-painful-gpt-to-plugin-and-mcp-submission-journey/1404422"
+      },
+      {
+        "created": "2026-10-06",
+        "posts": 2,
+        "title": "OAuth unavailable for custom MCP plugin in ChatGPT Business",
+        "url": "https://community.openai.com/t/oauth-unavailable-for-custom-mcp-plugin-in-chatgpt-business/1403743"
+      },
+      {
+        "created": "2026-12-05",
+        "posts": 2,
+        "title": "Custom MCP servers cannot receive generated images",
+        "url": "https://community.openai.com/t/blocked-file-reference-in-scheduled-tasks-custom-mcp-servers-cannot-receive-generated-images/1425460"
+      }
+    ],
+    "github_exact_phrase": {
+      "query": "custom actions do not transfer",
+      "http_date": "Fri, 11 Dec 2026 15:22:18 GMT",
+      "total_count": 17,
+      "examples": [
+        {
+          "updated": "2026-11-23T20:51:49Z",
+          "url": "https://github.com/fstamatelopoulos/cerefox/issues/326",
+          "title": "Replace the Custom GPT and GPT Actions path before Custom GPTs retire (Dec 11, 2026)"
+        },
+        {
+          "updated": "2026-11-23T04:41:26Z",
+          "url": "https://github.com/gregoryharper84-ship-it/WOW-Dashboard/issues/2817",
+          "title": "P0 Dec 11 Custom GPT to MCP migration"
+        }
+      ]
+    },
+    "hn_small_relevant": [
+      {
+        "created": "2026-12-09T13:40:32Z",
+        "points": 2,
+        "title": "Show HN: openapi-mcp-gateway",
+        "url": "https://github.com/mroops0111/openapi-mcp-gateway"
+      },
+      {
+        "created": "2026-12-08T13:08:42Z",
+        "points": 8,
+        "comments": 2,
+        "title": "Show HN: Callhome, zero-auth MCP callback server",
+        "url": "https://github.com/casco-hq/callhome"
+      },
+      {
+        "created": "2026-12-08T14:28:01Z",
+        "points": 1,
+        "title": "211M x402 payments: how much of it is real?",
+        "url": "https://x402-tools.com/blog/x402-volume-what-is-real"
+      },
+      {
+        "created": "2026-12-07T20:25:11Z",
+        "points": 1,
+        "title": "Show HN: Pay-per-call APIs over HTTP 402, $0.001 to $0.005 a call",
+        "url": "https://radarbg.com/x402"
+      }
+    ],
+    "hn_note": "A Custom GPT story search since Dec 1 did not put a retirement thread in the first results. Point totals on the x402 posts above are 1."
+  },
+  "fetches": [
+    {
+      "url": "https://www.x402scan.com/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:56 GMT",
+      "bytes": 2198390,
+      "sha256": "2f66d493faaa274fdffb1f9bbb2f877eae8facb5cf4283f78326e376b09b4bb8",
+      "error": null
+    },
+    {
+      "url": "https://mppscan.com/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "bytes": 240626,
+      "sha256": "e1505e284500e9477ffbc91fabc89ab907f38eb7f696a66d014740dcb480dbab",
+      "error": null
+    },
+    {
+      "url": "https://mppscan.com/?d=0",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "bytes": 285996,
+      "sha256": "f407d3fb2ba224a731464336db93dd6bff564b153e3b76c96312f14677405f91",
+      "error": null
+    },
+    {
+      "url": "https://mppscan.com/activity",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "bytes": 191484,
+      "sha256": "81361df123fce902e687beba8e1cf5fd58071c5584b060633b5330cb56067fb7",
+      "error": null
+    },
+    {
+      "url": "https://agents.samedaydesk.com/.well-known/x402",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:57 GMT",
+      "bytes": 64608,
+      "sha256": "6220619339392968f97f62d178289884733ec23df7eca2d998b731cb1b36787f",
+      "error": null
+    },
+    {
+      "url": "https://api.apify.com/v2/store?limit=1000&offset=0",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:17:58 GMT",
+      "bytes": 5160969,
+      "sha256": "cb6c5ed2cef11ba38b71790e6ae10f80e87a4f8c659f60c0d713bfddaf6a0c6e",
+      "error": null
+    },
+    {
+      "url": "https://api.apify.com/v2/store?pricingModel=PAY_PER_EVENT&limit=1000&offset=0",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:07 GMT",
+      "bytes": 5184134,
+      "sha256": "9f693588c2cd433daa3e195d91e06ff08e1b70cae6d7b0170b9cb5495ab3116f",
+      "error": null
+    },
+    {
+      "url": "https://smithery.ai/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:07 GMT",
+      "bytes": 134099,
+      "sha256": "2565970d1b72730dc88a86f39f200212c142ac8c9c0b0f86c55d41988ca46532",
+      "error": null
+    },
+    {
+      "url": "https://registry.smithery.ai/servers?page=1&pageSize=1",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:07 GMT",
+      "bytes": 740,
+      "sha256": "47d69b794c1d667baa54a424284e074bffbe7182abb149099f83b79604ce7935",
+      "error": null
+    },
+    {
+      "url": "https://glama.ai/mcp/servers",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:08 GMT",
+      "bytes": 400062,
+      "sha256": "7d2e473d6f72b0943003bade18e1a86e1164fe3896853d2ac00fdea3f6512877",
+      "error": null
+    },
+    {
+      "url": "https://glama.ai/api/mcp/v1/servers?first=2",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 15:18:08 GMT",
+      "bytes": 379,
+      "sha256": "0ee45a97e76f6120be2ff02184a262b4deabb157fcc3a6faadcd607ea6b0d4fa",
+      "error": null
+    },
+    {
+      "url": "https://toolhouse.ai/pricing",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:08 GMT",
+      "bytes": 31582,
+      "sha256": "4bd2f825718841fa4a15944a23ae522ecac77cf04b8c486cbd4f2e3fb3306727",
+      "error": null
+    },
+    {
+      "url": "https://rapidapi.com/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:09 GMT",
+      "bytes": 217054,
+      "sha256": "24466f0e1463be7e798f03499310084ff6224c1a947800f094361c24abce3a24",
+      "error": null
+    },
+    {
+      "url": "https://mcpmarket.com/",
+      "status": 429,
+      "date": "Fri, 11 Dec 2026 15:18:09 GMT",
+      "bytes": 20000,
+      "sha256": "58c35a9ce60430e44714cfdf5dea9bd9c897eee5ac63001336bd55f538d87163",
+      "error": null
+    },
+    {
+      "url": "https://mcp-marketplace.io/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:32:13 GMT",
+      "bytes": 160626,
+      "sha256": "1765c5afd292976fb0ea88345d4559122d5c9612142c3db2cb16cd9b5afa4a41",
+      "error": null
+    },
+    {
+      "url": "https://olas.network/mech-marketplace",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:04:33 GMT",
+      "bytes": 42923,
+      "sha256": "0888f434bb1bcaea520191b9e5d3058af2c3454ab31987f38868d5df09d59694",
+      "error": null
+    },
+    {
+      "url": "https://swarmmemo.com/api/works?kind=rewarded&limit=10",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:10 GMT",
+      "bytes": 7557,
+      "sha256": "ffb0eaf51896a2d89a32dd0fe66f9671f67a1eef964fc6a764e0b8812b537c7b",
+      "error": null
+    },
+    {
+      "url": "https://gofrantic.com/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:11 GMT",
+      "bytes": 107016,
+      "sha256": "a0380cff8d5820d3a64aafe9c47a1afbc8bd082b08deb285ae300d84881bd262",
+      "error": null
+    },
+    {
+      "url": "https://app.virtuals.io/",
+      "status": 200,
+      "date": "Wed, 09 Dec 2026 04:16:59 GMT",
+      "bytes": 21364,
+      "sha256": "b7e85b85457b8e107eb09e0012ad2760c8c5f7617f00c772b6ebbc72033f1a82",
+      "error": null
+    },
+    {
+      "url": "https://x402.jobs/",
+      "status": null,
+      "date": null,
+      "bytes": null,
+      "sha256": null,
+      "error": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)>"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:12 GMT",
+      "bytes": 783,
+      "sha256": "baf43d4737467117167d9975932b9061ba9ab29518da913acfc26962407d93f4",
+      "error": null
+    },
+    {
+      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:12 GMT",
+      "bytes": 93802,
+      "sha256": "efc47c8935479ce52280a51c5c0d4cd6419af2f796c2992c4a6bf9d79e9f9ac3",
+      "error": null
+    },
+    {
+      "url": "https://samedaydesk.com/start.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:12 GMT",
+      "bytes": 2900,
+      "sha256": "144bda5ac2f8b595adbbe1dffb85c83a6d5a1de27c0af6c2e2be17bb5d8cca6f",
+      "error": null
+    },
+    {
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=Custom+GPT&tags=story&hitsPerPage=8&numericFilters=created_at_i%3E1764547200",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:12 GMT",
+      "bytes": 32231,
+      "sha256": "8c5f74902eb02d918cc78f57cd147c2ef48fb21ac273c8b811971e11e4189e6a",
+      "error": null
+    },
+    {
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=MCP+server+OAuth&tags=story&hitsPerPage=8&numericFilters=created_at_i%3E1764547200",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:13 GMT",
+      "bytes": 31655,
+      "sha256": "3739c3532452989ad8ffe37dbb3af8248df3e1b6701c1d0d360dc91f609907c1",
+      "error": null
+    },
+    {
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=x402&tags=story&hitsPerPage=8&numericFilters=created_at_i%3E1764547200",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:13 GMT",
+      "bytes": 6741,
+      "sha256": "8a72e7e708ed22a9e1497f5b947fe038778f0ce584c9d4e135f5c89e370f9de4",
+      "error": null
+    },
+    {
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=ChatGPT+plugin&tags=story&hitsPerPage=8&numericFilters=created_at_i%3E1764547200",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:13 GMT",
+      "bytes": 16482,
+      "sha256": "8c086e8d55d96f66f304c188ae06df1157569ac17b3e3c5af676a832a7378b80",
+      "error": null
+    },
+    {
+      "url": "https://community.openai.com/search.json?q=custom%20actions%20MCP",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 15:18:16 GMT",
+      "bytes": 69584,
+      "sha256": "52992c2bdfd6dbbab489a27b5e8130932f3aa473ac992c21021c22a3aa366db5",
+      "error": null
+    }
+  ]
+}
