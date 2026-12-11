@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP tool budgets",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Tool budget dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

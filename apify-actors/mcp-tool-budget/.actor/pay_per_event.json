@@ -1,0 +1,9 @@
+{
+  "server-measured": {
+    "eventTitle": "Server measured",
+    "eventDescription": "Charged once for each MCP server whose tools/list call returns a tools array. The price is $0.005 per server. A refusal, a timeout, a private URL, and any call that does not return a tools array are free. An empty run, with zero servers measured, charges $0. This Actor does not charge actor-start, apify-actor-start, or apify-default-dataset-item. 1,000 measured servers cost $5.00.",
+    "eventPriceUsd": 0.005,
+    "isOneTimeEvent": false,
+    "isPrimaryEvent": true
+  }
+}

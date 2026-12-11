@@ -1,0 +1,17 @@
+{
+  "name": "mcp-tool-budget",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Count the tools an MCP server loads before the first message.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.5.0"
+  }
+}
