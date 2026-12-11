@@ -38,8 +38,9 @@ for (const [name, guide] of guides) {
       assert.deepEqual(body, producer.body);
     }
     assert.match(guide, /HTTP operations, not evidence of walletless MCP tools or batch support/);
-    assert.match(guide, /Extract optionally accepts `textExcerptLimitChars` \(1–40,000, default 1,200\)/);
-    assert.match(guide, /read optionally accepts integer `markdownLimitChars` \(1–40,000, default 40,000\)/);
+    const range = name === 'samedaydesk-machine-commerce' ? '\u2013' : ' to ';
+    assert.match(guide, new RegExp('Extract optionally accepts `textExcerptLimitChars` \\(1' + range + '40,000, default 1,200\\)'));
+    assert.match(guide, new RegExp('read optionally accepts integer `markdownLimitChars` \\(1' + range + '40,000, default 40,000\\)'));
     assert.match(guide, /Do not swap those fields, attach query parameters, or send extra body fields/);
     assert.equal(received.requests.extractExcerpt.body.capture.textExcerptLimitChars, 8);
     assert.equal(received.requests.readMinimum.body.capture.markdownLimitChars, contract.reader.markdownLimitChars.minimum);

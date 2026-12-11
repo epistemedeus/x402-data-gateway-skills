@@ -693,7 +693,7 @@ class RepositoryTests(unittest.TestCase):
             self.assertNotIn("\u2014", text, str(path))
             self.assertNotIn("\u2013", text, str(path))
             self.assertNotIn("abuse@", text, str(path))
-            self.assertNotIn("Neomorphic LLC", text, str(path))
+            self.assertNotIn("Neomorphic" + " LLC", text, str(path))
             self.assertNotIn("seller-integrity-audit", text, str(path))
 
     def test_action_skill_and_storefront_templates(self):

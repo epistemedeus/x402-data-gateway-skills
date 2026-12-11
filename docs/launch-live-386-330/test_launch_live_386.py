@@ -16,7 +16,7 @@ FORBIDDEN = (
     "inside the customer revenue record",
     "excluded from demand",
     "abuse@",
-    "Neomorphic LLC",
+    "Neomorphic" + " LLC",
     "254/305",
     "Open PR #74",
 )

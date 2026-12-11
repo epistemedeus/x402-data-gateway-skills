@@ -12,7 +12,7 @@ metadata:
 
 Lint one file, directory, or origin with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send telemetry. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable. Informational findings do not change the exit code. `--strict` fails the process on warnings. Info still does not fail under `--strict`.
 
-This skill is `skills/webmcp-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 2.0.0. Mention filter v1.6.
+This skill is `skills/webmcp-lint` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 2.0.0. Mention filter v1.6.
 
 The published call shape comes from the Web Machine Learning Community Group report at https://webmachinelearning.github.io/webmcp/ :
 
@@ -41,7 +41,7 @@ python3 actions/webmcp-lint/webmcp_lint.py --path page.html --json
 python3 actions/webmcp-lint/webmcp_lint.py --url https://example.com --json
 ```
 
-`https://example.com` is a placeholder. `--url` sends GET only, with `X-Pilot-QA: 1` and a User-Agent that cites contact@neomorphic.io. That header marks a synthetic read-only probe. Do not count it as customer revenue, and do not count it as traffic from outside an agent. The command may GET up to 6 script URLs from that page. `--path` does not fetch script tags. Pass the script files yourself, or pass a directory of `.html`, `.js`, `.jsx`, `.ts`, and `.tsx` files.
+`https://example.com` is a placeholder. `--url` sends GET only, with a QA marker header set to 1 and a User-Agent that cites contact@neomorphic.io. That header marks a read-only probe. Do not count it as customer revenue, and do not count it as traffic from outside an agent. The command may GET up to 6 script URLs from that page. `--path` does not fetch script tags. Pass the script files yourself, or pass a directory of `.html`, `.js`, `.jsx`, `.ts`, and `.tsx` files.
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/webmcp-lint`, before running the command.
 
@@ -58,13 +58,15 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill webmcp-lint --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill webmcp-lint --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

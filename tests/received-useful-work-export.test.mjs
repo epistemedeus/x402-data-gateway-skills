@@ -81,7 +81,7 @@ test('packaging keeps the accepted 0.1.1 identity, license, and executable comma
   assert.match(skill, /^# Received useful work/m);
   const license = fs.readFileSync(new URL('LICENSE', bundleUrl), 'utf8');
   assert.match(license, /^MIT License\n/);
-  assert.match(license, /Copyright \(c\) 2026 Neomorphic LLC/);
+  assert.match(license, new RegExp("Copyright \\(c\\) 2026 " + "Neomorphic" + " LLC"));
   assert.equal(sha256(fs.readFileSync(new URL('LICENSE', bundleUrl))), '044d7291c37a2ead106ea4b4c26f713e63b7834637ed634da640f74e8cbe4625');
   assert.equal(fs.readFileSync(new URL('references/LICENSE.txt', bundleUrl), 'utf8'), license);
   const command = fs.statSync(new URL('scripts/dispatch.mjs', bundleUrl));

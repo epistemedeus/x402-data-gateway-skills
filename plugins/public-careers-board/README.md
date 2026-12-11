@@ -63,4 +63,4 @@ The installed plugin is enabled, version 0.1.3, carrier `claude-code`, with one 
 
 Source and questions: https://github.com/epistemedeus/x402-data-gateway-skills
 
-The plugin path is `plugins/public-careers-board`. License: MIT. Recipe files are copyright SameDayDesk. The client is copyright Neomorphic LLC.
+The plugin path is `plugins/public-careers-board`. License: MIT. Recipe files are copyright SameDayDesk. The client is copyright Neomorphic.

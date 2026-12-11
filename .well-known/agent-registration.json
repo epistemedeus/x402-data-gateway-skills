@@ -1,0 +1,17 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "x402 Data Gateway Skills",
+  "description": "Nine MIT skills that lint unpaid A2A cards, MCP wires, WebMCP pages, x402 Bazaar headers, CORS tags, product feeds, and storefronts. Contact contact@neomorphic.io.",
+  "image": "https://github.com/epistemedeus.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://github.com/epistemedeus/x402-data-gateway-skills",
+      "version": "1.0.0"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": []
+}

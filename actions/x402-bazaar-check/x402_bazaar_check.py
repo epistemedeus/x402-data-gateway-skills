@@ -40,8 +40,8 @@ MAX_OFFERS = 8
 MAX_SCHEMA_DEPTH = 12
 MAX_MISMATCHES = 8
 
-BAZAAR_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md"
-V2_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+BAZAAR_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md"
+V2_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/x402-specification-v2.md"
 CDP_BAZAAR = "https://docs.cdp.coinbase.com/x402/bazaar"
 CDP_FAQ = "https://docs.cdp.coinbase.com/x402/support/faq"
 CAIP2_SPEC = "https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-2.md"

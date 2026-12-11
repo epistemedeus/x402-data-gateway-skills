@@ -58,7 +58,7 @@ node experiments/board-notice/bin/journey.mjs \
   --phrase "account executive"
 ```
 
-Repeat `--phrase` for each extra phrase (1–8). Supported board ids are
+Repeat `--phrase` for each extra phrase (1 to 8). Supported board ids are
 `acxiom`, `liveramp`, and `magnite`, plus the aliases already accepted by the
 reader. A missing seed path, an empty `--seed`, or a following flag is
 `seed_rejected` (exit 2) and does not fetch. The command prints one

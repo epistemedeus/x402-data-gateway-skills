@@ -24,7 +24,7 @@ REQUIRED_CARD_FIELDS = (
     "concrete_next_build",
     "tangible_72h_feedback_metric",
 )
-FORBIDDEN = ("\u2014", "\u2013", "abuse@", "Neomorphic LLC")
+FORBIDDEN = ("\u2014", "\u2013", "abuse@", "Neomorphic" + " LLC")
 
 
 def load(path):

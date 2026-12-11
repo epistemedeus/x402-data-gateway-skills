@@ -12,7 +12,7 @@ An MPP challenge is class `mpp`. Keep that class. The HTTP 402 shape is `WWW-Aut
 
 Payment mode sends GET, then OPTIONS. UCP mode sends one GET to `https://<origin>/.well-known/ucp`.
 
-Request headers are `User-Agent`, `Accept`, `X-Pilot-QA: 1`, and `Connection: close`. Payment requests also send `Origin: https://example.com`. OPTIONS also sends `Access-Control-Request-Method: GET`. The User-Agent is `mpp-and-ucp-check/0.1.0 (contact@neomorphic.io)`.
+Request headers are `User-Agent`, `Accept`, a QA marker header set to 1, and `Connection: close`. Payment requests also send `Origin: https://example.com`. OPTIONS also sends `Access-Control-Request-Method: GET`. The User-Agent is `mpp-and-ucp-check/0.1.0 (contact@neomorphic.io)`.
 
 The client speaks HTTP/1.1. It does not follow redirects. It does not send a payment header, a request body, a checkout call, or a JSON-RPC tools call. Public HTTP is refused. Loopback HTTP is available with `--allow-loopback` for a local fixture. The GitHub Action does not enable loopback.
 
@@ -44,7 +44,7 @@ Browser exposure uses the GET response. `Access-Control-Expose-Headers` must lis
 
 MPP challenge shape: https://mpp.dev/protocol/challenges and https://datatracker.ietf.org/doc/draft-httpauth-payment/
 
-x402 header shape: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md
+x402 header shape: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/x402-specification-v2.md
 
 ## UCP discovery profile
 

@@ -12,13 +12,13 @@ Canonical gateway: `https://agents.samedaydesk.com`
 ## Install
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --all --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --all --yes
 ```
 
 Install one skill with:
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
 ```
 
 ## Connect to hosted MCP
@@ -100,7 +100,7 @@ For an AgentCore client using the negotiated MCP `2025-11-25` revision, send Str
 
 ## Antigravity
 
-`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. `npx skills add` does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
+`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. The skills CLI does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
 
 ## Open WebUI
 
@@ -145,7 +145,7 @@ repository is the source route, not an Open WebUI Community listing.
 
 ## Lockfile defect report
 
-`lockfile-defect-report` reads the current N-BTY-003 offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
+`lockfile-defect-report` reads the current lockfile defect offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
 
 ## Live contract first
 

@@ -316,7 +316,7 @@ test('execute reads a local spec and a caller catalog without fetching units', a
   assert.ok(report.errorCount >= 3);
 });
 
-test('public copy has no em dash, en dash, or Neomorphic LLC', () => {
+test('public copy has no em dash, en dash, or other-brand legal name', () => {
   const roots = [actionDir, path.join(root, 'skills/neomorphic-lab-doctor')];
   const files = [];
   function walk(dir) {
@@ -338,7 +338,7 @@ test('public copy has no em dash, en dash, or Neomorphic LLC', () => {
     const text = readFileSync(file, 'utf8');
     assert.equal(text.includes('\u2014'), false, file);
     assert.equal(text.includes('\u2013'), false, file);
-    assert.equal(text.includes('Neomorphic LLC'), false, file);
+    assert.equal(text.includes('Neomorphic' + ' LLC'), false, file);
   }
 });
 

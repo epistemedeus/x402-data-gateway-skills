@@ -491,7 +491,7 @@ class StorefrontLintTest(unittest.TestCase):
             self.assertNotIn("\u2013", text_value, str(path))
             self.assertNotIn("abuse@", text_value, str(path))
             self.assertNotIn("seller-integrity-audit", text_value, str(path))
-            self.assertNotIn("Neomorphic LLC", text_value, str(path))
+            self.assertNotIn("Neomorphic" + " LLC", text_value, str(path))
         action = (ACTION / "action.yml").read_text(encoding="utf-8")
         self.assertIn("using: composite", action)
         self.assertIn("agent_storefront_lint.py", action)

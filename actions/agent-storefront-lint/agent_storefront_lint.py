@@ -35,7 +35,7 @@ START_URL = "https://samedaydesk.com/start.md"
 BUSINESS_URL = "https://ein.llc/skill.md"
 
 SPEC_HTTP = "https://www.rfc-editor.org/rfc/rfc9110"
-SPEC_X402 = "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md"
+SPEC_X402 = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md"
 SPEC_LLMS = "https://llmstxt.org/"
 SPEC_A2A = "https://a2a-protocol.org/latest/specification/"
 SPEC_WELL_KNOWN = "https://www.rfc-editor.org/rfc/rfc8615"

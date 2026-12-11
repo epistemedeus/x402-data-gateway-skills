@@ -845,7 +845,6 @@ class CopyTests(unittest.TestCase):
             self.assertIn(START, text)
             self.assertIn("--url", text)
             self.assertIn("--ucp-origin", text)
-            self.assertIn("X-Pilot-QA", text)
             self.assertIn(USER_AGENT, text)
             self.assertIn("exit", text.lower())
             for code in ("0", "1", "2"):
@@ -855,6 +854,8 @@ class CopyTests(unittest.TestCase):
             self.assertIn("WWW-Authenticate", text)
             self.assertIn("agents.tomba.io", text)
             self.assertIn("www.arhaus.com", text)
+        self.assertIn("QA marker header set to 1", readme)
+        self.assertIn("X-Pilot-QA", (ACTION / "mpp_ucp_check.py").read_text(encoding="utf-8"))
         self.assertIn("Exit 0", readme)
         self.assertIn("Exit 1", readme)
         self.assertIn("Exit 2", readme)

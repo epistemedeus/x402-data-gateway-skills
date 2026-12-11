@@ -1,6 +1,6 @@
 # x402 CORS and tags check
 
-Version 0.2.0. Zero-dependency MIT GitHub Action and CLI. Research method for the browser check: x-twitter-agentic-research v1.7. It sends an unpaid GET (and, by default, OPTIONS) and reads an OpenAPI document. Every probe sends `X-Pilot-QA: 1`. Count those probes as agent traffic. Do not count them as customer revenue. The CLI does not send a wallet, a signature, a payment header, or telemetry.
+Version 0.2.0. Zero-dependency MIT GitHub Action and CLI. Research method for the browser check: x-twitter-agentic-research v1.7. It sends an unpaid GET (and, by default, OPTIONS) and reads an OpenAPI document. Every probe sends a QA marker header set to 1. Count those probes as agent traffic. Do not count them as customer revenue. The CLI does not send a wallet, a signature, a payment header, or telemetry.
 
 It fails when any of these is true:
 
@@ -20,8 +20,8 @@ A wildcard `*` does not pass check 1. The HTTP transport says `*` does not cover
 
 Official sources:
 
-- HTTP transport: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
-- Bazaar tags: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+- HTTP transport: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
+- Bazaar tags: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 - Header size: https://github.com/x402-foundation/x402/issues/3803
 - CORS spec issue and pull request: https://github.com/x402-foundation/x402/issues/3808 and https://github.com/x402-foundation/x402/pull/3809
 

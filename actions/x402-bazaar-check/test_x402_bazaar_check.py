@@ -634,7 +634,8 @@ class CopyTests(unittest.TestCase):
             self.assertIn("GET", text)
             self.assertIn("HEAD", text)
             self.assertIn("OPTIONS", text)
-            self.assertIn("X-Pilot-QA", text)
+            self.assertIn("QA marker header set to 1", text)
+        self.assertIn("X-Pilot-QA", (ACTION / "x402_bazaar_check.py").read_text(encoding="utf-8"))
         blob = []
         allowed = {".py", ".md", ".yml", ".yaml", ""}
         for directory in (ACTION, SKILL.parent):

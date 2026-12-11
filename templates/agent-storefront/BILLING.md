@@ -4,7 +4,7 @@ Pay-per-call and prepaid top-up rules for agents. The live HTTP challenge is the
 
 ## Rails
 
-x402. An unpaid call can answer HTTP 402 with `PAYMENT-REQUIRED`. The paid retry carries the proof that header describes. A settled response can include `PAYMENT-RESPONSE`. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
+x402. An unpaid call can answer HTTP 402 with `PAYMENT-REQUIRED`. The paid retry carries the proof that header describes. A settled response can include `PAYMENT-RESPONSE`. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
 
 MPP, the Machine Payments Protocol. An unpaid response can carry `WWW-Authenticate: Payment`. The retry follows that challenge. This template does not name a chain, an asset, or a recipient.
 
@@ -28,7 +28,7 @@ Run x402 wire watch on the route before publishing a challenge:
 
 - A response header line or the response header block over 8,190 bytes fails. Above 6,500 bytes warns.
 - `Access-Control-Expose-Headers` names `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE` when a challenge is present.
-- `resource.tags` has at most 5 entries. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+- `resource.tags` has at most 5 entries. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 
 ## Machine record
 
