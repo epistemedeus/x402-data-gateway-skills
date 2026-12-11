@@ -3,12 +3,23 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "url": {
+      "title": "HTTPS endpoint",
+      "type": "string",
+      "editor": "textfield",
+      "description": "One public HTTPS endpoint or site origin. Same target as a single urls entry. The zero-edit value is https://agents.samedaydesk.com.",
+      "prefill": "https://agents.samedaydesk.com",
+      "default": "https://agents.samedaydesk.com",
+      "example": "https://agents.samedaydesk.com"
+    },
     "urls": {
       "title": "HTTPS endpoints",
       "type": "array",
-      "description": "Public HTTPS endpoints or site origins to audit. Example: https://example.com. Maximum 200 per run. Duplicates and URLs past that cap are not probed. A failed row is saved with charged set to false and error set to a short code such as https_required, private_host, or invalid_url. If zero hosts are audited, the run charges $0 and does not succeed.",
+      "description": "Public HTTPS endpoints or site origins to audit. One URL can also be sent as url. Example: https://example.com. Maximum 200 per run. Duplicates and URLs past that cap are not probed. A failed row is saved with charged set to false and error set to a short code such as https_required, private_host, or invalid_url. If zero hosts are audited, the run charges $0 and does not succeed. An untouched default list is ignored when url names a different host.",
       "editor": "stringList",
-      "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
+      "prefill": ["https://agents.samedaydesk.com"],
+      "default": ["https://agents.samedaydesk.com"],
+      "example": ["https://agents.samedaydesk.com"],
       "minItems": 1,
       "maxItems": 200,
       "items": {
@@ -27,6 +38,5 @@
       "description": "Add Express, Cloudflare Worker, and Nginx snippets plus minimal ai-catalog and server card examples.",
       "default": true
     }
-  },
-  "required": ["urls"]
+  }
 }

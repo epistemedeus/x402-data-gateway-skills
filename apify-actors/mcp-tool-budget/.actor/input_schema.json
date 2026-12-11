@@ -3,15 +3,23 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "url": {
+      "title": "MCP server URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "One public HTTPS Streamable HTTP MCP server URL. Same target as a single urls entry. The zero-edit value is https://agents.samedaydesk.com/mcp/compact.",
+      "prefill": "https://agents.samedaydesk.com/mcp/compact",
+      "default": "https://agents.samedaydesk.com/mcp/compact",
+      "example": "https://agents.samedaydesk.com/mcp/compact"
+    },
     "urls": {
       "title": "MCP server URLs",
       "type": "array",
-      "description": "Public HTTPS Streamable HTTP MCP server URLs. Example: https://agents.samedaydesk.com/mcp. Maximum 50 per run. Duplicates and URLs past that cap are not probed. A failed row is saved with charged set to false and error set to a short code such as https_required, private_host, timeout, or tools_list_failed. A tools/list result that returns a tools array is billed at $0.005. If zero servers are measured, the run charges $0 and does not succeed.",
+      "description": "Public HTTPS Streamable HTTP MCP server URLs. One URL can also be sent as url. Example: https://agents.samedaydesk.com/mcp/compact. The full gateway list is https://agents.samedaydesk.com/mcp. Maximum 50 per run. Duplicates and URLs past that cap are not probed. A failed row is saved with charged set to false and error set to a short code such as https_required, private_host, timeout, or tools_list_failed. A tools/list result that returns a tools array is billed at $0.005. If zero servers are measured, the run charges $0 and does not succeed. An untouched default list is ignored when url names a different server.",
       "editor": "stringList",
-      "prefill": [
-        "https://agents.samedaydesk.com/mcp",
-        "https://agents.samedaydesk.com/mcp/compact"
-      ],
+      "prefill": ["https://agents.samedaydesk.com/mcp/compact"],
+      "default": ["https://agents.samedaydesk.com/mcp/compact"],
+      "example": ["https://agents.samedaydesk.com/mcp/compact"],
       "minItems": 1,
       "maxItems": 50,
       "items": {
@@ -26,6 +34,5 @@
       "minimum": 1,
       "maximum": 30
     }
-  },
-  "required": ["urls"]
+  }
 }

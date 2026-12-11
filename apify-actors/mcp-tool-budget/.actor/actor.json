@@ -2,15 +2,19 @@
   "actorSpecification": 1,
   "name": "mcp-tool-budget",
   "title": "MCP Tool Budget",
-  "description": "Count the tools an MCP server loads before the first message. Sends Streamable HTTP initialize and tools/list, then saves tool_count, tools_list_bytes, estimated tokens, and a bloat grade. $0.005 per measured server. No start fee.",
+  "description": "Count the tools an MCP server loads before the first message. $0.005 per measured server. No start fee. An empty run costs $0.",
   "version": "0.1",
   "buildTag": "latest",
   "meta": {
     "generatedBy": "Cursor with Grok 4.7"
   },
-  "minMemoryMbytes": 256,
+  "categories": ["AI", "DEVELOPER_TOOLS", "MCP_SERVERS"],
+  "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
-  "defaultMemoryMbytes": 256,
+  "defaultMemoryMbytes": "256",
+  "defaultRunOptions": {
+    "memoryMbytes": 256
+  },
   "usesStandbyMode": false,
   "dockerfile": "../Dockerfile",
   "input": "./input_schema.json",

@@ -2,6 +2,8 @@
 
 **MCP, x402, and A2A Wire Auditor** reads public discovery files and the HTTP response for each URL you list. It scores the host from 0 to 100, assigns a letter grade, and returns the checks a buyer can act on: SEP-2127 `ai-catalog.json`, an MCP server card, the `PAYMENT-REQUIRED` header size, CORS exposure, an A2A `agent-card.json`, and an ERC-8004 `agent-registration.json`.
 
+Open it from an MCP client at https://mcp.apify.com/?tools=epistemedeus/mcp-x402-wire-auditor. The `tools` query replaces the default tool set. The tool name is `epistemedeus--mcp-x402-wire-auditor`. Send `url` as one string, or `urls` as a list. With neither set, the run audits https://agents.samedaydesk.com.
+
 With the ChatGPT preflight on, it also flags hidden bidi characters, a local command MCP server, missing `readOnlyHint`, contradictory safety hints, and localhost URLs. It does not submit an app to OpenAI and it does not pretend an OpenAI scan finished.
 
 Each saved row maps a failing wire check to one published SameDayDesk repair: $149, $249, $349, $499, or $999. The row also includes a shareable badge at `https://samedaydesk.com/api/wire-repair/badge.svg` and the lab at [Wire Check](https://neomorphic.io/lab/wire-check). The snippets are Express, Cloudflare Workers, and Nginx. If you want the patch applied on the host, start at [SameDayDesk](https://samedaydesk.com).
@@ -15,7 +17,7 @@ Teams indexing MCP servers, x402 paid APIs, and agent cards need the same batch 
 - `PAYMENT-REQUIRED` is measured as the header value and as the reconstructed line `PAYMENT-REQUIRED: <value>` plus CRLF. A line over 8,190 bytes fails that check. Over 6,500 bytes is flagged.
 - CORS passes only when `Access-Control-Expose-Headers` names `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A star does not pass.
 - Copy-paste fixes, the live badge, and a checkout link for the highest matching repair.
-- After publish, call it from MCP clients through `https://mcp.apify.com`.
+- MCP clients call it at `https://mcp.apify.com/?tools=epistemedeus/mcp-x402-wire-auditor`. That `tools` query replaces the default tool set.
 
 ## What data can the wire auditor return?
 
@@ -53,7 +55,7 @@ When several checks fail, the row's `repairUsd` is the highest of those prices. 
 
 ## How to audit an MCP server
 
-1. Paste HTTPS endpoints or origins into **HTTPS endpoints**. A paid API URL and a marketing origin can share a run.
+1. Paste one endpoint into **HTTPS endpoint**, or several into **HTTPS endpoints**. Press Start with no edits to audit https://agents.samedaydesk.com. A paid API URL and a marketing origin can share a run.
 2. Leave **ChatGPT submission preflight** and **Include fix snippets** on.
 3. Run the Actor. Sort the table by score or by repair price.
 4. Open a low row, copy the snippet named in `fixSnippets.apply`, or open the checkout on that row.
@@ -83,12 +85,13 @@ One public page, without an Apify login, or a done-for-you repair:
 
 See the input tab for full configuration options.
 
-`urls` accepts up to 200 absolute URLs. Duplicates are audited once. `checkChatGptPreflight` and `includeFixSnippets` default to true.
+`url` is one absolute URL. `urls` accepts up to 200 absolute URLs. Duplicates are audited once. If you leave both empty, the run audits https://agents.samedaydesk.com. `checkChatGptPreflight` and `includeFixSnippets` default to true.
 
 Example input:
 
 ```json
 {
+  "url": "https://agents.samedaydesk.com",
   "urls": ["https://example.com/v1/search", "https://example.com"],
   "checkChatGptPreflight": true,
   "includeFixSnippets": true
@@ -131,13 +134,13 @@ The raw `PAYMENT-REQUIRED` value is not copied into the dataset. You get the byt
 
 ## MCP
 
-After the Actor is public, point an MCP client at Apify and enable this tool. Replace the username with the account that owns the Actor.
+Point an MCP client at this Actor. The `tools` query replaces the default tool set.
 
 ```json
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=YOUR_USERNAME/mcp-x402-wire-auditor"
+      "url": "https://mcp.apify.com/?tools=epistemedeus/mcp-x402-wire-auditor"
     }
   }
 }

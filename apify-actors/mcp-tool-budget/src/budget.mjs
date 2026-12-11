@@ -61,6 +61,40 @@ export function normalizeUrlList(value, max = MAX_URLS) {
   return { accepted, dropped };
 }
 
+export const TRIAL_URL = COMPACT_REFERENCE;
+
+function owns(input, key) {
+  return input != null && Object.hasOwn(input, key);
+}
+
+function textItems(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value === 'string') return [value];
+  return [];
+}
+
+function trimmedItems(value) {
+  return textItems(value).map((item) => String(item ?? '').trim()).filter(Boolean);
+}
+
+function onlyValue(list, value) {
+  return list.length > 0 && list.every((item) => item === value);
+}
+
+export function resolveUrlList(input, max = MAX_URLS) {
+  const singularPresent = owns(input, 'url');
+  const pluralPresent = owns(input, 'urls');
+  const singular = singularPresent ? trimmedItems(input.url) : [];
+  const plural = pluralPresent ? trimmedItems(input.urls) : [];
+  if (!singularPresent && !pluralPresent) return normalizeUrlList([TRIAL_URL], max);
+  const singularIsTrial = onlyValue(singular, TRIAL_URL);
+  const pluralIsTrial = onlyValue(plural, TRIAL_URL);
+  if (singular.length > 0 && pluralIsTrial && !singularIsTrial) return normalizeUrlList(singular, max);
+  if (plural.length > 0 && singularIsTrial && !pluralIsTrial) return normalizeUrlList(plural, max);
+  if (singular.length === 0 && plural.length === 0) return normalizeUrlList([], max);
+  return normalizeUrlList([...plural, ...singular], max);
+}
+
 function timeoutMsFrom(input, options) {
   if (Number.isInteger(options.timeoutMs) && options.timeoutMs > 0) return options.timeoutMs;
   const secs = input?.timeoutSecs;
@@ -128,7 +162,7 @@ export async function run(input, runtime, options = {}) {
     maxBytes: options.maxBytes,
     redirects: options.redirects,
   };
-  const { accepted, dropped } = normalizeUrlList(input?.urls, MAX_URLS);
+  const { accepted, dropped } = resolveUrlList(input, MAX_URLS);
   if (accepted.length === 0) throw new Error('Add at least one MCP server URL.');
   if (dropped > 0) runtime.log.warning(`Dropped ${dropped} URLs over the ${MAX_URLS} URL cap.`);
   let budget = null;

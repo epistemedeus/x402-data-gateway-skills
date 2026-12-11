@@ -2,6 +2,8 @@
 
 Count the tools an MCP server loads before the first message. **MCP Tool Budget** sends Streamable HTTP `initialize` and `tools/list` to each public MCP URL you list. It saves the tool count, the UTF-8 byte size of the `tools` arrays, and an estimated token count (`Math.ceil(bytes / 4)`).
 
+Open it from an MCP client at https://mcp.apify.com/?tools=epistemedeus/mcp-tool-budget. The `tools` query replaces the default tool set. The tool name is `epistemedeus--mcp-tool-budget`. Send `url` as one string, or `urls` as a list. With neither set, the run measures https://agents.samedaydesk.com/mcp/compact.
+
 The bloat grade is the weight of that list. It is not a host wire grade. A list at or under 4,000 estimated tokens is `compact`. A list over 4,000 and at or under 12,000 is `moderate`. A list over 12,000 is `bloated`. Each row points at the 3-tool reference `https://agents.samedaydesk.com/mcp/compact` and at [Wire Check](https://neomorphic.io/lab/wire-check).
 
 The Actor does not call `tools/call`, does not sign a payment, and does not follow a redirect onto a private or link-local address.
@@ -15,7 +17,7 @@ A client that sends every tool schema spends the window before the first user me
 - Page cursors are followed so a split catalog is one total.
 - SSE framing is not counted. The bytes are the `tools` arrays inside the JSON-RPC results.
 - A private, loopback, or metadata address is refused before the socket opens. A public name that resolves to one of those addresses is refused too.
-- After publish, call it from MCP clients through `https://mcp.apify.com`.
+- MCP clients call it at `https://mcp.apify.com/?tools=epistemedeus/mcp-tool-budget`. That `tools` query replaces the default tool set.
 
 ## What data can MCP Tool Budget return?
 
@@ -43,7 +45,7 @@ A 16,000 byte array is 4,000 tokens and is `compact`. A 16,001 byte array is 4,0
 
 ## How to measure an MCP server
 
-1. Paste HTTPS Streamable HTTP MCP URLs into **MCP server URLs**. The prefill is the full gateway list and the 3-tool compact list.
+1. Paste one URL into **MCP server URL**, or several into **MCP server URLs**. Press Start with no edits to measure https://agents.samedaydesk.com/mcp/compact, the 3-tool list.
 2. Leave the request timeout at 12 seconds unless a host is slow. The maximum is 30 seconds per call.
 3. Run the Actor. Sort the table by estimated tokens or by bloat grade.
 4. Open a `bloated` row and compare it with `https://agents.samedaydesk.com/mcp/compact`. Re-check the host at `https://neomorphic.io/lab/wire-check`.
@@ -85,16 +87,14 @@ One public page, or the 3-tool list, without this Actor:
 
 See the input tab for full configuration options.
 
-`urls` accepts up to 50 absolute URLs. Duplicates are measured once. `timeoutSecs` defaults to 12.
+`url` is one absolute URL. `urls` accepts up to 50 absolute URLs. Duplicates are measured once. If you leave both empty, the run measures https://agents.samedaydesk.com/mcp/compact. `timeoutSecs` defaults to 12.
 
 Example input:
 
 ```json
 {
-  "urls": [
-    "https://agents.samedaydesk.com/mcp",
-    "https://agents.samedaydesk.com/mcp/compact"
-  ],
+  "url": "https://agents.samedaydesk.com/mcp/compact",
+  "urls": ["https://agents.samedaydesk.com/mcp"],
   "timeoutSecs": 12
 }
 ```
@@ -134,13 +134,13 @@ A zero-length `tools` array is a completed list: `tool_count` is 0, the grade is
 
 ## MCP
 
-After the Actor is public, point an MCP client at Apify and enable this tool. Replace the username with the account that owns the Actor.
+Point an MCP client at this Actor. The `tools` query replaces the default tool set.
 
 ```json
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=YOUR_USERNAME/mcp-tool-budget"
+      "url": "https://mcp.apify.com/?tools=epistemedeus/mcp-tool-budget"
     }
   }
 }

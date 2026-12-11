@@ -2,6 +2,8 @@
 
 **GitHub Agent Readiness Scanner** reads public GitHub repository metadata and a short list of root and `.well-known` files. It returns a 0 to 100 readiness score, the agent surfaces it found, and one published SameDayDesk repair when a check fails.
 
+Open it from an MCP client at https://mcp.apify.com/?tools=epistemedeus/github-agent-readiness-scanner. The `tools` query replaces the default tool set. The tool name is `epistemedeus--github-agent-readiness-scanner`. Send `repo` as one `owner/repo` string, or `repos` as a list. With neither set, the run scans epistemedeus/mcp-wire-check.
+
 It looks for `AGENTS.md`, `CLAUDE.md`, and `SKILL.md`. It looks for MCP server manifests `server.json`, `glama.json`, and `smithery.yaml`. It measures `llms.txt` and flags `llms_txt_oversized` when that file is over 100,000 bytes. It looks for agent discovery files under `/.well-known/`: `ai-catalog.json`, `agent-card.json`, `agent.json`, `mcp.json`, `agent-registration.json`, and `ai-plugin.json`.
 
 It also flags a root `ai-plugin.json` as GPT Action migration risk, checks SPDX license data, and reports secret-shaped text by pattern name. It does not print secret values, tokens, or private keys. A finding says `aws_access_key_id` in `.env`, not the key itself. It does not open pull requests or push commits.
@@ -21,7 +23,7 @@ DevRel, security, and agent-index teams need a repeatable pass over a list of re
 - Flags `ai-plugin.json` and `.well-known/ai-plugin.json` as GPT Action migration risk.
 - Checks SPDX license data and wildcard dependency versions in `package.json`.
 - Optional GitHub token, stored as a secret input, for higher rate limits. The token is sent only to `api.github.com`.
-- After publish, MCP clients can call it through `https://mcp.apify.com`.
+- MCP clients call it at `https://mcp.apify.com/?tools=epistemedeus/github-agent-readiness-scanner`. That `tools` query replaces the default tool set.
 
 ## What data can the scanner return?
 
@@ -62,7 +64,7 @@ When several checks fail, `repairUsd` is the highest of those prices. A reposito
 
 ## How to scan a GitHub repo for agent readiness
 
-1. Paste repositories into **Repositories**. `owner/repo` and `https://github.com/owner/repo` both work.
+1. Paste one repository into **Repository**, or several into **Repositories**. `owner/repo` and `https://github.com/owner/repo` both work. Press Start with no edits to scan epistemedeus/mcp-wire-check.
 2. Add a GitHub token only if you will scan private repos or more repos than the anonymous rate limit allows. Use a fine-grained token with contents read access.
 3. Run the Actor. Sort by score or by repair price.
 4. Open `fixes` on the rows you own. Use the checkout link on that row, or re-check the public host at the lab.
@@ -102,13 +104,14 @@ One public page, without an Apify login, or a done-for-you repair:
 
 See the input tab for full configuration options.
 
-`repos` is required, 100 maximum. Duplicate owner/repo pairs are scanned once. `githubToken` is optional and marked secret in the input form.
+`repo` is one repository. `repos` accepts up to 100. Duplicate owner/repo pairs are scanned once. If you leave both empty, the run scans epistemedeus/mcp-wire-check. `githubToken` is optional and marked secret in the input form.
 
 Example input:
 
 ```json
 {
-  "repos": ["epistemedeus/mcp-wire-check", "https://github.com/epistemedeus/x402-data-gateway-skills"],
+  "repo": "epistemedeus/mcp-wire-check",
+  "repos": ["https://github.com/epistemedeus/x402-data-gateway-skills"],
   "githubToken": ""
 }
 ```
@@ -157,13 +160,13 @@ That row is an example shape. It is not a claim about a live repository. 135,734
 
 ## MCP
 
-After the Actor is public, enable it on Apify's MCP server. Replace the username with the account that owns the Actor.
+Point an MCP client at this Actor. The `tools` query replaces the default tool set.
 
 ```json
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=YOUR_USERNAME/github-agent-readiness-scanner"
+      "url": "https://mcp.apify.com/?tools=epistemedeus/github-agent-readiness-scanner"
     }
   }
 }

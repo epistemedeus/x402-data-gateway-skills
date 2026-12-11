@@ -3,12 +3,23 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "repo": {
+      "title": "Repository",
+      "type": "string",
+      "editor": "textfield",
+      "description": "One GitHub repository as owner/repo or as a https://github.com/owner/repo URL. The zero-edit value is epistemedeus/mcp-wire-check.",
+      "prefill": "epistemedeus/mcp-wire-check",
+      "default": "epistemedeus/mcp-wire-check",
+      "example": "epistemedeus/mcp-wire-check"
+    },
     "repos": {
       "title": "Repositories",
       "type": "array",
-      "description": "GitHub repositories as owner/repo or as https://github.com/owner/repo URLs. Maximum 100 per run. Private repositories need a token that can read them. A line that is not a repository is saved free. If zero repositories are scanned, the run charges $0 and does not succeed.",
+      "description": "GitHub repositories as owner/repo or as https://github.com/owner/repo URLs. One repository can also be sent as repo. Maximum 100 per run. Private repositories need a token that can read them. A line that is not a repository is saved free. If zero repositories are scanned, the run charges $0 and does not succeed. An untouched default list is ignored when repo names a different repository.",
       "editor": "stringList",
-      "prefill": ["epistemedeus/x402-data-gateway-skills"],
+      "prefill": ["epistemedeus/mcp-wire-check"],
+      "default": ["epistemedeus/mcp-wire-check"],
+      "example": ["epistemedeus/mcp-wire-check"],
       "minItems": 1,
       "maxItems": 100,
       "items": {
@@ -22,6 +33,5 @@
       "editor": "textfield",
       "isSecret": true
     }
-  },
-  "required": ["repos"]
+  }
 }
