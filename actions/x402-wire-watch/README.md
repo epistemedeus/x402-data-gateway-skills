@@ -11,9 +11,9 @@ The line measurement reconstructs `PAYMENT-REQUIRED: <value>` plus CRLF from the
 
 nginx documents `large_client_header_buffers 4 8k` for a client request header, with a default buffer of 8K bytes. That directive is not the response-header failure above. Source: https://nginx.org/en/docs/http/ngx_http_core_module.html#large_client_header_buffers
 
-CORS expose rule: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
+CORS expose rule: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
 
-Bazaar tag cap: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+Bazaar tag cap: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 
 Fix text is loaded from https://neomorphic.io/commons/units.json. The CLI prints a Commons unit id, the fix from that record, and two escalation links only when an error matches one record:
 

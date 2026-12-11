@@ -225,7 +225,7 @@ test('public acquisition pins the released commit and records no marketplace lis
   assert.doesNotMatch(readme, /<pinned-commit>/);
   assert.match(repoReadme, /plugins\/samedaydesk-antigravity/);
   assert.match(repoReadme, /not a listing in `antigravity-plugins-official`/);
-  assert.match(repoReadme, /npx skills add/);
+  assert.match(repoReadme, /npx --yes skills@1\.10\.1 add/);
 });
 
 test('adapter manifest has no hooks file', () => {

@@ -1,6 +1,6 @@
 ---
 name: web-extract
-description: Read credential-free public webpages as structured JSON or bounded LLM-ready Markdown with supported native HTML tables. Follow live walletless trial discovery first for one caller-supplied public HTTPS page; otherwise consider a separate authorized paid GET /extract, GET /read, or bounded POST /extract/batch for 2–5 caller-supplied public HTTPS URLs with explicit fields. A caller may explicitly request a one-item batch. Do not use for authenticated or private-network content.
+description: Read credential-free public webpages as structured JSON or bounded LLM-ready Markdown with supported native HTML tables. Follow live walletless trial discovery first for one caller-supplied public HTTPS page; otherwise consider a separate authorized paid GET /extract, GET /read, or bounded POST /extract/batch for 2 to 5 caller-supplied public HTTPS URLs with explicit fields. A caller may explicitly request a one-item batch. Do not use for authenticated or private-network content.
 ---
 
 # Extract or read public webpage(s)
@@ -32,8 +32,8 @@ A public third-party page is eligible; domain ownership is not required.
 Use the freshly discovered method, path and `application/json` content type;
 the table describes the current contract, not a fallback if discovery changes.
 These are HTTP operations, not evidence of walletless MCP tools or batch support.
-Extract optionally accepts `textExcerptLimitChars` (1–40,000, default 1,200);
-read optionally accepts integer `markdownLimitChars` (1–40,000, default 40,000).
+Extract optionally accepts `textExcerptLimitChars` (1 to 40,000, default 1,200);
+read optionally accepts integer `markdownLimitChars` (1 to 40,000, default 40,000).
 Do not swap those fields, attach query parameters, or send extra body fields.
 
 | Fresh availability | Trial decision |
@@ -75,9 +75,9 @@ When the caller requests paid preflight, choose one route:
 
 - `POST https://agents.samedaydesk.com/extract/batch` with JSON
   `{"urls":["https://example.com/"],"fields":["title","text"]}`
-  (valid one-item example only when the caller explicitly requests one-item batch) for 2–5 caller-supplied public HTTPS URLs,
+  (valid one-item example only when the caller explicitly requests one-item batch) for 2 to 5 caller-supplied public HTTPS URLs,
   or an explicitly requested one-item batch, with explicit desired fields
-  from the live enum. The batch accepts 1–5 public HTTPS URLs. Use it only
+  from the live enum. The batch accepts 1 to 5 public HTTPS URLs. Use it only
   when the chosen transport advertises support: OpenAPI `POST /extract/batch`
   for HTTP, or MCP `extract_batch` for MCP. One inventory does not establish the other.
 - `GET https://agents.samedaydesk.com/extract?url=<https-url>` for one structured

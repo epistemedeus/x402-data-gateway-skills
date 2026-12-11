@@ -1,0 +1,42 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "x402 Data Gateway Skills",
+  "description": "MIT skills and checkers for unpaid A2A cards, MCP wires, WebMCP pages, x402 Bazaar headers, CORS tags, product feeds, and storefronts. Contact contact@neomorphic.io.",
+  "folders": [
+    "skills/a2a-card-lint",
+    "skills/acp-feed-lint",
+    "skills/agent-storefront-lint",
+    "skills/mcp-registry-lint",
+    "skills/mcp-wire-check",
+    "skills/webmcp-lint",
+    "skills/x402-bazaar-check",
+    "skills/x402-cors-and-tags-check",
+    "skills/x402-wire-watch",
+    "actions/a2a-card-lint",
+    "actions/acp-feed-lint",
+    "actions/agent-storefront-lint",
+    "actions/mcp-registry-lint",
+    "actions/mcp-wire-check",
+    "actions/webmcp-lint",
+    "actions/x402-bazaar-check",
+    "actions/x402-cors-and-tags-check",
+    "actions/x402-wire-watch"
+  ],
+  "excludeFolders": [
+    "experiments",
+    "research",
+    "conformance-index",
+    "consumers",
+    "provenance",
+    "fixtures",
+    "docs",
+    "plugins",
+    "contracts"
+  ],
+  "rules": [
+    "Confirm verification-card.json SHA-256 before running a checker.",
+    "Probes are unpaid. Do not send a payment header or call a paid tool.",
+    "Contact is contact@neomorphic.io.",
+    "Install with skills@1.10.1. Do not run an unpinned package installer."
+  ]
+}

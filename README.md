@@ -12,13 +12,13 @@ Canonical gateway: `https://agents.samedaydesk.com`
 ## Install
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --all --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --all --yes
 ```
 
 Install one skill with:
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
 ```
 
 ## Connect to hosted MCP
@@ -100,7 +100,7 @@ For an AgentCore client using the negotiated MCP `2025-11-25` revision, send Str
 
 ## Antigravity
 
-`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. `npx skills add` does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
+`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. The skills CLI does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
 
 ## Open WebUI
 

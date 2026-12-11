@@ -12,7 +12,7 @@ metadata:
 
 Lint one origin with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send a payment header. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/agent-storefront-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
+This skill is `skills/agent-storefront-lint` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
 
 ## Run the checker
 
@@ -31,19 +31,21 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 ## Rules
 
 1. Case. Fail when one of `/auth.md` and `/AUTH.md` is HTTP 200 and the other is HTTP 404. Do the same for `/billing.md` and `/BILLING.md`. HTTP paths are case-sensitive: https://www.rfc-editor.org/rfc/rfc9110
-2. Free GET. From a free, unpaid, or no-auth heading in `auth.md`, GET the same-host URLs. Fail when the response is HTTP 402 and `PAYMENT-REQUIRED` is absent. If the header is present, fail with a different code and do not copy the header value. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
+2. Free GET. From a free, unpaid, or no-auth heading in `auth.md`, GET the same-host URLs. Fail when the response is HTTP 402 and `PAYMENT-REQUIRED` is absent. If the header is present, fail with a different code and do not copy the header value. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
 3. `llms.txt`. Fail a non-200 response, an empty body, HTML, or a redirect loop. The format requires an H1: https://llmstxt.org/
 4. Agent card and `/.well-known/x402`. Require JSON on HTTP 200. Do not fetch resource URLs listed in the x402 document. Spec: https://a2a-protocol.org/latest/specification/ and https://datatracker.ietf.org/doc/html/draft-hawkins-x402-dns-discovery-03
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill agent-storefront-lint --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill agent-storefront-lint --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

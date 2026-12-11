@@ -20,8 +20,8 @@ A wildcard `*` does not pass check 1. The HTTP transport says `*` does not cover
 
 Official sources:
 
-- HTTP transport: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
-- Bazaar tags: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+- HTTP transport: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
+- Bazaar tags: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 - Header size: https://github.com/x402-foundation/x402/issues/3803
 - CORS spec issue and pull request: https://github.com/x402-foundation/x402/issues/3808 and https://github.com/x402-foundation/x402/pull/3809
 

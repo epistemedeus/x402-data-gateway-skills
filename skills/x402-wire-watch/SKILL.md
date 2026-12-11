@@ -12,7 +12,7 @@ metadata:
 
 Check one or more URLs with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send a request body. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/x402-wire-watch` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
+This skill is `skills/x402-wire-watch` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
 
 ## Run the watch
 
@@ -31,8 +31,8 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 ## Rules
 
 1. Header budget. Fail when the `PAYMENT-REQUIRED` line, any other response header line, or the response header block is over 8,190 bytes. Warn when a measured size is above 6,500 bytes and at or under 8,190 bytes. The aiohttp response line limit is documented in https://github.com/x402-foundation/x402/issues/3803. This command does not run aiohttp.
-2. CORS expose. On HTTP 402, or when `PAYMENT-REQUIRED` is present, `Access-Control-Expose-Headers` must name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A value of `*` does not pass. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
-3. Tag cap. `resource.tags` allows at most 5 entries. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+2. CORS expose. On HTTP 402, or when `PAYMENT-REQUIRED` is present, `Access-Control-Expose-Headers` must name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A value of `*` does not pass. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
+3. Tag cap. `resource.tags` allows at most 5 entries. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 4. Status drift. With a baseline snapshot, fail when the status moves between 402 and 200, the new status is 5xx, or the status otherwise leaves the snapshot. A later match is `status_recovered`.
 
 Print the JSON report. Quote a Commons unit id only when the report attaches one. Do not invent a unit id. The unit id, the catalog fix, and the escalation links below are printed only for an error that matched a loaded catalog record:
@@ -42,13 +42,15 @@ Print the JSON report. Quote a Commons unit id only when the report attaches one
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill x402-wire-watch --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill x402-wire-watch --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. The skills CLI documents that form as `https://github.com/<owner>/<repo>/tree/<branch>/skills/<name>`. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA: `https://github.com/<owner>/<repo>/tree/<commit>/skills/<name>`. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

@@ -154,7 +154,7 @@ for name in "${ORDER[@]}"; do
     group="mit-action"
   fi
   printf 'seed %02d %s group=%s qa_seed=1\n' "$index" "$name" "$group"
-  cmd=(npx skills add epistemedeus/x402-data-gateway-skills --skill "$name" --yes)
+  cmd=(npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill "$name" --yes)
   if [[ "$MODE" == "dry-run" ]]; then
     printf 'would_run:'
     printf ' %q' "${cmd[@]}"

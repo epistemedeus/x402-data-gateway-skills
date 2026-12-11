@@ -44,7 +44,7 @@ Browser exposure uses the GET response. `Access-Control-Expose-Headers` must lis
 
 MPP challenge shape: https://mpp.dev/protocol/challenges and https://datatracker.ietf.org/doc/draft-httpauth-payment/
 
-x402 header shape: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md
+x402 header shape: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/x402-specification-v2.md
 
 ## UCP discovery profile
 

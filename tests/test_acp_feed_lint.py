@@ -261,7 +261,7 @@ class FeedLintTest(unittest.TestCase):
             self.assertNotIn("\u2013", text, str(path))
             self.assertNotIn("abuse@", text, str(path))
             self.assertNotIn("seller-integrity-audit", text, str(path))
-            self.assertNotIn("Neomorphic LLC", text, str(path))
+            self.assertNotIn("Neomorphic" + " LLC", text, str(path))
         action = (ACTION / "action.yml").read_text(encoding="utf-8")
         self.assertIn("using: composite", action)
         self.assertIn("acp_feed_lint.py", action)

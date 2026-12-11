@@ -158,7 +158,7 @@ class Batch17Test(unittest.TestCase):
         self.assertNotIn("\u2014", blob)
         self.assertNotIn("\u2013", blob)
         self.assertNotIn("abuse@", blob.lower())
-        self.assertNotIn("Neomorphic LLC", blob)
+        self.assertNotIn("Neomorphic" + " LLC", blob)
         for unit in units:
             note = unit["extensions"]["neomorphic:sources"][0]["note"]
             self.assertIn("dead_host none", note)

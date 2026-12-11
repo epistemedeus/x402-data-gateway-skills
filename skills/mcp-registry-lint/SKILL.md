@@ -12,7 +12,7 @@ metadata:
 
 Lint with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, publish the server, or send telemetry. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/mcp-registry-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`.
+This skill is `skills/mcp-registry-lint` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`.
 
 ## Run the checker
 
@@ -33,7 +33,7 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 1. `server.json` needs `name`, `description` of at most 100 characters, `version`, and a package transport or a remote transport URL. Schema: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json
 2. Registry search flags exact-name rows whose official metadata has `isLatest` false. Those rows are stale duplicates. The list URL is https://registry.modelcontextprotocol.io/v0/servers
 3. Repository `glama.json` needs `$schema` `https://glama.ai/mcp/schemas/server.json` and `maintainers`. A well-known connector file needs `$schema` `https://glama.ai/mcp/schemas/connector.json` and `claim` or legacy `maintainers`.
-4. An x402 discovery check reads `extensions.bazaar` from a 402 body. Spec: https://github.com/x402-foundation/x402/blob/main/specs/extensions/bazaar.md
+4. An x402 discovery check reads `extensions.bazaar` from a 402 body. Spec: https://github.com/x402-foundation/x402/blob/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 
 `mcp-publisher publish` is an HTTP POST. This command does not send it.
 
@@ -41,13 +41,15 @@ Findings cite https://neomorphic.io/commons/units.json , https://neomorphic.io/l
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill mcp-registry-lint --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill mcp-registry-lint --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

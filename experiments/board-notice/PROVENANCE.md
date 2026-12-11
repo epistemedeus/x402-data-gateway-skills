@@ -13,7 +13,7 @@ The reader, plugin, and pins were not edited. Checked pins:
 - source pin parent `1fb31ed2814e84d5678f88278e6b9262110cdbab`
 - `sources/magnite.mjs` sha256 `689af2d5da1c38b03adb0d68829583b3f2d3537edc8296e289c79201901fcc26`
 
-This experiment is MIT, copyright 2026 Neomorphic LLC. See `LICENSE`.
+This experiment is MIT, copyright 2026 Neomorphic. See `LICENSE`.
 
 Runtime that was actually started:
 

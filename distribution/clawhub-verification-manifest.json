@@ -1,0 +1,62 @@
+{
+  "schema": "neomorphic.clawhub-verification-manifest.v1",
+  "algorithm": "sha256",
+  "cliPin": "skills@1.10.1",
+  "contact": "contact@neomorphic.io",
+  "skills": [
+    {
+      "skill": "a2a-card-lint",
+      "card": "skills/a2a-card-lint/verification-card.json",
+      "sha256": "c00c9ea7eb1371e94091f7deef371850c9f1539ad7602d34fa50c860d2643ee1",
+      "fingerprint": "d0688145029ae6e6ae6fa97afc328c5784f7aaabb89af50ff903de7b0b37301e"
+    },
+    {
+      "skill": "acp-feed-lint",
+      "card": "skills/acp-feed-lint/verification-card.json",
+      "sha256": "2a1e29fd1161166c2582b5aa8c130660421919311dd0fb4cc2deebaddd2c2a30",
+      "fingerprint": "250a9785a62c0d88df2a7265f28180872e4e03afd577dacb16eb4749da553b3f"
+    },
+    {
+      "skill": "agent-storefront-lint",
+      "card": "skills/agent-storefront-lint/verification-card.json",
+      "sha256": "de5f463a77cadced025a7be2ff888e0e2467bdb383bb302f83520a38e3c411d7",
+      "fingerprint": "8812abce7bba4273c0f09a80e888b85ffdcbbbd9635460477dd512c6dd89d839"
+    },
+    {
+      "skill": "mcp-registry-lint",
+      "card": "skills/mcp-registry-lint/verification-card.json",
+      "sha256": "02adb41a098f933440be2a4cea1a4d960ba5b0c4d14651492082f9d25773a524",
+      "fingerprint": "9ff606cdc118be235bef3b3045a28f63cc12b293a65538195e3e1ceb7f23c809"
+    },
+    {
+      "skill": "mcp-wire-check",
+      "card": "skills/mcp-wire-check/verification-card.json",
+      "sha256": "f8b2d94f715b8993828e4cbb0c5662e5e8c79b055d7867da1b48843df6ee01d1",
+      "fingerprint": "4543d780e8bcdb56a21f4522e6f0e03c5d686912d8cfe3fa9ab0eb516da7f724"
+    },
+    {
+      "skill": "webmcp-lint",
+      "card": "skills/webmcp-lint/verification-card.json",
+      "sha256": "e9f0338b1553ee0d008e8ebfbb76f4bb349fc512c53249643adefa51a7ed3ab2",
+      "fingerprint": "0fe57184cf0e5bbf90b63a2a28b537abac3eaeb435407593bcf41c1daab59249"
+    },
+    {
+      "skill": "x402-bazaar-check",
+      "card": "skills/x402-bazaar-check/verification-card.json",
+      "sha256": "109ca1cb9ca27d60dc15f9fec4bb9aa5498a5baee16c3a6375399d3f5584efc9",
+      "fingerprint": "cc7ca01bf928047bf8baadb6743b34c4cada6ce37a7a505f79077e68605a8df6"
+    },
+    {
+      "skill": "x402-cors-and-tags-check",
+      "card": "skills/x402-cors-and-tags-check/verification-card.json",
+      "sha256": "2471f67a683dc874629972802b717a4e88331654618d15aad430bca0fb4c7a24",
+      "fingerprint": "11a1bede7ee6567a259cc1dd010b8a735a9fc84c039a0c1d8a0c5d747ac4342d"
+    },
+    {
+      "skill": "x402-wire-watch",
+      "card": "skills/x402-wire-watch/verification-card.json",
+      "sha256": "7bc7ce67a375b7f7d1bdefa22fdb2ba021f7ec2b12f578d5b1dcbfbadbddc513",
+      "fingerprint": "1e09d4a9c45dcf4755ca5a569828f60f50d309a4d682b7827a2d42a83dd44ea2"
+    }
+  ]
+}

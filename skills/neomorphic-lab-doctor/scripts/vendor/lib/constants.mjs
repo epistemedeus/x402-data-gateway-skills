@@ -12,8 +12,8 @@ export const TAG_MAX_CHARS = 32;
 export const REQUIRED_EXPOSE_HEADERS = ['PAYMENT-REQUIRED', 'PAYMENT-RESPONSE'];
 export const REQUIRED_ALLOW_HEADER = 'PAYMENT-SIGNATURE';
 
-export const SPEC_HTTP_URL = 'https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md';
-export const SPEC_BAZAAR_URL = 'https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md';
+export const SPEC_HTTP_URL = 'https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md';
+export const SPEC_BAZAAR_URL = 'https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md';
 export const ISSUE_3803_URL = 'https://github.com/x402-foundation/x402/issues/3803';
 export const ISSUE_3808_URL = 'https://github.com/x402-foundation/x402/issues/3808';
 export const PR_3809_URL = 'https://github.com/x402-foundation/x402/pull/3809';
