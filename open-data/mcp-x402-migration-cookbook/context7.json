@@ -1,0 +1,13 @@
+{
+  "projectTitle": "MCP and x402 migration cookbook",
+  "description": "Five engineering guides for the 11 December 2026 Custom GPT to remote MCP migration, the x402 8192 byte header and CORS fix, SEP-2127 server cards and ai-catalog 0.9/1.0, Stripe Checkout metadata, RFC 9421 Web Bot Auth, and ERC-8004 Keccak-256 response hashes.",
+  "folders": ["."],
+  "excludeFolders": [],
+  "rules": [
+    "Use 01-chatgpt-custom-gpt-actions-to-remote-mcp.md for U+202A, Command MCP Server detected, The latest scan did not complete, and a missing readOnlyHint.",
+    "Use 02-x402-8192b-header-overflow-and-cors-fix.md for nginx or Cloudflare 502s, PAYMENT-REQUIRED over 6500 or 8192 bytes, and Access-Control-Expose-Headers.",
+    "Use 03-sep-2127-server-card-and-ai-catalog-migration.md for /server-card, /.well-known/ai-catalog.json specVersion 0.9 and 1.0, and a quoted SHA-256 ETag with 304.",
+    "Use 04-stripe-checkout-metadata-non-cascade-and-agent-attribution.md for payment_intent_data.metadata, subscription_data.metadata, both Signature-Agent header forms, and the nine bot CIDR and SAIL feeds.",
+    "Use 05-erc8004-agent-registration-and-keccak256-response-hash.md for Keccak-256 padding 0x01 versus SHA3-256 padding 0x06, X-ERC8004-Response-Hash, and the six ValidationRegistryUpgradeable selectors."
+  ]
+}

@@ -1,0 +1,48 @@
+diff --git a/packages/client/src/client/streamableHttp.ts b/packages/client/src/client/streamableHttp.ts
+--- a/packages/client/src/client/streamableHttp.ts
++++ b/packages/client/src/client/streamableHttp.ts
+@@ -664,4 +664,6 @@
+                 // 405 indicates that the server does not offer an SSE stream at GET endpoint
+                 // This is an expected case that should not trigger an error
+-                if (response.status === 405) {
++                // 404 (no GET handler) and 406 (GET rejects the event-stream Accept)
++                // mean the same thing for this optional stream, and must not surface as a stream error.
++                if (response.status === 404 || response.status === 405 || response.status === 406) {
+                     // A 405 on the standalone-GET path is benign (the caller
+diff --git a/packages/client/test/client/optionalSseStatus.test.ts b/packages/client/test/client/optionalSseStatus.test.ts
+new file mode 100644
+index 0000000..5b899fb
+--- /dev/null
++++ b/packages/client/test/client/optionalSseStatus.test.ts
+@@ -0,0 +1,31 @@
++import { StreamableHTTPClientTransport } from '../../src/client/streamableHttp';
++
++describe('optional GET SSE status', () => {
++    async function errorsFor(status: number): Promise<string[]> {
++        const errors: string[] = [];
++        const fetchImpl = async (_url: string | URL | Request, init?: RequestInit) => {
++            if (init?.method === 'GET') {
++                const statusText = status === 404 ? 'Not Found' : status === 406 ? 'Not Acceptable' : 'Method Not Allowed';
++                return new Response('no', { status, statusText });
++            }
++            return new Response(null, { status: 202 });
++        };
++        const transport = new StreamableHTTPClientTransport(new URL('http://127.0.0.1:9/mcp'), {
++            fetch: fetchImpl
++        });
++        transport.onerror = error => {
++            errors.push(error.message);
++        };
++        await transport.start();
++        await transport.send({ jsonrpc: '2.0', method: 'notifications/initialized' });
++        await new Promise(resolve => setTimeout(resolve, 50));
++        await transport.close();
++        return errors;
++    }
++
++    it('treats GET 404 and GET 406 on the optional SSE stream like GET 405', async () => {
++        expect(await errorsFor(405)).toEqual([]);
++        expect(await errorsFor(404)).toEqual([]);
++        expect(await errorsFor(406)).toEqual([]);
++    });
++});

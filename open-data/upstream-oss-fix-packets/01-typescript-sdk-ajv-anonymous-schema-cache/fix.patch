@@ -1,0 +1,114 @@
+diff --git a/packages/core-internal/src/validators/ajvProvider.ts b/packages/core-internal/src/validators/ajvProvider.ts
+index e33adb7..6422fcc 100644
+--- a/packages/core-internal/src/validators/ajvProvider.ts
++++ b/packages/core-internal/src/validators/ajvProvider.ts
+@@ -83,6 +83,15 @@ export class AjvJsonSchemaValidator implements jsonSchemaValidator {
+     private _ajv2019: AjvLike | undefined;
+     /** True iff the constructor received a caller-supplied engine; the `$schema` dispatch is skipped. */
+     private readonly _userAjv: boolean;
++    /**
++     * Compiled validators for schemas that have no `$id`, keyed by engine and
++     * `JSON.stringify` of the schema. `ajv.compile` retains every compilation
++     * for the life of the engine, so calling it again for the same content
++     * leaks. The compiled object is a `JSON.parse` copy, not the caller's
++     * object: Ajv also caches by object identity, and compiling the caller's
++     * object would store a stale validator if that object is later mutated.
++     */
++    private readonly _compiledWithoutId = new WeakMap<AjvLike, Map<string, AjvValidateFunction>>();
+ 
+     /**
+      * @param ajv - Optional pre-configured AJV-compatible instance. When supplied, this instance is
+@@ -128,12 +137,39 @@ export class AjvJsonSchemaValidator implements jsonSchemaValidator {
+         return (this._ajvDraft7 ??= createDefaultAjvInstance(Draft7Ajv));
+     }
+ 
++    /**
++     * Compile `schema` once per content when it has no `$id`. Schemas that
++     * declare `$id` keep using Ajv's own `getSchema` cache.
++     */
++    private _compileSchema(engine: AjvLike, schema: JsonSchemaType): AjvValidateFunction {
++        if ('$id' in schema && typeof schema.$id === 'string') {
++            return engine.getSchema(schema.$id) ?? engine.compile(schema);
++        }
++
++        let key: string;
++        try {
++            key = JSON.stringify(schema);
++        } catch {
++            return engine.compile(schema);
++        }
++
++        let bucket = this._compiledWithoutId.get(engine);
++        if (bucket === undefined) {
++            bucket = new Map();
++            this._compiledWithoutId.set(engine, bucket);
++        }
++        const cached = bucket.get(key);
++        if (cached !== undefined) {
++            return cached;
++        }
++        const compiled = engine.compile(JSON.parse(key) as JsonSchemaType);
++        bucket.set(key, compiled);
++        return compiled;
++    }
++
+     getValidator<T>(schema: JsonSchemaType): JsonSchemaValidator<T> {
+         const engine = this._engineFor(schema);
+-        const ajvValidator =
+-            '$id' in schema && typeof schema.$id === 'string'
+-                ? (engine.getSchema(schema.$id) ?? engine.compile(schema))
+-                : engine.compile(schema);
++        const ajvValidator = this._compileSchema(engine, schema);
+ 
+         return (input: unknown): JsonSchemaValidatorResult<T> => {
+             const valid = ajvValidator(input);
+diff --git a/packages/core-internal/test/validators/anonymousSchemaCache.test.ts b/packages/core-internal/test/validators/anonymousSchemaCache.test.ts
+new file mode 100644
+index 0000000..f79bb04
+--- /dev/null
++++ b/packages/core-internal/test/validators/anonymousSchemaCache.test.ts
+@@ -0,0 +1,44 @@
++import { Ajv } from 'ajv';
++
++import { AjvJsonSchemaValidator } from '../../src/validators/ajvProvider';
++
++function countingAjv(): { engine: Ajv; compiles: () => number } {
++    const engine = new Ajv({ strict: false, validateSchema: false, allErrors: true });
++    let compiles = 0;
++    const compile = engine.compile.bind(engine);
++    engine.compile = ((schema: unknown) => {
++        compiles += 1;
++        return compile(schema);
++    }) as typeof engine.compile;
++    return { engine, compiles: () => compiles };
++}
++
++describe('AjvJsonSchemaValidator anonymous schema cache', () => {
++    it('compiles a schema without $id only once for the same content', () => {
++        const { engine, compiles } = countingAjv();
++        const validator = new AjvJsonSchemaValidator(engine);
++        const first = validator.getValidator({ type: 'object', properties: { a: { type: 'string' } } });
++        const second = validator.getValidator({ type: 'object', properties: { a: { type: 'string' } } });
++
++        expect(compiles()).toBe(1);
++        expect(first({ a: 'ok' }).valid).toBe(true);
++        expect(second({ a: 1 }).valid).toBe(false);
++    });
++
++    it('compiles distinct schemas without $id separately', () => {
++        const { engine, compiles } = countingAjv();
++        const validator = new AjvJsonSchemaValidator(engine);
++        validator.getValidator({ type: 'string' });
++        validator.getValidator({ type: 'number' });
++        expect(compiles()).toBe(2);
++    });
++
++    it('still compiles a schema with $id only once', () => {
++        const { engine, compiles } = countingAjv();
++        const validator = new AjvJsonSchemaValidator(engine);
++        const schema = { $id: 'https://example.test/tool.json', type: 'object', properties: { a: { type: 'string' } } };
++        validator.getValidator(schema);
++        validator.getValidator(schema);
++        expect(compiles()).toBe(1);
++    });
++});

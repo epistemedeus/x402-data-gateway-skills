@@ -1,0 +1,51 @@
+diff --git a/typescript/packages/mechanisms/concordium/src/signer.ts b/typescript/packages/mechanisms/concordium/src/signer.ts
+--- a/typescript/packages/mechanisms/concordium/src/signer.ts
++++ b/typescript/packages/mechanisms/concordium/src/signer.ts
+@@ -204,8 +204,24 @@
+ 
+     async waitForFinalization(txHash: string, timeoutMs = 60_000): Promise<TransactionInfo> {
+       const hash = TransactionHash.fromHexString(txHash);
+-
+-      await grpcClient.waitForTransactionFinalization(hash, timeoutMs);
++      const deadline = Date.now() + timeoutMs;
++
++      // The node SDK rejects immediately with NOT_FOUND when the transaction
++      // is not visible yet. Retry that case until timeoutMs elapses. Other
++      // errors, including an on-chain failure after the wait returns, are not retried.
++      for (;;) {
++        const remaining = Math.max(1, deadline - Date.now());
++        try {
++          await grpcClient.waitForTransactionFinalization(hash, remaining);
++          break;
++        } catch (error) {
++          const timeLeft = deadline - Date.now();
++          if (!isTransactionNotFound(error) || timeLeft <= 0) {
++            throw error;
++          }
++          await new Promise((resolve) => setTimeout(resolve, Math.min(100, timeLeft)));
++        }
++      }
+ 
+       const blockStatus = await grpcClient.getBlockItemStatus(hash);
+ 
+@@ -308,3 +324,20 @@
+ 
+   return { txHash, status, sender };
+ }
++
++/**
++ * True when waitForTransactionFinalization failed because the node has not
++ * seen the transaction yet. The node SDK rejects that case with message
++ * `transaction not found.` and gRPC status NOT_FOUND (code 5).
++ */
++function isTransactionNotFound(error: unknown): boolean {
++  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
++  if (/transaction not found/i.test(message)) {
++    return true;
++  }
++  if (typeof error === "object" && error !== null && "code" in error) {
++    const code = (error as { code?: unknown }).code;
++    return code === 5 || code === "NOT_FOUND";
++  }
++  return false;
++}

@@ -1,0 +1,23 @@
+study,kind,code,count,definition
+wire-census,failure,sep2127_missing_canonical_server_card,1112,Canonical GET <mcp-url>/server-card missing or incomplete.
+wire-census,failure,sep2127_missing_ai_catalog,1098,GET /.well-known/ai-catalog.json missing or incomplete.
+wire-census,failure,cors_missing_payment_required,395,HTTP 402 response missing Access-Control-Allow-Origin or an expose list that includes PAYMENT-REQUIRED.
+wire-census,failure,a2a_invalid_or_missing_card,355,"Agent card was not HTTP 200 JSON with name, url or supportedInterfaces, and a skills array."
+wire-census,failure,x402_header_overflow_8192,78,Decoded payment header value or header block overflowed 8192 bytes.
+wire-census,failure,mcp_missing_readonly_hint,72,At least one tool lacked a boolean readOnlyHint.
+wire-census,failure,x402_header_over_6500,28,Decoded payment header value was 6501 to 8192 bytes.
+wire-census,failure,x402_missing_bazaar_extension,9,Decoded HTTP 402 payload had no bazaar extension.
+chatgpt-plugin-preflight,finding,chatgpt_bidi_or_control_char,8,Host response or metadata contained a bidi or control character.
+chatgpt-plugin-preflight,finding,chatgpt_command_mcp_detected,0,"Probed HTTPS hosts whose live check flagged a command MCP. The harvest separately counted 25 command definitions, which were not probed as HTTPS hosts."
+chatgpt-plugin-preflight,finding,chatgpt_scanner_unreachable,61,Host did not complete the scanner-shaped initialize path.
+chatgpt-plugin-preflight,finding,chatgpt_oauth_review_gap,5,OAuth review gap on the probed host.
+chatgpt-plugin-preflight,finding,chatgpt_predispatch_safety_block,33,"Pre-dispatch safety block, including a missing boolean readOnlyHint."
+chatgpt-plugin-preflight,finding,sep2127_reader,13,Host served a SEP-2127 discovery document the reader accepted.
+chatgpt-plugin-preflight,inventory,command_mcp_definitions_seen,25,Stdio command MCP definitions counted in the harvest and not probed as HTTPS hosts.
+mcp-registry-pulse,observation,ai_catalog_spec_0_9,8,Distinct hosts whose ai-catalog.json specVersion was 0.9.
+mcp-registry-pulse,observation,ai_catalog_spec_1_0,140,Distinct hosts whose ai-catalog.json specVersion was 1.0.
+mcp-registry-pulse,observation,ai_catalog_spec_other,6,Distinct hosts whose ai-catalog.json specVersion was neither 0.9 nor 1.0.
+mcp-registry-pulse,observation,server_card_has_spec_version,0,Probed server cards that carried specVersion.
+erc8004-wire,registry,validators,0,Validators reported by the ERC-8004 stats document.
+erc8004-wire,registry,validations,0,Validations reported by the ERC-8004 stats document.
+erc8004-wire,score,rounded_mean,25,Rounded mean of 104 checked scores. The score sum was 2634.
