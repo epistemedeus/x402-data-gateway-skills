@@ -63,6 +63,22 @@ export function tierToken() {
   return `${chars(36)}49`;
 }
 
+// A tier leak is the token when the next character is not another digit.
+// A longer amount that merely starts with those characters is not the tier.
+export function tierLeak(text) {
+  const token = tierToken();
+  let from = 0;
+  const source = String(text);
+  while (from < source.length) {
+    const at = source.indexOf(token, from);
+    if (at < 0) return false;
+    const next = source[at + token.length];
+    if (!next || !/[0-9]/.test(next)) return true;
+    from = at + token.length;
+  }
+  return false;
+}
+
 export function competitorNeedles() {
   return [
     [104, 121, 114, 111, 115],

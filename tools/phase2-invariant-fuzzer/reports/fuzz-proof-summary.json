@@ -2,8 +2,17 @@
   "seed": 20261211,
   "posted": false,
   "pr_submitted": false,
-  "generated_at": "2026-12-11T12:49:29.875Z",
+  "generated_at": "2026-12-11T14:07:50.645Z",
   "canonical_spec_version": "0.9",
+  "superseded": [
+    {
+      "repo": "x402-data-gateway-skills",
+      "name": "feat/phase2-w1-gpt-action-to-mcp",
+      "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
+      "replacedBy": "feat/phase2-m37-gpt-action-v2-proxy",
+      "reason": "The v1 converter catalog used specVersion 1.0. The v2 proxy is the scored release catalog."
+    }
+  ],
   "checkouts": [
     {
       "id": "x402-data-gateway-skills",
@@ -18,33 +27,28 @@
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         },
         {
-          "name": "feat/phase2-w1-gpt-action-to-mcp",
-          "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
+          "name": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         },
         {
           "name": "feat/phase2-w1-agentic-attribution-kit",
-          "sha": "f5ec2928f6be6ec77ab8d50e3d1c3ae6cf33cbc7",
+          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         },
         {
           "name": "feat/phase2-w1-clawhub-9of9-context7",
-          "sha": "13ff0220140b06ed930f00f139e64dd2430ea0be",
-          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
-        },
-        {
-          "name": "feat/phase2-w2-wire-conformance-dataset-sofa",
-          "sha": "1472bdf00422981188cf757058f2413488892bcb",
-          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
-        },
-        {
-          "name": "feat/phase2-m37-gpt-action-v2-proxy",
-          "sha": "f0e206ad7961c5ffd4f9033c02c6ec75dde5e29c",
+          "sha": "a3c4fb41257b55e49ac764b3481137d2c7135a22",
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         },
         {
           "name": "feat/phase2-m37-live-wire-census-engine",
           "sha": "ed336cc463409b29ddb38b0cc18bd24a1070ea78",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-w2-wire-conformance-dataset-sofa",
+          "sha": "1472bdf00422981188cf757058f2413488892bcb",
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         }
       ]
@@ -63,7 +67,7 @@
         },
         {
           "name": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-          "sha": "e4a2ef47da0fbc6dba6f58ed81e2e8027af0b2e1",
+          "sha": "b5875838059735286258f2c136959d64b5133b91",
           "mergeBase": "7b8f218f9a629e6ecc4a140a6851ec0832c13939"
         }
       ]
@@ -73,9 +77,7 @@
       "source": "existing-checkout",
       "error": "remote: Repository not found.",
       "base": "main",
-      "missing": [
-        "feat/phase2-w2-top30-wire-fix-geo"
-      ],
+      "missing": [],
       "branches": [
         {
           "name": "main",
@@ -83,13 +85,8 @@
           "mergeBase": "1c65533f075b181721620394541de4b485133f66"
         },
         {
-          "name": "feat/phase2-w1-ci-green-sep2127",
-          "sha": "692393ee7964e22af8170ac87decc7ae45d99138",
-          "mergeBase": "1c65533f075b181721620394541de4b485133f66"
-        },
-        {
-          "name": "feat/phase2-w2-bet3-bazaar-attribution",
-          "sha": "457f5ae7c92846cd78e21a4ba4bccff339eaa7d1",
+          "name": "feat/phase2-w3-neomorphic-unified",
+          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
           "mergeBase": "1c65533f075b181721620394541de4b485133f66"
         }
       ]
@@ -99,13 +96,16 @@
       "source": "fetch",
       "error": null,
       "base": "master",
-      "missing": [
-        "feat/phase2-w2-gateway-sep2127-attribution"
-      ],
+      "missing": [],
       "branches": [
         {
           "name": "master",
           "sha": "0217bd22e9283b14722594faae102c44cd754aee",
+          "mergeBase": "0217bd22e9283b14722594faae102c44cd754aee"
+        },
+        {
+          "name": "feat/phase2-w2-gateway-sep2127-attribution",
+          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
           "mergeBase": "0217bd22e9283b14722594faae102c44cd754aee"
         }
       ]
@@ -128,27 +128,33 @@
       "targets": [
         {
           "id": "agentic-attribution-kit",
-          "sha": "f5ec2928f6be6ec77ab8d50e3d1c3ae6cf33cbc7",
-          "moduleSha256": "37389cd09a5e448ccd88ffdefcc06d31b27e7ae7aa09396289cb18d0000c5c41",
+          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
+          "moduleSha256": "060b2e25fcccf490893e3c35ec6e460566856cb6bfdfe917b662b80e3d8fd19f",
           "loadError": null
         },
         {
           "id": "samedaydesk",
-          "sha": "e4a2ef47da0fbc6dba6f58ed81e2e8027af0b2e1",
-          "moduleSha256": "37389cd09a5e448ccd88ffdefcc06d31b27e7ae7aa09396289cb18d0000c5c41",
+          "sha": "b5875838059735286258f2c136959d64b5133b91",
+          "moduleSha256": "8267d0b44ac583426cf0a472ef5403bfa9eec878abe8bb4f8371346102056a2e",
           "loadError": null
         },
         {
           "id": "neomorphic-attribution",
-          "sha": "457f5ae7c92846cd78e21a4ba4bccff339eaa7d1",
-          "moduleSha256": "37389cd09a5e448ccd88ffdefcc06d31b27e7ae7aa09396289cb18d0000c5c41",
+          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
+          "moduleSha256": "879706a1ca2c878408d9b2c976652d79e71a898fe08bfa56aaf1bd186bdce921",
+          "loadError": null
+        },
+        {
+          "id": "x402-url-extractor",
+          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
+          "moduleSha256": "28b93feaa88342bd459d47bd08f60bedc1cb0f82cf48fedd586a9457f0898cfe",
           "loadError": null
         }
       ],
-      "cases": 9500,
-      "passed": 7535,
-      "failed": 1965,
-      "drift_cases": 1017,
+      "cases": 12500,
+      "passed": 12421,
+      "failed": 79,
+      "drift_cases": 1356,
       "findings": [
         {
           "id": "F1-commit-does-not-throw-for-nonreceipt-quote",
@@ -156,11 +162,12 @@
           "class": "drift",
           "severity": "low",
           "summary": "ledger.commit stores a non-receipt 402 row instead of throwing false_edge_quote when isReceipt is not true. Buyer metrics stay empty and the false-edge counter stays 0.",
-          "cases": 1017,
+          "cases": 1356,
           "targets": [
             "agentic-attribution-kit",
             "samedaydesk",
-            "neomorphic-attribution"
+            "neomorphic-attribution",
+            "x402-url-extractor"
           ],
           "minimal": {
             "isReceipt": "absent",
@@ -178,37 +185,10 @@
             "neomorphic-attribution": {
               "isReceipt": "absent",
               "threw": "none"
-            }
-          }
-        },
-        {
-          "id": "F5-private-jwk-accepted",
-          "suite": "A",
-          "class": "failure",
-          "severity": "high",
-          "summary": "readDirectoryJwks accepted a JWK that carries a private parameter or is not an Ed25519 public key.",
-          "cases": 141,
-          "targets": [
-            "agentic-attribution-kit",
-            "samedaydesk",
-            "neomorphic-attribution"
-          ],
-          "minimal": {
-            "field": "qi",
-            "kind": "private-jwk"
-          },
-          "examples": {
-            "agentic-attribution-kit": {
-              "field": "qi",
-              "kind": "private-jwk"
             },
-            "samedaydesk": {
-              "field": "qi",
-              "kind": "private-jwk"
-            },
-            "neomorphic-attribution": {
-              "field": "qi",
-              "kind": "private-jwk"
+            "x402-url-extractor": {
+              "isReceipt": "absent",
+              "threw": "none"
             }
           }
         },
@@ -217,24 +197,19 @@
           "suite": "A",
           "class": "failure",
           "severity": "high",
-          "summary": "An allowlisted Stripe metadata value containing @ was kept instead of throwing stripe_metadata or forbidden_pii.",
-          "cases": 177,
+          "summary": "An allowlisted attr_* value containing @, a fullwidth commercial at, an IPv4 address, or a 0x wallet was kept.",
+          "cases": 79,
           "targets": [
-            "agentic-attribution-kit",
             "samedaydesk",
-            "neomorphic-attribution"
+            "neomorphic-attribution",
+            "x402-url-extractor"
           ],
           "minimal": {
             "key": "attr_first",
             "apply": "none",
-            "seal": "skipped"
+            "seal": "none"
           },
           "examples": {
-            "agentic-attribution-kit": {
-              "key": "attr_first",
-              "apply": "none",
-              "seal": "skipped"
-            },
             "samedaydesk": {
               "key": "attr_first",
               "apply": "none",
@@ -244,96 +219,11 @@
               "key": "attr_first",
               "apply": "none",
               "seal": "skipped"
-            }
-          }
-        },
-        {
-          "id": "F6-restricted-key-allowed",
-          "suite": "A",
-          "class": "failure",
-          "severity": "high",
-          "summary": "assertNoForbiddenPii allowed a restricted key, including a mixed-case or snake_case alias of a camelCase key.",
-          "cases": 147,
-          "targets": [
-            "agentic-attribution-kit",
-            "samedaydesk",
-            "neomorphic-attribution"
-          ],
-          "minimal": {
-            "key": "from_address",
-            "depth": 1,
-            "inArray": false,
-            "threw": "none"
-          },
-          "examples": {
-            "agentic-attribution-kit": {
-              "key": "from_address",
-              "depth": 1,
-              "inArray": false,
-              "threw": "none"
             },
-            "samedaydesk": {
-              "key": "from_address",
-              "depth": 1,
-              "inArray": false,
-              "threw": "none"
-            },
-            "neomorphic-attribution": {
-              "key": "from_address",
-              "depth": 1,
-              "inArray": false,
-              "threw": "none"
-            }
-          }
-        },
-        {
-          "id": "F7-operational-keys-dropped",
-          "suite": "A",
-          "class": "failure",
-          "severity": "medium",
-          "summary": "applyStripeCheckoutAttribution dropped operational keys or set the child map the Checkout mode does not allow. Child metadata is replaced by the attribution map instead of merged.",
-          "cases": 1500,
-          "targets": [
-            "agentic-attribution-kit",
-            "samedaydesk",
-            "neomorphic-attribution"
-          ],
-          "minimal": {
-            "mode": "omitted",
-            "problems": [
-              "payment:sds_care_order",
-              "subscription:sds_care_order",
-              "payment:finding_id",
-              "subscription:finding_id"
-            ]
-          },
-          "examples": {
-            "agentic-attribution-kit": {
-              "mode": "omitted",
-              "problems": [
-                "payment:sds_care_order",
-                "subscription:sds_care_order",
-                "payment:finding_id",
-                "subscription:finding_id"
-              ]
-            },
-            "samedaydesk": {
-              "mode": "omitted",
-              "problems": [
-                "payment:sds_care_order",
-                "subscription:sds_care_order",
-                "payment:finding_id",
-                "subscription:finding_id"
-              ]
-            },
-            "neomorphic-attribution": {
-              "mode": "omitted",
-              "problems": [
-                "payment:sds_care_order",
-                "subscription:sds_care_order",
-                "payment:finding_id",
-                "subscription:finding_id"
-              ]
+            "x402-url-extractor": {
+              "key": "attr_first",
+              "apply": "none",
+              "seal": "skipped"
             }
           }
         }
@@ -345,49 +235,24 @@
       "openapi_cases_per_target": 1100,
       "targets": [
         {
-          "id": "feat/phase2-w1-gpt-action-to-mcp",
-          "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
-          "missing": false,
-          "loadError": null
-        },
-        {
           "id": "feat/phase2-m37-gpt-action-v2-proxy",
-          "sha": "f0e206ad7961c5ffd4f9033c02c6ec75dde5e29c",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
           "missing": false,
           "loadError": null
         }
       ],
       "notes": {
-        "teredoBlocked": 332,
+        "teredoBlocked": 166,
         "teredoAllowed": 0,
-        "nat64LocalBlocked": 2,
+        "nat64LocalBlocked": 1,
         "nat64LocalAllowed": 0,
         "httpCallable": 0
       },
-      "cases": 6600,
-      "passed": 6600,
+      "cases": 3300,
+      "passed": 3300,
       "failed": 0,
-      "drift_cases": 80,
-      "findings": [
-        {
-          "id": "B-post-read-verb",
-          "suite": "B",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "An omitted POST whose summary says list records is read-only. The truth table says omitted POST is destructive. The mapper treats a read-shaped POST as read-only.",
-          "cases": 80,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp",
-            "feat/phase2-m37-gpt-action-v2-proxy"
-          ],
-          "minimal": {
-            "method": "post",
-            "summary": "list records",
-            "readOnlyHint": true,
-            "destructiveHint": false
-          }
-        }
-      ]
+      "drift_cases": 0,
+      "findings": []
     },
     "C": {
       "id": "C",
@@ -395,57 +260,35 @@
       "branches": [
         {
           "repo": "x402-data-gateway-skills",
-          "branch": "feat/phase2-w1-gpt-action-to-mcp",
-          "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
+          "branch": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
           "base": "main",
           "mergeBase": true,
-          "files": 28,
-          "added": 2674,
+          "files": 45,
+          "added": 5278,
           "copyFiles": 5,
           "copyBlocked": 0
         },
         {
           "repo": "x402-data-gateway-skills",
           "branch": "feat/phase2-w1-agentic-attribution-kit",
-          "sha": "f5ec2928f6be6ec77ab8d50e3d1c3ae6cf33cbc7",
+          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
           "base": "main",
           "mergeBase": true,
           "files": 38,
-          "added": 7532,
+          "added": 7646,
           "copyFiles": 28,
-          "copyBlocked": 1
-        },
-        {
-          "repo": "x402-data-gateway-skills",
-          "branch": "feat/phase2-w1-clawhub-9of9-context7",
-          "sha": "13ff0220140b06ed930f00f139e64dd2430ea0be",
-          "base": "main",
-          "mergeBase": true,
-          "files": 68,
-          "added": 862,
-          "copyFiles": 38,
-          "copyBlocked": 10
-        },
-        {
-          "repo": "x402-data-gateway-skills",
-          "branch": "feat/phase2-w2-wire-conformance-dataset-sofa",
-          "sha": "1472bdf00422981188cf757058f2413488892bcb",
-          "base": "main",
-          "mergeBase": true,
-          "files": 22,
-          "added": 4355,
-          "copyFiles": 18,
           "copyBlocked": 0
         },
         {
           "repo": "x402-data-gateway-skills",
-          "branch": "feat/phase2-m37-gpt-action-v2-proxy",
-          "sha": "f0e206ad7961c5ffd4f9033c02c6ec75dde5e29c",
+          "branch": "feat/phase2-w1-clawhub-9of9-context7",
+          "sha": "a3c4fb41257b55e49ac764b3481137d2c7135a22",
           "base": "main",
           "mergeBase": true,
-          "files": 44,
-          "added": 5134,
-          "copyFiles": 5,
+          "files": 71,
+          "added": 878,
+          "copyFiles": 38,
           "copyBlocked": 0
         },
         {
@@ -460,81 +303,54 @@
           "copyBlocked": 0
         },
         {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-w2-wire-conformance-dataset-sofa",
+          "sha": "1472bdf00422981188cf757058f2413488892bcb",
+          "base": "main",
+          "mergeBase": true,
+          "files": 22,
+          "added": 4355,
+          "copyFiles": 18,
+          "copyBlocked": 0
+        },
+        {
           "repo": "samedaydesk",
           "branch": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-          "sha": "e4a2ef47da0fbc6dba6f58ed81e2e8027af0b2e1",
+          "sha": "b5875838059735286258f2c136959d64b5133b91",
           "base": "main",
           "mergeBase": true,
           "files": 27,
-          "added": 3406,
+          "added": 3612,
           "copyFiles": 6,
           "copyBlocked": 0
         },
         {
           "repo": "neomorphic-io",
-          "branch": "feat/phase2-w1-ci-green-sep2127",
-          "sha": "692393ee7964e22af8170ac87decc7ae45d99138",
+          "branch": "feat/phase2-w3-neomorphic-unified",
+          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
           "base": "main",
           "mergeBase": true,
-          "files": 32,
-          "added": 1103,
-          "copyFiles": 15,
-          "copyBlocked": 0
-        },
-        {
-          "repo": "neomorphic-io",
-          "branch": "feat/phase2-w2-bet3-bazaar-attribution",
-          "sha": "457f5ae7c92846cd78e21a4ba4bccff339eaa7d1",
-          "base": "main",
-          "mergeBase": true,
-          "files": 48,
-          "added": 4012,
-          "copyFiles": 15,
+          "files": 10,
+          "added": 475,
+          "copyFiles": 2,
           "copyBlocked": 0
         },
         {
           "repo": "x402-url-extractor",
-          "branch": "master",
-          "sha": "0217bd22e9283b14722594faae102c44cd754aee",
+          "branch": "feat/phase2-w2-gateway-sep2127-attribution",
+          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
           "base": "master",
           "mergeBase": true,
-          "files": 0,
-          "added": 0,
-          "copyFiles": 0,
+          "files": 17,
+          "added": 2402,
+          "copyFiles": 1,
           "copyBlocked": 0
         }
       ],
       "profiles": [
         {
-          "id": "feat/phase2-w1-gpt-action-to-mcp",
-          "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
-          "source": "live-http",
-          "specVersion": "1.0",
-          "host": false,
-          "hostDisplayName": null,
-          "entryCount": 1,
-          "cardHasSpecVersion": false,
-          "http": {
-            "cardStatus": 200,
-            "cardType": "application/mcp-server-card+json",
-            "cardEtag": true,
-            "cardCache": "public, max-age=3600",
-            "cardAllowMethods": "GET",
-            "cardAllowHeaders": "Content-Type, If-None-Match",
-            "cardExpose": "ETag",
-            "cardHead": 404,
-            "cardOptions": 204,
-            "catalogStatus": 200,
-            "catalogType": "application/ai-catalog+json",
-            "catalogEtag": true,
-            "catalogCache": "public, max-age=3600",
-            "catalogHead": 404,
-            "legacyStatus": 404
-          }
-        },
-        {
           "id": "feat/phase2-m37-gpt-action-v2-proxy",
-          "sha": "f0e206ad7961c5ffd4f9033c02c6ec75dde5e29c",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
           "source": "live-http",
           "specVersion": "0.9",
           "host": false,
@@ -543,25 +359,25 @@
           "cardHasSpecVersion": false,
           "http": {
             "cardStatus": 200,
-            "cardType": "application/mcp-server-card+json",
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
             "cardEtag": true,
             "cardCache": "public, max-age=3600",
-            "cardAllowMethods": "GET",
-            "cardAllowHeaders": "Content-Type, If-None-Match",
+            "cardAllowMethods": "GET, HEAD, OPTIONS",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
             "cardExpose": "ETag",
-            "cardHead": 404,
+            "cardHead": 200,
             "cardOptions": 204,
             "catalogStatus": 200,
-            "catalogType": "application/ai-catalog+json",
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
             "catalogEtag": true,
             "catalogCache": "public, max-age=3600",
-            "catalogHead": 404,
-            "legacyStatus": 404
+            "catalogHead": 200,
+            "legacyStatus": 200
           }
         },
         {
           "id": "samedaydesk",
-          "sha": "e4a2ef47da0fbc6dba6f58ed81e2e8027af0b2e1",
+          "sha": "b5875838059735286258f2c136959d64b5133b91",
           "source": "module-and-source",
           "specVersion": "0.9",
           "host": true,
@@ -571,7 +387,7 @@
           "http": {
             "cardStatus": 200,
             "cardType": "application/mcp-server-card+json; charset=utf-8",
-            "cardEtag": false,
+            "cardEtag": true,
             "cardCache": "no-cache",
             "cardAllowMethods": "GET, HEAD, OPTIONS",
             "cardAllowHeaders": "Accept, Content-Type",
@@ -580,7 +396,7 @@
             "cardOptions": 204,
             "catalogStatus": 200,
             "catalogType": "application/ai-catalog+json; charset=utf-8",
-            "catalogEtag": false,
+            "catalogEtag": true,
             "catalogCache": "no-cache",
             "catalogHead": 200,
             "legacyStatus": 200
@@ -588,7 +404,7 @@
         },
         {
           "id": "neomorphic-io",
-          "sha": "457f5ae7c92846cd78e21a4ba4bccff339eaa7d1",
+          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
           "source": "static-artifact",
           "specVersion": "0.9",
           "host": true,
@@ -615,165 +431,54 @@
         },
         {
           "id": "x402-url-extractor",
-          "sha": "0217bd22e9283b14722594faae102c44cd754aee",
-          "source": "baseline-source",
-          "specVersion": null,
-          "host": false,
-          "hostDisplayName": null,
-          "entryCount": 0,
+          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
+          "source": "express-mount",
+          "specVersion": "0.9",
+          "host": true,
+          "hostDisplayName": "SameDayDesk Agent Gateway",
+          "entryCount": 1,
           "cardHasSpecVersion": false,
           "http": {
             "cardStatus": 200,
-            "cardType": "application/mcp-server-card+json",
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
             "cardEtag": true,
             "cardCache": "public, max-age=3600",
             "cardAllowMethods": "GET, HEAD, OPTIONS",
-            "cardAllowHeaders": "",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
             "cardExpose": "ETag",
             "cardHead": 200,
             "cardOptions": 204,
-            "catalogStatus": 0,
-            "catalogType": "",
-            "catalogEtag": false,
-            "catalogCache": "",
-            "catalogHead": 0,
+            "catalogStatus": 200,
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
+            "catalogEtag": true,
+            "catalogCache": "public, max-age=3600",
+            "catalogHead": 200,
             "legacyStatus": 200
           }
         }
       ],
-      "cases": 122626,
-      "passed": 122560,
-      "failed": 66,
-      "drift_cases": 15,
+      "cases": 117892,
+      "passed": 117883,
+      "failed": 9,
+      "drift_cases": 3,
       "findings": [
-        {
-          "id": "C-added-line-codename",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "An added line fails the public-copy hygiene scan.",
-          "cases": 19,
-          "targets": [
-            "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-            "x402-data-gateway-skills:feat/phase2-m37-live-wire-census-engine",
-            "samedaydesk:feat/phase2-w2-samedaydesk-agentic-surfaces",
-            "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
-          ],
-          "minimal": {
-            "file": "packages/agentic-attribution-kit/agentic-attribution.mjs",
-            "branch": "feat/phase2-w1-agentic-attribution-kit",
-            "problems": [
-              "codename"
-            ],
-            "sample": "export function is[codename]Qa(headers) {"
-          }
-        },
         {
           "id": "C-added-line-competitor",
           "suite": "C",
           "class": "failure",
           "severity": "high",
           "summary": "An added line fails the public-copy hygiene scan.",
-          "cases": 31,
+          "cases": 9,
           "targets": [
-            "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-            "x402-data-gateway-skills:feat/phase2-m37-live-wire-census-engine",
-            "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
+            "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit"
           ],
           "minimal": {
-            "file": "packages/agentic-attribution-kit/ARCHITECT.md",
+            "file": "packages/agentic-attribution-kit/EVIDENCE.md",
             "branch": "feat/phase2-w1-agentic-attribution-kit",
             "problems": [
               "competitor"
             ],
-            "sample": "## [competitor] model names"
-          }
-        },
-        {
-          "id": "C-added-line-tier",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "An added line fails the public-copy hygiene scan.",
-          "cases": 3,
-          "targets": [
-            "samedaydesk:feat/phase2-w2-samedaydesk-agentic-surfaces"
-          ],
-          "minimal": {
-            "file": "server/scripts/test-seller-repair-webhook.js",
-            "branch": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-            "problems": [
-              "tier"
-            ],
-            "sample": "    assert.equal(subject, \"Neomorphic seller repair checkout expired - [tier]0.00\");"
-          }
-        },
-        {
-          "id": "C-catalog-missing",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "Host does not emit a canonical /.well-known/ai-catalog.json document.",
-          "cases": 1,
-          "targets": [
-            "x402-url-extractor"
-          ],
-          "minimal": {
-            "host": "x402-url-extractor",
-            "sha": "0217bd22e9283b14722594faae102c44cd754aee"
-          }
-        },
-        {
-          "id": "C-catalog-spec-version-1-0",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "ai-catalog specVersion is 1.0. The canonical catalog revision is 0.9, and 1.0 is not an alias.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp"
-          ],
-          "minimal": {
-            "host": "feat/phase2-w1-gpt-action-to-mcp",
-            "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
-            "specVersion": "1.0"
-          }
-        },
-        {
-          "id": "C-copy-check-block",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "Public copy check reported a block finding on a machine-facing surface.",
-          "cases": 2,
-          "targets": [
-            "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-            "x402-data-gateway-skills:feat/phase2-w1-clawhub-9of9-context7"
-          ],
-          "minimal": {
-            "branch": "feat/phase2-w1-agentic-attribution-kit",
-            "totals": {
-              "process-jargon": 128,
-              "status-confession": 1,
-              "evidence-vocabulary": 23
-            },
-            "sample": "not established"
-          }
-        },
-        {
-          "id": "C-frontend-adjacent",
-          "suite": "C",
-          "class": "drift",
-          "severity": "low",
-          "summary": "A branch edits a UI template or rendered HTML path outside the named frontend boundary.",
-          "cases": 4,
-          "targets": [
-            "neomorphic-io:feat/phase2-w1-ci-green-sep2127",
-            "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
-          ],
-          "minimal": {
-            "file": "src/components/sell-anywhere/SellAnywherePage.astro",
-            "branch": "feat/phase2-w1-ci-green-sep2127"
+            "sample": "`revenue_units` to 0. Google's blog sample and [competitor]'s API description are"
           }
         },
         {
@@ -784,32 +489,13 @@
           "summary": "Cross-host cardAllowHeaders differs.",
           "cases": 1,
           "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
           ],
           "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "Content-Type, If-None-Match",
-            "feat/phase2-m37-gpt-action-v2-proxy": "Content-Type, If-None-Match",
+            "feat/phase2-m37-gpt-action-v2-proxy": "Accept, Content-Type, If-None-Match",
             "samedaydesk": "Accept, Content-Type",
             "neomorphic-io": "Accept, Content-Type, If-None-Match",
-            "x402-url-extractor": ""
-          }
-        },
-        {
-          "id": "C-parity-cardAllowMethods",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host cardAllowMethods differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "GET",
-            "feat/phase2-m37-gpt-action-v2-proxy": "GET",
-            "samedaydesk": "GET, HEAD, OPTIONS",
-            "neomorphic-io": "GET, HEAD, OPTIONS",
-            "x402-url-extractor": "GET, HEAD, OPTIONS"
+            "x402-url-extractor": "Accept, Content-Type, If-None-Match"
           }
         },
         {
@@ -820,68 +506,13 @@
           "summary": "Cross-host cardCache differs.",
           "cases": 1,
           "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
           ],
           "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "public, max-age=3600",
             "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
             "samedaydesk": "no-cache",
             "neomorphic-io": "public, max-age=3600",
             "x402-url-extractor": "public, max-age=3600"
-          }
-        },
-        {
-          "id": "C-parity-cardEtag",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host cardEtag differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "true",
-            "feat/phase2-m37-gpt-action-v2-proxy": "true",
-            "samedaydesk": "false",
-            "neomorphic-io": "true",
-            "x402-url-extractor": "true"
-          }
-        },
-        {
-          "id": "C-parity-cardHead",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host cardHead differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "404",
-            "feat/phase2-m37-gpt-action-v2-proxy": "404",
-            "samedaydesk": "200",
-            "neomorphic-io": "200",
-            "x402-url-extractor": "200"
-          }
-        },
-        {
-          "id": "C-parity-cardType",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host cardType differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "application/mcp-server-card+json charset=false",
-            "feat/phase2-m37-gpt-action-v2-proxy": "application/mcp-server-card+json charset=false",
-            "samedaydesk": "application/mcp-server-card+json charset=true",
-            "neomorphic-io": "application/mcp-server-card+json charset=true",
-            "x402-url-extractor": "application/mcp-server-card+json charset=false"
           }
         },
         {
@@ -892,97 +523,24 @@
           "summary": "Cross-host catalogCache differs.",
           "cases": 1,
           "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
           ],
           "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "public, max-age=3600",
             "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
             "samedaydesk": "no-cache",
             "neomorphic-io": "public, max-age=3600",
-            "x402-url-extractor": ""
-          }
-        },
-        {
-          "id": "C-parity-catalogEtag",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host catalogEtag differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "true",
-            "feat/phase2-m37-gpt-action-v2-proxy": "true",
-            "samedaydesk": "false",
-            "neomorphic-io": "true",
-            "x402-url-extractor": "false"
-          }
-        },
-        {
-          "id": "C-parity-catalogHead",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host catalogHead differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "404",
-            "feat/phase2-m37-gpt-action-v2-proxy": "404",
-            "samedaydesk": "200",
-            "neomorphic-io": "200",
-            "x402-url-extractor": "0"
-          }
-        },
-        {
-          "id": "C-parity-catalogType",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host catalogType differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "application/ai-catalog+json charset=false",
-            "feat/phase2-m37-gpt-action-v2-proxy": "application/ai-catalog+json charset=false",
-            "samedaydesk": "application/ai-catalog+json charset=true",
-            "neomorphic-io": "application/ai-catalog+json charset=true",
-            "x402-url-extractor": " charset=false"
-          }
-        },
-        {
-          "id": "C-parity-legacyStatus",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host legacyStatus differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-w1-gpt-action-to-mcp": "404",
-            "feat/phase2-m37-gpt-action-v2-proxy": "404",
-            "samedaydesk": "200",
-            "neomorphic-io": "200",
-            "x402-url-extractor": "200"
+            "x402-url-extractor": "public, max-age=3600"
           }
         }
       ]
     }
   },
   "totals": {
-    "cases": 138726,
-    "passed": 136695,
-    "failed": 2031,
-    "drift_cases": 1112,
-    "findings": 24
+    "cases": 133692,
+    "passed": 133604,
+    "failed": 88,
+    "drift_cases": 1359,
+    "findings": 6
   },
   "findings": [
     {
@@ -991,11 +549,12 @@
       "class": "drift",
       "severity": "low",
       "summary": "ledger.commit stores a non-receipt 402 row instead of throwing false_edge_quote when isReceipt is not true. Buyer metrics stay empty and the false-edge counter stays 0.",
-      "cases": 1017,
+      "cases": 1356,
       "targets": [
         "agentic-attribution-kit",
         "samedaydesk",
-        "neomorphic-attribution"
+        "neomorphic-attribution",
+        "x402-url-extractor"
       ],
       "minimal": {
         "isReceipt": "absent",
@@ -1013,37 +572,10 @@
         "neomorphic-attribution": {
           "isReceipt": "absent",
           "threw": "none"
-        }
-      }
-    },
-    {
-      "id": "F5-private-jwk-accepted",
-      "suite": "A",
-      "class": "failure",
-      "severity": "high",
-      "summary": "readDirectoryJwks accepted a JWK that carries a private parameter or is not an Ed25519 public key.",
-      "cases": 141,
-      "targets": [
-        "agentic-attribution-kit",
-        "samedaydesk",
-        "neomorphic-attribution"
-      ],
-      "minimal": {
-        "field": "qi",
-        "kind": "private-jwk"
-      },
-      "examples": {
-        "agentic-attribution-kit": {
-          "field": "qi",
-          "kind": "private-jwk"
         },
-        "samedaydesk": {
-          "field": "qi",
-          "kind": "private-jwk"
-        },
-        "neomorphic-attribution": {
-          "field": "qi",
-          "kind": "private-jwk"
+        "x402-url-extractor": {
+          "isReceipt": "absent",
+          "threw": "none"
         }
       }
     },
@@ -1052,24 +584,19 @@
       "suite": "A",
       "class": "failure",
       "severity": "high",
-      "summary": "An allowlisted Stripe metadata value containing @ was kept instead of throwing stripe_metadata or forbidden_pii.",
-      "cases": 177,
+      "summary": "An allowlisted attr_* value containing @, a fullwidth commercial at, an IPv4 address, or a 0x wallet was kept.",
+      "cases": 79,
       "targets": [
-        "agentic-attribution-kit",
         "samedaydesk",
-        "neomorphic-attribution"
+        "neomorphic-attribution",
+        "x402-url-extractor"
       ],
       "minimal": {
         "key": "attr_first",
         "apply": "none",
-        "seal": "skipped"
+        "seal": "none"
       },
       "examples": {
-        "agentic-attribution-kit": {
-          "key": "attr_first",
-          "apply": "none",
-          "seal": "skipped"
-        },
         "samedaydesk": {
           "key": "attr_first",
           "apply": "none",
@@ -1079,137 +606,12 @@
           "key": "attr_first",
           "apply": "none",
           "seal": "skipped"
+        },
+        "x402-url-extractor": {
+          "key": "attr_first",
+          "apply": "none",
+          "seal": "skipped"
         }
-      }
-    },
-    {
-      "id": "F6-restricted-key-allowed",
-      "suite": "A",
-      "class": "failure",
-      "severity": "high",
-      "summary": "assertNoForbiddenPii allowed a restricted key, including a mixed-case or snake_case alias of a camelCase key.",
-      "cases": 147,
-      "targets": [
-        "agentic-attribution-kit",
-        "samedaydesk",
-        "neomorphic-attribution"
-      ],
-      "minimal": {
-        "key": "from_address",
-        "depth": 1,
-        "inArray": false,
-        "threw": "none"
-      },
-      "examples": {
-        "agentic-attribution-kit": {
-          "key": "from_address",
-          "depth": 1,
-          "inArray": false,
-          "threw": "none"
-        },
-        "samedaydesk": {
-          "key": "from_address",
-          "depth": 1,
-          "inArray": false,
-          "threw": "none"
-        },
-        "neomorphic-attribution": {
-          "key": "from_address",
-          "depth": 1,
-          "inArray": false,
-          "threw": "none"
-        }
-      }
-    },
-    {
-      "id": "F7-operational-keys-dropped",
-      "suite": "A",
-      "class": "failure",
-      "severity": "medium",
-      "summary": "applyStripeCheckoutAttribution dropped operational keys or set the child map the Checkout mode does not allow. Child metadata is replaced by the attribution map instead of merged.",
-      "cases": 1500,
-      "targets": [
-        "agentic-attribution-kit",
-        "samedaydesk",
-        "neomorphic-attribution"
-      ],
-      "minimal": {
-        "mode": "omitted",
-        "problems": [
-          "payment:sds_care_order",
-          "subscription:sds_care_order",
-          "payment:finding_id",
-          "subscription:finding_id"
-        ]
-      },
-      "examples": {
-        "agentic-attribution-kit": {
-          "mode": "omitted",
-          "problems": [
-            "payment:sds_care_order",
-            "subscription:sds_care_order",
-            "payment:finding_id",
-            "subscription:finding_id"
-          ]
-        },
-        "samedaydesk": {
-          "mode": "omitted",
-          "problems": [
-            "payment:sds_care_order",
-            "subscription:sds_care_order",
-            "payment:finding_id",
-            "subscription:finding_id"
-          ]
-        },
-        "neomorphic-attribution": {
-          "mode": "omitted",
-          "problems": [
-            "payment:sds_care_order",
-            "subscription:sds_care_order",
-            "payment:finding_id",
-            "subscription:finding_id"
-          ]
-        }
-      }
-    },
-    {
-      "id": "B-post-read-verb",
-      "suite": "B",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "An omitted POST whose summary says list records is read-only. The truth table says omitted POST is destructive. The mapper treats a read-shaped POST as read-only.",
-      "cases": 80,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp",
-        "feat/phase2-m37-gpt-action-v2-proxy"
-      ],
-      "minimal": {
-        "method": "post",
-        "summary": "list records",
-        "readOnlyHint": true,
-        "destructiveHint": false
-      }
-    },
-    {
-      "id": "C-added-line-codename",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "An added line fails the public-copy hygiene scan.",
-      "cases": 19,
-      "targets": [
-        "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-        "x402-data-gateway-skills:feat/phase2-m37-live-wire-census-engine",
-        "samedaydesk:feat/phase2-w2-samedaydesk-agentic-surfaces",
-        "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
-      ],
-      "minimal": {
-        "file": "packages/agentic-attribution-kit/agentic-attribution.mjs",
-        "branch": "feat/phase2-w1-agentic-attribution-kit",
-        "problems": [
-          "codename"
-        ],
-        "sample": "export function is[codename]Qa(headers) {"
       }
     },
     {
@@ -1218,106 +620,17 @@
       "class": "failure",
       "severity": "high",
       "summary": "An added line fails the public-copy hygiene scan.",
-      "cases": 31,
+      "cases": 9,
       "targets": [
-        "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-        "x402-data-gateway-skills:feat/phase2-m37-live-wire-census-engine",
-        "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
+        "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit"
       ],
       "minimal": {
-        "file": "packages/agentic-attribution-kit/ARCHITECT.md",
+        "file": "packages/agentic-attribution-kit/EVIDENCE.md",
         "branch": "feat/phase2-w1-agentic-attribution-kit",
         "problems": [
           "competitor"
         ],
-        "sample": "## [competitor] model names"
-      }
-    },
-    {
-      "id": "C-added-line-tier",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "An added line fails the public-copy hygiene scan.",
-      "cases": 3,
-      "targets": [
-        "samedaydesk:feat/phase2-w2-samedaydesk-agentic-surfaces"
-      ],
-      "minimal": {
-        "file": "server/scripts/test-seller-repair-webhook.js",
-        "branch": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-        "problems": [
-          "tier"
-        ],
-        "sample": "    assert.equal(subject, \"Neomorphic seller repair checkout expired - [tier]0.00\");"
-      }
-    },
-    {
-      "id": "C-catalog-missing",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "Host does not emit a canonical /.well-known/ai-catalog.json document.",
-      "cases": 1,
-      "targets": [
-        "x402-url-extractor"
-      ],
-      "minimal": {
-        "host": "x402-url-extractor",
-        "sha": "0217bd22e9283b14722594faae102c44cd754aee"
-      }
-    },
-    {
-      "id": "C-catalog-spec-version-1-0",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "ai-catalog specVersion is 1.0. The canonical catalog revision is 0.9, and 1.0 is not an alias.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp"
-      ],
-      "minimal": {
-        "host": "feat/phase2-w1-gpt-action-to-mcp",
-        "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
-        "specVersion": "1.0"
-      }
-    },
-    {
-      "id": "C-copy-check-block",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "Public copy check reported a block finding on a machine-facing surface.",
-      "cases": 2,
-      "targets": [
-        "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit",
-        "x402-data-gateway-skills:feat/phase2-w1-clawhub-9of9-context7"
-      ],
-      "minimal": {
-        "branch": "feat/phase2-w1-agentic-attribution-kit",
-        "totals": {
-          "process-jargon": 128,
-          "status-confession": 1,
-          "evidence-vocabulary": 23
-        },
-        "sample": "not established"
-      }
-    },
-    {
-      "id": "C-frontend-adjacent",
-      "suite": "C",
-      "class": "drift",
-      "severity": "low",
-      "summary": "A branch edits a UI template or rendered HTML path outside the named frontend boundary.",
-      "cases": 4,
-      "targets": [
-        "neomorphic-io:feat/phase2-w1-ci-green-sep2127",
-        "neomorphic-io:feat/phase2-w2-bet3-bazaar-attribution"
-      ],
-      "minimal": {
-        "file": "src/components/sell-anywhere/SellAnywherePage.astro",
-        "branch": "feat/phase2-w1-ci-green-sep2127"
+        "sample": "`revenue_units` to 0. Google's blog sample and [competitor]'s API description are"
       }
     },
     {
@@ -1328,32 +641,13 @@
       "summary": "Cross-host cardAllowHeaders differs.",
       "cases": 1,
       "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
       ],
       "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "Content-Type, If-None-Match",
-        "feat/phase2-m37-gpt-action-v2-proxy": "Content-Type, If-None-Match",
+        "feat/phase2-m37-gpt-action-v2-proxy": "Accept, Content-Type, If-None-Match",
         "samedaydesk": "Accept, Content-Type",
         "neomorphic-io": "Accept, Content-Type, If-None-Match",
-        "x402-url-extractor": ""
-      }
-    },
-    {
-      "id": "C-parity-cardAllowMethods",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host cardAllowMethods differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "GET",
-        "feat/phase2-m37-gpt-action-v2-proxy": "GET",
-        "samedaydesk": "GET, HEAD, OPTIONS",
-        "neomorphic-io": "GET, HEAD, OPTIONS",
-        "x402-url-extractor": "GET, HEAD, OPTIONS"
+        "x402-url-extractor": "Accept, Content-Type, If-None-Match"
       }
     },
     {
@@ -1364,68 +658,13 @@
       "summary": "Cross-host cardCache differs.",
       "cases": 1,
       "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
       ],
       "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "public, max-age=3600",
         "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
         "samedaydesk": "no-cache",
         "neomorphic-io": "public, max-age=3600",
         "x402-url-extractor": "public, max-age=3600"
-      }
-    },
-    {
-      "id": "C-parity-cardEtag",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host cardEtag differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "true",
-        "feat/phase2-m37-gpt-action-v2-proxy": "true",
-        "samedaydesk": "false",
-        "neomorphic-io": "true",
-        "x402-url-extractor": "true"
-      }
-    },
-    {
-      "id": "C-parity-cardHead",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host cardHead differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "404",
-        "feat/phase2-m37-gpt-action-v2-proxy": "404",
-        "samedaydesk": "200",
-        "neomorphic-io": "200",
-        "x402-url-extractor": "200"
-      }
-    },
-    {
-      "id": "C-parity-cardType",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host cardType differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "application/mcp-server-card+json charset=false",
-        "feat/phase2-m37-gpt-action-v2-proxy": "application/mcp-server-card+json charset=false",
-        "samedaydesk": "application/mcp-server-card+json charset=true",
-        "neomorphic-io": "application/mcp-server-card+json charset=true",
-        "x402-url-extractor": "application/mcp-server-card+json charset=false"
       }
     },
     {
@@ -1436,86 +675,13 @@
       "summary": "Cross-host catalogCache differs.",
       "cases": 1,
       "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
       ],
       "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "public, max-age=3600",
         "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
         "samedaydesk": "no-cache",
         "neomorphic-io": "public, max-age=3600",
-        "x402-url-extractor": ""
-      }
-    },
-    {
-      "id": "C-parity-catalogEtag",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host catalogEtag differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "true",
-        "feat/phase2-m37-gpt-action-v2-proxy": "true",
-        "samedaydesk": "false",
-        "neomorphic-io": "true",
-        "x402-url-extractor": "false"
-      }
-    },
-    {
-      "id": "C-parity-catalogHead",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host catalogHead differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "404",
-        "feat/phase2-m37-gpt-action-v2-proxy": "404",
-        "samedaydesk": "200",
-        "neomorphic-io": "200",
-        "x402-url-extractor": "0"
-      }
-    },
-    {
-      "id": "C-parity-catalogType",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host catalogType differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "application/ai-catalog+json charset=false",
-        "feat/phase2-m37-gpt-action-v2-proxy": "application/ai-catalog+json charset=false",
-        "samedaydesk": "application/ai-catalog+json charset=true",
-        "neomorphic-io": "application/ai-catalog+json charset=true",
-        "x402-url-extractor": " charset=false"
-      }
-    },
-    {
-      "id": "C-parity-legacyStatus",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host legacyStatus differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-w1-gpt-action-to-mcp,feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-w1-gpt-action-to-mcp": "404",
-        "feat/phase2-m37-gpt-action-v2-proxy": "404",
-        "samedaydesk": "200",
-        "neomorphic-io": "200",
-        "x402-url-extractor": "200"
+        "x402-url-extractor": "public, max-age=3600"
       }
     }
   ]

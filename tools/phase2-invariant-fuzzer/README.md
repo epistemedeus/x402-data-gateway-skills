@@ -17,7 +17,9 @@ node --test test/harness-self.test.mjs
 
 ## Catalog contract
 
-The canonical `/.well-known/ai-catalog.json` `specVersion` is `0.9`. A catalog that says `1.0` is a cross-host drift finding. `1.0` is not an alias. When `host` is present it must include `displayName`. Each entry needs `identifier`, `type`, and exactly one of `url` or `data`. A server card must not carry `specVersion`.
+The canonical `/.well-known/ai-catalog.json` `specVersion` is `0.9`. A catalog that says `1.0` is a failure. `1.0` is not an alias. When `host` is present it must include `displayName`. Each entry needs `identifier`, `type`, and exactly one of `url` or `data`. A server card must not carry `specVersion`.
+
+The release score covers the current phase 2 branches. `feat/phase2-w1-gpt-action-to-mcp` is recorded as superseded and is not executed. Public docs, markdown, JSON, HTML, and response bodies are scanned for codenames and competitor names. Internal modules and tests may keep the QA partition helper and negative-assertion denylists. A tier amount is only a leak when the next character is not another digit.
 
 ## Proof file
 

@@ -17,7 +17,7 @@ const FORBIDDEN = [
 ];
 const OPS_KEYS = ["sds_care_order", "finding_id", "sds_hosted_order", "journey_session"];
 const ZW = ["\u200b", "\u200c", "\u200d", "\ufeff", "\u2060"];
-const PRIVATE_JWK = ["d", "p", "q", "dp", "dq", "qi"];
+const PRIVATE_JWK = ["d", "p", "q", "dp", "dq", "qi", "oth", "k"];
 
 function fileUrl(path) {
   return pathToFileURL(path).href;
@@ -208,7 +208,16 @@ export function buildSuiteACases(seed) {
     });
   }
   const f6 = [];
-  const aliases = ["Email", "PAYER", "userId", "FROMADDRESS", "user_Id", "from_address", "user-id", "from-address"];
+  const aliases = [
+    "Email", "PAYER", "userId", "FROMADDRESS", "user_Id", "from_address",
+    "user-id", "from-address", "pay_to", "to_address",
+  ];
+  const atValues = [
+    "person@example.com",
+    "person\uFF20example.com",
+    "203.0.113.10",
+    `0x${"ab".repeat(20)}`,
+  ];
   while (f6.length < PER_FAMILY) {
     const index = f6.length;
     const bucket = rng.int(10);
@@ -219,7 +228,7 @@ export function buildSuiteACases(seed) {
     } else if (bucket < 8) {
       f6.push({ id: `F6-${String(index).padStart(4, "0")}`, kind: "alias", key: rng.pick(aliases), depth: rng.int(3) });
     } else if (bucket === 8) {
-      f6.push({ id: `F6-${String(index).padStart(4, "0")}`, kind: "at-value", key: "attr_first", value: "person@example.com" });
+      f6.push({ id: `F6-${String(index).padStart(4, "0")}`, kind: "at-value", key: "attr_first", value: rng.pick(atValues) });
     } else {
       f6.push({ id: `F6-${String(index).padStart(4, "0")}`, kind: rng.bool() ? "care-email" : "baggage", key: rng.pick(FORBIDDEN) });
     }
@@ -254,15 +263,23 @@ function invalidTx(tx, salt) {
   return `1x${body}`;
 }
 
+function invoiceOf(ops) {
+  return { invoice_data: { metadata: { ...ops } } };
+}
+
 function opsParams(mode, ops) {
   const params = {
     metadata: { ...ops },
     payment_intent_data: { metadata: { ...ops } },
     subscription_data: { metadata: { ...ops } },
+    invoice_creation: invoiceOf(ops),
   };
   if (mode !== "omitted") params.mode = mode;
   if (mode === "payment") delete params.subscription_data;
-  if (mode === "subscription") delete params.payment_intent_data;
+  if (mode === "subscription") {
+    delete params.payment_intent_data;
+    delete params.invoice_creation;
+  }
   return params;
 }
 
@@ -274,6 +291,8 @@ function opsProblems(out, mode, ops) {
     if (mode === "payment" || mode === "omitted") {
       const child = out.payment_intent_data && out.payment_intent_data.metadata;
       if (!child || child[key] !== value) problems.push(`payment:${key}`);
+      const invoice = out.invoice_creation && out.invoice_creation.invoice_data && out.invoice_creation.invoice_data.metadata;
+      if (!invoice || invoice[key] !== value) problems.push(`invoice:${key}`);
     }
     if (mode === "subscription" || mode === "omitted") {
       const child = out.subscription_data && out.subscription_data.metadata;
@@ -330,7 +349,7 @@ async function loadTargets(checkouts) {
       record: desk.recordStripeSettlement,
     });
   }
-  const neoBranch = branchWorktree(checkouts, "neomorphic-io", "feat/phase2-w2-bet3-bazaar-attribution");
+  const neoBranch = branchWorktree(checkouts, "neomorphic-io", "feat/phase2-w3-neomorphic-unified");
   if (neoBranch) {
     const path = join(neoBranch.worktree, "services/house/src/attribution/agentic-attribution.mjs");
     try {
@@ -348,6 +367,28 @@ async function loadTargets(checkouts) {
       targets.push({
         id: "neomorphic-attribution",
         sha: neoBranch.sha,
+        loadError: redact(error.message || "import failed"),
+      });
+    }
+  }
+  const gatewayBranch = branchWorktree(checkouts, "x402-url-extractor", "feat/phase2-w2-gateway-sep2127-attribution");
+  if (gatewayBranch) {
+    const path = join(gatewayBranch.worktree, "agentic-attribution.mjs");
+    try {
+      const mod = await loadModule(path);
+      const source = await readFile(path, "utf8");
+      targets.push({
+        id: "x402-url-extractor",
+        sha: gatewayBranch.sha,
+        moduleSha256: digestOf(source),
+        mod,
+        seal: null,
+        record: null,
+      });
+    } catch (error) {
+      targets.push({
+        id: "x402-url-extractor",
+        sha: gatewayBranch.sha,
         loadError: redact(error.message || "import failed"),
       });
     }
@@ -801,21 +842,22 @@ function runF6(target, input, groups, tally) {
       try {
         target.seal({
           mode: "payment",
-          metadata: { [input.key]: restrictedValue(input.kind, input.key) },
+          metadata: { [input.key]: input.value || restrictedValue(input.kind, input.key) },
         }, { channel: "care", body: {} });
       } catch (error) {
         sealThrew = codeOf(error);
       }
     }
-    const kitBad = threw !== "stripe_metadata" && threw !== "forbidden_pii";
-    const sealBad = target.seal && sealThrew !== "stripe_metadata" && sealThrew !== "forbidden_pii";
+    const closed = new Set(["stripe_metadata", "forbidden_pii", "attribution_value_pii"]);
+    const kitBad = !closed.has(threw);
+    const sealBad = target.seal && !closed.has(sealThrew);
     if (kitBad || sealBad) {
       tally.failed += 1;
       openGroup(groups, {
         id: "F6-at-sign-metadata-kept",
         class: "failure",
         severity: "high",
-        summary: "An allowlisted Stripe metadata value containing @ was kept instead of throwing stripe_metadata or forbidden_pii.",
+        summary: "An allowlisted attr_* value containing @, a fullwidth commercial at, an IPv4 address, or a 0x wallet was kept.",
         minimal: { key: input.key, apply: threw || "none", seal: sealThrew || "none" },
         target: target.id,
       });
@@ -899,7 +941,7 @@ function runF7(target, input, groups, tally) {
       id: "F7-operational-keys-dropped",
       class: "failure",
       severity: "medium",
-      summary: "applyStripeCheckoutAttribution dropped operational keys or set the child map the Checkout mode does not allow. Child metadata is replaced by the attribution map instead of merged.",
+      summary: "applyStripeCheckoutAttribution dropped operational keys on session metadata, payment_intent_data, subscription_data, or invoice_creation.invoice_data.",
       minimal: { mode: input.mode, problems: applyProblems.slice(0, 4) },
       target: target.id,
     });

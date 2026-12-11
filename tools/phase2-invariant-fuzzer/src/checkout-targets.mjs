@@ -8,21 +8,29 @@ import { join } from "node:path";
 
 export const TARGET_ROOT = process.env.FUZZ_TARGET_ROOT || "/tmp/fuzz-targets";
 
+export const SUPERSEDED = [
+  {
+    repo: "x402-data-gateway-skills",
+    name: "feat/phase2-w1-gpt-action-to-mcp",
+    sha: "9576c8c83a2004d992d1d43edec43a09de01471e",
+    replacedBy: "feat/phase2-m37-gpt-action-v2-proxy",
+    reason: "The v1 converter catalog used specVersion 1.0. The v2 proxy is the scored release catalog.",
+  },
+];
+
 export const REPOS = [
   {
     id: "x402-data-gateway-skills",
     url: "https://github.com/epistemedeus/x402-data-gateway-skills.git",
     base: "main",
     branches: [
-      "feat/phase2-w1-gpt-action-to-mcp",
+      "feat/phase2-m37-gpt-action-v2-proxy",
       "feat/phase2-w1-agentic-attribution-kit",
       "feat/phase2-w1-clawhub-9of9-context7",
+      "feat/phase2-m37-live-wire-census-engine",
       "feat/phase2-w2-wire-conformance-dataset-sofa",
     ],
-    optional: [
-      "feat/phase2-m37-gpt-action-v2-proxy",
-      "feat/phase2-m37-live-wire-census-engine",
-    ],
+    optional: [],
   },
   {
     id: "samedaydesk",
@@ -35,18 +43,15 @@ export const REPOS = [
     id: "neomorphic-io",
     url: "https://github.com/epistemedeus/neomorphic-io.git",
     base: "main",
-    branches: ["feat/phase2-w1-ci-green-sep2127"],
-    optional: [
-      "feat/phase2-w2-bet3-bazaar-attribution",
-      "feat/phase2-w2-top30-wire-fix-geo",
-    ],
+    branches: ["feat/phase2-w3-neomorphic-unified"],
+    optional: [],
   },
   {
     id: "x402-url-extractor",
     url: "https://github.com/epistemedeus/x402-url-extractor.git",
     base: "master",
-    branches: [],
-    optional: ["feat/phase2-w2-gateway-sep2127-attribution"],
+    branches: ["feat/phase2-w2-gateway-sep2127-attribution"],
+    optional: [],
   },
 ];
 

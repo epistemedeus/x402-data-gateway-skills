@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkoutTargets } from "./checkout-targets.mjs";
+import { SUPERSEDED, checkoutTargets } from "./checkout-targets.mjs";
 import { DEFAULT_SEED } from "./prng.mjs";
 import { runSuiteA } from "./suite-a-attribution.mjs";
 import { runSuiteB } from "./suite-b-url-openapi.mjs";
@@ -31,6 +31,7 @@ const summary = {
   pr_submitted: false,
   generated_at: new Date().toISOString(),
   canonical_spec_version: CANONICAL_SPEC_VERSION,
+  superseded: SUPERSEDED,
   checkouts: checkouts.repos.map((repo) => ({
     id: repo.id,
     source: repo.source,

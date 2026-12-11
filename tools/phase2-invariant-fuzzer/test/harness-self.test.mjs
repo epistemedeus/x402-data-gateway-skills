@@ -10,6 +10,7 @@ import {
   DEFAULT_SEED,
   deriveSeed,
   hasDash,
+  tierLeak,
   tierToken,
 } from "../src/prng.mjs";
 import {
@@ -19,7 +20,7 @@ import {
   flagTraceparentSkip,
 } from "../src/suite-a-attribution.mjs";
 import { buildUrlCases, flagConsequentialGet, flagSixToFourAllow } from "../src/suite-b-url-openapi.mjs";
-import { auditCard, auditCatalog, CANONICAL_SPEC_VERSION } from "../src/suite-c-crosshost-copy.mjs";
+import { auditCard, auditCatalog, CANONICAL_SPEC_VERSION, publicCopyProblems } from "../src/suite-c-crosshost-copy.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -91,6 +92,21 @@ test("catalog specVersion 1.0 is a real oracle failure", () => {
   assert.ok(both.includes("entry-0-url-xor-data"));
   assert.ok(auditCard({ name: "card", specVersion: "0.9" }).includes("card-specVersion"));
   assert.deepEqual(auditCard({ name: "card", version: "1.0.0" }), []);
+});
+
+test("tier leaks stop at a digit and public copy stays stricter than internal code", () => {
+  const tier = tierToken();
+  assert.equal(tierLeak(`${tier}0.00`), false);
+  assert.equal(tierLeak(`${tier}.00`), true);
+  assert.equal(tierLeak(tier), true);
+  const helper = `is${String.fromCharCode(80, 105, 108, 111, 116)}Qa`;
+  assert.deepEqual(publicCopyProblems("src/qa.mjs", `export function ${helper}() {}`), []);
+  assert.deepEqual(publicCopyProblems("test/denylist.test.mjs", helper), []);
+  assert.deepEqual(publicCopyProblems("packages/kit/receipts/live.json", helper), []);
+  assert.ok(publicCopyProblems("docs/guide.md", helper).includes("codename"));
+  assert.ok(publicCopyProblems("docs/guide.md", tier).includes("tier"));
+  assert.deepEqual(publicCopyProblems("docs/guide.md", `${tier}0.00`), []);
+  assert.ok(publicCopyProblems("notes.md", competitorNeedles()[0]).includes("competitor"));
 });
 
 test("written package files stay free of dashes, the tier token, and codenames", () => {

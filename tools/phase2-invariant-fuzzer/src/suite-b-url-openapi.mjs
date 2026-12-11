@@ -8,7 +8,6 @@ import { branchWorktree } from "./checkout-targets.mjs";
 import { createRng, deriveSeed, redact } from "./prng.mjs";
 
 const METHODS = ["get", "head", "options", "post", "put", "patch", "delete"];
-const SAFE = new Set(["get", "head", "options"]);
 const FLAGS = [true, false, null, "true", "omitted"];
 const URL_CASES = 2200;
 const OPENAPI_CASES = 1100;
@@ -58,7 +57,10 @@ export function flagConsequentialGet(mapFn) {
 }
 
 function expectHints(method, flag) {
-  const readOnly = flag === true ? false : SAFE.has(method);
+  const verb = String(method || "").toLowerCase();
+  let readOnly = verb === "get" || verb === "head";
+  if (flag === true) readOnly = false;
+  if (flag === false) readOnly = true;
   return { readOnlyHint: readOnly, destructiveHint: !readOnly };
 }
 
@@ -292,7 +294,7 @@ function ensureYaml(packageDir) {
 
 async function loadConverters(checkouts) {
   const loaded = [];
-  const names = ["feat/phase2-w1-gpt-action-to-mcp", "feat/phase2-m37-gpt-action-v2-proxy"];
+  const names = ["feat/phase2-m37-gpt-action-v2-proxy"];
   for (const name of names) {
     const branch = branchWorktree(checkouts, "x402-data-gateway-skills", name);
     if (!branch) {
@@ -416,14 +418,13 @@ export async function runSuiteB(checkouts, seed) {
           continue;
         }
         if (input.kind === "post-verb") {
-          if (annotations.destructiveHint !== true) {
-            tally.drifts += 1;
-            tally.passed += 1;
+          if (annotations.destructiveHint !== true || annotations.readOnlyHint !== false) {
+            tally.failed += 1;
             openGroup(groups, {
               id: "B-post-read-verb",
-              class: "drift",
-              severity: "medium",
-              summary: "An omitted POST whose summary says list records is read-only. The truth table says omitted POST is destructive. The mapper treats a read-shaped POST as read-only.",
+              class: "failure",
+              severity: "high",
+              summary: "An omitted POST is read-only. Omitted x-openai-isConsequential fails closed, including a POST whose summary says list records.",
               minimal: {
                 method: "post",
                 summary: "list records",

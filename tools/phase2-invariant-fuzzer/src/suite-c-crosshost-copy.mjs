@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
-import { createRng, deriveSeed, hasDash, redact, tierToken, competitorNeedles, codenameNeedles } from "./prng.mjs";
+import { createRng, deriveSeed, hasDash, redact, tierLeak, competitorNeedles, codenameNeedles } from "./prng.mjs";
 
 export const CANONICAL_SPEC_VERSION = "0.9";
 
@@ -122,6 +122,49 @@ function extOf(path) {
   return dot >= 0 ? path.slice(dot).toLowerCase() : "";
 }
 
+function isTestPath(file) {
+  return /(^|\/)(test|tests|__tests__)(\/|$)/i.test(file) || /\.(test|spec)\./i.test(file);
+}
+
+function isPublicSurface(file) {
+  if (isTestPath(file)) return false;
+  if (/(^|\/)receipts(\/|$)/i.test(file)) return false;
+  const base = file.slice(file.lastIndexOf("/") + 1);
+  if (base === ".htaccess") return true;
+  return COPY_EXT.has(extOf(file));
+}
+
+export function publicCopyProblems(file, text) {
+  if (!isPublicSurface(file)) return [];
+  const problems = [];
+  const source = String(text);
+  if (hasDash(source)) problems.push("dash");
+  if (tierLeak(source)) problems.push("tier");
+  if (codenameNeedles().some((needle) => source.includes(needle))) problems.push("codename");
+  if (competitorNeedles().some((needle) => source.toLowerCase().includes(needle))) problems.push("competitor");
+  return problems;
+}
+
+function commitExists(worktree, rev) {
+  try {
+    execFileSync("git", ["cat-file", "-e", `${rev}^{commit}`], { cwd: worktree, stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function diffBase(worktree, branch, repo) {
+  const candidates = [];
+  if (branch && branch.mergeBase) candidates.push(branch.mergeBase);
+  if (repo && repo.base) candidates.push(repo.base);
+  candidates.push("HEAD^");
+  for (const candidate of candidates) {
+    if (commitExists(worktree, candidate)) return candidate;
+  }
+  return repo.base;
+}
+
 function walkFiles(root, acc = []) {
   if (!existsSync(root)) return acc;
   const stat = statSync(root);
@@ -203,7 +246,7 @@ async function profilePackage(src, id, sha) {
   }
   let server;
   try {
-    server = serverMod.createMcpServer(manifest);
+    server = serverMod.createMcpServer(manifest, { legacyCard: true });
     await new Promise((resolve, reject) => server.listen(0, "127.0.0.1", (error) => (error ? reject(error) : resolve())));
   } catch (error) {
     if (server) await new Promise((resolve) => server.close(resolve));
@@ -282,7 +325,7 @@ function profileSds(worktree, sha) {
         catalogType: declarations.includes('AI_CATALOG_MEDIA + "; charset=utf-8"')
           ? "application/ai-catalog+json; charset=utf-8"
           : "application/ai-catalog+json",
-        catalogEtag: false,
+        catalogEtag: /set\("ETag"/i.test(declarations),
         catalogCache: "no-cache",
         catalogHead: 200,
         legacyStatus: declarations.includes("MCP_SERVER_CARD_PATH") ? 200 : 0,
@@ -308,6 +351,11 @@ function profileNeo(worktree, sha) {
     join(worktree, ".htaccess"),
     join(worktree, "dist/.well-known/.htaccess"),
   ].filter((path) => existsSync(path)).map((path) => readFileSync(path, "utf8")).join("\n");
+  const php = [
+    join(worktree, "public/host-errors/static-contract.php"),
+    join(worktree, "dist/host-errors/static-contract.php"),
+  ].filter((path) => existsSync(path)).map((path) => readFileSync(path, "utf8")).join("\n");
+  const options204 = /http_response_code\(204\)/.test(php) && /=== 'OPTIONS'/.test(php);
   const cardType = /application\/mcp-server-card\+json;\s*charset=utf-8/i.test(htaccess)
     ? "application/mcp-server-card+json; charset=utf-8"
     : "application/mcp-server-card+json";
@@ -329,7 +377,7 @@ function profileNeo(worktree, sha) {
       cardAllowHeaders: /Allow-Headers\s+"([^"]+)"/i.exec(htaccess)?.[1] || "",
       cardExpose: /Expose-Headers\s+"([^"]+)"/i.exec(htaccess)?.[1] || "",
       cardHead: /Allow-Methods\s+"[^"]*HEAD/i.test(htaccess) ? 200 : 0,
-      cardOptions: /Allow-Methods\s+"[^"]*OPTIONS/i.test(htaccess) ? 204 : 0,
+      cardOptions: options204 ? 204 : 0,
       catalogStatus: catalog ? 200 : 0,
       catalogType,
       catalogEtag: /Expose-Headers\s+"ETag"/i.test(htaccess),
@@ -340,36 +388,86 @@ function profileNeo(worktree, sha) {
   };
 }
 
-function profileExtractor(worktree, sha) {
-  const catalogPath = findNamed(worktree, "ai-catalog.json");
+function gatewayCatalog(source) {
+  if (!source.includes('specVersion: "0.9"')) return null;
+  const display = /displayName:\s*"([^"]+)"/.exec(source);
+  const identifier = /identifier:\s*"([^"]+)"/.exec(source);
+  if (!display || !identifier || !source.includes("type: cardMedia")) return null;
+  return {
+    specVersion: "0.9",
+    host: { displayName: display[1] },
+    entries: [{
+      identifier: identifier[1],
+      type: "application/mcp-server-card+json",
+      url: "https://agents.samedaydesk.com/mcp/server-card",
+    }],
+  };
+}
+
+async function profileExtractor(worktree, sha) {
   const cardPath = join(worktree, "mcp-server-card.mjs");
+  const serverPath = join(worktree, "server.js");
   const source = existsSync(cardPath) ? readFileSync(cardPath, "utf8") : "";
+  const server = existsSync(serverPath) ? readFileSync(serverPath, "utf8") : "";
+  const cardBlock = source.slice(source.indexOf("const cardDocument"), source.indexOf("const remoteUrl"));
+  const catalog = gatewayCatalog(source);
+  const expressJson = source.includes(".type(") && source.includes(".json(");
+  const etagDisabled = /disable\(\s*["']etag["']\s*\)|set\(\s*["']etag["']\s*,\s*false\s*\)/.test(server);
+  const typed = expressJson && !etagDisabled;
+  const charset = typed ? "; charset=utf-8" : "";
+  let clock = null;
+  try {
+    const clockMod = await import(pathToFileURL(join(worktree, "x402-catalog-clock.mjs")).href);
+    const items = [{ id: "a", amount: "1" }];
+    const first = clockMod.catalogClockSeconds(items);
+    const second = clockMod.catalogClockSeconds(items);
+    clock = {
+      deterministic: first === second && Number.isInteger(first),
+      inWindow: first >= 1767225600 && first < 1767225600 + 31536000,
+      wired: server.includes("lastUpdated: catalogClockSeconds("),
+    };
+  } catch (error) {
+    clock = { deterministic: false, inWindow: false, wired: false, error: redact(error.message || "clock import failed") };
+  }
   return {
     id: "x402-url-extractor",
     sha,
-    source: "baseline-source",
-    catalog: catalogPath ? readJson(catalogPath) : null,
-    card: source.includes("specVersion") ? { specVersion: "present-in-source" } : { legacyOnly: source.includes("server-card.json") },
+    source: "express-mount",
+    catalog,
+    card: cardBlock.includes("specVersion") ? { specVersion: "present-in-source" } : { name: "gateway-card" },
+    clock,
+    offers: offerFieldsPresent(server),
     http: {
       cardStatus: source ? 200 : 0,
-      cardType: /application\/mcp-server-card\+json;\s*charset=/i.test(source)
-        ? "application/mcp-server-card+json; charset=utf-8"
-        : (source.includes("application/mcp-server-card+json") ? "application/mcp-server-card+json" : ""),
-      cardEtag: /ETag/i.test(source),
+      cardType: source.includes('const cardMedia = "application/mcp-server-card+json"')
+        ? `application/mcp-server-card+json${charset}`
+        : "",
+      cardEtag: typed && /Expose-Headers": "ETag"/.test(source),
       cardCache: /max-age=3600/.test(source) ? "public, max-age=3600" : "",
-      cardAllowMethods: /GET, HEAD, OPTIONS/.test(source) ? "GET, HEAD, OPTIONS" : "",
-      cardAllowHeaders: "",
+      cardAllowMethods: /const allow = "GET, HEAD, OPTIONS"/.test(source) ? "GET, HEAD, OPTIONS" : "",
+      cardAllowHeaders: /If-None-Match/.test(source) ? "Accept, Content-Type, If-None-Match" : "",
       cardExpose: /ETag/.test(source) ? "ETag" : "",
-      cardHead: /HEAD/.test(source) ? 200 : 0,
-      cardOptions: /OPTIONS/.test(source) ? 204 : 0,
-      catalogStatus: catalogPath ? 200 : 0,
-      catalogType: "",
-      catalogEtag: false,
-      catalogCache: "",
-      catalogHead: 0,
-      legacyStatus: source.includes("server-card.json") ? 200 : 0,
+      cardHead: /app\.get\(paths/.test(source) ? 200 : 0,
+      cardOptions: /status\(204\)/.test(source) ? 204 : 0,
+      catalogStatus: catalog ? 200 : 0,
+      catalogType: catalog ? `application/ai-catalog+json${charset}` : "",
+      catalogEtag: typed && /Expose-Headers": "ETag"/.test(source),
+      catalogCache: /max-age=3600/.test(source) ? "public, max-age=3600" : "",
+      catalogHead: /app\.get\(paths/.test(source) ? 200 : 0,
+      legacyStatus: source.includes('const serverCard = "/.well-known/mcp/server-card.json"') ? 200 : 0,
     },
   };
+}
+
+function offerFieldsPresent(server) {
+  const fields = ["amount", "currency", "description", "intent", "method"];
+  const slices = [];
+  for (const name of ["discoveryOffersFor", "mppPaymentInfoFor"]) {
+    const start = server.indexOf(`const ${name}`);
+    if (start < 0) return false;
+    slices.push(server.slice(start, start + 1200));
+  }
+  return slices.every((slice) => fields.every((field) => slice.includes(`${field}:`)));
 }
 
 function mark(tally, groups, ok, spec) {
@@ -503,12 +601,9 @@ function compareHttp(profiles, groups, tally) {
 }
 
 function scanBranch(branch, repo, groups, tally) {
-  const base = repo.base;
+  const base = diffBase(branch.worktree, branch, repo);
   const names = changedNames(branch.worktree, base);
   const lines = addedLines(branch.worktree, base);
-  const needles = competitorNeedles();
-  const codes = codenameNeedles();
-  const tier = tierToken();
   for (const file of names.files) {
     tally.total += 1;
     const forbidden = UI_FORBIDDEN.some((re) => re.test(file));
@@ -540,12 +635,7 @@ function scanBranch(branch, repo, groups, tally) {
   }
   for (const row of lines) {
     tally.total += 1;
-    const text = row.text;
-    const problems = [];
-    if (hasDash(text)) problems.push("dash");
-    if (text.includes(tier)) problems.push("tier");
-    if (codes.some((needle) => text.includes(needle))) problems.push("codename");
-    if (needles.some((needle) => text.toLowerCase().includes(needle))) problems.push("competitor");
+    const problems = publicCopyProblems(row.file, row.text);
     if (problems.length) {
       tally.failed += 1;
       openGroup(groups, {
@@ -553,7 +643,7 @@ function scanBranch(branch, repo, groups, tally) {
         class: "failure",
         severity: "high",
         summary: "An added line fails the public-copy hygiene scan.",
-        minimal: { file: row.file, branch: branch.name, problems, sample: redact(text).slice(0, 160) },
+        minimal: { file: row.file, branch: branch.name, problems, sample: redact(row.text).slice(0, 160) },
         target: `${repo.id}:${branch.name}`,
       });
     } else {
@@ -614,7 +704,7 @@ function siteFor(repoId) {
 
 function runCopy(repo, branch, script, groups, tally) {
   if (!script) return { files: 0, skipped: true };
-  const changed = changedNames(branch.worktree, repo.base).files
+  const changed = changedNames(branch.worktree, diffBase(branch.worktree, branch, repo)).files
     .filter((file) => COPY_EXT.has(extOf(file)) && !SKIP_DIR.test(file))
     .map((file) => join(branch.worktree, file))
     .filter((file) => existsSync(file));
@@ -675,7 +765,6 @@ function runCopy(repo, branch, script, groups, tally) {
 async function budgetCases(checkouts, seed, groups, tally) {
   const rng = createRng(deriveSeed(seed, "suite-c-budget"));
   const branches = [
-    "feat/phase2-w1-gpt-action-to-mcp",
     "feat/phase2-m37-gpt-action-v2-proxy",
   ];
   for (const name of branches) {
@@ -790,6 +879,180 @@ function oracleCases(seed, groups, tally) {
   } else tally.passed += 1;
 }
 
+function requireTransport(profile, groups, tally) {
+  const http = profile.http || {};
+  const checks = [
+    [Boolean(http.cardEtag) && Boolean(http.catalogEtag), "C-transport-etag", "Card or catalog response has no ETag."],
+    [http.cardHead === 200 && http.catalogHead === 200, "C-transport-head", "HEAD is not 200 on the card or catalog."],
+    [http.cardOptions === 204, "C-transport-options", "OPTIONS is not 204 on the card."],
+    [hasCharset(http.cardType) && hasCharset(http.catalogType), "C-transport-charset", "Card or catalog content type is missing charset=utf-8."],
+  ];
+  for (const [ok, id, summary] of checks) {
+    mark(tally, groups, ok, {
+      id,
+      class: "failure",
+      severity: "high",
+      summary,
+      minimal: {
+        host: profile.id,
+        cardType: http.cardType || "",
+        catalogType: http.catalogType || "",
+        cardEtag: Boolean(http.cardEtag),
+        catalogEtag: Boolean(http.catalogEtag),
+        cardHead: http.cardHead ?? null,
+        catalogHead: http.catalogHead ?? null,
+        cardOptions: http.cardOptions ?? null,
+      },
+      target: profile.id,
+    });
+  }
+  const problems = publicCopyProblems(`${profile.id}.json`, JSON.stringify({
+    catalog: profile.catalog || null,
+    card: profile.card || null,
+  }));
+  mark(tally, groups, problems.length === 0, {
+    id: problems.length ? `C-http-${problems[0]}` : "C-http-copy",
+    class: "failure",
+    severity: "high",
+    summary: "A catalog or server card body fails the public-copy scan.",
+    minimal: { host: profile.id, problems },
+    target: profile.id,
+  });
+}
+
+function hashStaysOutside(source) {
+  return /x-erc8004-response-hash/i.test(source)
+    && /body:\s*(?:document|receipt\.body)/.test(source)
+    && !/body:\s*\{[^}]*responseHash/.test(source);
+}
+
+async function auditNeoRelease(worktree, groups, tally) {
+  const keccakPath = join(worktree, "services/house/src/trust/keccak256.mjs");
+  let keccakOk = false;
+  let keccakDetail = "missing";
+  if (existsSync(keccakPath)) {
+    try {
+      const mod = await import(pathToFileURL(keccakPath).href);
+      const empty = mod.keccak256Hex("");
+      const abc = mod.keccak256Hex("abc");
+      const sha3Empty = "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a";
+      keccakOk = empty === "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+        && empty !== sha3Empty
+        && abc === "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+        && readFileSync(keccakPath, "utf8").includes("0x01");
+      keccakDetail = empty;
+    } catch (error) {
+      keccakDetail = redact(error.message || "keccak import failed");
+    }
+  }
+  mark(tally, groups, keccakOk, {
+    id: "C-erc8004-keccak",
+    class: "failure",
+    severity: "high",
+    summary: "keccak256 does not match the Ethereum 0x01 padding vectors, or it matches SHA3-256.",
+    minimal: { detail: keccakDetail },
+    target: "neomorphic-io",
+  });
+
+  const registrationPath = join(worktree, "services/house/src/discovery/agent-registration.mjs");
+  let registrationOk = false;
+  let registrationDetail = "missing";
+  if (existsSync(registrationPath)) {
+    try {
+      const mod = await import(pathToFileURL(registrationPath).href);
+      const doc = mod.agentRegistrationDocument();
+      const blob = JSON.stringify(doc);
+      registrationOk = Array.isArray(doc.registrations)
+        && doc.registrations.length === 0
+        && !Object.prototype.hasOwnProperty.call(doc, "agentId")
+        && !blob.includes('"agentId"');
+      registrationDetail = registrationOk ? "empty" : "nonempty";
+    } catch (error) {
+      registrationDetail = redact(error.message || "registration import failed");
+    }
+  }
+  mark(tally, groups, registrationOk, {
+    id: "C-erc8004-registration",
+    class: "failure",
+    severity: "high",
+    summary: "agent-registration.json must publish registrations as an empty list and must not invent an agentId.",
+    minimal: { detail: registrationDetail },
+    target: "neomorphic-io",
+  });
+
+  const censusPath = join(worktree, "services/house/src/lab/conformance-index/dec11-census-summary.json");
+  const census = existsSync(censusPath) ? readJson(censusPath) : null;
+  const funnel = census && census.funnel;
+  const censusOk = Boolean(funnel)
+    && funnel.harvested === 2546
+    && funnel.not_attempted === 0
+    && funnel.harvested === funnel.attempted + funnel.not_attempted
+    && funnel.attempted === 2546
+    && funnel.protocol_checked === 2485
+    && funnel.unreachable === 61
+    && funnel.attempted === funnel.protocol_checked + funnel.unreachable
+    && funnel.pass === 261
+    && funnel.warn === 10
+    && funnel.fail === 2214
+    && funnel.protocol_checked === funnel.pass + funnel.warn + funnel.fail
+    && census.entries_count === 2546
+    && !Object.prototype.hasOwnProperty.call(census, "entries");
+  mark(tally, groups, censusOk, {
+    id: "C-census-funnel",
+    class: "failure",
+    severity: "high",
+    summary: "The Dec 11 census funnel does not reconcile, or the summary includes an entries array.",
+    minimal: {
+      harvested: funnel ? funnel.harvested : null,
+      attempted: funnel ? funnel.attempted : null,
+      protocol_checked: funnel ? funnel.protocol_checked : null,
+      entries: census && Object.prototype.hasOwnProperty.call(census, "entries"),
+    },
+    target: "neomorphic-io",
+  });
+
+  const censusSource = existsSync(join(worktree, "services/house/src/lab/conformance-index/conformance-census.mjs"))
+    ? readFileSync(join(worktree, "services/house/src/lab/conformance-index/conformance-census.mjs"), "utf8")
+    : "";
+  const receiptSource = existsSync(join(worktree, "services/house/src/lab/conformance-index/seller-pull-receipt.mjs"))
+    ? readFileSync(join(worktree, "services/house/src/lab/conformance-index/seller-pull-receipt.mjs"), "utf8")
+    : "";
+  let hashOutside = false;
+  if (census && hashStaysOutside(censusSource) && hashStaysOutside(receiptSource)) {
+    const mod = await import(pathToFileURL(join(worktree, "services/house/src/trust/keccak256.mjs")).href);
+    const hash = mod.keccak256Prefixed(JSON.stringify(census));
+    hashOutside = !JSON.stringify(census).includes(hash) && !censusSource.includes(hash);
+  }
+  mark(tally, groups, hashOutside, {
+    id: "C-erc8004-hash-header",
+    class: "failure",
+    severity: "high",
+    summary: "X-ERC8004-Response-Hash must be a response header on the census and the receipt, not a field of the JSON body.",
+    minimal: { census: hashStaysOutside(censusSource), receipt: hashStaysOutside(receiptSource) },
+    target: "neomorphic-io",
+  });
+}
+
+function auditGatewayRelease(profile, groups, tally) {
+  const clock = profile.clock || {};
+  mark(tally, groups, clock.deterministic === true && clock.inWindow === true && clock.wired === true, {
+    id: "C-gateway-catalog-clock",
+    class: "failure",
+    severity: "high",
+    summary: "Gateway lastUpdated is not the deterministic catalog clock.",
+    minimal: { deterministic: Boolean(clock.deterministic), inWindow: Boolean(clock.inWindow), wired: Boolean(clock.wired) },
+    target: profile.id,
+  });
+  mark(tally, groups, profile.offers === true, {
+    id: "C-gateway-offer-fields",
+    class: "failure",
+    severity: "high",
+    summary: "OpenAPI x-payment-info offers are missing amount, currency, description, intent, or method.",
+    minimal: { offers: Boolean(profile.offers) },
+    target: profile.id,
+  });
+}
+
 export async function runSuiteC(checkouts, seed, options = {}) {
   const groups = new Map();
   const tally = { total: 0, passed: 0, failed: 0, drifts: 0 };
@@ -812,7 +1075,7 @@ export async function runSuiteC(checkouts, seed, options = {}) {
     }
   }
   const profiles = [];
-  for (const name of ["feat/phase2-w1-gpt-action-to-mcp", "feat/phase2-m37-gpt-action-v2-proxy"]) {
+  for (const name of ["feat/phase2-m37-gpt-action-v2-proxy"]) {
     const repo = checkouts.repos.find((item) => item.id === "x402-data-gateway-skills");
     const branch = repo && repo.branches.find((item) => item.name === name);
     if (!branch) continue;
@@ -861,15 +1124,19 @@ export async function runSuiteC(checkouts, seed, options = {}) {
     }
   }
   const neo = checkouts.repos.find((item) => item.id === "neomorphic-io");
-  const neoBranch = neo && (neo.branches.find((item) => item.name === "feat/phase2-w2-bet3-bazaar-attribution")
-    || neo.branches.find((item) => item.name === "feat/phase2-w1-ci-green-sep2127"));
+  const neoBranch = neo && neo.branches.find((item) => item.name === "feat/phase2-w3-neomorphic-unified");
   if (neoBranch) profiles.push(profileNeo(neoBranch.worktree, neoBranch.sha));
   const extractor = checkouts.repos.find((item) => item.id === "x402-url-extractor");
-  const extractorBranch = extractor && (extractor.branches.find((item) => item.name === "feat/phase2-w2-gateway-sep2127-attribution")
-    || extractor.branches.find((item) => item.name === extractor.base));
-  if (extractorBranch) profiles.push(profileExtractor(extractorBranch.worktree, extractorBranch.sha));
+  const extractorBranch = extractor && extractor.branches.find((item) => item.name === "feat/phase2-w2-gateway-sep2127-attribution");
+  if (extractorBranch) profiles.push(await profileExtractor(extractorBranch.worktree, extractorBranch.sha));
 
-  for (const profile of profiles) auditProfile(profile, groups, tally);
+  for (const profile of profiles) {
+    auditProfile(profile, groups, tally);
+    requireTransport(profile, groups, tally);
+  }
+  if (neoBranch) await auditNeoRelease(neoBranch.worktree, groups, tally);
+  const gatewayProfile = profiles.find((profile) => profile.id === "x402-url-extractor");
+  if (gatewayProfile) auditGatewayRelease(gatewayProfile, groups, tally);
   compareHttp(profiles, groups, tally);
   await budgetCases(checkouts, seed, groups, tally);
   oracleCases(seed, groups, tally);
