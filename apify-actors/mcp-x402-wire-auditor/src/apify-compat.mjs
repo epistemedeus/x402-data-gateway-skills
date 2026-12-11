@@ -148,6 +148,15 @@ export function createLocalRuntime({ table, maxChargeUsd, ignoreEnvLimit = false
     totalChargedUsd() {
       return roundUsd(spent);
     },
+    canAfford(eventNames) {
+      let cost = 0;
+      for (const name of eventNames) {
+        const event = prices[name];
+        if (!event) return false;
+        cost += event.micro;
+      }
+      return cost <= limit - spent;
+    },
     async exit() {
       if (closed) return;
       closed = true;
@@ -169,6 +178,14 @@ export async function createRuntime(options = {}) {
     const sdk = await import('apify');
     const Actor = sdk.Actor;
     let closed = false;
+    let spent = 0;
+    function limitMicro() {
+      const raw = process.env.ACTOR_MAX_TOTAL_CHARGE_USD;
+      if (raw == null || raw === '') return Number.POSITIVE_INFINITY;
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < 0) return Number.POSITIVE_INFINITY;
+      return Math.round(value * 1_000_000);
+    }
     return {
       kind: 'sdk',
       log: Actor.log || logger(),
@@ -181,8 +198,20 @@ export async function createRuntime(options = {}) {
       pushData(item) {
         return Actor.pushData(item);
       },
-      charge(args) {
-        return Actor.charge(args);
+      canAfford(eventNames) {
+        let cost = 0;
+        for (const name of eventNames) {
+          const event = table[name];
+          if (!event) return false;
+          cost += event.micro;
+        }
+        return cost <= limitMicro() - spent;
+      },
+      async charge(args) {
+        const result = await Actor.charge(args);
+        const units = Number.isInteger(result?.chargedCount) ? result.chargedCount : 0;
+        if (units > 0 && table[args.eventName]) spent += table[args.eventName].micro * units;
+        return result;
       },
       async exit() {
         if (closed) return;

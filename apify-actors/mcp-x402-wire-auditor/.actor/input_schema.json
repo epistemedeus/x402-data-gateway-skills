@@ -6,7 +6,7 @@
     "urls": {
       "title": "HTTPS endpoints",
       "type": "array",
-      "description": "Public HTTPS endpoints or site origins to audit. Maximum 200 per run. Each row probes the origin's discovery files and the exact URL for an x402 challenge.",
+      "description": "Public HTTPS endpoints or site origins to audit. Example: https://example.com. Maximum 200 per run. Duplicates and URLs past that cap are not probed. A failed row is saved with charged set to false and error set to a short code such as https_required, private_host, or invalid_url. If zero hosts are audited, the run charges $0 and does not succeed.",
       "editor": "stringList",
       "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
       "minItems": 1,
