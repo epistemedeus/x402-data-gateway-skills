@@ -34,7 +34,7 @@ Public HTTPS only. The action resolves the name, refuses a private, loopback, li
     check-bots: "true"
 ```
 
-`https://example.com` is a placeholder. Replace it with the public page you want scored. The summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose), and it includes badge markdown.
+`https://example.com` is a placeholder. Replace it with the public page you want scored. The summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose), and it includes badge markdown. The repair service is [SameDayDesk](https://samedaydesk.com).
 
 Outputs: `score`, `grade`, `failing-checks`, `report-json`.
 

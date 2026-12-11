@@ -12,7 +12,7 @@ import { randomBytes } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const MAX_REDIRECTS = 3;
-const MAX_BYTES = 65536;
+const MAX_BYTES = 131072;
 const DEFAULT_TIMEOUT_MS = 8000;
 const POINTS = {
   origin: 15,
@@ -306,7 +306,12 @@ function nodeRequest(target, ua, timeoutMs) {
         const room = MAX_BYTES - size;
         chunks.push(chunk.length > room ? chunk.subarray(0, room) : chunk);
         size += Math.min(chunk.length, room);
-        if (size >= MAX_BYTES) res.destroy();
+        if (size >= MAX_BYTES) {
+          // IncomingMessage.destroy() on this TLS response exits the process. Keep the bytes already read.
+          done();
+          res.pause();
+          req.destroy();
+        }
       });
       res.on("end", done);
       res.on("error", done);

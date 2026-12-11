@@ -1,0 +1,40 @@
+name: wire-check
+
+on:
+  pull_request:
+  push:
+  schedule:
+    - cron: "17 16 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wire-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        url:
+          - https://agents.samedaydesk.com
+          - https://samedaydesk.com
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Score ${{ matrix.url }}
+        uses: ./actions/wire-check
+        with:
+          url: ${{ matrix.url }}
+          fail-below: "0"
+          check-bots: "true"
+          github-step-summary: "true"
