@@ -27,6 +27,7 @@ const TECH_NEEDLES = [
 ];
 
 const PAGE_EVENT = 'page-extracted';
+export const DEFAULT_PAGE_URL = 'https://example.com';
 
 export const OUTPUT_KEYS = [
   'url',
@@ -83,6 +84,24 @@ export function normalizeUrlList(value, max = 500) {
     accepted.push(text);
   }
   return { accepted, dropped };
+}
+
+export function resolveInputUrls(input, max = 500) {
+  const singular = typeof input?.url === 'string' ? input.url.trim() : '';
+  const listed = Array.isArray(input?.urls) ? normalizeUrlList(input.urls, max) : null;
+  if (singular) {
+    const accepted = listed ? listed.accepted : [];
+    const onlyDefault = accepted.length === 1 && accepted[0] === DEFAULT_PAGE_URL;
+    if (accepted.length === 0 || (onlyDefault && singular !== DEFAULT_PAGE_URL)) {
+      return normalizeUrlList([singular], max);
+    }
+    if (singular === DEFAULT_PAGE_URL && accepted.some((item) => item !== DEFAULT_PAGE_URL)) {
+      return listed;
+    }
+    return normalizeUrlList([singular, ...accepted], max);
+  }
+  if (listed) return listed;
+  return normalizeUrlList([DEFAULT_PAGE_URL], max);
 }
 
 function decodeEntities(text) {
@@ -381,16 +400,18 @@ function roomFor(result, eventName) {
   return typeof room === 'number' ? room : Number.POSITIVE_INFINITY;
 }
 
-async function save(runtime, item) {
-  await runtime.pushData(toDatasetItem(item));
-}
-
 export async function run(input, runtime, options = {}) {
   const fetchOptions = {
     fetchImpl: options.fetchImpl || globalThis.fetch,
     allowLoopback: options.allowLoopback === true,
   };
-  const { accepted, dropped } = normalizeUrlList(input?.urls, 500);
+  const items = [];
+  async function record(item) {
+    const stored = toDatasetItem(item);
+    items.push(stored);
+    await runtime.pushData(stored);
+  }
+  const { accepted, dropped } = resolveInputUrls(input, 500);
   if (accepted.length === 0) throw new Error('Add at least one URL.');
   if (dropped > 0) runtime.log.warning(`Dropped ${dropped} URLs over the 500 URL cap.`);
   const settings = {
@@ -405,7 +426,7 @@ export async function run(input, runtime, options = {}) {
     if (!classified.ok) {
       const item = baseItem(raw);
       item.error = classified.reason;
-      await save(runtime, item);
+      await record(item);
       continue;
     }
     planned.push(classified.url.href);
@@ -425,11 +446,11 @@ export async function run(input, runtime, options = {}) {
     );
     const wave = planned.slice(index, index + size);
     index += wave.length;
-    const items = await Promise.all(wave.map((url) => extractPage(url, settings, fetchOptions)));
-    for (const item of items) {
+    const extracted = await Promise.all(wave.map((url) => extractPage(url, settings, fetchOptions)));
+    for (const item of extracted) {
       if (!isValidExtraction(item)) {
         item.charged = false;
-        await save(runtime, item);
+        await record(item);
         continue;
       }
       if (budget == null && typeof runtime.canAfford === 'function' && !runtime.canAfford([PAGE_EVENT])) {
@@ -441,9 +462,13 @@ export async function run(input, runtime, options = {}) {
         stop = true;
         break;
       }
+      const pageKey = item.finalUrl || item.url;
+      const idempotencyKey = options.chargeKeyPrefix
+        ? `${options.chargeKeyPrefix}:page:${pageKey}`
+        : `page:${pageKey}`;
       const charge = await runtime.charge({
         eventName: PAGE_EVENT,
-        idempotencyKey: `page:${item.finalUrl || item.url}`,
+        idempotencyKey,
       });
       if (charge.chargedCount !== 1) {
         runtime.log.warning('Spending limit reached. This page was not billed.');
@@ -452,7 +477,7 @@ export async function run(input, runtime, options = {}) {
       }
       item.charged = true;
       validPages += 1;
-      await save(runtime, item);
+      await record(item);
       budget = charge;
       if (roomFor(charge, PAGE_EVENT) < 1) {
         stop = true;
@@ -461,6 +486,9 @@ export async function run(input, runtime, options = {}) {
     }
   }
   if (validPages === 0) {
-    throw new Error('No valid pages were extracted. Empty run is free.');
+    const error = new Error('No valid pages were extracted. Empty run is free.');
+    error.items = items;
+    throw error;
   }
+  return { validPages, items };
 }

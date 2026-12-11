@@ -198,8 +198,22 @@ describe('ai web markdown lead extractor', () => {
     assert.equal(actor.version, '0.1');
     assert.equal(actor.meta.generatedBy, 'Cursor with Grok 4.7');
     assert.equal(actor.dockerfile, '../Dockerfile');
+    assert.equal(actor.usesStandbyMode, true);
+    assert.equal(actor.title.startsWith('URL to Markdown'), true);
+    assert.ok(actor.description.length <= 200);
+    assert.equal(actor.minMemoryMbytes, 128);
+    assert.equal(actor.maxMemoryMbytes, 512);
+    assert.equal(actor.defaultMemoryMbytes, 256);
+    assert.equal(actor.defaultRunOptions.memoryMbytes, 256);
+    assert.ok(actor.defaultRunOptions.memoryMbytes <= actor.maxMemoryMbytes);
+    assert.deepEqual(actor.categories, ['AI', 'AUTOMATION', 'DEVELOPER_TOOLS']);
+    assert.equal(JSON.parse(actor.exampleRunInput.body).url, 'https://example.com');
     assert.equal(input.schemaVersion, 1);
-    assert.deepEqual(input.required, ['urls']);
+    assert.deepEqual(input.required, []);
+    assert.equal(input.properties.url.type, 'string');
+    assert.equal(input.properties.url.prefill, 'https://example.com');
+    assert.equal(input.properties.url.default, 'https://example.com');
+    assert.deepEqual(input.properties.urls.default, ['https://example.com']);
     assert.equal(input.properties.extractContacts.default, true);
     assert.equal(output.actorOutputSchemaVersion, 1);
     assert.equal(dataset.actorSpecification, 1);
@@ -243,6 +257,8 @@ describe('ai web markdown lead extractor', () => {
     assert.match(readme, /https:\/\/samedaydesk\.com/);
     assert.match(readme, /https:\/\/neomorphic\.io/);
     assert.match(readme, /mcp\.apify\.com/);
+    assert.match(readme.slice(0, 700), /https:\/\/mcp\.apify\.com\/\?tools=epistemedeus\/ai-web-markdown-lead-extractor/);
+    assert.match(readme.slice(0, 700), /replaces the default/);
     assert.equal(readme.startsWith('# '), false);
   });
 
@@ -354,6 +370,7 @@ function runMain(input, storageDir, extraEnv = {}) {
       env: {
         ...process.env,
         APIFY_IS_AT_HOME: '',
+        APIFY_META_ORIGIN: '',
         ACTOR_ALLOW_LOOPBACK: '1',
         ACTOR_INPUT_JSON: JSON.stringify(input),
         ACTOR_LOCAL_STORAGE_DIR: storageDir,

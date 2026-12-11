@@ -1,14 +1,23 @@
 {
-  "title": "AI Website Markdown and Lead Extractor input",
+  "title": "URL to Markdown input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "url": {
+      "title": "URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "One public HTTPS URL. Example: https://example.com. Use this for a single page, including an MCP call that sends {\"url\":\"https://example.com\"}. When urls lists other pages, the batch list is fetched and this default is not added again.",
+      "prefill": "https://example.com",
+      "default": "https://example.com"
+    },
     "urls": {
       "title": "HTTPS URLs",
       "type": "array",
-      "description": "Public HTTPS pages, one per line. Example: https://example.com. Maximum 500 URLs per run. Duplicates and URLs past that cap are not fetched. A failed row is saved with charged set to false, status null or outside 200-299, and error set to a short code such as https_required, private_host, or invalid_url. If zero valid pages are saved, the run charges $0 and does not succeed.",
+      "description": "Public HTTPS pages, one per line. Example: https://example.com. A single url string is also accepted. Maximum 500 URLs per run. Duplicates and URLs past that cap are not fetched. A failed row is saved with charged set to false, status null or outside 200-299, and error set to a short code such as https_required, private_host, or invalid_url. If zero valid pages are saved, the run charges $0 and does not succeed.",
       "editor": "stringList",
       "prefill": ["https://example.com"],
+      "default": ["https://example.com"],
       "minItems": 1,
       "maxItems": 500,
       "items": {
@@ -42,5 +51,5 @@
       "maximum": 10
     }
   },
-  "required": ["urls"]
+  "required": []
 }
