@@ -1,0 +1,46 @@
+name: Wire Check
+description: Read-only public HTTPS audit for AI bot access, discovery files, and x402 or MPP payment signals.
+author: SameDayDesk
+branding:
+  icon: shield
+  color: blue
+inputs:
+  url:
+    description: Public HTTPS URL to audit. The action sends GET only and does not send cookies or tokens.
+    required: true
+  fail-below:
+    description: Fail the step when the Wire Score is below this 0-100 threshold. 0 does not fail on score.
+    required: false
+    default: "0"
+  check-bots:
+    description: Probe GPTBot, ClaudeBot, and PerplexityBot when true.
+    required: false
+    default: "true"
+  github-step-summary:
+    description: Write the Markdown report to the GitHub step summary when true.
+    required: false
+    default: "true"
+outputs:
+  score:
+    description: Wire Score from 0 to 100.
+    value: ${{ steps.check.outputs.score }}
+  grade:
+    description: Letter grade from A to F.
+    value: ${{ steps.check.outputs.grade }}
+  failing-checks:
+    description: Comma-separated ids of failing checks.
+    value: ${{ steps.check.outputs.failing-checks }}
+  report-json:
+    description: JSON report without response bodies, cookies, or authorization headers.
+    value: ${{ steps.check.outputs.report-json }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_FAIL_BELOW: ${{ inputs.fail-below }}
+        INPUT_CHECK_BOTS: ${{ inputs.check-bots }}
+        INPUT_GITHUB_STEP_SUMMARY: ${{ inputs.github-step-summary }}
+      run: node ${{ github.action_path }}/run.mjs

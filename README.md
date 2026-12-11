@@ -33,6 +33,20 @@ Run each command from the repository root. The `bin` name in a package is the sa
 
 `gpt-action-to-mcp` has one dependency. From `packages/gpt-action-to-mcp`, run `npm install` once before `convert`.
 
+## Wire Check on every pull request
+
+`actions/wire-check` is a zero-dependency Node 22 action. It reads one public HTTPS URL and scores AI bot access (GPTBot, ClaudeBot, PerplexityBot), `llms.txt`, the MCP server card, the A2A agent card, and x402 or MPP payment signals. It sends GET only. It does not send cookies, tokens, or a request body.
+
+```yaml
+- uses: epistemedeus/x402-data-gateway-skills/actions/wire-check@main
+  with:
+    url: https://example.com
+    fail-below: "80"
+    check-bots: "true"
+```
+
+`https://example.com` is a placeholder. The step summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose). Copy-paste configs for the keyless remote MCP (`https://agents.samedaydesk.com/mcp`) and the local 3-tool facade (`npx -y @neomorphic/x402-mcp-bridge --mode 3tool`) are in [examples/quickstarts](examples/quickstarts).
+
 ## Install
 
 ```bash
