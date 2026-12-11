@@ -1,0 +1,546 @@
+{
+  "seed": 20261211,
+  "posted": false,
+  "pr_submitted": false,
+  "generated_at": "2026-12-11T14:23:44.435Z",
+  "canonical_spec_version": "0.9",
+  "superseded": [
+    {
+      "repo": "x402-data-gateway-skills",
+      "name": "feat/phase2-w1-gpt-action-to-mcp",
+      "sha": "9576c8c83a2004d992d1d43edec43a09de01471e",
+      "replacedBy": "feat/phase2-m37-gpt-action-v2-proxy",
+      "reason": "The v1 converter catalog used specVersion 1.0. The v2 proxy is the scored release catalog."
+    }
+  ],
+  "checkouts": [
+    {
+      "id": "x402-data-gateway-skills",
+      "source": "fetch",
+      "error": null,
+      "base": "main",
+      "missing": [],
+      "branches": [
+        {
+          "name": "main",
+          "sha": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-w1-agentic-attribution-kit",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-w1-clawhub-9of9-context7",
+          "sha": "a3c4fb41257b55e49ac764b3481137d2c7135a22",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-m37-live-wire-census-engine",
+          "sha": "ed336cc463409b29ddb38b0cc18bd24a1070ea78",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        },
+        {
+          "name": "feat/phase2-w2-wire-conformance-dataset-sofa",
+          "sha": "1472bdf00422981188cf757058f2413488892bcb",
+          "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
+        }
+      ]
+    },
+    {
+      "id": "samedaydesk",
+      "source": "fetch",
+      "error": null,
+      "base": "main",
+      "missing": [],
+      "branches": [
+        {
+          "name": "main",
+          "sha": "7b8f218f9a629e6ecc4a140a6851ec0832c13939",
+          "mergeBase": "7b8f218f9a629e6ecc4a140a6851ec0832c13939"
+        },
+        {
+          "name": "feat/phase2-w2-samedaydesk-agentic-surfaces",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
+          "mergeBase": "7b8f218f9a629e6ecc4a140a6851ec0832c13939"
+        }
+      ]
+    },
+    {
+      "id": "neomorphic-io",
+      "source": "existing-checkout",
+      "error": "remote: Repository not found.",
+      "base": "main",
+      "missing": [],
+      "branches": [
+        {
+          "name": "main",
+          "sha": "1c65533f075b181721620394541de4b485133f66",
+          "mergeBase": "1c65533f075b181721620394541de4b485133f66"
+        },
+        {
+          "name": "feat/phase2-w3-neomorphic-unified",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
+          "mergeBase": "1c65533f075b181721620394541de4b485133f66"
+        }
+      ]
+    },
+    {
+      "id": "x402-url-extractor",
+      "source": "fetch",
+      "error": null,
+      "base": "master",
+      "missing": [],
+      "branches": [
+        {
+          "name": "master",
+          "sha": "0217bd22e9283b14722594faae102c44cd754aee",
+          "mergeBase": "0217bd22e9283b14722594faae102c44cd754aee"
+        },
+        {
+          "name": "feat/phase2-w2-gateway-sep2127-attribution",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
+          "mergeBase": "0217bd22e9283b14722594faae102c44cd754aee"
+        }
+      ]
+    }
+  ],
+  "suites": {
+    "A": {
+      "id": "A",
+      "families": [
+        "F1",
+        "F2+F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "inputs_per_family": 500,
+      "inputs": 3000,
+      "note": "F3 is covered inside the F2 livemode and QA partition cases.",
+      "targets": [
+        {
+          "id": "agentic-attribution-kit",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
+          "moduleSha256": "060b2e25fcccf490893e3c35ec6e460566856cb6bfdfe917b662b80e3d8fd19f",
+          "loadError": null
+        },
+        {
+          "id": "samedaydesk",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
+          "moduleSha256": "d8195deb7e5b46aa3e97220a8c51dd33b97f6c69a03afdafd817ec4b4a716eec",
+          "loadError": null
+        },
+        {
+          "id": "neomorphic-attribution",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
+          "moduleSha256": "5749feb8a3456652860f0d8d0dfca4959ad2b67473649da7872a280e51d63d28",
+          "loadError": null
+        },
+        {
+          "id": "x402-url-extractor",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
+          "moduleSha256": "df1dc7b5ccc1ae6f3d110b771e63318fbe32e4ab38f691f70ddeb91b0bc844bf",
+          "loadError": null
+        }
+      ],
+      "cases": 12500,
+      "passed": 12500,
+      "failed": 0,
+      "drift_cases": 1356,
+      "findings": [
+        {
+          "id": "F1-commit-does-not-throw-for-nonreceipt-quote",
+          "suite": "A",
+          "class": "drift",
+          "severity": "low",
+          "summary": "ledger.commit stores a non-receipt 402 row instead of throwing false_edge_quote when isReceipt is not true. Buyer metrics stay empty and the false-edge counter stays 0.",
+          "cases": 1356,
+          "targets": [
+            "agentic-attribution-kit",
+            "samedaydesk",
+            "neomorphic-attribution",
+            "x402-url-extractor"
+          ],
+          "minimal": {
+            "isReceipt": "absent",
+            "threw": "none"
+          },
+          "examples": {
+            "agentic-attribution-kit": {
+              "isReceipt": "absent",
+              "threw": "none"
+            },
+            "samedaydesk": {
+              "isReceipt": "absent",
+              "threw": "none"
+            },
+            "neomorphic-attribution": {
+              "isReceipt": "absent",
+              "threw": "none"
+            },
+            "x402-url-extractor": {
+              "isReceipt": "absent",
+              "threw": "none"
+            }
+          }
+        }
+      ]
+    },
+    "B": {
+      "id": "B",
+      "url_cases_per_target": 2200,
+      "openapi_cases_per_target": 1100,
+      "targets": [
+        {
+          "id": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
+          "missing": false,
+          "loadError": null
+        }
+      ],
+      "notes": {
+        "teredoBlocked": 166,
+        "teredoAllowed": 0,
+        "nat64LocalBlocked": 1,
+        "nat64LocalAllowed": 0,
+        "httpCallable": 0
+      },
+      "cases": 3300,
+      "passed": 3300,
+      "failed": 0,
+      "drift_cases": 0,
+      "findings": []
+    },
+    "C": {
+      "id": "C",
+      "canonicalSpecVersion": "0.9",
+      "branches": [
+        {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
+          "base": "main",
+          "mergeBase": true,
+          "files": 45,
+          "added": 5278,
+          "copyFiles": 5,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-w1-agentic-attribution-kit",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
+          "base": "main",
+          "mergeBase": true,
+          "files": 38,
+          "added": 7646,
+          "copyFiles": 28,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-w1-clawhub-9of9-context7",
+          "sha": "a3c4fb41257b55e49ac764b3481137d2c7135a22",
+          "base": "main",
+          "mergeBase": true,
+          "files": 71,
+          "added": 878,
+          "copyFiles": 38,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-m37-live-wire-census-engine",
+          "sha": "ed336cc463409b29ddb38b0cc18bd24a1070ea78",
+          "base": "main",
+          "mergeBase": true,
+          "files": 24,
+          "added": 92349,
+          "copyFiles": 11,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "x402-data-gateway-skills",
+          "branch": "feat/phase2-w2-wire-conformance-dataset-sofa",
+          "sha": "1472bdf00422981188cf757058f2413488892bcb",
+          "base": "main",
+          "mergeBase": true,
+          "files": 22,
+          "added": 4355,
+          "copyFiles": 18,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "samedaydesk",
+          "branch": "feat/phase2-w2-samedaydesk-agentic-surfaces",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
+          "base": "main",
+          "mergeBase": true,
+          "files": 27,
+          "added": 3660,
+          "copyFiles": 6,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "neomorphic-io",
+          "branch": "feat/phase2-w3-neomorphic-unified",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
+          "base": "main",
+          "mergeBase": true,
+          "files": 10,
+          "added": 476,
+          "copyFiles": 2,
+          "copyBlocked": 0
+        },
+        {
+          "repo": "x402-url-extractor",
+          "branch": "feat/phase2-w2-gateway-sep2127-attribution",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
+          "base": "master",
+          "mergeBase": true,
+          "files": 17,
+          "added": 2436,
+          "copyFiles": 1,
+          "copyBlocked": 0
+        }
+      ],
+      "profiles": [
+        {
+          "id": "feat/phase2-m37-gpt-action-v2-proxy",
+          "sha": "16c45b3ab986f2b4ae51e8b7058888b358a1e021",
+          "source": "live-http",
+          "specVersion": "0.9",
+          "host": false,
+          "hostDisplayName": null,
+          "entryCount": 1,
+          "cardHasSpecVersion": false,
+          "http": {
+            "cardStatus": 200,
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
+            "cardEtag": true,
+            "cardCache": "public, max-age=3600",
+            "cardAllowMethods": "GET, HEAD, OPTIONS",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
+            "cardExpose": "ETag",
+            "cardHead": 200,
+            "cardOptions": 204,
+            "catalogStatus": 200,
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
+            "catalogEtag": true,
+            "catalogCache": "public, max-age=3600",
+            "catalogHead": 200,
+            "legacyStatus": 200
+          }
+        },
+        {
+          "id": "samedaydesk",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
+          "source": "module-and-source",
+          "specVersion": "0.9",
+          "host": true,
+          "hostDisplayName": "SameDayDesk",
+          "entryCount": 7,
+          "cardHasSpecVersion": false,
+          "http": {
+            "cardStatus": 200,
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
+            "cardEtag": true,
+            "cardCache": "no-cache",
+            "cardAllowMethods": "GET, HEAD, OPTIONS",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
+            "cardExpose": "",
+            "cardHead": 200,
+            "cardOptions": 204,
+            "catalogStatus": 200,
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
+            "catalogEtag": true,
+            "catalogCache": "no-cache",
+            "catalogHead": 200,
+            "legacyStatus": 200
+          }
+        },
+        {
+          "id": "neomorphic-io",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
+          "source": "static-artifact",
+          "specVersion": "0.9",
+          "host": true,
+          "hostDisplayName": "Neomorphic",
+          "entryCount": 3,
+          "cardHasSpecVersion": false,
+          "http": {
+            "cardStatus": 200,
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
+            "cardEtag": true,
+            "cardCache": "public, max-age=3600",
+            "cardAllowMethods": "GET, HEAD, OPTIONS",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
+            "cardExpose": "ETag",
+            "cardHead": 200,
+            "cardOptions": 204,
+            "catalogStatus": 200,
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
+            "catalogEtag": true,
+            "catalogCache": "public, max-age=3600",
+            "catalogHead": 200,
+            "legacyStatus": 200
+          }
+        },
+        {
+          "id": "x402-url-extractor",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
+          "source": "express-mount",
+          "specVersion": "0.9",
+          "host": true,
+          "hostDisplayName": "SameDayDesk Agent Gateway",
+          "entryCount": 1,
+          "cardHasSpecVersion": false,
+          "http": {
+            "cardStatus": 200,
+            "cardType": "application/mcp-server-card+json; charset=utf-8",
+            "cardEtag": true,
+            "cardCache": "public, max-age=3600",
+            "cardAllowMethods": "GET, HEAD, OPTIONS",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
+            "cardExpose": "ETag",
+            "cardHead": 200,
+            "cardOptions": 204,
+            "catalogStatus": 200,
+            "catalogType": "application/ai-catalog+json; charset=utf-8",
+            "catalogEtag": true,
+            "catalogCache": "public, max-age=3600",
+            "catalogHead": 200,
+            "legacyStatus": 200
+          }
+        }
+      ],
+      "cases": 117975,
+      "passed": 117975,
+      "failed": 0,
+      "drift_cases": 2,
+      "findings": [
+        {
+          "id": "C-parity-cardCache",
+          "suite": "C",
+          "class": "drift",
+          "severity": "medium",
+          "summary": "Cross-host cardCache differs.",
+          "cases": 1,
+          "targets": [
+            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+          ],
+          "minimal": {
+            "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
+            "samedaydesk": "no-cache",
+            "neomorphic-io": "public, max-age=3600",
+            "x402-url-extractor": "public, max-age=3600"
+          }
+        },
+        {
+          "id": "C-parity-catalogCache",
+          "suite": "C",
+          "class": "drift",
+          "severity": "medium",
+          "summary": "Cross-host catalogCache differs.",
+          "cases": 1,
+          "targets": [
+            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+          ],
+          "minimal": {
+            "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
+            "samedaydesk": "no-cache",
+            "neomorphic-io": "public, max-age=3600",
+            "x402-url-extractor": "public, max-age=3600"
+          }
+        }
+      ]
+    }
+  },
+  "totals": {
+    "cases": 133775,
+    "passed": 133775,
+    "failed": 0,
+    "drift_cases": 1358,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "id": "F1-commit-does-not-throw-for-nonreceipt-quote",
+      "suite": "A",
+      "class": "drift",
+      "severity": "low",
+      "summary": "ledger.commit stores a non-receipt 402 row instead of throwing false_edge_quote when isReceipt is not true. Buyer metrics stay empty and the false-edge counter stays 0.",
+      "cases": 1356,
+      "targets": [
+        "agentic-attribution-kit",
+        "samedaydesk",
+        "neomorphic-attribution",
+        "x402-url-extractor"
+      ],
+      "minimal": {
+        "isReceipt": "absent",
+        "threw": "none"
+      },
+      "examples": {
+        "agentic-attribution-kit": {
+          "isReceipt": "absent",
+          "threw": "none"
+        },
+        "samedaydesk": {
+          "isReceipt": "absent",
+          "threw": "none"
+        },
+        "neomorphic-attribution": {
+          "isReceipt": "absent",
+          "threw": "none"
+        },
+        "x402-url-extractor": {
+          "isReceipt": "absent",
+          "threw": "none"
+        }
+      }
+    },
+    {
+      "id": "C-parity-cardCache",
+      "suite": "C",
+      "class": "drift",
+      "severity": "medium",
+      "summary": "Cross-host cardCache differs.",
+      "cases": 1,
+      "targets": [
+        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+      ],
+      "minimal": {
+        "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
+        "samedaydesk": "no-cache",
+        "neomorphic-io": "public, max-age=3600",
+        "x402-url-extractor": "public, max-age=3600"
+      }
+    },
+    {
+      "id": "C-parity-catalogCache",
+      "suite": "C",
+      "class": "drift",
+      "severity": "medium",
+      "summary": "Cross-host catalogCache differs.",
+      "cases": 1,
+      "targets": [
+        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
+      ],
+      "minimal": {
+        "feat/phase2-m37-gpt-action-v2-proxy": "public, max-age=3600",
+        "samedaydesk": "no-cache",
+        "neomorphic-io": "public, max-age=3600",
+        "x402-url-extractor": "public, max-age=3600"
+      }
+    }
+  ]
+}
