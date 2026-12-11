@@ -271,7 +271,7 @@ insufficient-evidence. `GET https://hyros.com/updates/changelog/version-2-1-9/`
 returned HTTP 503, 162 bytes, SHA-256
 `258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b`.
 The scoring formula for `scientific` beyond the day-range sentence and the
-single-touch sentence was not established.
+single-touch sentence is absent from the fetched text.
 
 ## Public code search
 

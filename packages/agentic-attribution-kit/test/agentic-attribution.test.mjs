@@ -300,6 +300,94 @@ test("stripe helper sets both child metadata maps", () => {
   assert.equal(subscription.payment_intent_data, undefined);
 });
 
+test("fuzz counterexamples reject private jwk fields, disguised pii keys, and identity metadata", () => {
+  const now = Math.floor(Date.now() / 1000);
+  const { jwk } = signedRequest("sf_string", now);
+  for (const field of ["d", "p", "q", "dp", "dq", "qi", "oth", "k"]) {
+    assert.equal(
+      readDirectoryJwks({ keys: [{ ...jwk, [field]: "secret" }] }).reason,
+      "jwk_private_field",
+      field,
+    );
+  }
+  assert.equal(readDirectoryJwks({ keys: [jwk] }).ok, true);
+
+  for (const key of [
+    "from_address",
+    "user-id",
+    "user_Id",
+    "from-address",
+    "pay_to",
+    "to_address",
+    "sourceips",
+    "creationip",
+    "useragent",
+    "rawquery",
+    "kyasub",
+    "kyahid",
+  ]) {
+    assert.throws(
+      () => assertNoForbiddenPii({ [key]: "x" }),
+      (error) => codeOf(error) === "forbidden_pii",
+      key,
+    );
+    assert.throws(
+      () => assertNoForbiddenPii({ channel: { nested: { [key]: "x" } } }),
+      (error) => codeOf(error) === "forbidden_pii",
+      key,
+    );
+  }
+
+  const email = ["ada", "example.com"].join("@");
+  assert.throws(
+    () => applyStripeCheckoutAttribution({}, { attr_first: email }),
+    (error) => codeOf(error) === "stripe_metadata",
+  );
+  assert.throws(
+    () => applyStripeCheckoutAttribution({ metadata: { attr_first: email } }, { hop: "1" }),
+    (error) => codeOf(error) === "stripe_metadata",
+  );
+  assert.throws(
+    () => stripeDualMetadata({ attr_first: "203.0.113.10" }),
+    (error) => codeOf(error) === "stripe_metadata",
+  );
+  assert.throws(
+    () => applyStripeCheckoutAttribution({ mode: "payment" }, { attr_last: `0x${"ab".repeat(20)}` }),
+    (error) => codeOf(error) === "stripe_metadata",
+  );
+
+  const fields = { attr_first: "mcp", hop: "1", ref: REF };
+  const payment = applyStripeCheckoutAttribution({
+    mode: "payment",
+    payment_intent_data: { metadata: { sds_care_order: "ord_1", finding_id: "find_1" } },
+  }, fields);
+  assert.equal(payment.payment_intent_data.metadata.sds_care_order, "ord_1");
+  assert.equal(payment.payment_intent_data.metadata.finding_id, "find_1");
+  assert.equal(payment.payment_intent_data.metadata.attr_first, "mcp");
+  assert.equal(payment.payment_intent_data.metadata.hop, "1");
+  assert.equal(payment.subscription_data, undefined);
+
+  const omitted = applyStripeCheckoutAttribution({
+    payment_intent_data: { metadata: { sds_care_order: "ord_pi", finding_id: "find_pi" } },
+    subscription_data: { metadata: { sds_care_order: "ord_sub", finding_id: "find_sub" } },
+  }, fields);
+  assert.equal(omitted.payment_intent_data.metadata.sds_care_order, "ord_pi");
+  assert.equal(omitted.payment_intent_data.metadata.finding_id, "find_pi");
+  assert.equal(omitted.subscription_data.metadata.sds_care_order, "ord_sub");
+  assert.equal(omitted.subscription_data.metadata.finding_id, "find_sub");
+  assert.equal(omitted.payment_intent_data.metadata.attr_first, "mcp");
+  assert.equal(omitted.subscription_data.metadata.ref, REF);
+
+  const subscription = applyStripeCheckoutAttribution({
+    mode: "subscription",
+    subscription_data: { metadata: { sds_care_order: "ord_s", finding_id: "find_s" } },
+  }, { attr_last: "direct" });
+  assert.equal(subscription.subscription_data.metadata.sds_care_order, "ord_s");
+  assert.equal(subscription.subscription_data.metadata.finding_id, "find_s");
+  assert.equal(subscription.subscription_data.metadata.attr_last, "direct");
+  assert.equal(subscription.payment_intent_data, undefined);
+});
+
 test("MCP baggage keeps hop and ref and rejects other keys", () => {
   const dirtyRef = ` ${REF}${ZW}`;
   const propagated = propagateMcpBaggage({ hop: "1", ref: dirtyRef });

@@ -181,20 +181,7 @@ ignored. One Signature-Agent claim is present. `identity_attached` is 0.
 settlement_events is above 0, touch_count is above 0, and revenue_units is
 above 0. The measured receipt has `closed_attribution_journeys` 0.
 
-## Hyros model names
-
-The fetched Hyros REST text names `last_click`, `scientific`, and
-`first_click` on `GET /api/v1.0/attribution`. In the same fetched text,
-`U_SHAPED` is described as 40 percent of a sale to the first click, 40
-percent to the last click, and the remaining 20 percent split across the
-clicks between them. `SCIENTIFIC` is grouped there with the single-touch
-models. `scientificDaysRange` is described as a day range from 1 to 30 for
-first ad attribution. This run did not call the Hyros API. `equal_weight`
-is the local 1/N rule above. It is a separate algorithm from `U_SHAPED`.
-
-The fetched Hyros REST text and MCP text contain none of these strings:
-`Signature-Agent`, `PAYMENT-RESPONSE`, `generativeAi`, `x402`. The Hyros
-changelog URL returned HTTP 503.
+`equal_weight` is the local 1/N rule in the table above.
 
 ## Measured run
 

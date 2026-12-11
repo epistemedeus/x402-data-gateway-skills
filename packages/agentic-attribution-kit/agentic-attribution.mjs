@@ -32,9 +32,13 @@ export const FORBIDDEN_PII_KEYS = Object.freeze([
   "userId",
 ]);
 
-const FORBIDDEN_NORM = new Set(
-  FORBIDDEN_PII_KEYS.map((key) => key.toLowerCase().replace(/-/g, "_")),
-);
+function normalizeForbiddenKey(name) {
+  return String(name).toLowerCase().replace(/[_-]/g, "");
+}
+
+const FORBIDDEN_NORM = new Set(FORBIDDEN_PII_KEYS.map(normalizeForbiddenKey));
+
+export const PRIVATE_JWK_FIELDS = new Set(["d", "p", "q", "dp", "dq", "qi", "oth", "k"]);
 
 export const BAGGAGE_ALLOWLIST = Object.freeze(["hop", "ref"]);
 
@@ -150,10 +154,10 @@ function privacy(qa) {
 }
 
 function forbiddenKey(name) {
-  if (typeof name !== "string" || name.length === 0 || name.length > 128) {
-    return false;
-  }
-  return FORBIDDEN_NORM.has(name.toLowerCase().replace(/-/g, "_"));
+  if (name == null) return false;
+  const normalized = normalizeForbiddenKey(name);
+  if (normalized.length === 0) return false;
+  return FORBIDDEN_NORM.has(normalized);
 }
 
 export function assertNoForbiddenPii(value, seen = new Set()) {
@@ -421,10 +425,50 @@ export function acceptStripeSettlement(event, headers, options = {}) {
   }, { headers, webhookVerified: options.webhookVerified === true });
 }
 
+const IPV4_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
+const EVM_ADDRESS_RE = /0x[0-9a-fA-F]{40}\b/;
+
 function metadataValue(value) {
   if (typeof value === "string") return value;
   if (typeof value === "boolean" || Number.isFinite(value)) return String(value);
   throw new AttributionError("stripe_metadata");
+}
+
+function containsIdentityMarker(value) {
+  const folded = value.normalize("NFKC");
+  return value.includes("@")
+    || folded.includes("@")
+    || IPV4_RE.test(value)
+    || IPV4_RE.test(folded)
+    || EVM_ADDRESS_RE.test(value)
+    || EVM_ADDRESS_RE.test(folded);
+}
+
+function record(value) {
+  if (value == null || typeof value !== "object" || Array.isArray(value)) return null;
+  return value;
+}
+
+function assertAllowlistedMetadata(metadata) {
+  const source = record(metadata);
+  if (!source) return;
+  for (const [key, raw] of Object.entries(source)) {
+    if (!STRIPE_METADATA_KEY_SET.has(key) || raw == null) continue;
+    if (containsIdentityMarker(metadataValue(raw))) throw new AttributionError("stripe_metadata");
+  }
+}
+
+function mergedMetadata(prior, attribution) {
+  assertAllowlistedMetadata(prior);
+  return { ...(record(prior) || {}), ...attribution };
+}
+
+function mergedChild(source, key, attributionMetadata) {
+  const child = record(source[key]) || {};
+  return {
+    ...child,
+    metadata: mergedMetadata(child.metadata, attributionMetadata),
+  };
 }
 
 export function stripeDualMetadata(fields) {
@@ -437,7 +481,7 @@ export function stripeDualMetadata(fields) {
     if (!STRIPE_METADATA_KEY_SET.has(key)) throw new AttributionError("stripe_metadata");
     if (forbiddenKey(key)) throw new AttributionError("forbidden_pii");
     const value = metadataValue(raw);
-    if (value.length === 0 || value.length > 500 || value.includes("@")) {
+    if (value.length === 0 || value.length > 500 || containsIdentityMarker(value)) {
       throw new AttributionError("stripe_metadata");
     }
     if (key === "hop" && !["0", "1", "2"].includes(value)) {
@@ -463,44 +507,38 @@ export function stripeDualMetadata(fields) {
 
 export function applyStripeCheckoutAttribution(params, fields) {
   const dual = stripeDualMetadata(fields);
-  const mode = params && params.mode;
+  const source = record(params) || {};
+  const mode = source.mode;
   const next = {
-    ...(params && typeof params === "object" ? params : {}),
-    metadata: {
-      ...(params && params.metadata),
-      ...dual.metadata,
-    },
+    ...source,
+    metadata: mergedMetadata(source.metadata, dual.metadata),
   };
   if (mode === "subscription") {
     return {
       ...next,
-      subscription_data: {
-        ...(params && params.subscription_data),
-        metadata: { ...dual.subscription_data.metadata },
-      },
+      subscription_data: mergedChild(source, "subscription_data", dual.subscription_data.metadata),
     };
   }
   if (mode === "payment") {
+    const invoice = record(source.invoice_creation) || {};
+    const invoiceData = record(invoice.invoice_data) || {};
     return {
       ...next,
-      payment_intent_data: {
-        ...(params && params.payment_intent_data),
-        metadata: { ...dual.payment_intent_data.metadata },
-      },
+      payment_intent_data: mergedChild(source, "payment_intent_data", dual.payment_intent_data.metadata),
       invoice_creation: {
         enabled: true,
-        ...(params && params.invoice_creation),
+        ...invoice,
         invoice_data: {
-          ...(params && params.invoice_creation && params.invoice_creation.invoice_data),
-          metadata: { ...dual.invoice_creation.invoice_data.metadata },
+          ...invoiceData,
+          metadata: mergedMetadata(invoiceData.metadata, dual.invoice_creation.invoice_data.metadata),
         },
       },
     };
   }
   return {
     ...next,
-    payment_intent_data: { metadata: { ...dual.payment_intent_data.metadata } },
-    subscription_data: { metadata: { ...dual.subscription_data.metadata } },
+    payment_intent_data: mergedChild(source, "payment_intent_data", dual.payment_intent_data.metadata),
+    subscription_data: mergedChild(source, "subscription_data", dual.subscription_data.metadata),
   };
 }
 
@@ -663,8 +701,9 @@ export function readDirectoryJwks(json) {
     return { ok: false, reason: "directory_jwks" };
   }
   for (const key of list) {
-    if (key && typeof key === "object" && Object.hasOwn(key, "d")) {
-      return { ok: false, reason: "jwk_private_field" };
+    if (!key || typeof key !== "object") continue;
+    for (const field of PRIVATE_JWK_FIELDS) {
+      if (Object.hasOwn(key, field)) return { ok: false, reason: "jwk_private_field" };
     }
   }
   const keys = [];
