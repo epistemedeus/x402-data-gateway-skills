@@ -1,0 +1,36 @@
+{
+  "name": "@neomorphic/chatgpt-plugin-preflight",
+  "version": "1.0.0",
+  "description": "Check a ChatGPT plugin manifest and a remote MCP server before submission. Free, no runtime dependencies.",
+  "license": "MIT OR CC0-1.0",
+  "type": "module",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "bin": {
+    "chatgpt-plugin-preflight": "./bin/chatgpt-plugin-preflight.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "schema/",
+    "data/",
+    "scripts/",
+    "action.yml",
+    "LICENSE-MIT",
+    "LICENSE-CC0",
+    "README.md",
+    "SHA256SUMS.json"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "benchmark": "node scripts/run-benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,14 @@
+{
+  "$id": "sha256sums.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["algorithm", "files"],
+  "properties": {
+    "algorithm": { "const": "sha256" },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    }
+  }
+}
