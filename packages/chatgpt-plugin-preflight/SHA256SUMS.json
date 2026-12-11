@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE-CC0": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "LICENSE-MIT": "666ddfed2086ffba2713729245f7267792116cc7a4bcaa543e276a908f24c021",
+    "README.md": "80d42a27f54aa2dabe2b5a7a6cbce4bc9297458e99aa45ea63ec180541e5a964",
+    "bin/chatgpt-plugin-preflight.mjs": "fbbdc07b829a4e253bfb9654531291b34e85fc3cb02399a7a1de26e7c48838c8",
+    "data/dec11-chatgpt-preflight-benchmark.json": "867b6569ec0828eb924efe90046f19f67d15dc450056bd6ff01c2e258ff5af61",
+    "schema/benchmark.schema.json": "e14e1dcf6595dfbc649308c7a04ccbf9df5fb15bef4cc3a844ffad8f38435142",
+    "schema/preflight-report.schema.json": "2269d4ae4c9f12f7fd08b6b2ba42c9d8214711c04a00afee2d3ed220934d44fb",
+    "schema/sha256sums.schema.json": "8b2fab0abcefe3f6a095f5fcf3297545e6b971cd01ba111db1cefafb3d162ee0",
+    "src/anonymize.mjs": "ab1d557fb9541a18a15f6a1cfcfa6757eb22becc149793776f4c8b3434d16328",
+    "src/command-mcp-detect.mjs": "898208fa6bf4f4caa9d0f6c788562dcf0c0e25fc92dcc1ef459cbd450797aad5",
+    "src/index.mjs": "619ed3fe84cf00034959832eb9aa329ddc77e5798dbe96bdbe387444280114c0",
+    "src/safety-annotations.mjs": "3d45f9ce5c8972e304adff2e2418a903c32fe4758023945b35a16c1d831cccfe",
+    "src/sarif.mjs": "27adc4e247a155112e5d297e3ed9039c62caf3773648f6b389fa445ddbc2428a",
+    "src/scanner-preflight.mjs": "193bb35a6e526351ec63572c356349b18d948f4951c1110554af8cd739d86588",
+    "src/ssrf.mjs": "1b09b2dfb77ddd0006f9bf469c032f501c89c59ecb7a7ad07bbd5c9504b8b86c",
+    "src/unicode-hygiene.mjs": "16f8dc0099d9e7d162e0e1790eadba86d7af471a94348a8b1c2c3b000330467c"
+  }
+}

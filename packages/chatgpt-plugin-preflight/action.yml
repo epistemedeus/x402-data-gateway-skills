@@ -1,0 +1,64 @@
+name: ChatGPT plugin preflight
+description: Check a plugin manifest and an optional remote MCP URL. Write SARIF 2.1.0 and JSON.
+author: Neomorphic
+branding:
+  icon: shield
+  color: blue
+inputs:
+  manifest:
+    description: Path to a plugin manifest, or an https URL of a manifest.
+    required: true
+  remote_url:
+    description: Optional remote MCP URL to probe.
+    required: false
+    default: ""
+  sarif_path:
+    description: SARIF 2.1.0 output path.
+    required: false
+    default: chatgpt-plugin-preflight.sarif.json
+  json_path:
+    description: JSON report path.
+    required: false
+    default: chatgpt-plugin-preflight.json
+outputs:
+  sarif:
+    description: SARIF 2.1.0 file path.
+    value: ${{ steps.preflight.outputs.sarif }}
+  report:
+    description: JSON report path.
+    value: ${{ steps.preflight.outputs.report }}
+  finding_count:
+    description: Number of findings.
+    value: ${{ steps.preflight.outputs.finding_count }}
+runs:
+  using: composite
+  steps:
+    - id: preflight
+      shell: bash
+      env:
+        MANIFEST: ${{ inputs.manifest }}
+        REMOTE_URL: ${{ inputs.remote_url }}
+        SARIF_PATH: ${{ inputs.sarif_path }}
+        JSON_PATH: ${{ inputs.json_path }}
+      run: |
+        set -euo pipefail
+        major="$(node -p 'process.versions.node.split(".")[0]')"
+        if [ "$major" -lt 22 ]; then
+          echo "Node.js 22 or newer is required" >&2
+          exit 1
+        fi
+        args=(check "$MANIFEST" --json "$JSON_PATH" --sarif "$SARIF_PATH")
+        if [ -n "$REMOTE_URL" ]; then
+          args+=(--remote "$REMOTE_URL")
+        fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/chatgpt-plugin-preflight.mjs" "${args[@]}"
+        code=$?
+        set -e
+        count="$(node --input-type=module -e 'import {readFileSync} from "node:fs"; const doc=JSON.parse(readFileSync(process.env.JSON_PATH,"utf8")); process.stdout.write(String(doc.finding_count ?? (doc.findings||[]).length));')"
+        {
+          echo "sarif=$SARIF_PATH"
+          echo "report=$JSON_PATH"
+          echo "finding_count=$count"
+        } >> "$GITHUB_OUTPUT"
+        exit "$code"
