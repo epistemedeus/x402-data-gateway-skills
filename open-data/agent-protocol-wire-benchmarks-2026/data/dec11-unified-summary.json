@@ -1,0 +1,371 @@
+{
+  "dataset": "agent-protocol-wire-benchmarks-2026",
+  "title": "Agent protocol wire benchmarks, 11 December 2026",
+  "license": [
+    "CC0-1.0",
+    "MIT"
+  ],
+  "measured_on": "2026-12-11",
+  "citation": {
+    "lab": "https://neomorphic.io/lab/",
+    "notes": "https://samedaydesk.com/",
+    "predecessor_index": "https://api.neomorphic.io/api/lab/v1/conformance-index"
+  },
+  "attempt_rows_across_studies": 3738,
+  "attempt_rows_note": "Sum of attempted probes across the four studies. Samples overlap. This is not a unique host count.",
+  "studies": {
+    "wire_census": {
+      "id": "wire-census",
+      "window": {
+        "start": "2026-12-11T12:36:22.431Z",
+        "end": "2026-12-11T12:38:16.201Z"
+      },
+      "method": "Read-only HTTP sample of public MCP, x402, MPP, and A2A catalogs. One capped sample, not the full catalogs.",
+      "harvest": {
+        "mcp_registry_pages": 18,
+        "mcp_registry_rows": 1800,
+        "mcp_remote_https_endpoints": 1643,
+        "mcp_probed_after_per_host_cap": 1200,
+        "bazaar_pagination_total": 48569,
+        "bazaar_pages": 140,
+        "bazaar_items": 2800,
+        "bazaar_unique_endpoints": 2794,
+        "x402_probed": 800,
+        "mpp_services": 141,
+        "mpp_routes_probed": 141,
+        "a2a_origins_seen": 1761,
+        "a2a_card_urls_probed": 405
+      },
+      "funnel": {
+        "harvested": 2546,
+        "not_attempted": 0,
+        "attempted": 2546,
+        "ssrf_blocked": 1,
+        "dns_unresolved": 48,
+        "ssrf_allowed": 2497,
+        "connect_failed": 0,
+        "tls_failed": 6,
+        "timeout": 6,
+        "http_responded": 2485,
+        "dns_tls_reachable": 2485,
+        "protocol_checked": 2485,
+        "pass": 261,
+        "warn": 10,
+        "fail": 2214,
+        "unreachable": 61
+      },
+      "checked_share": {
+        "pass_percent": 10.5,
+        "warn_percent": 0.4,
+        "fail_percent": 89.1,
+        "unreachable_of_attempted_percent": 2.4
+      },
+      "protocols": [
+        {
+          "protocol": "x402",
+          "targets": 800,
+          "http": 786,
+          "pass": 198,
+          "warn": 10,
+          "fail": 578,
+          "unreachable": 14
+        },
+        {
+          "protocol": "mcp",
+          "targets": 1200,
+          "http": 1169,
+          "pass": 21,
+          "warn": 0,
+          "fail": 1148,
+          "unreachable": 31
+        },
+        {
+          "protocol": "mpp",
+          "targets": 141,
+          "http": 137,
+          "pass": 4,
+          "warn": 0,
+          "fail": 133,
+          "unreachable": 4
+        },
+        {
+          "protocol": "a2a",
+          "targets": 405,
+          "http": 393,
+          "pass": 38,
+          "warn": 0,
+          "fail": 355,
+          "unreachable": 12
+        }
+      ],
+      "x402": {
+        "http_402": 648,
+        "http_402_header_ready": 198,
+        "http_402_not_header_ready": 450,
+        "header_ready_of_402_percent": 30.6,
+        "payment_headers_decoded": 647,
+        "value_bytes_at_most_6500": 541,
+        "value_bytes_at_most_6500_percent": 83.6,
+        "value_bytes_6501_to_8192": 28,
+        "value_bytes_6501_to_8192_percent": 4.3,
+        "overflow_8192_value_or_block": 78,
+        "overflow_8192_percent": 12.1,
+        "warn_band_otherwise_passing": 10,
+        "band_6501_to_8192_also_failing_another_condition": 18,
+        "http_402_missing_acao_or_payment_required_expose": 395,
+        "http_402_missing_cors_percent": 61.0,
+        "decoded_402_payloads_missing_bazaar": 9,
+        "header_ready_rule": "HTTP 402, payment header present, valid base64 or raw JSON, bazaar extension present, Access-Control-Allow-Origin present, payment-required exposed, value bytes at most 6500, header block at most 8192."
+      },
+      "mcp": {
+        "pass": 21,
+        "pass_rule": "initialize succeeded and the failure list was empty.",
+        "initialize_accepted": 450,
+        "protocol_version_2025_11_25": 353,
+        "canonical_server_card_http_200": 172,
+        "canonical_card_fully_ok": 57,
+        "ai_catalog_http_200": 155,
+        "catalog_fully_ok": 71,
+        "legacy_server_card_http_200": 263,
+        "targets_missing_boolean_read_only_hint": 72,
+        "tools_list_tools": 4548,
+        "tools_list_endpoints": 404,
+        "tools_with_hint": 3827,
+        "tools_with_hint_percent": 84.1,
+        "tools_without_hint": 721,
+        "tools_without_hint_percent": 15.9,
+        "canonical_card_fully_ok_requires": "media type, schema, name, remotes, ETag, and Access-Control-Allow-Origin *."
+      },
+      "mpp": {
+        "http_402": 17,
+        "www_authenticate_scheme_payment": 16,
+        "pass": 4,
+        "pass_also_requires": "Access-Control-Allow-Origin and an expose list containing WWW-Authenticate and Payment-Receipt."
+      },
+      "a2a": {
+        "pass": 38,
+        "fail_invalid_or_missing_card": 355
+      },
+      "failure_codes": [
+        {
+          "code": "sep2127_missing_canonical_server_card",
+          "count": 1112,
+          "definition": "Canonical GET <mcp-url>/server-card missing or incomplete."
+        },
+        {
+          "code": "sep2127_missing_ai_catalog",
+          "count": 1098,
+          "definition": "GET /.well-known/ai-catalog.json missing or incomplete."
+        },
+        {
+          "code": "cors_missing_payment_required",
+          "count": 395,
+          "definition": "HTTP 402 response missing Access-Control-Allow-Origin or an expose list that includes PAYMENT-REQUIRED."
+        },
+        {
+          "code": "a2a_invalid_or_missing_card",
+          "count": 355,
+          "definition": "Agent card was not HTTP 200 JSON with name, url or supportedInterfaces, and a skills array."
+        },
+        {
+          "code": "x402_header_overflow_8192",
+          "count": 78,
+          "definition": "Decoded payment header value or header block overflowed 8192 bytes."
+        },
+        {
+          "code": "mcp_missing_readonly_hint",
+          "count": 72,
+          "definition": "At least one tool lacked a boolean readOnlyHint."
+        },
+        {
+          "code": "x402_header_over_6500",
+          "count": 28,
+          "definition": "Decoded payment header value was 6501 to 8192 bytes."
+        },
+        {
+          "code": "x402_missing_bazaar_extension",
+          "count": 9,
+          "definition": "Decoded HTTP 402 payload had no bazaar extension."
+        }
+      ],
+      "predecessor": {
+        "artifact": "2026-12-03-v4",
+        "http_status": 200,
+        "rows": 386
+      }
+    },
+    "mcp_registry_pulse": {
+      "id": "mcp-registry-pulse",
+      "generated_at": "2026-12-11T15:04:29.836Z",
+      "wall_clock_ms": 62222,
+      "method": "Official MCP registry versions whose updated time fell on 2026-12-11, collapsed to distinct HTTPS hosts, one probe session per origin.",
+      "funnel": {
+        "mcp_registry_versions_dec11": 1812,
+        "mcp_registry_pages": 19,
+        "updated_on_dec11": 1812,
+        "https_remotes": 1255,
+        "template_placeholder_skipped": 18,
+        "query_strings_dropped": 225,
+        "remotes_collapsed": 293,
+        "distinct_https_hosts": 962,
+        "attempted": 962,
+        "not_attempted": 0,
+        "checked": 959,
+        "unreachable": 3,
+        "ssrf_blocked": 0,
+        "dns_unresolved": 2,
+        "tls_failed": 0,
+        "timeout": 1,
+        "connect_failed": 0,
+        "probes_per_origin": 1
+      },
+      "adoption": {
+        "ai_catalog_json_found": 154,
+        "ai_catalog_spec_0_9": 8,
+        "ai_catalog_spec_1_0": 140,
+        "ai_catalog_spec_other": 6,
+        "server_card_canonical_200": 213,
+        "server_card_legacy_200": 186,
+        "server_card_has_spec_version": 0,
+        "mcp_initialize_ok": 594,
+        "mcp_tools_list_ok": 556,
+        "mcp_all_readonly_hint_present": 470,
+        "a2a_agent_card_200": 90,
+        "erc8004_registration_200": 8
+      },
+      "a2a_newest_slice": {
+        "registry_total": 2383,
+        "agents_walked": 50,
+        "pages": 1,
+        "created_on_dec11": 2,
+        "newest_attempted": 24,
+        "newest_checked": 24,
+        "newest_unreachable": 0,
+        "card_200": 24,
+        "note": "Public agents feed is newest first. Page 1 of 50 already ends before 11 December, so the walked slice covers the 11 December createdAt rows. registry_total is the total the registry reported."
+      }
+    },
+    "chatgpt_plugin_preflight": {
+      "id": "chatgpt-plugin-preflight",
+      "window_updated_since": "2026-12-11T00:00:00Z",
+      "probe_window": {
+        "start": "2026-12-11T15:12:21.929Z",
+        "end": "2026-12-11T15:12:39.964Z"
+      },
+      "wall_clock_ms": 18035,
+      "method": "Read-only sweep of the 11 December MCP registry window. One probe per distinct HTTPS host. POST was used only for initialize and tools/list.",
+      "inventory": {
+        "registry_pages": 2,
+        "versions_seen": 200,
+        "https_remotes_seen": 185,
+        "remotes_collapsed": 13,
+        "template_placeholder_skipped": 2,
+        "non_https_skipped": 0,
+        "command_mcp_definitions_seen": 25
+      },
+      "funnel": {
+        "harvested": 172,
+        "attempted": 120,
+        "not_attempted": 52,
+        "checked": 120,
+        "unreachable": 0,
+        "ssrf_blocked": 0,
+        "dns_unresolved": 0,
+        "tls_failed": 0,
+        "timeout": 0,
+        "connect_failed": 0,
+        "redirect_rejected": 0
+      },
+      "finding_codes": [
+        {
+          "code": "chatgpt_bidi_or_control_char",
+          "hosts": 8,
+          "definition": "Host response or metadata contained a bidi or control character."
+        },
+        {
+          "code": "chatgpt_command_mcp_detected",
+          "hosts": 0,
+          "definition": "Probed HTTPS hosts whose live check flagged a command MCP. The harvest separately counted 25 command definitions, which were not probed as HTTPS hosts."
+        },
+        {
+          "code": "chatgpt_scanner_unreachable",
+          "hosts": 61,
+          "definition": "Host did not complete the scanner-shaped initialize path."
+        },
+        {
+          "code": "chatgpt_oauth_review_gap",
+          "hosts": 5,
+          "definition": "OAuth review gap on the probed host."
+        },
+        {
+          "code": "chatgpt_predispatch_safety_block",
+          "hosts": 33,
+          "definition": "Pre-dispatch safety block, including a missing boolean readOnlyHint."
+        },
+        {
+          "code": "sep2127_reader",
+          "hosts": 13,
+          "definition": "Host served a SEP-2127 discovery document the reader accepted."
+        }
+      ],
+      "initialize_ok": 61,
+      "tools_list_ok": 60,
+      "catalog": {
+        "spec_0_9": 1,
+        "spec_1_0": 12,
+        "other": 2
+      },
+      "finding_codes_overlap": true
+    },
+    "erc8004_wire": {
+      "id": "erc8004-wire",
+      "sealed_at": "2026-12-11T14:31:37.603Z",
+      "wall_clock_ms": 180584,
+      "stats_document": {
+        "date": "Fri, 11 Dec 2026 14:28:37 GMT",
+        "http_status": 200,
+        "bytes": 21113,
+        "sha256": "35f1e6762633304df640ba22f03b8fc6bc7bce2e01a4fde81c059d279b83674f"
+      },
+      "registry_reported": {
+        "agents": 2590732,
+        "feedbacks": 5593165,
+        "validators": 0,
+        "validations": 0,
+        "chains": 60,
+        "protocol_mcp": 56600,
+        "protocol_a2a": 1708141,
+        "protocol_unknown": 825990,
+        "protocol_count_sum": 2590731,
+        "agent_total_minus_protocol_sum": 1,
+        "protocol_count_note": "The three protocol counters are stored as the registry reported them. Their sum is 1 below the reported agent total."
+      },
+      "list": {
+        "pages": 6,
+        "rows": 300
+      },
+      "funnel": {
+        "harvested": 246,
+        "attempted": 110,
+        "not_attempted": 136,
+        "not_attempted_reason": "host_cap",
+        "checked": 104,
+        "unreachable": 6,
+        "timeout": 6,
+        "ssrf_blocked": 0,
+        "dns_unresolved": 0,
+        "tls_failed": 0,
+        "connect_failed": 0,
+        "non_http_uri": 0,
+        "https_probes": 110
+      },
+      "score": {
+        "sum": 2634,
+        "min": 0,
+        "max": 64,
+        "checked": 104,
+        "rounded_mean": 25
+      }
+    }
+  }
+}

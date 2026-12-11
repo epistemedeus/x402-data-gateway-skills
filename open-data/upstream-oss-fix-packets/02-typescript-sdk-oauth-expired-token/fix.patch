@@ -1,0 +1,94 @@
+diff --git a/packages/client/src/client/auth.ts b/packages/client/src/client/auth.ts
+--- a/packages/client/src/client/auth.ts
++++ b/packages/client/src/client/auth.ts
+@@ -202,5 +202,8 @@
+         throw new UnauthorizedError();
+     }
+ }
+ 
++/** Remaining seconds at or below which an access token is withheld. `expires_in: 0` is already expired. */
++const TOKEN_EXPIRY_SKEW_SECONDS = 60;
++
+ /**
+@@ -231,5 +234,9 @@
+     return {
+         token: async () => {
+             const tokens = await provider.tokens();
+-            return tokens?.access_token;
++            if (!tokens?.access_token) return undefined;
++            if (tokens.expires_in !== undefined && tokens.expires_in <= TOKEN_EXPIRY_SKEW_SECONDS) {
++                return undefined;
++            }
++            return tokens.access_token;
+         },
+diff --git a/packages/client/test/client/expiredToken.test.ts b/packages/client/test/client/expiredToken.test.ts
+new file mode 100644
+index 0000000..8410614
+--- /dev/null
++++ b/packages/client/test/client/expiredToken.test.ts
+@@ -0,0 +1,65 @@
++import { StreamableHTTPClientTransport } from '../../src/client/streamableHttp';
++
++function headerGet(init: RequestInit | undefined, name: string): string | null {
++    return new Headers(init?.headers).get(name);
++}
++
++function transportFor(
++    expiresIn: number | undefined,
++    accessToken: string,
++    onAuthorization: (value: string | null) => void
++): StreamableHTTPClientTransport {
++    const fetchImpl = async (_url: string | URL | Request, init?: RequestInit) => {
++        onAuthorization(headerGet(init, 'authorization'));
++        return new Response(null, { status: 405, statusText: 'Method Not Allowed' });
++    };
++    return new StreamableHTTPClientTransport(new URL('http://127.0.0.1:9/mcp'), {
++        fetch: fetchImpl,
++        authProvider: {
++            tokens: async () => ({
++                access_token: accessToken,
++                token_type: 'Bearer',
++                ...(expiresIn === undefined ? {} : { expires_in: expiresIn })
++            }),
++            clientInformation: async () => ({ client_id: 'cid' })
++        }
++    });
++}
++
++describe('expired OAuth access tokens', () => {
++    it('does not send a token whose expires_in is already 0', async () => {
++        const authorizations: Array<string | null> = [];
++        const transport = transportFor(0, 'expired-token', value => authorizations.push(value));
++        await transport.start();
++        await transport.resumeStream('event-1');
++        await transport.close();
++        expect(authorizations[0]).toBeNull();
++    });
++
++    it('does not send a token inside the 60 second expiry buffer', async () => {
++        const authorizations: Array<string | null> = [];
++        const transport = transportFor(60, 'almost-expired-token', value => authorizations.push(value));
++        await transport.start();
++        await transport.resumeStream('event-1');
++        await transport.close();
++        expect(authorizations[0]).toBeNull();
++    });
++
++    it('sends a token whose expires_in is above the buffer', async () => {
++        const authorizations: Array<string | null> = [];
++        const transport = transportFor(61, 'live-token', value => authorizations.push(value));
++        await transport.start();
++        await transport.resumeStream('event-1');
++        await transport.close();
++        expect(authorizations[0]).toBe('Bearer live-token');
++    });
++
++    it('sends a token when expires_in is absent', async () => {
++        const authorizations: Array<string | null> = [];
++        const transport = transportFor(undefined, 'untimed-token', value => authorizations.push(value));
++        await transport.start();
++        await transport.resumeStream('event-1');
++        await transport.close();
++        expect(authorizations[0]).toBe('Bearer untimed-token');
++    });
++});

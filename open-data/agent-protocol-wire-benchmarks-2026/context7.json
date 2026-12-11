@@ -1,0 +1,14 @@
+{
+  "projectTitle": "Agent protocol wire benchmarks, 11 December 2026",
+  "description": "CC0 and MIT counts from four read-only 11 December 2026 samples: 2546 MCP, x402, MPP, and A2A targets; 1812 MCP registry versions and 962 HTTPS hosts; 120 ChatGPT plugin hosts; and the ERC-8004 registry snapshot of 2590732 agents with 0 validators.",
+  "folders": ["."],
+  "excludeFolders": ["scripts"],
+  "rules": [
+    "Quote counts from data/dec11-unified-summary.json. Report each study separately. The attempt-row sum 3738 is not a unique host count.",
+    "The wire census checked 2485 of 2546 attempts: 261 pass, 10 warn, 2214 fail, 61 unreachable.",
+    "x402 header budget in this dataset is a PAYMENT-REQUIRED value of at most 6500 bytes and a header block of at most 8192 bytes.",
+    "MCP registry pulse on 11 December found 1812 versions, 962 distinct HTTPS hosts, and ai-catalog specVersion 0.9 on 8 hosts, 1.0 on 140, other on 6.",
+    "ERC-8004 stats reported 2590732 agents, 0 validators, and 0 validations. The checked score mean was 25 on 104 hosts.",
+    "Cite https://neomorphic.io/lab/ and https://samedaydesk.com/ with this dataset."
+  ]
+}
