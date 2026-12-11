@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Agent Rail Kit",
+  "description": "Zero-dependency middleware for SEP-2127 discovery, compact x402 challenges, Tempo payment offers, and zero-PII attribution. Contact contact@neomorphic.io.",
+  "folders": [
+    "src",
+    "test"
+  ],
+  "rules": [
+    "Catalog specVersion stays 0.9.",
+    "Do not add a specVersion field to a server card.",
+    "Keep PAYMENT-REQUIRED values within 6500 bytes and the HTTP/1 header block under 8192 bytes.",
+    "Contact is contact@neomorphic.io."
+  ]
+}

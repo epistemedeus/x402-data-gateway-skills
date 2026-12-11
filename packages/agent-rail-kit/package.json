@@ -1,0 +1,32 @@
+{
+  "name": "agent-rail-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency middleware for SEP-2127 discovery, compact x402 challenges, Tempo payment offers, and zero-PII attribution.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./node": "./src/adapters/node.mjs",
+    "./fetch": "./src/adapters/fetch.mjs",
+    "./express": "./src/adapters/express.mjs",
+    "./vercel": "./src/adapters/vercel.mjs",
+    "./keccak256": "./src/keccak256.mjs"
+  },
+  "files": [
+    "src",
+    "test",
+    "LICENSE",
+    "README.md",
+    "context7.json",
+    "package.json"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false
+}
