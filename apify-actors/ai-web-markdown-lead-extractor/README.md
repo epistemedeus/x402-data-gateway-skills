@@ -1,10 +1,14 @@
-## What does AI Website Markdown and Lead Extractor do?
+URL to Markdown for a public page: LLM-ready Markdown, JSON-LD, emails, pricing signals, and tech clues. Call it from MCP at https://mcp.apify.com/?tools=epistemedeus/ai-web-markdown-lead-extractor. The `tools` query replaces the default MCP tool set, so this client URL loads this Actor instead of the default tools.
 
-**AI Website Markdown and Lead Extractor** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
+Empty run, no charge. A valid saved page is $0.0015 per valid saved page on the free plan. Standby `GET /?url=https://example.com` uses that same price. A readiness probe is free, and a private or failed URL is free.
+
+## What does URL to Markdown and Lead Extractor do?
+
+**URL to Markdown and Lead Extractor** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
 
 It is a plain HTTPS fetch, not a headless browser. Static and lightly rendered pages work. A page that only paints content inside a client-side app will come back thin. Empty run, no charge: if zero valid pages are saved, the run stays at $0 and does not succeed. For a done-for-you repair of an agent-facing site, see [SameDayDesk](https://samedaydesk.com). The lab notes live at [neomorphic.io](https://neomorphic.io).
 
-## Why use AI Website Markdown and Lead Extractor?
+## Why use URL to Markdown and Lead Extractor?
 
 RAG pipelines, outbound research, and agent indexes all need the same first step: a clean reading of a company URL without standing up Chrome. This Actor does that step in batch, then bills per page.
 
@@ -14,7 +18,7 @@ RAG pipelines, outbound research, and agent indexes all need the same first step
 - Agent-readiness status for `llms.txt`, `/.well-known/ai-catalog.json`, and `/mcp`.
 - On Apify you also get scheduling, the dataset API, and MCP access through `https://mcp.apify.com` once the Actor is public.
 
-## What data can AI Website Markdown and Lead Extractor extract?
+## What data can URL to Markdown and Lead Extractor extract?
 
 | Field | Type | What it is |
 | --- | --- | --- |
@@ -33,7 +37,7 @@ RAG pipelines, outbound research, and agent indexes all need the same first step
 
 ## How to turn a company website into Markdown
 
-1. Open the Actor and paste HTTPS URLs into **HTTPS URLs**. One company homepage per line is the usual start.
+1. Open the Actor and paste one HTTPS URL into **URL**, or several into **HTTPS URLs**. One company homepage is the usual start. The form is prefilled with `https://example.com`, so Start works before you change it.
 2. Leave the three extract switches on unless you want Markdown only.
 3. Set **Max concurrency** to 5 for a polite default, or lower it for a fragile host.
 4. Run the Actor. Open the output table, then download JSON, CSV, HTML, or Excel.
@@ -52,6 +56,18 @@ Pricing is one pay-per-event charge, aligned with Apify Web Fetch on the free pl
 
 Set the run's maximum charge to at least $0.0015 if you want one page. Apify stops the run at your cap. This Actor checks that cap before it bills another valid page. A cap below one page saves nothing billable, charges $0, and does not succeed.
 
+## Standby HTTP
+
+A normal Actor run still reads `url` or `urls` and writes the dataset. When Apify starts the run with `APIFY_META_ORIGIN` set to `STANDBY`, the same extractor also listens for HTTP on `ACTOR_WEB_SERVER_PORT` (or `APIFY_CONTAINER_PORT` when the first variable is unset).
+
+- `GET /` with the header `x-apify-container-server-readiness-probe` returns HTTP 200 and charges $0. It does not fetch a page.
+- `GET /` with no `url` returns readiness JSON and charges $0.
+- `GET /?url=https://example.com` extracts that page.
+- `POST /` accepts `{ "url": "https://example.com" }` or `{ "urls": ["https://example.com"] }`.
+- Send `Accept: text/markdown` when you want the Markdown body instead of JSON.
+- One valid page (HTTP 200 through 299, no fetch error) charges one `page-extracted` event at $0.0015.
+- A private address, a loopback address, any other rejected URL, and a failed fetch return an error and charge $0. Rejected URLs return HTTP 400. A fetch that does not succeed returns HTTP 422.
+
 ## No Apify account? Call directly via x402 or $5 prepaid pack
 
 One public page, without an Apify login:
@@ -64,9 +80,17 @@ One public page, without an Apify login:
 
 See the input tab for full configuration options.
 
-`urls` is a list of absolute HTTPS URLs, 500 maximum. Duplicate lines are fetched once. `extractContacts`, `extractPricing`, and `extractTechSignals` default to true. `maxConcurrency` is an integer from 1 to 10 and defaults to 5.
+`url` is one absolute HTTPS URL. `urls` is a list of absolute HTTPS URLs, 500 maximum. Send either field. An empty Actor input uses `https://example.com`. When `url` is that default and `urls` lists other pages, the batch list is the run. Duplicate lines are fetched once. `extractContacts`, `extractPricing`, and `extractTechSignals` default to true. `maxConcurrency` is an integer from 1 to 10 and defaults to 5.
 
 Example input:
+
+```json
+{
+  "url": "https://example.com"
+}
+```
+
+Batch input still works:
 
 ```json
 {
@@ -115,19 +139,19 @@ Each URL becomes one dataset item. Example output:
 
 ## MCP
 
-After you publish the Actor, any MCP client can call it through Apify's hosted MCP server. Replace the username with the Apify account that owns the Actor.
+The hosted MCP client for this Actor is https://mcp.apify.com/?tools=epistemedeus/ai-web-markdown-lead-extractor. The `tools` query replaces the default MCP tool set. A client that opens this URL loads `epistemedeus--ai-web-markdown-lead-extractor`.
 
 ```json
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=YOUR_USERNAME/ai-web-markdown-lead-extractor"
+      "url": "https://mcp.apify.com/?tools=epistemedeus/ai-web-markdown-lead-extractor"
     }
   }
 }
 ```
 
-The client still sends your Apify token the way `mcp.apify.com` documents it. The token is not an input of this Actor.
+Call it with `{ "url": "https://example.com" }`. The client still sends your Apify token the way `mcp.apify.com` documents it. The token is not an input of this Actor.
 
 ## Tips
 
