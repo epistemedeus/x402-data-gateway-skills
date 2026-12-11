@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "mcp-x402-wire-auditor",
   "title": "MCP, x402, and A2A Wire Auditor",
-  "description": "Score public MCP server cards, SEP-2127 catalogs, x402 payment headers, A2A agent cards, and ERC-8004 registrations. $0.005 per audited host. A failing check maps to a SameDayDesk repair at $149, $249, $349, $499, or $999.",
+  "description": "Score public MCP server cards, SEP-2127 catalogs, x402 payment headers, A2A agent cards, ERC-8004 registrations, and llms.txt size. $0.005 per audited host. A failing check maps to a SameDayDesk repair at $149, $249, $349, $499, or $999. An llms.txt over 100,000 bytes maps to the $249 discovery offer.",
   "version": "0.1",
   "buildTag": "latest",
   "meta": {

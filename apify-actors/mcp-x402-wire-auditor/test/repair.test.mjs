@@ -32,6 +32,7 @@ describe('wire repair tiers', () => {
       ['cors_missing_payment_required', 499, 'machine_payment_route', 'https://samedaydesk.com/care/buy?offer=machine_payment_route'],
       ['x402_header_over_6500', 499, 'machine_payment_route', 'https://samedaydesk.com/care/buy?offer=machine_payment_route'],
       ['x402_header_overflow_8192', 499, 'machine_payment_route', 'https://samedaydesk.com/care/buy?offer=machine_payment_route'],
+      ['llms_txt_oversized', 249, 'agent_front_door', 'https://samedaydesk.com/care/buy?offer=agent_front_door'],
       ['x402_missing_bazaar_extension', 999, 'agent_storefront', 'https://samedaydesk.com/care/buy?offer=agent_storefront'],
     ];
     for (const [code, usd, offerId, checkoutUrl] of cases) {
@@ -119,6 +120,22 @@ describe('wire repair tiers', () => {
       },
     }));
     assert.deepEqual(opaque.failures, []);
+
+    const oversized = repairFor(baseChecks({
+      llmsTxtOversized: { pass: false, byteLength: 135734 },
+    }));
+    assert.equal(oversized.recommended.usd, 249);
+    assert.equal(oversized.recommended.offerId, 'agent_front_door');
+    assert.equal(oversized.recommended.name, "One line for your customers' AI");
+    assert.equal(oversized.failures[0].code, 'llms_txt_oversized');
+    assert.equal(oversized.failures[0].checkoutUrl, 'https://samedaydesk.com/care/buy?offer=agent_front_door');
+
+    const missing = repairFor(baseChecks({
+      llmsTxt: { pass: false, status: 404 },
+      llmsTxtOversized: { pass: true },
+    }));
+    assert.deepEqual(missing.failures, []);
+    assert.equal(missing.recommended.offerId, 'keep_it_working');
 
     const host = 'https://example.com/v1/search';
     assert.equal(

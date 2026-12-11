@@ -39,6 +39,65 @@ function isPrivateHost(host) {
   return false;
 }
 
+function contentLengthHeader(headers) {
+  const raw = typeof headers?.get === 'function' ? headers.get('content-length') : null;
+  if (raw == null || raw === '') return null;
+  const text = String(raw).split(',')[0].trim();
+  if (!/^\d+$/.test(text)) return null;
+  const value = Number(text);
+  if (!Number.isSafeInteger(value)) return null;
+  return value;
+}
+
+function measuredByteLength(read, headers) {
+  const declared = contentLengthHeader(headers);
+  if (read.capped && declared != null && declared >= read.received) return declared;
+  return read.received;
+}
+
+async function readMeasured(response, maxBytes, countCap) {
+  if (!response.body || typeof response.body.getReader !== 'function') {
+    const buf = Buffer.from(await response.text());
+    const capped = buf.length >= countCap;
+    const received = capped ? countCap : buf.length;
+    const stored = buf.subarray(0, Math.min(maxBytes, received));
+    return {
+      text: stored.toString('utf8'),
+      truncated: buf.length > stored.length,
+      received,
+      capped,
+    };
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let stored = 0;
+  let received = 0;
+  let capped = false;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const buf = Buffer.from(value);
+    received += buf.length;
+    if (stored < maxBytes) {
+      const room = maxBytes - stored;
+      const slice = buf.subarray(0, Math.min(buf.length, room));
+      chunks.push(Buffer.from(slice));
+      stored += slice.length;
+    }
+    if (received >= countCap) {
+      capped = true;
+      await reader.cancel().catch(() => {});
+      break;
+    }
+  }
+  return {
+    text: Buffer.concat(chunks).toString('utf8'),
+    truncated: received > stored,
+    received,
+    capped,
+  };
+}
+
 async function readBody(response, maxBytes) {
   if (!response.body || typeof response.body.getReader !== 'function') {
     const text = await response.text();
@@ -104,7 +163,9 @@ export async function fetchPublic(rawUrl, options = {}) {
         await response.body?.cancel?.();
         return { status: response.status, error: null, body: '', headers: response.headers, finalUrl: current, truncated: false };
       }
-      const body = await readBody(response, maxBytes);
+      const measured = options.measure === true;
+      const countCap = Number.isInteger(options.countCap) ? options.countCap : maxBytes;
+      const body = measured ? await readMeasured(response, maxBytes, countCap) : await readBody(response, maxBytes);
       return {
         status: response.status,
         error: null,
@@ -112,6 +173,7 @@ export async function fetchPublic(rawUrl, options = {}) {
         headers: response.headers,
         finalUrl: current,
         truncated: body.truncated,
+        ...(measured ? { byteLength: measuredByteLength(body, response.headers) } : {}),
       };
     } catch (error) {
       const reason = error?.name === 'AbortError' ? 'timeout' : 'network';

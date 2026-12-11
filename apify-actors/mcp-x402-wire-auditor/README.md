@@ -27,6 +27,8 @@ Teams indexing MCP servers, x402 paid APIs, and agent cards need the same batch 
 | `checks.mcpServerCard` | object | Status, path, name, specVersion presence, tool hint coverage. |
 | `checks.a2aAgentCard` | object | Agent card status, name, and whether the legacy `agent.json` path was used. |
 | `checks.erc8004Registration` | object | Registration document status and how many registrations were listed. |
+| `checks.llmsTxt` | object | Whether `/llms.txt` returned non-empty text. |
+| `checks.llmsTxtOversized` | object | `llms_txt_oversized`: HTTP 200 byte size against the 100,000 byte budget. |
 | `checks.x402` | object | HTTP status, header byte sizes, JSON shape, bazaar presence, and CORS. |
 | `checks.chatGptPreflight.blockers` | array | Submission problems found in the public JSON. |
 | `repair` | object | Each failing check, its price, and the highest published repair. |
@@ -35,14 +37,14 @@ Teams indexing MCP servers, x402 paid APIs, and agent cards need the same batch 
 | `wireCheckUrl` | string | `https://neomorphic.io/lab/wire-check`. |
 | `fixSnippets` | object | Express, Cloudflare, Nginx, catalog, and server card examples. |
 
-The score awards 20 points for a valid catalog, 5 for host.displayName, 20 for a server card, 10 for tool hints, 15 for an A2A card, 10 for an ERC-8004 registrations array, 10 for a usable 402 challenge, 5 for CORS on that 402, and 5 when the ChatGPT preflight is clean. A check that does not apply, such as CORS on a host that is not returning 402, is left out of the denominator.
+The score awards 20 points for a valid catalog, 5 for host.displayName, 20 for a server card, 10 for tool hints, 15 for an A2A card, 10 for an ERC-8004 registrations array, 10 for a usable 402 challenge, 5 for CORS on that 402, and 5 when the ChatGPT preflight is clean. A check that does not apply, such as CORS on a host that is not returning 402, is left out of the denominator. An HTTP 200 `/llms.txt` over 100,000 bytes then subtracts 15. The reader stores at most 128 KB and counts bytes up to 256 KB. Above that cap it uses `Content-Length` when that header is an integer at least as large as the bytes already read.
 
 Repair prices follow the published SameDayDesk catalog:
 
 | Failing check | Repair | Price |
 | --- | --- | --- |
 | Missing or invalid A2A agent card | Hand one job to AI | $149 |
-| Missing ai-catalog or MCP server card | One line for your customers' AI | $249 |
+| Missing ai-catalog, missing MCP server card, or HTTP 200 `/llms.txt` over 100,000 bytes | One line for your customers' AI | $249 |
 | Missing `readOnlyHint`, contradictory tool hints, or a ChatGPT submission blocker | Put your app inside ChatGPT and Claude | $349 |
 | `PAYMENT-REQUIRED` over 6,500 or 8,190 bytes, or CORS that hides the payment headers | Get paid by AI agents | $499 |
 | HTTP 402 JSON with no `extensions.bazaar` | A shop AI agents can buy from | $999 |
@@ -154,6 +156,7 @@ The Actor requests public URLs you supply. It stores status codes, scores, repai
 
 Common misses:
 
+- HTTP 200 `/llms.txt` over 100,000 bytes. Keep it as a compact index under 100 KB, with an index in the first 80,000 characters, and put the long form at `/llms-full.txt`. That is the $249 discovery repair (`agent_front_door`). A file of 100,000 bytes passes. A missing file stays on the presence check and does not add this price.
 - No `/.well-known/ai-catalog.json`, or a catalog entry that sets both `url` and `data`. That is the $249 repair.
 - Server card missing, or a card that still carries `specVersion`. That is the $249 repair.
 - A tool with no `readOnlyHint`, or with `readOnlyHint` and `destructiveHint` both true. That is the $349 repair.

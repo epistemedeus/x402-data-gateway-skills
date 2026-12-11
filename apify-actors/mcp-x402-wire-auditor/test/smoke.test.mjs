@@ -65,6 +65,24 @@ function goodServer(req, res) {
   send(res, 404, '{"error":"missing"}');
 }
 
+function textLlms(body, headers) {
+  return (_req, res) => {
+    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', ...headers });
+    res.end(body);
+  };
+}
+
+function sizedHost(llms) {
+  return (req, res) => {
+    const path = new URL(req.url, 'http://127.0.0.1').pathname;
+    if (path === '/llms.txt') {
+      llms(req, res);
+      return;
+    }
+    goodServer(req, res);
+  };
+}
+
 function badServer(req, res) {
   const path = new URL(req.url, 'http://127.0.0.1').pathname;
   if (path === '/.well-known/ai-catalog.json') {
@@ -226,6 +244,134 @@ describe('mcp x402 wire auditor', () => {
       assert.deepEqual(capped.charges.map((charge) => charge.eventName), ['host-audited']);
     } finally {
       await new Promise((resolve) => good.close(resolve));
+    }
+  });
+
+  it('passes a compact or exact llms.txt, fails one over 100,000 bytes, and leaves a missing file on presence', async () => {
+    const compact = await listen(sizedHost(textLlms(Buffer.alloc(10585, 0x61), { 'content-length': '10585' })));
+    const exact = await listen(sizedHost(textLlms(Buffer.alloc(100000, 0x61), { 'content-length': '100000' })));
+    const over = await listen(sizedHost(textLlms(Buffer.alloc(135734, 0x61), { 'content-length': '135734' })));
+    const chunked = await listen(sizedHost((req, res) => {
+      const payload = Buffer.alloc(135734, 0x61);
+      res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
+      res.write(payload.subarray(0, 60000));
+      res.write(payload.subarray(60000));
+      res.end();
+    }));
+    const declared = 400000;
+    const capped = await listen(sizedHost((req, res) => {
+      res.on('error', () => {});
+      req.on('aborted', () => {});
+      res.writeHead(200, {
+        'content-type': 'text/plain; charset=utf-8',
+        'content-length': String(declared),
+      });
+      const chunk = Buffer.alloc(16384, 0x62);
+      let sent = 0;
+      const write = () => {
+        if (res.destroyed || res.writableEnded) return;
+        while (sent < declared) {
+          const size = Math.min(chunk.length, declared - sent);
+          const ok = res.write(size === chunk.length ? chunk : chunk.subarray(0, size));
+          sent += size;
+          if (!ok) {
+            res.once('drain', write);
+            return;
+          }
+        }
+        if (!res.destroyed) res.end();
+      };
+      write();
+    }));
+    const missing = await listen(sizedHost((req, res) => {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      res.end('missing');
+    }));
+    const servers = [compact, exact, over, chunked, capped, missing];
+    try {
+      const url = (server, path) => `http://127.0.0.1:${server.address().port}${path}`;
+      const runtime = await localRuntime();
+      await run({
+        urls: [
+          url(compact, '/v1/paid'),
+          url(exact, '/v1/paid'),
+          url(over, '/v1/paid'),
+          url(chunked, '/v1/paid'),
+          url(capped, '/v1/paid'),
+          url(missing, '/v1/paid'),
+        ],
+      }, runtime, { allowLoopback: true });
+      const row = (server) => runtime.dataset.find((item) => item.url === url(server, '/v1/paid'));
+      const small = row(compact);
+      assert.equal(small.score, 100);
+      assert.equal(small.grade, 'A');
+      assert.equal(small.checks.llmsTxt.pass, true);
+      assert.equal(small.checks.llmsTxtOversized.pass, true);
+      assert.equal(small.checks.llmsTxtOversized.earned, 0);
+      assert.equal(small.checks.llmsTxtOversized.byteLength, 10585);
+      assert.match(small.checks.llmsTxtOversized.detail, /10,585 bytes within the 100,000 byte budget/);
+      assert.equal(small.repairUsd, null);
+      assert.equal(small.repair.failures.some((failure) => failure.code === 'llms_txt_oversized'), false);
+
+      const boundary = row(exact);
+      assert.equal(boundary.score, 100);
+      assert.equal(boundary.checks.llmsTxt.pass, true);
+      assert.equal(boundary.checks.llmsTxt.detail, 'HTTP 200 text');
+      assert.equal(boundary.checks.llmsTxtOversized.pass, true);
+      assert.equal(boundary.checks.llmsTxtOversized.byteLength, 100000);
+      assert.equal(boundary.repair.failures.some((failure) => failure.code === 'llms_txt_oversized'), false);
+
+      const bloated = row(over);
+      assert.equal(bloated.score, 85);
+      assert.equal(bloated.grade, 'B');
+      assert.equal(bloated.earnedPoints, 85);
+      assert.equal(bloated.checks.llmsTxt.pass, true);
+      assert.equal(bloated.checks.llmsTxtOversized.id, 'llms_txt_oversized');
+      assert.equal(bloated.checks.llmsTxtOversized.pass, false);
+      assert.equal(bloated.checks.llmsTxtOversized.earned, -15);
+      assert.equal(bloated.checks.llmsTxtOversized.byteLength, 135734);
+      assert.match(bloated.checks.llmsTxtOversized.detail, /context-bloat: 135,734 bytes > 100,000 byte budget/);
+      assert.match(bloated.checks.llmsTxtOversized.detail, /Keep \/llms\.txt as a compact index under 100 KB and put verbose docs at \/llms-full\.txt/);
+      assert.match(bloated.checks.llmsTxtOversized.detail, /first 80,000 characters/);
+      assert.match(bloated.checks.llmsTxtOversized.detail, /https:\/\/samedaydesk\.com\/care\/buy\?offer=agent_front_door/);
+      assert.equal(bloated.checks.llmsTxtOversized.detail.includes('\u2014'), false);
+      assert.equal(bloated.repairUsd, 249);
+      assert.equal(bloated.repairName, "One line for your customers' AI");
+      assert.equal(bloated.repairOffer, 'agent_front_door');
+      assert.equal(bloated.repairCheckoutUrl, 'https://samedaydesk.com/care/buy?offer=agent_front_door');
+      assert.equal(bloated.repair.recommended.usd, 249);
+      assert.equal(bloated.repair.failures[0].code, 'llms_txt_oversized');
+      assert.match(bloated.fixSnippets.apply.join('\n'), /\/llms-full\.txt/);
+
+      const streamed = row(chunked);
+      assert.equal(streamed.checks.llmsTxtOversized.byteLength, 135734);
+      assert.equal(streamed.checks.llmsTxtOversized.pass, false);
+      assert.equal(streamed.score, 85);
+      assert.equal(streamed.repairOffer, 'agent_front_door');
+
+      const huge = row(capped);
+      assert.equal(huge.checks.llmsTxtOversized.byteLength, declared);
+      assert.equal(huge.checks.llmsTxtOversized.pass, false);
+      assert.equal(huge.score, 85);
+      assert.match(huge.checks.llmsTxtOversized.detail, /400,000 bytes > 100,000 byte budget/);
+      assert.equal(huge.repairOffer, 'agent_front_door');
+
+      const absent = row(missing);
+      assert.equal(absent.score, 100);
+      assert.equal(absent.checks.llmsTxt.pass, false);
+      assert.equal(absent.checks.llmsTxt.detail, 'HTTP 404');
+      assert.equal(absent.checks.llmsTxtOversized.pass, true);
+      assert.equal(absent.checks.llmsTxtOversized.earned, 0);
+      assert.equal(Object.hasOwn(absent.checks.llmsTxtOversized, 'byteLength'), false);
+      assert.match(absent.checks.llmsTxtOversized.detail, /100,000 byte budget applies to HTTP 200/);
+      assert.equal(absent.repair.failures.some((failure) => failure.code === 'llms_txt_oversized'), false);
+      assert.equal(absent.repairUsd, null);
+
+      assert.ok(runtime.charges.every((charge) => charge.eventName === 'host-audited'));
+      assert.equal(runtime.charges.length, 6);
+      assert.equal(runtime.totalChargedUsd(), 0.03);
+    } finally {
+      await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));
     }
   });
 
