@@ -3,7 +3,10 @@
 
 import { schemaDigestOf } from "./contract-cache.mjs";
 
-export const USER_AGENT = "x402-mcp-bridge/0.1.0";
+import { createRequire } from "node:module";
+
+const pkg = createRequire(import.meta.url)("../package.json");
+export const USER_AGENT = `x402-mcp-bridge/${pkg.version}`;
 
 export const PRESETS = {
   samedaydesk: [

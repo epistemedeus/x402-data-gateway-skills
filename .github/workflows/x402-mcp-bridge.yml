@@ -1,0 +1,22 @@
+name: x402-mcp-bridge
+on:
+  pull_request:
+  push:
+    paths:
+      - packages/x402-mcp-bridge/**
+      - .github/workflows/x402-mcp-bridge.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/x402-mcp-bridge/package-lock.json
+      - name: Test
+        working-directory: packages/x402-mcp-bridge
+        run: npm ci && npm test

@@ -1,25 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Call one catalog tool. Dry-run stops at the quote. Paid mode reserves spend before signing.
 
-import { appendReceipt, parseChallenge } from "./quote-parser.mjs";
 import { USER_AGENT } from "./catalog.mjs";
+import { createGuardedPaymentHeaders, inspectPaymentChallenge } from "./payment-adapters.mjs";
+import { filterPaymentHeaders } from "./payment-headers.mjs";
+import { appendReceipt } from "./quote-parser.mjs";
 
-const PAYMENT_HEADERS = new Set(["payment-signature", "x-payment", "payment"]);
+export { filterPaymentHeaders };
+
 const HARD_READ_LIMIT = 8_000_000;
-
-export function filterPaymentHeaders(headers) {
-  const out = {};
-  if (!headers || typeof headers !== "object") return out;
-  for (const [name, value] of Object.entries(headers)) {
-    const key = String(name).toLowerCase();
-    if (!PAYMENT_HEADERS.has(key)) continue;
-    if (typeof value !== "string" || value.length === 0 || value.length > 16384) continue;
-    if (/[\r\n]/.test(value)) continue;
-    if (/^0x[0-9a-fA-F]{64}$/.test(value.trim())) continue;
-    out[key] = value;
-  }
-  return out;
-}
 
 export function buildHttpRequest(tool, args) {
   const input = args && typeof args === "object" && !Array.isArray(args) ? args : {};
@@ -250,29 +239,32 @@ export async function executeTool(tool, args, ctx) {
     || headerValue(unpaid.response.headers, "x-payment-required");
   const wwwAuthenticate = headerValue(unpaid.response.headers, "www-authenticate");
   await readBounded(unpaid.response, 65536);
-  const parsed = parseChallenge({ paymentRequired, wwwAuthenticate });
-  if (!parsed.ok) {
+  const inspection = inspectPaymentChallenge({ paymentRequired, wwwAuthenticate });
+  const parsed = inspection.parsed;
+  if (!inspection.ok) {
     appendReceipt(receiptBase(tool, spec.url, {
       outcome: "rejected",
-      reason: parsed.reason,
-      headerBytes: parsed.bytes,
+      reason: inspection.reason || (parsed && parsed.reason) || "malformed_header",
+      headerBytes: parsed && parsed.bytes,
     }), ctx.env);
     return {
       isError: true,
       text: JSON.stringify({
-        error: parsed.reason,
-        headerBytes: parsed.bytes,
-        budget: parsed.budget ?? null,
+        error: inspection.reason || (parsed && parsed.reason) || "malformed_header",
+        headerBytes: parsed ? parsed.bytes : 0,
+        budget: parsed && parsed.budget != null ? parsed.budget : null,
       }),
     };
   }
 
   const fields = quoteFields(parsed);
+  const guardInput = {
+    amountUsdMicros: parsed.offer.priceUsdMicros,
+    host: spec.url.hostname,
+    recipient: parsed.offer.payTo,
+  };
   if (!ctx.pay) {
-    const guard = ctx.guard.evaluate({
-      amountUsdMicros: parsed.offer.priceUsdMicros,
-      host: spec.url.hostname,
-    });
+    const guard = ctx.guard.evaluate(guardInput);
     appendReceipt(receiptBase(tool, spec.url, { outcome: "quoted", ...fields }), ctx.env);
     return {
       isError: false,
@@ -294,10 +286,7 @@ export async function executeTool(tool, args, ctx) {
     };
   }
 
-  const reservation = ctx.guard.reserve({
-    amountUsdMicros: parsed.offer.priceUsdMicros,
-    host: spec.url.hostname,
-  });
+  const reservation = ctx.guard.reserve(guardInput);
   if (!reservation.ok) {
     appendReceipt(receiptBase(tool, spec.url, {
       outcome: "rejected",
@@ -307,23 +296,27 @@ export async function executeTool(tool, args, ctx) {
     return { isError: true, text: JSON.stringify({ error: reservation.reason, quote: fields, guard: reservation }) };
   }
 
-  let signed;
+  let paymentHeaders;
   try {
-    signed = await ctx.signer({
-      protocol: parsed.protocol,
-      version: parsed.version,
-      resourceUrl: spec.url.toString(),
-      bytes: parsed.bytes,
-      offer: parsed.offer,
+    paymentHeaders = await createGuardedPaymentHeaders({
+      approved: true,
+      protocol: inspection.protocol,
+      official: inspection.official,
+      parsed,
       challenge: paymentRequired || wwwAuthenticate,
+      resourceUrl: spec.url.toString(),
+      signer: ctx.signer,
     });
   } catch (error) {
     ctx.guard.release(reservation.id);
-    appendReceipt(receiptBase(tool, spec.url, { outcome: "rejected", reason: "signer_failed", ...fields }), ctx.env);
-    return { isError: true, text: JSON.stringify({ error: "signer_failed", detail: error.message || "signer_failed" }) };
+    const reason = error.code === "signer_failed" || error.code === "payment_adapter_failed" || error.code === "spend_guard"
+      ? error.code
+      : "signer_failed";
+    appendReceipt(receiptBase(tool, spec.url, { outcome: "rejected", reason, ...fields }), ctx.env);
+    const detail = error.cause && error.cause.message ? error.cause.message : (error.message || reason);
+    return { isError: true, text: JSON.stringify({ error: reason === "spend_guard" ? "spend_guard" : "signer_failed", detail }) };
   }
 
-  const paymentHeaders = filterPaymentHeaders(signed && (signed.headers || signed));
   if (!Object.keys(paymentHeaders).length) {
     ctx.guard.release(reservation.id);
     appendReceipt(receiptBase(tool, spec.url, { outcome: "rejected", reason: "signer_headers_missing", ...fields }), ctx.env);

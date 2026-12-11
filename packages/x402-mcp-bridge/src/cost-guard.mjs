@@ -28,15 +28,22 @@ function dayKey(date) {
 export function createCostGuard({
   maxPerCallUsd = null,
   maxDailyUsd = null,
+  maxSessionUsd = null,
   allowHosts = null,
+  allowRecipients = null,
   now = () => new Date(),
   directory = null,
 } = {}) {
   const perCall = maxPerCallUsd == null ? null : asMicros(maxPerCallUsd);
   const daily = maxDailyUsd == null ? null : asMicros(maxDailyUsd);
+  const sessionCap = maxSessionUsd == null ? null : asMicros(maxSessionUsd);
   const hosts = allowHosts == null
     ? null
     : new Set([...allowHosts].map((host) => String(host).toLowerCase()));
+  const recipients = allowRecipients == null
+    ? null
+    : new Set([...allowRecipients].map((recipient) => String(recipient).toLowerCase()));
+  let sessionUsed = 0n;
   const file = directory ? join(directory, "budget.json") : null;
   let state = { day: dayKey(now()), settled: 0n, reserved: 0n };
   const inflight = new Map();
@@ -47,6 +54,7 @@ export function createCostGuard({
       if (saved && saved.day === state.day) {
         state.settled = BigInt(saved.settledMicros || "0");
         state.reserved = BigInt(saved.reservedMicros || "0");
+        sessionUsed = state.reserved;
       }
     } catch {
       // A missing budget file starts at zero for the current UTC day.
@@ -68,6 +76,8 @@ export function createCostGuard({
   function roll() {
     const day = dayKey(now());
     if (day === state.day) return;
+    sessionUsed -= state.reserved;
+    if (sessionUsed < 0n) sessionUsed = 0n;
     state = { day, settled: 0n, reserved: 0n };
     inflight.clear();
     write();
@@ -78,11 +88,19 @@ export function createCostGuard({
     return hosts.has(String(host || "").toLowerCase());
   }
 
-  function decide(amount, host) {
+  function recipientAllowed(recipient) {
+    if (!recipients) return true;
+    if (recipient == null || recipient === "") return false;
+    return recipients.has(String(recipient).toLowerCase());
+  }
+
+  function decide(amount, host, recipient) {
     roll();
     if (!hostAllowed(host)) return { ok: false, reason: "host_denied" };
+    if (!recipientAllowed(recipient)) return { ok: false, reason: "recipient_denied" };
     if (amount == null || amount < 0n) return { ok: false, reason: "unpriced" };
     if (perCall != null && amount > perCall) return { ok: false, reason: "per_call_cap" };
+    if (sessionCap != null && sessionUsed + amount > sessionCap) return { ok: false, reason: "session_cap" };
     if (daily != null && state.settled + state.reserved + amount > daily) return { ok: false, reason: "daily_cap" };
     return { ok: true };
   }
@@ -94,25 +112,28 @@ export function createCostGuard({
       amountUsd: amount == null ? null : microsToUsdString(amount),
       maxPerCallUsd: perCall == null ? null : microsToUsdString(perCall),
       maxDailyUsd: daily == null ? null : microsToUsdString(daily),
+      maxSessionUsd: sessionCap == null ? null : microsToUsdString(sessionCap),
+      sessionUsd: microsToUsdString(sessionUsed),
       settledUsd: microsToUsdString(state.settled),
       reservedUsd: microsToUsdString(state.reserved),
     };
   }
 
-  function reserve({ amountUsdMicros, host }) {
+  function reserve({ amountUsdMicros, host, recipient = null }) {
     const amount = amountUsdMicros == null ? null : BigInt(amountUsdMicros);
-    const decision = decide(amount, host);
+    const decision = decide(amount, host, recipient);
     if (!decision.ok) return details(amount, decision.reason);
     const id = randomUUID();
     state.reserved += amount;
+    sessionUsed += amount;
     inflight.set(id, amount);
     write();
     return { ok: true, id, amountUsd: microsToUsdString(amount) };
   }
 
-  function evaluate({ amountUsdMicros, host }) {
+  function evaluate({ amountUsdMicros, host, recipient = null }) {
     const amount = amountUsdMicros == null ? null : BigInt(amountUsdMicros);
-    const decision = decide(amount, host);
+    const decision = decide(amount, host, recipient);
     if (!decision.ok) return details(amount, decision.reason);
     return { ok: true, amountUsd: microsToUsdString(amount) };
   }
@@ -132,6 +153,8 @@ export function createCostGuard({
     if (amount == null) return { ok: false, reason: "unknown_reservation" };
     inflight.delete(id);
     state.reserved -= amount;
+    sessionUsed -= amount;
+    if (sessionUsed < 0n) sessionUsed = 0n;
     write();
     return { ok: true };
   }
@@ -142,8 +165,9 @@ export function createCostGuard({
       day: state.day,
       settledUsd: microsToUsdString(state.settled),
       reservedUsd: microsToUsdString(state.reserved),
+      sessionUsd: microsToUsdString(sessionUsed),
     };
   }
 
-  return { reserve, evaluate, commit, release, snapshot, hostAllowed };
+  return { reserve, evaluate, commit, release, snapshot, hostAllowed, recipientAllowed };
 }
