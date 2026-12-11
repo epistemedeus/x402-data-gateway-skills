@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-five-hop-open",
+  "note": "Synthetic fixture. Page strings and click id strings match. Signature-Agent is unverified. Settlement values are absent.",
+  "hops": [
+    {
+      "hop_id": "hop-gsc-guide",
+      "kind": "gsc_generative_ai",
+      "sequence": 1,
+      "synthetic": true,
+      "scope": "generativeAi",
+      "type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "dimension_list_source": "search_help_page",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "ctr"
+      ],
+      "position_included": false,
+      "query_dimension_included": false,
+      "split_control_found": false,
+      "counts": null,
+      "counts_are_measurements": false,
+      "page": "https://fixture.example/guide",
+      "surfaces_named": [
+        "AI Overviews",
+        "AI Mode"
+      ]
+    },
+    {
+      "hop_id": "hop-play-ok",
+      "kind": "play_install_referrer",
+      "sequence": 2,
+      "synthetic": true,
+      "library": "com.android.installreferrer:installreferrer:2.2",
+      "retention_days_on_library_page": 90,
+      "response_name": "OK",
+      "response_value": 0,
+      "server_timestamp_method_on_referrer_details_page": false,
+      "install_version_method_on_referrer_details_page": false,
+      "install_referrer": "utm_source=fixture&utm_medium=fixture&fixture_click_id=fixture-click-1",
+      "referrer_click_timestamp_seconds": 100,
+      "install_begin_timestamp_seconds": 200,
+      "google_play_instant_param": false
+    },
+    {
+      "hop_id": "hop-bot-dictionary",
+      "kind": "web_bot_auth",
+      "sequence": 3,
+      "synthetic": true,
+      "draft_name": "draft-ietf-webbotauth-httpsig-protocol-01",
+      "header_name": "Signature-Agent",
+      "form": "dictionary",
+      "member_url": "https://fixture.example/.well-known/http-message-signatures-directory",
+      "tag": "web-bot-auth",
+      "keyid_present": false,
+      "signature_bytes_included": false,
+      "verification_status": "not_performed",
+      "identity_attached": false,
+      "well_known_path_documented": "/.well-known/http-message-signatures-directory"
+    },
+    {
+      "hop_id": "hop-mcp-handle",
+      "kind": "mcp_correlation",
+      "sequence": 4,
+      "synthetic": true,
+      "protocol_revision": "2026-07-28",
+      "header_spelling": "Mcp-Session-Id",
+      "session_header": "fixture-session-ignored",
+      "session_header_used_for_join": false,
+      "explicit_handle": "fixture-handle-guide",
+      "landing_page": "https://fixture.example/guide",
+      "click_id": "fixture-click-1"
+    },
+    {
+      "hop_id": "hop-x402-shape",
+      "kind": "settlement_shape",
+      "sequence": 5,
+      "synthetic": true,
+      "rail": "x402",
+      "field_set": "settle_response",
+      "event_observed": false,
+      "values_included": false,
+      "http_header": "PAYMENT-RESPONSE",
+      "public_fields": [
+        "success",
+        "errorReason",
+        "errorMessage",
+        "payer",
+        "transaction",
+        "network",
+        "amount",
+        "extensions"
+      ]
+    }
+  ]
+}
