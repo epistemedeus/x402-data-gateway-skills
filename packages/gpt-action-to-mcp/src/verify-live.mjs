@@ -91,6 +91,7 @@ async function runWireChecks(call, manifest, options) {
   }
   const cardOk = card.status === 200
     && cardType.startsWith("application/mcp-server-card+json")
+    && cardType.includes("charset=utf-8")
     && cardJson
     && typeof cardJson.$schema === "string"
     && typeof cardJson.name === "string"
@@ -98,6 +99,13 @@ async function runWireChecks(call, manifest, options) {
     && Boolean(card.headers.etag)
     && card.headers["access-control-allow-origin"] === "*";
   record(checks, "server-card", cardOk, `status ${card.status} type ${cardType}`);
+  const cardHead = await call("HEAD", paths.cardPath);
+  record(
+    checks,
+    "server-card-head",
+    cardHead.status === 200 && cardHead.body === "" && (cardHead.headers["content-type"] || "") === cardType && (cardHead.headers["access-control-allow-methods"] || "") === "GET, HEAD, OPTIONS",
+    `status ${cardHead.status} type ${cardHead.headers["content-type"] || ""}`,
+  );
   if (card.headers.etag) {
     const cached = await call("GET", paths.cardPath, { headers: { "if-none-match": card.headers.etag } });
     record(checks, "server-card-304", cached.status === 304, `status ${cached.status}`);
@@ -106,6 +114,13 @@ async function runWireChecks(call, manifest, options) {
   }
   const legacy = await call("GET", "/.well-known/mcp/server-card.json");
   record(checks, "legacy-card", legacy.status === 200 && legacy.body === card.body, `status ${legacy.status}`);
+  const legacyHead = await call("HEAD", "/.well-known/mcp/server-card.json");
+  record(
+    checks,
+    "legacy-card-head",
+    legacyHead.status === 200 && legacyHead.body === "" && (legacyHead.headers["content-type"] || "") === cardType,
+    `status ${legacyHead.status}`,
+  );
   const catalog = await call("GET", "/.well-known/ai-catalog.json");
   let catalogJson = null;
   try {
@@ -118,8 +133,15 @@ async function runWireChecks(call, manifest, options) {
   record(
     checks,
     "catalog",
-    catalog.status === 200 && catalogType.startsWith("application/ai-catalog+json") && catalogJson?.specVersion === "0.9" && String(catalogUrl).endsWith("/server-card"),
+    catalog.status === 200 && catalogType.startsWith("application/ai-catalog+json") && catalogType.includes("charset=utf-8") && catalogJson?.specVersion === "0.9" && String(catalogUrl).endsWith("/server-card"),
     `status ${catalog.status}`,
+  );
+  const catalogHead = await call("HEAD", "/.well-known/ai-catalog.json");
+  record(
+    checks,
+    "catalog-head",
+    catalogHead.status === 200 && catalogHead.body === "" && (catalogHead.headers["content-type"] || "") === catalogType && (catalogHead.headers["access-control-allow-headers"] || "") === "Accept, Content-Type, If-None-Match",
+    `status ${catalogHead.status} type ${catalogHead.headers["content-type"] || ""}`,
   );
   const init = await call("POST", paths.mcpPath, {
     headers: { "content-type": "application/json" },

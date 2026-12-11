@@ -17,6 +17,24 @@ function cors(res, expose) {
   res.setHeader("Access-Control-Expose-Headers", expose || "ETag");
 }
 
+function discoveryCors() {
+  return {
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET, HEAD, OPTIONS",
+    "access-control-allow-headers": "Accept, Content-Type, If-None-Match",
+    "access-control-expose-headers": "ETag",
+  };
+}
+
+function discoveryDocument(contentType, tag) {
+  return {
+    ...discoveryCors(),
+    "content-type": `${contentType}; charset=utf-8`,
+    etag: tag,
+    "cache-control": "public, max-age=3600",
+  };
+}
+
 function send(res, status, body, headers = {}) {
   const payload = typeof body === "string" ? body : canonicalJson(body);
   res.writeHead(status, {
@@ -71,44 +89,33 @@ export function createMcpServer(manifest, options = {}) {
 
   return createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://127.0.0.1");
+    const legacyPath = "/.well-known/mcp/server-card.json";
+    const legacy = options.legacyCard === true && url.pathname === legacyPath;
+    const discovery = url.pathname === cardPath || url.pathname === catalogPath || legacy;
     cors(res, url.pathname === mcpPath ? EXPOSE : "ETag");
     if (req.method === "OPTIONS") {
-      res.writeHead(204);
+      if (discovery) res.writeHead(204, discoveryCors());
+      else res.writeHead(204);
       res.end();
       return;
     }
-    const legacy = options.legacyCard === true && url.pathname === "/.well-known/mcp/server-card.json";
-    if ((url.pathname === cardPath || legacy) && req.method === "GET") {
+    if ((url.pathname === cardPath || legacy) && (req.method === "GET" || req.method === "HEAD")) {
       if (matchEtag(req.headers["if-none-match"], card.etag)) {
         res.writeHead(304, {
+          ...discoveryCors(),
           etag: card.etag,
           "cache-control": "public, max-age=3600",
-          "access-control-allow-origin": "*",
-          "access-control-expose-headers": "ETag",
         });
         res.end();
         return;
       }
-      res.writeHead(200, {
-        "content-type": "application/mcp-server-card+json",
-        etag: card.etag,
-        "cache-control": "public, max-age=3600",
-        "access-control-allow-origin": "*",
-        "access-control-allow-methods": "GET",
-        "access-control-allow-headers": "Content-Type, If-None-Match",
-        "access-control-expose-headers": "ETag",
-      });
-      res.end(card.body);
+      res.writeHead(200, discoveryDocument("application/mcp-server-card+json", card.etag));
+      res.end(req.method === "HEAD" ? undefined : card.body);
       return;
     }
-    if (url.pathname === catalogPath && req.method === "GET") {
-      res.writeHead(200, {
-        "content-type": "application/ai-catalog+json",
-        etag: catalog.etag,
-        "cache-control": "public, max-age=3600",
-        "access-control-allow-origin": "*",
-      });
-      res.end(catalog.body);
+    if (url.pathname === catalogPath && (req.method === "GET" || req.method === "HEAD")) {
+      res.writeHead(200, discoveryDocument("application/ai-catalog+json", catalog.etag));
+      res.end(req.method === "HEAD" ? undefined : catalog.body);
       return;
     }
     if (url.pathname !== mcpPath) {

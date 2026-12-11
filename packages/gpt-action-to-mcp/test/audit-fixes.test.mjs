@@ -254,7 +254,7 @@ test("custom public URL is live-verified on node, worker, and vercel", async () 
       headers: { "x-forwarded-uri": "/v2/mcp/server-card" },
     }), {}, bundle.manifest, assets);
     assert.equal(rewritten.status, 200);
-    assert.equal(rewritten.headers.get("content-type"), "application/mcp-server-card+json");
+    assert.equal(rewritten.headers.get("content-type"), "application/mcp-server-card+json; charset=utf-8");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

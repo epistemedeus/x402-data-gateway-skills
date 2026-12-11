@@ -72,7 +72,7 @@ test("streamable http server exposes discovery, hints, baggage, and payment", as
   try {
     const card = await httpCall(port, "GET", "/mcp/server-card");
     assert.equal(card.status, 200);
-    assert.equal(card.headers["content-type"], "application/mcp-server-card+json");
+    assert.equal(card.headers["content-type"], "application/mcp-server-card+json; charset=utf-8");
     assert.equal(card.body.includes("sellerPull"), true);
     assert.equal(card.body.includes("payTo"), false);
     const cached = await httpCall(port, "GET", "/mcp/server-card", {
@@ -85,7 +85,7 @@ test("streamable http server exposes discovery, hints, baggage, and payment", as
     assert.equal(weak.status, 304);
     const catalog = await httpCall(port, "GET", "/.well-known/ai-catalog.json");
     assert.equal(catalog.status, 200);
-    assert.equal(catalog.headers["content-type"], "application/ai-catalog+json");
+    assert.equal(catalog.headers["content-type"], "application/ai-catalog+json; charset=utf-8");
     assert.equal(JSON.parse(catalog.body).specVersion, "0.9");
     assert.equal(JSON.parse(card.body).specVersion, undefined);
     const old = await httpCall(port, "GET", "/.well-known/mcp/server-card.json");

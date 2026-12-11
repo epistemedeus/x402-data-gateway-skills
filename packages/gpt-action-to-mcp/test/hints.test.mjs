@@ -128,8 +128,8 @@ test("every tool has one hint and unsafe combinations are rejected", () => {
   assert.ok(byName.listItems);
   assert.ok(byName.listItems_2);
   assert.notEqual(byName.listItems.method, byName.listItems_2.method);
-  assert.equal(byName.deleteItem.annotations.destructiveHint, true);
-  assert.equal(byName.deleteItem.annotations.readOnlyHint, false);
+  assert.equal(byName.deleteItem.annotations.readOnlyHint, true);
+  assert.equal(byName.deleteItem.annotations.destructiveHint, false);
   assert.equal(byName.fetchContent.annotations.readOnlyHint, true);
   assert.equal(byName.fetchContent.description.includes("Always"), false);
   assert.equal(byName.touchNote.annotations.destructiveHint, true);

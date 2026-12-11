@@ -74,16 +74,22 @@ function discoveryPaths(manifest) {
   };
 }
 
-function cardHeaders(assets, path, mcpPath, etag) {
-  return withCors({
-    "content-type": "application/mcp-server-card+json",
+function discoveryCors() {
+  return {
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET, HEAD, OPTIONS",
+    "access-control-allow-headers": "Accept, Content-Type, If-None-Match",
+    "access-control-expose-headers": "ETag",
+  };
+}
+
+function discoveryDocument(contentType, etag) {
+  return {
+    ...discoveryCors(),
+    "content-type": `${contentType}; charset=utf-8`,
     etag,
     "cache-control": "public, max-age=3600",
-    "access-control-allow-origin": "*",
-    "access-control-allow-methods": "GET, HEAD",
-    "access-control-allow-headers": "Content-Type, If-None-Match",
-    "access-control-expose-headers": "ETag",
-  }, path, mcpPath);
+  };
 }
 
 function jsonRpc(id, result, baggage) {
@@ -171,26 +177,27 @@ export async function handleRequest(request, env, manifest, assets) {
   const paths = discoveryPaths(manifest);
   const method = request.method || "GET";
   const path = routePath(request);
+  const discovery = path === paths.cardPath || path === paths.catalogPath || path === paths.legacyPath;
   if (method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders(path, paths.mcpPath) });
+    const headers = discovery ? discoveryCors() : corsHeaders(path, paths.mcpPath);
+    return new Response(null, { status: 204, headers });
   }
   if ((path === paths.cardPath || path === paths.legacyPath) && (method === "GET" || method === "HEAD")) {
     const inm = request.headers.get("if-none-match");
     if (matchEtag(inm, assets.cardEtag)) {
       return new Response(null, {
         status: 304,
-        headers: cardHeaders(assets, path, paths.mcpPath, assets.cardEtag),
+        headers: {
+          ...discoveryCors(),
+          etag: assets.cardEtag,
+          "cache-control": "public, max-age=3600",
+        },
       });
     }
-    return textResponse(200, method === "HEAD" ? null : assets.cardBody, cardHeaders(assets, path, paths.mcpPath, assets.cardEtag));
+    return textResponse(200, method === "HEAD" ? null : assets.cardBody, discoveryDocument("application/mcp-server-card+json", assets.cardEtag));
   }
   if (path === paths.catalogPath && (method === "GET" || method === "HEAD")) {
-    return textResponse(200, method === "HEAD" ? null : assets.catalogBody, withCors({
-      "content-type": "application/ai-catalog+json",
-      etag: assets.catalogEtag,
-      "cache-control": "public, max-age=3600",
-      "access-control-allow-origin": "*",
-    }, path, paths.mcpPath));
+    return textResponse(200, method === "HEAD" ? null : assets.catalogBody, discoveryDocument("application/ai-catalog+json", assets.catalogEtag));
   }
   if (path !== paths.mcpPath) {
     return jsonResponse(404, { error: "not-found" }, withCors({}, path, paths.mcpPath));

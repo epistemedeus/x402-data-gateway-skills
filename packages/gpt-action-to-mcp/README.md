@@ -23,7 +23,7 @@ Owner API keys stay in runtime environment variables such as `UPSTREAM_HEADER_NA
 ## What you get
 
 - A Streamable HTTP MCP endpoint at the path of the public URL.
-- `GET <mcp-url>/server-card` with `Content-Type: application/mcp-server-card+json`.
+- `GET` or `HEAD <mcp-url>/server-card` with `Content-Type: application/mcp-server-card+json; charset=utf-8`.
 - `GET /.well-known/ai-catalog.json`.
 - `GET /.well-known/mcp/server-card.json` on the emitted server, with the same body as the canonical card.
 - A tool for each HTTP operation, with a title and either `readOnlyHint` or `destructiveHint`.
