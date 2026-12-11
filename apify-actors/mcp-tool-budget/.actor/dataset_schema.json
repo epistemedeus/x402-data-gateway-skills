@@ -1,0 +1,84 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "url",
+      "final_url",
+      "ok",
+      "tool_count",
+      "tools_list_bytes",
+      "estimated_tokens",
+      "bloat_grade",
+      "largest_tools",
+      "page_count",
+      "server_name",
+      "server_version",
+      "protocol_version",
+      "compact_reference",
+      "wire_check",
+      "action",
+      "http_status",
+      "charged",
+      "error",
+      "error_detail",
+      "fetched_at"
+    ],
+    "properties": {
+      "url": { "type": "string" },
+      "final_url": { "type": ["string", "null"] },
+      "ok": { "type": "boolean" },
+      "tool_count": { "type": ["integer", "null"] },
+      "tools_list_bytes": { "type": ["integer", "null"] },
+      "estimated_tokens": { "type": ["integer", "null"] },
+      "bloat_grade": { "type": ["string", "null"] },
+      "largest_tools": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "bytes", "estimated_tokens"],
+          "properties": {
+            "name": { "type": "string" },
+            "bytes": { "type": "integer" },
+            "estimated_tokens": { "type": "integer" }
+          }
+        }
+      },
+      "page_count": { "type": ["integer", "null"] },
+      "server_name": { "type": ["string", "null"] },
+      "server_version": { "type": ["string", "null"] },
+      "protocol_version": { "type": ["string", "null"] },
+      "compact_reference": { "type": "string" },
+      "wire_check": { "type": "string" },
+      "action": { "type": "string" },
+      "http_status": { "type": ["integer", "null"] },
+      "charged": { "type": "boolean" },
+      "error": { "type": ["string", "null"] },
+      "error_detail": { "type": ["string", "null"] },
+      "fetched_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per MCP server with the tool count, the tools/list byte size, the estimated tokens, and the bloat grade.",
+      "transformation": {
+        "fields": ["url", "tool_count", "tools_list_bytes", "estimated_tokens", "bloat_grade", "charged", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "tool_count": { "label": "Tools", "format": "number" },
+          "tools_list_bytes": { "label": "Bytes", "format": "number" },
+          "estimated_tokens": { "label": "Tokens", "format": "number" },
+          "bloat_grade": { "label": "Bloat", "format": "text" },
+          "charged": { "label": "Charged", "format": "boolean" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}
