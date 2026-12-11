@@ -160,6 +160,7 @@ repository is the source route, not an Open WebUI Community listing.
 | `company-enrich` | Company, contact, infrastructure, and AI-readiness evidence | `/enrich` |
 | `wallet-enrich` | Base wallet and contract profiling | `/wallet-enrich` |
 | `web-extract` | Live walletless first use for structured extraction or bounded Markdown with supported tables; separate paid routes | `/extract`, `/extract/batch`, `/read` |
+| `public-page-markdown` | Free Markdown for any public URL. The agent sends `X-Agent-Ref` and stops on the free-call headers. | `GET /md/<url>`. High volume or structured extraction uses `GET /read` at $0.005, Apify `epistemedeus/ai-web-markdown-lead-extractor`, or `https://agents.samedaydesk.com/mcp/compact`. |
 | `repo-security-scan` | Static pre-install repository risk evidence | `/scan` |
 | `schema-generate` | JSON-LD generation and structured-data gap analysis | `/schemaforge` |
 | `deep-audit` | Combined company and AI-search-readiness audit | `/deep-audit` |

@@ -101,6 +101,14 @@
       "note": "Source resolution and frozen normalization have independent contract tests, not a merchant recipe."
     },
     {
+      "skill": "public-page-markdown",
+      "status": "independent_contract_tests",
+      "tests": [
+        "tests/public-page-markdown.test.mjs"
+      ],
+      "note": "Free public page Markdown uses GET /md and sends X-Agent-Ref. The command does not sign a payment."
+    },
+    {
       "skill": "received-useful-work",
       "status": "independent_contract_tests",
       "tests": [
@@ -249,6 +257,18 @@
       "status": "candidate",
       "cell": "reserve",
       "note": "Public unpaid x402 wire watch. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "webmcp-lint",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid WebMCP lint. Python unittest, not a merchant recipe."
+    },
+    {
+      "skill": "mpp-and-ucp-check",
+      "status": "candidate",
+      "cell": "reserve",
+      "note": "Public unpaid MPP and UCP check. Python unittest, not a merchant recipe."
     }
   ]
 }

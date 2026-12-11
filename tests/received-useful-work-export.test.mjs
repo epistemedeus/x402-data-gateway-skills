@@ -65,7 +65,7 @@ function rejectDrift(expected, actual) {
 
 test('catalog skills stay in place beside the additive export', () => {
   const names = fs.readdirSync(new URL('skills/', root)).sort();
-  assert.deepEqual(names, [...catalog, 'a2a-card-lint', 'acp-feed-lint', 'agent-storefront-lint', 'ein-llc-activation-continuation', 'lockfile-defect-report', 'mcp-registry-lint', 'mcp-wire-check', 'neomorphic-lab-doctor', 'public-careers-board', 'received-useful-work', 'samedaydesk-task-result', 'x402-cors-and-tags-check', 'x402-wire-watch'].sort());
+  assert.deepEqual(names, [...catalog, 'a2a-card-lint', 'acp-feed-lint', 'agent-storefront-lint', 'ein-llc-activation-continuation', 'lockfile-defect-report', 'mcp-registry-lint', 'mcp-wire-check', 'mpp-and-ucp-check', 'neomorphic-lab-doctor', 'public-careers-board', 'public-page-markdown', 'received-useful-work', 'samedaydesk-task-result', 'webmcp-lint', 'x402-bazaar-check', 'x402-cors-and-tags-check', 'x402-wire-watch'].sort());
   for (const name of catalog) {
     assert.equal(fs.existsSync(new URL(`skills/${name}/SKILL.md`, root)), true, name);
   }
