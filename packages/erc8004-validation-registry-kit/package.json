@@ -1,0 +1,32 @@
+{
+  "name": "@neomorphic/erc8004-validation-registry-kit",
+  "version": "1.0.0",
+  "description": "Pure JavaScript ABI kit for the ERC-8004 validation registry and an unsigned first-validator ceremony pack.",
+  "type": "module",
+  "license": "(MIT OR CC0-1.0)",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "erc8004-validation-registry-kit": "./bin/erc8004-validation-registry-kit.mjs"
+  },
+  "files": [
+    "LICENSE-CC0",
+    "LICENSE-MIT",
+    "README.md",
+    "SHA256SUMS.json",
+    "bin",
+    "schema",
+    "scripts",
+    "src",
+    "templates"
+  ],
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
