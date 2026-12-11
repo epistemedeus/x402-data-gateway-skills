@@ -99,6 +99,7 @@ test('public-page-markdown frontmatter, curl, upgrade path, and zero em dashes',
   const readme = read('README.md');
   assert.match(readme, /\| `public-page-markdown` \|/);
   assert.equal(readme.includes(EM), false);
+  assert.ok(readme.startsWith('[![MCP Tool Budget](https://api.neomorphic.io/api/lab/v1/mcp-budget-badge.svg?url=https%3A%2F%2Fagents.samedaydesk.com%2Fmcp%2Fcompact)](https://api.neomorphic.io/api/lab/v1/mcp-budget?url=https%3A%2F%2Fagents.samedaydesk.com%2Fmcp%2Fcompact)\n'));
   const testText = read('tests/public-page-markdown.test.mjs');
   assert.equal(testText.includes(EM), false);
   assert.equal(testText.includes(EN), false);
