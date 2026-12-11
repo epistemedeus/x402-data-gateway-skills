@@ -1,0 +1,30 @@
+{
+  "name": "gpt-action-to-mcp",
+  "version": "0.1.0",
+  "description": "Convert an OpenAPI action document into a Streamable HTTP MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "gpt-action-to-mcp": "./bin/gpt-action-to-mcp.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "context7.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node ./bin/gpt-action-to-mcp.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.8.3"
+  }
+}
