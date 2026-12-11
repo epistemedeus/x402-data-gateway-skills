@@ -1,0 +1,18 @@
+{
+  "projectTitle": "x402 MCP Bridge",
+  "description": "Local stdio and loopback HTTP MCP server that calls x402 and MPP APIs from Claude Desktop, Cursor, and Windsurf. Dry-run quotes are the default. Spend caps run before any payment header.",
+  "folders": [
+    "packages/x402-mcp-bridge/src",
+    "packages/x402-mcp-bridge/bin"
+  ],
+  "excludeFolders": [
+    "packages/x402-mcp-bridge/test"
+  ],
+  "rules": [
+    "Default to dry-run until X402_SIGNER_FILE or X402_SIGNER_CMD is set.",
+    "Never pass a private key, seed, or signing secret as a command line argument.",
+    "Reserve the per-call and daily USD caps before attaching a payment header.",
+    "Use the samedaydesk preset for live paid tools and neomorphic for free commons tools.",
+    "Treat a cache hit as a cloned body. A changed schema digest is a cache miss."
+  ]
+}

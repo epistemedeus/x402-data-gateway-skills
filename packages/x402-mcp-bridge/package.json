@@ -1,0 +1,35 @@
+{
+  "name": "@neomorphic/x402-mcp-bridge",
+  "version": "0.1.0",
+  "description": "Local MCP bridge from Claude Desktop, Cursor, and Windsurf to x402 and MPP APIs, with dry-run quotes and spend caps.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Neomorphic",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "x402-mcp-bridge": "./bin/x402-mcp-bridge.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "bin",
+    "context7.json",
+    "src",
+    "test"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node ./bin/x402-mcp-bridge.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
+    "directory": "packages/x402-mcp-bridge"
+  }
+}
