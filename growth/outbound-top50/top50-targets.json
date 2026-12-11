@@ -1,0 +1,1245 @@
+{
+  "posted": false,
+  "pr_submitted": false,
+  "generated_at": "2026-12-11T15:35:17.958Z",
+  "probe": {
+    "methods": [
+      "GET"
+    ],
+    "head_supported": true,
+    "user_agent": "SameDayDeskReadOnly/1.0 (contact@samedaydesk.com)",
+    "requests": {
+      "get": 437,
+      "head": 0
+    }
+  },
+  "counts": {
+    "x402-payment": 25,
+    "a2a-erc8004": 1,
+    "mcp-discovery": 24
+  },
+  "targets": [
+    {
+      "rank": 1,
+      "project_name": "Convert Guru",
+      "domain_or_repo": "convert.guru",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://convert.guru/api/x402/v1/detect-file-type -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://convert.guru/api/x402/v1/detect-file-type. PAYMENT-REQUIRED value is 8584 bytes, over 8192.",
+      "contact_surfaces": {
+        "website": "https://convert.guru"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://convert.guru/api/x402/v1/detect-file-type keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 8584 bytes.",
+      "draft_outreach_message": "Convert Guru can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://convert.guru/api/x402/v1/detect-file-type to 6500 bytes or fewer.\n\nI requested it today. GET https://convert.guru/api/x402/v1/detect-file-type -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://convert.guru/api/x402/v1/detect-file-type. PAYMENT-REQUIRED value is 8584 bytes, over 8192.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://convert.guru/api/x402/v1/detect-file-type",
+        "final_url": "https://convert.guru/api/x402/v1/detect-file-type",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.782Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 2,
+      "project_name": "Geoprimitives",
+      "domain_or_repo": "api.geoprimitives.dev",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.geoprimitives.dev/v1/marine/depth -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://api.geoprimitives.dev/v1/marine/depth. PAYMENT-REQUIRED value is 12636 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.geoprimitives.dev"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.geoprimitives.dev/v1/marine/depth keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 12636 bytes.\nAlso send Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE.",
+      "draft_outreach_message": "Geoprimitives can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://api.geoprimitives.dev/v1/marine/depth to 6500 bytes or fewer.\n\nI requested it today. GET https://api.geoprimitives.dev/v1/marine/depth -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://api.geoprimitives.dev/v1/marine/depth. PAYMENT-REQUIRED value is 12636 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.geoprimitives.dev/v1/marine/depth",
+        "final_url": "https://api.geoprimitives.dev/v1/marine/depth",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.307Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 3,
+      "project_name": "Klima Labs",
+      "domain_or_repo": "x402.klimalabs.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://x402.klimalabs.com/api/catalog -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://x402.klimalabs.com/api/catalog. PAYMENT-REQUIRED value is 11560 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://x402.klimalabs.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://x402.klimalabs.com/api/catalog keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 11560 bytes.\nAlso send Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE.",
+      "draft_outreach_message": "Klima Labs can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://x402.klimalabs.com/api/catalog to 6500 bytes or fewer.\n\nI requested it today. GET https://x402.klimalabs.com/api/catalog -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://x402.klimalabs.com/api/catalog. PAYMENT-REQUIRED value is 11560 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://x402.klimalabs.com/api/catalog",
+        "final_url": "https://x402.klimalabs.com/api/catalog",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.867Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 4,
+      "project_name": "Otto AI",
+      "domain_or_repo": "x402.ottoai.services",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://x402.ottoai.services/crypto-news -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment_required\", final https://x402.ottoai.services/crypto-news. PAYMENT-REQUIRED value is 10600 bytes, over 8192.",
+      "contact_surfaces": {
+        "website": "https://x402.ottoai.services"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://x402.ottoai.services/crypto-news keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 10600 bytes.",
+      "draft_outreach_message": "Otto AI can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://x402.ottoai.services/crypto-news to 6500 bytes or fewer.\n\nI requested it today. GET https://x402.ottoai.services/crypto-news -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment_required\", final https://x402.ottoai.services/crypto-news. PAYMENT-REQUIRED value is 10600 bytes, over 8192.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://x402.ottoai.services/crypto-news",
+        "final_url": "https://x402.ottoai.services/crypto-news",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.165Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 5,
+      "project_name": "Readfetch",
+      "domain_or_repo": "readfetch.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://readfetch.com/v1/fetch -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://readfetch.com/v1/fetch. PAYMENT-REQUIRED value is 8672 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://readfetch.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://readfetch.com/v1/fetch keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 8672 bytes.\nAlso send Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE.",
+      "draft_outreach_message": "Readfetch can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://readfetch.com/v1/fetch to 6500 bytes or fewer.\n\nI requested it today. GET https://readfetch.com/v1/fetch -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://readfetch.com/v1/fetch. PAYMENT-REQUIRED value is 8672 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://readfetch.com/v1/fetch",
+        "final_url": "https://readfetch.com/v1/fetch",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.382Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 6,
+      "project_name": "x402 Atlas",
+      "domain_or_repo": "hotels.use.x402atlas.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://hotels.use.x402atlas.com/search -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment_required\", final https://hotels.use.x402atlas.com/search. PAYMENT-REQUIRED value is 11396 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://hotels.use.x402atlas.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://hotels.use.x402atlas.com/search keep HTTP 402 and shrink PAYMENT-REQUIRED to 6500 bytes or fewer before base64. The live value is 11396 bytes.\nAlso send Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE.",
+      "draft_outreach_message": "x402 Atlas can keep paid agent calls working by shrinking the PAYMENT-REQUIRED header on https://hotels.use.x402atlas.com/search to 6500 bytes or fewer.\n\nI requested it today. GET https://hotels.use.x402atlas.com/search -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment_required\", final https://hotels.use.x402atlas.com/search. PAYMENT-REQUIRED value is 11396 bytes, over 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://hotels.use.x402atlas.com/search",
+        "final_url": "https://hotels.use.x402atlas.com/search",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.265Z"
+      },
+      "value_score": 158
+    },
+    {
+      "rank": 7,
+      "project_name": "API XPay",
+      "domain_or_repo": "www.api-xpay.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://www.api-xpay.com/x402/quote -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"PAYMENT-SIGNATURE header is required\", final https://www.api-xpay.com/x402/quote. Access-Control-Allow-Origin is missing.",
+      "contact_surfaces": {
+        "website": "https://www.api-xpay.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://www.api-xpay.com/x402/quote keep HTTP 402 and send Access-Control-Allow-Origin: *.",
+      "draft_outreach_message": "API XPay can let a browser agent read the payment terms on https://www.api-xpay.com/x402/quote by sending Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://www.api-xpay.com/x402/quote -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"PAYMENT-SIGNATURE header is required\", final https://www.api-xpay.com/x402/quote. Access-Control-Allow-Origin is missing.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://www.api-xpay.com/x402/quote",
+        "final_url": "https://www.api-xpay.com/x402/quote",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.623Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 8,
+      "project_name": "Apify",
+      "domain_or_repo": "agi.apify.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://agi.apify.com/protocols/x402/prepaid-tokens -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"PAYMENT-SIGNATURE header is required.\", final https://agi.apify.com/protocols/x402/prepaid-tokens. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://agi.apify.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://agi.apify.com/protocols/x402/prepaid-tokens keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Apify can let a browser agent read the payment terms on https://agi.apify.com/protocols/x402/prepaid-tokens by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://agi.apify.com/protocols/x402/prepaid-tokens -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"PAYMENT-SIGNATURE header is required.\", final https://agi.apify.com/protocols/x402/prepaid-tokens. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+        "final_url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.393Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 9,
+      "project_name": "Apitoll",
+      "domain_or_repo": "crypto.apitoll.cloud",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://crypto.apitoll.cloud/v1/crypto/perps -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"payment_required\", final https://crypto.apitoll.cloud/v1/crypto/perps. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://crypto.apitoll.cloud"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://crypto.apitoll.cloud/v1/crypto/perps keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Apitoll can let a browser agent read the payment terms on https://crypto.apitoll.cloud/v1/crypto/perps by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://crypto.apitoll.cloud/v1/crypto/perps -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"payment_required\", final https://crypto.apitoll.cloud/v1/crypto/perps. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://crypto.apitoll.cloud/v1/crypto/perps",
+        "final_url": "https://crypto.apitoll.cloud/v1/crypto/perps",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.653Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 10,
+      "project_name": "Bitrefill",
+      "domain_or_repo": "api.bitrefill.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.bitrefill.com/x402/gift-cards/search -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.bitrefill.com/x402/gift-cards/search. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.bitrefill.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.bitrefill.com/x402/gift-cards/search keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Bitrefill can let a browser agent read the payment terms on https://api.bitrefill.com/x402/gift-cards/search by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.bitrefill.com/x402/gift-cards/search -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.bitrefill.com/x402/gift-cards/search. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.bitrefill.com/x402/gift-cards/search",
+        "final_url": "https://api.bitrefill.com/x402/gift-cards/search",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.681Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 11,
+      "project_name": "Blockrun",
+      "domain_or_repo": "blockrun.ai",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://blockrun.ai/api/v1/chat/completions -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment Required\", final https://blockrun.ai/api/v1/chat/completions. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://blockrun.ai"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://blockrun.ai/api/v1/chat/completions keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Blockrun can let a browser agent read the payment terms on https://blockrun.ai/api/v1/chat/completions by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://blockrun.ai/api/v1/chat/completions -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment Required\", final https://blockrun.ai/api/v1/chat/completions. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://blockrun.ai/api/v1/chat/completions",
+        "final_url": "https://blockrun.ai/api/v1/chat/completions",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.459Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 12,
+      "project_name": "Brave Search",
+      "domain_or_repo": "search.agent.s.brave.app",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://search.agent.s.brave.app/res/v1/llm/context?q=rust -> HTTP 402 Payment Required, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://search.agent.s.brave.app/res/v1/llm/context?q=rust. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://search.agent.s.brave.app"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://search.agent.s.brave.app/res/v1/llm/context?q=rust keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Brave Search can let a browser agent read the payment terms on https://search.agent.s.brave.app/res/v1/llm/context?q=rust by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://search.agent.s.brave.app/res/v1/llm/context?q=rust -> HTTP 402 Payment Required, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://search.agent.s.brave.app/res/v1/llm/context?q=rust. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://search.agent.s.brave.app/res/v1/llm/context?q=rust",
+        "final_url": "https://search.agent.s.brave.app/res/v1/llm/context?q=rust",
+        "http_status": 402,
+        "content_type": "",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.635Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 13,
+      "project_name": "CheapTokens",
+      "domain_or_repo": "cheaptokens.ai",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://cheaptokens.ai/api/buy -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://cheaptokens.ai/api/buy. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://cheaptokens.ai"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://cheaptokens.ai/api/buy keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "CheapTokens can let a browser agent read the payment terms on https://cheaptokens.ai/api/buy by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://cheaptokens.ai/api/buy -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://cheaptokens.ai/api/buy. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://cheaptokens.ai/api/buy",
+        "final_url": "https://cheaptokens.ai/api/buy",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.442Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 14,
+      "project_name": "Clash of Coins",
+      "domain_or_repo": "x402.clashofcoins.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://x402.clashofcoins.com/shop/x402/buy -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://x402.clashofcoins.com/shop/x402/buy. Access-Control-Allow-Origin is missing.",
+      "contact_surfaces": {
+        "website": "https://x402.clashofcoins.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://x402.clashofcoins.com/shop/x402/buy keep HTTP 402 and send Access-Control-Allow-Origin: *.",
+      "draft_outreach_message": "Clash of Coins can let a browser agent read the payment terms on https://x402.clashofcoins.com/shop/x402/buy by sending Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://x402.clashofcoins.com/shop/x402/buy -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://x402.clashofcoins.com/shop/x402/buy. Access-Control-Allow-Origin is missing.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://x402.clashofcoins.com/shop/x402/buy",
+        "final_url": "https://x402.clashofcoins.com/shop/x402/buy",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.837Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 15,
+      "project_name": "CoinGecko",
+      "domain_or_repo": "pro-api.coingecko.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools. PAYMENT-REQUIRED value is 6644 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is *. Access-Control-Expose-Headers is link, per-page, total and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://pro-api.coingecko.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "CoinGecko can let a browser agent read the payment terms on https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools. PAYMENT-REQUIRED value is 6644 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is *. Access-Control-Expose-Headers is link, per-page, total and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+        "final_url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.547Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 16,
+      "project_name": "CrawlWitness",
+      "domain_or_repo": "api.crawlwitness.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.crawlwitness.com/v1/can-use -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.crawlwitness.com/v1/can-use. PAYMENT-REQUIRED value is 7356 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.crawlwitness.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.crawlwitness.com/v1/can-use keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "CrawlWitness can let a browser agent read the payment terms on https://api.crawlwitness.com/v1/can-use by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.crawlwitness.com/v1/can-use -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.crawlwitness.com/v1/can-use. PAYMENT-REQUIRED value is 7356 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.crawlwitness.com/v1/can-use",
+        "final_url": "https://api.crawlwitness.com/v1/can-use",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.943Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 17,
+      "project_name": "Financial Datasets",
+      "domain_or_repo": "api.financialdatasets.ai",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.financialdatasets.ai/prices -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://api.financialdatasets.ai/prices. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.financialdatasets.ai"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.financialdatasets.ai/prices keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Financial Datasets can let a browser agent read the payment terms on https://api.financialdatasets.ai/prices by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.financialdatasets.ai/prices -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://api.financialdatasets.ai/prices. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.financialdatasets.ai/prices",
+        "final_url": "https://api.financialdatasets.ai/prices",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.778Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 18,
+      "project_name": "Flashpoint",
+      "domain_or_repo": "api.flashpoint.ai",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.flashpoint.ai/mcp -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"X-PAYMENT header required\", final https://api.flashpoint.ai/mcp. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.flashpoint.ai"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.flashpoint.ai/mcp keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Flashpoint can let a browser agent read the payment terms on https://api.flashpoint.ai/mcp by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.flashpoint.ai/mcp -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"X-PAYMENT header required\", final https://api.flashpoint.ai/mcp. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.flashpoint.ai/mcp",
+        "final_url": "https://api.flashpoint.ai/mcp",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.703Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 19,
+      "project_name": "Glassnode",
+      "domain_or_repo": "x402.glassnode.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://x402.glassnode.com/v1/metrics/market/mvrv -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://x402.glassnode.com/v1/metrics/market/mvrv. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://x402.glassnode.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://x402.glassnode.com/v1/metrics/market/mvrv keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Glassnode can let a browser agent read the payment terms on https://x402.glassnode.com/v1/metrics/market/mvrv by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://x402.glassnode.com/v1/metrics/market/mvrv -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://x402.glassnode.com/v1/metrics/market/mvrv. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://x402.glassnode.com/v1/metrics/market/mvrv",
+        "final_url": "https://x402.glassnode.com/v1/metrics/market/mvrv",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.006Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 20,
+      "project_name": "Kadec0",
+      "domain_or_repo": "api.kadec0.xyz",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.kadec0.xyz/v1/startup-domain-check -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://api.kadec0.xyz/v1/startup-domain-check. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.kadec0.xyz"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.kadec0.xyz/v1/startup-domain-check keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Kadec0 can let a browser agent read the payment terms on https://api.kadec0.xyz/v1/startup-domain-check by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.kadec0.xyz/v1/startup-domain-check -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://api.kadec0.xyz/v1/startup-domain-check. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.kadec0.xyz/v1/startup-domain-check",
+        "final_url": "https://api.kadec0.xyz/v1/startup-domain-check",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.902Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 21,
+      "project_name": "humancollab",
+      "domain_or_repo": "humancollab.si",
+      "channel_category": "a2a-erc8004",
+      "observed_live_failure": "GET https://humancollab.si/.well-known/agent-card.json HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:35:02 GMT, body \"Payment required\", final https://humancollab.si/.well-known/agent-card.json",
+      "contact_surfaces": {
+        "website": "https://humancollab.si"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "GET https://humancollab.si/.well-known/agent-card.json returned HTTP 402, so other agents cannot read the card. Serve that URL as HTTP 200 JSON. Put payment on the task call.\nServe JSON at https://humancollab.si/.well-known/agent-card.json with HTTP 200 and Content-Type application/json.\n{\n  \"name\": \"humancollab\",\n  \"url\": \"https://humancollab.si\",\n  \"version\": \"1.0.0\",\n  \"skills\": [\n    {\n      \"id\": \"primary\",\n      \"name\": \"Primary task\",\n      \"description\": \"The job this agent completes.\"\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false\n  },\n  \"defaultInputModes\": [\n    \"text/plain\"\n  ],\n  \"defaultOutputModes\": [\n    \"application/json\"\n  ]\n}",
+      "draft_outreach_message": "humancollab can be discovered if https://humancollab.si/.well-known/agent-card.json returns the agent card as HTTP 200 JSON. That URL currently returns HTTP 402, so agents cannot read the card.\n\nI requested it today. GET https://humancollab.si/.well-known/agent-card.json HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:35:02 GMT, body \"Payment required\", final https://humancollab.si/.well-known/agent-card.json\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://humancollab.si/.well-known/agent-card.json",
+        "final_url": "https://humancollab.si/.well-known/agent-card.json",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:35:02 GMT",
+        "probed_at": "2026-12-11T15:35:02.439Z"
+      },
+      "value_score": 154
+    },
+    {
+      "rank": 22,
+      "project_name": "Ludo AI Game Assets",
+      "domain_or_repo": "mcp.ludo.ai (Ludo-AI/ludo-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://mcp.ludo.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.ludo.ai/mcp/server-card. The registered remote GET https://mcp.ludo.ai/mcp answered HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.ludo.ai/mcp",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/Ludo-AI/ludo-mcp",
+        "github_issues": "https://github.com/Ludo-AI/ludo-mcp/issues",
+        "maintainer": "Ludo-AI",
+        "website": "https://ludo.ai"
+      },
+      "recommended_samedaydesk_sku": "$349",
+      "bespoke_fix_snippet": "Restore GET/POST https://mcp.ludo.ai/mcp. A probe on Fri, 11 Dec 2026 15:34:49 GMT got HTTP 404 on the card and the remote did not accept an agent call.\nServe this document at https://mcp.ludo.ai/mcp/server-card\nand at https://mcp.ludo.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.ludo/game-assets\",\n  \"title\": \"Ludo AI Game Assets\",\n  \"version\": \"0.16.8\",\n  \"websiteUrl\": \"https://ludo.ai\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://mcp.ludo.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Ludo AI Game Assets can take agent calls again by restoring mcp.ludo.ai and publishing the server card at the URL below.\n\nI requested it today. GET https://mcp.ludo.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.ludo.ai/mcp/server-card. The registered remote GET https://mcp.ludo.ai/mcp answered HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.ludo.ai/mcp\n\nSameDayDesk will ship that fix for $349 (Put your app inside ChatGPT and Claude). It works or we keep fixing it.\nOrder: https://samedaydesk.com/checkout?offer=agent_mcp_server\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://mcp.ludo.ai/mcp/server-card",
+        "final_url": "https://mcp.ludo.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.312Z"
+      },
+      "value_score": 138.5
+    },
+    {
+      "rank": 23,
+      "project_name": "botdirectory.ai",
+      "domain_or_repo": "api.botdirectory.ai (elie222/botdirectory.ai)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.botdirectory.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://api.botdirectory.ai/mcp/server-card. The registered remote GET https://api.botdirectory.ai/mcp answered HTTP 405 Allow POST, DELETE, OPTIONS",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/elie222/botdirectory.ai",
+        "github_issues": "https://github.com/elie222/botdirectory.ai/issues",
+        "maintainer": "elie222",
+        "website": "https://botdirectory.ai/developers/"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.botdirectory.ai/mcp/server-card\nand at https://api.botdirectory.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.botdirectory/botdirectory\",\n  \"title\": \"botdirectory.ai\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://botdirectory.ai/developers/\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.botdirectory.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "botdirectory.ai can be discovered by agents with one JSON document at https://api.botdirectory.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.botdirectory.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://api.botdirectory.ai/mcp/server-card. The registered remote GET https://api.botdirectory.ai/mcp answered HTTP 405 Allow POST, DELETE, OPTIONS\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.botdirectory.ai/mcp/server-card",
+        "final_url": "https://api.botdirectory.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.467Z"
+      },
+      "value_score": 114
+    },
+    {
+      "rank": 24,
+      "project_name": "Synap Memory",
+      "domain_or_repo": "synap-mcp.maximem.ai (maximem-ai/maximem_synap_sdk)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://synap-mcp.maximem.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://synap-mcp.maximem.ai/mcp/server-card. The registered remote GET https://synap-mcp.maximem.ai/mcp answered HTTP 406",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/maximem-ai/maximem_synap_sdk",
+        "github_issues": "https://github.com/maximem-ai/maximem_synap_sdk/issues",
+        "maintainer": "maximem-ai",
+        "website": "https://docs.maximem.ai/integrations/mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://synap-mcp.maximem.ai/mcp/server-card\nand at https://synap-mcp.maximem.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.maximem/synap\",\n  \"title\": \"Synap Memory\",\n  \"version\": \"0.1.2\",\n  \"websiteUrl\": \"https://docs.maximem.ai/integrations/mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://synap-mcp.maximem.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Synap Memory can be discovered by agents with one JSON document at https://synap-mcp.maximem.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://synap-mcp.maximem.ai/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://synap-mcp.maximem.ai/mcp/server-card. The registered remote GET https://synap-mcp.maximem.ai/mcp answered HTTP 406\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://synap-mcp.maximem.ai/mcp/server-card",
+        "final_url": "https://synap-mcp.maximem.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.566Z"
+      },
+      "value_score": 114
+    },
+    {
+      "rank": 25,
+      "project_name": "EveryInfra",
+      "domain_or_repo": "api.everyinfra.com (everyinfra/everyinfra-agent-plugins)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.everyinfra.com/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:57 GMT, title \"页面不存在 · EveryInfra 万有引擎\", final https://everyinfra.com/mcp/server-card. The registered remote GET https://api.everyinfra.com/mcp answered HTTP 405 Allow POST",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/everyinfra/everyinfra-agent-plugins",
+        "github_issues": "https://github.com/everyinfra/everyinfra-agent-plugins/issues",
+        "maintainer": "everyinfra",
+        "website": "https://everyinfra.com/en/mcp-server?utm_source=mcp_registry&utm_medium=directory&utm_campaign=listing_2026q4"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.everyinfra.com/mcp/server-card\nand at https://api.everyinfra.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.everyinfra/everyinfra\",\n  \"title\": \"EveryInfra\",\n  \"version\": \"1.2.1\",\n  \"websiteUrl\": \"https://everyinfra.com/en/mcp-server?utm_source=mcp_registry&utm_medium=directory&utm_campaign=listing_2026q4\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.everyinfra.com/mcp\"\n    }\n  ]\n}\n\nGET https://api.everyinfra.com/.well-known/mcp/server-card.json is already HTTP 200. Point https://api.everyinfra.com/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "EveryInfra can be discovered by agents with one JSON document at https://api.everyinfra.com/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.everyinfra.com/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:57 GMT, title \"页面不存在 · EveryInfra 万有引擎\", final https://everyinfra.com/mcp/server-card. The registered remote GET https://api.everyinfra.com/mcp answered HTTP 405 Allow POST\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.everyinfra.com/mcp/server-card",
+        "final_url": "https://everyinfra.com/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.335Z"
+      },
+      "value_score": 114
+    },
+    {
+      "rank": 26,
+      "project_name": "Cellarion",
+      "domain_or_repo": "cellarion.app (jagduvi1/Cellarion)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://cellarion.app/api/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"Route not found\", final https://cellarion.app/api/mcp/server-card. The registered remote GET https://cellarion.app/api/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/jagduvi1/Cellarion",
+        "github_issues": "https://github.com/jagduvi1/Cellarion/issues",
+        "maintainer": "jagduvi1",
+        "website": "https://cellarion.app"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://cellarion.app/api/mcp/server-card\nand at https://cellarion.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.cellarion/cellarion\",\n  \"title\": \"Cellarion\",\n  \"version\": \"1.333.0\",\n  \"websiteUrl\": \"https://cellarion.app\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://cellarion.app/api/mcp\"\n    }\n  ]\n}\n\nGET https://cellarion.app/.well-known/mcp/server-card.json is already HTTP 200. Point https://cellarion.app/api/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "Cellarion can be discovered by agents with one JSON document at https://cellarion.app/api/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://cellarion.app/api/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"Route not found\", final https://cellarion.app/api/mcp/server-card. The registered remote GET https://cellarion.app/api/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://cellarion.app/api/mcp/server-card",
+        "final_url": "https://cellarion.app/api/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:50.269Z"
+      },
+      "value_score": 112
+    },
+    {
+      "rank": 27,
+      "project_name": "SkillTotal",
+      "domain_or_repo": "mcp.skilltotal.ai (pezhik/skilltotal)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://mcp.skilltotal.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:48 GMT, body \"not found\", final https://mcp.skilltotal.ai/mcp/server-card. The registered remote GET https://mcp.skilltotal.ai/mcp answered HTTP 405 Allow POST",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/pezhik/skilltotal",
+        "github_issues": "https://github.com/pezhik/skilltotal/issues",
+        "maintainer": "pezhik",
+        "website": "https://www.skilltotal.ai"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://mcp.skilltotal.ai/mcp/server-card\nand at https://mcp.skilltotal.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.skilltotal/skilltotal\",\n  \"title\": \"SkillTotal\",\n  \"version\": \"1.34.0\",\n  \"websiteUrl\": \"https://www.skilltotal.ai\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://mcp.skilltotal.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "SkillTotal can be discovered by agents with one JSON document at https://mcp.skilltotal.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://mcp.skilltotal.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:48 GMT, body \"not found\", final https://mcp.skilltotal.ai/mcp/server-card. The registered remote GET https://mcp.skilltotal.ai/mcp answered HTTP 405 Allow POST\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://mcp.skilltotal.ai/mcp/server-card",
+        "final_url": "https://mcp.skilltotal.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:48 GMT",
+        "probed_at": "2026-12-11T15:34:49.598Z"
+      },
+      "value_score": 110.8
+    },
+    {
+      "rank": 28,
+      "project_name": "FERS Structural Analysis",
+      "domain_or_repo": "ferscloud.com (Jeroen124/FERS_core)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://ferscloud.com/api/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, final https://ferscloud.com/api/mcp/server-card. The registered remote GET https://ferscloud.com/api/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/Jeroen124/FERS_core",
+        "github_issues": "https://github.com/Jeroen124/FERS_core/issues",
+        "maintainer": "Jeroen124",
+        "website": "https://ferscloud.com/mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://ferscloud.com/api/mcp/server-card\nand at https://ferscloud.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.ferscloud/fers\",\n  \"title\": \"FERS Structural Analysis\",\n  \"version\": \"2.136.0\",\n  \"websiteUrl\": \"https://ferscloud.com/mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://ferscloud.com/api/mcp\"\n    }\n  ]\n}\n\nGET https://ferscloud.com/.well-known/mcp/server-card.json is already HTTP 200. Point https://ferscloud.com/api/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "FERS Structural Analysis can be discovered by agents with one JSON document at https://ferscloud.com/api/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://ferscloud.com/api/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, final https://ferscloud.com/api/mcp/server-card. The registered remote GET https://ferscloud.com/api/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://ferscloud.com/api/mcp/server-card",
+        "final_url": "https://ferscloud.com/api/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:56 GMT",
+        "probed_at": "2026-12-11T15:34:56.763Z"
+      },
+      "value_score": 110.2
+    },
+    {
+      "rank": 29,
+      "project_name": "FleetSight",
+      "domain_or_repo": "app.fleetsight.app (assettrackhq/fleetsight)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://app.fleetsight.app/v1/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"no such endpoint\", final https://app.fleetsight.app/v1/mcp/server-card. The registered remote GET https://app.fleetsight.app/v1/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/assettrackhq/fleetsight",
+        "github_issues": "https://github.com/assettrackhq/fleetsight/issues",
+        "maintainer": "assettrackhq",
+        "website": "https://fleetsight.app/platform/ai-agents/"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://app.fleetsight.app/v1/mcp/server-card\nand at https://app.fleetsight.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.fleetsight/fleetsight\",\n  \"title\": \"FleetSight\",\n  \"version\": \"0.1.0\",\n  \"websiteUrl\": \"https://fleetsight.app/platform/ai-agents/\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://app.fleetsight.app/v1/mcp\"\n    }\n  ]\n}\n\nGET https://app.fleetsight.app/.well-known/mcp/server-card.json is already HTTP 200. Point https://app.fleetsight.app/v1/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "FleetSight can be discovered by agents with one JSON document at https://app.fleetsight.app/v1/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://app.fleetsight.app/v1/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"no such endpoint\", final https://app.fleetsight.app/v1/mcp/server-card. The registered remote GET https://app.fleetsight.app/v1/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://app.fleetsight.app/v1/mcp/server-card",
+        "final_url": "https://app.fleetsight.app/v1/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.863Z"
+      },
+      "value_score": 110.1
+    },
+    {
+      "rank": 30,
+      "project_name": "SEED",
+      "domain_or_repo": "seed.abhibots.com (abhibotsx/seed-protocol-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://seed.abhibots.com/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, title \"Not found - SEED Protocol\", final https://seed.abhibots.com/mcp/server-card. The registered remote GET https://seed.abhibots.com/mcp answered HTTP 405 Allow POST",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/abhibotsx/seed-protocol-mcp",
+        "github_issues": "https://github.com/abhibotsx/seed-protocol-mcp/issues",
+        "maintainer": "abhibotsx",
+        "website": "https://seed.abhibots.com"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://seed.abhibots.com/mcp/server-card\nand at https://seed.abhibots.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.abhibots.seed/seed\",\n  \"title\": \"SEED\",\n  \"version\": \"0.1.1\",\n  \"websiteUrl\": \"https://seed.abhibots.com\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://seed.abhibots.com/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "SEED can be discovered by agents with one JSON document at https://seed.abhibots.com/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://seed.abhibots.com/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, title \"Not found - SEED Protocol\", final https://seed.abhibots.com/mcp/server-card. The registered remote GET https://seed.abhibots.com/mcp answered HTTP 405 Allow POST\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://seed.abhibots.com/mcp/server-card",
+        "final_url": "https://seed.abhibots.com/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:56 GMT",
+        "probed_at": "2026-12-11T15:34:56.635Z"
+      },
+      "value_score": 110.1
+    },
+    {
+      "rank": 31,
+      "project_name": "Amber",
+      "domain_or_repo": "mcp.ambermem.com (ambermem/amber)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://mcp.ambermem.com/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:56 GMT, body \"Not found\", final https://mcp.ambermem.com/server-card. The registered remote GET https://mcp.ambermem.com answered HTTP 405 Allow POST, DELETE",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/ambermem/amber",
+        "github_issues": "https://github.com/ambermem/amber/issues",
+        "maintainer": "ambermem",
+        "website": "https://ambermem.com"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://mcp.ambermem.com/server-card\nand at https://mcp.ambermem.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.ambermem/amber\",\n  \"title\": \"Amber\",\n  \"version\": \"1.1.1458\",\n  \"websiteUrl\": \"https://ambermem.com\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://mcp.ambermem.com\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Amber can be discovered by agents with one JSON document at https://mcp.ambermem.com/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://mcp.ambermem.com/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:56 GMT, body \"Not found\", final https://mcp.ambermem.com/server-card. The registered remote GET https://mcp.ambermem.com answered HTTP 405 Allow POST, DELETE\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://mcp.ambermem.com/server-card",
+        "final_url": "https://mcp.ambermem.com/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:56 GMT",
+        "probed_at": "2026-12-11T15:34:56.433Z"
+      },
+      "value_score": 110.1
+    },
+    {
+      "rank": 32,
+      "project_name": "Aubadream",
+      "domain_or_repo": "api.aubadream.com (Aubadream/Aubadream)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.aubadream.com/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:56 GMT, body \"Not Found\", final https://api.aubadream.com/mcp/server-card. The registered remote GET https://api.aubadream.com/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/Aubadream/Aubadream",
+        "github_issues": "https://github.com/Aubadream/Aubadream/issues",
+        "maintainer": "aubadream",
+        "website": "https://aubadream.com/resources/mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.aubadream.com/mcp/server-card\nand at https://api.aubadream.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.aubadream/aubadream\",\n  \"title\": \"Aubadream\",\n  \"version\": \"1.2.1+1\",\n  \"websiteUrl\": \"https://aubadream.com/resources/mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.aubadream.com/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Aubadream can be discovered by agents with one JSON document at https://api.aubadream.com/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.aubadream.com/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:56 GMT, body \"Not Found\", final https://api.aubadream.com/mcp/server-card. The registered remote GET https://api.aubadream.com/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.aubadream.com/mcp/server-card",
+        "final_url": "https://api.aubadream.com/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:56 GMT",
+        "probed_at": "2026-12-11T15:34:56.072Z"
+      },
+      "value_score": 110.1
+    },
+    {
+      "rank": 33,
+      "project_name": "CI Treasure Hunt",
+      "domain_or_repo": "citreasurehunt.com (ci-treasure-hunt/ci-treasure-web)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://citreasurehunt.com/.well-known/mcp/server-card.json HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, title \"CI Treasure Hunt\", final https://citreasurehunt.com/.well-known/mcp/server-card.json. The registered remote GET https://citreasurehunt.com/api/mcp answered HTTP 405",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/ci-treasure-hunt/ci-treasure-web",
+        "github_issues": "https://github.com/ci-treasure-hunt/ci-treasure-web/issues",
+        "maintainer": "ci-treasure-hunt",
+        "website": "https://citreasurehunt.com/agents"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://citreasurehunt.com/api/mcp/server-card\nand at https://citreasurehunt.com/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"com.citreasurehunt/directory\",\n  \"title\": \"CI Treasure Hunt\",\n  \"version\": \"1.4.0\",\n  \"websiteUrl\": \"https://citreasurehunt.com/agents\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://citreasurehunt.com/api/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "CI Treasure Hunt can be discovered by agents with one JSON document at https://citreasurehunt.com/.well-known/mcp/server-card.json: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://citreasurehunt.com/.well-known/mcp/server-card.json HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:56 GMT, title \"CI Treasure Hunt\", final https://citreasurehunt.com/.well-known/mcp/server-card.json. The registered remote GET https://citreasurehunt.com/api/mcp answered HTTP 405\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://citreasurehunt.com/.well-known/mcp/server-card.json",
+        "final_url": "https://citreasurehunt.com/.well-known/mcp/server-card.json",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:56 GMT",
+        "probed_at": "2026-12-11T15:34:56.306Z"
+      },
+      "value_score": 110.1
+    },
+    {
+      "rank": 34,
+      "project_name": "AISTLabs",
+      "domain_or_repo": "aistlabs.ai (aistlabs-ai/aistlabs-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://aistlabs.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:48 GMT, body \"Not Found\", final https://aistlabs.ai/mcp/server-card. The registered remote GET https://aistlabs.ai/mcp answered HTTP 405 Allow POST, DELETE",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/aistlabs-ai/aistlabs-mcp",
+        "github_issues": "https://github.com/aistlabs-ai/aistlabs-mcp/issues",
+        "maintainer": "aistlabs-ai",
+        "website": "https://aistlabs.ai"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://aistlabs.ai/mcp/server-card\nand at https://aistlabs.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.aistlabs/aistlabs\",\n  \"title\": \"AISTLabs\",\n  \"version\": \"1.89.0\",\n  \"websiteUrl\": \"https://aistlabs.ai\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://aistlabs.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "AISTLabs can be discovered by agents with one JSON document at https://aistlabs.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://aistlabs.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:48 GMT, body \"Not Found\", final https://aistlabs.ai/mcp/server-card. The registered remote GET https://aistlabs.ai/mcp answered HTTP 405 Allow POST, DELETE\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://aistlabs.ai/mcp/server-card",
+        "final_url": "https://aistlabs.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:48 GMT",
+        "probed_at": "2026-12-11T15:34:49.254Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 35,
+      "project_name": "Confs.ai",
+      "domain_or_repo": "confs.ai (mimeticinc/confs-ai-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://confs.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"404 Not Found\", final https://trymimetic.com/mcp/server-card. The registered remote GET https://confs.ai/mcp answered HTTP 405 Allow POST, DELETE, OPTIONS",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/mimeticinc/confs-ai-mcp",
+        "github_issues": "https://github.com/mimeticinc/confs-ai-mcp/issues",
+        "maintainer": "mimeticinc",
+        "website": "https://confs.ai/agents"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://confs.ai/mcp/server-card\nand at https://confs.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.confs/confs-ai\",\n  \"title\": \"Confs.ai\",\n  \"version\": \"1.3.0\",\n  \"websiteUrl\": \"https://confs.ai/agents\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://confs.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Confs.ai can be discovered by agents with one JSON document at https://confs.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://confs.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"404 Not Found\", final https://trymimetic.com/mcp/server-card. The registered remote GET https://confs.ai/mcp answered HTTP 405 Allow POST, DELETE, OPTIONS\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://confs.ai/mcp/server-card",
+        "final_url": "https://trymimetic.com/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.412Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 36,
+      "project_name": "Echoteka - audio mastering for AI songs",
+      "domain_or_repo": "echoteka.ai (Echoteka/echoteka-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://echoteka.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"404 - Page not found · Echoteka\", final https://echoteka.ai/mcp/server-card. The registered remote GET https://echoteka.ai/mcp answered HTTP 200",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/Echoteka/echoteka-mcp",
+        "github_issues": "https://github.com/Echoteka/echoteka-mcp/issues",
+        "maintainer": "Echoteka",
+        "website": "https://echoteka.ai/mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://echoteka.ai/mcp/server-card\nand at https://echoteka.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.echoteka/mastering\",\n  \"title\": \"Echoteka - audio mastering for AI songs\",\n  \"version\": \"0.5.1\",\n  \"websiteUrl\": \"https://echoteka.ai/mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://echoteka.ai/mcp\"\n    }\n  ]\n}\n\nGET https://echoteka.ai/.well-known/mcp/server-card.json is already HTTP 200. Point https://echoteka.ai/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "Echoteka - audio mastering for AI songs can be discovered by agents with one JSON document at https://echoteka.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://echoteka.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"404 - Page not found · Echoteka\", final https://echoteka.ai/mcp/server-card. The registered remote GET https://echoteka.ai/mcp answered HTTP 200\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://echoteka.ai/mcp/server-card",
+        "final_url": "https://echoteka.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.511Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 37,
+      "project_name": "Elaichi",
+      "domain_or_repo": "api.elaichi.ai (trutohq/elaichi-skills)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.elaichi.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:50 GMT, body \"Not found\", final https://api.elaichi.ai/mcp/server-card. The registered remote GET https://api.elaichi.ai/mcp answered HTTP 405 Allow POST",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/trutohq/elaichi-skills",
+        "github_issues": "https://github.com/trutohq/elaichi-skills/issues",
+        "maintainer": "trutohq",
+        "website": "https://elaichi.ai"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.elaichi.ai/mcp/server-card\nand at https://api.elaichi.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.elaichi/mcp\",\n  \"title\": \"Elaichi\",\n  \"version\": \"1.0.2\",\n  \"websiteUrl\": \"https://elaichi.ai\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.elaichi.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Elaichi can be discovered by agents with one JSON document at https://api.elaichi.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.elaichi.ai/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:50 GMT, body \"Not found\", final https://api.elaichi.ai/mcp/server-card. The registered remote GET https://api.elaichi.ai/mcp answered HTTP 405 Allow POST\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.elaichi.ai/mcp/server-card",
+        "final_url": "https://api.elaichi.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:50 GMT",
+        "probed_at": "2026-12-11T15:34:50.909Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 38,
+      "project_name": "GridCrew",
+      "domain_or_repo": "gridcrew.ai (Foto-Master/gridcrew-plugin)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://gridcrew.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"GridCrew\", final https://gridcrew.ai/mcp/server-card. The registered remote GET https://gridcrew.ai/mcp answered HTTP 405 Allow POST, OPTIONS",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/Foto-Master/gridcrew-plugin",
+        "github_issues": "https://github.com/Foto-Master/gridcrew-plugin/issues",
+        "maintainer": "Foto-Master",
+        "website": "https://gridcrew.ai/api#mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://gridcrew.ai/mcp/server-card\nand at https://gridcrew.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.gridcrew/gridcrew\",\n  \"title\": \"GridCrew\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://gridcrew.ai/api#mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://gridcrew.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "GridCrew can be discovered by agents with one JSON document at https://gridcrew.ai/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://gridcrew.ai/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"GridCrew\", final https://gridcrew.ai/mcp/server-card. The registered remote GET https://gridcrew.ai/mcp answered HTTP 405 Allow POST, OPTIONS\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://gridcrew.ai/mcp/server-card",
+        "final_url": "https://gridcrew.ai/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.361Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 39,
+      "project_name": "Two Bit",
+      "domain_or_repo": "api.twobit.ai (twobit-ai/twobit-api)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.twobit.ai/.well-known/mcp/server-card.json HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"Not Found\", final https://api.twobit.ai/.well-known/mcp/server-card.json. The registered remote GET https://api.twobit.ai/mcp answered HTTP 405 Allow POST",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/twobit-ai/twobit-api",
+        "github_issues": "https://github.com/twobit-ai/twobit-api/issues",
+        "maintainer": "twobit-ai",
+        "website": "https://twobit.ai/mcp"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.twobit.ai/mcp/server-card\nand at https://api.twobit.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.twobit/twobit\",\n  \"title\": \"Two Bit\",\n  \"version\": \"1.0.2\",\n  \"websiteUrl\": \"https://twobit.ai/mcp\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.twobit.ai/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Two Bit can be discovered by agents with one JSON document at https://api.twobit.ai/.well-known/mcp/server-card.json: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.twobit.ai/.well-known/mcp/server-card.json HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:49 GMT, body \"Not Found\", final https://api.twobit.ai/.well-known/mcp/server-card.json. The registered remote GET https://api.twobit.ai/mcp answered HTTP 405 Allow POST\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.twobit.ai/.well-known/mcp/server-card.json",
+        "final_url": "https://api.twobit.ai/.well-known/mcp/server-card.json",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.519Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 40,
+      "project_name": "ZeroSDR",
+      "domain_or_repo": "mcp.zerosdr.ai (NewOdysseyConsulting/zerosdr-mcp)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://mcp.zerosdr.ai/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.zerosdr.ai/server-card. The registered remote GET https://mcp.zerosdr.ai/ answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/NewOdysseyConsulting/zerosdr-mcp",
+        "github_issues": "https://github.com/NewOdysseyConsulting/zerosdr-mcp/issues",
+        "maintainer": "NewOdysseyConsulting",
+        "website": "https://zerosdr.ai"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://mcp.zerosdr.ai/server-card\nand at https://mcp.zerosdr.ai/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"ai.zerosdr/zerosdr\",\n  \"title\": \"ZeroSDR\",\n  \"version\": \"1.1.0\",\n  \"websiteUrl\": \"https://zerosdr.ai\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://mcp.zerosdr.ai/\"\n    }\n  ]\n}",
+      "draft_outreach_message": "ZeroSDR can be discovered by agents with one JSON document at https://mcp.zerosdr.ai/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://mcp.zerosdr.ai/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://mcp.zerosdr.ai/server-card. The registered remote GET https://mcp.zerosdr.ai/ answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://mcp.zerosdr.ai/server-card",
+        "final_url": "https://mcp.zerosdr.ai/server-card",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.920Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 41,
+      "project_name": "Agentban",
+      "domain_or_repo": "agentban.app (agentban-app/agentban)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://agentban.app/.well-known/mcp/server-card.json HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://agentban.app/.well-known/mcp/server-card.json. The registered remote GET https://agentban.app/api/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/agentban-app/agentban",
+        "github_issues": "https://github.com/agentban-app/agentban/issues",
+        "maintainer": "agentban-app",
+        "website": "https://agentban.app"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://agentban.app/api/mcp/server-card\nand at https://agentban.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.agentban/agentban\",\n  \"title\": \"Agentban\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://agentban.app\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://agentban.app/api/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Agentban can be discovered by agents with one JSON document at https://agentban.app/.well-known/mcp/server-card.json: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://agentban.app/.well-known/mcp/server-card.json HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:49 GMT, final https://agentban.app/.well-known/mcp/server-card.json. The registered remote GET https://agentban.app/api/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://agentban.app/.well-known/mcp/server-card.json",
+        "final_url": "https://agentban.app/.well-known/mcp/server-card.json",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.612Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 42,
+      "project_name": "Livel",
+      "domain_or_repo": "www.livel.app (MattisJournet/livel-plugin)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://www.livel.app/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:03:39 GMT, final https://www.livel.app/mcp/server-card. The registered remote GET https://www.livel.app/mcp answered HTTP 401",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/MattisJournet/livel-plugin",
+        "github_issues": "https://github.com/MattisJournet/livel-plugin/issues",
+        "maintainer": "MattisJournet",
+        "website": "https://www.livel.app/assistants"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://www.livel.app/mcp/server-card\nand at https://www.livel.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.livel/livel\",\n  \"title\": \"Livel\",\n  \"version\": \"1.0.1\",\n  \"websiteUrl\": \"https://www.livel.app/assistants\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://www.livel.app/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Livel can be discovered by agents with one JSON document at https://www.livel.app/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://www.livel.app/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:03:39 GMT, final https://www.livel.app/mcp/server-card. The registered remote GET https://www.livel.app/mcp answered HTTP 401\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://www.livel.app/mcp/server-card",
+        "final_url": "https://www.livel.app/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:03:39 GMT",
+        "probed_at": "2026-12-11T15:34:50.013Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 43,
+      "project_name": "Minicle",
+      "domain_or_repo": "api.minicle.app (minicle-app/minicle-plugin)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://api.minicle.app/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:50 GMT, body \"요청한 API 경로를 찾을 수 없어요. /openapi.json에서 사용 가능한 경로를 확인해 주세요.\", final https://api.minicle.app/mcp/server-card. The registered remote GET https://api.minicle.app/mcp answered HTTP 405 Allow POST, OPTIONS",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/minicle-app/minicle-plugin",
+        "github_issues": "https://github.com/minicle-app/minicle-plugin/issues",
+        "maintainer": "minicle-app",
+        "website": "https://minicle.app"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://api.minicle.app/mcp/server-card\nand at https://api.minicle.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.minicle/minicle\",\n  \"title\": \"Minicle\",\n  \"version\": \"1.0.2\",\n  \"websiteUrl\": \"https://minicle.app\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.minicle.app/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Minicle can be discovered by agents with one JSON document at https://api.minicle.app/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.minicle.app/mcp/server-card HTTP 404 Not Found, application/json, Date Fri, 11 Dec 2026 15:34:50 GMT, body \"요청한 API 경로를 찾을 수 없어요. /openapi.json에서 사용 가능한 경로를 확인해 주세요.\", final https://api.minicle.app/mcp/server-card. The registered remote GET https://api.minicle.app/mcp answered HTTP 405 Allow POST, OPTIONS\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.minicle.app/mcp/server-card",
+        "final_url": "https://api.minicle.app/mcp/server-card",
+        "http_status": 404,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:50 GMT",
+        "probed_at": "2026-12-11T15:34:50.302Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 44,
+      "project_name": "app.sallim/contract-compass",
+      "domain_or_repo": "contract.sallim.app (sallim-app/contract-compass)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://contract.sallim.app/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:50 GMT, final https://contract.sallim.app/mcp/server-card. The registered remote GET https://contract.sallim.app/mcp?via=official answered HTTP 200",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/sallim-app/contract-compass",
+        "github_issues": "https://github.com/sallim-app/contract-compass/issues",
+        "maintainer": "sallim-app",
+        "website": "https://contract.sallim.app"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://contract.sallim.app/mcp/server-card\nand at https://contract.sallim.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.sallim/contract-compass\",\n  \"title\": \"app.sallim/contract-compass\",\n  \"version\": \"1.106.1\",\n  \"websiteUrl\": \"https://contract.sallim.app\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://contract.sallim.app/mcp?via=official\"\n    }\n  ]\n}\n\nGET https://contract.sallim.app/.well-known/mcp/server-card.json is already HTTP 200. Point https://contract.sallim.app/mcp/server-card at that same JSON.",
+      "draft_outreach_message": "app.sallim/contract-compass can be discovered by agents with one JSON document at https://contract.sallim.app/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://contract.sallim.app/mcp/server-card HTTP 404 Not Found, text/plain, Date Fri, 11 Dec 2026 15:34:50 GMT, final https://contract.sallim.app/mcp/server-card. The registered remote GET https://contract.sallim.app/mcp?via=official answered HTTP 200\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://contract.sallim.app/mcp/server-card",
+        "final_url": "https://contract.sallim.app/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/plain",
+        "response_date": "Fri, 11 Dec 2026 15:34:50 GMT",
+        "probed_at": "2026-12-11T15:34:55.704Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 45,
+      "project_name": "Seven Waves",
+      "domain_or_repo": "sevenwaves.app (elizabethxuu/sevenwaves)",
+      "channel_category": "mcp-discovery",
+      "observed_live_failure": "GET https://sevenwaves.app/api/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"Seven Waves · AI vision board MCP server\", final https://sevenwaves.app/api/mcp/server-card. The registered remote GET https://sevenwaves.app/api/mcp answered HTTP 405 Allow POST, DELETE",
+      "contact_surfaces": {
+        "github_repo": "https://github.com/elizabethxuu/sevenwaves",
+        "github_issues": "https://github.com/elizabethxuu/sevenwaves/issues",
+        "maintainer": "elizabethxuu",
+        "website": "https://sevenwaves.app"
+      },
+      "recommended_samedaydesk_sku": "$249",
+      "bespoke_fix_snippet": "Serve this document at https://sevenwaves.app/api/mcp/server-card\nand at https://sevenwaves.app/.well-known/mcp/server-card.json\nwith Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *, and an ETag.\n\n{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\",\n  \"name\": \"app.sevenwaves/seven-waves\",\n  \"title\": \"Seven Waves\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://sevenwaves.app\",\n  \"remotes\": [\n    {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://sevenwaves.app/api/mcp\"\n    }\n  ]\n}",
+      "draft_outreach_message": "Seven Waves can be discovered by agents with one JSON document at https://sevenwaves.app/api/mcp/server-card: HTTP 200, Content-Type application/mcp-server-card+json, Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://sevenwaves.app/api/mcp/server-card HTTP 404 Not Found, text/html, Date Fri, 11 Dec 2026 15:34:49 GMT, title \"Seven Waves · AI vision board MCP server\", final https://sevenwaves.app/api/mcp/server-card. The registered remote GET https://sevenwaves.app/api/mcp answered HTTP 405 Allow POST, DELETE\n\nSameDayDesk will ship that fix for $249 (One line for your customers' AI). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=agent_front_door\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://sevenwaves.app/api/mcp/server-card",
+        "final_url": "https://sevenwaves.app/api/mcp/server-card",
+        "http_status": 404,
+        "content_type": "text/html",
+        "response_date": "Fri, 11 Dec 2026 15:34:49 GMT",
+        "probed_at": "2026-12-11T15:34:49.987Z"
+      },
+      "value_score": 110
+    },
+    {
+      "rank": 46,
+      "project_name": "Laso Finance",
+      "domain_or_repo": "laso.finance",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://laso.finance/auth -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://laso.finance/auth. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is X-Laso-Docs-Version, X-Laso-Docs-Manifest, X-Laso-Api-Version, Deprecation, Sunset, Link, WWW-Authenticate, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, RateLimit-Policy, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://laso.finance"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://laso.finance/auth keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Laso Finance can let a browser agent read the payment terms on https://laso.finance/auth by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://laso.finance/auth -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"Payment required\", final https://laso.finance/auth. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is X-Laso-Docs-Version, X-Laso-Docs-Manifest, X-Laso-Api-Version, Deprecation, Sunset, Link, WWW-Authenticate, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, RateLimit-Policy, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://laso.finance/auth",
+        "final_url": "https://laso.finance/auth",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.945Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 47,
+      "project_name": "Liquid Vision",
+      "domain_or_repo": "liquidvision.app",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://liquidvision.app/api/v1/hl/whales -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment required: PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (v1) header\", final https://liquidvision.app/api/v1/hl/whales. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://liquidvision.app"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://liquidvision.app/api/v1/hl/whales keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Liquid Vision can let a browser agent read the payment terms on https://liquidvision.app/api/v1/hl/whales by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://liquidvision.app/api/v1/hl/whales -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, body \"payment required: PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (v1) header\", final https://liquidvision.app/api/v1/hl/whales. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://liquidvision.app/api/v1/hl/whales",
+        "final_url": "https://liquidvision.app/api/v1/hl/whales",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.365Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 48,
+      "project_name": "Massive",
+      "domain_or_repo": "agent.massive.com",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://agent.massive.com/v2/reference/news -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"See the PAYMENT-REQUIRED header for the payment terms.\", final https://agent.massive.com/v2/reference/news. Access-Control-Allow-Origin is *. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://agent.massive.com"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://agent.massive.com/v2/reference/news keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "Massive can let a browser agent read the payment terms on https://agent.massive.com/v2/reference/news by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://agent.massive.com/v2/reference/news -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, body \"See the PAYMENT-REQUIRED header for the payment terms.\", final https://agent.massive.com/v2/reference/news. Access-Control-Allow-Origin is *. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://agent.massive.com/v2/reference/news",
+        "final_url": "https://agent.massive.com/v2/reference/news",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.892Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 49,
+      "project_name": "Nansen",
+      "domain_or_repo": "api.nansen.ai",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.nansen.ai/api/v1/smart-money/netflow -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.nansen.ai/api/v1/smart-money/netflow. Access-Control-Allow-Origin is missing.",
+      "contact_surfaces": {
+        "website": "https://api.nansen.ai"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.nansen.ai/api/v1/smart-money/netflow keep HTTP 402 and send Access-Control-Allow-Origin: *.",
+      "draft_outreach_message": "Nansen can let a browser agent read the payment terms on https://api.nansen.ai/api/v1/smart-money/netflow by sending Access-Control-Allow-Origin: *.\n\nI requested it today. GET https://api.nansen.ai/api/v1/smart-money/netflow -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:57 GMT, final https://api.nansen.ai/api/v1/smart-money/netflow. Access-Control-Allow-Origin is missing.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.nansen.ai/api/v1/smart-money/netflow",
+        "final_url": "https://api.nansen.ai/api/v1/smart-money/netflow",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:57 GMT",
+        "probed_at": "2026-12-11T15:34:57.982Z"
+      },
+      "value_score": 148
+    },
+    {
+      "rank": 50,
+      "project_name": "OneSource",
+      "domain_or_repo": "api.onesource.io",
+      "channel_category": "x402-payment",
+      "observed_live_failure": "GET https://api.onesource.io/standard/v1/auctions/current -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://api.onesource.io/standard/v1/auctions/current. PAYMENT-REQUIRED value is 6816 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.",
+      "contact_surfaces": {
+        "website": "https://api.onesource.io"
+      },
+      "recommended_samedaydesk_sku": "$499",
+      "bespoke_fix_snippet": "On https://api.onesource.io/standard/v1/auctions/current keep HTTP 402 and send Access-Control-Allow-Origin: *.\nAccess-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE\nA star in Access-Control-Expose-Headers does not expose PAYMENT-REQUIRED. Name that header.",
+      "draft_outreach_message": "OneSource can let a browser agent read the payment terms on https://api.onesource.io/standard/v1/auctions/current by sending Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: PAYMENT-REQUIRED.\n\nI requested it today. GET https://api.onesource.io/standard/v1/auctions/current -> HTTP 402 Payment Required, application/json, Date Fri, 11 Dec 2026 15:34:58 GMT, final https://api.onesource.io/standard/v1/auctions/current. PAYMENT-REQUIRED value is 6816 bytes, over the 6500 byte line and at or under 8192. Access-Control-Allow-Origin is missing. Access-Control-Expose-Headers is missing and does not list PAYMENT-REQUIRED.\n\nSameDayDesk will ship that fix for $499 (Get paid by AI agents). It works or we keep fixing it.\nOrder: https://samedaydesk.com/care/buy?offer=machine_payment_route\ncontact@samedaydesk.com",
+      "evidence": {
+        "method": "GET",
+        "url": "https://api.onesource.io/standard/v1/auctions/current",
+        "final_url": "https://api.onesource.io/standard/v1/auctions/current",
+        "http_status": 402,
+        "content_type": "application/json",
+        "response_date": "Fri, 11 Dec 2026 15:34:58 GMT",
+        "probed_at": "2026-12-11T15:34:58.048Z"
+      },
+      "value_score": 148
+    }
+  ]
+}
