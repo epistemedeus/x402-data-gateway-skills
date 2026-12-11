@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Wire audits",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Audit dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

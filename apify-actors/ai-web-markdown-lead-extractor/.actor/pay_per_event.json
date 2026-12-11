@@ -1,0 +1,16 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once when the run starts with at least one URL.",
+    "eventPriceUsd": 0.005,
+    "isOneTimeEvent": true,
+    "isPrimaryEvent": false
+  },
+  "page-extracted": {
+    "eventTitle": "Page extracted",
+    "eventDescription": "Charged once for each public page fetched and written to the dataset. 1,000 pages cost $2.00.",
+    "eventPriceUsd": 0.002,
+    "isOneTimeEvent": false,
+    "isPrimaryEvent": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "MCP, x402, and A2A Wire Auditor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "HTTPS endpoints",
+      "type": "array",
+      "description": "Public HTTPS endpoints or site origins to audit. Maximum 200 per run. Each row probes the origin's discovery files and the exact URL for an x402 challenge.",
+      "editor": "stringList",
+      "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkChatGptPreflight": {
+      "title": "ChatGPT submission preflight",
+      "type": "boolean",
+      "description": "Flag hidden bidi characters, local command MCP servers, missing readOnlyHint, contradictory safety hints, and localhost URLs.",
+      "default": true
+    },
+    "includeFixSnippets": {
+      "title": "Include fix snippets",
+      "type": "boolean",
+      "description": "Add Express, Cloudflare Worker, and Nginx snippets plus minimal ai-catalog and server card examples.",
+      "default": true
+    }
+  },
+  "required": ["urls"]
+}

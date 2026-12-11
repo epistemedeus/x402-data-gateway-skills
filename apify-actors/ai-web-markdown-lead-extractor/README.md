@@ -1,0 +1,142 @@
+## What does AI Website Markdown and Lead Extractor do?
+
+**AI Website Markdown and Lead Extractor** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
+
+It is a plain HTTPS fetch, not a headless browser. Static and lightly rendered pages work. A page that only paints content inside a client-side app will come back thin. For a done-for-you repair of an agent-facing site, see [SameDayDesk](https://samedaydesk.com). The lab notes live at [neomorphic.io](https://neomorphic.io).
+
+## Why use AI Website Markdown and Lead Extractor?
+
+RAG pipelines, outbound research, and agent indexes all need the same first step: a clean reading of a company URL without standing up Chrome. This Actor does that step in batch, then bills per page.
+
+- Up to 500 URLs in one run, fetched with a small concurrency cap.
+- Markdown plus structured JSON in one dataset row.
+- Public contact, pricing, and tech signals you can filter in the output table.
+- Agent-readiness status for `llms.txt`, `/.well-known/ai-catalog.json`, and `/mcp`.
+- On Apify you also get scheduling, the dataset API, and MCP access through `https://mcp.apify.com` once the Actor is public.
+
+## What data can AI Website Markdown and Lead Extractor extract?
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `markdown` | string | Readable page text with headings and links kept. |
+| `title` | string | The HTML title. |
+| `metaDescription` | string | The meta description, or Open Graph description. |
+| `canonicalUrl` | string | The canonical link, resolved against the final URL. |
+| `jsonLd` | array | Schema.org blocks from `application/ld+json`. |
+| `emails` | array | Email addresses published in the HTML. |
+| `socialLinks` | array | LinkedIn, X, GitHub, Facebook, Instagram, YouTube, TikTok. |
+| `pricingSignals` | object | Pricing links, currency snippets, and Offer blocks. |
+| `techSignals` | object | Generator, Server, and known script hosts. |
+| `agentReadiness` | object | Link flags and HTTP status for llms.txt, ai-catalog.json, and /mcp. |
+| `status` | number | HTTP status of the final response. |
+| `wordCount` | number | Word count of the Markdown. |
+
+## How to turn a company website into Markdown
+
+1. Open the Actor and paste HTTPS URLs into **HTTPS URLs**. One company homepage per line is the usual start.
+2. Leave the three extract switches on unless you want Markdown only.
+3. Set **Max concurrency** to 5 for a polite default, or lower it for a fragile host.
+4. Run the Actor. Open the output table, then download JSON, CSV, HTML, or Excel.
+5. Feed `markdown` and `jsonLd` to your model, and use `emails` plus `pricingSignals` for the lead fields.
+
+You can download the dataset in various formats such as JSON, HTML, CSV, or Excel.
+
+## How much does page extraction cost?
+
+Pricing is pay per event.
+
+- **Actor start:** $0.005, charged once per run.
+- **Page extracted:** $0.002 per page that is fetched and written to the dataset.
+
+1,000 pages cost $2.00, plus the $0.005 start. A 25-page list costs $0.055. URLs that fail validation (plain HTTP, private hosts, credentials in the URL) are listed with an error and are not charged as pages. A page that returns 404 is still charged, because the fetch ran.
+
+Set the run's maximum charge to at least $0.007 if you want the start event plus one page. Apify stops the run at your cap. This Actor checks that cap before it fetches the next wave.
+
+## Input
+
+See the input tab for full configuration options.
+
+`urls` is a list of absolute HTTPS URLs, 500 maximum. Duplicate lines are fetched once. `extractContacts`, `extractPricing`, and `extractTechSignals` default to true. `maxConcurrency` is an integer from 1 to 10 and defaults to 5.
+
+Example input:
+
+```json
+{
+  "urls": ["https://neomorphic.io", "https://samedaydesk.com"],
+  "extractContacts": true,
+  "extractPricing": true,
+  "extractTechSignals": true,
+  "maxConcurrency": 5
+}
+```
+
+## Output
+
+Each URL becomes one dataset item. Example output:
+
+```json
+{
+  "url": "https://example.com",
+  "finalUrl": "https://example.com/",
+  "status": 200,
+  "title": "Example Co",
+  "metaDescription": "Example sells tools to teams.",
+  "canonicalUrl": "https://example.com/",
+  "markdown": "# Example Co\n\nEmail hello@example.com. Plans start at $20.",
+  "wordCount": 9,
+  "jsonLd": [{ "@type": "Organization", "name": "Example Co" }],
+  "emails": ["hello@example.com"],
+  "socialLinks": [{ "network": "x", "url": "https://x.com/example" }],
+  "contactLinks": [{ "url": "https://example.com/contact", "text": "Contact" }],
+  "pricingSignals": {
+    "pricingLinks": [{ "url": "https://example.com/pricing", "text": "Pricing" }],
+    "currencyMentions": 1,
+    "currencyExamples": ["$20"],
+    "schemaOffers": []
+  },
+  "techSignals": { "generator": null, "server": "cloudflare", "poweredBy": null, "detected": ["cloudflare"] },
+  "agentReadiness": {
+    "llmsTxt": { "linked": false, "status": 404 },
+    "aiCatalog": { "linked": false, "status": 404 },
+    "mcp": { "linked": false, "status": 404 }
+  },
+  "charged": true,
+  "error": null
+}
+```
+
+## MCP
+
+After you publish the Actor, any MCP client can call it through Apify's hosted MCP server. Replace the username with the Apify account that owns the Actor.
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com/?tools=YOUR_USERNAME/ai-web-markdown-lead-extractor"
+    }
+  }
+}
+```
+
+The client still sends your Apify token the way `mcp.apify.com` documents it. The token is not an input of this Actor.
+
+## Tips
+
+- Prefer canonical URLs. A redirect to a public HTTPS host is followed, up to five hops. A redirect onto a private or link-local address is stopped and reported.
+- Turn `extractContacts` off when you only want Markdown for a model and do not want email addresses in the dataset.
+- Large pages are capped. Markdown is stored up to 60,000 characters, and the raw download stops at 1.5 MB.
+- This Actor does not execute page scripts, so a site that renders only in the browser will look empty. Use a browser Actor for those hosts.
+
+## FAQ, disclaimers, and support
+
+This Actor reads public pages you list. With contacts enabled, it can return email addresses and social links the page already shows. That can be personal data under the GDPR and under other laws. Scrape personal data only when you have a lawful reason. If you are unsure, ask your counsel. The Actor does not log into sites, bypass paywalls, or solve CAPTCHAs.
+
+Common misses:
+
+- `https_required`: the URL was not HTTPS.
+- `private_host` or `loopback_blocked`: the host is not a public site.
+- `timeout` or `network`: the host did not answer within 12 seconds.
+- A thin `markdown` field usually means the visible text is injected by JavaScript.
+
+Questions and bug reports belong on the Actor's Issues tab. Programmatic runs use the API tab. For a human to ship `llms.txt`, an ai-catalog, or a remote MCP server on your domain, start at [samedaydesk.com](https://samedaydesk.com). Product notes and related tools are at [neomorphic.io](https://neomorphic.io). Contact: contact@neomorphic.io.

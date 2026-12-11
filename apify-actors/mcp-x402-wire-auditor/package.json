@@ -1,0 +1,17 @@
+{
+  "name": "mcp-x402-wire-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Score public MCP, x402, A2A, and ERC-8004 endpoints and return copy-paste wire fixes.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.5.0"
+  }
+}

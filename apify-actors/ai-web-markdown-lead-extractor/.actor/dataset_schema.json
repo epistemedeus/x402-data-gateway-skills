@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string" },
+      "finalUrl": { "type": ["string", "null"] },
+      "status": { "type": ["integer", "null"] },
+      "title": { "type": ["string", "null"] },
+      "metaDescription": { "type": ["string", "null"] },
+      "canonicalUrl": { "type": ["string", "null"] },
+      "markdown": { "type": "string" },
+      "wordCount": { "type": "integer" },
+      "jsonLd": { "type": "array" },
+      "emails": { "type": "array" },
+      "socialLinks": { "type": "array" },
+      "contactLinks": { "type": "array" },
+      "pricingSignals": { "type": "object" },
+      "techSignals": { "type": "object" },
+      "agentReadiness": { "type": "object" },
+      "charged": { "type": "boolean" },
+      "error": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per URL, with Markdown stats and the lead fields buyers filter on.",
+      "transformation": {
+        "fields": ["url", "status", "title", "wordCount", "emails", "pricingSignals", "techSignals", "charged", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "status": { "label": "HTTP status", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "emails": { "label": "Emails", "format": "array" },
+          "pricingSignals": { "label": "Pricing", "format": "object" },
+          "techSignals": { "label": "Tech", "format": "object" },
+          "charged": { "label": "Charged", "format": "boolean" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

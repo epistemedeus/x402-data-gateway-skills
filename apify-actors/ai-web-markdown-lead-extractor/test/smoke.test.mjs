@@ -1,0 +1,274 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { createRuntime } from '../src/apify-compat.mjs';
+import { normalizeUrlList, run } from '../src/extract.mjs';
+
+const actorDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+const HOME_HTML = `<!doctype html>
+<html>
+<head>
+<title>Acme Widgets</title>
+<meta name="description" content="Acme sells widgets to teams.">
+<link rel="canonical" href="/home">
+<meta name="generator" content="WordPress 6.5">
+<script type="application/ld+json">{"@type":"Product","name":"Widget","offers":{"@type":"Offer","price":"20","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<h1>Acme Widgets</h1>
+<p>Email hello@acme.example for a demo. Plans start at $20 per seat.</p>
+<a href="https://twitter.com/acme">Twitter</a>
+<a href="/contact">Contact</a>
+<a href="/pricing">Pricing</a>
+<a href="/llms.txt">LLMs</a>
+<script src="https://js.stripe.com/v3/"></script>
+</body>
+</html>`;
+
+function listen(handler) {
+  const server = createServer(handler);
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+async function localRuntime(maxChargeUsd) {
+  return createRuntime({
+    forceLocal: true,
+    ignoreEnvLimit: maxChargeUsd == null,
+    maxChargeUsd,
+  });
+}
+
+describe('ai web markdown lead extractor', () => {
+  it('extracts a page, follows a safe redirect, and bills start plus pages', async () => {
+    const server = await listen((req, res) => {
+      const path = new URL(req.url, 'http://127.0.0.1').pathname;
+      if (path === '/go') {
+        res.writeHead(302, { location: '/home' });
+        res.end();
+        return;
+      }
+      if (path === '/steal') {
+        res.writeHead(302, { location: 'http://169.254.169.254/latest' });
+        res.end();
+        return;
+      }
+      if (path === '/missing') {
+        res.writeHead(404, { 'content-type': 'text/plain' });
+        res.end('missing');
+        return;
+      }
+      if (path === '/llms.txt') {
+        res.writeHead(200, { 'content-type': 'text/plain' });
+        res.end('# Acme');
+        return;
+      }
+      if (path === '/mcp') {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end('{}');
+        return;
+      }
+      if (path === '/home') {
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', server: 'cloudflare', 'x-powered-by': 'PHP/8.3' });
+        res.end(HOME_HTML);
+        return;
+      }
+      res.writeHead(404, { 'content-type': 'text/plain' });
+      res.end('missing');
+    });
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const runtime = await localRuntime();
+      await run({
+        urls: [
+          `${base}/go`,
+          `${base}/go`,
+          `${base}/missing`,
+          `${base}/steal`,
+          'http://example.com/not-secure',
+          'https://user:pass@example.com/secret',
+          'https://10.1.1.1/internal',
+        ],
+        maxConcurrency: 2,
+      }, runtime, { allowLoopback: true });
+      const charged = runtime.dataset.filter((item) => item.charged);
+      assert.equal(charged.length, 3);
+      assert.deepEqual(runtime.charges.map((charge) => charge.eventName), [
+        'actor-start',
+        'page-extracted',
+        'page-extracted',
+        'page-extracted',
+      ]);
+      assert.equal(runtime.totalChargedUsd(), 0.011);
+      const home = runtime.dataset.find((item) => item.url.endsWith('/go'));
+      assert.equal(home.status, 200);
+      assert.equal(home.title, 'Acme Widgets');
+      assert.equal(home.metaDescription, 'Acme sells widgets to teams.');
+      assert.ok(home.finalUrl.endsWith('/home'));
+      assert.ok(home.canonicalUrl.endsWith('/home'));
+      assert.match(home.markdown, /# Acme Widgets/);
+      assert.ok(home.wordCount > 5);
+      assert.equal(home.jsonLd[0]['@type'], 'Product');
+      assert.deepEqual(home.emails, ['hello@acme.example']);
+      assert.equal(home.socialLinks[0].network, 'x');
+      assert.ok(home.contactLinks.some((link) => link.url.endsWith('/contact')));
+      assert.ok(home.pricingSignals.pricingLinks.some((link) => link.url.endsWith('/pricing')));
+      assert.ok(home.pricingSignals.currencyExamples.includes('$20'));
+      assert.equal(home.pricingSignals.schemaOffers[0].price, '20');
+      assert.ok(home.techSignals.detected.includes('stripe'));
+      assert.ok(home.techSignals.detected.includes('wordpress'));
+      assert.equal(home.techSignals.server, 'cloudflare');
+      assert.equal(home.agentReadiness.llmsTxt.linked, true);
+      assert.equal(home.agentReadiness.llmsTxt.status, 200);
+      assert.equal(home.agentReadiness.mcp.status, 200);
+      assert.equal(home.agentReadiness.aiCatalog.status, 404);
+      const missing = runtime.dataset.find((item) => item.url.endsWith('/missing'));
+      assert.equal(missing.status, 404);
+      assert.equal(missing.charged, true);
+      const stolen = runtime.dataset.find((item) => item.url.endsWith('/steal'));
+      assert.equal(stolen.error, 'private_host');
+      assert.equal(stolen.charged, true);
+      assert.equal(runtime.dataset.find((item) => item.url.startsWith('http://example.com')).error, 'https_required');
+      assert.equal(runtime.dataset.find((item) => item.url.includes('user:pass')).error, 'credentials_in_url');
+      assert.equal(runtime.dataset.find((item) => item.url.includes('10.1.1.1')).error, 'private_host');
+      assert.equal(runtime.dataset.filter((item) => item.error && !item.charged).length, 3);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  });
+
+  it('stops before the next page when the spending cap is the start fee plus one page', async () => {
+    const server = await listen((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<title>One</title><p>Hello budget.</p>');
+    });
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const runtime = await localRuntime(0.007);
+      await run({
+        urls: [`${base}/a`, `${base}/b`, `${base}/c`],
+        extractContacts: false,
+        extractPricing: false,
+        extractTechSignals: false,
+      }, runtime, { allowLoopback: true });
+      assert.equal(runtime.dataset.length, 1);
+      assert.equal(runtime.dataset[0].charged, true);
+      assert.equal(runtime.totalChargedUsd(), 0.007);
+      assert.equal(runtime.dataset[0].emails.length, 0);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  });
+
+  it('does not bill a repeated page key twice and rejects an empty list', async () => {
+    const runtime = await localRuntime();
+    const first = await runtime.charge({ eventName: 'page-extracted', idempotencyKey: 'page:https://example.com' });
+    const second = await runtime.charge({ eventName: 'page-extracted', idempotencyKey: 'page:https://example.com' });
+    assert.equal(first.chargedCount, 1);
+    assert.equal(second.chargedCount, 0);
+    assert.equal(second.duplicate, true);
+    assert.equal(runtime.totalChargedUsd(), 0.002);
+    await assert.rejects(() => run({ urls: [] }, runtime), /Add at least one URL/);
+    const capped = normalizeUrlList(Array.from({ length: 501 }, (_, index) => `https://example.com/${index}`));
+    assert.equal(capped.accepted.length, 500);
+    assert.equal(capped.dropped, 1);
+  });
+
+  it('ships a valid Actor manifest and clean public copy', async () => {
+    const actor = JSON.parse(await readFile(join(actorDir, '.actor/actor.json'), 'utf8'));
+    const input = JSON.parse(await readFile(join(actorDir, '.actor/input_schema.json'), 'utf8'));
+    const output = JSON.parse(await readFile(join(actorDir, '.actor/output_schema.json'), 'utf8'));
+    const dataset = JSON.parse(await readFile(join(actorDir, '.actor/dataset_schema.json'), 'utf8'));
+    const pricing = JSON.parse(await readFile(join(actorDir, '.actor/pay_per_event.json'), 'utf8'));
+    assert.equal(actor.actorSpecification, 1);
+    assert.equal(actor.name, 'ai-web-markdown-lead-extractor');
+    assert.equal(actor.version, '0.1');
+    assert.equal(actor.meta.generatedBy, 'Cursor with Grok 4.7');
+    assert.equal(actor.dockerfile, '../Dockerfile');
+    assert.equal(input.schemaVersion, 1);
+    assert.deepEqual(input.required, ['urls']);
+    assert.equal(input.properties.extractContacts.default, true);
+    assert.equal(output.actorOutputSchemaVersion, 1);
+    assert.equal(dataset.actorSpecification, 1);
+    assert.equal(dataset.views.overview.display.component, 'table');
+    assert.equal(pricing['actor-start'].eventPriceUsd, 0.005);
+    assert.equal(pricing['actor-start'].isOneTimeEvent, true);
+    assert.equal(pricing['page-extracted'].eventPriceUsd, 0.002);
+    assert.equal(pricing['page-extracted'].isPrimaryEvent, true);
+    const files = await walk(actorDir);
+    const banned = ['\u2014', '\u2013', `${String.fromCharCode(36)}49`, `OG${'-'}5`, `OG${'5'}`];
+    for (const file of files) {
+      const text = await readFile(file, 'utf8');
+      for (const token of banned) assert.equal(text.includes(token), false, `${file} contains ${token}`);
+    }
+    const readme = await readFile(join(actorDir, 'README.md'), 'utf8');
+    assert.match(readme, /https:\/\/samedaydesk\.com/);
+    assert.match(readme, /https:\/\/neomorphic\.io/);
+    assert.match(readme, /mcp\.apify\.com/);
+    assert.equal(readme.startsWith('# '), false);
+  });
+
+  it('runs the entrypoint against the local server and writes the dataset', async () => {
+    const server = await listen((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<title>Spawned</title><p>Hello from the entrypoint.</p>');
+    });
+    const storage = await mkdtemp(join(tmpdir(), 'lead-extractor-'));
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const result = await runMain({ urls: [`${base}/page`], extractContacts: false }, storage);
+      assert.equal(result.code, 0, result.stderr);
+      const items = JSON.parse(await readFile(join(storage, 'datasets/default/items.json'), 'utf8'));
+      assert.equal(items.length, 1);
+      assert.equal(items[0].title, 'Spawned');
+      assert.equal(items[0].charged, true);
+      const charges = JSON.parse(await readFile(join(storage, 'datasets/default/charges.json'), 'utf8'));
+      assert.deepEqual(charges.map((charge) => charge.eventName), ['actor-start', 'page-extracted']);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+      await rm(storage, { recursive: true, force: true });
+    }
+  });
+});
+
+function runMain(input, storageDir) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, ['src/main.mjs'], {
+      cwd: actorDir,
+      env: {
+        ...process.env,
+        APIFY_IS_AT_HOME: '',
+        ACTOR_ALLOW_LOOPBACK: '1',
+        ACTOR_INPUT_JSON: JSON.stringify(input),
+        ACTOR_LOCAL_STORAGE_DIR: storageDir,
+        ACTOR_MAX_TOTAL_CHARGE_USD: '',
+      },
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('exit', (code) => resolve({ code, stdout, stderr }));
+  });
+}
+
+async function walk(dir, out = []) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === 'storage') continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) await walk(path, out);
+    else out.push(path);
+  }
+  return out;
+}

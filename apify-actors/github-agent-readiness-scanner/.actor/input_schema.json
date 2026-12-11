@@ -1,0 +1,27 @@
+{
+  "title": "GitHub Agent Readiness Scanner input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repos": {
+      "title": "Repositories",
+      "type": "array",
+      "description": "GitHub repositories as owner/repo or as https://github.com/owner/repo URLs. Maximum 100 per run. Private repositories need a token that can read them.",
+      "editor": "stringList",
+      "prefill": ["epistemedeus/x402-data-gateway-skills"],
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "string"
+      }
+    },
+    "githubToken": {
+      "title": "GitHub token",
+      "type": "string",
+      "description": "Optional. A fine-grained token with repository read access raises the GitHub API rate limit. Sent only to api.github.com. Never written to the dataset. Leave blank for public repositories.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": ["repos"]
+}

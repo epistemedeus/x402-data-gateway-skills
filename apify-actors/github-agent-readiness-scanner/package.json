@@ -1,0 +1,17 @@
+{
+  "name": "github-agent-readiness-scanner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Score public GitHub repositories for MCP discovery files, GPT Action manifests, and secret-shaped text.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.5.0"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "repo": { "type": ["string", "null"] },
+      "url": { "type": ["string", "null"] },
+      "score": { "type": "integer" },
+      "grade": { "type": "string" },
+      "stars": { "type": ["integer", "null"] },
+      "forks": { "type": ["integer", "null"] },
+      "pushedAt": { "type": ["string", "null"] },
+      "license": { "type": ["string", "null"] },
+      "gptActionMigrationRisk": { "type": "string" },
+      "surfaces": { "type": "object" },
+      "securityAlerts": { "type": "array" },
+      "fixes": { "type": "array" },
+      "charged": { "type": "boolean" },
+      "error": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per repository with the readiness score, GPT Action risk, and secret alerts.",
+      "transformation": {
+        "fields": ["repo", "score", "grade", "stars", "forks", "license", "gptActionMigrationRisk", "securityAlerts", "pushedAt", "charged", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "repo": { "label": "Repository", "format": "text" },
+          "score": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "stars": { "label": "Stars", "format": "number" },
+          "forks": { "label": "Forks", "format": "number" },
+          "license": { "label": "License", "format": "text" },
+          "gptActionMigrationRisk": { "label": "GPT Action risk", "format": "text" },
+          "securityAlerts": { "label": "Security alerts", "format": "array" },
+          "pushedAt": { "label": "Last push", "format": "date" },
+          "charged": { "label": "Charged", "format": "boolean" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}
