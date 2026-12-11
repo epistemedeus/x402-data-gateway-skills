@@ -2,15 +2,19 @@
   "actorSpecification": 1,
   "name": "mcp-x402-wire-auditor",
   "title": "MCP, x402, and A2A Wire Auditor",
-  "description": "Score public MCP server cards, SEP-2127 catalogs, x402 payment headers, A2A agent cards, ERC-8004 registrations, and llms.txt size. $0.005 per audited host. A failing check maps to a SameDayDesk repair at $149, $249, $349, $499, or $999. An llms.txt over 100,000 bytes maps to the $249 discovery offer.",
+  "description": "Score public MCP, x402, and A2A hosts, including llms.txt size. $0.005 per audited host. No start fee. An empty run costs $0.",
   "version": "0.1",
   "buildTag": "latest",
   "meta": {
     "generatedBy": "Cursor with Grok 4.7"
   },
-  "minMemoryMbytes": 256,
+  "categories": ["AI", "DEVELOPER_TOOLS", "MCP_SERVERS"],
+  "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
-  "defaultMemoryMbytes": 256,
+  "defaultMemoryMbytes": "256",
+  "defaultRunOptions": {
+    "memoryMbytes": 256
+  },
   "usesStandbyMode": false,
   "dockerfile": "../Dockerfile",
   "input": "./input_schema.json",

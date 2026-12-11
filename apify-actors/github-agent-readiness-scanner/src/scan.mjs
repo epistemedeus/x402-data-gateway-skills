@@ -82,6 +82,40 @@ export function normalizeRepos(value, max = 100) {
   return { accepted, invalid, dropped };
 }
 
+export const TRIAL_REPO = 'epistemedeus/mcp-wire-check';
+
+function owns(input, key) {
+  return input != null && Object.hasOwn(input, key);
+}
+
+function textItems(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value === 'string') return [value];
+  return [];
+}
+
+function trimmedItems(value) {
+  return textItems(value).map((item) => String(item ?? '').trim()).filter(Boolean);
+}
+
+function onlyValue(list, value) {
+  return list.length > 0 && list.every((item) => item === value);
+}
+
+export function resolveRepoList(input, max = 100) {
+  const singularPresent = owns(input, 'repo');
+  const pluralPresent = owns(input, 'repos');
+  const singular = singularPresent ? trimmedItems(input.repo) : [];
+  const plural = pluralPresent ? trimmedItems(input.repos) : [];
+  let raw;
+  if (!singularPresent && !pluralPresent) raw = [TRIAL_REPO];
+  else if (singular.length > 0 && onlyValue(plural, TRIAL_REPO) && !onlyValue(singular, TRIAL_REPO)) raw = singular;
+  else if (plural.length > 0 && onlyValue(singular, TRIAL_REPO) && !onlyValue(plural, TRIAL_REPO)) raw = plural;
+  else if (singular.length === 0 && plural.length === 0) raw = [];
+  else raw = [...plural, ...singular];
+  return normalizeRepos(raw, max);
+}
+
 export function cleanToken(value) {
   if (typeof value !== 'string') return null;
   const token = value.trim();
@@ -525,7 +559,7 @@ export async function run(input, runtime, options = {}) {
   if (typeof input?.githubToken === 'string' && input.githubToken.trim() && !token) {
     runtime.log.warning('GitHub token was ignored because it was empty or contained whitespace.');
   }
-  const { accepted, invalid, dropped } = normalizeRepos(input?.repos, 100);
+  const { accepted, invalid, dropped } = resolveRepoList(input, 100);
   if (accepted.length === 0 && invalid.length === 0) throw new Error('Add at least one GitHub repository.');
   if (dropped > 0) runtime.log.warning(`Dropped ${dropped} repositories over the 100 repo cap.`);
   for (const raw of invalid) {

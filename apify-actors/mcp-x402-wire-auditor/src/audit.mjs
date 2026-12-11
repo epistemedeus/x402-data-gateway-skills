@@ -37,6 +37,40 @@ export function normalizeUrlList(value, max = 200) {
   return { accepted, dropped };
 }
 
+export const TRIAL_URL = 'https://agents.samedaydesk.com';
+
+function owns(input, key) {
+  return input != null && Object.hasOwn(input, key);
+}
+
+function textItems(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value === 'string') return [value];
+  return [];
+}
+
+function trimmedItems(value) {
+  return textItems(value).map((item) => String(item ?? '').trim()).filter(Boolean);
+}
+
+function onlyValue(list, value) {
+  return list.length > 0 && list.every((item) => item === value);
+}
+
+export function resolveUrlList(input, max = 200) {
+  const singularPresent = owns(input, 'url');
+  const pluralPresent = owns(input, 'urls');
+  const singular = singularPresent ? trimmedItems(input.url) : [];
+  const plural = pluralPresent ? trimmedItems(input.urls) : [];
+  if (!singularPresent && !pluralPresent) return normalizeUrlList([TRIAL_URL], max);
+  const singularIsTrial = onlyValue(singular, TRIAL_URL);
+  const pluralIsTrial = onlyValue(plural, TRIAL_URL);
+  if (singular.length > 0 && pluralIsTrial && !singularIsTrial) return normalizeUrlList(singular, max);
+  if (plural.length > 0 && singularIsTrial && !pluralIsTrial) return normalizeUrlList(plural, max);
+  if (singular.length === 0 && plural.length === 0) return normalizeUrlList([], max);
+  return normalizeUrlList([...plural, ...singular], max);
+}
+
 export function grade(score) {
   if (score >= 90) return 'A';
   if (score >= 75) return 'B';
@@ -518,7 +552,7 @@ export async function run(input, runtime, options = {}) {
     fetchImpl: options.fetchImpl || globalThis.fetch,
     allowLoopback: options.allowLoopback === true,
   };
-  const { accepted, dropped } = normalizeUrlList(input?.urls, 200);
+  const { accepted, dropped } = resolveUrlList(input, 200);
   if (accepted.length === 0) throw new Error('Add at least one URL.');
   if (dropped > 0) runtime.log.warning(`Dropped ${dropped} URLs over the 200 URL cap.`);
   const settings = {

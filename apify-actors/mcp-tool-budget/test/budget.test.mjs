@@ -624,6 +624,23 @@ describe('measurement and billing', () => {
       assert.equal(runtime.totalChargedUsd(), 0.005);
     });
   });
+
+  it('measures a singular url and does not also bill the trial default', async () => {
+    await withServerFixture(async (port) => {
+      const runtime = await localRuntime();
+      await run({
+        url: base(port, '/ok'),
+        urls: ['https://agents.samedaydesk.com/mcp/compact'],
+      }, runtime, { allowLoopback: true });
+      assert.equal(runtime.dataset.length, 1);
+      assert.equal(runtime.dataset[0].ok, true);
+      assert.equal(runtime.dataset[0].charged, true);
+      assert.match(runtime.dataset[0].url, /\/ok$/);
+      assert.equal(runtime.charges.length, 1);
+      assert.equal(runtime.charges[0].eventName, 'server-measured');
+      assert.equal(runtime.totalChargedUsd(), 0.005);
+    });
+  });
 });
 
 describe('actor manifest', () => {
@@ -653,9 +670,9 @@ describe('actor manifest', () => {
     assert.deepEqual(dataset.fields.required, OUTPUT_KEYS);
     assert.equal(input.properties.urls.maxItems, 50);
     assert.deepEqual(input.properties.urls.prefill, [
-      'https://agents.samedaydesk.com/mcp',
       'https://agents.samedaydesk.com/mcp/compact',
     ]);
+    assert.equal(input.properties.url.prefill, 'https://agents.samedaydesk.com/mcp/compact');
     for (const file of ['src/budget.mjs', 'src/mcp.mjs', 'src/main.mjs']) {
       const source = await readFile(join(actorDir, file), 'utf8');
       assert.equal(source.includes('actor-start'), false, file);
