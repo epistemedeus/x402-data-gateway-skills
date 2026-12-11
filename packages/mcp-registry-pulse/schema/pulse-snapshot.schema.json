@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "a2a",
+    "adoption",
+    "funnel",
+    "generated_at",
+    "hosts",
+    "methods",
+    "schema",
+    "wall_clock_ms",
+    "window_end",
+    "window_start"
+  ],
+  "properties": {
+    "schema": { "const": "neomorphic-mcp-registry-pulse-v1" },
+    "window_start": { "const": "2026-12-11T00:00:00.000Z" },
+    "window_end": { "const": "2026-12-12T00:00:00.000Z" },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^2026-12-11T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "wall_clock_ms": { "type": "integer", "minimum": 0, "maximum": 240000 },
+    "methods": {
+      "const": ["GET", "HEAD", "OPTIONS", "initialize", "tools/list"]
+    },
+    "funnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempted",
+        "checked",
+        "connect_failed",
+        "distinct_https_hosts",
+        "dns_unresolved",
+        "https_remotes",
+        "mcp_registry_pages",
+        "mcp_registry_versions_dec11",
+        "not_attempted",
+        "probes_per_origin",
+        "query_strings_dropped",
+        "remotes_collapsed",
+        "ssrf_blocked",
+        "template_placeholder_skipped",
+        "timeout",
+        "tls_failed",
+        "unreachable",
+        "updated_on_dec11"
+      ],
+      "properties": {
+        "mcp_registry_versions_dec11": { "type": "integer", "minimum": 1 },
+        "mcp_registry_pages": { "type": "integer", "minimum": 1 },
+        "updated_on_dec11": { "type": "integer", "minimum": 0 },
+        "https_remotes": { "type": "integer", "minimum": 250 },
+        "template_placeholder_skipped": { "type": "integer", "minimum": 0 },
+        "query_strings_dropped": { "type": "integer", "minimum": 0 },
+        "remotes_collapsed": { "type": "integer", "minimum": 0 },
+        "distinct_https_hosts": { "type": "integer", "minimum": 250 },
+        "attempted": { "type": "integer", "minimum": 250 },
+        "not_attempted": { "type": "integer", "minimum": 0 },
+        "checked": { "type": "integer", "minimum": 0 },
+        "unreachable": { "type": "integer", "minimum": 0 },
+        "ssrf_blocked": { "type": "integer", "minimum": 0 },
+        "dns_unresolved": { "type": "integer", "minimum": 0 },
+        "tls_failed": { "type": "integer", "minimum": 0 },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "connect_failed": { "type": "integer", "minimum": 0 },
+        "probes_per_origin": { "const": 1 }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "a2a_agent_card_200",
+        "ai_catalog_json_found",
+        "ai_catalog_spec_0_9",
+        "ai_catalog_spec_1_0",
+        "ai_catalog_spec_other",
+        "erc8004_registration_200",
+        "mcp_all_readonly_hint_present",
+        "mcp_initialize_ok",
+        "mcp_tools_list_ok",
+        "server_card_canonical_200",
+        "server_card_has_spec_version",
+        "server_card_legacy_200"
+      ],
+      "properties": {
+        "ai_catalog_json_found": { "type": "integer", "minimum": 0 },
+        "ai_catalog_spec_0_9": { "type": "integer", "minimum": 0 },
+        "ai_catalog_spec_1_0": { "type": "integer", "minimum": 0 },
+        "ai_catalog_spec_other": { "type": "integer", "minimum": 0 },
+        "server_card_canonical_200": { "type": "integer", "minimum": 0 },
+        "server_card_legacy_200": { "type": "integer", "minimum": 0 },
+        "server_card_has_spec_version": { "type": "integer", "minimum": 0 },
+        "mcp_initialize_ok": { "type": "integer", "minimum": 0 },
+        "mcp_tools_list_ok": { "type": "integer", "minimum": 0 },
+        "mcp_all_readonly_hint_present": { "type": "integer", "minimum": 0 },
+        "a2a_agent_card_200": { "type": "integer", "minimum": 0 },
+        "erc8004_registration_200": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "a2a": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agents_walked",
+        "card_200",
+        "created_on_dec11",
+        "newest",
+        "newest_attempted",
+        "newest_checked",
+        "newest_unreachable",
+        "pages",
+        "registry_total"
+      ],
+      "properties": {
+        "registry_total": { "type": "integer", "minimum": 1 },
+        "agents_walked": { "type": "integer", "minimum": 20 },
+        "pages": { "type": "integer", "minimum": 1 },
+        "created_on_dec11": { "type": "integer", "minimum": 0 },
+        "newest_attempted": { "type": "integer", "minimum": 20 },
+        "newest_checked": { "type": "integer", "minimum": 0 },
+        "newest_unreachable": { "type": "integer", "minimum": 0 },
+        "card_200": { "type": "integer", "minimum": 0 },
+        "newest": {
+          "type": "array",
+          "minItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["card_200", "card_hash", "created_on_dec11", "outcome"],
+            "properties": {
+              "card_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "created_on_dec11": { "type": "integer", "minimum": 0, "maximum": 1 },
+              "outcome": {
+                "enum": ["checked", "connect_failed", "dns_unresolved", "ssrf_blocked", "timeout", "tls_failed"]
+              },
+              "card_200": { "type": "integer", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "type": "array",
+      "minItems": 250,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_card_200",
+          "all_readonly_hint",
+          "canonical_200",
+          "catalog",
+          "collapsed",
+          "host_hash",
+          "initialize_ok",
+          "legacy_200",
+          "outcome",
+          "registration_200",
+          "server_card_spec_version",
+          "tools_list_ok"
+        ],
+        "properties": {
+          "host_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "collapsed": { "type": "integer", "minimum": 0 },
+          "outcome": {
+            "enum": [
+              "checked",
+              "connect_failed",
+              "dns_unresolved",
+              "not_attempted",
+              "ssrf_blocked",
+              "timeout",
+              "tls_failed"
+            ]
+          },
+          "catalog": { "enum": ["0_9", "1_0", "absent", "other"] },
+          "canonical_200": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "legacy_200": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "server_card_spec_version": { "type": "integer", "minimum": 0, "maximum": 2 },
+          "initialize_ok": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "tools_list_ok": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "all_readonly_hint": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "agent_card_200": { "type": "integer", "minimum": 0, "maximum": 1 },
+          "registration_200": { "type": "integer", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

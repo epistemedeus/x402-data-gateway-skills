@@ -1,0 +1,33 @@
+{
+  "name": "@neomorphic/mcp-registry-pulse",
+  "version": "0.1.0",
+  "description": "Read-only adoption pulse for the public MCP registry and the public A2A registry.",
+  "type": "module",
+  "license": "(MIT OR CC0-1.0)",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcp-registry-pulse": "./bin/mcp-registry-pulse.mjs"
+  },
+  "files": [
+    "LICENSE-CC0",
+    "LICENSE-MIT",
+    "README.md",
+    "SHA256SUMS.json",
+    "bin",
+    "data",
+    "schema",
+    "scripts",
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "pulse": "node scripts/run-pulse.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
