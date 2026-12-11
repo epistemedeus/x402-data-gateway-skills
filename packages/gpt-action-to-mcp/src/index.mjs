@@ -8,7 +8,7 @@ export { buildServerCard, buildCatalog, publicUrls, CARD_DESCRIPTION } from "./c
 export { renderSkill, lintSkill } from "./skill.mjs";
 export { convertOpenApi, resolveTargets, writeBundle } from "./convert.mjs";
 export { flattenSchema } from "./schema-flatten.mjs";
-export { applyOwnerAuth, buildAuthProxyPlan, planEnvNames, redactSecrets } from "./auth-proxy.mjs";
+export { applyOwnerAuth, buildAuthProxyPlan, mergeOwnerHeaders, planEnvNames, redactSecrets } from "./auth-proxy.mjs";
 export { buildFallbackTool } from "./fallback-tool.mjs";
 export { verifyLive } from "./verify-live.mjs";
 export { callUpstream } from "./upstream.mjs";

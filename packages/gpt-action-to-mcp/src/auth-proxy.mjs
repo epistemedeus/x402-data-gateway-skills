@@ -33,18 +33,45 @@ function alloc(base, used) {
   return candidate;
 }
 
-function localScheme(doc, raw) {
+function localScheme(doc, raw, seen = new Set(), depth = 0) {
+  if (depth > 8) return null;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   if (typeof raw.$ref !== "string") return raw;
   if (!raw.$ref.startsWith("#/")) return null;
+  if (seen.has(raw.$ref)) return null;
+  seen.add(raw.$ref);
   const parts = raw.$ref.slice(2).split("/").map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"));
+  if (parts.length > 32) return null;
   let cursor = doc;
   for (const part of parts) {
     if (!cursor || typeof cursor !== "object" || !(part in cursor)) return null;
     cursor = cursor[part];
   }
   if (!cursor || typeof cursor !== "object" || Array.isArray(cursor) || cursor === raw) return null;
-  return localScheme(doc, cursor);
+  return localScheme(doc, cursor, seen, depth + 1);
+}
+
+export function mergeOwnerHeaders(callerHeaders, ownerHeaders) {
+  const caller = callerHeaders && typeof callerHeaders === "object" ? callerHeaders : {};
+  const owner = ownerHeaders && typeof ownerHeaders === "object" ? ownerHeaders : {};
+  const owned = new Set(Object.keys(owner).map((name) => String(name).toLowerCase()));
+  const out = {};
+  for (const name of Object.keys(caller)) {
+    if (owned.has(String(name).toLowerCase())) continue;
+    out[name] = caller[name];
+  }
+  const written = new Set();
+  for (const name of Object.keys(owner)) {
+    const lower = String(name).toLowerCase();
+    if (written.has(lower)) {
+      for (const existing of Object.keys(out)) {
+        if (String(existing).toLowerCase() === lower) delete out[existing];
+      }
+    }
+    written.add(lower);
+    out[name] = owner[name];
+  }
+  return out;
 }
 
 function mapScheme(id, scheme, used) {
@@ -168,6 +195,8 @@ function materialize(group, byEnv, env) {
       if (!value) return null;
       query.push({ name: item.queryName, value });
       values.push(value);
+      const encoded = encodeURIComponent(value);
+      if (encoded !== value) values.push(encoded);
     } else if (item.kind === "bearer") {
       const value = readSecret(env, item.env);
       if (!value) return null;
@@ -178,8 +207,9 @@ function materialize(group, byEnv, env) {
       const user = readSecret(env, item.userEnv);
       const pass = readSecret(env, item.passEnv);
       if (!user || !pass) return null;
-      headers.authorization = `Basic ${utf8Base64(`${user}:${pass}`)}`;
-      values.push(user, pass);
+      const token = utf8Base64(`${user}:${pass}`);
+      headers.authorization = `Basic ${token}`;
+      values.push(user, pass, token);
     }
   }
   return { ok: true, headers, query, values };

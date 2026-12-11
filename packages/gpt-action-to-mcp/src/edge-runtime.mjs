@@ -1,4 +1,4 @@
-import { applyOwnerAuth, redactSecrets } from "./auth-proxy.mjs";
+import { applyOwnerAuth, mergeOwnerHeaders, redactSecrets } from "./auth-proxy.mjs";
 import { cleanBaggage } from "./baggage.mjs";
 import { buildEdgeChallenge } from "./challenge-pure.mjs";
 import { classifyUrl } from "./ssrf.mjs";
@@ -38,22 +38,27 @@ function matchEtag(header, value) {
   return header.split(",").some((part) => part.trim().replace(/^W\//, "") === value);
 }
 
+function forwardedPath(value) {
+  if (!value) return "";
+  try {
+    const path = value.startsWith("http") ? new URL(value).pathname : value.split("?")[0];
+    if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//")) return "";
+    return path;
+  } catch {
+    return "";
+  }
+}
+
 function routePath(request) {
   const url = new URL(request.url);
-  const forwarded = request.headers.get("x-forwarded-uri") || request.headers.get("x-original-url") || "";
   let path = url.pathname;
-  if (forwarded) {
-    try {
-      path = forwarded.startsWith("http") ? new URL(forwarded).pathname : forwarded.split("?")[0] || path;
-    } catch {
-      path = url.pathname;
-    }
-  }
-  if (path === "/api/mcp") return "/mcp";
-  if (path.startsWith("/api/mcp/")) {
+  if (path === "/api/mcp") {
+    const forwarded = forwardedPath(request.headers.get("x-forwarded-uri") || request.headers.get("x-original-url") || "");
+    path = forwarded || "/mcp";
+  } else if (path.startsWith("/api/mcp/")) {
     const rest = path.slice("/api/mcp".length);
-    if (rest.startsWith("/.well-known/") || rest.startsWith("/mcp")) return rest;
-    return rest || "/mcp";
+    if (rest.startsWith("/.well-known/") || rest.startsWith("/mcp")) path = rest;
+    else path = rest || "/mcp";
   }
   return path;
 }
@@ -291,7 +296,7 @@ export async function handleRequest(request, env, manifest, assets) {
       const text = redactSecrets(error instanceof Error ? error.message : "Invalid arguments.", auth.values);
       return jsonResponse(200, jsonError(id, -32602, text), cors);
     }
-    const headers = { accept: "application/json", ...target.headers, ...auth.headers };
+    const headers = mergeOwnerHeaders({ accept: "application/json", ...target.headers }, auth.headers);
     let body;
     if (args.body !== undefined) {
       body = JSON.stringify(args.body);

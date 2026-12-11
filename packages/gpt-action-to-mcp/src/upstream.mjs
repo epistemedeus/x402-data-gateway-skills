@@ -1,7 +1,7 @@
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { lookup } from "node:dns/promises";
-import { redactSecrets } from "./auth-proxy.mjs";
+import { mergeOwnerHeaders, redactSecrets } from "./auth-proxy.mjs";
 import { classifyIp, classifyUrl } from "./ssrf.mjs";
 
 const BODY_LIMIT = 64 * 1024;
@@ -93,7 +93,10 @@ export async function callUpstream(target, payload, options = {}) {
       url.searchParams.append(item.name, String(item.value ?? ""));
     }
   }
-  const headers = { accept: "application/json", ...payload.headers, ...(options.secretHeaders || {}) };
+  const headers = mergeOwnerHeaders(
+    { accept: "application/json", ...(payload.headers || {}) },
+    options.secretHeaders || {},
+  );
   const outbound = { ...payload, headers };
   try {
     const result = options.transport

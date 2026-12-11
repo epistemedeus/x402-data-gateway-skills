@@ -2,14 +2,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderEdgeModule } from "./cloudflare-worker.mjs";
 
-const VERCEL = {
-  rewrites: [
-    { source: "/mcp", destination: "/api/mcp" },
-    { source: "/mcp/server-card", destination: "/api/mcp" },
-    { source: "/.well-known/ai-catalog.json", destination: "/api/mcp" },
-    { source: "/.well-known/mcp/server-card.json", destination: "/api/mcp" },
-  ],
-};
+export function vercelConfig(bundle) {
+  const mcpPath = new URL(bundle.manifest.publicUrl).pathname || "/mcp";
+  const cardPath = new URL(bundle.manifest.serverCardUrl).pathname;
+  const sources = [mcpPath, cardPath, "/.well-known/ai-catalog.json", "/.well-known/mcp/server-card.json"];
+  const unique = [];
+  for (const source of sources) {
+    if (source && !unique.includes(source)) unique.push(source);
+  }
+  return { rewrites: unique.map((source) => ({ source, destination: "/api/mcp" })) };
+}
 
 export function emitVercel(dir, bundle) {
   const root = join(dir, "vercel");
@@ -21,6 +23,6 @@ export function emitVercel(dir, bundle) {
 };
 `);
   writeFileSync(join(root, "api", "mcp.mjs"), source);
-  writeFileSync(join(root, "vercel.json"), `${JSON.stringify(VERCEL, null, 2)}\n`);
+  writeFileSync(join(root, "vercel.json"), `${JSON.stringify(vercelConfig(bundle), null, 2)}\n`);
   return root;
 }

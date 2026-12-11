@@ -65,9 +65,23 @@ function record(checks, name, ok, detail) {
   checks.push(ok ? { name, ok: true } : { name, ok: false, detail });
 }
 
+function endpointPaths(manifest) {
+  let mcpPath = "/mcp";
+  let cardPath = "/mcp/server-card";
+  try {
+    if (manifest && manifest.publicUrl) mcpPath = new URL(manifest.publicUrl).pathname || mcpPath;
+    if (manifest && manifest.serverCardUrl) cardPath = new URL(manifest.serverCardUrl).pathname || cardPath;
+  } catch {
+    mcpPath = "/mcp";
+    cardPath = "/mcp/server-card";
+  }
+  return { mcpPath, cardPath };
+}
+
 async function runWireChecks(call, manifest, options) {
   const checks = [];
-  const card = await call("GET", "/mcp/server-card");
+  const paths = endpointPaths(manifest);
+  const card = await call("GET", paths.cardPath);
   const cardType = card.headers["content-type"] || "";
   let cardJson = null;
   try {
@@ -85,7 +99,7 @@ async function runWireChecks(call, manifest, options) {
     && card.headers["access-control-allow-origin"] === "*";
   record(checks, "server-card", cardOk, `status ${card.status} type ${cardType}`);
   if (card.headers.etag) {
-    const cached = await call("GET", "/mcp/server-card", { headers: { "if-none-match": card.headers.etag } });
+    const cached = await call("GET", paths.cardPath, { headers: { "if-none-match": card.headers.etag } });
     record(checks, "server-card-304", cached.status === 304, `status ${cached.status}`);
   } else {
     record(checks, "server-card-304", false, "missing etag");
@@ -107,7 +121,7 @@ async function runWireChecks(call, manifest, options) {
     catalog.status === 200 && catalogType.startsWith("application/ai-catalog+json") && String(catalogUrl).endsWith("/server-card"),
     `status ${catalog.status}`,
   );
-  const init = await call("POST", "/mcp", {
+  const init = await call("POST", paths.mcpPath, {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25" } }),
   });
@@ -118,7 +132,7 @@ async function runWireChecks(call, manifest, options) {
     initJson = null;
   }
   record(checks, "initialize", init.status === 200 && Boolean(initJson?.result?.protocolVersion), `status ${init.status}`);
-  const listed = await call("POST", "/mcp", {
+  const listed = await call("POST", paths.mcpPath, {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
   });
@@ -139,7 +153,7 @@ async function runWireChecks(call, manifest, options) {
   if (force && !manifest.payment?.enabled) {
     record(checks, "payment", false, "Manifest has no payment.");
   } else if (manifest.payment?.enabled && Array.isArray(tools) && tools.length) {
-    const unpaid = await call("POST", "/mcp", {
+    const unpaid = await call("POST", paths.mcpPath, {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         jsonrpc: "2.0",
@@ -184,8 +198,8 @@ function injected(captured, secret) {
   });
 }
 
-async function runSecretProbe(call, probe, captured) {
-  const response = await call("POST", "/mcp", {
+async function runSecretProbe(call, probe, captured, mcpPath) {
+  const response = await call("POST", mcpPath, {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       jsonrpc: "2.0",
@@ -217,7 +231,7 @@ async function verifyNode(dir, manifest, options) {
   try {
     const call = (method, path, opts) => httpCall(booted.address.port, method, path, opts || {});
     const checks = await runWireChecks(call, manifest, options);
-    if (options.secretProbe) checks.push(await runSecretProbe(call, options.secretProbe, captured));
+    if (options.secretProbe) checks.push(await runSecretProbe(call, options.secretProbe, captured, endpointPaths(manifest).mcpPath));
     return { ok: checks.every((item) => item.ok), target: "node", checks };
   } finally {
     await new Promise((resolve) => booted.server.close(resolve));
@@ -252,7 +266,7 @@ async function verifyModule(file, manifest, options, mode) {
     const send = (request) => (mode === "env" ? mod.default.fetch(request, env) : mod.default.fetch(request));
     const call = (method, path, opts) => fetchCall(send, method, path, opts || {});
     const checks = await runWireChecks(call, manifest, options);
-    if (probe) checks.push(await runSecretProbe(call, probe, captured));
+    if (probe) checks.push(await runSecretProbe(call, probe, captured, endpointPaths(manifest).mcpPath));
     return { ok: checks.every((item) => item.ok), target: options.target, checks };
   } finally {
     if (probe && mode === "process") {
