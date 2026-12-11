@@ -15,6 +15,11 @@
       "surfaces": { "type": "object" },
       "securityAlerts": { "type": "array" },
       "fixes": { "type": "array" },
+      "repairUsd": { "type": ["integer", "null"] },
+      "repairOffer": { "type": ["string", "null"] },
+      "repairCheckoutUrl": { "type": ["string", "null"] },
+      "wireCheckUrl": { "type": "string" },
+      "mcpWireCheckUrl": { "type": "string" },
       "charged": { "type": "boolean" },
       "error": { "type": ["string", "null"] }
     }
@@ -22,9 +27,9 @@
   "views": {
     "overview": {
       "title": "Overview",
-      "description": "One row per repository with the readiness score, GPT Action risk, and secret alerts.",
+      "description": "One row per repository with the readiness score, the published repair, and secret alerts.",
       "transformation": {
-        "fields": ["repo", "score", "grade", "stars", "forks", "license", "gptActionMigrationRisk", "securityAlerts", "pushedAt", "charged", "error"]
+        "fields": ["repo", "score", "grade", "stars", "forks", "license", "gptActionMigrationRisk", "repairUsd", "repairOffer", "securityAlerts", "pushedAt", "charged", "error"]
       },
       "display": {
         "component": "table",
@@ -36,6 +41,8 @@
           "forks": { "label": "Forks", "format": "number" },
           "license": { "label": "License", "format": "text" },
           "gptActionMigrationRisk": { "label": "GPT Action risk", "format": "text" },
+          "repairUsd": { "label": "Repair USD", "format": "number" },
+          "repairOffer": { "label": "Repair offer", "format": "text" },
           "securityAlerts": { "label": "Security alerts", "format": "array" },
           "pushedAt": { "label": "Last push", "format": "date" },
           "charged": { "label": "Charged", "format": "boolean" },

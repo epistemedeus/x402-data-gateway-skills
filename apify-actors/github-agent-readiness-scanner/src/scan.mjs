@@ -1,15 +1,32 @@
+import { MCP_WIRE_CHECK_URL, REPAIR_CATALOG_URL, repairFields, repairFor, WIRE_CHECK_URL } from './repair.mjs';
+
 const EVENT = 'repo-scanned';
 const DEFAULT_API = 'https://api.github.com';
+export const LLMS_BYTE_BUDGET = 100_000;
+const LLMS_OVERSIZE_PENALTY = 15;
 const INTEREST = [
   'SKILL.md',
   'llms.txt',
+  'llms-full.txt',
   'context7.json',
   'server.json',
+  'glama.json',
+  'smithery.yaml',
+  'AGENTS.md',
+  'CLAUDE.md',
   'package.json',
   'ai-plugin.json',
   '.well-known/ai-plugin.json',
+  '.well-known/mcp.json',
+  '.well-known/agent-card.json',
+  '.well-known/agent.json',
+  '.well-known/ai-catalog.json',
+  '.well-known/agent-registration.json',
 ];
 const SECRET_FILES = ['.env', '.env.local', 'id_rsa', 'id_dsa', 'credentials.json', 'secrets.json', 'secrets.txt'];
+const FRONT_DOOR_URL = 'https://samedaydesk.com/care/buy?offer=agent_front_door';
+const WORKFLOW_URL = 'https://samedaydesk.com/checkout?offer=agent_workflow';
+const MCP_SERVER_URL = 'https://samedaydesk.com/checkout?offer=agent_mcp_server';
 const SECRET_PATTERNS = [
   { kind: 'aws_access_key_id', re: /AKIA[0-9A-Z]{16}/ },
   { kind: 'private_key_block', re: /-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----/ },
@@ -72,6 +89,22 @@ export function cleanToken(value) {
   return token;
 }
 
+export function llmsByteLength(file) {
+  if (!file || file.status !== 200) return null;
+  if (Number.isSafeInteger(file.size) && file.size >= 0) return file.size;
+  if (typeof file.text === 'string') return Buffer.byteLength(file.text);
+  return null;
+}
+
+export function llmsTxtOversized(file) {
+  const byteLength = llmsByteLength(file);
+  return byteLength != null && byteLength > LLMS_BYTE_BUDGET;
+}
+
+function formatGrouped(value) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
 function gitPath(owner, repo, filePath, ref) {
   const head = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   if (!filePath) {
@@ -124,14 +157,27 @@ async function fetchGit(apiBase, pathAndQuery, token, fetchImpl, hops = 0) {
   }
 }
 
-function fileText(json) {
-  if (!json || Array.isArray(json) || json.type !== 'file') return null;
-  if (typeof json.size === 'number' && json.size > 200_000) return { skipped: true, text: '' };
-  if (json.encoding === 'base64' && typeof json.content === 'string') {
-    return { skipped: false, text: Buffer.from(json.content.replace(/\n/g, ''), 'base64').toString('utf8') };
+function fileMeta(response) {
+  if (response?.rateLimited || response?.error === 'rate_limited') {
+    return { rateLimited: true, status: response.status, size: null, skipped: false, text: '' };
   }
-  if (typeof json.content === 'string' && json.encoding !== 'base64') return { skipped: false, text: json.content };
-  return { skipped: false, text: '' };
+  const json = response?.json;
+  const status = response?.status ?? null;
+  if (!json || Array.isArray(json) || json.type !== 'file') {
+    return { status, size: null, skipped: false, text: '' };
+  }
+  const size = Number.isSafeInteger(json.size) && json.size >= 0 ? json.size : null;
+  if (size != null && size > 200_000) return { status, size, skipped: true, text: '' };
+  if (json.encoding === 'base64' && typeof json.content === 'string') {
+    return {
+      status,
+      size,
+      skipped: false,
+      text: Buffer.from(json.content.replace(/\n/g, ''), 'base64').toString('utf8'),
+    };
+  }
+  if (typeof json.content === 'string') return { status, size, skipped: false, text: json.content };
+  return { status, size, skipped: false, text: '' };
 }
 
 function secretAlerts(path, text) {
@@ -156,7 +202,7 @@ function wildcardDependencies(pkg) {
 
 function scoreSignals(signals) {
   const breakdown = {
-    serverJson: signals.serverJson ? 20 : 0,
+    mcpManifest: signals.mcpManifest ? 20 : 0,
     skillMd: signals.skillMd ? 15 : 0,
     llmsTxt: signals.llmsTxt ? 10 : 0,
     context7Json: signals.context7Json && signals.context7JsonValid ? 10 : 0,
@@ -165,17 +211,88 @@ function scoreSignals(signals) {
     noSecretAlerts: signals.securityAlerts.length === 0 && signals.secretFilenames.length === 0 ? 10 : 0,
     dependencyHygiene: signals.packageJsonPresent && signals.wildcardDependencies.length === 0 ? 10 : 0,
   };
-  const score = Object.values(breakdown).reduce((sum, points) => sum + points, 0);
+  let score = Object.values(breakdown).reduce((sum, points) => sum + points, 0);
+  if (signals.llmsTxtOversized) {
+    breakdown.llmsTxtOversized = -LLMS_OVERSIZE_PENALTY;
+    score = Math.max(0, score - LLMS_OVERSIZE_PENALTY);
+  } else {
+    breakdown.llmsTxtOversized = 0;
+  }
   return { score, grade: grade(score), breakdown };
 }
 
-function fixesFor(signals) {
+function jsonObject(file) {
+  if (!file || file.status !== 200 || !file.text || !file.text.trim()) return false;
+  try {
+    const parsed = JSON.parse(file.text);
+    return Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed));
+  } catch {
+    return false;
+  }
+}
+
+function textPresent(file) {
+  return Boolean(file && file.status === 200 && typeof file.text === 'string' && file.text.trim());
+}
+
+function llmsPresent(file) {
+  return textPresent(file) || llmsTxtOversized(file);
+}
+
+function oversizedCheck(file) {
+  const byteLength = llmsByteLength(file);
+  const oversized = llmsTxtOversized(file);
+  if (!oversized) {
+    const detail = byteLength != null
+      ? `HTTP 200, ${formatGrouped(byteLength)} bytes within the 100,000 byte budget.`
+      : 'No oversized llms.txt. The 100,000 byte budget applies when the file exists.';
+    return {
+      id: 'llms_txt_oversized',
+      pass: true,
+      byteLength,
+      detail,
+    };
+  }
+  const detail = [
+    `context-bloat: ${formatGrouped(byteLength)} bytes > 100,000 byte budget.`,
+    'Keep llms.txt as a compact index under 100 KB and put verbose docs at llms-full.txt.',
+    'Keep an index in the first 80,000 characters.',
+    `Discovery repair: One line for your customers' AI (${FRONT_DOOR_URL}).`,
+  ].join(' ');
+  return {
+    id: 'llms_txt_oversized',
+    pass: false,
+    byteLength,
+    detail,
+  };
+}
+
+function fixesFor(signals, oversized) {
   const fixes = [];
-  if (!signals.serverJson) fixes.push('Add server.json so agents can find the remote MCP server.');
+  if (!signals.mcpManifest) {
+    fixes.push(`Add server.json, glama.json, or smithery.yaml so agents can find the MCP server. Published repair: ${FRONT_DOOR_URL}`);
+  } else if (!signals.serverJson) {
+    fixes.push('Add server.json. Another MCP manifest is already in the repository.');
+  }
   if (!signals.skillMd) fixes.push('Add SKILL.md at the repository root for agent installers.');
-  if (!signals.llmsTxt) fixes.push('Add llms.txt with a short map of the docs an agent should read.');
+  if (!signals.agentsMd && !signals.claudeMd) {
+    fixes.push(`Add AGENTS.md or CLAUDE.md at the repository root. Re-check the host at ${WIRE_CHECK_URL} and the action at ${MCP_WIRE_CHECK_URL}.`);
+  }
+  if (signals.llmsTxtOversized) {
+    fixes.push(`Shrink llms.txt below 100,000 bytes (${formatGrouped(oversized.byteLength)} bytes now). Put the long form in llms-full.txt. Published repair: ${FRONT_DOOR_URL}`);
+  } else if (!signals.llmsTxt) {
+    fixes.push('Add llms.txt with a short map of the docs an agent should read.');
+  }
   if (!signals.context7Json || !signals.context7JsonValid) fixes.push('Add a valid context7.json object.');
-  if (signals.aiPluginJson) fixes.push('This repo still ships ai-plugin.json, the ChatGPT Custom GPT Action manifest. Move the integration to a remote MCP server and add server.json.');
+  if (!signals.aiCatalogJson) {
+    fixes.push(`Add .well-known/ai-catalog.json. Published repair: ${FRONT_DOOR_URL}`);
+  }
+  if (!signals.agentCardJson && !signals.agentJson) {
+    fixes.push(`Add .well-known/agent-card.json or .well-known/agent.json. Published repair: ${WORKFLOW_URL}`);
+  }
+  if (signals.aiPluginJson) {
+    fixes.push(`This repo still ships ai-plugin.json, the ChatGPT Custom GPT Action manifest. Move the integration to a remote MCP server and add server.json. Published repair: ${MCP_SERVER_URL}`);
+  }
   if (!signals.licensePresent) fixes.push('Add an SPDX license so agents can tell whether reuse is allowed.');
   for (const path of signals.secretFilenames) fixes.push(`Remove ${path} from the repository and rotate any credential that was in it.`);
   for (const alert of signals.securityAlerts) {
@@ -184,6 +301,39 @@ function fixesFor(signals) {
   for (const name of signals.wildcardDependencies) fixes.push(`Pin ${name}. A wildcard or latest version is not a lock.`);
   if (!signals.packageJsonPresent) fixes.push('Add package.json, or ignore this note if the repo is not a Node package.');
   return fixes;
+}
+
+function discoveryLinks() {
+  return {
+    wireCheckUrl: WIRE_CHECK_URL,
+    mcpWireCheckUrl: MCP_WIRE_CHECK_URL,
+    repairCatalogUrl: REPAIR_CATALOG_URL,
+  };
+}
+
+function blankSurfaces() {
+  return {
+    skillMd: false,
+    llmsTxt: false,
+    llmsTxtOversized: false,
+    context7Json: false,
+    context7JsonValid: false,
+    serverJson: false,
+    glamaJson: false,
+    smitheryYaml: false,
+    mcpManifest: false,
+    agentsMd: false,
+    claudeMd: false,
+    aiPluginJson: false,
+    wellKnown: {
+      aiPluginJson: false,
+      mcpJson: false,
+      agentCardJson: false,
+      agentJson: false,
+      aiCatalogJson: false,
+      agentRegistrationJson: false,
+    },
+  };
 }
 
 function emptyItem(owner, repo, error) {
@@ -198,19 +348,22 @@ function emptyItem(owner, repo, error) {
     license: null,
     defaultBranch: null,
     private: null,
-    surfaces: {
-      skillMd: false,
-      llmsTxt: false,
-      context7Json: false,
-      context7JsonValid: false,
-      serverJson: false,
-      aiPluginJson: false,
+    surfaces: blankSurfaces(),
+    checks: {
+      llmsTxtOversized: {
+        id: 'llms_txt_oversized',
+        pass: true,
+        byteLength: null,
+        detail: 'No oversized llms.txt. The file was not read.',
+      },
     },
     gptActionMigrationRisk: 'none',
     hygiene: { licensePresent: false, wildcardDependencies: [], secretFilenames: [] },
     securityAlerts: [],
     fixes: [],
     scoreBreakdown: {},
+    ...discoveryLinks(),
+    ...repairFields(null),
     error,
     charged: false,
     fetchedAt: new Date().toISOString(),
@@ -244,12 +397,7 @@ async function scanRepo(target, token, apiBase, fetchImpl) {
   const files = new Map();
   await Promise.all(paths.map(async (filePath) => {
     const response = await fetchGit(apiBase, gitPath(owner, repo, filePath, branch), token, fetchImpl);
-    if (response.error === 'rate_limited') {
-      files.set(filePath, { rateLimited: true });
-      return;
-    }
-    const text = fileText(response.json);
-    files.set(filePath, text ? { ...text, status: response.status } : { status: response.status, skipped: false, text: '' });
+    files.set(filePath, fileMeta(response));
   }));
   if ([...files.values()].some((file) => file.rateLimited)) {
     const item = emptyItem(owner, repo, 'rate_limited');
@@ -259,49 +407,60 @@ async function scanRepo(target, token, apiBase, fetchImpl) {
     return item;
   }
   const read = (filePath) => files.get(filePath);
-  const present = (filePath) => {
-    const file = read(filePath);
-    return Boolean(file && file.status === 200 && file.text && file.text.trim());
-  };
+  const llmsFile = read('llms.txt');
+  const oversized = oversizedCheck(llmsFile);
   let context7 = null;
-  if (present('context7.json')) {
+  const context7File = read('context7.json');
+  if (textPresent(context7File)) {
     try {
-      context7 = JSON.parse(read('context7.json').text);
+      context7 = JSON.parse(context7File.text);
     } catch {
       context7 = null;
     }
   }
-  let serverJson = false;
-  if (present('server.json')) {
-    try {
-      const parsed = JSON.parse(read('server.json').text);
-      serverJson = Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed));
-    } catch {
-      serverJson = false;
-    }
-  }
+  const serverJson = jsonObject(read('server.json'));
+  const glamaJson = jsonObject(read('glama.json'));
+  const smitheryYaml = textPresent(read('smithery.yaml'));
   let packageJson = null;
-  if (present('package.json')) {
+  const packageFile = read('package.json');
+  if (textPresent(packageFile)) {
     try {
-      packageJson = JSON.parse(read('package.json').text);
+      packageJson = JSON.parse(packageFile.text);
     } catch {
       packageJson = null;
     }
   }
-  const aiPluginJson = present('ai-plugin.json') || present('.well-known/ai-plugin.json');
-  const secretFilenames = SECRET_FILES.filter((name) => names.has(name) || present(name));
+  const aiPluginJson = textPresent(read('ai-plugin.json')) || textPresent(read('.well-known/ai-plugin.json'));
+  const secretFilenames = SECRET_FILES.filter((name) => names.has(name) || textPresent(read(name)));
   const securityAlerts = [];
   for (const [filePath, file] of files) {
     if (!file?.text) continue;
     securityAlerts.push(...secretAlerts(filePath, file.text));
   }
+  const wellKnown = {
+    aiPluginJson: textPresent(read('.well-known/ai-plugin.json')),
+    mcpJson: jsonObject(read('.well-known/mcp.json')),
+    agentCardJson: jsonObject(read('.well-known/agent-card.json')),
+    agentJson: jsonObject(read('.well-known/agent.json')),
+    aiCatalogJson: jsonObject(read('.well-known/ai-catalog.json')),
+    agentRegistrationJson: jsonObject(read('.well-known/agent-registration.json')),
+  };
   const signals = {
     serverJson,
-    skillMd: present('SKILL.md'),
-    llmsTxt: present('llms.txt'),
-    context7Json: present('context7.json'),
+    glamaJson,
+    smitheryYaml,
+    mcpManifest: serverJson || glamaJson || smitheryYaml,
+    skillMd: textPresent(read('SKILL.md')),
+    agentsMd: textPresent(read('AGENTS.md')),
+    claudeMd: textPresent(read('CLAUDE.md')),
+    llmsTxt: llmsPresent(llmsFile),
+    llmsTxtOversized: oversized.pass === false,
+    context7Json: textPresent(context7File),
     context7JsonValid: Boolean(context7 && typeof context7 === 'object' && !Array.isArray(context7)),
     aiPluginJson,
+    aiCatalogJson: wellKnown.aiCatalogJson,
+    agentCardJson: wellKnown.agentCardJson,
+    agentJson: wellKnown.agentJson,
     licensePresent: Boolean(license) || names.has('LICENSE') || names.has('LICENSE.md'),
     packageJsonPresent: Boolean(packageJson && typeof packageJson === 'object'),
     wildcardDependencies: packageJson ? wildcardDependencies(packageJson) : [],
@@ -309,6 +468,7 @@ async function scanRepo(target, token, apiBase, fetchImpl) {
     securityAlerts,
   };
   const scored = scoreSignals(signals);
+  const repair = repairFor(signals);
   return {
     repo: `${owner}/${repo}`,
     url: `https://github.com/${owner}/${repo}`,
@@ -323,11 +483,19 @@ async function scanRepo(target, token, apiBase, fetchImpl) {
     surfaces: {
       skillMd: signals.skillMd,
       llmsTxt: signals.llmsTxt,
+      llmsTxtOversized: signals.llmsTxtOversized,
       context7Json: signals.context7Json,
       context7JsonValid: signals.context7JsonValid,
       serverJson: signals.serverJson,
+      glamaJson: signals.glamaJson,
+      smitheryYaml: signals.smitheryYaml,
+      mcpManifest: signals.mcpManifest,
+      agentsMd: signals.agentsMd,
+      claudeMd: signals.claudeMd,
       aiPluginJson: signals.aiPluginJson,
+      wellKnown,
     },
+    checks: { llmsTxtOversized: oversized },
     gptActionMigrationRisk: signals.aiPluginJson ? 'high' : 'none',
     hygiene: {
       licensePresent: signals.licensePresent,
@@ -335,8 +503,10 @@ async function scanRepo(target, token, apiBase, fetchImpl) {
       secretFilenames: signals.secretFilenames,
     },
     securityAlerts: signals.securityAlerts,
-    fixes: fixesFor(signals),
+    fixes: fixesFor(signals, oversized),
     scoreBreakdown: scored.breakdown,
+    ...discoveryLinks(),
+    ...repairFields(repair),
     error: null,
     charged: false,
     fetchedAt: new Date().toISOString(),
@@ -363,24 +533,30 @@ export async function run(input, runtime, options = {}) {
     item.repo = raw;
     await runtime.pushData(item);
   }
-  if (accepted.length === 0) return;
-  const started = await runtime.charge({ eventName: 'actor-start', idempotencyKey: 'actor-start' });
-  if (started.chargedCount !== 1) {
-    runtime.log.warning('Spending limit is below the actor start price. No repositories were scanned.');
-    return;
-  }
-  runtime.log.info(`Scanning ${accepted.length} repositories.`);
-  let budget = started;
+  const noun = accepted.length === 1 ? 'repository' : 'repositories';
+  runtime.log.info(`Scanning ${accepted.length} ${noun}.`);
+  let budget = null;
+  let scanned = 0;
   for (const target of accepted) {
-    if (roomFor(budget) < 1) break;
+    if (budget == null && typeof runtime.canAfford === 'function' && !runtime.canAfford([EVENT])) {
+      runtime.log.warning('Spending limit is below one scanned repository. No repositories were billed.');
+      break;
+    }
+    if (budget != null && roomFor(budget) < 1) break;
     const item = await scanRepo(target, token, apiBase, fetchImpl);
     const charge = await runtime.charge({
       eventName: EVENT,
       idempotencyKey: `repo:${target.owner}/${target.repo}`,
     });
-    item.charged = charge.chargedCount === 1;
+    if (charge.chargedCount !== 1) {
+      runtime.log.warning('Spending limit reached. This repository was not billed.');
+      break;
+    }
+    item.charged = true;
+    scanned += 1;
     await runtime.pushData(item);
     budget = charge;
-    if (item.rateLimited || charge.chargedCount !== 1 || roomFor(charge) < 1) return;
+    if (item.rateLimited || roomFor(charge) < 1) break;
   }
+  if (scanned === 0) throw new Error('No repositories were scanned. Empty run is free.');
 }

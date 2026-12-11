@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Score public GitHub repositories for MCP discovery files, GPT Action manifests, and secret-shaped text.",
+  "description": "Score public GitHub repositories for MCP manifests, AGENTS.md, CLAUDE.md, llms.txt size, and .well-known discovery files. $0.005 per scanned repository.",
   "engines": {
     "node": ">=22"
   },
