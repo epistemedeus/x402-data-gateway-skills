@@ -2,7 +2,7 @@
   "seed": 20261211,
   "posted": false,
   "pr_submitted": false,
-  "generated_at": "2026-12-11T14:07:50.645Z",
+  "generated_at": "2026-12-11T14:23:44.435Z",
   "canonical_spec_version": "0.9",
   "superseded": [
     {
@@ -33,7 +33,7 @@
         },
         {
           "name": "feat/phase2-w1-agentic-attribution-kit",
-          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
           "mergeBase": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a"
         },
         {
@@ -67,7 +67,7 @@
         },
         {
           "name": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-          "sha": "b5875838059735286258f2c136959d64b5133b91",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
           "mergeBase": "7b8f218f9a629e6ecc4a140a6851ec0832c13939"
         }
       ]
@@ -86,7 +86,7 @@
         },
         {
           "name": "feat/phase2-w3-neomorphic-unified",
-          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
           "mergeBase": "1c65533f075b181721620394541de4b485133f66"
         }
       ]
@@ -105,7 +105,7 @@
         },
         {
           "name": "feat/phase2-w2-gateway-sep2127-attribution",
-          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
           "mergeBase": "0217bd22e9283b14722594faae102c44cd754aee"
         }
       ]
@@ -128,32 +128,32 @@
       "targets": [
         {
           "id": "agentic-attribution-kit",
-          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
           "moduleSha256": "060b2e25fcccf490893e3c35ec6e460566856cb6bfdfe917b662b80e3d8fd19f",
           "loadError": null
         },
         {
           "id": "samedaydesk",
-          "sha": "b5875838059735286258f2c136959d64b5133b91",
-          "moduleSha256": "8267d0b44ac583426cf0a472ef5403bfa9eec878abe8bb4f8371346102056a2e",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
+          "moduleSha256": "d8195deb7e5b46aa3e97220a8c51dd33b97f6c69a03afdafd817ec4b4a716eec",
           "loadError": null
         },
         {
           "id": "neomorphic-attribution",
-          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
-          "moduleSha256": "879706a1ca2c878408d9b2c976652d79e71a898fe08bfa56aaf1bd186bdce921",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
+          "moduleSha256": "5749feb8a3456652860f0d8d0dfca4959ad2b67473649da7872a280e51d63d28",
           "loadError": null
         },
         {
           "id": "x402-url-extractor",
-          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
-          "moduleSha256": "28b93feaa88342bd459d47bd08f60bedc1cb0f82cf48fedd586a9457f0898cfe",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
+          "moduleSha256": "df1dc7b5ccc1ae6f3d110b771e63318fbe32e4ab38f691f70ddeb91b0bc844bf",
           "loadError": null
         }
       ],
       "cases": 12500,
-      "passed": 12421,
-      "failed": 79,
+      "passed": 12500,
+      "failed": 0,
       "drift_cases": 1356,
       "findings": [
         {
@@ -189,41 +189,6 @@
             "x402-url-extractor": {
               "isReceipt": "absent",
               "threw": "none"
-            }
-          }
-        },
-        {
-          "id": "F6-at-sign-metadata-kept",
-          "suite": "A",
-          "class": "failure",
-          "severity": "high",
-          "summary": "An allowlisted attr_* value containing @, a fullwidth commercial at, an IPv4 address, or a 0x wallet was kept.",
-          "cases": 79,
-          "targets": [
-            "samedaydesk",
-            "neomorphic-attribution",
-            "x402-url-extractor"
-          ],
-          "minimal": {
-            "key": "attr_first",
-            "apply": "none",
-            "seal": "none"
-          },
-          "examples": {
-            "samedaydesk": {
-              "key": "attr_first",
-              "apply": "none",
-              "seal": "none"
-            },
-            "neomorphic-attribution": {
-              "key": "attr_first",
-              "apply": "none",
-              "seal": "skipped"
-            },
-            "x402-url-extractor": {
-              "key": "attr_first",
-              "apply": "none",
-              "seal": "skipped"
             }
           }
         }
@@ -272,7 +237,7 @@
         {
           "repo": "x402-data-gateway-skills",
           "branch": "feat/phase2-w1-agentic-attribution-kit",
-          "sha": "cb860a48a7eec01abfb3a0d2926fcc5ff3a8f9ee",
+          "sha": "12c4a653c03a47c6ddea297887fa1765e1efa240",
           "base": "main",
           "mergeBase": true,
           "files": 38,
@@ -316,33 +281,33 @@
         {
           "repo": "samedaydesk",
           "branch": "feat/phase2-w2-samedaydesk-agentic-surfaces",
-          "sha": "b5875838059735286258f2c136959d64b5133b91",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
           "base": "main",
           "mergeBase": true,
           "files": 27,
-          "added": 3612,
+          "added": 3660,
           "copyFiles": 6,
           "copyBlocked": 0
         },
         {
           "repo": "neomorphic-io",
           "branch": "feat/phase2-w3-neomorphic-unified",
-          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
           "base": "main",
           "mergeBase": true,
           "files": 10,
-          "added": 475,
+          "added": 476,
           "copyFiles": 2,
           "copyBlocked": 0
         },
         {
           "repo": "x402-url-extractor",
           "branch": "feat/phase2-w2-gateway-sep2127-attribution",
-          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
           "base": "master",
           "mergeBase": true,
           "files": 17,
-          "added": 2402,
+          "added": 2436,
           "copyFiles": 1,
           "copyBlocked": 0
         }
@@ -377,7 +342,7 @@
         },
         {
           "id": "samedaydesk",
-          "sha": "b5875838059735286258f2c136959d64b5133b91",
+          "sha": "5bee9905a64448cc2abda9e32e11c618e7898226",
           "source": "module-and-source",
           "specVersion": "0.9",
           "host": true,
@@ -390,7 +355,7 @@
             "cardEtag": true,
             "cardCache": "no-cache",
             "cardAllowMethods": "GET, HEAD, OPTIONS",
-            "cardAllowHeaders": "Accept, Content-Type",
+            "cardAllowHeaders": "Accept, Content-Type, If-None-Match",
             "cardExpose": "",
             "cardHead": 200,
             "cardOptions": 204,
@@ -404,7 +369,7 @@
         },
         {
           "id": "neomorphic-io",
-          "sha": "082e31c0f2a41c92dc6ff03c7350cd600b60e611",
+          "sha": "fc31f5fe9cd2f5093ea212e344cccf1ad79f027a",
           "source": "static-artifact",
           "specVersion": "0.9",
           "host": true,
@@ -431,7 +396,7 @@
         },
         {
           "id": "x402-url-extractor",
-          "sha": "d89a10fb8bb7a538241cfea176821592cf4b01f1",
+          "sha": "6775de814f7de2b6bd34a7744b34f8969231067e",
           "source": "express-mount",
           "specVersion": "0.9",
           "host": true,
@@ -457,47 +422,11 @@
           }
         }
       ],
-      "cases": 117892,
-      "passed": 117883,
-      "failed": 9,
-      "drift_cases": 3,
+      "cases": 117975,
+      "passed": 117975,
+      "failed": 0,
+      "drift_cases": 2,
       "findings": [
-        {
-          "id": "C-added-line-competitor",
-          "suite": "C",
-          "class": "failure",
-          "severity": "high",
-          "summary": "An added line fails the public-copy hygiene scan.",
-          "cases": 9,
-          "targets": [
-            "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit"
-          ],
-          "minimal": {
-            "file": "packages/agentic-attribution-kit/EVIDENCE.md",
-            "branch": "feat/phase2-w1-agentic-attribution-kit",
-            "problems": [
-              "competitor"
-            ],
-            "sample": "`revenue_units` to 0. Google's blog sample and [competitor]'s API description are"
-          }
-        },
-        {
-          "id": "C-parity-cardAllowHeaders",
-          "suite": "C",
-          "class": "drift",
-          "severity": "medium",
-          "summary": "Cross-host cardAllowHeaders differs.",
-          "cases": 1,
-          "targets": [
-            "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-          ],
-          "minimal": {
-            "feat/phase2-m37-gpt-action-v2-proxy": "Accept, Content-Type, If-None-Match",
-            "samedaydesk": "Accept, Content-Type",
-            "neomorphic-io": "Accept, Content-Type, If-None-Match",
-            "x402-url-extractor": "Accept, Content-Type, If-None-Match"
-          }
-        },
         {
           "id": "C-parity-cardCache",
           "suite": "C",
@@ -536,11 +465,11 @@
     }
   },
   "totals": {
-    "cases": 133692,
-    "passed": 133604,
-    "failed": 88,
-    "drift_cases": 1359,
-    "findings": 6
+    "cases": 133775,
+    "passed": 133775,
+    "failed": 0,
+    "drift_cases": 1358,
+    "findings": 3
   },
   "findings": [
     {
@@ -577,77 +506,6 @@
           "isReceipt": "absent",
           "threw": "none"
         }
-      }
-    },
-    {
-      "id": "F6-at-sign-metadata-kept",
-      "suite": "A",
-      "class": "failure",
-      "severity": "high",
-      "summary": "An allowlisted attr_* value containing @, a fullwidth commercial at, an IPv4 address, or a 0x wallet was kept.",
-      "cases": 79,
-      "targets": [
-        "samedaydesk",
-        "neomorphic-attribution",
-        "x402-url-extractor"
-      ],
-      "minimal": {
-        "key": "attr_first",
-        "apply": "none",
-        "seal": "none"
-      },
-      "examples": {
-        "samedaydesk": {
-          "key": "attr_first",
-          "apply": "none",
-          "seal": "none"
-        },
-        "neomorphic-attribution": {
-          "key": "attr_first",
-          "apply": "none",
-          "seal": "skipped"
-        },
-        "x402-url-extractor": {
-          "key": "attr_first",
-          "apply": "none",
-          "seal": "skipped"
-        }
-      }
-    },
-    {
-      "id": "C-added-line-competitor",
-      "suite": "C",
-      "class": "failure",
-      "severity": "high",
-      "summary": "An added line fails the public-copy hygiene scan.",
-      "cases": 9,
-      "targets": [
-        "x402-data-gateway-skills:feat/phase2-w1-agentic-attribution-kit"
-      ],
-      "minimal": {
-        "file": "packages/agentic-attribution-kit/EVIDENCE.md",
-        "branch": "feat/phase2-w1-agentic-attribution-kit",
-        "problems": [
-          "competitor"
-        ],
-        "sample": "`revenue_units` to 0. Google's blog sample and [competitor]'s API description are"
-      }
-    },
-    {
-      "id": "C-parity-cardAllowHeaders",
-      "suite": "C",
-      "class": "drift",
-      "severity": "medium",
-      "summary": "Cross-host cardAllowHeaders differs.",
-      "cases": 1,
-      "targets": [
-        "feat/phase2-m37-gpt-action-v2-proxy,samedaydesk,neomorphic-io,x402-url-extractor"
-      ],
-      "minimal": {
-        "feat/phase2-m37-gpt-action-v2-proxy": "Accept, Content-Type, If-None-Match",
-        "samedaydesk": "Accept, Content-Type",
-        "neomorphic-io": "Accept, Content-Type, If-None-Match",
-        "x402-url-extractor": "Accept, Content-Type, If-None-Match"
       }
     },
     {

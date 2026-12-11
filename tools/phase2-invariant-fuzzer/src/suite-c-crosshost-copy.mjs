@@ -317,7 +317,9 @@ function profileSds(worktree, sha) {
         cardCache: (declarations.match(/sendDeclaration[\s\S]{0,500}Cache-Control", "([^"]+)"/) || [])[1]
           || (declarations.includes('res.set("Cache-Control", "no-cache"') ? "no-cache" : ""),
         cardAllowMethods: "GET, HEAD, OPTIONS",
-        cardAllowHeaders: "Accept, Content-Type",
+        cardAllowHeaders: (declarations.match(/const DISCOVERY_ALLOW_HEADERS = "([^"]+)"/) || [])[1]
+          || (declarations.match(/Access-Control-Allow-Headers", "([^"]+)"/) || [])[1]
+          || "",
         cardExpose: "",
         cardHead: declarations.includes('req.method === "HEAD"') ? 200 : 0,
         cardOptions: declarations.includes("sendStatus(204)") ? 204 : 0,
