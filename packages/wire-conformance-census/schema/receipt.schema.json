@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checks", "failure_code", "nonzero", "observed", "protocol", "schema", "sellerPull", "settlementBacked"],
+  "properties": {
+    "schema": { "const": "neomorphic.lab.conformance-receipt.v1" },
+    "sellerPull": { "const": true },
+    "nonzero": { "const": false },
+    "settlementBacked": { "const": false },
+    "failure_code": {
+      "enum": [
+        "a2a_invalid_or_missing_card",
+        "cors_missing_payment_required",
+        "mcp_missing_readonly_hint",
+        "sep2127_missing_ai_catalog",
+        "sep2127_missing_canonical_server_card",
+        "x402_header_over_6500",
+        "x402_header_overflow_8192",
+        "x402_missing_bazaar_extension"
+      ]
+    },
+    "protocol": { "enum": ["a2a", "mcp", "mpp", "x402"] },
+    "observed": { "type": "integer", "minimum": 0 },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header_block_max_bytes", "header_value_max_bytes"],
+      "properties": {
+        "header_value_max_bytes": { "const": 6500 },
+        "header_block_max_bytes": { "const": 8192 }
+      }
+    }
+  }
+}

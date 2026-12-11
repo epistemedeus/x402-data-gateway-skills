@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundles", "generated_at", "schema"],
+  "properties": {
+    "schema": { "const": "neomorphic.wire.fix-bundles.v1" },
+    "generated_at": { "type": "string", "minLength": 20 },
+    "bundles": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["failure_code", "observed", "patches", "receipt_template", "root_cause", "verify_command"],
+        "properties": {
+          "failure_code": { "type": "string", "minLength": 8 },
+          "observed": { "type": "integer", "minimum": 0 },
+          "root_cause": { "type": "string", "minLength": 40 },
+          "patches": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cloudflare_worker", "express", "nginx"],
+            "properties": {
+              "express": { "type": "string", "minLength": 40 },
+              "cloudflare_worker": { "type": "string", "minLength": 40 },
+              "nginx": { "type": "string", "minLength": 40 }
+            }
+          },
+          "verify_command": { "type": "string", "pattern": "^curl " },
+          "receipt_template": { "type": "object" }
+        }
+      }
+    }
+  }
+}
