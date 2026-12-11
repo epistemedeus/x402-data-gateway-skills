@@ -145,7 +145,7 @@ repository is the source route, not an Open WebUI Community listing.
 
 ## Lockfile defect report
 
-`lockfile-defect-report` reads the current N-BTY-003 offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
+`lockfile-defect-report` reads the current lockfile defect offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
 
 ## Live contract first
 

@@ -1,6 +1,6 @@
 # x402 CORS and tags check
 
-Version 0.2.0. Zero-dependency MIT GitHub Action and CLI. Research method for the browser check: x-twitter-agentic-research v1.7. It sends an unpaid GET (and, by default, OPTIONS) and reads an OpenAPI document. Every probe sends `X-Pilot-QA: 1`. Count those probes as agent traffic. Do not count them as customer revenue. The CLI does not send a wallet, a signature, a payment header, or telemetry.
+Version 0.2.0. Zero-dependency MIT GitHub Action and CLI. Research method for the browser check: x-twitter-agentic-research v1.7. It sends an unpaid GET (and, by default, OPTIONS) and reads an OpenAPI document. Every probe sends a QA marker header set to 1. Count those probes as agent traffic. Do not count them as customer revenue. The CLI does not send a wallet, a signature, a payment header, or telemetry.
 
 It fails when any of these is true:
 

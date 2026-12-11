@@ -41,7 +41,7 @@ python3 actions/webmcp-lint/webmcp_lint.py --path page.html --json
 python3 actions/webmcp-lint/webmcp_lint.py --url https://example.com --json
 ```
 
-`https://example.com` is a placeholder. `--url` sends GET only, with `X-Pilot-QA: 1` and a User-Agent that cites contact@neomorphic.io. That header marks a synthetic read-only probe. Do not count it as customer revenue, and do not count it as traffic from outside an agent. The command may GET up to 6 script URLs from that page. `--path` does not fetch script tags. Pass the script files yourself, or pass a directory of `.html`, `.js`, `.jsx`, `.ts`, and `.tsx` files.
+`https://example.com` is a placeholder. `--url` sends GET only, with a QA marker header set to 1 and a User-Agent that cites contact@neomorphic.io. That header marks a read-only probe. Do not count it as customer revenue, and do not count it as traffic from outside an agent. The command may GET up to 6 script URLs from that page. `--path` does not fetch script tags. Pass the script files yourself, or pass a directory of `.html`, `.js`, `.jsx`, `.ts`, and `.tsx` files.
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/webmcp-lint`, before running the command.
 

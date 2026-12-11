@@ -12,7 +12,7 @@ An MPP challenge is class `mpp`. Keep that class. The HTTP 402 shape is `WWW-Aut
 
 Payment mode sends GET, then OPTIONS. UCP mode sends one GET to `https://<origin>/.well-known/ucp`.
 
-Request headers are `User-Agent`, `Accept`, `X-Pilot-QA: 1`, and `Connection: close`. Payment requests also send `Origin: https://example.com`. OPTIONS also sends `Access-Control-Request-Method: GET`. The User-Agent is `mpp-and-ucp-check/0.1.0 (contact@neomorphic.io)`.
+Request headers are `User-Agent`, `Accept`, a QA marker header set to 1, and `Connection: close`. Payment requests also send `Origin: https://example.com`. OPTIONS also sends `Access-Control-Request-Method: GET`. The User-Agent is `mpp-and-ucp-check/0.1.0 (contact@neomorphic.io)`.
 
 The client speaks HTTP/1.1. It does not follow redirects. It does not send a payment header, a request body, a checkout call, or a JSON-RPC tools call. Public HTTP is refused. Loopback HTTP is available with `--allow-loopback` for a local fixture. The GitHub Action does not enable loopback.
 

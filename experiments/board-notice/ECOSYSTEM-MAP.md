@@ -11,7 +11,7 @@ a restart, with an honest delivery result. No second board parser was added.
 | Node-RED 4.1.0 | `node-red` on npm. Not installed. | Apache-2.0, from its package.json. | A second runtime around the same CLI. | Not selected. It would repeat the n8n proof. |
 | Apprise 1.9.4 | notification library. Not installed. | BSD-2-Clause, copyright 2025 Chris Caron. | Sends a message after someone else decides it is new. | Not selected. No baseline or seen-set. |
 | changedetection.io master | `https://github.com/dgtlmoon/changedetection.io` `LICENSE` fetched 2026-11-01. Not installed. | Apache-2.0, copyright Leigh Morresi and contributors. The README also points at `COMMERCIAL_LICENCE.md` for resale. | Page watcher, not this reader's seed contract. | Not selected. |
-| H98210 `board_delta.py` | Pilot `bffe09a7651f79f24fea6075a011d63225e7f54e`, reference only. | Not vendored. | Supplied seen-id diff for Greenhouse, Lever, and Ashby. | Not copied. It has no durable notice. |
+| H98210 `board_delta.py` | source commit `bffe09a7651f79f24fea6075a011d63225e7f54e`, reference only. | Not vendored. | Supplied seen-id diff for Greenhouse, Lever, and Ashby. | Not copied. It has no durable notice. |
 
 n8n static data is experimental. Official docs
 (`getWorkflowStaticData`, page updated 2026-10-28) say it is unavailable in

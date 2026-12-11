@@ -2,7 +2,7 @@
 name: x402-cors-and-tags-check
 description: Check an unpaid x402 response or OpenAPI document for a browser-readable 402, missing CORS expose headers, more than 5 resource.tags, and a PAYMENT-REQUIRED line over 8190 bytes. Use before a browser or client depends on the 402.
 license: MIT
-compatibility: Requires Node.js 22. Probes are unpaid GET and OPTIONS with X-Pilot-QA 1. No wallet, signature, payment, or telemetry.
+compatibility: Requires Node.js 22. Probes are unpaid GET and OPTIONS with a QA marker header set to 1. No wallet, signature, payment, or telemetry.
 metadata:
   author: neomorphic
   version: "0.2.0"
@@ -30,7 +30,7 @@ Add `--units-file units.json` to resolve fixes without a network fetch. The defa
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/x402-cors-and-tags-check`, before running the command.
 
-Every probe sends `X-Pilot-QA: 1`. Count these probes as agent traffic. Do not count them as customer revenue.
+Every probe sends a QA marker header set to 1. Count these probes as agent traffic. Do not count them as customer revenue.
 
 ## Rules
 

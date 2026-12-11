@@ -15,7 +15,7 @@ Marketplace branding for this action is icon `compass` and color `purple`.
 
 For each URL it sends three requests, in order: GET, HEAD, OPTIONS.
 
-Request headers are `User-Agent`, `Accept`, `X-Pilot-QA: 1`, and `Connection: close`. The User-Agent cites contact@neomorphic.io. No other request headers are added. Public HTTP is refused. Loopback HTTP is available with `--allow-loopback` for a local fixture.
+Request headers are `User-Agent`, `Accept`, a QA marker header set to 1, and `Connection: close`. The User-Agent cites contact@neomorphic.io. No other request headers are added. Public HTTP is refused. Loopback HTTP is available with `--allow-loopback` for a local fixture.
 
 ## What it checks
 
