@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-gsc-web-multimodal",
+  "note": "Synthetic fixture. Web multimodal uses the device dimension from the Search help page. Counts are null.",
+  "hops": [
+    {
+      "hop_id": "hop-gsc-lens",
+      "kind": "gsc_generative_ai",
+      "sequence": 1,
+      "synthetic": true,
+      "scope": "generativeAi",
+      "type": "webMultimodal",
+      "dimensions": [
+        "device"
+      ],
+      "dimension_list_source": "search_help_page",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "ctr"
+      ],
+      "position_included": false,
+      "query_dimension_included": false,
+      "split_control_found": false,
+      "counts": null,
+      "counts_are_measurements": false,
+      "page": null,
+      "surfaces_named": [
+        "AI Overviews",
+        "AI Mode"
+      ]
+    }
+  ]
+}

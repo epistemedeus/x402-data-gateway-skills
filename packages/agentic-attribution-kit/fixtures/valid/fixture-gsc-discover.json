@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-gsc-discover",
+  "note": "Synthetic fixture. Discover generative AI dimension names were not fetched. The dimension list is empty.",
+  "hops": [
+    {
+      "hop_id": "hop-gsc-discover",
+      "kind": "gsc_generative_ai",
+      "sequence": 1,
+      "synthetic": true,
+      "scope": "generativeAi",
+      "type": "discover",
+      "dimensions": [],
+      "dimension_list_source": "not_fetched",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "ctr"
+      ],
+      "position_included": false,
+      "query_dimension_included": false,
+      "split_control_found": false,
+      "counts": null,
+      "counts_are_measurements": false,
+      "page": null,
+      "surfaces_named": []
+    }
+  ]
+}

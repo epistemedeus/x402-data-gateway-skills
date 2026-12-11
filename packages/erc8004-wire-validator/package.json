@@ -1,0 +1,33 @@
+{
+  "name": "@neomorphic/erc8004-wire-validator",
+  "version": "1.0.0",
+  "description": "Deterministic read-only ERC-8004 wire conformance validator and unsigned validationResponse calldata encoder.",
+  "type": "module",
+  "license": "(MIT OR CC0-1.0)",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "erc8004-wire-validator": "./bin/erc8004-wire-validator.mjs"
+  },
+  "files": [
+    "LICENSE-CC0",
+    "LICENSE-MIT",
+    "README.md",
+    "SHA256SUMS.json",
+    "bin",
+    "data",
+    "schema",
+    "scripts",
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "benchmark": "node scripts/run-benchmark.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

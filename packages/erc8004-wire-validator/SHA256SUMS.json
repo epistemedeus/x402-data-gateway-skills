@@ -1,0 +1,86 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "bytes": 1021,
+      "path": "LICENSE-CC0",
+      "sha256": "5d81043893f0b1ddb4f06e66c212c2d9c7e52e01c865d0809bd48c38bb2e0725"
+    },
+    {
+      "bytes": 1067,
+      "path": "LICENSE-MIT",
+      "sha256": "666ddfed2086ffba2713729245f7267792116cc7a4bcaa543e276a908f24c021"
+    },
+    {
+      "bytes": 2942,
+      "path": "README.md",
+      "sha256": "73de292dc08e9948dcb580d0a947f623c4dbe98cb54068c84b2988dc9119bbfd"
+    },
+    {
+      "bytes": 2591,
+      "path": "bin/erc8004-wire-validator.mjs",
+      "sha256": "629aec5a7cfc4a97d5be1b345a99b164e671a2898093fa3237ba47e44399dd9e"
+    },
+    {
+      "bytes": 214123,
+      "path": "data/dec11-erc8004-benchmark.json",
+      "sha256": "1bf9f942e6a1339496b7e2ae073a7412c87f254b8a5640cd3a0303f099ce82ba"
+    },
+    {
+      "bytes": 7156,
+      "path": "schema/benchmark.schema.json",
+      "sha256": "624bebccc01fc5785a8e929509ef7619fb123e65d8ff7d156b413fd1f9c699da"
+    },
+    {
+      "bytes": 744,
+      "path": "schema/sha256sums.schema.json",
+      "sha256": "df5698991c4541cf3290b700df06d7672f35b38777961a525385610c0da27b91"
+    },
+    {
+      "bytes": 1730,
+      "path": "schema/validation-receipt.schema.json",
+      "sha256": "ae88ee207618f8b469966750b49a16e09c41bef7bb6030aaf8207cd365916afa"
+    },
+    {
+      "bytes": 2585,
+      "path": "src/abi-encode.mjs",
+      "sha256": "ce99dd3c49ca189ca7a54b60facb54a227cc775219b0c1a092cb377f84da647f"
+    },
+    {
+      "bytes": 3061,
+      "path": "src/anonymize.mjs",
+      "sha256": "80d676138bf5f05e28104544a8afcd2da46f3d86f5c079bd64284bd603713420"
+    },
+    {
+      "bytes": 14858,
+      "path": "src/harvest-8004scan.mjs",
+      "sha256": "b044ccb7b8a63fb9c6de136de2131bd160e44e0cb2f1f76ba154417c5b37d23f"
+    },
+    {
+      "bytes": 650,
+      "path": "src/index.mjs",
+      "sha256": "784fc755cbb11e6941a02322bf28eeffa9cc527a00d00d57cc005717f7056379"
+    },
+    {
+      "bytes": 3289,
+      "path": "src/keccak256.mjs",
+      "sha256": "dd456bc478dfe88a74dab8134ef96e6f798f83da13e8e2d209dde3b75e76ee35"
+    },
+    {
+      "bytes": 8948,
+      "path": "src/score.mjs",
+      "sha256": "b81b88157db4d4bd099a12a1c38d171cf77a5f431aa6dd26bbf73cc90082eb76"
+    },
+    {
+      "bytes": 8487,
+      "path": "src/ssrf.mjs",
+      "sha256": "0dde1ad3e65dee8c60ed9191170815609130b3389b4d5ea5528eec09c7912e92"
+    },
+    {
+      "bytes": 15904,
+      "path": "src/validate.mjs",
+      "sha256": "6c5a9ee7fb878a1091b2e8928f9b53079d71724977da533a3fd3e8cbd494d626"
+    }
+  ],
+  "schema": "neomorphic.erc8004.sha256sums.v1"
+}

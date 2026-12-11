@@ -210,7 +210,7 @@ test('plugin manifest, license, and consumer readme stay inside this folder', as
   assert.equal(manifest.displayName, 'Public careers board');
   assert.equal(manifest.version, '0.1.3');
   assert.equal(manifest.license, 'MIT');
-  assert.equal(manifest.author.name, 'Neomorphic LLC');
+  assert.equal(manifest.author.name, 'Neomorphic');
   assert.equal(manifest.homepage, 'https://github.com/epistemedeus/x402-data-gateway-skills');
   assert.equal(manifest.repository, manifest.homepage);
   assert.match(manifest.description, /Node\.js/);

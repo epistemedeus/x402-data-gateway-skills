@@ -12,7 +12,7 @@ metadata:
 
 Check one or more resource URLs with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send a request body. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/x402-bazaar-check` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
+This skill is `skills/x402-bazaar-check` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
 
 Coinbase x402 Bazaar has no submit form. Indexing happens only when the unpaid 402 exposes valid `extensions.bazaar` metadata and one payment has settled through the CDP facilitator with `paymentPayload.resource`. This command checks the unpaid challenge. It does not settle a payment. `challengeReady` is not a catalog listing.
 
@@ -24,7 +24,7 @@ From a checkout of this repository:
 python3 actions/x402-bazaar-check/x402_bazaar_check.py --urls https://example.com/replace-with-your-route --json
 ```
 
-`https://example.com/replace-with-your-route` is a placeholder. Pass the real resource URL. The command sends GET, HEAD, and OPTIONS. Each request includes `X-Pilot-QA: 1` and a User-Agent that names contact@neomorphic.io.
+`https://example.com/replace-with-your-route` is a placeholder. Pass the real resource URL. The command sends GET, HEAD, and OPTIONS. Each request includes a QA marker header set to 1 and a User-Agent that names contact@neomorphic.io.
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/x402-bazaar-check`, before running the command.
 
@@ -32,8 +32,8 @@ A skill-only install copies this directory and does not copy `actions/`. Clone t
 
 1. HTTP 402 on GET. Any other status fails. CDP description: https://docs.cdp.coinbase.com/x402/bazaar
 2. Decode `PAYMENT-REQUIRED` and report three byte counts: raw header line, header value, and full header block. A raw line or header block over 8,190 bytes fails. Above 6,500 bytes warns. Background: https://github.com/x402-foundation/x402/issues/3803
-3. `extensions.bazaar` needs `info` and `schema`. Validate HTTP or MCP input, output when present, and the info object against the schema. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
-4. `accepts[].network` must be CAIP-2. `accepts[].amount` must be a decimal string of atomic units. Do not convert the amount and do not invent a price, a payee, an asset, or a network. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md
+3. `extensions.bazaar` needs `info` and `schema`. Validate HTTP or MCP input, output when present, and the info object against the schema. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
+4. `accepts[].network` must be CAIP-2. `accepts[].amount` must be a decimal string of atomic units. Do not convert the amount and do not invent a price, a payee, an asset, or a network. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/x402-specification-v2.md
 
 When an error is present, copy the `fixSnippet.paymentRequired` JSON and replace every angle-bracket placeholder with the server's own terms. The same failure adds one next step with these links:
 
@@ -44,13 +44,15 @@ A passing report does not include the snippet or those links.
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill x402-bazaar-check --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill x402-bazaar-check --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. The skills CLI documents that form as `https://github.com/<owner>/<repo>/tree/<branch>/skills/<name>`. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA: `https://github.com/<owner>/<repo>/tree/<commit>/skills/<name>`. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

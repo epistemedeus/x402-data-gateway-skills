@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audit-report.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "skillCount",
+    "installableCount",
+    "blockedCount",
+    "skills",
+    "slugCollisions",
+    "categoryCoverage",
+    "context7",
+    "manifestSha256"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "skillCount": { "type": "integer", "minimum": 0 },
+    "installableCount": { "type": "integer", "minimum": 0 },
+    "blockedCount": { "type": "integer", "minimum": 0 },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "name", "sha256", "installability", "categories", "findings"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^skills/[a-z0-9-]+/SKILL\\.md$" },
+          "name": { "type": "string", "pattern": "^$|^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "installability": { "enum": ["installable", "blocked"] },
+          "categories": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "integrations",
+                "automation",
+                "research",
+                "development",
+                "productivity",
+                "communication",
+                "creative",
+                "knowledge",
+                "agents",
+                "operations",
+                "security",
+                "finance",
+                "lifestyle",
+                "other"
+              ]
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "frontmatter_invalid",
+                "name_missing",
+                "name_invalid",
+                "name_dir_mismatch",
+                "description_missing",
+                "description_long",
+                "category_missing",
+                "category_invalid",
+                "bidi_or_control",
+                "em_dash",
+                "en_dash",
+                "price_token",
+                "email",
+                "ipv4",
+                "wallet",
+                "secret",
+                "forbidden_pii"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "slugCollisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "paths"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "paths": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "pattern": "^skills/[a-z0-9-]+/SKILL\\.md$" }
+          }
+        }
+      }
+    },
+    "categoryCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["used", "missing"],
+      "properties": {
+        "used": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "integrations",
+              "automation",
+              "research",
+              "development",
+              "productivity",
+              "communication",
+              "creative",
+              "knowledge",
+              "agents",
+              "operations",
+              "security",
+              "finance",
+              "lifestyle",
+              "other"
+            ]
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "integrations",
+              "automation",
+              "research",
+              "development",
+              "productivity",
+              "communication",
+              "creative",
+              "knowledge",
+              "agents",
+              "operations",
+              "security",
+              "finance",
+              "lifestyle",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "context7": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present"],
+      "properties": {
+        "present": { "type": "boolean" },
+        "ok": { "type": "boolean" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "findings": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "invalid_json",
+              "schema_invalid",
+              "bidi_or_control",
+              "em_dash",
+              "en_dash",
+              "price_token",
+              "email",
+              "ipv4",
+              "wallet",
+              "secret",
+              "forbidden_pii"
+            ]
+          }
+        },
+        "snippetDensity": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": [
+            "ruleCount",
+            "folderCount",
+            "excludeFolderCount",
+            "ruleChars",
+            "descriptionChars",
+            "rulesShare",
+            "band"
+          ],
+          "properties": {
+            "ruleCount": { "type": "integer", "minimum": 0 },
+            "folderCount": { "type": "integer", "minimum": 0 },
+            "excludeFolderCount": { "type": "integer", "minimum": 0 },
+            "ruleChars": { "type": "integer", "minimum": 0 },
+            "descriptionChars": { "type": "integer", "minimum": 0 },
+            "rulesShare": { "type": "number", "minimum": 0, "maximum": 1 },
+            "band": { "enum": ["sparse", "moderate", "dense"] }
+          }
+        }
+      }
+    },
+    "manifestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

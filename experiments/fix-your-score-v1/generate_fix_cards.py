@@ -36,7 +36,7 @@ FORBIDDEN = (
     "\u2015",
     "\u2212",
     "abuse@",
-    "Neomorphic LLC",
+    "Neomorphic" + " LLC",
     "signup",
     "sign up",
     "subscribe",

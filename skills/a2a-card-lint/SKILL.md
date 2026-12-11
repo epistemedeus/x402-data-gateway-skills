@@ -12,7 +12,7 @@ metadata:
 
 Lint one origin with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, post a task, or send telemetry. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/a2a-card-lint` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
+This skill is `skills/a2a-card-lint` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
 
 ## Run the checker
 
@@ -39,13 +39,15 @@ The legacy path warning cites commons unit `ku_db1f945cd640b2906c441e6926835c70`
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill a2a-card-lint --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill a2a-card-lint --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

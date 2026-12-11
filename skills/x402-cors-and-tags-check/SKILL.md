@@ -2,7 +2,7 @@
 name: x402-cors-and-tags-check
 description: Check an unpaid x402 response or OpenAPI document for a browser-readable 402, missing CORS expose headers, more than 5 resource.tags, and a PAYMENT-REQUIRED line over 8190 bytes. Use before a browser or client depends on the 402.
 license: MIT
-compatibility: Requires Node.js 22. Probes are unpaid GET and OPTIONS with X-Pilot-QA 1. No wallet, signature, payment, or telemetry.
+compatibility: Requires Node.js 22. Probes are unpaid GET and OPTIONS with a QA marker header set to 1. No wallet, signature, payment, or telemetry.
 metadata:
   author: neomorphic
   version: "0.2.0"
@@ -12,7 +12,7 @@ metadata:
 
 Check one URL or one OpenAPI document with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send telemetry. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
 
-This skill is `skills/x402-cors-and-tags-check` in `epistemedeus/x402-data-gateway-skills`. `npx skills add` discovers `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 0.2.0. Research method: x-twitter-agentic-research v1.7.
+This skill is `skills/x402-cors-and-tags-check` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`. Checker version 0.2.0. Research method: x-twitter-agentic-research v1.7.
 
 The published Marketplace listing observed on 2026-12-03 uses tag v0.1.0 of `epistemedeus/x402-cors-and-tags-check`. This tree is 0.2.0 and is not that published tag.
 
@@ -30,12 +30,12 @@ Add `--units-file units.json` to resolve fixes without a network fetch. The defa
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/x402-cors-and-tags-check`, before running the command.
 
-Every probe sends `X-Pilot-QA: 1`. Count these probes as agent traffic. Do not count them as customer revenue.
+Every probe sends a QA marker header set to 1. Count these probes as agent traffic. Do not count them as customer revenue.
 
 ## Rules
 
-1. CORS expose. On HTTP 402, or when `PAYMENT-REQUIRED` is present, `Access-Control-Expose-Headers` must name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A value of `*` does not pass. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md
-2. Tag cap. `resource.tags` allows at most 5 entries. A tag must be printable ASCII, at most 32 characters, and unique under case-insensitive comparison. Spec: https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md
+1. CORS expose. On HTTP 402, or when `PAYMENT-REQUIRED` is present, `Access-Control-Expose-Headers` must name `PAYMENT-REQUIRED` and `PAYMENT-RESPONSE`. A value of `*` does not pass. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md
+2. Tag cap. `resource.tags` allows at most 5 entries. A tag must be printable ASCII, at most 32 characters, and unique under case-insensitive comparison. Spec: https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md
 3. Header budget. Fail when the `PAYMENT-REQUIRED` value or the reconstructed line is over 8,190 bytes. Warn when either length is above 6,500 bytes and at or under 8,190 bytes. `--strict` fails that warning. The aiohttp response line limit is documented in https://github.com/x402-foundation/x402/issues/3803. This command does not run aiohttp.
 4. Browser-readable 402. `browser_readable_402` is true only when every predicate below is true.
 
@@ -53,13 +53,15 @@ Print the JSON report. The URL result includes `browserReadable` with `curl_visi
 
 ## Install
 
-Default-branch install, after this skill is on the default branch:
+Pinned CLI install. The package pin is `skills@1.10.1`. Pass a full 40-character git commit when you need a frozen tree.
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill x402-cors-and-tags-check --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill x402-cors-and-tags-check --yes
 ```
 
-This file can also be installed from a git tree URL for the branch that contains it. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
+Confirm `verification-card.json` in this directory before you run the checker. Each `files[].sha256` is the SHA-256 of that file's bytes. `fingerprint` is the SHA-256 of the sorted `path:sha256` lines joined by a newline.
+
+This file can also be installed from a git tree URL that includes a full 40-character commit SHA. Do not claim a skills.sh directory page lists this skill until a fetch of that page shows it.
 
 ## Boundaries
 

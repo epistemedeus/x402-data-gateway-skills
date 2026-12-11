@@ -385,7 +385,7 @@ class A2ACardLintTest(unittest.TestCase):
             self.assertNotIn("\u2014", raw, path)
             self.assertNotIn("\u2013", raw, path)
             self.assertNotIn("abuse@", raw.lower(), path)
-            self.assertNotIn("Neomorphic LLC", raw, path)
+            self.assertNotIn("Neomorphic" + " LLC", raw, path)
 
     def test_action_contains_the_standalone_commons_helper(self):
         loaded = Path(A2A.load_commons_candidate().__file__).resolve()

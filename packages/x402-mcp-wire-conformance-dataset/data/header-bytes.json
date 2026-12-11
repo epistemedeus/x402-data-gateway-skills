@@ -1,0 +1,470 @@
+{
+  "document": "header-bytes",
+  "license": "CC0-1.0",
+  "schema_version": 1,
+  "byte_accounting": {
+    "value_bytes": "Bytes of the PAYMENT-REQUIRED field value after the colon, with one leading space removed when it is present.",
+    "line_bytes": "Bytes of the field line. The name PAYMENT-REQUIRED, the colon, and the space are 18 bytes, and CRLF is 2 bytes, so the line is value_bytes plus 20.",
+    "header_block_bytes": "Bytes of the status line, every field line including its CRLF, and the blank line that ends the header block.",
+    "wire_encoding": "On the measured gateway the field value is base64 JSON. A JSON parse of the raw header value fails. Budgets count those base64 bytes, because that is what a proxy buffer counts. When the base64 length is divisible by 4, every 4 wire bytes hold 3 decoded bytes."
+  },
+  "limits": {
+    "safe_budget_bytes": 6500,
+    "safe_budget_applies_to": "value_bytes and line_bytes",
+    "max_value_bytes_that_keeps_the_line_inside_the_safe_budget": 6480,
+    "value_bytes_at_6500_line_bytes": 6520,
+    "value_bytes_at_6500_band": "warn",
+    "documented_field_line_fail_bytes": 8190,
+    "max_value_bytes_at_or_under_the_8190_line": 8170,
+    "value_bytes_at_8171_line_bytes": 8191,
+    "header_block_fail_at_or_over_bytes": 8192,
+    "nginx_large_client_header_buffers_default": "4 8k",
+    "nginx_client_header_buffer_size_default": "1k",
+    "nginx_proxy_buffer_size_default": "one memory page, 4k or 8k",
+    "node_22_24_0_max_header_size_bytes": 16384,
+    "aiohttp_executed": false
+  },
+  "taxonomy": [
+    {
+      "id": "value_and_line_within_budget_block_under_8192",
+      "rule": "value_bytes <= 6480, so line_bytes <= 6500, and header_block_bytes < 8192"
+    },
+    {
+      "id": "value_within_budget_block_at_or_over_8192",
+      "rule": "value_bytes <= 6500 and header_block_bytes >= 8192. The field value is inside the safe budget and the rest of the block still overflows."
+    },
+    {
+      "id": "value_over_budget_line_at_or_under_8190_block_under_8192",
+      "rule": "value_bytes is 6501 through 8170, so the line is over 6500 and at or under 8190, and header_block_bytes < 8192"
+    },
+    {
+      "id": "value_over_budget_line_at_or_under_8190_block_at_or_over_8192",
+      "rule": "the line is still at or under 8190 and header_block_bytes >= 8192"
+    },
+    {
+      "id": "line_over_8190",
+      "rule": "line_bytes > 8190. For this header name that starts at value_bytes >= 8171. A value of 8192 is a line of 8212."
+    }
+  ],
+  "bazaar_budget_rules": {
+    "keep_extension": "extensions.bazaar",
+    "info_and_schema_must_be_objects": true,
+    "tag_cap": 5,
+    "tag_max_chars": 32,
+    "tag_charset": "printable ASCII, U+0020 to U+007E",
+    "header_accept_extra_keys_on_the_gateway": [
+      "name",
+      "version"
+    ],
+    "facilitator_keeps_first_valid_tags": 5,
+    "count_bytes_before_any_tag_truncation": true
+  },
+  "cohorts": [
+    {
+      "id": "index_v4_x402_with_value",
+      "observed_on": "2026-12-03",
+      "population": "x402 rows in conformance index artifact 2026-12-03-v4 that include a PAYMENT-REQUIRED value. The index has 139 x402 targets and 133 HTTP 402 responses. Eight x402 rows have no value, including two HTTP 402 responses with the header absent. Host names are omitted.",
+      "responses": 139,
+      "with_payment_required_value": 131,
+      "value_bytes": {
+        "min": 832,
+        "p10": 2476,
+        "p25": 3364,
+        "p50": 4620,
+        "p75": 6952,
+        "p90": 8672,
+        "max": 12972,
+        "percentile_method": "nearest_rank_round_n_minus_1"
+      },
+      "value_buckets": [
+        {
+          "label": "0-2000",
+          "min_bytes": 0,
+          "max_bytes": 2000,
+          "count": 4
+        },
+        {
+          "label": "2001-4000",
+          "min_bytes": 2001,
+          "max_bytes": 4000,
+          "count": 48
+        },
+        {
+          "label": "4001-6480",
+          "min_bytes": 4001,
+          "max_bytes": 6480,
+          "count": 40
+        },
+        {
+          "label": "6481-6500",
+          "min_bytes": 6481,
+          "max_bytes": 6500,
+          "count": 0
+        },
+        {
+          "label": "6501-8170",
+          "min_bytes": 6501,
+          "max_bytes": 8170,
+          "count": 19
+        },
+        {
+          "label": "8171-8190",
+          "min_bytes": 8171,
+          "max_bytes": 8190,
+          "count": 0
+        },
+        {
+          "label": "8191-16384",
+          "min_bytes": 8191,
+          "max_bytes": 16384,
+          "count": 20
+        },
+        {
+          "label": "16385-and-up",
+          "min_bytes": 16385,
+          "max_bytes": 200000,
+          "count": 0
+        }
+      ],
+      "classes": {
+        "value_and_line_within_budget_block_under_8192": 88,
+        "value_within_budget_block_at_or_over_8192": 4,
+        "value_over_budget_line_at_or_under_8190_block_under_8192": 9,
+        "value_over_budget_line_at_or_under_8190_block_at_or_over_8192": 10,
+        "line_over_8190": 20
+      }
+    },
+    {
+      "id": "bazaar_ready_402_2026_12_03",
+      "observed_on": "2026-12-03",
+      "population": "60 HTTP 402 responses whose PAYMENT-REQUIRED value decoded to an object with bazaar info and bazaar schema. Host names are omitted.",
+      "responses": 60,
+      "with_payment_required_value": 60,
+      "value_bytes": {
+        "min": 2016,
+        "p10": 2712,
+        "p25": 3784,
+        "p50": 5144,
+        "p75": 6556,
+        "p90": 8656,
+        "max": 12636,
+        "percentile_method": "nearest_rank_round_n_minus_1"
+      },
+      "value_buckets": [
+        {
+          "label": "0-2000",
+          "min_bytes": 0,
+          "max_bytes": 2000,
+          "count": 0
+        },
+        {
+          "label": "2001-4000",
+          "min_bytes": 2001,
+          "max_bytes": 4000,
+          "count": 18
+        },
+        {
+          "label": "4001-6480",
+          "min_bytes": 4001,
+          "max_bytes": 6480,
+          "count": 26
+        },
+        {
+          "label": "6481-6500",
+          "min_bytes": 6481,
+          "max_bytes": 6500,
+          "count": 0
+        },
+        {
+          "label": "6501-8170",
+          "min_bytes": 6501,
+          "max_bytes": 8170,
+          "count": 7
+        },
+        {
+          "label": "8171-8190",
+          "min_bytes": 8171,
+          "max_bytes": 8190,
+          "count": 0
+        },
+        {
+          "label": "8191-and-up",
+          "min_bytes": 8191,
+          "max_bytes": 200000,
+          "count": 9
+        }
+      ],
+      "classes": {
+        "value_and_line_within_budget_block_under_8192": 41,
+        "value_within_budget_block_at_or_over_8192": 3,
+        "value_over_budget_line_at_or_under_8190_block_under_8192": 5,
+        "value_over_budget_line_at_or_under_8190_block_at_or_over_8192": 2,
+        "line_over_8190": 9
+      }
+    },
+    {
+      "id": "probe_2026_12_10_http_402_with_value",
+      "observed_on": "2026-12-10",
+      "population": "HTTP 402 responses with a PAYMENT-REQUIRED value inside a 100-endpoint HTTP/1.1 GET probe. The probe recorded 536 live responses, 33 HTTP 402 responses, and 4 HTTP 402 responses with no value. Window 2026-12-10T10:11:19Z through 2026-12-10T10:11:45Z. Host names are omitted.",
+      "responses": 33,
+      "with_payment_required_value": 29,
+      "value_bytes": {
+        "min": 832,
+        "p10": 2016,
+        "p25": 2888,
+        "p50": 5028,
+        "p75": 8584,
+        "p90": 9256,
+        "max": 11560,
+        "percentile_method": "nearest_rank_round_n_minus_1"
+      },
+      "value_buckets": [
+        {
+          "label": "at-or-under-6480",
+          "min_bytes": 0,
+          "max_bytes": 6480,
+          "count": 16
+        },
+        {
+          "label": "6481-6500",
+          "min_bytes": 6481,
+          "max_bytes": 6500,
+          "count": 0
+        },
+        {
+          "label": "6501-8170",
+          "min_bytes": 6501,
+          "max_bytes": 8170,
+          "count": 3
+        },
+        {
+          "label": "8171-8190",
+          "min_bytes": 8171,
+          "max_bytes": 8190,
+          "count": 0
+        },
+        {
+          "label": "8191-8192",
+          "min_bytes": 8191,
+          "max_bytes": 8192,
+          "count": 2
+        },
+        {
+          "label": "8193-and-up",
+          "min_bytes": 8193,
+          "max_bytes": 200000,
+          "count": 8
+        }
+      ],
+      "classes": {
+        "value_and_line_within_budget_block_under_8192": 15,
+        "value_within_budget_block_at_or_over_8192": 1,
+        "value_over_budget_line_at_or_under_8190_block_under_8192": 1,
+        "value_over_budget_line_at_or_under_8190_block_at_or_over_8192": 2,
+        "line_over_8190": 10
+      }
+    }
+  ],
+  "probe_2026_12_10_all_live_responses": {
+    "live_responses": 536,
+    "task_8192_pass": 523,
+    "task_8192_fail": 13,
+    "rule": "A response fails when the header block, any single field line, the PAYMENT-REQUIRED line, or the PAYMENT-REQUIRED value is over 8192 bytes.",
+    "passes_include_non_402": true,
+    "failures_are_all_http_402": true
+  },
+  "index_finding_counts_2026_12_03_v4": {
+    "header_block_over_8190": 34,
+    "payment_required_line_over_limit": 20,
+    "payment_required_value_over_limit": 20,
+    "payment_required_line_near_limit": 19,
+    "payment_required_absent": 2
+  },
+  "gateway_host": "agents.samedaydesk.com",
+  "gateway_routes": [
+    {
+      "route": "/commerce/payment-offer-preflight",
+      "http_status": 402,
+      "observed_at": "2026-12-11T10:46:39Z",
+      "lengths_rechecked_at": "2026-12-11T10:55:52Z",
+      "value_sha256_changed": true,
+      "value_bytes": 4720,
+      "line_bytes": 4740,
+      "header_block_bytes": 6270,
+      "x402_version": 2,
+      "extensions_bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin_star": true,
+      "schema_query_properties": [
+        "url"
+      ],
+      "example_query_keys": [
+        "url"
+      ],
+      "schema_error_key_present": true
+    },
+    {
+      "route": "/commerce/seller-integrity-audit",
+      "http_status": 402,
+      "observed_at": "2026-12-11T10:46:39Z",
+      "lengths_rechecked_at": "2026-12-11T10:55:52Z",
+      "value_sha256_changed": true,
+      "value_bytes": 4924,
+      "line_bytes": 4944,
+      "header_block_bytes": 6437,
+      "x402_version": 2,
+      "extensions_bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin_star": true,
+      "schema_query_properties": [
+        "method",
+        "origin",
+        "referral",
+        "requireBazaar",
+        "requiredPaths",
+        "route"
+      ],
+      "example_query_keys": [
+        "origin",
+        "route"
+      ],
+      "schema_error_key_present": false
+    },
+    {
+      "route": "/commerce/contract-qualified-search",
+      "http_status": 402,
+      "observed_at": "2026-12-11T10:46:39Z",
+      "lengths_rechecked_at": "2026-12-11T10:55:52Z",
+      "value_sha256_changed": true,
+      "value_bytes": 4912,
+      "line_bytes": 4932,
+      "header_block_bytes": 6433,
+      "x402_version": 2,
+      "extensions_bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin_star": true,
+      "schema_query_properties": [
+        "limit",
+        "maxPriceDisplayUnits",
+        "query",
+        "requiredPaths"
+      ],
+      "example_query_keys": [
+        "query",
+        "requiredPaths"
+      ],
+      "schema_error_key_present": true
+    },
+    {
+      "route": "/chain/transaction-receipt",
+      "http_status": 402,
+      "observed_at": "2026-12-11T10:46:39Z",
+      "lengths_rechecked_at": "2026-12-11T10:55:52Z",
+      "value_sha256_changed": true,
+      "value_bytes": 4880,
+      "line_bytes": 4900,
+      "header_block_bytes": 6388,
+      "x402_version": 2,
+      "extensions_bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin_star": true,
+      "schema_query_properties": [
+        "network",
+        "transactionHash"
+      ],
+      "example_query_keys": [
+        "transactionHash"
+      ],
+      "schema_error_key_present": true
+    },
+    {
+      "route": "/distribution/agent-surface-budget-audit",
+      "http_status": 402,
+      "observed_at": "2026-12-11T10:46:39Z",
+      "lengths_rechecked_at": "2026-12-11T10:55:52Z",
+      "value_sha256_changed": true,
+      "value_bytes": 4608,
+      "line_bytes": 4628,
+      "header_block_bytes": 6142,
+      "x402_version": 2,
+      "extensions_bazaar": true,
+      "extension_keys": [
+        "bazaar",
+        "builder-code",
+        "offer-receipt",
+        "payment-identifier"
+      ],
+      "expose_names": [
+        "PAYMENT-REQUIRED",
+        "PAYMENT-RESPONSE",
+        "X-PAYMENT-RESPONSE",
+        "WWW-Authenticate",
+        "Payment-Receipt"
+      ],
+      "allow_origin_star": true,
+      "schema_query_properties": [
+        "origin"
+      ],
+      "example_query_keys": [
+        "origin"
+      ],
+      "schema_error_key_present": true,
+      "manifest_query_names": [
+        "mcpBudgetBytes",
+        "mcpPath",
+        "openApiBudgetBytes",
+        "openApiPath",
+        "origin",
+        "surfaceMode"
+      ]
+    }
+  ]
+}

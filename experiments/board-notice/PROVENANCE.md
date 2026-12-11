@@ -3,7 +3,7 @@
 Product base `ed5a07932be44dd8a8945a313652cc848716523f` on
 `codex/h98310-board-notice-journey-20261101`. Assignment
 `overview/remote-worker/assignments/H98310-REUSABLE-BOARD-NOTICE-20261101.md`
-at Pilot `c4fc4f9815082c65213cfcd88e7089e8219a1385`, blob
+at source commit `c4fc4f9815082c65213cfcd88e7089e8219a1385`, blob
 `352bb687f5a4a57673d0221ef8c623b586a78dd8`.
 
 The reader, plugin, and pins were not edited. Checked pins:
@@ -13,7 +13,7 @@ The reader, plugin, and pins were not edited. Checked pins:
 - source pin parent `1fb31ed2814e84d5678f88278e6b9262110cdbab`
 - `sources/magnite.mjs` sha256 `689af2d5da1c38b03adb0d68829583b3f2d3537edc8296e289c79201901fcc26`
 
-This experiment is MIT, copyright 2026 Neomorphic LLC. See `LICENSE`.
+This experiment is MIT, copyright 2026 Neomorphic. See `LICENSE`.
 
 Runtime that was actually started:
 

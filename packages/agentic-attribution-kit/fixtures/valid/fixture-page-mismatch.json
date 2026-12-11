@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-page-mismatch",
+  "note": "Synthetic fixture. The GSC page string and the MCP landing page string differ.",
+  "hops": [
+    {
+      "hop_id": "hop-gsc-guide-b",
+      "kind": "gsc_generative_ai",
+      "sequence": 1,
+      "synthetic": true,
+      "scope": "generativeAi",
+      "type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "dimension_list_source": "search_help_page",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "ctr"
+      ],
+      "position_included": false,
+      "query_dimension_included": false,
+      "split_control_found": false,
+      "counts": null,
+      "counts_are_measurements": false,
+      "page": "https://fixture.example/guide",
+      "surfaces_named": [
+        "AI Overviews",
+        "AI Mode"
+      ]
+    },
+    {
+      "hop_id": "hop-mcp-other",
+      "kind": "mcp_correlation",
+      "sequence": 2,
+      "synthetic": true,
+      "protocol_revision": "2026-07-28",
+      "header_spelling": "Mcp-Session-Id",
+      "session_header": null,
+      "session_header_used_for_join": false,
+      "explicit_handle": "fixture-handle-other",
+      "landing_page": "https://fixture.example/other",
+      "click_id": null
+    }
+  ]
+}

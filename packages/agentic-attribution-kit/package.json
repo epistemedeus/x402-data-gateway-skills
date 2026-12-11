@@ -1,0 +1,32 @@
+{
+  "name": "agentic-attribution-kit",
+  "version": "0.1.0",
+  "description": "Zero-PII attribution middleware for verified settlements, Web Bot Auth, vendor prefix matching, and MCP baggage.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "main": "./agentic-attribution.mjs",
+  "exports": {
+    ".": "./agentic-attribution.mjs",
+    "./agentic-attribution.mjs": "./agentic-attribution.mjs",
+    "./schema.json": "./schema/agentic-attribution-journey.schema.json"
+  },
+  "files": [
+    "agentic-attribution.mjs",
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "schema",
+    "fixtures",
+    "test",
+    "bench/benchmark.py",
+    "bench/test_benchmark.py"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false
+}

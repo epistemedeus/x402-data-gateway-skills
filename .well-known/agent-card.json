@@ -1,0 +1,82 @@
+{
+  "name": "x402 Data Gateway Skills",
+  "description": "Nine MIT skills that lint unpaid A2A cards, MCP wires, WebMCP pages, x402 Bazaar headers, CORS tags, product feeds, and storefronts. Contact contact@neomorphic.io.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "url": "https://github.com/epistemedeus/x402-data-gateway-skills",
+  "documentationUrl": "https://github.com/epistemedeus/x402-data-gateway-skills",
+  "provider": {
+    "organization": "Neomorphic",
+    "url": "https://github.com/epistemedeus/x402-data-gateway-skills"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "supportedInterfaces": [
+    {
+      "url": "https://github.com/epistemedeus/x402-data-gateway-skills",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "skills": [
+    {
+      "id": "a2a-card-lint",
+      "name": "A2A card lint",
+      "description": "Lint an unpaid A2A agent card for required fields, HTTPS URLs, signature shape, and header size.",
+      "tags": ["a2a", "lint"]
+    },
+    {
+      "id": "acp-feed-lint",
+      "name": "ACP feed lint",
+      "description": "Lint an OpenAI product feed file or one unpaid GET.",
+      "tags": ["acp", "lint"]
+    },
+    {
+      "id": "agent-storefront-lint",
+      "name": "Agent storefront lint",
+      "description": "Lint an unpaid agent storefront, including auth, billing, llms.txt, and the agent card.",
+      "tags": ["storefront", "lint"]
+    },
+    {
+      "id": "mcp-registry-lint",
+      "name": "MCP registry lint",
+      "description": "Lint an Official MCP Registry server document before publish.",
+      "tags": ["mcp", "lint"]
+    },
+    {
+      "id": "mcp-wire-check",
+      "name": "MCP wire check",
+      "description": "Check an unpaid MCP Streamable HTTP endpoint for initialize and tools/list.",
+      "tags": ["mcp", "lint"]
+    },
+    {
+      "id": "webmcp-lint",
+      "name": "WebMCP lint",
+      "description": "Lint a page for the canonical document.modelContext.registerTool shape.",
+      "tags": ["webmcp", "lint"]
+    },
+    {
+      "id": "x402-bazaar-check",
+      "name": "x402 Bazaar check",
+      "description": "Check an unpaid x402 402 response for extensions.bazaar and header size.",
+      "tags": ["x402", "lint"]
+    },
+    {
+      "id": "x402-cors-and-tags-check",
+      "name": "x402 CORS and tags check",
+      "description": "Check an unpaid x402 response for browser-readable CORS and the tag cap.",
+      "tags": ["x402", "lint"]
+    },
+    {
+      "id": "x402-wire-watch",
+      "name": "x402 wire watch",
+      "description": "Watch unpaid x402, MCP, and A2A URLs for header size, CORS, and status drift.",
+      "tags": ["x402", "lint"]
+    }
+  ]
+}

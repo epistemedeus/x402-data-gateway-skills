@@ -220,7 +220,7 @@ def router(method, host, path, query):
             "text/markdown",
         )
     if host == "ein.llc" and key in {"/skill.md", "/start.md", "/llms.txt"}:
-        return text_response("Formation is $49.00. Next: https://ein.llc/start.md\n", "text/markdown")
+        return text_response("EIN.LLC formation offer. Next: https://ein.llc/start.md\n", "text/markdown")
     if host == "ein.llc" and key in {"/api/v1/service-catalog", "/api/agent/v1/openapi.json"}:
         return json_response(200, {"openapi": "3.0.0"})
     if host == "neomorphic.io" and key == "/commons/units.json":

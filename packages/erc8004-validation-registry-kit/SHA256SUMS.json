@@ -1,0 +1,76 @@
+{
+  "schema": "neomorphic.erc8004.validation-registry.sha256sums.v1",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "LICENSE-CC0",
+      "bytes": 1021,
+      "sha256": "5d81043893f0b1ddb4f06e66c212c2d9c7e52e01c865d0809bd48c38bb2e0725"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "bytes": 1067,
+      "sha256": "666ddfed2086ffba2713729245f7267792116cc7a4bcaa543e276a908f24c021"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4469,
+      "sha256": "e1c8ecd5f43b0c06605495b79f5ac073ae1bcfc3503512e3f8020f53adcd71c3"
+    },
+    {
+      "path": "bin/erc8004-validation-registry-kit.mjs",
+      "bytes": 3328,
+      "sha256": "61d6d5729b46622d6e10830163f318e790ccf777a3ec162ac70914d2321fc46b"
+    },
+    {
+      "path": "schema/ceremony-bundle.schema.json",
+      "bytes": 3969,
+      "sha256": "e1d7918d1002c7b161f80b32a62ef96d20adee0bfc424ca83ee36ece875e4e57"
+    },
+    {
+      "path": "schema/normalized-registration.schema.json",
+      "bytes": 2232,
+      "sha256": "a45c85778cb766e7370e84419d7e142a4b7e72fc0228346305653b928fb73b5f"
+    },
+    {
+      "path": "schema/sha256sums.schema.json",
+      "bytes": 764,
+      "sha256": "2826a67722d2cab264d54cce22f1183f7da1d352a4eb1bf55900a0966c53f680"
+    },
+    {
+      "path": "src/abi-codec.mjs",
+      "bytes": 13447,
+      "sha256": "468b6fac5cce27bfa19441ab7d2772390d62bec0c6621321e5066e240330dcdc"
+    },
+    {
+      "path": "src/ceremony.mjs",
+      "bytes": 5598,
+      "sha256": "c4439281ea4c10c938a7684d14a5ec60eca19de4ba55e7fcaa99544c6467654b"
+    },
+    {
+      "path": "src/index.mjs",
+      "bytes": 737,
+      "sha256": "111aec0b32324c0f3ccebd8bb7184aee05c45ebdc47a751332f1eab23d24a4d5"
+    },
+    {
+      "path": "src/keccak256.mjs",
+      "bytes": 3145,
+      "sha256": "d3b44f7edf3730b02c77eb2e234d8b025f123101fc0ac76d457ca312261646f4"
+    },
+    {
+      "path": "src/registration-normalizer.mjs",
+      "bytes": 7884,
+      "sha256": "77f8ad640ae5b974d4b21e982aea017b8a83ccb2bf70f4c62a74cc3b7c2b542c"
+    },
+    {
+      "path": "src/taxonomy.mjs",
+      "bytes": 3331,
+      "sha256": "4b72cc5672c7e654b66a9dd5ca8c62270ab48ce02248cb338dbb4a14dbd3dd44"
+    },
+    {
+      "path": "templates/first-validator-ceremony-checklist.json",
+      "bytes": 1375,
+      "sha256": "7049775f0ed7fa885f180d242b3ce276409e4ff7cbc5830d194ab50fc7d6b9ee"
+    }
+  ]
+}

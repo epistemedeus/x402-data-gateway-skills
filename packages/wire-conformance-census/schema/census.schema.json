@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["by_failure_code", "by_protocol", "finished_at", "funnel", "generated_at", "run", "schema", "sources", "targets"],
+  "properties": {
+    "schema": { "const": "neomorphic.wire.census.v1" },
+    "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$" },
+    "finished_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$" },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concurrency", "deadline_ms", "max_body_bytes", "max_redirects", "timeout_ms"],
+      "properties": {
+        "concurrency": { "const": 24 },
+        "timeout_ms": { "const": 6000 },
+        "max_body_bytes": { "const": 131072 },
+        "max_redirects": { "const": 2 },
+        "deadline_ms": { "const": 420000 }
+      }
+    },
+    "funnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempted", "connect_failed", "dns_tls_reachable", "dns_unresolved", "fail", "harvested", "http_responded", "not_attempted", "pass", "protocol_checked", "ssrf_allowed", "ssrf_blocked", "timeout", "tls_failed", "unreachable", "warn"],
+      "properties": {
+        "harvested": { "type": "integer", "minimum": 1500 },
+        "not_attempted": { "type": "integer", "minimum": 0 },
+        "attempted": { "type": "integer", "minimum": 1500 },
+        "ssrf_blocked": { "type": "integer", "minimum": 0 },
+        "dns_unresolved": { "type": "integer", "minimum": 0 },
+        "ssrf_allowed": { "type": "integer", "minimum": 0 },
+        "connect_failed": { "type": "integer", "minimum": 0 },
+        "tls_failed": { "type": "integer", "minimum": 0 },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "http_responded": { "type": "integer", "minimum": 0 },
+        "dns_tls_reachable": { "type": "integer", "minimum": 0 },
+        "protocol_checked": { "type": "integer", "minimum": 0 },
+        "pass": { "type": "integer", "minimum": 0 },
+        "warn": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "unreachable": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bazaar", "known_a2a", "mcp_registry", "mpp"],
+      "properties": {
+        "mcp_registry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pages", "remote_endpoints", "rows_seen"],
+          "properties": {
+            "pages": { "type": "integer", "minimum": 0 },
+            "rows_seen": { "type": "integer", "minimum": 0 },
+            "remote_endpoints": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "bazaar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["items_seen", "pages_fetched", "reported_total", "unique_endpoints"],
+          "properties": {
+            "reported_total": { "type": "integer", "minimum": 0 },
+            "pages_fetched": { "type": "integer", "minimum": 0 },
+            "items_seen": { "type": "integer", "minimum": 0 },
+            "unique_endpoints": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "mpp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reported_services", "service_routes"],
+          "properties": {
+            "reported_services": { "type": "integer", "minimum": 0 },
+            "service_routes": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "known_a2a": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origins", "origins_checked", "origins_seen"],
+          "properties": {
+            "origins": { "type": "integer", "minimum": 0 },
+            "origins_seen": { "type": "integer", "minimum": 0 },
+            "origins_checked": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "by_protocol": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "integer" }
+      }
+    },
+    "by_failure_code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a2a_invalid_or_missing_card", "cors_missing_payment_required", "mcp_missing_readonly_hint", "sep2127_missing_ai_catalog", "sep2127_missing_canonical_server_card", "x402_header_over_6500", "x402_header_overflow_8192", "x402_missing_bazaar_extension"],
+      "properties": {
+        "a2a_invalid_or_missing_card": { "type": "integer", "minimum": 0 },
+        "cors_missing_payment_required": { "type": "integer", "minimum": 0 },
+        "mcp_missing_readonly_hint": { "type": "integer", "minimum": 0 },
+        "sep2127_missing_ai_catalog": { "type": "integer", "minimum": 0 },
+        "sep2127_missing_canonical_server_card": { "type": "integer", "minimum": 0 },
+        "x402_header_over_6500": { "type": "integer", "minimum": 0 },
+        "x402_header_overflow_8192": { "type": "integer", "minimum": 0 },
+        "x402_missing_bazaar_extension": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["failure_codes", "metrics", "protocol", "status_code", "target_hash", "verdict"],
+        "properties": {
+          "target_hash": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+          "protocol": { "enum": ["a2a", "mcp", "mpp", "x402"] },
+          "status_code": { "type": "integer", "minimum": 0, "maximum": 599 },
+          "verdict": { "enum": ["fail", "pass", "unreachable", "warn"] },
+          "failure_codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "a2a_invalid_or_missing_card",
+                "cors_missing_payment_required",
+                "mcp_missing_readonly_hint",
+                "sep2127_missing_ai_catalog",
+                "sep2127_missing_canonical_server_card",
+                "x402_header_over_6500",
+                "x402_header_overflow_8192",
+                "x402_missing_bazaar_extension"
+              ]
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": { "type": "integer" }
+          }
+        }
+      }
+    }
+  }
+}

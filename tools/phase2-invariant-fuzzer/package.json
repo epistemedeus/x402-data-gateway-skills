@@ -1,0 +1,14 @@
+{
+  "name": "phase2-invariant-fuzzer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seeded property checks for phase 2 machine contracts. Zero runtime dependencies.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node src/run-all.mjs",
+    "test": "node --test test/harness-self.test.mjs"
+  }
+}

@@ -1,0 +1,1112 @@
+{
+  "clawhub": {
+    "categories": {
+      "bytes": 2001,
+      "canonicalMatch": true,
+      "categories": [
+        {
+          "label": "Integrations",
+          "slug": "integrations"
+        },
+        {
+          "label": "Automation",
+          "slug": "automation"
+        },
+        {
+          "label": "Research",
+          "slug": "research"
+        },
+        {
+          "label": "Development",
+          "slug": "development"
+        },
+        {
+          "label": "Productivity",
+          "slug": "productivity"
+        },
+        {
+          "label": "Communication",
+          "slug": "communication"
+        },
+        {
+          "label": "Creative",
+          "slug": "creative"
+        },
+        {
+          "label": "Knowledge",
+          "slug": "knowledge"
+        },
+        {
+          "label": "Agents",
+          "slug": "agents"
+        },
+        {
+          "label": "Operations",
+          "slug": "operations"
+        },
+        {
+          "label": "Security",
+          "slug": "security"
+        },
+        {
+          "label": "Finance",
+          "slug": "finance"
+        },
+        {
+          "label": "Lifestyle",
+          "slug": "lifestyle"
+        },
+        {
+          "label": "Other",
+          "slug": "other"
+        }
+      ],
+      "date": "Fri, 11 Dec 2026 15:12:03 GMT",
+      "dropped": 0,
+      "sha256": "f657cd50ab6c1ab3bc630988407d20c6e9561d02184d1c554ced616aa1a8c89c",
+      "slugCount": 14,
+      "status": 200,
+      "url": "https://clawhub.ai/api/v1/skills/-/categories"
+    },
+    "divergence": {
+      "downloadsCount": 15,
+      "intersection": 2,
+      "overlap": [
+        "self-improving-agent",
+        "skill-vetter"
+      ],
+      "ratio": "0.060606",
+      "trendingCount": 20,
+      "union": 33
+    },
+    "downloads": {
+      "bytes": 13690,
+      "date": "Fri, 11 Dec 2026 15:12:04 GMT",
+      "dropped": 0,
+      "limit": 15,
+      "returned": 15,
+      "rows": [
+        {
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 498415,
+          "installs": 18567,
+          "slug": "self-improving-agent",
+          "stars": 4028
+        },
+        {
+          "categories": [
+            "security"
+          ],
+          "downloads": 286623,
+          "installs": 12289,
+          "slug": "skill-vetter",
+          "stars": 1320
+        },
+        {
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 217358,
+          "installs": 7410,
+          "slug": "self-improving",
+          "stars": 1306
+        },
+        {
+          "categories": [
+            "integrations"
+          ],
+          "downloads": 207818,
+          "installs": 7678,
+          "slug": "github",
+          "stars": 678
+        },
+        {
+          "categories": [
+            "agents",
+            "knowledge",
+            "productivity"
+          ],
+          "downloads": 203311,
+          "installs": 7340,
+          "slug": "ontology",
+          "stars": 661
+        },
+        {
+          "categories": [
+            "communication"
+          ],
+          "downloads": 201705,
+          "installs": 5513,
+          "slug": "gog",
+          "stars": 964
+        },
+        {
+          "categories": [
+            "security"
+          ],
+          "downloads": 184326,
+          "installs": 5965,
+          "slug": "skillscan",
+          "stars": 41
+        },
+        {
+          "categories": [
+            "productivity"
+          ],
+          "downloads": 181914,
+          "installs": 7219,
+          "slug": "proactive-agent",
+          "stars": 835
+        },
+        {
+          "categories": [
+            "lifestyle"
+          ],
+          "downloads": 175665,
+          "installs": 6531,
+          "slug": "weather",
+          "stars": 432
+        },
+        {
+          "categories": [
+            "security",
+            "integrations"
+          ],
+          "downloads": 167579,
+          "installs": 5549,
+          "slug": "multi-search-engine",
+          "stars": 772
+        },
+        {
+          "categories": [
+            "research",
+            "automation"
+          ],
+          "downloads": 161402,
+          "installs": 1620,
+          "slug": "agent-browser-clawdbot",
+          "stars": 467
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "downloads": 137029,
+          "installs": 4714,
+          "slug": "humanizer",
+          "stars": 727
+        },
+        {
+          "categories": [
+            "agents",
+            "creative",
+            "research"
+          ],
+          "downloads": 134904,
+          "installs": 4288,
+          "slug": "admapix",
+          "stars": 296
+        },
+        {
+          "categories": [
+            "knowledge"
+          ],
+          "downloads": 124574,
+          "installs": 4389,
+          "slug": "nano-pdf",
+          "stars": 273
+        },
+        {
+          "categories": [
+            "automation"
+          ],
+          "downloads": 114481,
+          "installs": 4131,
+          "slug": "obsidian",
+          "stars": 470
+        }
+      ],
+      "sha256": "8582daf9677d790dca723e580861bdf10d3e8a6acf655265db2198cadbff2372",
+      "sort": "downloads",
+      "status": 200,
+      "url": "https://clawhub.ai/api/v1/skills?limit=15&sort=downloads"
+    },
+    "search": {
+      "bytes": 26368,
+      "date": "Fri, 11 Dec 2026 15:12:05 GMT",
+      "dropped": 0,
+      "limit": 10,
+      "mcpScore": 6120,
+      "mcporterScore": 4080,
+      "query": "mcp",
+      "returned": 10,
+      "rows": [
+        {
+          "categories": [
+            "other"
+          ],
+          "downloads": 72525,
+          "installability": "installable",
+          "score": 4080,
+          "slug": "mcporter"
+        },
+        {
+          "categories": [
+            "research"
+          ],
+          "downloads": 37439,
+          "installability": "installable",
+          "score": 2040,
+          "slug": "qmd"
+        },
+        {
+          "categories": [
+            "development"
+          ],
+          "downloads": 493,
+          "installability": "installable",
+          "score": 2040,
+          "slug": "e2e"
+        },
+        {
+          "categories": [
+            "agents",
+            "automation",
+            "integrations"
+          ],
+          "downloads": 228,
+          "installability": "installable",
+          "score": 6120,
+          "slug": "mcp"
+        },
+        {
+          "categories": [
+            "knowledge",
+            "development"
+          ],
+          "downloads": 517,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "multicloud-docs-mcp"
+        },
+        {
+          "categories": [
+            "research",
+            "integrations"
+          ],
+          "downloads": 363,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "novada-mcp"
+        },
+        {
+          "categories": [
+            "finance"
+          ],
+          "downloads": 104,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "lockout-mcp"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "downloads": 1526,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "warapp-mcp"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "downloads": 236,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "boardgamearena-mcp"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "downloads": 87,
+          "installability": "installable",
+          "score": 5095,
+          "slug": "edrone-mcp"
+        }
+      ],
+      "sha256": "0944eaee2f0d39f5401549c4659dd03d23876fb4ded43a60a592a78e42dd7b19",
+      "status": 200,
+      "url": "https://clawhub.ai/api/v1/search?q=mcp&limit=10"
+    },
+    "trending": {
+      "bytes": 25818,
+      "date": "Fri, 11 Dec 2026 15:12:04 GMT",
+      "dropped": 0,
+      "generatedAt": "2026-12-11T13:40:03.556Z",
+      "installability": [
+        {
+          "count": 20,
+          "verdict": "installable"
+        }
+      ],
+      "rankingVersion": "skills-trending-v6",
+      "returned": 20,
+      "rows": [
+        {
+          "categories": [
+            "creative"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 40,
+          "rank": 1,
+          "slug": "text-to-image-free",
+          "trending24hDownloads": 558,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "agents"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 192,
+          "rank": 2,
+          "slug": "memory-never-forget",
+          "trending24hDownloads": 442,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "agents"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 1,
+          "rank": 3,
+          "slug": "croo",
+          "trending24hDownloads": 241,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "integrations",
+            "research",
+            "creative"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 5,
+          "rank": 4,
+          "slug": "instagram-scraper",
+          "trending24hDownloads": 300,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "research",
+            "integrations",
+            "communication"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 3,
+          "rank": 5,
+          "slug": "x-scraper",
+          "trending24hDownloads": 260,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "integrations",
+            "automation"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 295,
+          "rank": 6,
+          "slug": "xdrop",
+          "trending24hDownloads": 260,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "finance",
+            "research",
+            "integrations"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 4,
+          "rank": 7,
+          "slug": "cournot",
+          "trending24hDownloads": 251,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "development",
+            "automation"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 1,
+          "rank": 8,
+          "slug": "chatgpt-ads-landing",
+          "trending24hDownloads": 139,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "development"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 56,
+          "rank": 9,
+          "slug": "thinking-frameworks",
+          "trending24hDownloads": 229,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 18567,
+          "rank": 10,
+          "slug": "self-improving-agent",
+          "trending24hDownloads": 224,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "integrations"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 26,
+          "rank": 11,
+          "slug": "2o-verification",
+          "trending24hDownloads": 165,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "security"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 12289,
+          "rank": 12,
+          "slug": "skill-vetter",
+          "trending24hDownloads": 131,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 1,
+          "rank": 13,
+          "slug": "ai-agent-marketplace-job",
+          "trending24hDownloads": 115,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "research",
+            "automation",
+            "knowledge"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 0,
+          "rank": 14,
+          "slug": "google-search",
+          "trending24hDownloads": 119,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "creative",
+            "integrations"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 30,
+          "rank": 15,
+          "slug": "3daistudio-integration",
+          "trending24hDownloads": 117,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "development"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 24,
+          "rank": 16,
+          "slug": "swiftui-macos",
+          "trending24hDownloads": 117,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 2,
+          "rank": 17,
+          "slug": "a2a-exposed-setup",
+          "trending24hDownloads": 113,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "security"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 1,
+          "rank": 18,
+          "slug": "remediating-git-malware",
+          "trending24hDownloads": 97,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "knowledge"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 144,
+          "rank": 19,
+          "slug": "apple-docs",
+          "trending24hDownloads": 111,
+          "verdict": "clean"
+        },
+        {
+          "categories": [
+            "other"
+          ],
+          "installability": "installable",
+          "lifetimeInstalls": 2,
+          "rank": 20,
+          "slug": "a2a-exposed",
+          "trending24hDownloads": 108,
+          "verdict": "clean"
+        }
+      ],
+      "sha256": "1a07fe0d48cfc334887f7a6528c962b7bbfd9b8df4dc3c797e41170ff8c0f022",
+      "status": 200,
+      "totalItems": 1620,
+      "url": "https://clawhub.ai/api/v1/trending?kind=skills",
+      "windowHours": 24
+    }
+  },
+  "context7": {
+    "v2": {
+      "benchmarkScoreMax": 82.7,
+      "benchmarkScoreMin": 64.94,
+      "bytes": 2197,
+      "date": "Fri, 11 Dec 2026 15:12:07 GMT",
+      "dropped": 0,
+      "query": "react",
+      "resultCount": 5,
+      "rows": [
+        {
+          "benchmarkScore": 81.59,
+          "id": "/reactjs/react.dev",
+          "snippetsPerThousandTokens": 6.652,
+          "title": "React",
+          "totalSnippets": 5023,
+          "totalTokens": 755121,
+          "trustScore": 9.7
+        },
+        {
+          "benchmarkScore": 64.94,
+          "id": "/react/react",
+          "snippetsPerThousandTokens": 5.84,
+          "title": "React",
+          "totalSnippets": 5532,
+          "totalTokens": 947262,
+          "trustScore": 8.3
+        },
+        {
+          "benchmarkScore": 79.12,
+          "id": "/websites/react_dev",
+          "snippetsPerThousandTokens": 6.495,
+          "title": "React",
+          "totalSnippets": 6637,
+          "totalTokens": 1021936,
+          "trustScore": 10
+        },
+        {
+          "benchmarkScore": 82.7,
+          "id": "/websites/react_dev_reference",
+          "snippetsPerThousandTokens": 8.169,
+          "title": "React",
+          "totalSnippets": 3214,
+          "totalTokens": 393435,
+          "trustScore": 10
+        },
+        {
+          "benchmarkScore": 81.2,
+          "id": "/websites/react_dev_reference_react",
+          "snippetsPerThousandTokens": 2.994,
+          "title": "React",
+          "totalSnippets": 1039,
+          "totalTokens": 347061,
+          "trustScore": 10
+        }
+      ],
+      "sha256": "18298cce901871506a466488a25052b720b126fed8a6d341a9b383bb0e9fcedc",
+      "snippetsPerThousandTokensMax": 8.169,
+      "snippetsPerThousandTokensMin": 2.994,
+      "status": 200,
+      "totalSnippetsMax": 6637,
+      "totalSnippetsMin": 1039,
+      "totalSnippetsSum": 21445,
+      "trustScoreMax": 10,
+      "trustScoreMin": 8.3,
+      "url": "https://context7.com/api/v2/libs/search?query=react"
+    },
+    "v3": {
+      "bytes": 29131,
+      "codeSnippetCount": 1,
+      "date": "Fri, 11 Dec 2026 15:12:10 GMT",
+      "infoSnippetCount": 35,
+      "libraries": [
+        {
+          "count": 2,
+          "id": "/answerdotai/llms-txt"
+        },
+        {
+          "count": 2,
+          "id": "/llmstxt/llmstxt_llms_txt"
+        },
+        {
+          "count": 32,
+          "id": "/websites/llmstxt"
+        }
+      ],
+      "query": "How do coding agents discover library documentation",
+      "rankMax": 36,
+      "rankMin": 1,
+      "sha256": "a47cf2458bb1809b37f38d2183c14105ebd434f1ff52723a4a94d5affe3437bf",
+      "status": 200,
+      "url": "https://context7.com/api/v3/search?query=How%20do%20coding%20agents%20discover%20library%20documentation&type=json"
+    }
+  },
+  "localAudit": {
+    "blockedCount": 32,
+    "categoryCoverage": {
+      "missing": [
+        "integrations",
+        "automation",
+        "research",
+        "development",
+        "productivity",
+        "communication",
+        "creative",
+        "knowledge",
+        "agents",
+        "operations",
+        "security",
+        "finance",
+        "lifestyle",
+        "other"
+      ],
+      "used": []
+    },
+    "context7": {
+      "findings": [
+        "email"
+      ],
+      "ok": false,
+      "present": true,
+      "sha256": "0e606a69262e145fca18ba3bf7e96959fb45279be892e976f3037424b46d1de5",
+      "snippetDensity": {
+        "band": "dense",
+        "descriptionChars": 165,
+        "excludeFolderCount": 9,
+        "folderCount": 18,
+        "ruleChars": 234,
+        "ruleCount": 4,
+        "rulesShare": 0.5865
+      }
+    },
+    "installableCount": 0,
+    "manifestSha256": "d3971db98934d1e566b31ddccfecd6bc4e299c1195751537474a6981b110a6b6",
+    "schemaVersion": "1.0.0",
+    "skillCount": 32,
+    "skills": [
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "a2a-card-lint",
+        "path": "skills/a2a-card-lint/SKILL.md",
+        "sha256": "c3d6c69146ca109c2cdc0e5f12113ccea8fcb1a7a91ad0056873650522b06975"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "acp-feed-lint",
+        "path": "skills/acp-feed-lint/SKILL.md",
+        "sha256": "8fc2e76987e40c3221f06a8ac4f4a3b3249cdf8a0aa18ad77dcda1df4f947cbb"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "agent-discoverability-audit",
+        "path": "skills/agent-discoverability-audit/SKILL.md",
+        "sha256": "bf128a0bb2414bb116f96c02af23d738d532efc61fae19c8939709babc8ef97e"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "agent-storefront-lint",
+        "path": "skills/agent-storefront-lint/SKILL.md",
+        "sha256": "04c4427ff79686ad6ea2719148d3f9c309dce64cd34758b939804589947bf964"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "agent-surface-budget-audit",
+        "path": "skills/agent-surface-budget-audit/SKILL.md",
+        "sha256": "fd07d834d2ea55d289808a543306022fe77b742801deb6dc1848094be733adc1"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "company-enrich",
+        "path": "skills/company-enrich/SKILL.md",
+        "sha256": "d21d4bc29125683a3356171d183f851132611d8267458a0ba16d18dc781c437f"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "contract-qualified-search",
+        "path": "skills/contract-qualified-search/SKILL.md",
+        "sha256": "08bd9402d7d6928654d75f575199cebfb6874ecaa86011deb5bd05f5b76b200b"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "deep-audit",
+        "path": "skills/deep-audit/SKILL.md",
+        "sha256": "a700c4bcc54170a6df28adcb724b9bafa15737c579108d3716adcec4296692b3"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "ipv4"
+        ],
+        "installability": "blocked",
+        "name": "ein-llc-activation-continuation",
+        "path": "skills/ein-llc-activation-continuation/SKILL.md",
+        "sha256": "3723df7ac398bbb98d210cfe7f9eacf0e3fa039e1b14a2e616e4aa6275b7d5b5"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "lockfile-defect-report",
+        "path": "skills/lockfile-defect-report/SKILL.md",
+        "sha256": "77bb41d7dd585c36b9055866265bd0c20ae7b9e6ddb3b75d6906947a2f5787aa"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "mcp-registry-lint",
+        "path": "skills/mcp-registry-lint/SKILL.md",
+        "sha256": "599bebda740fd069cd161c1054f2c1868ead2d0223621f40df4476b4e81d030e"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "mcp-wire-check",
+        "path": "skills/mcp-wire-check/SKILL.md",
+        "sha256": "d632be742dddda6830283bdd438f92cdd9b141738286414120678067b87641bd"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "morpho-risk",
+        "path": "skills/morpho-risk/SKILL.md",
+        "sha256": "0083bcc30ce909de205deedc2c567575fd565530a90320f0d31b33452100fb8d"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "mpp-and-ucp-check",
+        "path": "skills/mpp-and-ucp-check/SKILL.md",
+        "sha256": "9dd3ac4ffcab6cd40d2054d701b44b4c015643cf9213492b68bae9195d994d12"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "neomorphic-lab-doctor",
+        "path": "skills/neomorphic-lab-doctor/SKILL.md",
+        "sha256": "458cb189f34bed4858dee560c00442c92cdfd632f937c9e5006daa0bbb5a5902"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "opportunity-preflight",
+        "path": "skills/opportunity-preflight/SKILL.md",
+        "sha256": "a1bc31379e6d36ab42b51f586bb4315338041fdb1259fa58ae7385314e6cb523"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "payment-offer-preflight",
+        "path": "skills/payment-offer-preflight/SKILL.md",
+        "sha256": "f0b507e168d73749906080199394f4fd4be6f9f854f03ae4e4f95cd06c2540b3"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "public-careers-board",
+        "path": "skills/public-careers-board/SKILL.md",
+        "sha256": "676b0996fadb238bc60a30be22966b42441928a90d2e8b9c2bafe59d837baf6f"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "received-useful-work",
+        "path": "skills/received-useful-work/SKILL.md",
+        "sha256": "ea45442ed3e6ede376fa631202ef9e9c61c400015545c477254f9c83479a1458"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "repo-security-scan",
+        "path": "skills/repo-security-scan/SKILL.md",
+        "sha256": "7e6f9e8e36f75a8411f678c175f12926313f064dbbc770052b515d97fe6edd1e"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "en_dash"
+        ],
+        "installability": "blocked",
+        "name": "samedaydesk-machine-commerce",
+        "path": "skills/samedaydesk-machine-commerce/SKILL.md",
+        "sha256": "df1f2e829533e17cecfd01550b2845c13145d7cfb303026e71e2b4c83ede3272"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "ipv4"
+        ],
+        "installability": "blocked",
+        "name": "samedaydesk-task-result",
+        "path": "skills/samedaydesk-task-result/SKILL.md",
+        "sha256": "83fd65e53ffd93c45e7915afa0fd7e271ce226cb2a63e6d17e32b644bad66254"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "schema-generate",
+        "path": "skills/schema-generate/SKILL.md",
+        "sha256": "1bd769cbed580acd5d6f46b9cb3b3afebc07a921488929e48b2a000e18060c0a"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "settlement-proof",
+        "path": "skills/settlement-proof/SKILL.md",
+        "sha256": "c3480290f6b16c0e1178690e17afecfd6f887ea3894bfa4756fb758e026134c5"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "transaction-receipt",
+        "path": "skills/transaction-receipt/SKILL.md",
+        "sha256": "1e57a4c860cb5eb75b71c80f6d6446b76555a6ea2c5a2702b1332e975aaeb5e7"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "wallet-enrich",
+        "path": "skills/wallet-enrich/SKILL.md",
+        "sha256": "a822733c7bbb2032fcaab9920620bf6250c78c0fdc05be9eab84551693f2655f"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "wallet-policy-safety",
+        "path": "skills/wallet-policy-safety/SKILL.md",
+        "sha256": "56a807fcfc8ba7235f7485199eb4848f93a359c61b093677592e6bf0421374f3"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing"
+        ],
+        "installability": "blocked",
+        "name": "web-extract",
+        "path": "skills/web-extract/SKILL.md",
+        "sha256": "6160c1ec917c15408a40df755f861127bf626d5f5241fccc999eafa3113b79e4"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "webmcp-lint",
+        "path": "skills/webmcp-lint/SKILL.md",
+        "sha256": "fa3a5545a34cc09d39e7f9182c181a5ea32940faed18eed326b8a99ac4b231c4"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "x402-bazaar-check",
+        "path": "skills/x402-bazaar-check/SKILL.md",
+        "sha256": "32274527be45485383b077a264702efd2aca0e942fd92e0eba8d5a547d1bd158"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "x402-cors-and-tags-check",
+        "path": "skills/x402-cors-and-tags-check/SKILL.md",
+        "sha256": "d5f9b5f4c43c9af2f07dbc92dd52d013d0bd3019c40671466cad83e4d24676fc"
+      },
+      {
+        "categories": [],
+        "findings": [
+          "category_missing",
+          "email"
+        ],
+        "installability": "blocked",
+        "name": "x402-wire-watch",
+        "path": "skills/x402-wire-watch/SKILL.md",
+        "sha256": "d17ce2814803ab4ad01c7ba09fb076f5282bd82f7c0878d47f3bb9a7d6306ec6"
+      }
+    ],
+    "slugCollisions": []
+  },
+  "method": "GET",
+  "qaMarker": 1,
+  "readOnly": true,
+  "recordDay": "2026-12-11",
+  "schemaVersion": "1.0.0",
+  "skillsSh": {
+    "oidcRequired": true,
+    "views": [
+      {
+        "bytes": 206,
+        "date": "Fri, 11 Dec 2026 15:12:11 GMT",
+        "error": "authentication_required",
+        "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+        "status": 401,
+        "url": "https://skills.sh/api/v1/skills?per_page=10&view=all-time",
+        "view": "all-time"
+      },
+      {
+        "bytes": 206,
+        "date": "Fri, 11 Dec 2026 15:12:11 GMT",
+        "error": "authentication_required",
+        "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+        "status": 401,
+        "url": "https://skills.sh/api/v1/skills?per_page=10&view=trending",
+        "view": "trending"
+      },
+      {
+        "bytes": 206,
+        "date": "Fri, 11 Dec 2026 15:12:12 GMT",
+        "error": "authentication_required",
+        "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+        "status": 401,
+        "url": "https://skills.sh/api/v1/skills?per_page=10&view=hot",
+        "view": "hot"
+      }
+    ]
+  }
+}

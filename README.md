@@ -9,16 +9,40 @@ necessarily an MCP tool.
 
 Canonical gateway: `https://agents.samedaydesk.com`
 
+## Open-Source Packages & Tools
+
+Free tools for the wires agents actually call. Check a live endpoint, turn an OpenAPI action into an MCP server, preflight a ChatGPT plugin, and encode an ERC-8004 validation. Eleven packages. Node.js 22. No account.
+
+Run each command from the repository root. The `bin` name in a package is the same command `npx` runs after that package is installed.
+
+[Free wire tools and the live census](https://neomorphic.io/lab/). [Done-For-You migration and wire repair](https://samedaydesk.com).
+
+| Package | What it does | Quick start |
+| --- | --- | --- |
+| [`wire-conformance-doctor`](packages/wire-conformance-doctor) | Check MCP, x402, MPP, A2A, and ERC-8004 on one URL and print a drop-in patch. | `node packages/wire-conformance-doctor/bin/wire-conformance-doctor.mjs check https://example.com/mcp --format text` |
+| [`gpt-action-to-mcp`](packages/gpt-action-to-mcp) | Convert an OpenAPI action document into a Streamable HTTP MCP server. | `node packages/gpt-action-to-mcp/bin/gpt-action-to-mcp.mjs convert --schema action.yaml --out out --public-url https://example.com/mcp --target node` |
+| [`chatgpt-plugin-preflight`](packages/chatgpt-plugin-preflight) | Check a ChatGPT plugin manifest and a remote MCP server before submission. | `node packages/chatgpt-plugin-preflight/bin/chatgpt-plugin-preflight.mjs check ./ai-plugin.json` |
+| [`agent-rail-kit`](packages/agent-rail-kit) | Zero-dependency middleware for discovery, a compact x402 challenge, a Tempo payment offer, and attribution with no personal data. | `import { createAgentRail, createFetchHandler } from "./packages/agent-rail-kit/src/index.mjs"` |
+| [`agentic-attribution-kit`](packages/agentic-attribution-kit) | Zero-dependency attribution for verified settlements, Web Bot Auth, vendor prefix matching, and MCP baggage. | `import { createAttributionMiddleware } from "./packages/agentic-attribution-kit/agentic-attribution.mjs"` |
+| [`erc8004-wire-validator`](packages/erc8004-wire-validator) | Read-only ERC-8004 registration check and an unsigned validation response calldata encoder. | `node packages/erc8004-wire-validator/bin/erc8004-wire-validator.mjs validate https://example.com/.well-known/agent-registration.json` |
+| [`erc8004-validation-registry-kit`](packages/erc8004-validation-registry-kit) | Pure JavaScript ABI kit for the ERC-8004 validation registry, plus an unsigned first-validator ceremony pack. | `node packages/erc8004-validation-registry-kit/bin/erc8004-validation-registry-kit.mjs selectors` |
+| [`wire-conformance-census`](packages/wire-conformance-census) | Read-only census of public x402, MCP, MPP, and agent-card wire conformance. | `node packages/wire-conformance-census/scripts/verify.mjs` |
+| [`x402-mcp-wire-conformance-dataset`](packages/x402-mcp-wire-conformance-dataset) | CC0 measurements of x402 header size, browser CORS expose lists, MCP server cards, and public registry counts. | `node packages/x402-mcp-wire-conformance-dataset/scripts/verify.mjs` |
+| [`mcp-registry-pulse`](packages/mcp-registry-pulse) | Read-only adoption pulse for the public MCP registry and the public A2A registry. | `node packages/mcp-registry-pulse/bin/mcp-registry-pulse.mjs verify` |
+| [`skill-discovery-auditor`](packages/skill-discovery-auditor) | Read-only auditor for ClawHub category slugs, skill installability, and Context7 snippet density. | `node packages/skill-discovery-auditor/bin/skill-discovery-auditor.mjs audit-repo .` |
+
+`gpt-action-to-mcp` has one dependency. From `packages/gpt-action-to-mcp`, run `npm install` once before `convert`.
+
 ## Install
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --all --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --all --yes
 ```
 
 Install one skill with:
 
 ```bash
-npx skills add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
+npx --yes skills@1.10.1 add epistemedeus/x402-data-gateway-skills --skill wallet-enrich --yes
 ```
 
 ## Connect to hosted MCP
@@ -100,7 +124,7 @@ For an AgentCore client using the negotiated MCP `2025-11-25` revision, send Str
 
 ## Antigravity
 
-`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. `npx skills add` does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
+`plugins/samedaydesk-antigravity` is the Antigravity CLI plugin. The skills CLI does not install it. It is not a listing in `antigravity-plugins-official`. The pinned checkout and the no-listing boundary are in that plugin's README.
 
 ## Open WebUI
 
@@ -145,7 +169,7 @@ repository is the source route, not an Open WebUI Community listing.
 
 ## Lockfile defect report
 
-`lockfile-defect-report` reads the current N-BTY-003 offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
+`lockfile-defect-report` reads the current lockfile defect offer and prepares a report for a caller-owned npm lockfile v2 or v3 pair. From the installed skill, run `node scripts/report.mjs acquire --work DIR`, then run the maintained engine on the caller's `before.json` and `after.json`. Compare the caller's expected behavior with the actual delta. The structured `report --expected` mode is optional. A missing file stays missing. The kit owner fixture is not a substitute. Submission and the original one-award payment stay outside the command.
 
 ## Live contract first
 

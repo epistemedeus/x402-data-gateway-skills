@@ -1,0 +1,41 @@
+{
+  "schema": "neomorphic.erc8004.ceremony-checklist.v1",
+  "broadcast": false,
+  "unsigned": true,
+  "secretsIncluded": false,
+  "signing": "local-hardware-or-wallet",
+  "items": [
+    {
+      "id": "read-registration",
+      "text": "Read the target registration and confirm every registrations entry matches the minted agent, unchanged."
+    },
+    {
+      "id": "request-hash",
+      "text": "Hash requestBytes with Ethereum Keccak-256 and confirm it matches requestHash. Keep the hash outside the request body."
+    },
+    {
+      "id": "response-hash",
+      "text": "Hash receiptBytes with Ethereum Keccak-256 and confirm it matches responseHash. Keep the hash outside the receipt body."
+    },
+    {
+      "id": "validation-tag",
+      "text": "Confirm tag is a validation registry tag. Do not reuse a reputation feedback tag1 or tag2."
+    },
+    {
+      "id": "destination",
+      "text": "Confirm to is null unless you typed the registry address yourself."
+    },
+    {
+      "id": "local-sign",
+      "text": "Sign both calldata blobs on local hardware or a wallet you control."
+    },
+    {
+      "id": "no-key-export",
+      "text": "Keep seed phrases and private keys off this pack and off remote hosts."
+    },
+    {
+      "id": "hold-broadcast",
+      "text": "Leave broadcast false until you separately choose to submit the signed transaction."
+    }
+  ]
+}

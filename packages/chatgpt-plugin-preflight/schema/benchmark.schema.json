@@ -1,0 +1,182 @@
+{
+  "$id": "benchmark.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "window_start",
+    "started_at",
+    "finished_at",
+    "wall_clock_ms",
+    "read_only",
+    "post_methods",
+    "probe_methods",
+    "inventory",
+    "funnel",
+    "code_counts",
+    "catalog_spec_0_9",
+    "catalog_spec_1_0",
+    "catalog_spec_other",
+    "initialize_ok",
+    "tools_list_ok",
+    "hosts"
+  ],
+  "properties": {
+    "kind": { "const": "dec11-chatgpt-preflight-benchmark" },
+    "window_start": { "const": "2026-12-11T00:00:00Z" },
+    "started_at": { "type": "string", "minLength": 20 },
+    "finished_at": { "type": "string", "minLength": 20 },
+    "wall_clock_ms": { "type": "integer", "minimum": 0, "maximum": 180000 },
+    "read_only": { "const": true },
+    "post_methods": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "enum": ["initialize", "tools/list"] }
+    },
+    "probe_methods": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "enum": ["GET", "HEAD", "OPTIONS", "POST"] }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry_pages",
+        "versions_seen",
+        "https_remotes_seen",
+        "remotes_collapsed",
+        "template_placeholder_skipped",
+        "non_https_skipped",
+        "command_mcp_definitions_seen"
+      ],
+      "properties": {
+        "registry_pages": { "type": "integer", "minimum": 1 },
+        "versions_seen": { "type": "integer", "minimum": 1 },
+        "https_remotes_seen": { "type": "integer", "minimum": 150 },
+        "remotes_collapsed": { "type": "integer", "minimum": 0 },
+        "template_placeholder_skipped": { "type": "integer", "minimum": 0 },
+        "non_https_skipped": { "type": "integer", "minimum": 0 },
+        "command_mcp_definitions_seen": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "funnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "harvested",
+        "attempted",
+        "not_attempted",
+        "checked",
+        "unreachable",
+        "ssrf_blocked",
+        "dns_unresolved",
+        "tls_failed",
+        "timeout",
+        "connect_failed",
+        "redirect_rejected"
+      ],
+      "properties": {
+        "harvested": { "type": "integer", "minimum": 150 },
+        "attempted": { "type": "integer", "minimum": 100 },
+        "not_attempted": { "type": "integer", "minimum": 0 },
+        "checked": { "type": "integer", "minimum": 0 },
+        "unreachable": { "type": "integer", "minimum": 0 },
+        "ssrf_blocked": { "type": "integer", "minimum": 0 },
+        "dns_unresolved": { "type": "integer", "minimum": 0 },
+        "tls_failed": { "type": "integer", "minimum": 0 },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "connect_failed": { "type": "integer", "minimum": 0 },
+        "redirect_rejected": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "code_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chatgpt_bidi_or_control_char",
+        "chatgpt_command_mcp_detected",
+        "chatgpt_scanner_unreachable",
+        "chatgpt_oauth_review_gap",
+        "chatgpt_predispatch_safety_block",
+        "sep2127_reader"
+      ],
+      "properties": {
+        "chatgpt_bidi_or_control_char": { "type": "integer", "minimum": 0 },
+        "chatgpt_command_mcp_detected": { "type": "integer", "minimum": 0 },
+        "chatgpt_scanner_unreachable": { "type": "integer", "minimum": 0 },
+        "chatgpt_oauth_review_gap": { "type": "integer", "minimum": 0 },
+        "chatgpt_predispatch_safety_block": { "type": "integer", "minimum": 0 },
+        "sep2127_reader": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "catalog_spec_0_9": { "type": "integer", "minimum": 0 },
+    "catalog_spec_1_0": { "type": "integer", "minimum": 0 },
+    "catalog_spec_other": { "type": "integer", "minimum": 0 },
+    "initialize_ok": { "type": "integer", "minimum": 0 },
+    "tools_list_ok": { "type": "integer", "minimum": 0 },
+    "hosts": {
+      "type": "array",
+      "minItems": 150,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_hash",
+          "outcome",
+          "http_status",
+          "initialize_ok",
+          "tools_list_ok",
+          "tool_count",
+          "cors_ok",
+          "oauth_review_gap",
+          "catalog_spec_version",
+          "server_card_present",
+          "server_card_has_spec_version",
+          "safety_block",
+          "codes"
+        ],
+        "properties": {
+          "target_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "outcome": {
+            "enum": [
+              "checked",
+              "not_attempted",
+              "ssrf_blocked",
+              "dns_unresolved",
+              "tls_failed",
+              "timeout",
+              "connect_failed",
+              "redirect_rejected"
+            ]
+          },
+          "http_status": { "type": ["integer", "null"] },
+          "initialize_ok": { "type": "boolean" },
+          "tools_list_ok": { "type": "boolean" },
+          "tool_count": { "type": "integer", "minimum": 0 },
+          "cors_ok": { "type": "boolean" },
+          "oauth_review_gap": { "type": "boolean" },
+          "catalog_spec_version": { "enum": ["0.9", "1.0", "other", null] },
+          "server_card_present": { "type": "boolean" },
+          "server_card_has_spec_version": { "type": "boolean" },
+          "safety_block": { "type": "boolean" },
+          "codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "chatgpt_bidi_or_control_char",
+                "chatgpt_command_mcp_detected",
+                "chatgpt_scanner_unreachable",
+                "chatgpt_oauth_review_gap",
+                "chatgpt_predispatch_safety_block",
+                "sep2127_reader"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

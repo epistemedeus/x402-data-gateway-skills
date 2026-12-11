@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-mcp-legacy-session",
+  "note": "Synthetic fixture. Revision 2025-11-25 correlates on the session header spelled MCP-Session-Id in that revision.",
+  "hops": [
+    {
+      "hop_id": "hop-mcp-legacy",
+      "kind": "mcp_correlation",
+      "sequence": 1,
+      "synthetic": true,
+      "protocol_revision": "2025-11-25",
+      "header_spelling": "MCP-Session-Id",
+      "session_header": "fixture-session-legacy",
+      "session_header_used_for_join": true,
+      "explicit_handle": null,
+      "landing_page": null,
+      "click_id": null
+    }
+  ]
+}

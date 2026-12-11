@@ -1,0 +1,17 @@
+{
+  "schema": "neomorphic.a2a-github-verified-readiness.v1",
+  "repository": "https://github.com/epistemedeus/x402-data-gateway-skills",
+  "agentCard": ".well-known/agent-card.json",
+  "erc8004Registration": ".well-known/agent-registration.json",
+  "posted": false,
+  "pr_submitted": false,
+  "github_verified": false,
+  "contact": "contact@neomorphic.io",
+  "solSteps": [
+    "Confirm the local agent card still passes actions/a2a-card-lint with zero errors.",
+    "Complete A2A GitHub domain verification for epistemedeus/x402-data-gateway-skills. Leave github_verified false until the registry records it.",
+    "Mint the ERC-8004 agentId, then append registrations with that agentId and the agentRegistry address. Do not invent an agentId in this repository.",
+    "Publish the nine skills to ClawHub with a local bearer token. Do not paste the token into the repository.",
+    "Submit this repository to Context7 at POST /api/v2/add with a local API key. Do not paste the key into the repository."
+  ]
+}

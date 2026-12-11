@@ -1,0 +1,71 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "bytes": 1021,
+      "path": "LICENSE-CC0",
+      "sha256": "5d81043893f0b1ddb4f06e66c212c2d9c7e52e01c865d0809bd48c38bb2e0725"
+    },
+    {
+      "bytes": 1067,
+      "path": "LICENSE-MIT",
+      "sha256": "666ddfed2086ffba2713729245f7267792116cc7a4bcaa543e276a908f24c021"
+    },
+    {
+      "bytes": 784,
+      "path": "README.md",
+      "sha256": "2c30985089dd2801391d78c17718714fad54b74c7249f20162d698d43f3c585b"
+    },
+    {
+      "bytes": 2782,
+      "path": "bin/mcp-registry-pulse.mjs",
+      "sha256": "8634d616d9b9a2937d1c3e982bbd08e8dfe06bff521c0d8abd9233a6604bc71e"
+    },
+    {
+      "bytes": 390400,
+      "path": "data/dec11-mcp-registry-pulse.json",
+      "sha256": "03b39ee3396b7ac41878ae2607c4a41a188bf0c180cec82456d678266a71c6df"
+    },
+    {
+      "bytes": 7189,
+      "path": "schema/pulse-snapshot.schema.json",
+      "sha256": "a6b6df8fe5eaea9981158f1c3dd5c4c87a2379d0f927f1963c2b4464de1d693a"
+    },
+    {
+      "bytes": 755,
+      "path": "schema/sha256sums.schema.json",
+      "sha256": "a9649a42e35b71f3501a61fd53188bf51a506cb0f71a70817b7dfd75fc06fc30"
+    },
+    {
+      "bytes": 3192,
+      "path": "src/anonymize.mjs",
+      "sha256": "c72bac0803eae988852773889abdebeb78d68cb69aa4b43177bfce90f6ad6cb7"
+    },
+    {
+      "bytes": 3706,
+      "path": "src/catalog-reader.mjs",
+      "sha256": "dc36d07b7688a58fd909d031c98ec88c248b590d652d8d97ff970ba2addc5ab1"
+    },
+    {
+      "bytes": 15942,
+      "path": "src/host-probe.mjs",
+      "sha256": "0ee223224432f2955b67a31bd25656114218a86af0dac86188c10932ee08c94f"
+    },
+    {
+      "bytes": 863,
+      "path": "src/index.mjs",
+      "sha256": "559487b8da73fe0939207cc56c1ede7710bd1f9b5e9c29b7e523ca359835a821"
+    },
+    {
+      "bytes": 8246,
+      "path": "src/registry-walk.mjs",
+      "sha256": "663940202180cc4621f2bd2513a094c15513e4922113dc69c4c8710e5fdd8d82"
+    },
+    {
+      "bytes": 9117,
+      "path": "src/ssrf.mjs",
+      "sha256": "72432cdd8f1a586cd0a1b32545d7dd22dbb181cb9a7db27dc2f23c7fc3aca12d"
+    }
+  ],
+  "schema": "neomorphic-mcp-registry-pulse-sha256sums-v1"
+}
