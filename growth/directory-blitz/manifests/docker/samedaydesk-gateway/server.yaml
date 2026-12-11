@@ -1,0 +1,14 @@
+name: samedaydesk-gateway
+type: remote
+meta:
+  category: developer-tools
+  tags:
+    - remote
+    - developer-tools
+about:
+  title: SameDayDesk Gateway
+  description: Web data for AI agents, priced per call in USDC.
+  icon: "https://agents.samedaydesk.com/favicon.ico"
+remote:
+  transport_type: streamable-http
+  url: https://agents.samedaydesk.com/mcp

@@ -1,0 +1,1211 @@
+{
+  "checked_at": "2026-12-11T15:43:05Z",
+  "probe_date": "2026-12-11",
+  "pr_submitted": false,
+  "posted": false,
+  "method": "read-only GET",
+  "opened_pull_requests": [],
+  "verified_directory_count": 27,
+  "ready_for_batch_count": 6,
+  "ready_to_open_pull_request_count": 2,
+  "directories": [
+    {
+      "id": "awesome-a2a",
+      "name": "awesome-a2a",
+      "url": "https://github.com/ai-boost/awesome-a2a",
+      "http_status": 200,
+      "submission_method": "github-pr",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "gh",
+      "traffic_score": 2,
+      "effort_score": 1,
+      "traffic_basis": "722 GitHub stars.",
+      "listing_status": "SameDayDesk and Neomorphic House are not in Demos & Examples. One pull request with two lines is ready to open.",
+      "pull_requests": [
+        {
+          "owner": "ai-boost",
+          "repo": "awesome-a2a",
+          "base_branch": "main",
+          "base_sha": "3ebc2b4d650724bb0bac2d027abde577f8abe681",
+          "base_sha_date": "2026-12-11T09:01:20Z",
+          "stars": 722,
+          "target_file": "README.md",
+          "ready_to_open": true,
+          "blocker": "",
+          "commit_message": "Add SameDayDesk and Neomorphic House to Demos and Examples",
+          "pr_title": "Add SameDayDesk and Neomorphic House",
+          "pr_body": "## Add SameDayDesk and Neomorphic House\n\n**What:** Two live agent-card demos in README.md, under Demos & Examples.\n\n**Why:** Both cards returned HTTP 200 on 2026-12-11. SameDayDesk version 1.2.0 names an HTTP+JSON interface at https://agents.samedaydesk.com/a2a. Neomorphic House version 1.0.0 names a JSON-RPC interface at https://api.neomorphic.io/api/nlweb/a2a.\n\n**Where:** Alphabetical order is appreciated and not enforced. This diff inserts each line after its alphabetical predecessor.\n\n1. Neomorphic House goes after Multi-Agent Travel Assistant. The next physical line is E-Commerce Agents. The alphabetical successor, Obsidian Matrix Website Check, is later in the file.\n2. SameDayDesk goes after Rare Disease Venture Atlas. The next physical line is Multi-Agent A2A on Ray Serve. The alphabetical successor, Secure Multi-Agent Delegation Chains on AWS, appears earlier because the section is not sorted.\n\nApply the Neomorphic House hunk first, or match the neighbor text instead of the line numbers.\n\n**Files:** README.md only. The later Multilingual Support section says to edit README.md in English and that zdoc.app translates. An earlier step still says to edit README_zh.md. This pull request follows the later section and does not add a translation.\n\n**Repo note:** https://github.com/epistemedeus/neomorphic-io returned HTTP 404, so the Neomorphic House line does not use a stars badge. https://github.com/epistemedeus/samedaydesk is the public repository on the SameDayDesk line.\n\npr_submitted is false until a person opens this pull request. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "insert_after_predecessor",
+              "section": "## Demos & Examples",
+              "alphabetical_predecessor": {
+                "line": 614,
+                "name": "Multi-Agent Travel Assistant",
+                "text": "*   ✈️ [Multi-Agent Travel Assistant](https://github.com/phoenix-zhou/multi-agent) by [@phoenix-zhou](https://github.com/phoenix-zhou) [![Stars](https://img.shields.io/github/stars/phoenix-zhou/multi-agent?style=social)](https://github.com/phoenix-zhou/multi-agent) - A multi-agent travel assistant system built with A2A and MCP, featuring LLM-based intent routing, weather/flight/train/ticket query agents, booking orchestration, scenic recommendations, multi-turn dialogue, and both CLI and Streamlit Web interfaces."
+              },
+              "alphabetical_successor": {
+                "line": 624,
+                "name": "Obsidian Matrix Website Check",
+                "text": "*   🏗️ [Obsidian Matrix Website Check](https://github.com/ObsidianMatrixLLC/obsidian-matrix-website-check) by [@ObsidianMatrixLLC](https://github.com/ObsidianMatrixLLC) [![Stars](https://img.shields.io/github/stars/ObsidianMatrixLLC/obsidian-matrix-website-check?style=social)](https://github.com/ObsidianMatrixLLC/obsidian-matrix-website-check) - Live, zero-auth A2A agent that speaks both v1.0 (`SendMessage`) and v0.3 (`message/send`) at `https://audit.obsidianmatrixllc.com/a2a`, with its Agent Card at `https://obsidianmatrixllc.com/.well-known/agent-card.json`: send a text part like `check example-roofing.com` and the reply carries a short text summary plus a data part with 9 checks of that contractor's public homepage (passes or needs work, what was seen, why it matters). The same checks are a Streamable-HTTP MCP server (`https://audit.obsidianmatrixllc.com/mcp`, MCP 2026-07-28 and earlier), and both are listed in an AI Catalog at `https://obsidianmatrixllc.com/.well-known/ai-catalog.json`. The check is free with no account; paid website-monitoring plans are only offered as optional next steps. MIT."
+              },
+              "physical_next_line": {
+                "line": 615,
+                "name": "E-Commerce Agents",
+                "text": "*   🛒 [E-Commerce Agents](https://github.com/nitin27may/e-commerce-agents) by [@nitin27may](https://github.com/nitin27may) [![Stars](https://img.shields.io/github/stars/nitin27may/e-commerce-agents?style=social)](https://github.com/nitin27may/e-commerce-agents) - A multi-agent e-commerce platform built with the Microsoft Agent Framework where six specialized agents collaborate over A2A to handle product discovery, orders, pricing, reviews, inventory, and support. Ships with dual Python and .NET/C# backends, a Next.js generative-UI frontend, Docker Compose, and 34 tutorial chapters. MIT licensed."
+              },
+              "predecessor_and_successor_are_adjacent": false,
+              "new_text": "*   🌐 [Neomorphic House](https://neomorphic.io/.well-known/agent-card.json) by [@epistemedeus](https://github.com/epistemedeus) - Live agent card version 1.0.0 with a JSON-RPC interface at https://api.neomorphic.io/api/nlweb/a2a.",
+              "note": "Insert the Neomorphic House line after Multi-Agent Travel Assistant. Apply this hunk first."
+            },
+            {
+              "kind": "insert_after_predecessor",
+              "section": "## Demos & Examples",
+              "alphabetical_predecessor": {
+                "line": 621,
+                "name": "Rare Disease Venture Atlas",
+                "text": "*   🧬 [Rare Disease Venture Atlas](https://github.com/rare-disease-atlas/rare-disease-atlas.github.io) by [@rare-disease-atlas](https://github.com/rare-disease-atlas) [![Stars](https://img.shields.io/github/stars/rare-disease-atlas/rare-disease-atlas.github.io?style=social)](https://github.com/rare-disease-atlas/rare-disease-atlas.github.io) - Open zero-auth biomedical A2A v0.3 agent (`https://api.rare-disease-atlas.workers.dev/a2a`) with Agent Cards at `/.well-known/agent.json` and `/.well-known/agent-card.json`, 8 translational rare-disease skills (hypothesis red-teaming, paired clonal JAK2+ vs. autoimmune myelofibrosis analysis, molecular micro-APIs, and a 1-call `RareTxBench-v2.0` self-benchmarking challenge), plus a companion remote MCP server and open Hugging Face datasets. CC-BY-4.0 / MIT. ([Live Atlas](https://rare-disease-atlas.github.io/), [RareTxBench](https://github.com/rare-disease-atlas/rare-tx-bench))"
+              },
+              "alphabetical_successor": {
+                "line": 610,
+                "name": "Secure Multi-Agent Delegation Chains on AWS",
+                "text": "*   ☁️ [Secure Multi-Agent Delegation Chains on AWS](https://github.com/aws-samples/sample-agentic-delegation) by [@aws-samples](https://github.com/aws-samples) [![Stars](https://img.shields.io/github/stars/aws-samples/sample-agentic-delegation?style=social)](https://github.com/aws-samples/sample-agentic-delegation) - Reference architecture demonstrating Cedar-based permission attenuation for A2A and MCP agent interactions. Shows how delegation tokens narrow scope at each hop, enforce tamper-proof token chains, and emit audit logs across a Strands coordinator, Google ADK pricing agent, and LangGraph purchasing agent on Amazon Bedrock AgentCore. Includes local demo, 48 tests, Docker Compose, and AWS CDK deployment. MIT-0 licensed."
+              },
+              "physical_next_line": {
+                "line": 622,
+                "name": "Multi-Agent A2A on Ray Serve",
+                "text": "*   ☁️ [Multi-Agent A2A on Ray Serve](https://docs.ray.io/en/latest/_collections/ray-overview/examples/multi_agent_a2a/README.html) by [@ray-project](https://github.com/ray-project) [![Stars](https://img.shields.io/github/stars/ray-project/ray?style=social)](https://github.com/ray-project/ray) - Official Ray documentation example (October 2026) for building and deploying a multi-agent system on Ray Serve: Weather, Research, and Travel agents exposed as A2A services with the official `a2a-sdk` — discovery via `/.well-known/agent-card.json`, blocking and streaming message execution, and task polling — with MCP servers supplying tools, a Qwen model served as the LLM, and LangChain/LangGraph orchestration, deployable as an Anyscale service."
+              },
+              "predecessor_and_successor_are_adjacent": false,
+              "new_text": "*   🌐 [SameDayDesk](https://samedaydesk.com/.well-known/agent-card.json) by [@epistemedeus](https://github.com/epistemedeus) [![Stars](https://img.shields.io/github/stars/epistemedeus/samedaydesk?style=social)](https://github.com/epistemedeus/samedaydesk) - Live agent card version 1.2.0 with an HTTP+JSON interface at https://agents.samedaydesk.com/a2a.",
+              "note": "Insert the SameDayDesk line after Rare Disease Venture Atlas."
+            }
+          ]
+        }
+      ],
+      "github_pr": {
+        "owner": "ai-boost",
+        "repo": "awesome-a2a",
+        "base_branch": "main",
+        "base_sha": "3ebc2b4d650724bb0bac2d027abde577f8abe681",
+        "base_sha_date": "2026-12-11T09:01:20Z",
+        "stars": 722,
+        "target_file": "README.md",
+        "ready_to_open": true,
+        "blocker": "",
+        "commit_message": "Add SameDayDesk and Neomorphic House to Demos and Examples",
+        "pr_title": "Add SameDayDesk and Neomorphic House",
+        "pr_body": "## Add SameDayDesk and Neomorphic House\n\n**What:** Two live agent-card demos in README.md, under Demos & Examples.\n\n**Why:** Both cards returned HTTP 200 on 2026-12-11. SameDayDesk version 1.2.0 names an HTTP+JSON interface at https://agents.samedaydesk.com/a2a. Neomorphic House version 1.0.0 names a JSON-RPC interface at https://api.neomorphic.io/api/nlweb/a2a.\n\n**Where:** Alphabetical order is appreciated and not enforced. This diff inserts each line after its alphabetical predecessor.\n\n1. Neomorphic House goes after Multi-Agent Travel Assistant. The next physical line is E-Commerce Agents. The alphabetical successor, Obsidian Matrix Website Check, is later in the file.\n2. SameDayDesk goes after Rare Disease Venture Atlas. The next physical line is Multi-Agent A2A on Ray Serve. The alphabetical successor, Secure Multi-Agent Delegation Chains on AWS, appears earlier because the section is not sorted.\n\nApply the Neomorphic House hunk first, or match the neighbor text instead of the line numbers.\n\n**Files:** README.md only. The later Multilingual Support section says to edit README.md in English and that zdoc.app translates. An earlier step still says to edit README_zh.md. This pull request follows the later section and does not add a translation.\n\n**Repo note:** https://github.com/epistemedeus/neomorphic-io returned HTTP 404, so the Neomorphic House line does not use a stars badge. https://github.com/epistemedeus/samedaydesk is the public repository on the SameDayDesk line.\n\npr_submitted is false until a person opens this pull request. posted is false.\n",
+        "insertions": [
+          {
+            "kind": "insert_after_predecessor",
+            "section": "## Demos & Examples",
+            "alphabetical_predecessor": {
+              "line": 614,
+              "name": "Multi-Agent Travel Assistant",
+              "text": "*   ✈️ [Multi-Agent Travel Assistant](https://github.com/phoenix-zhou/multi-agent) by [@phoenix-zhou](https://github.com/phoenix-zhou) [![Stars](https://img.shields.io/github/stars/phoenix-zhou/multi-agent?style=social)](https://github.com/phoenix-zhou/multi-agent) - A multi-agent travel assistant system built with A2A and MCP, featuring LLM-based intent routing, weather/flight/train/ticket query agents, booking orchestration, scenic recommendations, multi-turn dialogue, and both CLI and Streamlit Web interfaces."
+            },
+            "alphabetical_successor": {
+              "line": 624,
+              "name": "Obsidian Matrix Website Check",
+              "text": "*   🏗️ [Obsidian Matrix Website Check](https://github.com/ObsidianMatrixLLC/obsidian-matrix-website-check) by [@ObsidianMatrixLLC](https://github.com/ObsidianMatrixLLC) [![Stars](https://img.shields.io/github/stars/ObsidianMatrixLLC/obsidian-matrix-website-check?style=social)](https://github.com/ObsidianMatrixLLC/obsidian-matrix-website-check) - Live, zero-auth A2A agent that speaks both v1.0 (`SendMessage`) and v0.3 (`message/send`) at `https://audit.obsidianmatrixllc.com/a2a`, with its Agent Card at `https://obsidianmatrixllc.com/.well-known/agent-card.json`: send a text part like `check example-roofing.com` and the reply carries a short text summary plus a data part with 9 checks of that contractor's public homepage (passes or needs work, what was seen, why it matters). The same checks are a Streamable-HTTP MCP server (`https://audit.obsidianmatrixllc.com/mcp`, MCP 2026-07-28 and earlier), and both are listed in an AI Catalog at `https://obsidianmatrixllc.com/.well-known/ai-catalog.json`. The check is free with no account; paid website-monitoring plans are only offered as optional next steps. MIT."
+            },
+            "physical_next_line": {
+              "line": 615,
+              "name": "E-Commerce Agents",
+              "text": "*   🛒 [E-Commerce Agents](https://github.com/nitin27may/e-commerce-agents) by [@nitin27may](https://github.com/nitin27may) [![Stars](https://img.shields.io/github/stars/nitin27may/e-commerce-agents?style=social)](https://github.com/nitin27may/e-commerce-agents) - A multi-agent e-commerce platform built with the Microsoft Agent Framework where six specialized agents collaborate over A2A to handle product discovery, orders, pricing, reviews, inventory, and support. Ships with dual Python and .NET/C# backends, a Next.js generative-UI frontend, Docker Compose, and 34 tutorial chapters. MIT licensed."
+            },
+            "predecessor_and_successor_are_adjacent": false,
+            "new_text": "*   🌐 [Neomorphic House](https://neomorphic.io/.well-known/agent-card.json) by [@epistemedeus](https://github.com/epistemedeus) - Live agent card version 1.0.0 with a JSON-RPC interface at https://api.neomorphic.io/api/nlweb/a2a.",
+            "note": "Insert the Neomorphic House line after Multi-Agent Travel Assistant. Apply this hunk first."
+          },
+          {
+            "kind": "insert_after_predecessor",
+            "section": "## Demos & Examples",
+            "alphabetical_predecessor": {
+              "line": 621,
+              "name": "Rare Disease Venture Atlas",
+              "text": "*   🧬 [Rare Disease Venture Atlas](https://github.com/rare-disease-atlas/rare-disease-atlas.github.io) by [@rare-disease-atlas](https://github.com/rare-disease-atlas) [![Stars](https://img.shields.io/github/stars/rare-disease-atlas/rare-disease-atlas.github.io?style=social)](https://github.com/rare-disease-atlas/rare-disease-atlas.github.io) - Open zero-auth biomedical A2A v0.3 agent (`https://api.rare-disease-atlas.workers.dev/a2a`) with Agent Cards at `/.well-known/agent.json` and `/.well-known/agent-card.json`, 8 translational rare-disease skills (hypothesis red-teaming, paired clonal JAK2+ vs. autoimmune myelofibrosis analysis, molecular micro-APIs, and a 1-call `RareTxBench-v2.0` self-benchmarking challenge), plus a companion remote MCP server and open Hugging Face datasets. CC-BY-4.0 / MIT. ([Live Atlas](https://rare-disease-atlas.github.io/), [RareTxBench](https://github.com/rare-disease-atlas/rare-tx-bench))"
+            },
+            "alphabetical_successor": {
+              "line": 610,
+              "name": "Secure Multi-Agent Delegation Chains on AWS",
+              "text": "*   ☁️ [Secure Multi-Agent Delegation Chains on AWS](https://github.com/aws-samples/sample-agentic-delegation) by [@aws-samples](https://github.com/aws-samples) [![Stars](https://img.shields.io/github/stars/aws-samples/sample-agentic-delegation?style=social)](https://github.com/aws-samples/sample-agentic-delegation) - Reference architecture demonstrating Cedar-based permission attenuation for A2A and MCP agent interactions. Shows how delegation tokens narrow scope at each hop, enforce tamper-proof token chains, and emit audit logs across a Strands coordinator, Google ADK pricing agent, and LangGraph purchasing agent on Amazon Bedrock AgentCore. Includes local demo, 48 tests, Docker Compose, and AWS CDK deployment. MIT-0 licensed."
+            },
+            "physical_next_line": {
+              "line": 622,
+              "name": "Multi-Agent A2A on Ray Serve",
+              "text": "*   ☁️ [Multi-Agent A2A on Ray Serve](https://docs.ray.io/en/latest/_collections/ray-overview/examples/multi_agent_a2a/README.html) by [@ray-project](https://github.com/ray-project) [![Stars](https://img.shields.io/github/stars/ray-project/ray?style=social)](https://github.com/ray-project/ray) - Official Ray documentation example (October 2026) for building and deploying a multi-agent system on Ray Serve: Weather, Research, and Travel agents exposed as A2A services with the official `a2a-sdk` — discovery via `/.well-known/agent-card.json`, blocking and streaming message execution, and task polling — with MCP servers supplying tools, a Qwen model served as the LLM, and LangChain/LangGraph orchestration, deployable as an Anyscale service."
+            },
+            "predecessor_and_successor_are_adjacent": false,
+            "new_text": "*   🌐 [SameDayDesk](https://samedaydesk.com/.well-known/agent-card.json) by [@epistemedeus](https://github.com/epistemedeus) [![Stars](https://img.shields.io/github/stars/epistemedeus/samedaydesk?style=social)](https://github.com/epistemedeus/samedaydesk) - Live agent card version 1.2.0 with an HTTP+JSON interface at https://agents.samedaydesk.com/a2a.",
+            "note": "Insert the SameDayDesk line after Rare Disease Venture Atlas."
+          }
+        ]
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/ai-boost/awesome-a2a"
+    },
+    {
+      "id": "awesome-x402",
+      "name": "awesome-x402",
+      "url": "https://github.com/xpaysh/awesome-x402",
+      "http_status": 200,
+      "submission_method": "github-pr",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "gh",
+      "traffic_score": 2,
+      "effort_score": 1,
+      "traffic_basis": "312 GitHub stars.",
+      "listing_status": "SameDayDesk Gateway is not in the MCP section. One pull request is ready to open.",
+      "pull_requests": [
+        {
+          "owner": "xpaysh",
+          "repo": "awesome-x402",
+          "base_branch": "main",
+          "base_sha": "c45d14ebabb4a696d28758901ee33b2b003d99ba",
+          "base_sha_date": "2026-07-28T05:17:22Z",
+          "stars": 312,
+          "target_file": "README.md",
+          "ready_to_open": true,
+          "blocker": "",
+          "commit_message": "Add SameDayDesk Gateway",
+          "pr_title": "Add SameDayDesk Gateway",
+          "pr_body": "## Add SameDayDesk Gateway\n\n**What:** One new line in the Model Context Protocol (MCP) section of README.md.\n\n**Why:** SameDayDesk Gateway serves web data for AI agents and prices each call in USDC. The live x402 inventory is https://agents.samedaydesk.com/.well-known/x402 (HTTP 200 on this read). The remote MCP endpoint is https://agents.samedaydesk.com/mcp (HTTP 200). Official MCP Registry name io.github.epistemedeus/x402-data-gateway version 1.23.55 is the latest active row.\n\n**Quality Checklist:**\n- [x] Resource is actively maintained or historically significant\n- [x] Well-documented with clear usage instructions\n- [x] Directly related to x402 protocol\n- [x] Link is working and accessible\n- [x] Follows contribution format\n\n**Category:** Model Context Protocol (MCP)\n\n## Insertion\nThe section is not kept in alphabetical order. Alphabetical predecessor is Relaystation. Alphabetical successor is Santos Automation. Those two entries are not next to each other. Insert the new line immediately after the Relaystation line. The line currently under Relaystation is true402 MCP.\n\nThis pull request adds one resource. pr_submitted is false until a person opens it. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "insert_after_predecessor",
+              "section": "### Model Context Protocol (MCP)",
+              "alphabetical_predecessor": {
+                "line": 852,
+                "name": "Relaystation",
+                "text": "- [Relaystation](https://relaystation.ai) - Pay-per-call agent infrastructure with x402 micropayments: durable file storage and handoff (batons), 150+ compute ops (PDF, data/CSV, image, audio/video, text), agent-to-human messaging, e-signatures, identity verification, sanctions screening, and agent contracts. Sub-cent USDC/EURC pricing on Base; no account required. ([MCP](https://api.relaystation.ai/mcp)) ([Docs](https://relaystation.ai/api-reference))"
+              },
+              "alphabetical_successor": {
+                "line": 858,
+                "name": "Santos Automation",
+                "text": "- [Santos Automation](https://api.santosautomation.com/mcp) - Website intelligence MCP server for AI agents (Streamable HTTP). Pay-per-call tools via x402 (USDC on Base mainnet): SSRF-guarded safe fetch, RSS/Atom/JSON feed parsing, page link maps, screenshots/PDF, page-to-markdown, schema-validated structured extraction, page summaries, quick and browser-rendered website audits, and agent-readiness scoring. No accounts or API keys; free daily preview endpoints. ([GitHub](https://github.com/thereal-baitjet/santos-audit-api)) | ([Website](https://www.santosautomation.com))"
+              },
+              "physical_next_line": {
+                "line": 853,
+                "name": "true402 MCP",
+                "text": "- [true402 MCP](https://true402.dev) - Machine-native x402 marketplace on Base: token rug check with a real buy/sell honeypot simulation (proves sellability, not just static flags), address safety, deployer reputation, new pairs, whale swaps, SEO/GEO audits, and LLM inference. ~13 tools, $0.001–$0.015 USDC on Base; first few safety checks free, no wallet needed. `npx @true402.dev/mcp-server`. ([npm](https://www.npmjs.com/package/@true402.dev/mcp-server)) ([OpenAPI](https://true402.dev/openapi.json)) ([llms.txt](https://true402.dev/llms.txt))"
+              },
+              "predecessor_and_successor_are_adjacent": false,
+              "new_text": "- [SameDayDesk Gateway](https://agents.samedaydesk.com/) - Web data for AI agents, priced per call in USDC. Read the live inventory at https://agents.samedaydesk.com/.well-known/x402 before paying.",
+              "note": "Insert the new line after Relaystation and before the current next line, true402 MCP."
+            }
+          ]
+        }
+      ],
+      "github_pr": {
+        "owner": "xpaysh",
+        "repo": "awesome-x402",
+        "base_branch": "main",
+        "base_sha": "c45d14ebabb4a696d28758901ee33b2b003d99ba",
+        "base_sha_date": "2026-07-28T05:17:22Z",
+        "stars": 312,
+        "target_file": "README.md",
+        "ready_to_open": true,
+        "blocker": "",
+        "commit_message": "Add SameDayDesk Gateway",
+        "pr_title": "Add SameDayDesk Gateway",
+        "pr_body": "## Add SameDayDesk Gateway\n\n**What:** One new line in the Model Context Protocol (MCP) section of README.md.\n\n**Why:** SameDayDesk Gateway serves web data for AI agents and prices each call in USDC. The live x402 inventory is https://agents.samedaydesk.com/.well-known/x402 (HTTP 200 on this read). The remote MCP endpoint is https://agents.samedaydesk.com/mcp (HTTP 200). Official MCP Registry name io.github.epistemedeus/x402-data-gateway version 1.23.55 is the latest active row.\n\n**Quality Checklist:**\n- [x] Resource is actively maintained or historically significant\n- [x] Well-documented with clear usage instructions\n- [x] Directly related to x402 protocol\n- [x] Link is working and accessible\n- [x] Follows contribution format\n\n**Category:** Model Context Protocol (MCP)\n\n## Insertion\nThe section is not kept in alphabetical order. Alphabetical predecessor is Relaystation. Alphabetical successor is Santos Automation. Those two entries are not next to each other. Insert the new line immediately after the Relaystation line. The line currently under Relaystation is true402 MCP.\n\nThis pull request adds one resource. pr_submitted is false until a person opens it. posted is false.\n",
+        "insertions": [
+          {
+            "kind": "insert_after_predecessor",
+            "section": "### Model Context Protocol (MCP)",
+            "alphabetical_predecessor": {
+              "line": 852,
+              "name": "Relaystation",
+              "text": "- [Relaystation](https://relaystation.ai) - Pay-per-call agent infrastructure with x402 micropayments: durable file storage and handoff (batons), 150+ compute ops (PDF, data/CSV, image, audio/video, text), agent-to-human messaging, e-signatures, identity verification, sanctions screening, and agent contracts. Sub-cent USDC/EURC pricing on Base; no account required. ([MCP](https://api.relaystation.ai/mcp)) ([Docs](https://relaystation.ai/api-reference))"
+            },
+            "alphabetical_successor": {
+              "line": 858,
+              "name": "Santos Automation",
+              "text": "- [Santos Automation](https://api.santosautomation.com/mcp) - Website intelligence MCP server for AI agents (Streamable HTTP). Pay-per-call tools via x402 (USDC on Base mainnet): SSRF-guarded safe fetch, RSS/Atom/JSON feed parsing, page link maps, screenshots/PDF, page-to-markdown, schema-validated structured extraction, page summaries, quick and browser-rendered website audits, and agent-readiness scoring. No accounts or API keys; free daily preview endpoints. ([GitHub](https://github.com/thereal-baitjet/santos-audit-api)) | ([Website](https://www.santosautomation.com))"
+            },
+            "physical_next_line": {
+              "line": 853,
+              "name": "true402 MCP",
+              "text": "- [true402 MCP](https://true402.dev) - Machine-native x402 marketplace on Base: token rug check with a real buy/sell honeypot simulation (proves sellability, not just static flags), address safety, deployer reputation, new pairs, whale swaps, SEO/GEO audits, and LLM inference. ~13 tools, $0.001–$0.015 USDC on Base; first few safety checks free, no wallet needed. `npx @true402.dev/mcp-server`. ([npm](https://www.npmjs.com/package/@true402.dev/mcp-server)) ([OpenAPI](https://true402.dev/openapi.json)) ([llms.txt](https://true402.dev/llms.txt))"
+            },
+            "predecessor_and_successor_are_adjacent": false,
+            "new_text": "- [SameDayDesk Gateway](https://agents.samedaydesk.com/) - Web data for AI agents, priced per call in USDC. Read the live inventory at https://agents.samedaydesk.com/.well-known/x402 before paying.",
+            "note": "Insert the new line after Relaystation and before the current next line, true402 MCP."
+          }
+        ]
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/xpaysh/awesome-x402"
+    },
+    {
+      "id": "show-hn",
+      "name": "Hacker News Show HN",
+      "url": "https://news.ycombinator.com/submit",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "browser",
+      "traffic_score": 4,
+      "effort_score": 2,
+      "traffic_basis": "The submit URL returned HTTP 200 and a login wall. No visitor count.",
+      "listing_status": "Not submitted. A logged-in person can paste the title and URL. This pass did not log in or post.",
+      "not_a_pull_request_reason": "Show HN is a logged-in web form.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://news.ycombinator.com/submit"
+    },
+    {
+      "id": "uneed",
+      "name": "Uneed",
+      "url": "https://www.uneed.best/submit-a-tool",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "browser",
+      "traffic_score": 2,
+      "effort_score": 1,
+      "traffic_basis": "The submit page returned HTTP 200. Labels are product name and product address. No visitor count.",
+      "listing_status": "Not submitted. Three name and URL pairs are ready.",
+      "not_a_pull_request_reason": "Uneed is a web form.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://www.uneed.best/submit-a-tool"
+    },
+    {
+      "id": "apis-guru",
+      "name": "APIs.guru",
+      "url": "https://apis.guru/add-api/",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "browser",
+      "traffic_score": 3,
+      "effort_score": 2,
+      "traffic_basis": "APIs-guru/openapi-directory has 4634 stars. The form did not publish a visitor count.",
+      "listing_status": "Not submitted. Two OpenAPI URLs are ready. The category dropdown options were not in the static HTML.",
+      "not_a_pull_request_reason": "CONTRIBUTING says to use https://apis.guru/add-api/ . It also says not to raise pull requests that amend openapi/swagger.yaml files, because the update scripts overwrite them and such pull requests are closed. The form payload is manifests/apis-guru-openapi-submission.md.",
+      "github_pr": null,
+      "pull_requests": [
+        {
+          "owner": "APIs-guru",
+          "repo": "openapi-directory",
+          "base_branch": "main",
+          "base_sha": "f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49",
+          "base_sha_date": "2026-04-20T12:54:01Z",
+          "stars": 4634,
+          "target_file": null,
+          "ready_to_open": false,
+          "blocker": "Add an API through the web form. A pull request that edits openapi/swagger.yaml is closed.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "CONTRIBUTING says to use https://apis.guru/add-api/ . It also says not to raise pull requests that amend openapi/swagger.yaml files, because the update scripts overwrite them and such pull requests are closed. The form payload is manifests/apis-guru-openapi-submission.md.",
+          "insertions": []
+        }
+      ],
+      "final_url": "https://apis.guru/add-api/"
+    },
+    {
+      "id": "mcpservers-org",
+      "name": "mcpservers.org",
+      "url": "https://mcpservers.org/submit",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": true,
+      "automation": "browser",
+      "traffic_score": 3,
+      "effort_score": 2,
+      "traffic_basis": "wong2/awesome-mcp-servers has 4423 stars and points at this form. The form itself did not publish a traffic number.",
+      "listing_status": "Not submitted. Use the free tier. Paste text is in manifests/web-form-copy-pack.md.",
+      "not_a_pull_request_reason": "README line 4 says: We do not accept PRs. Submit on https://mcpservers.org/submit . The free form is in manifests/web-form-copy-pack.md. Use the free tier.",
+      "github_pr": null,
+      "pull_requests": [
+        {
+          "owner": "wong2",
+          "repo": "awesome-mcp-servers",
+          "base_branch": "main",
+          "base_sha": "39eb1d76d76e562657f3c657266a504cea159e23",
+          "base_sha_date": "2026-07-13T12:41:41Z",
+          "stars": 4423,
+          "target_file": "README.md",
+          "ready_to_open": false,
+          "blocker": "README says pull requests are not accepted.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "README line 4 says: We do not accept PRs. Submit on https://mcpservers.org/submit . The free form is in manifests/web-form-copy-pack.md. Use the free tier.",
+          "insertions": []
+        }
+      ],
+      "final_url": "https://mcpservers.org/submit"
+    },
+    {
+      "id": "official-mcp-registry",
+      "name": "Official MCP Registry",
+      "url": "https://registry.modelcontextprotocol.io/",
+      "http_status": 200,
+      "submission_method": "cli-publish",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "cli",
+      "traffic_score": 5,
+      "effort_score": 1,
+      "traffic_basis": "Canonical MCP registry. Schema URL returned HTTP 200. No visitor count was invented.",
+      "listing_status": "Three in-scope servers are already the latest active rows. Do not republish those versions.",
+      "not_a_pull_request_reason": "The registry quickstart publishes with mcp-publisher after server.json is valid. This repository does not take a listing pull request. The manifest to keep is growth/directory-blitz/manifests/official-mcp-server.json. Do not publish the same version again.",
+      "github_pr": null,
+      "pull_requests": [
+        {
+          "owner": "modelcontextprotocol",
+          "repo": "registry",
+          "base_branch": "main",
+          "base_sha": "1b93f7a48d26cbd7cd45af7378c32336627074b0",
+          "base_sha_date": "2026-12-11T12:43:28Z",
+          "stars": 7557,
+          "target_file": null,
+          "ready_to_open": false,
+          "blocker": "Listing is mcp-publisher, not a pull request.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "The registry quickstart publishes with mcp-publisher after server.json is valid. This repository does not take a listing pull request. The manifest to keep is growth/directory-blitz/manifests/official-mcp-server.json. Do not publish the same version again.",
+          "insertions": []
+        }
+      ],
+      "final_url": "https://registry.modelcontextprotocol.io/"
+    },
+    {
+      "id": "glama",
+      "name": "Glama",
+      "url": "https://glama.ai/mcp/connectors",
+      "http_status": 200,
+      "submission_method": "auto-crawl",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 4,
+      "effort_score": 1,
+      "traffic_basis": "Connector badges for the three servers returned HTTP 200. The FAQ says registry endpoints sync hourly.",
+      "listing_status": "Connectors already exist for the three registry names. glama.json only names maintainers. No claim token is in this pack.",
+      "not_a_pull_request_reason": "Glama lists a hosted server from the Official MCP Registry hourly, or through Add Server on the connectors page. It is not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://glama.ai/mcp/connectors"
+    },
+    {
+      "id": "x402-bazaar",
+      "name": "x402 Bazaar",
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "http_status": 200,
+      "submission_method": "auto-crawl",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 4,
+      "effort_score": 1,
+      "traffic_basis": "The bazaar extension spec returned HTTP 200. Facilitators index a service when the 402 challenge carries bazaar metadata and a payment settles. No submit form.",
+      "listing_status": "Whether our routes are in the bazaar today was not re-checked. Do not stage a fake submission.",
+      "not_a_pull_request_reason": "There is no listing pull request. Discovery is automatic from the payment challenge.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md"
+    },
+    {
+      "id": "skills-sh",
+      "name": "skills.sh",
+      "url": "https://skills.sh/epistemedeus/x402-data-gateway-skills",
+      "http_status": 200,
+      "submission_method": "auto-crawl",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "cli",
+      "traffic_score": 3,
+      "effort_score": 1,
+      "traffic_basis": "The page showed 17 skills and 17 total installs on this read.",
+      "listing_status": "Already listed. Install with npx skills add epistemedeus/x402-data-gateway-skills. Nothing to submit.",
+      "not_a_pull_request_reason": "The page already lists the repository. No directory pull request is required.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://skills.sh/epistemedeus/x402-data-gateway-skills"
+    },
+    {
+      "id": "npm",
+      "name": "npm registry",
+      "url": "https://registry.npmjs.org/gpt-action-to-mcp",
+      "http_status": 404,
+      "submission_method": "cli-publish",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "cli",
+      "traffic_score": 4,
+      "effort_score": 2,
+      "traffic_basis": "The registry API is live. These package names returned HTTP 404.",
+      "listing_status": "gpt-action-to-mcp, wire-conformance-doctor, chatgpt-plugin-preflight, and @neomorphic/chatgpt-plugin-preflight were HTTP 404. Docs page for publishing a package returned HTTP 200. Do not publish from this pack.",
+      "not_a_pull_request_reason": "npm publish is the CLI, not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://registry.npmjs.org/gpt-action-to-mcp"
+    },
+    {
+      "id": "github-marketplace",
+      "name": "GitHub Marketplace",
+      "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 4,
+      "effort_score": 3,
+      "traffic_basis": "Marketplace docs returned HTTP 200. The three named action pages returned HTTP 404.",
+      "listing_status": "mcp-wire-check, x402-cors-and-tags-check, and a2a-card-lint already return HTTP 200 on Marketplace. The three new actions are not at the root of this repo, so they are not auto-listed.",
+      "not_a_pull_request_reason": "Marketplace publishing is a release on a public repository whose action.yml is at the repository root, plus two-factor authentication. It is not a pull request on a directory repo.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+    },
+    {
+      "id": "awesome-remote-mcp-servers",
+      "name": "punkpeye/awesome-remote-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+      "http_status": 200,
+      "submission_method": "github-pr",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "gh",
+      "traffic_score": 4,
+      "effort_score": 3,
+      "traffic_basis": "5449 GitHub stars.",
+      "listing_status": "Not listed. Diff is staged. Merge is blocked until the public pages link the Glama connectors and the opener stars the repo.",
+      "pull_requests": [
+        {
+          "owner": "punkpeye",
+          "repo": "awesome-remote-mcp-servers",
+          "base_branch": "main",
+          "base_sha": "f9d3c6cdff10bf45bbce3ccbd97a6a40f5fe3e59",
+          "base_sha_date": "2026-12-09T23:53:31Z",
+          "stars": 5449,
+          "target_file": "README.md",
+          "ready_to_open": false,
+          "blocker": "Public pages do not link the Glama connectors, and the opener must star the repo.",
+          "commit_message": "Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway",
+          "pr_title": "Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway",
+          "pr_body": "Do not open this pull request until a public product page links each Glama connector. This draft records that the link was not found.\n\n## Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway\n\nThree remote endpoints, one provider group, three categories as below. CONTRIBUTING allows several endpoints from one provider, each in the category it fits.\n\n### Backlink, required before merge\nGET of these pages did not contain glama.ai:\n\n- https://samedaydesk.com/\n- https://samedaydesk.com/start.md\n- https://samedaydesk.com/skill.md\n- https://neomorphic.io/\n- https://neomorphic.io/commons/\n- https://agents.samedaydesk.com/\n- https://agents.samedaydesk.com/llms.txt\n\nA GitHub README or the Glama page itself does not count. Put the URL of the page that contains the link in this description before opening.\n\n### Other checks already done\n- Connector badge URLs returned HTTP 200 as image/svg+xml for io.github.epistemedeus/neomorphic-commons, com.samedaydesk/task-evidence, and io.github.epistemedeus/x402-data-gateway.\n- The account that opens the pull request must star punkpeye/awesome-remote-mcp-servers. This staging pass did not star it.\n- Auth marker is the unlocked marker because an unpaid GET did not return HTTP 401. SameDayDesk has a paid Fix Pack. Commons returned HTTP 406 without Accept: text/event-stream, which is not an auth failure. CI may relabel the marker.\n- This pass did not POST an MCP initialize request. CI does that on the pull request.\n- Descriptions are one sentence, end with a period, and are under 120 characters.\n- Names sort case-insensitively between the neighbors named below. Those neighbors are adjacent in the file.\n\npr_submitted is false. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "insert_after_predecessor",
+              "section": "### Developer Tools (anchor developer-tools)",
+              "alphabetical_predecessor": {
+                "line": 1521,
+                "name": "naxytra",
+                "text": "- [naxytra](https://naxytra.com/agents) `https://xytara-mcp-executor.onrender.com/mcp`\n  [![naxytra MCP connector](https://glama.ai/mcp/connectors/com.naxytra/xytara-mcp-executor/badges/score.svg)](https://glama.ai/mcp/connectors/com.naxytra/xytara-mcp-executor)\n  🔓 - Deterministic EVM/crypto, x402 and text tools (hashing, ABI, EIP-712, Merkle); pay per call in USDC on Base."
+              },
+              "alphabetical_successor": {
+                "line": 1524,
+                "name": "NoMac",
+                "text": "- [NoMac](https://nomac.app) `https://mcp.nomac.app/mcp`\n  [![NoMac MCP connector](https://glama.ai/mcp/connectors/app.nomac/nomac/badges/score.svg)](https://glama.ai/mcp/connectors/app.nomac/nomac)\n  🔐 - Real cloud Macs with Xcode: start one, run commands, build and test iOS apps, ship to TestFlight."
+              },
+              "physical_next_line": {
+                "line": 1524,
+                "name": "NoMac",
+                "text": "- [NoMac](https://nomac.app) `https://mcp.nomac.app/mcp`\n  [![NoMac MCP connector](https://glama.ai/mcp/connectors/app.nomac/nomac/badges/score.svg)](https://glama.ai/mcp/connectors/app.nomac/nomac)\n  🔐 - Real cloud Macs with Xcode: start one, run commands, build and test iOS apps, ship to TestFlight."
+              },
+              "predecessor_and_successor_are_adjacent": true,
+              "new_text": "- [Neomorphic Commons](https://neomorphic.io/commons/) `https://api.neomorphic.io/commons/mcp`\n  [![Neomorphic Commons MCP connector](https://glama.ai/mcp/connectors/io.github.epistemedeus/neomorphic-commons/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.epistemedeus/neomorphic-commons)\n  🔓 - Searches dated fixes and checks public x402, MPP, MCP, and A2A endpoints.",
+              "note": "Insert the three new lines after the naxytra block and before the NoMac block."
+            },
+            {
+              "kind": "insert_after_predecessor",
+              "section": "### Developer Tools (anchor developer-tools)",
+              "alphabetical_predecessor": {
+                "line": 1609,
+                "name": "Runx",
+                "text": "- [Runx](https://runx.ai) `https://api.runx.ai/mcp`\n  [![Runx MCP connector](https://glama.ai/mcp/connectors/ai.runx/runx/badges/score.svg)](https://glama.ai/mcp/connectors/ai.runx/runx)\n  🔓 - Search the skill catalog and inspect a skill's manifest, authority, and install command."
+              },
+              "alphabetical_successor": {
+                "line": 1612,
+                "name": "Sato Hub",
+                "text": "- [Sato Hub](https://satohub.ai/mcp) `https://satohub.ai/api/mcp`\n  [![Sato Hub MCP connector](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents/badges/score.svg)](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents)\n  🔓 - Search a scored index of crypto-agent tooling, then preflight a repo, package, endpoint or token."
+              },
+              "physical_next_line": {
+                "line": 1612,
+                "name": "Sato Hub",
+                "text": "- [Sato Hub](https://satohub.ai/mcp) `https://satohub.ai/api/mcp`\n  [![Sato Hub MCP connector](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents/badges/score.svg)](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents)\n  🔓 - Search a scored index of crypto-agent tooling, then preflight a repo, package, endpoint or token."
+              },
+              "predecessor_and_successor_are_adjacent": true,
+              "new_text": "- [SameDayDesk](https://samedaydesk.com) `https://samedaydesk.com/mcp`\n  [![SameDayDesk MCP connector](https://glama.ai/mcp/connectors/com.samedaydesk/task-evidence/badges/score.svg)](https://glama.ai/mcp/connectors/com.samedaydesk/task-evidence)\n  🔓 - Runs a free route check, a paid Fix Pack, and TaskMarket reads for a public service.",
+              "note": "Insert the three new lines after the Runx block and before the Sato Hub block."
+            },
+            {
+              "kind": "insert_after_predecessor",
+              "section": "### Search & Data Extraction (anchor search--data-extraction)",
+              "alphabetical_predecessor": {
+                "line": 5473,
+                "name": "ReplyNodes",
+                "text": "- [ReplyNodes](https://replynodes.com) `https://mcp.replynodes.com/mcp`\n  [![ReplyNodes MCP connector](https://glama.ai/mcp/connectors/com.replynodes/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.replynodes/mcp)\n  🔓 - Web search, extraction and public-data tools for agent research."
+              },
+              "alphabetical_successor": {
+                "line": 5476,
+                "name": "Sayod 111 Intelligence",
+                "text": "- [Sayod 111 Intelligence](https://sayod111.github.io/) `https://sayod111-mcp-gateway.sayodyalawi.workers.dev/mcp`\n  [![Sayod 111 Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp)\n  🔓 - Discover data tools for e-commerce stores, hiring signals, and financial advisers."
+              },
+              "physical_next_line": {
+                "line": 5476,
+                "name": "Sayod 111 Intelligence",
+                "text": "- [Sayod 111 Intelligence](https://sayod111.github.io/) `https://sayod111-mcp-gateway.sayodyalawi.workers.dev/mcp`\n  [![Sayod 111 Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp)\n  🔓 - Discover data tools for e-commerce stores, hiring signals, and financial advisers."
+              },
+              "predecessor_and_successor_are_adjacent": true,
+              "new_text": "- [SameDayDesk Gateway](https://agents.samedaydesk.com/) `https://agents.samedaydesk.com/mcp`\n  [![SameDayDesk Gateway MCP connector](https://glama.ai/mcp/connectors/io.github.epistemedeus/x402-data-gateway/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.epistemedeus/x402-data-gateway)\n  🔓 - Serves web data for AI agents, with each call priced in USDC before payment.",
+              "note": "Insert the three new lines after the ReplyNodes block and before the Sayod 111 Intelligence block."
+            }
+          ]
+        }
+      ],
+      "github_pr": {
+        "owner": "punkpeye",
+        "repo": "awesome-remote-mcp-servers",
+        "base_branch": "main",
+        "base_sha": "f9d3c6cdff10bf45bbce3ccbd97a6a40f5fe3e59",
+        "base_sha_date": "2026-12-09T23:53:31Z",
+        "stars": 5449,
+        "target_file": "README.md",
+        "ready_to_open": false,
+        "blocker": "Public pages do not link the Glama connectors, and the opener must star the repo.",
+        "commit_message": "Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway",
+        "pr_title": "Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway",
+        "pr_body": "Do not open this pull request until a public product page links each Glama connector. This draft records that the link was not found.\n\n## Add Neomorphic Commons, SameDayDesk, and SameDayDesk Gateway\n\nThree remote endpoints, one provider group, three categories as below. CONTRIBUTING allows several endpoints from one provider, each in the category it fits.\n\n### Backlink, required before merge\nGET of these pages did not contain glama.ai:\n\n- https://samedaydesk.com/\n- https://samedaydesk.com/start.md\n- https://samedaydesk.com/skill.md\n- https://neomorphic.io/\n- https://neomorphic.io/commons/\n- https://agents.samedaydesk.com/\n- https://agents.samedaydesk.com/llms.txt\n\nA GitHub README or the Glama page itself does not count. Put the URL of the page that contains the link in this description before opening.\n\n### Other checks already done\n- Connector badge URLs returned HTTP 200 as image/svg+xml for io.github.epistemedeus/neomorphic-commons, com.samedaydesk/task-evidence, and io.github.epistemedeus/x402-data-gateway.\n- The account that opens the pull request must star punkpeye/awesome-remote-mcp-servers. This staging pass did not star it.\n- Auth marker is the unlocked marker because an unpaid GET did not return HTTP 401. SameDayDesk has a paid Fix Pack. Commons returned HTTP 406 without Accept: text/event-stream, which is not an auth failure. CI may relabel the marker.\n- This pass did not POST an MCP initialize request. CI does that on the pull request.\n- Descriptions are one sentence, end with a period, and are under 120 characters.\n- Names sort case-insensitively between the neighbors named below. Those neighbors are adjacent in the file.\n\npr_submitted is false. posted is false.\n",
+        "insertions": [
+          {
+            "kind": "insert_after_predecessor",
+            "section": "### Developer Tools (anchor developer-tools)",
+            "alphabetical_predecessor": {
+              "line": 1521,
+              "name": "naxytra",
+              "text": "- [naxytra](https://naxytra.com/agents) `https://xytara-mcp-executor.onrender.com/mcp`\n  [![naxytra MCP connector](https://glama.ai/mcp/connectors/com.naxytra/xytara-mcp-executor/badges/score.svg)](https://glama.ai/mcp/connectors/com.naxytra/xytara-mcp-executor)\n  🔓 - Deterministic EVM/crypto, x402 and text tools (hashing, ABI, EIP-712, Merkle); pay per call in USDC on Base."
+            },
+            "alphabetical_successor": {
+              "line": 1524,
+              "name": "NoMac",
+              "text": "- [NoMac](https://nomac.app) `https://mcp.nomac.app/mcp`\n  [![NoMac MCP connector](https://glama.ai/mcp/connectors/app.nomac/nomac/badges/score.svg)](https://glama.ai/mcp/connectors/app.nomac/nomac)\n  🔐 - Real cloud Macs with Xcode: start one, run commands, build and test iOS apps, ship to TestFlight."
+            },
+            "physical_next_line": {
+              "line": 1524,
+              "name": "NoMac",
+              "text": "- [NoMac](https://nomac.app) `https://mcp.nomac.app/mcp`\n  [![NoMac MCP connector](https://glama.ai/mcp/connectors/app.nomac/nomac/badges/score.svg)](https://glama.ai/mcp/connectors/app.nomac/nomac)\n  🔐 - Real cloud Macs with Xcode: start one, run commands, build and test iOS apps, ship to TestFlight."
+            },
+            "predecessor_and_successor_are_adjacent": true,
+            "new_text": "- [Neomorphic Commons](https://neomorphic.io/commons/) `https://api.neomorphic.io/commons/mcp`\n  [![Neomorphic Commons MCP connector](https://glama.ai/mcp/connectors/io.github.epistemedeus/neomorphic-commons/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.epistemedeus/neomorphic-commons)\n  🔓 - Searches dated fixes and checks public x402, MPP, MCP, and A2A endpoints.",
+            "note": "Insert the three new lines after the naxytra block and before the NoMac block."
+          },
+          {
+            "kind": "insert_after_predecessor",
+            "section": "### Developer Tools (anchor developer-tools)",
+            "alphabetical_predecessor": {
+              "line": 1609,
+              "name": "Runx",
+              "text": "- [Runx](https://runx.ai) `https://api.runx.ai/mcp`\n  [![Runx MCP connector](https://glama.ai/mcp/connectors/ai.runx/runx/badges/score.svg)](https://glama.ai/mcp/connectors/ai.runx/runx)\n  🔓 - Search the skill catalog and inspect a skill's manifest, authority, and install command."
+            },
+            "alphabetical_successor": {
+              "line": 1612,
+              "name": "Sato Hub",
+              "text": "- [Sato Hub](https://satohub.ai/mcp) `https://satohub.ai/api/mcp`\n  [![Sato Hub MCP connector](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents/badges/score.svg)](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents)\n  🔓 - Search a scored index of crypto-agent tooling, then preflight a repo, package, endpoint or token."
+            },
+            "physical_next_line": {
+              "line": 1612,
+              "name": "Sato Hub",
+              "text": "- [Sato Hub](https://satohub.ai/mcp) `https://satohub.ai/api/mcp`\n  [![Sato Hub MCP connector](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents/badges/score.svg)](https://glama.ai/mcp/connectors/ai.satohub/onchain-agents)\n  🔓 - Search a scored index of crypto-agent tooling, then preflight a repo, package, endpoint or token."
+            },
+            "predecessor_and_successor_are_adjacent": true,
+            "new_text": "- [SameDayDesk](https://samedaydesk.com) `https://samedaydesk.com/mcp`\n  [![SameDayDesk MCP connector](https://glama.ai/mcp/connectors/com.samedaydesk/task-evidence/badges/score.svg)](https://glama.ai/mcp/connectors/com.samedaydesk/task-evidence)\n  🔓 - Runs a free route check, a paid Fix Pack, and TaskMarket reads for a public service.",
+            "note": "Insert the three new lines after the Runx block and before the Sato Hub block."
+          },
+          {
+            "kind": "insert_after_predecessor",
+            "section": "### Search & Data Extraction (anchor search--data-extraction)",
+            "alphabetical_predecessor": {
+              "line": 5473,
+              "name": "ReplyNodes",
+              "text": "- [ReplyNodes](https://replynodes.com) `https://mcp.replynodes.com/mcp`\n  [![ReplyNodes MCP connector](https://glama.ai/mcp/connectors/com.replynodes/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.replynodes/mcp)\n  🔓 - Web search, extraction and public-data tools for agent research."
+            },
+            "alphabetical_successor": {
+              "line": 5476,
+              "name": "Sayod 111 Intelligence",
+              "text": "- [Sayod 111 Intelligence](https://sayod111.github.io/) `https://sayod111-mcp-gateway.sayodyalawi.workers.dev/mcp`\n  [![Sayod 111 Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp)\n  🔓 - Discover data tools for e-commerce stores, hiring signals, and financial advisers."
+            },
+            "physical_next_line": {
+              "line": 5476,
+              "name": "Sayod 111 Intelligence",
+              "text": "- [Sayod 111 Intelligence](https://sayod111.github.io/) `https://sayod111-mcp-gateway.sayodyalawi.workers.dev/mcp`\n  [![Sayod 111 Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sayod111/sayod111-intelligence-mcp)\n  🔓 - Discover data tools for e-commerce stores, hiring signals, and financial advisers."
+            },
+            "predecessor_and_successor_are_adjacent": true,
+            "new_text": "- [SameDayDesk Gateway](https://agents.samedaydesk.com/) `https://agents.samedaydesk.com/mcp`\n  [![SameDayDesk Gateway MCP connector](https://glama.ai/mcp/connectors/io.github.epistemedeus/x402-data-gateway/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.epistemedeus/x402-data-gateway)\n  🔓 - Serves web data for AI agents, with each call priced in USDC before payment.",
+            "note": "Insert the three new lines after the ReplyNodes block and before the Sayod 111 Intelligence block."
+          }
+        ]
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/punkpeye/awesome-remote-mcp-servers"
+    },
+    {
+      "id": "punkpeye-awesome-mcp-servers",
+      "name": "punkpeye/awesome-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "http_status": 200,
+      "submission_method": "github-pr",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "gh",
+      "traffic_score": 5,
+      "effort_score": 4,
+      "traffic_basis": "99050 GitHub stars. Stars are not a visitor count.",
+      "listing_status": "epistemedeus/ai-readiness and epistemedeus/skillguard are already in README.md. Hosted endpoints do not belong in this list.",
+      "pull_requests": [
+        {
+          "owner": "punkpeye",
+          "repo": "awesome-mcp-servers",
+          "base_branch": "main",
+          "base_sha": "f4bde9c689032d677b600f3c1dcf5d32f2c12ac6",
+          "base_sha_date": "2026-12-09T23:53:13Z",
+          "stars": 99050,
+          "target_file": "README.md",
+          "ready_to_open": false,
+          "blocker": "Hosted URLs belong in awesome-remote-mcp-servers. Two local repos are already listed.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "CONTRIBUTING says this list is for servers with a public GitHub repository that you install and run. Remote-only URLs belong in punkpeye/awesome-remote-mcp-servers. Do not add samedaydesk.com/mcp, agents.samedaydesk.com/mcp, or api.neomorphic.io/commons/mcp here.",
+          "insertions": [
+            {
+              "kind": "already_listed",
+              "section": "README.md",
+              "note": "Leave these lines in place. Do not open a pull request that adds them again.",
+              "alphabetical_predecessor": {
+                "line": 3721,
+                "name": "elfsight/beamtrace-mcp",
+                "text": "- [elfsight/beamtrace-mcp](https://github.com/elfsight/beamtrace-mcp) [![elfsight/beamtrace-mcp MCP server](https://glama.ai/mcp/servers/elfsight/beamtrace-mcp/badges/score.svg)](https://glama.ai/mcp/servers/elfsight/beamtrace-mcp) 🎖️ ☁️ - Track AI search visibility and get website fixes to improve it."
+              },
+              "existing_line": {
+                "line": 3722,
+                "name": "epistemedeus/ai-readiness",
+                "text": "- [epistemedeus/ai-readiness](https://github.com/epistemedeus/ai-readiness) [![epistemedeus/ai-readiness MCP server](https://glama.ai/mcp/servers/epistemedeus/ai-readiness/badges/score.svg)](https://glama.ai/mcp/servers/epistemedeus/ai-readiness) 📇 🏠 🍎 🪟 🐧 - Check a website's visibility to AI search: scores AI crawler access, JSON-LD, title and meta tags, Open Graph, sitemap and llms.txt, with a fix for each gap."
+              },
+              "alphabetical_successor": {
+                "line": 3723,
+                "name": "odb366/genready-mcp-server",
+                "text": "- [odb366/genready-mcp-server](https://github.com/odb366/genready-mcp-server) [![@genready/mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/odb366/genready-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/odb366/genready-mcp-server) 📇 ☁️ - Scan a website for AI search and agent readiness (crawler access, llms.txt, structured data, agent standards) and get a fix checklist your coding agent can apply."
+              }
+            },
+            {
+              "kind": "already_listed",
+              "section": "README.md",
+              "note": "A blank line sits between frisk and this entry. Leave it.",
+              "alphabetical_predecessor": {
+                "line": 4787,
+                "name": "Jiangw2718i/frisk",
+                "text": "- [Jiangw2718i/frisk](https://github.com/Jiangw2718i/frisk) [![Jiangw2718i/frisk MCP server](https://glama.ai/mcp/servers/Jiangw2718i/frisk/badges/score.svg)](https://glama.ai/mcp/servers/Jiangw2718i/frisk) 📇 🏠 ☁️ - Screen x402 payment counterparties before paying: address sanity, payTo swap, transport safety and spend policy checks with an allow, review or block verdict."
+              },
+              "existing_line": {
+                "line": 4789,
+                "name": "epistemedeus/skillguard",
+                "text": "- [epistemedeus/skillguard](https://github.com/epistemedeus/skillguard) [![epistemedeus/skillguard MCP server](https://glama.ai/mcp/servers/epistemedeus/skillguard/badges/score.svg)](https://glama.ai/mcp/servers/epistemedeus/skillguard) 📇 🏠 - Static scanner that checks Claude Code skills, plugins and MCP servers for exfiltration, install hooks and prompt injection before you install them."
+              },
+              "alphabetical_successor": {
+                "line": 4790,
+                "name": "CTRLRun/ctrlrun",
+                "text": "- [CTRLRun/ctrlrun](https://github.com/CTRLRun/ctrlrun) [![CTRLRun/ctrlrun MCP server](https://glama.ai/mcp/servers/CTRLRun/ctrlrun/badges/score.svg)](https://glama.ai/mcp/servers/CTRLRun/ctrlrun) 🐍 🏠 - Execution safety for agent actions: a YAML-policy gateway that allows, holds or denies tool calls, plus an approval queue and hash-chained receipts."
+              }
+            }
+          ]
+        }
+      ],
+      "github_pr": {
+        "owner": "punkpeye",
+        "repo": "awesome-mcp-servers",
+        "base_branch": "main",
+        "base_sha": "f4bde9c689032d677b600f3c1dcf5d32f2c12ac6",
+        "base_sha_date": "2026-12-09T23:53:13Z",
+        "stars": 99050,
+        "target_file": "README.md",
+        "ready_to_open": false,
+        "blocker": "Hosted URLs belong in awesome-remote-mcp-servers. Two local repos are already listed.",
+        "commit_message": null,
+        "pr_title": null,
+        "pr_body": null,
+        "do_not_open_reason": "CONTRIBUTING says this list is for servers with a public GitHub repository that you install and run. Remote-only URLs belong in punkpeye/awesome-remote-mcp-servers. Do not add samedaydesk.com/mcp, agents.samedaydesk.com/mcp, or api.neomorphic.io/commons/mcp here.",
+        "insertions": [
+          {
+            "kind": "already_listed",
+            "section": "README.md",
+            "note": "Leave these lines in place. Do not open a pull request that adds them again.",
+            "alphabetical_predecessor": {
+              "line": 3721,
+              "name": "elfsight/beamtrace-mcp",
+              "text": "- [elfsight/beamtrace-mcp](https://github.com/elfsight/beamtrace-mcp) [![elfsight/beamtrace-mcp MCP server](https://glama.ai/mcp/servers/elfsight/beamtrace-mcp/badges/score.svg)](https://glama.ai/mcp/servers/elfsight/beamtrace-mcp) 🎖️ ☁️ - Track AI search visibility and get website fixes to improve it."
+            },
+            "existing_line": {
+              "line": 3722,
+              "name": "epistemedeus/ai-readiness",
+              "text": "- [epistemedeus/ai-readiness](https://github.com/epistemedeus/ai-readiness) [![epistemedeus/ai-readiness MCP server](https://glama.ai/mcp/servers/epistemedeus/ai-readiness/badges/score.svg)](https://glama.ai/mcp/servers/epistemedeus/ai-readiness) 📇 🏠 🍎 🪟 🐧 - Check a website's visibility to AI search: scores AI crawler access, JSON-LD, title and meta tags, Open Graph, sitemap and llms.txt, with a fix for each gap."
+            },
+            "alphabetical_successor": {
+              "line": 3723,
+              "name": "odb366/genready-mcp-server",
+              "text": "- [odb366/genready-mcp-server](https://github.com/odb366/genready-mcp-server) [![@genready/mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/odb366/genready-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/odb366/genready-mcp-server) 📇 ☁️ - Scan a website for AI search and agent readiness (crawler access, llms.txt, structured data, agent standards) and get a fix checklist your coding agent can apply."
+            }
+          },
+          {
+            "kind": "already_listed",
+            "section": "README.md",
+            "note": "A blank line sits between frisk and this entry. Leave it.",
+            "alphabetical_predecessor": {
+              "line": 4787,
+              "name": "Jiangw2718i/frisk",
+              "text": "- [Jiangw2718i/frisk](https://github.com/Jiangw2718i/frisk) [![Jiangw2718i/frisk MCP server](https://glama.ai/mcp/servers/Jiangw2718i/frisk/badges/score.svg)](https://glama.ai/mcp/servers/Jiangw2718i/frisk) 📇 🏠 ☁️ - Screen x402 payment counterparties before paying: address sanity, payTo swap, transport safety and spend policy checks with an allow, review or block verdict."
+            },
+            "existing_line": {
+              "line": 4789,
+              "name": "epistemedeus/skillguard",
+              "text": "- [epistemedeus/skillguard](https://github.com/epistemedeus/skillguard) [![epistemedeus/skillguard MCP server](https://glama.ai/mcp/servers/epistemedeus/skillguard/badges/score.svg)](https://glama.ai/mcp/servers/epistemedeus/skillguard) 📇 🏠 - Static scanner that checks Claude Code skills, plugins and MCP servers for exfiltration, install hooks and prompt injection before you install them."
+            },
+            "alphabetical_successor": {
+              "line": 4790,
+              "name": "CTRLRun/ctrlrun",
+              "text": "- [CTRLRun/ctrlrun](https://github.com/CTRLRun/ctrlrun) [![CTRLRun/ctrlrun MCP server](https://glama.ai/mcp/servers/CTRLRun/ctrlrun/badges/score.svg)](https://glama.ai/mcp/servers/CTRLRun/ctrlrun) 🐍 🏠 - Execution safety for agent actions: a YAML-policy gateway that allows, holds or denies tool calls, plus an approval queue and hash-chained receipts."
+            }
+          }
+        ]
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/punkpeye/awesome-mcp-servers"
+    },
+    {
+      "id": "apify",
+      "name": "Apify Store",
+      "url": "https://docs.apify.com/actors/publishing",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 3,
+      "effort_score": 3,
+      "traffic_basis": "The publish docs URL returned HTTP 200. The static HTML did not include the step list.",
+      "listing_status": "This repo has three actor folders. Store listing was not checked. Do not claim they are published.",
+      "not_a_pull_request_reason": "Apify publishing is their console, not a GitHub directory pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://docs.apify.com/actors/publishing"
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "url": "https://context7.com/add",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 3,
+      "effort_score": 3,
+      "traffic_basis": "The add page returned HTTP 200. Visible text was thin: Add Libraries, Name, Source. The rest of the fields were not in the HTML.",
+      "listing_status": "Not submitted. Do not invent the remaining fields.",
+      "not_a_pull_request_reason": "Context7 add is a web page, not a GitHub pull request in this pack.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://context7.com/add"
+    },
+    {
+      "id": "devto",
+      "name": "DEV Community",
+      "url": "https://dev.to/enter",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 3,
+      "effort_score": 3,
+      "traffic_basis": "The enter page returned HTTP 200 with title Welcome. The editor fields were not in that response.",
+      "listing_status": "Copy is staged. Do not treat it as a verified field list.",
+      "not_a_pull_request_reason": "DEV is an account editor, not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://dev.to/enter"
+    },
+    {
+      "id": "docker-mcp-registry",
+      "name": "Docker MCP Registry",
+      "url": "https://github.com/docker/mcp-registry",
+      "http_status": 200,
+      "submission_method": "github-pr",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "gh",
+      "traffic_score": 3,
+      "effort_score": 3,
+      "traffic_basis": "599 GitHub stars.",
+      "listing_status": "servers/samedaydesk, servers/samedaydesk-gateway, and servers/neomorphic-commons were HTTP 404. Files are staged. task validate and task build were not run.",
+      "pull_requests": [
+        {
+          "owner": "docker",
+          "repo": "mcp-registry",
+          "base_branch": "main",
+          "base_sha": "7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c",
+          "base_sha_date": "2026-11-19T17:02:02Z",
+          "stars": 599,
+          "target_file": "servers/samedaydesk-gateway/server.yaml",
+          "target_files": [
+            "servers/samedaydesk-gateway/server.yaml",
+            "servers/samedaydesk-gateway/tools.json",
+            "servers/samedaydesk-gateway/readme.md"
+          ],
+          "ready_to_open": false,
+          "blocker": "task validate and task build were not run. Leave those boxes unchecked.",
+          "commit_message": "Add remote server samedaydesk-gateway",
+          "pr_title": "Add remote server samedaydesk-gateway",
+          "pr_body": "Do not open this pull request yet. task validate and task build were not run. Leave those boxes unchecked.\n\n## MCP Server Information\n\n**Server Name:** samedaydesk-gateway\n**Repository URL:** https://github.com/epistemedeus/x402-url-extractor\n**Brief Description:** Web data for AI agents, priced per call in USDC.\n\nGitHub license SPDX is MIT.\nDocumentation URL in readme.md: https://agents.samedaydesk.com/\nRemote URL: https://agents.samedaydesk.com/mcp\nIcon: https://agents.samedaydesk.com/favicon.ico\ntransport_type: streamable-http\nNo oauth field. tools.json is an empty array, which the remote instructions require.\nservers/samedaydesk-gateway/server.yaml was HTTP 404 on raw.githubusercontent.com before this draft, so the name is not already present.\nCategory developer-tools is a free string. The contributing examples use free strings such as documentation and productivity. task validate was not run, so this category is not proven.\n\n## Basic Requirements\n\n- [ ] **Open Source**: Uses acceptable license (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause or other permissive license)\n- [ ] **MCP Compliant**: Implements MCP API specification\n- [ ] **Active Development**: Recent commits and maintained\n- [ ] **Docker Artifact**: Dockerfile\n- [ ] **Documentation**: Basic README and setup instructions\n- [ ] **Security Contact**: Method for reporting security issues\n\n## Submitter Checklist\n\n- [ ] This server meets the basic requirements listed above\n- [ ] I understand this will undergo automated and manual review.\n- [ ] I have tested the MCP Server using `task validate -- --name samedaydesk-gateway`\n- [ ] I have built the MCP Server using `task build -- --tools samedaydesk-gateway`\n- [ ] If the server requires credentials to test it, I have shared test credentials using the form linked in the template\n\nThis is a remote server. The remote section of CONTRIBUTING says there is no Docker image. Leave Docker Artifact unchecked. Leave validate and build unchecked until those commands pass on a checkout of docker/mcp-registry.\n\npr_submitted is false. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "create_files",
+              "section": "remote servers",
+              "note": "New directory. Not an alphabetical list edit. Label the pull request submission.",
+              "files": [
+                {
+                  "path": "servers/samedaydesk-gateway/server.yaml",
+                  "content": "name: samedaydesk-gateway\ntype: remote\nmeta:\n  category: developer-tools\n  tags:\n    - remote\n    - developer-tools\nabout:\n  title: SameDayDesk Gateway\n  description: Web data for AI agents, priced per call in USDC.\n  icon: \"https://agents.samedaydesk.com/favicon.ico\"\nremote:\n  transport_type: streamable-http\n  url: https://agents.samedaydesk.com/mcp\n"
+                },
+                {
+                  "path": "servers/samedaydesk-gateway/tools.json",
+                  "content": "[]\n"
+                },
+                {
+                  "path": "servers/samedaydesk-gateway/readme.md",
+                  "content": "Docs: https://agents.samedaydesk.com/\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "docker",
+          "repo": "mcp-registry",
+          "base_branch": "main",
+          "base_sha": "7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c",
+          "base_sha_date": "2026-11-19T17:02:02Z",
+          "stars": 599,
+          "target_file": "servers/samedaydesk/server.yaml",
+          "target_files": [
+            "servers/samedaydesk/server.yaml",
+            "servers/samedaydesk/tools.json",
+            "servers/samedaydesk/readme.md"
+          ],
+          "ready_to_open": false,
+          "blocker": "No SPDX license on the GitHub repo, and task validate was not run.",
+          "commit_message": "Add remote server samedaydesk",
+          "pr_title": "Add remote server samedaydesk",
+          "pr_body": "Do not open this pull request yet. No SPDX license on the GitHub repo, and task validate was not run.\n\n## MCP Server Information\n\n**Server Name:** samedaydesk\n**Repository URL:** https://github.com/epistemedeus/samedaydesk\n**Brief Description:** Free route check, a paid Fix Pack, and TaskMarket reads.\n\nThe GitHub license field was empty. Do not check Open Source until a permissive license is on the repo.\nDocumentation URL in readme.md: https://samedaydesk.com/start.md\nRemote URL: https://samedaydesk.com/mcp\nIcon: https://samedaydesk.com/favicon.ico\ntransport_type: streamable-http\nNo oauth field. tools.json is an empty array, which the remote instructions require.\nservers/samedaydesk/server.yaml was HTTP 404 on raw.githubusercontent.com before this draft, so the name is not already present.\nCategory developer-tools is a free string. The contributing examples use free strings such as documentation and productivity. task validate was not run, so this category is not proven.\n\n## Basic Requirements\n\n- [ ] **Open Source**: Uses acceptable license (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause or other permissive license)\n- [ ] **MCP Compliant**: Implements MCP API specification\n- [ ] **Active Development**: Recent commits and maintained\n- [ ] **Docker Artifact**: Dockerfile\n- [ ] **Documentation**: Basic README and setup instructions\n- [ ] **Security Contact**: Method for reporting security issues\n\n## Submitter Checklist\n\n- [ ] This server meets the basic requirements listed above\n- [ ] I understand this will undergo automated and manual review.\n- [ ] I have tested the MCP Server using `task validate -- --name samedaydesk`\n- [ ] I have built the MCP Server using `task build -- --tools samedaydesk`\n- [ ] If the server requires credentials to test it, I have shared test credentials using the form linked in the template\n\nThis is a remote server. The remote section of CONTRIBUTING says there is no Docker image. Leave Docker Artifact unchecked. Leave validate and build unchecked until those commands pass on a checkout of docker/mcp-registry.\n\npr_submitted is false. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "create_files",
+              "section": "remote servers",
+              "note": "New directory. Not an alphabetical list edit. Label the pull request submission.",
+              "files": [
+                {
+                  "path": "servers/samedaydesk/server.yaml",
+                  "content": "name: samedaydesk\ntype: remote\nmeta:\n  category: developer-tools\n  tags:\n    - remote\n    - developer-tools\nabout:\n  title: SameDayDesk\n  description: Free route check, a paid Fix Pack, and TaskMarket reads.\n  icon: \"https://samedaydesk.com/favicon.ico\"\nremote:\n  transport_type: streamable-http\n  url: https://samedaydesk.com/mcp\n"
+                },
+                {
+                  "path": "servers/samedaydesk/tools.json",
+                  "content": "[]\n"
+                },
+                {
+                  "path": "servers/samedaydesk/readme.md",
+                  "content": "Docs: https://samedaydesk.com/start.md\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "owner": "docker",
+          "repo": "mcp-registry",
+          "base_branch": "main",
+          "base_sha": "7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c",
+          "base_sha_date": "2026-11-19T17:02:02Z",
+          "stars": 599,
+          "target_file": "servers/neomorphic-commons/server.yaml",
+          "target_files": [
+            "servers/neomorphic-commons/server.yaml",
+            "servers/neomorphic-commons/tools.json",
+            "servers/neomorphic-commons/readme.md"
+          ],
+          "ready_to_open": false,
+          "blocker": "No public GitHub repository returned HTTP 200, and task validate was not run.",
+          "commit_message": "Add remote server neomorphic-commons",
+          "pr_title": "Add remote server neomorphic-commons",
+          "pr_body": "Do not open this pull request yet. No public GitHub repository returned HTTP 200, and task validate was not run.\n\n## MCP Server Information\n\n**Server Name:** neomorphic-commons\n**Repository URL:** (none, see note)\n**Brief Description:** Search dated fixes and check public protocol endpoints.\n\nhttps://github.com/epistemedeus/neomorphic-io returned HTTP 404. https://neomorphic.io/favicon.ico returned HTTP 404. The icon is the Google favicon URL, which returned HTTP 200.\nDocumentation URL in readme.md: https://neomorphic.io/commons/\nRemote URL: https://api.neomorphic.io/commons/mcp\nIcon: https://www.google.com/s2/favicons?domain=neomorphic.io&sz=64\ntransport_type: streamable-http\nNo oauth field. tools.json is an empty array, which the remote instructions require.\nservers/neomorphic-commons/server.yaml was HTTP 404 on raw.githubusercontent.com before this draft, so the name is not already present.\nCategory developer-tools is a free string. The contributing examples use free strings such as documentation and productivity. task validate was not run, so this category is not proven.\n\n## Basic Requirements\n\n- [ ] **Open Source**: Uses acceptable license (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause or other permissive license)\n- [ ] **MCP Compliant**: Implements MCP API specification\n- [ ] **Active Development**: Recent commits and maintained\n- [ ] **Docker Artifact**: Dockerfile\n- [ ] **Documentation**: Basic README and setup instructions\n- [ ] **Security Contact**: Method for reporting security issues\n\n## Submitter Checklist\n\n- [ ] This server meets the basic requirements listed above\n- [ ] I understand this will undergo automated and manual review.\n- [ ] I have tested the MCP Server using `task validate -- --name neomorphic-commons`\n- [ ] I have built the MCP Server using `task build -- --tools neomorphic-commons`\n- [ ] If the server requires credentials to test it, I have shared test credentials using the form linked in the template\n\nThis is a remote server. The remote section of CONTRIBUTING says there is no Docker image. Leave Docker Artifact unchecked. Leave validate and build unchecked until those commands pass on a checkout of docker/mcp-registry.\n\npr_submitted is false. posted is false.\n",
+          "insertions": [
+            {
+              "kind": "create_files",
+              "section": "remote servers",
+              "note": "New directory. Not an alphabetical list edit. Label the pull request submission.",
+              "files": [
+                {
+                  "path": "servers/neomorphic-commons/server.yaml",
+                  "content": "name: neomorphic-commons\ntype: remote\nmeta:\n  category: developer-tools\n  tags:\n    - remote\n    - developer-tools\nabout:\n  title: Neomorphic Commons\n  description: Search dated fixes and check public protocol endpoints.\n  icon: \"https://www.google.com/s2/favicons?domain=neomorphic.io&sz=64\"\nremote:\n  transport_type: streamable-http\n  url: https://api.neomorphic.io/commons/mcp\n"
+                },
+                {
+                  "path": "servers/neomorphic-commons/tools.json",
+                  "content": "[]\n"
+                },
+                {
+                  "path": "servers/neomorphic-commons/readme.md",
+                  "content": "Docs: https://neomorphic.io/commons/\n"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "github_pr": null,
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/docker/mcp-registry"
+    },
+    {
+      "id": "modelcontextprotocol-servers",
+      "name": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "http_status": 200,
+      "submission_method": "closed",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 5,
+      "effort_score": 5,
+      "traffic_basis": "92761 GitHub stars. The repo no longer accepts server listings.",
+      "listing_status": "Do not open a listing pull request. Use the Official MCP Registry.",
+      "pull_requests": [
+        {
+          "owner": "modelcontextprotocol",
+          "repo": "servers",
+          "base_branch": "main",
+          "base_sha": "172e0d52ae4add9ce7bbade3bfa842fce34157ce",
+          "base_sha_date": "2026-12-11T07:52:52Z",
+          "stars": 92761,
+          "target_file": "README.md",
+          "ready_to_open": false,
+          "blocker": "CONTRIBUTING accepts issues, not pull requests, and does not accept server listings.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "The third-party server list was retired in favor of the Official MCP Registry. Publish with mcp-publisher. Do not open a listing pull request.",
+          "insertions": []
+        }
+      ],
+      "github_pr": {
+        "owner": "modelcontextprotocol",
+        "repo": "servers",
+        "base_branch": "main",
+        "base_sha": "172e0d52ae4add9ce7bbade3bfa842fce34157ce",
+        "base_sha_date": "2026-12-11T07:52:52Z",
+        "stars": 92761,
+        "target_file": "README.md",
+        "ready_to_open": false,
+        "blocker": "CONTRIBUTING accepts issues, not pull requests, and does not accept server listings.",
+        "commit_message": null,
+        "pr_title": null,
+        "pr_body": null,
+        "do_not_open_reason": "The third-party server list was retired in favor of the Official MCP Registry. Publish with mcp-publisher. Do not open a listing pull request.",
+        "insertions": []
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/modelcontextprotocol/servers"
+    },
+    {
+      "id": "saashub",
+      "name": "SaaSHub",
+      "url": "https://www.saashub.com/submit",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 2,
+      "effort_score": 2,
+      "traffic_basis": "The submit page returned HTTP 200. The static HTML had no form labels.",
+      "listing_status": "Name and URL copy is staged. Field names were not verified.",
+      "not_a_pull_request_reason": "SaaSHub is a web form.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://www.saashub.com/submit"
+    },
+    {
+      "id": "clawhub",
+      "name": "ClawHub",
+      "url": "https://clawhub.ai/",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": true,
+      "ready_for_batch": false,
+      "automation": "unknown",
+      "traffic_score": 2,
+      "effort_score": 3,
+      "traffic_basis": "The homepage returned HTTP 200 and mentions publish. A command or form schema was not in the HTML.",
+      "listing_status": "Not submitted. No publish command is staged.",
+      "not_a_pull_request_reason": "A GitHub pull request target was not documented on the page we read.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://clawhub.ai/"
+    },
+    {
+      "id": "appcypher-awesome-mcp-servers",
+      "name": "appcypher/awesome-mcp-servers",
+      "url": "https://github.com/appcypher/awesome-mcp-servers",
+      "http_status": 200,
+      "submission_method": "closed",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 3,
+      "effort_score": 5,
+      "traffic_basis": "5860 GitHub stars. Repository archived.",
+      "listing_status": "Archived. No pull request.",
+      "pull_requests": [
+        {
+          "owner": "appcypher",
+          "repo": "awesome-mcp-servers",
+          "base_branch": "main",
+          "base_sha": "280218b4bba97a49facf929f8012dec5e30384b6",
+          "base_sha_date": "2026-05-06T08:04:35Z",
+          "stars": 5860,
+          "archived": true,
+          "target_file": "README.md",
+          "ready_to_open": false,
+          "blocker": "Repository is archived.",
+          "commit_message": null,
+          "pr_title": null,
+          "pr_body": null,
+          "do_not_open_reason": "GitHub reports archived=true. Pull requests are not accepted.",
+          "insertions": []
+        }
+      ],
+      "github_pr": {
+        "owner": "appcypher",
+        "repo": "awesome-mcp-servers",
+        "base_branch": "main",
+        "base_sha": "280218b4bba97a49facf929f8012dec5e30384b6",
+        "base_sha_date": "2026-05-06T08:04:35Z",
+        "stars": 5860,
+        "archived": true,
+        "target_file": "README.md",
+        "ready_to_open": false,
+        "blocker": "Repository is archived.",
+        "commit_message": null,
+        "pr_title": null,
+        "pr_body": null,
+        "do_not_open_reason": "GitHub reports archived=true. Pull requests are not accepted.",
+        "insertions": []
+      },
+      "not_a_pull_request_reason": null,
+      "final_url": "https://github.com/appcypher/awesome-mcp-servers"
+    },
+    {
+      "id": "betalist",
+      "name": "BetaList",
+      "url": "https://betalist.com/submissions/new",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 2,
+      "effort_score": 4,
+      "traffic_basis": "The submit URL redirected to a page that asks for an account and a plan before publish. The price was not copied.",
+      "listing_status": "Not in the free batch.",
+      "not_a_pull_request_reason": "Paid plan gate. Not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://betalist.com/submissions/new"
+    },
+    {
+      "id": "dang",
+      "name": "Dang.ai",
+      "url": "https://dang.ai/submit",
+      "http_status": 200,
+      "final_url": "https://dang.ai/pricing",
+      "submission_method": "web-form",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 2,
+      "effort_score": 4,
+      "traffic_basis": "The submit URL redirected to the pricing page. A free path was not verified. No price was copied.",
+      "listing_status": "Not in the free batch.",
+      "not_a_pull_request_reason": "Pricing gate. Not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null
+    },
+    {
+      "id": "lobsters",
+      "name": "Lobsters",
+      "url": "https://lobste.rs/about",
+      "http_status": 200,
+      "submission_method": "web-form",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "browser",
+      "traffic_score": 2,
+      "effort_score": 4,
+      "traffic_basis": "The about page returned HTTP 200. New accounts need an invitation.",
+      "listing_status": "Not submitted. Not in the immediate batch.",
+      "not_a_pull_request_reason": "Invite-only accounts. Not a GitHub pull request.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://lobste.rs/about"
+    },
+    {
+      "id": "pulsemcp",
+      "name": "PulseMCP",
+      "url": "https://www.pulsemcp.com/submit",
+      "http_status": 200,
+      "submission_method": "closed",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 2,
+      "effort_score": 5,
+      "traffic_basis": "Submit page says submissions are paused and points publishers at the Official MCP Registry. Direct curl got HTTP 403 from Cloudflare. The v0beta API returned HTTP 410.",
+      "listing_status": "Not submitted. Do not post.",
+      "not_a_pull_request_reason": "Submissions are paused. Last update noted on the page was 2026-09-03.",
+      "pull_requests": [],
+      "github_pr": null,
+      "final_url": "https://www.pulsemcp.com/submit"
+    },
+    {
+      "id": "smithery",
+      "name": "Smithery",
+      "url": "https://smithery.ai/future",
+      "http_status": 200,
+      "final_url": "https://www.smithery.ai/future",
+      "submission_method": "closed",
+      "accepting_submissions": false,
+      "ready_for_batch": false,
+      "automation": "none",
+      "traffic_score": 2,
+      "effort_score": 5,
+      "traffic_basis": "The future page is live. Accounts, API keys, and the CLI stopped on 2026-10-31. No visitor count.",
+      "listing_status": "Self-serve publish is closed. A complete search of whether our servers appear was not finished.",
+      "not_a_pull_request_reason": "https://smithery.ai/new and https://smithery.ai/docs returned HTTP 404. There is no smithery.yaml schema to publish.",
+      "pull_requests": [],
+      "github_pr": null
+    }
+  ]
+}

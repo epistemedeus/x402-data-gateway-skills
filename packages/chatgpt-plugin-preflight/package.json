@@ -5,6 +5,19 @@
   "license": "MIT OR CC0-1.0",
   "type": "module",
   "author": "Neomorphic <contact@neomorphic.io>",
+  "keywords": [
+    "mcp",
+    "plugin",
+    "preflight",
+    "sarif",
+    "github-action",
+    "manifest"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
+    "directory": "packages/chatgpt-plugin-preflight"
+  },
   "bin": {
     "chatgpt-plugin-preflight": "./bin/chatgpt-plugin-preflight.mjs"
   },

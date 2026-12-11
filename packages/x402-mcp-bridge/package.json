@@ -4,7 +4,14 @@
   "description": "Local MCP bridge from Claude Desktop, Cursor, and Windsurf to x402 and MPP APIs, with dry-run quotes and spend caps.",
   "type": "module",
   "license": "MIT",
-  "author": "Neomorphic",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "keywords": [
+    "x402",
+    "mcp",
+    "mpp",
+    "payments",
+    "cli"
+  ],
   "engines": {
     "node": ">=22"
   },

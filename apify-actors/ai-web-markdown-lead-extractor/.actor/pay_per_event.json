@@ -1,14 +1,14 @@
 {
   "actor-start": {
     "eventTitle": "Actor start",
-    "eventDescription": "Charged once when the run starts with at least one URL.",
+    "eventDescription": "Charged once when the first valid page is saved. An empty run, where every URL fails, is blocked, or is invalid, is free.",
     "eventPriceUsd": 0.005,
     "isOneTimeEvent": true,
     "isPrimaryEvent": false
   },
   "page-extracted": {
     "eventTitle": "Page extracted",
-    "eventDescription": "Charged once for each public page fetched and written to the dataset. 1,000 pages cost $2.00.",
+    "eventDescription": "Charged once for each public page with HTTP status 200 through 299 that is written to the dataset. Failed, blocked, and invalid URLs are free. 1,000 pages cost $2.00.",
     "eventPriceUsd": 0.002,
     "isOneTimeEvent": false,
     "isPrimaryEvent": true
