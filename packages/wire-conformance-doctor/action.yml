@@ -1,0 +1,62 @@
+name: Wire conformance doctor
+description: Diagnose MCP, x402, MPP, A2A, and ERC-8004 wire contracts and write SARIF 2.1.0 plus a JSON summary.
+author: Neomorphic
+branding:
+  icon: shield
+  color: blue
+inputs:
+  url:
+    description: HTTPS URL to check.
+    required: true
+  protocols:
+    description: Comma-separated list of mcp, x402, mpp, a2a, erc8004.
+    required: false
+    default: mcp,x402,mpp,a2a,erc8004
+  fail-on:
+    description: Exit nonzero on fail, or on fail and warn.
+    required: false
+    default: fail
+  sarif-out:
+    description: Path for the SARIF 2.1.0 file. A summary JSON file is written beside it.
+    required: false
+    default: wire-conformance.sarif
+outputs:
+  verdict:
+    description: pass, warn, fail, or unreachable.
+    value: ${{ steps.doctor.outputs.verdict }}
+  failure_count:
+    description: Number of failure codes.
+    value: ${{ steps.doctor.outputs.failure_count }}
+runs:
+  using: composite
+  steps:
+    - name: Use Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Run wire conformance doctor
+      id: doctor
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_PROTOCOLS: ${{ inputs.protocols }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_OUT: ${{ inputs.sarif-out }}
+      run: |
+        set -u
+        cd "${GITHUB_WORKSPACE}"
+        out="${INPUT_SARIF_OUT:-wire-conformance.sarif}"
+        summary="${out%.sarif}.summary.json"
+        if [ "${summary}" = "${out}" ]; then summary="${out}.summary.json"; fi
+        report="${out}.report.json"
+        set +e
+        node "${GITHUB_ACTION_PATH}/bin/wire-conformance-doctor.mjs" check "${INPUT_URL}" \
+          --protocols "${INPUT_PROTOCOLS}" \
+          --format json \
+          --fail-on "${INPUT_FAIL_ON}" \
+          --sarif-out "${out}" \
+          --summary-out "${summary}" > "${report}"
+        code=$?
+        set -e
+        REPORT_PATH="${report}" node --input-type=module -e 'import { appendFileSync, readFileSync } from "node:fs"; const report = JSON.parse(readFileSync(process.env.REPORT_PATH, "utf8")); appendFileSync(process.env.GITHUB_OUTPUT, `verdict=${report.verdict}\nfailure_count=${report.failureCodes.length}\n`);'
+        exit "${code}"
