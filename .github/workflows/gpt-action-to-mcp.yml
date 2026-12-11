@@ -21,4 +21,4 @@ jobs:
         run: git fetch --depth=1 origin research/dec10-custom-gpt-openapi-corpus
       - name: Test
         working-directory: packages/gpt-action-to-mcp
-        run: npm ci && npm test
+        run: npm ci && npm test && npm audit --omit=dev

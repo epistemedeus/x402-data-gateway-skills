@@ -8,16 +8,24 @@ Contact: contact@neomorphic.io
 
 From this directory:
 
-    node bin/gpt-action-to-mcp.mjs convert --schema action.yaml --out out --public-url https://example.com/mcp
+    node bin/gpt-action-to-mcp.mjs convert --schema action.yaml --out out --public-url https://example.com/mcp --target all
     node bin/gpt-action-to-mcp.mjs serve --manifest out/manifest.json
+    node bin/gpt-action-to-mcp.mjs verify-live out
 
-The convert command writes `manifest.json`, `server-card.json`, `ai-catalog.json`, and `SKILL.md`.
+The convert command writes `manifest.json`, `server-card.json`, `ai-catalog.json`, and `SKILL.md`. `--target node` also writes `node/server.mjs`. `--target cloudflare-worker` writes `cloudflare/worker.mjs`, `wrangler.toml`, and `DEPLOY.md`. `--target vercel` writes `vercel/api/mcp.mjs` and `vercel.json`. `--target all` writes every target.
+
+Owner API keys stay in runtime environment variables such as `UPSTREAM_HEADER_NAME`, `UPSTREAM_QUERY_NAME`, `UPSTREAM_BEARER_TOKEN`, `UPSTREAM_BASIC_USER`, and `UPSTREAM_BASIC_PASS`. The manifest records only the variable names. Set them with `wrangler secret put` or the host environment. They are not written into the MCP URL.
+
+`--fallback-tool` adds a read-only `describe_service` tool when the document has no operations. Without that flag, an empty tool list keeps the skills-only warning.
+
+`verify-live` boots the emitted server on `127.0.0.1` and checks discovery, the tool list, and a payment challenge when the manifest has a price. Pass `GPT_ACTION_PAY_TO` when the challenge should be built.
 
 ## What you get
 
 - A Streamable HTTP MCP endpoint at the path of the public URL.
 - `GET <mcp-url>/server-card` with `Content-Type: application/mcp-server-card+json`.
 - `GET /.well-known/ai-catalog.json`.
+- `GET /.well-known/mcp/server-card.json` on the emitted server, with the same body as the canonical card.
 - A tool for each HTTP operation, with a title and either `readOnlyHint` or `destructiveHint`.
 - A `SKILL.md` file pinned by SHA-256.
 

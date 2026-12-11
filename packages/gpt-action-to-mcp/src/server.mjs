@@ -1,11 +1,12 @@
 import { createServer } from "node:http";
+import { applyOwnerAuth, redactSecrets } from "./auth-proxy.mjs";
 import { cleanBaggage } from "./baggage.mjs";
 import { catalogResponse, cardResponse, etag as quoted } from "./card.mjs";
 import { buildChallenge } from "./payment.mjs";
 import { buildTarget, callUpstream } from "./upstream.mjs";
 import { canonicalJson } from "./text.mjs";
 
-const PROTOCOLS = new Set(["2025-11-25", "2025-06-18", "2025-03-26"]);
+const MCP_PROTOCOLS = new Set(["2025-11-25", "2025-06-18", "2025-03-26"]);
 const MAX_BODY = 1024 * 1024;
 const EXPOSE = "PAYMENT-REQUIRED, PAYMENT-RESPONSE, WWW-Authenticate, ETag";
 
@@ -76,7 +77,8 @@ export function createMcpServer(manifest, options = {}) {
       res.end();
       return;
     }
-    if (url.pathname === cardPath && req.method === "GET") {
+    const legacy = options.legacyCard === true && url.pathname === "/.well-known/mcp/server-card.json";
+    if ((url.pathname === cardPath || legacy) && req.method === "GET") {
       if (matchEtag(req.headers["if-none-match"], card.etag)) {
         res.writeHead(304, {
           etag: card.etag,
@@ -123,7 +125,7 @@ export function createMcpServer(manifest, options = {}) {
       return;
     }
     const version = req.headers["mcp-protocol-version"];
-    if (version && !PROTOCOLS.has(version)) {
+    if (version && !MCP_PROTOCOLS.has(version)) {
       send(res, 400, jsonError(null, -32600, "Unsupported protocol version."));
       return;
     }
@@ -144,7 +146,7 @@ export function createMcpServer(manifest, options = {}) {
     }
     if (method === "initialize") {
       const requested = message.params?.protocolVersion;
-      const protocolVersion = PROTOCOLS.has(requested) ? requested : "2025-11-25";
+      const protocolVersion = MCP_PROTOCOLS.has(requested) ? requested : "2025-11-25";
       send(
         res,
         200,
@@ -219,6 +221,19 @@ export function createMcpServer(manifest, options = {}) {
           return;
         }
       }
+      if (typeof tool.localResult === "string") {
+        send(res, 200, jsonRpc(id, { content: [{ type: "text", text: tool.localResult }], isError: false }, baggage));
+        return;
+      }
+      const env = options.env || process.env;
+      const auth = applyOwnerAuth(manifest.authProxyPlan, tool.auth, env);
+      if (!auth.ok) {
+        send(res, 503, jsonRpc(id, {
+          content: [{ type: "text", text: redactSecrets(auth.message, auth.values) }],
+          isError: true,
+        }, baggage));
+        return;
+      }
       const args = message.params?.arguments && typeof message.params.arguments === "object" ? message.params.arguments : {};
       if (!tool.origin) {
         send(res, 200, jsonRpc(id, { content: [{ type: "text", text: "No public origin is configured." }], isError: true }, baggage));
@@ -228,7 +243,7 @@ export function createMcpServer(manifest, options = {}) {
       try {
         target = buildTarget(tool.origin, tool.path, tool.parameters, args);
       } catch (error) {
-        send(res, 200, jsonError(id, -32602, error.message));
+        send(res, 200, jsonError(id, -32602, redactSecrets(error.message, auth.values)));
         return;
       }
       const payload = { method: tool.method.toUpperCase(), headers: target.headers };
@@ -236,9 +251,17 @@ export function createMcpServer(manifest, options = {}) {
         payload.body = Buffer.from(JSON.stringify(args.body));
         payload.headers["content-type"] = "application/json";
       }
-      const upstream = await callUpstream(target.href, payload, options);
+      const upstream = await callUpstream(target.href, payload, {
+        ...options,
+        secretQuery: auth.query,
+        secretHeaders: auth.headers,
+        redactValues: auth.values,
+      });
       if (!upstream.ok) {
-        send(res, 200, jsonRpc(id, { content: [{ type: "text", text: `Refused: ${upstream.reason}` }], isError: true }, baggage));
+        send(res, 200, jsonRpc(id, {
+          content: [{ type: "text", text: redactSecrets(`Refused: ${upstream.reason}`, auth.values) }],
+          isError: true,
+        }, baggage));
         return;
       }
       send(res, 200, jsonRpc(id, toolResult(tool, upstream), baggage));

@@ -39,6 +39,14 @@ inputs:
     description: Public HTTPS URL of a seller-pull conformance receipt
     required: false
     default: ""
+  target:
+    description: Emit node, cloudflare-worker, vercel, or all
+    required: false
+    default: node
+  fallback-tool:
+    description: Emit describe_service when the document has no operations
+    required: false
+    default: "false"
 runs:
   using: composite
   steps:
@@ -55,14 +63,17 @@ runs:
         MPP: ${{ inputs.mpp }}
         MPP_NETWORK: ${{ inputs.mpp-network }}
         RECEIPT: ${{ inputs.conformance-receipt }}
+        TARGET: ${{ inputs.target }}
+        FALLBACK_TOOL: ${{ inputs.fallback-tool }}
       run: |
         set -euo pipefail
         ACTION="${{ github.action_path }}"
         npm ci --omit=dev --ignore-scripts --prefix "$ACTION"
-        args=(convert --schema "$SCHEMA" --out "$OUT" --public-url "$PUBLIC_URL" --name "$SERVER_NAME")
+        args=(convert --schema "$SCHEMA" --out "$OUT" --public-url "$PUBLIC_URL" --name "$SERVER_NAME" --target "$TARGET")
         if [ -n "$PRICE" ]; then args+=(--price "$PRICE"); fi
         if [ -n "$NETWORK" ]; then args+=(--network "$NETWORK"); fi
         if [ -n "$ASSET" ]; then args+=(--asset "$ASSET"); fi
         if [ "$MPP" = "true" ]; then args+=(--mpp --mpp-network "$MPP_NETWORK"); fi
         if [ -n "$RECEIPT" ]; then args+=(--conformance-receipt "$RECEIPT"); fi
+        if [ "$FALLBACK_TOOL" = "true" ]; then args+=(--fallback-tool); fi
         node "$ACTION/bin/gpt-action-to-mcp.mjs" "${args[@]}"

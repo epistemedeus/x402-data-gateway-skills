@@ -1,6 +1,7 @@
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { lookup } from "node:dns/promises";
+import { redactSecrets } from "./auth-proxy.mjs";
 import { classifyIp, classifyUrl } from "./ssrf.mjs";
 
 const BODY_LIMIT = 64 * 1024;
@@ -86,15 +87,27 @@ export async function callUpstream(target, payload, options = {}) {
     address = records[0].address;
     family = records[0].family === 6 ? 6 : 4;
   }
-  const headers = { accept: "application/json", ...payload.headers };
+  if (Array.isArray(options.secretQuery)) {
+    for (const item of options.secretQuery) {
+      if (!item || typeof item.name !== "string" || !item.name) continue;
+      url.searchParams.append(item.name, String(item.value ?? ""));
+    }
+  }
+  const headers = { accept: "application/json", ...payload.headers, ...(options.secretHeaders || {}) };
+  const outbound = { ...payload, headers };
   try {
     const result = options.transport
-      ? await options.transport({ url: url.toString(), address, family, payload })
-      : await pinnedRequest(url, address, family, payload, headers);
+      ? await options.transport({ url: url.toString(), address, family, payload: outbound })
+      : await pinnedRequest(url, address, family, outbound, headers);
     if (result.status >= 300 && result.status < 400) return { ok: false, reason: "redirect" };
-    return { ok: true, status: result.status, body: result.body };
+    let body = result.body;
+    if (body && options.redactValues?.length) {
+      const text = Buffer.isBuffer(body) ? body.toString("utf8") : String(body);
+      body = Buffer.from(redactSecrets(text, options.redactValues));
+    }
+    return { ok: true, status: result.status, body };
   } catch (error) {
-    return { ok: false, reason: error.message || "upstream-error" };
+    return { ok: false, reason: redactSecrets(error.message || "upstream-error", options.redactValues) };
   }
 }
 

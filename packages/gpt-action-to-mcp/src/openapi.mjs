@@ -1,6 +1,8 @@
 import { parse as parseYaml } from "yaml";
+import { authForOperation, buildAuthProxyPlan } from "./auth-proxy.mjs";
 import { classifyUrl } from "./ssrf.mjs";
 import { isDualMethod, isHttpMethod, toolAnnotations, toolDescription, toolTitle } from "./hints.mjs";
+import { flattenSchema, jsonPointer } from "./schema-flatten.mjs";
 import { cleanText } from "./text.mjs";
 
 const PATH_SKIP = new Set([
@@ -36,69 +38,13 @@ export function parseDocument(text) {
 }
 
 function pointer(doc, ref) {
-  if (typeof ref !== "string" || !ref.startsWith("#/")) return null;
-  const parts = ref
-    .slice(2)
-    .split("/")
-    .map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"));
-  let cursor = doc;
-  for (const part of parts) {
-    if (!cursor || typeof cursor !== "object" || !(part in cursor)) return null;
-    cursor = cursor[part];
-  }
-  return cursor;
+  return jsonPointer(doc, ref);
 }
 
-function convertSchema(schema, doc, depth, seen) {
-  if (!schema || typeof schema !== "object" || depth > 8) return { type: "object" };
-  if (typeof schema.$ref === "string") {
-    if (!schema.$ref.startsWith("#/")) return { type: "object" };
-    if (seen.has(schema.$ref) || seen.size > 12) return { type: "object" };
-    const target = pointer(doc, schema.$ref);
-    if (!target) return { type: "object" };
-    seen.add(schema.$ref);
-    const resolved = convertSchema(target, doc, depth + 1, seen);
-    seen.delete(schema.$ref);
-    if (typeof schema.description === "string") {
-      resolved.description = cleanText(schema.description, 300);
-    }
-    return resolved;
-  }
-  const out = {};
-  if (Array.isArray(schema.type)) out.type = schema.type.map(String);
-  else if (typeof schema.type === "string") out.type = schema.type;
-  if (typeof schema.description === "string") out.description = cleanText(schema.description, 300);
-  if (Array.isArray(schema.enum)) {
-    out.enum = schema.enum.filter((item) => ["string", "number", "boolean"].includes(typeof item)).slice(0, 32);
-  }
-  if (typeof schema.format === "string") out.format = cleanText(schema.format, 40);
-  if (schema.properties && typeof schema.properties === "object") {
-    out.properties = {};
-    const names = Object.keys(schema.properties).slice(0, 64);
-    for (const name of names) {
-      out.properties[name] = convertSchema(schema.properties[name], doc, depth + 1, seen);
-    }
-  }
-  if (Array.isArray(schema.required)) {
-    out.required = schema.required.filter((item) => typeof item === "string").slice(0, 64);
-  }
-  if (schema.items) out.items = convertSchema(schema.items, doc, depth + 1, seen);
-  if (Array.isArray(schema.anyOf)) out.anyOf = schema.anyOf.slice(0, 8).map((item) => convertSchema(item, doc, depth + 1, seen));
-  if (Array.isArray(schema.oneOf)) out.oneOf = schema.oneOf.slice(0, 8).map((item) => convertSchema(item, doc, depth + 1, seen));
-  if (Array.isArray(schema.allOf)) out.allOf = schema.allOf.slice(0, 8).map((item) => convertSchema(item, doc, depth + 1, seen));
-  if (schema.additionalProperties === false) out.additionalProperties = false;
-  else if (schema.additionalProperties && typeof schema.additionalProperties === "object") {
-    out.additionalProperties = convertSchema(schema.additionalProperties, doc, depth + 1, seen);
-  }
-  if (schema.nullable === true) {
-    const base = { ...out };
-    delete base.nullable;
-    return { anyOf: [base, { type: "null" }] };
-  }
-  if (!out.type && !out.properties && !out.anyOf && !out.oneOf && !out.allOf && !out.enum) {
-    return { type: "string" };
-  }
-  return out;
+function schemaFor(schema, doc, sink) {
+  const flat = flattenSchema(schema, doc);
+  for (const item of flat.warnings) sink.push(item);
+  return flat.schema;
 }
 
 function argName(name, used) {
@@ -233,6 +179,8 @@ export function extractTools(doc, options = {}) {
   const tools = [];
   const rejections = [];
   const used = new Set();
+  const schemaWarnings = [];
+  const authProxyPlan = buildAuthProxyPlan(doc);
   for (const path of Object.keys(paths)) {
     const item = paths[path];
     if (!item || typeof item !== "object") continue;
@@ -270,12 +218,12 @@ export function extractTools(doc, options = {}) {
       const parameters = [];
       for (const param of params) {
         const arg = argName(param.name, usedArgs);
-        properties[arg] = convertSchema(param.schema, doc, 0, new Set());
+        properties[arg] = schemaFor(param.schema, doc, schemaWarnings);
         if (param.required) required.push(arg);
         parameters.push({ name: param.name, in: param.in, arg });
       }
       if (body) {
-        properties.body = convertSchema(body.schema, doc, 0, new Set());
+        properties.body = schemaFor(body.schema, doc, schemaWarnings);
         if (body.required) required.push("body");
       }
       const inputSchema = {
@@ -302,6 +250,7 @@ export function extractTools(doc, options = {}) {
         parameters,
         inputSchema,
         annotations,
+        auth: authForOperation(doc, operation, authProxyPlan),
       });
     }
   }
@@ -311,7 +260,8 @@ export function extractTools(doc, options = {}) {
     rejections,
     declaredServers: documentServers,
     callServer: documentOrigin,
-    warnings: collectWarnings(doc, tools),
+    warnings: mergeWarnings(collectWarnings(doc, tools), schemaWarnings),
+    authProxyPlan,
   };
 }
 
@@ -367,10 +317,11 @@ export function collectWarnings(doc, tools) {
   }
   const paths = doc.paths && typeof doc.paths === "object" ? Object.values(doc.paths) : [];
   if (paths.some((item) => usesComposition(item, doc, new Set(), 0))) {
-    warnings.push(warning(
-      "schema-composition",
-      "An operation schema uses oneOf, anyOf, or allOf.",
-    ));
+    warnings.push({
+      code: "schema-composition",
+      message: "An operation schema uses oneOf, anyOf, or allOf.",
+      normalized: true,
+    });
   }
   if (!Array.isArray(tools) || tools.length === 0) {
     warnings.push(warning(
@@ -379,4 +330,15 @@ export function collectWarnings(doc, tools) {
     ));
   }
   return warnings;
+}
+
+function mergeWarnings(primary, extra) {
+  const out = [...primary];
+  const seen = new Set(primary.map((item) => item.code));
+  for (const item of extra) {
+    if (!item || seen.has(item.code)) continue;
+    seen.add(item.code);
+    out.push(item);
+  }
+  return out;
 }
