@@ -1,0 +1,35 @@
+{
+  "name": "wire-conformance-doctor",
+  "version": "1.0.0",
+  "description": "Read-only CLI, MCP server, and GitHub Action for MCP, x402, MPP, A2A, and ERC-8004 wire contracts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "wire-conformance-doctor": "./bin/wire-conformance-doctor.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "action.yml",
+    "bin",
+    "context7.json",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node bin/wire-conformance-doctor.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
+    "directory": "packages/wire-conformance-doctor"
+  }
+}

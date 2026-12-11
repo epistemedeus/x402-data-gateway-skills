@@ -1,0 +1,13 @@
+{
+  "projectTitle": "wire-conformance-doctor",
+  "description": "Zero-dependency Node.js doctor for MCP, x402, MPP, A2A, and ERC-8004 wire contracts. CLI, MCP server, and GitHub Action.",
+  "folders": ["src", "bin"],
+  "excludeFolders": ["test"],
+  "rules": [
+    "ai-catalog.json specVersion is 0.9",
+    "MCP server cards omit specVersion",
+    "Quote SHA-256 ETags and support HEAD, OPTIONS, and 304",
+    "Keep PAYMENT-REQUIRED at or under 6500 bytes and the header block at or under 8192 bytes",
+    "Set readOnlyHint and destructiveHint to opposite booleans"
+  ]
+}
