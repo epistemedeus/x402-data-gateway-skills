@@ -1,16 +1,21 @@
 {
   "name": "@neomorphic/x402-mcp-bridge",
   "version": "0.2.0",
-  "description": "Local MCP bridge from Claude Desktop, Cursor, and Windsurf to x402 and MPP APIs, with dry-run quotes, spend caps, and a 3-tool OpenAPI facade.",
+  "description": "Local MCP bridge from Claude Desktop, Cursor, Claude Code, and Windsurf to x402 and MPP micropayments, with dry-run quotes, spend caps, and a 3-tool OpenAPI facade.",
   "type": "module",
   "license": "MIT",
   "author": "Neomorphic <contact@neomorphic.io>",
   "keywords": [
-    "x402",
     "mcp",
+    "x402",
+    "model-context-protocol",
+    "openapi",
+    "gpt-actions",
+    "ai-agents",
+    "streamable-http",
+    "micropayments",
     "mpp",
     "payments",
-    "openapi",
     "cli"
   ],
   "engines": {
@@ -20,6 +25,7 @@
     "x402-mcp-bridge": "./bin/x402-mcp-bridge.mjs",
     "x402-mcp-3tool": "./bin/x402-mcp-3tool.mjs"
   },
+  "main": "./src/index.mjs",
   "exports": {
     ".": "./src/index.mjs"
   },
@@ -29,8 +35,7 @@
     "SKILL.md",
     "bin",
     "context7.json",
-    "src",
-    "test"
+    "src"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -40,6 +45,13 @@
     "type": "git",
     "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
     "directory": "packages/x402-mcp-bridge"
+  },
+  "homepage": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/main/packages/x402-mcp-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/epistemedeus/x402-data-gateway-skills/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

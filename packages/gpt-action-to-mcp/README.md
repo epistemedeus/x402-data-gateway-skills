@@ -1,8 +1,112 @@
 # OpenAPI action to MCP
 
-Convert an OpenAPI action document into a Streamable HTTP MCP server. The converter is free.
+Convert an OpenAPI action document into a Streamable HTTP MCP server for AI agents. The converter is free. Optional x402 micropayment challenges stay off until you pass `--price`.
 
 Contact: contact@neomorphic.io
+
+[![mcp-wire-check CI](https://github.com/epistemedeus/mcp-wire-check/actions/workflows/test.yml/badge.svg)](https://github.com/epistemedeus/mcp-wire-check/actions/workflows/test.yml)
+
+## 30 second copy-paste
+
+Node.js 22 or newer. This converts the live keyless read route into a local MCP server and serves it on `127.0.0.1:8787`.
+
+```bash
+mkdir -p /tmp/action-mcp && cat > /tmp/action-mcp/action.yaml <<'EOF'
+openapi: 3.0.3
+info:
+  title: Keyless read
+  version: "1.0.0"
+servers:
+  - url: https://agents.samedaydesk.com
+paths:
+  /try/read:
+    get:
+      operationId: tryRead
+      parameters:
+        - name: url
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Page markdown
+EOF
+npx -y gpt-action-to-mcp convert \
+  --schema /tmp/action-mcp/action.yaml \
+  --out /tmp/action-mcp/out \
+  --public-url https://example.com/mcp \
+  --target node
+npx -y gpt-action-to-mcp serve --manifest /tmp/action-mcp/out/manifest.json
+```
+
+`serve` stays in the foreground and prints `listening http://127.0.0.1:8787/mcp`. Paste one block into the Desktop app file `claude_desktop_config.json`, Cursor's `.cursor/mcp.json`, or the Code CLI project file `.mcp.json`.
+
+Desktop app:
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://agents.samedaydesk.com/mcp/compact"]
+    },
+    "action-mcp": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8787/mcp"]
+    }
+  }
+}
+```
+
+Cursor:
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "url": "https://agents.samedaydesk.com/mcp/compact"
+    },
+    "action-mcp": {
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+Code CLI:
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "type": "http",
+      "url": "https://agents.samedaydesk.com/mcp/compact"
+    },
+    "action-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8787/mcp"
+    }
+  }
+}
+```
+
+## Zero-key verification
+
+No API key. `POST /mcp/compact` is the hosted 3-tool facade (`search_endpoints`, `describe_endpoint`, `call_endpoint`). `GET /try/read` returns markdown for a public page. The lab page is the wire score form.
+
+```bash
+curl -sS -X POST https://agents.samedaydesk.com/mcp/compact \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"quickstart","version":"0"}}}'
+
+curl -sS 'https://agents.samedaydesk.com/try/read?url=https%3A%2F%2Fexample.com'
+```
+
+Open [https://neomorphic.io/lab/wire-check](https://neomorphic.io/lab/wire-check).
+
+SameDayDesk MCP and x402 wire repair is the [diagnose API](https://samedaydesk.com/api/wire-repair/diagnose?url=https%3A%2F%2Fagents.samedaydesk.com%2Fmcp). The badge above is the [epistemedeus/mcp-wire-check](https://github.com/epistemedeus/mcp-wire-check) CI workflow. Replace the `url` query to score another public host.
 
 ## Use it
 

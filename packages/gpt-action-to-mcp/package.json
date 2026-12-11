@@ -1,13 +1,18 @@
 {
   "name": "gpt-action-to-mcp",
   "version": "0.1.0",
-  "description": "Convert an OpenAPI action document into a Streamable HTTP MCP server.",
+  "description": "Convert an OpenAPI action document into a Streamable HTTP MCP server for AI agents, with optional x402 micropayments.",
   "license": "MIT",
   "author": "Neomorphic <contact@neomorphic.io>",
   "keywords": [
-    "openapi",
     "mcp",
+    "x402",
+    "model-context-protocol",
+    "openapi",
+    "gpt-actions",
+    "ai-agents",
     "streamable-http",
+    "micropayments",
     "github-action",
     "converter"
   ],
@@ -16,19 +21,29 @@
     "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
     "directory": "packages/gpt-action-to-mcp"
   },
+  "homepage": "https://github.com/epistemedeus/x402-data-gateway-skills/tree/main/packages/gpt-action-to-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/epistemedeus/x402-data-gateway-skills/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "gpt-action-to-mcp": "./bin/gpt-action-to-mcp.mjs"
   },
-  "exports": "./src/index.mjs",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
   "files": [
-    "bin",
-    "src",
-    "action.yml",
     "LICENSE",
     "README.md",
     "SKILL.md",
-    "context7.json"
+    "action.yml",
+    "bin",
+    "context7.json",
+    "src"
   ],
   "engines": {
     "node": ">=22"
