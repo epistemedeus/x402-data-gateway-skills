@@ -47,6 +47,8 @@ Run each command from the repository root. The `bin` name in a package is the sa
 
 `https://example.com` is a placeholder. The step summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose). Copy-paste configs for the keyless remote MCP (`https://agents.samedaydesk.com/mcp`) and the local 3-tool facade (`npx -y @neomorphic/x402-mcp-bridge --mode 3tool`) are in [examples/quickstarts](examples/quickstarts).
 
+Two commands install that door. `npx -y mcp-remote https://agents.samedaydesk.com/mcp` is the stdio shim. `npx -y @neomorphic/x402-mcp-bridge --mode 3tool` is the local Spend Guard facade. Streamable HTTP clients use one block with `"type": "streamable-http"` on that URL. The block is at the top of [packages/x402-mcp-bridge/README.md](packages/x402-mcp-bridge/README.md).
+
 ## Install
 
 ```bash

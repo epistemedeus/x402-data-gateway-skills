@@ -47,7 +47,7 @@ async function localRuntime(maxChargeUsd) {
 }
 
 describe('ai web markdown lead extractor', () => {
-  it('extracts a page, follows a safe redirect, and bills start plus pages', async () => {
+  it('extracts a page, follows a safe redirect, and bills one saved page', async () => {
     const server = await listen((req, res) => {
       const path = new URL(req.url, 'http://127.0.0.1').pathname;
       if (path === '/go') {
@@ -101,10 +101,10 @@ describe('ai web markdown lead extractor', () => {
       const charged = runtime.dataset.filter((item) => item.charged);
       assert.equal(charged.length, 1);
       assert.deepEqual(runtime.charges.map((charge) => charge.eventName), [
-        'actor-start',
         'page-extracted',
       ]);
-      assert.equal(runtime.totalChargedUsd(), 0.007);
+      assert.equal(runtime.totalChargedUsd(), 0.0015);
+      assert.equal(runtime.charges.some((charge) => charge.eventName !== 'page-extracted'), false);
       const schema = JSON.parse(await readFile(join(actorDir, '.actor/dataset_schema.json'), 'utf8'));
       const allowed = Object.keys(schema.fields.properties).sort();
       for (const item of runtime.dataset) {
@@ -149,14 +149,14 @@ describe('ai web markdown lead extractor', () => {
     }
   });
 
-  it('stops before the next page when the spending cap is the start fee plus one page', async () => {
+  it('stops before the next page when the spending cap is one page', async () => {
     const server = await listen((_req, res) => {
       res.writeHead(200, { 'content-type': 'text/html' });
       res.end('<title>One</title><p>Hello budget.</p>');
     });
     try {
       const base = `http://127.0.0.1:${server.address().port}`;
-      const runtime = await localRuntime(0.007);
+      const runtime = await localRuntime(0.0015);
       await run({
         urls: [`${base}/a`, `${base}/b`, `${base}/c`],
         extractContacts: false,
@@ -165,7 +165,8 @@ describe('ai web markdown lead extractor', () => {
       }, runtime, { allowLoopback: true });
       assert.equal(runtime.dataset.length, 1);
       assert.equal(runtime.dataset[0].charged, true);
-      assert.equal(runtime.totalChargedUsd(), 0.007);
+      assert.equal(runtime.totalChargedUsd(), 0.0015);
+      assert.deepEqual(runtime.charges.map((charge) => charge.eventName), ['page-extracted']);
       assert.equal(runtime.dataset[0].emails.length, 0);
     } finally {
       await new Promise((resolve) => server.close(resolve));
@@ -179,7 +180,7 @@ describe('ai web markdown lead extractor', () => {
     assert.equal(first.chargedCount, 1);
     assert.equal(second.chargedCount, 0);
     assert.equal(second.duplicate, true);
-    assert.equal(runtime.totalChargedUsd(), 0.002);
+    assert.equal(runtime.totalChargedUsd(), 0.0015);
     await assert.rejects(() => run({ urls: [] }, runtime), /Add at least one URL/);
     const capped = normalizeUrlList(Array.from({ length: 501 }, (_, index) => `https://example.com/${index}`));
     assert.equal(capped.accepted.length, 500);
@@ -203,14 +204,25 @@ describe('ai web markdown lead extractor', () => {
     assert.equal(output.actorOutputSchemaVersion, 1);
     assert.equal(dataset.actorSpecification, 1);
     assert.equal(dataset.views.overview.display.component, 'table');
-    assert.equal(pricing['actor-start'].eventPriceUsd, 0.005);
-    assert.equal(pricing['actor-start'].isOneTimeEvent, true);
-    assert.match(pricing['actor-start'].eventDescription, /empty run/i);
-    assert.equal(pricing['page-extracted'].eventPriceUsd, 0.002);
-    assert.ok(pricing['page-extracted'].eventPriceUsd >= 0.0015);
-    assert.ok(pricing['page-extracted'].eventPriceUsd <= 0.002);
+    assert.deepEqual(Object.keys(pricing), ['page-extracted']);
+    for (const name of ['actor-start', 'apify-actor-start', 'apify-default-dataset-item']) {
+      assert.equal(Object.hasOwn(pricing, name), false, name);
+    }
+    assert.equal(pricing['page-extracted'].eventPriceUsd, 0.0015);
     assert.equal(pricing['page-extracted'].isPrimaryEvent, true);
-    assert.match(pricing['page-extracted'].eventDescription, /free/i);
+    assert.equal(pricing['page-extracted'].isOneTimeEvent, false);
+    assert.match(pricing['page-extracted'].eventDescription, /\$0\.0015/);
+    assert.match(pricing['page-extracted'].eventDescription, /free plan/i);
+    assert.match(pricing['page-extracted'].eventDescription, /empty run/i);
+    assert.match(input.properties.urls.description, /https:\/\/example\.com/);
+    assert.match(input.properties.urls.description, /500/);
+    assert.match(input.properties.urls.description, /charges \$0/);
+    assert.match(input.properties.urls.description, /does not succeed/);
+    assert.equal(input.properties.urls.prefill[0], 'https://example.com');
+    assert.equal(input.properties.urls.maxItems, 500);
+    const source = await readFile(join(actorDir, 'src/extract.mjs'), 'utf8');
+    assert.equal(source.includes('actor-start'), false);
+    assert.equal(source.includes('apify-default-dataset-item'), false);
     assert.equal(dataset.fields.additionalProperties, false);
     assert.deepEqual(dataset.fields.required, Object.keys(dataset.fields.properties));
     const files = await walk(actorDir);
@@ -221,7 +233,13 @@ describe('ai web markdown lead extractor', () => {
     }
     const readme = await readFile(join(actorDir, 'README.md'), 'utf8');
     assert.match(readme, /Empty run, no charge/);
-    assert.match(readme, /\$0\.0015 to \$0\.002/);
+    assert.match(readme, /\$0\.0015 per valid saved page/);
+    assert.equal(readme.includes('$0.002'), false);
+    assert.equal(readme.includes('$0.005'), false);
+    assert.match(readme, /No Apify account\? Call directly via x402 or \$5 prepaid pack/);
+    assert.match(readme, /https:\/\/agents\.samedaydesk\.com\/try\/read/);
+    assert.match(readme, /https:\/\/agents\.samedaydesk\.com\/read(?!\/)/);
+    assert.match(readme, /https:\/\/agents\.samedaydesk\.com\/credits\/pack-100/);
     assert.match(readme, /https:\/\/samedaydesk\.com/);
     assert.match(readme, /https:\/\/neomorphic\.io/);
     assert.match(readme, /mcp\.apify\.com/);
@@ -277,6 +295,34 @@ describe('ai web markdown lead extractor', () => {
     }
   });
 
+  it('charges $0 and fails when the cap cannot buy one page', async () => {
+    const server = await listen((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end('<title>Too small</title><p>Hello cap.</p>');
+    });
+    const storage = await mkdtemp(join(tmpdir(), 'lead-extractor-cap-'));
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const runtime = await localRuntime(0.001);
+      await assert.rejects(
+        () => run({ urls: [`${base}/page`] }, runtime, { allowLoopback: true }),
+        /Empty run is free/,
+      );
+      assert.equal(runtime.charges.length, 0);
+      assert.equal(runtime.totalChargedUsd(), 0);
+      assert.equal(runtime.dataset.length, 0);
+      const result = await runMain({ urls: [`${base}/page`] }, storage, {
+        ACTOR_MAX_TOTAL_CHARGE_USD: '0.001',
+      });
+      assert.notEqual(result.code, 0);
+      const charges = JSON.parse(await readFile(join(storage, 'datasets/default/charges.json'), 'utf8'));
+      assert.deepEqual(charges, []);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+      await rm(storage, { recursive: true, force: true });
+    }
+  });
+
   it('runs the entrypoint against the local server and writes the dataset', async () => {
     const server = await listen((_req, res) => {
       res.writeHead(200, { 'content-type': 'text/html' });
@@ -292,7 +338,8 @@ describe('ai web markdown lead extractor', () => {
       assert.equal(items[0].title, 'Spawned');
       assert.equal(items[0].charged, true);
       const charges = JSON.parse(await readFile(join(storage, 'datasets/default/charges.json'), 'utf8'));
-      assert.deepEqual(charges.map((charge) => charge.eventName), ['actor-start', 'page-extracted']);
+      assert.deepEqual(charges.map((charge) => charge.eventName), ['page-extracted']);
+      assert.equal(charges[0].usd, 0.0015);
     } finally {
       await new Promise((resolve) => server.close(resolve));
       await rm(storage, { recursive: true, force: true });
@@ -300,7 +347,7 @@ describe('ai web markdown lead extractor', () => {
   });
 });
 
-function runMain(input, storageDir) {
+function runMain(input, storageDir, extraEnv = {}) {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, ['src/main.mjs'], {
       cwd: actorDir,
@@ -311,6 +358,7 @@ function runMain(input, storageDir) {
         ACTOR_INPUT_JSON: JSON.stringify(input),
         ACTOR_LOCAL_STORAGE_DIR: storageDir,
         ACTOR_MAX_TOTAL_CHARGE_USD: '',
+        ...extraEnv,
       },
     });
     let stdout = '';

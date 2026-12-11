@@ -1,17 +1,26 @@
 # x402 MCP bridge
 
-Call paid x402 and MPP APIs from Claude Desktop, Cursor, or Windsurf. The bridge is a local MCP server. It starts in dry-run, shows the live price, and does not attach a payment header until you set a signer and opt in.
+```bash
+npx -y mcp-remote https://agents.samedaydesk.com/mcp
+npx -y @neomorphic/x402-mcp-bridge --mode 3tool
+```
 
-Two commands share one package:
+`npx -y mcp-remote` is the stdio shim for a client that does not speak Streamable HTTP. `npx -y @neomorphic/x402-mcp-bridge --mode 3tool` is the local Spend Guard facade: `search_endpoints`, `describe_endpoint`, and `call_endpoint`. Dry-run signs nothing until you opt in.
 
-| Command | Mode | Tools |
-| --- | --- | --- |
-| `x402-mcp-bridge` | Catalog bridge. This is the default. | One MCP tool per paid catalog operation. |
-| `x402-mcp-3tool` | OpenAPI facade. Same behavior as `x402-mcp-bridge --mode 3tool`. | `search_endpoints`, `describe_endpoint`, `call_endpoint`. |
-
-Protocol plumbing uses `@modelcontextprotocol/sdk` for stdio and streamable HTTP, `@x402/fetch` for x402 challenges, and `mppx` for `WWW-Authenticate: Payment`. `mppx` loads `viem` from its package root, so `viem` is installed directly. Exact versions are pinned in `package.json`. Spend Guard still runs before any signer. Caps cover per-call USD, daily USD, session USD, host, and payee.
-
-Repeated calls for the same URL, schema, media type, and byte ceiling reuse a cloned cached response.
+```json
+{
+  "mcpServers": {
+    "samedaydesk": {
+      "type": "streamable-http",
+      "url": "https://agents.samedaydesk.com/mcp"
+    },
+    "x402-mcp-3tool": {
+      "command": "npx",
+      "args": ["-y", "@neomorphic/x402-mcp-bridge", "--mode", "3tool"]
+    }
+  }
+}
+```
 
 ## 60 second quickstart
 

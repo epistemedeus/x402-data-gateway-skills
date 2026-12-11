@@ -27,7 +27,6 @@ const TECH_NEEDLES = [
 ];
 
 const PAGE_EVENT = 'page-extracted';
-const START_EVENT = 'actor-start';
 
 export const OUTPUT_KEYS = [
   'url',
@@ -413,13 +412,17 @@ export async function run(input, runtime, options = {}) {
   }
   runtime.log.info(`Fetching ${planned.length} pages.`);
   let budget = null;
-  let started = false;
   let validPages = 0;
+  let stop = false;
   let index = 0;
-  while (index < planned.length) {
-    const room = started ? roomFor(budget, PAGE_EVENT) : Number.POSITIVE_INFINITY;
-    if (started && room < 1) break;
-    const size = Math.min(settings.maxConcurrency, planned.length - index, started ? room : settings.maxConcurrency);
+  while (index < planned.length && !stop) {
+    const room = budget == null ? Number.POSITIVE_INFINITY : roomFor(budget, PAGE_EVENT);
+    if (budget != null && room < 1) break;
+    const size = Math.min(
+      settings.maxConcurrency,
+      planned.length - index,
+      budget == null ? settings.maxConcurrency : room,
+    );
     const wave = planned.slice(index, index + size);
     index += wave.length;
     const items = await Promise.all(wave.map((url) => extractPage(url, settings, fetchOptions)));
@@ -429,30 +432,32 @@ export async function run(input, runtime, options = {}) {
         await save(runtime, item);
         continue;
       }
-      if (!started) {
-        if (typeof runtime.canAfford === 'function' && !runtime.canAfford([START_EVENT, PAGE_EVENT])) {
-          runtime.log.warning('Spending limit is below the start price plus one valid page. No pages were billed.');
-          return;
-        }
-        const start = await runtime.charge({ eventName: START_EVENT, idempotencyKey: START_EVENT });
-        if (start.chargedCount !== 1) {
-          runtime.log.warning('Spending limit is below the start price plus one valid page. No pages were billed.');
-          return;
-        }
-        started = true;
-        budget = start;
+      if (budget == null && typeof runtime.canAfford === 'function' && !runtime.canAfford([PAGE_EVENT])) {
+        runtime.log.warning('Spending limit is below one valid page. No pages were billed.');
+        stop = true;
+        break;
       }
-      if (roomFor(budget, PAGE_EVENT) < 1) return;
+      if (budget != null && roomFor(budget, PAGE_EVENT) < 1) {
+        stop = true;
+        break;
+      }
       const charge = await runtime.charge({
         eventName: PAGE_EVENT,
         idempotencyKey: `page:${item.finalUrl || item.url}`,
       });
-      if (charge.chargedCount !== 1) return;
+      if (charge.chargedCount !== 1) {
+        runtime.log.warning('Spending limit reached. This page was not billed.');
+        stop = true;
+        break;
+      }
       item.charged = true;
       validPages += 1;
       await save(runtime, item);
       budget = charge;
-      if (roomFor(charge, PAGE_EVENT) < 1) return;
+      if (roomFor(charge, PAGE_EVENT) < 1) {
+        stop = true;
+        break;
+      }
     }
   }
   if (validPages === 0) {

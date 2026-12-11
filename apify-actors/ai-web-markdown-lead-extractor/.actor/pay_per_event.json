@@ -1,15 +1,8 @@
 {
-  "actor-start": {
-    "eventTitle": "Actor start",
-    "eventDescription": "Charged once when the first valid page is saved. An empty run, where every URL fails, is blocked, or is invalid, is free.",
-    "eventPriceUsd": 0.005,
-    "isOneTimeEvent": true,
-    "isPrimaryEvent": false
-  },
   "page-extracted": {
     "eventTitle": "Page extracted",
-    "eventDescription": "Charged once for each public page with HTTP status 200 through 299 that is written to the dataset. Failed, blocked, and invalid URLs are free. 1,000 pages cost $2.00.",
-    "eventPriceUsd": 0.002,
+    "eventDescription": "Charged once for each valid page saved to the dataset. A valid page is HTTP 200 through 299 with no fetch error. The free plan price is $0.0015 per page, the same unit as Apify Web Fetch. Failed, blocked, and invalid URLs are free. An empty run, with zero valid pages saved, charges $0. This Actor does not charge actor-start, apify-actor-start, or apify-default-dataset-item. 1,000 pages cost $1.50.",
+    "eventPriceUsd": 0.0015,
     "isOneTimeEvent": false,
     "isPrimaryEvent": true
   }
