@@ -2,7 +2,7 @@
 
 **AI Website Markdown and Lead Extractor** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
 
-It is a plain HTTPS fetch, not a headless browser. Static and lightly rendered pages work. A page that only paints content inside a client-side app will come back thin. Empty run, no charge: if every URL fails, is blocked, or is invalid, actor start and page extraction both stay at zero and the run does not succeed. For a done-for-you repair of an agent-facing site, see [SameDayDesk](https://samedaydesk.com). The lab notes live at [neomorphic.io](https://neomorphic.io).
+It is a plain HTTPS fetch, not a headless browser. Static and lightly rendered pages work. A page that only paints content inside a client-side app will come back thin. Empty run, no charge: if zero valid pages are saved, the run stays at $0 and does not succeed. For a done-for-you repair of an agent-facing site, see [SameDayDesk](https://samedaydesk.com). The lab notes live at [neomorphic.io](https://neomorphic.io).
 
 ## Why use AI Website Markdown and Lead Extractor?
 
@@ -43,14 +43,22 @@ You can download the dataset in various formats such as JSON, HTML, CSV, or Exce
 
 ## How much does page extraction cost?
 
-Pricing is pay per event.
+Pricing is one pay-per-event charge, aligned with Apify Web Fetch on the free plan.
 
-- **Actor start:** $0.005, charged once, and only after the first valid page is saved.
-- **Page extracted:** $0.002 per valid page. That price sits in the $0.0015 to $0.002 band. A valid page is HTTP 200 through 299 with no fetch error.
+- **Page extracted:** $0.0015 per valid saved page. A valid page is HTTP 200 through 299 with no fetch error, and it is the only billable event.
+- **Not charged:** `actor-start`, `apify-actor-start`, and `apify-default-dataset-item`. Those events are omitted so a saved page is not billed twice and an empty run is not billed for starting.
 
-1,000 valid pages cost $2.00, plus the $0.005 start. A 25-page list of valid pages costs $0.055. Failed, blocked, and invalid URLs are written with `charged` set to false and are not billed. If none of the URLs are valid, both events stay at zero.
+1,000 valid pages cost $1.50. A 25-page list of valid pages costs $0.0375. Failed, blocked, and invalid URLs are written with `charged` set to false and are not billed. Empty run, no charge: if zero valid pages are saved, the total stays at $0 and the run does not succeed.
 
-Set the run's maximum charge to at least $0.007 if you want the start event plus one page. Apify stops the run at your cap. This Actor checks that cap before it bills another valid page.
+Set the run's maximum charge to at least $0.0015 if you want one page. Apify stops the run at your cap. This Actor checks that cap before it bills another valid page. A cap below one page saves nothing billable, charges $0, and does not succeed.
+
+## No Apify account? Call directly via x402 or $5 prepaid pack
+
+One public page, without an Apify login:
+
+- Try a short sample: https://agents.samedaydesk.com/try/read
+- Pay per page with x402: https://agents.samedaydesk.com/read
+- $5 prepaid pack for 100 reads: https://agents.samedaydesk.com/credits/pack-100
 
 ## Input
 

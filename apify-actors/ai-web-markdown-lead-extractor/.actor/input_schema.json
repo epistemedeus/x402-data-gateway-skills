@@ -6,9 +6,9 @@
     "urls": {
       "title": "HTTPS URLs",
       "type": "array",
-      "description": "Public HTTPS pages to fetch. Example: https://neomorphic.io. Maximum 500 URLs per run. A failed, blocked, or invalid URL is saved with charged set to false. If every URL fails that way, the run charges nothing and does not succeed.",
+      "description": "Public HTTPS pages, one per line. Example: https://example.com. Maximum 500 URLs per run. Duplicates and URLs past that cap are not fetched. A failed row is saved with charged set to false, status null or outside 200-299, and error set to a short code such as https_required, private_host, or invalid_url. If zero valid pages are saved, the run charges $0 and does not succeed.",
       "editor": "stringList",
-      "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
+      "prefill": ["https://example.com"],
       "minItems": 1,
       "maxItems": 500,
       "items": {
@@ -18,25 +18,25 @@
     "extractContacts": {
       "title": "Extract public contacts",
       "type": "boolean",
-      "description": "Collect email addresses, social profile links, and contact-page links that the page already publishes.",
+      "description": "Save email addresses, social profile links, and contact-page links the HTML already publishes. Default: on.",
       "default": true
     },
     "extractPricing": {
       "title": "Extract pricing signals",
       "type": "boolean",
-      "description": "Collect pricing links, visible currency amounts, and Schema.org Offer blocks.",
+      "description": "Save pricing links, visible currency amounts, and Schema.org Offer prices. Default: on.",
       "default": true
     },
     "extractTechSignals": {
       "title": "Extract tech signals",
       "type": "boolean",
-      "description": "Note the generator meta tag, Server header, and known script hosts such as Stripe, Cloudflare, and WordPress.",
+      "description": "Save the generator meta tag, the Server header, and known script hosts such as Stripe, Cloudflare, and WordPress. Default: on.",
       "default": true
     },
     "maxConcurrency": {
       "title": "Max concurrency",
       "type": "integer",
-      "description": "How many pages to fetch at once. Range 1 to 10.",
+      "description": "How many pages to fetch at once. Integer from 1 to 10. Default: 5.",
       "default": 5,
       "minimum": 1,
       "maximum": 10

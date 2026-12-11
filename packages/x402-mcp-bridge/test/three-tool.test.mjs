@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -515,4 +515,16 @@ test("stdio x402-mcp-3tool lists exactly the three facade tools", async () => {
     await mock.close();
     await trap.close();
   }
+});
+
+test("the readme opens with two commands and one streamable HTTP config", () => {
+  const readme = readFileSync(path.join(root, "..", "README.md"), "utf8");
+  const top = readme.split("## 60 second quickstart")[0];
+  assert.equal(top.includes("\u2014"), false);
+  assert.equal(top.includes("\u2013"), false);
+  assert.match(top, /npx -y mcp-remote https:\/\/agents\.samedaydesk\.com\/mcp/);
+  assert.match(top, /npx -y @neomorphic\/x402-mcp-bridge --mode 3tool/);
+  assert.match(top, /"type": "streamable-http"/);
+  assert.equal(top.split("```json").length, 2);
+  assert.equal(top.split("```bash").length, 2);
 });
