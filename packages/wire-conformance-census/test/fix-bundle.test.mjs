@@ -251,6 +251,14 @@ test("worker modules return the corrected headers", async () => {
     } else if (code === "sep2127_missing_ai_catalog") {
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("content-type"), "application/ai-catalog+json");
+      assert.equal(response.headers.get("etag"), "\"catalog-v1\"");
+      const parsed = await response.json();
+      assert.equal(parsed.specVersion, "0.9");
+      assert.equal(parsed.host.displayName, "Replace Me");
+      assert.equal(parsed.entries[0].identifier, "urn:air:example.invalid:mcp:replace-me");
+      assert.equal(parsed.entries[0].type, "application/mcp-server-card+json");
+      assert.equal(parsed.entries[0].url, "https://example.invalid/mcp/server-card");
+      assert.equal(Object.hasOwn(parsed.entries[0], "transport"), false);
     } else if (code === "mcp_missing_readonly_hint") {
       assert.equal(response.status, 200);
       const parsed = await response.json();
@@ -264,9 +272,23 @@ test("worker modules return the corrected headers", async () => {
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("content-type"), "application/mcp-server-card+json");
       assert.equal(response.headers.get("access-control-allow-origin"), "*");
-      assert.ok(response.headers.get("etag"));
+      assert.equal(response.headers.get("etag"), "\"card-v1\"");
+      const parsed = await response.json();
+      assert.equal(parsed.version, "1.0.0");
+      assert.equal(parsed.description, "Streamable HTTP MCP server.");
+      assert.equal(Object.hasOwn(parsed, "specVersion"), false);
     }
-    assert.match(nginxSource(code), code.startsWith("sep") || code.startsWith("mcp") ? /\\\\u0024schema|location/ : /PAYMENT-REQUIRED|agent-card/);
+    if (code.startsWith("sep") || code.startsWith("mcp_")) {
+      const nginx = nginxSource(code);
+      assert.match(nginx, /\\\\u0024schema/);
+      assert.match(nginx, /add_header ETag '"catalog-v1"' always;/);
+      assert.match(nginx, /add_header ETag '"card-v1"' always;/);
+      assert.match(nginx, /add_header ETag '"legacy-v1"' always;/);
+      assert.equal(nginx.includes("2026-12-11"), false);
+      assert.equal(nginx.includes("\"transport\""), false);
+    } else {
+      assert.match(nginxSource(code), /PAYMENT-REQUIRED|agent-card/);
+    }
   }
 });
 

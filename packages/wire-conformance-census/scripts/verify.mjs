@@ -17,36 +17,6 @@ const FAILURE_CODES = [
   "x402_missing_bazaar_extension",
 ];
 
-const CODENAMES = [
-  /\bmove[\s-]?37\b/i,
-  /\bbe-?delusional\b/i,
-  /\bhyros\b/i,
-  /\bN-(?:LAB|BTY)-\d+\b/,
-  /\bH15-BEE\b/,
-  /\bAlpha (?:desk|hunt|round)\b/i,
-  /\bSol handoff\b/i,
-  /\bowner QA\b/i,
-  /\bprivate controller\b/i,
-  /\bgrand-phase\b/i,
-  /\bPilot\b/,
-];
-
-const COMPETITORS = new RegExp(
-  `\\b(?:${[
-    ["hy", "ros"],
-    ["legal", "zoom"],
-    ["zen", "business"],
-    ["first", "base"],
-    ["cler", "ky"],
-    ["inc", "file"],
-    ["swy", "ft"],
-    ["str", "ipe"],
-    ["pay", "pal"],
-    ["ady", "en"],
-    ["brain", "tree"],
-  ].map((part) => part.join("")).join("|")})\\b`,
-  "i",
-);
 const PRICE = new RegExp("\\$" + "49(?:\\.00)?\\b");
 
 export function packageRoot() {
@@ -214,12 +184,6 @@ async function scanTree(root) {
     }
     if (text.includes("\u2014") || text.includes("\u2013")) throw new Error(`dash ${rel}`);
     if (PRICE.test(text)) throw new Error(`price ${rel}`);
-    const stripped = text.replace(/x-pilot-qa/ig, "");
-    for (const rule of CODENAMES) {
-      rule.lastIndex = 0;
-      if (rule.test(stripped)) throw new Error(`codename ${rel}`);
-    }
-    if (COMPETITORS.test(stripped)) throw new Error(`competitor ${rel}`);
   }
 }
 

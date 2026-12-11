@@ -7,7 +7,7 @@ import test from "node:test";
 import { FORBIDDEN_KEYS, assertNoForbiddenKeys, hashTarget } from "../src/anonymize.mjs";
 import { bazaarUrlsFromPage, mcpRemotesFromPage, mppRoutesFromDocument } from "../src/harvest.mjs";
 import { summarize } from "../src/probe.mjs";
-import { packageRoot } from "../scripts/verify.mjs";
+import { listSealFiles, packageRoot } from "../scripts/verify.mjs";
 
 const exec = promisify(execFile);
 
@@ -107,4 +107,34 @@ test("checksum verifier, copy rules, and pack allowlist", async () => {
   for (const file of expected) assert.ok(files.includes(file), file);
   const sample = await readFile(join(root, "data/dec11-live-census.json"), "utf8");
   assert.equal(sample.includes("http://") || sample.includes("https://"), false);
+});
+
+const CODENAMES = [
+  /\bmove[\s-]?37\b/i,
+  /\bbe-?delusional\b/i,
+  /\bhyros\b/i,
+  /\bN-(?:LAB|BTY)-\d+\b/,
+  /\bH15-BEE\b/,
+  /\bAlpha (?:desk|hunt|round)\b/i,
+  /\bSol handoff\b/i,
+  /\bowner QA\b/i,
+  /\bprivate controller\b/i,
+  /\bgrand-phase\b/i,
+  /\bPilot\b/,
+];
+
+const COMPETITORS = /\b(?:hyros|legalzoom|zenbusiness|firstbase|clerky|incfile|swyft|stripe|paypal|adyen|braintree)\b/i;
+
+test("shipped files omit internal names and third-party brands", async () => {
+  const root = packageRoot();
+  const rels = [...await listSealFiles(root), "SHA256SUMS.json", "package.json"];
+  for (const rel of rels) {
+    const text = (await readFile(join(root, rel), "utf8")).replace(/x-pilot-qa/ig, "");
+    for (const rule of CODENAMES) {
+      rule.lastIndex = 0;
+      assert.equal(rule.test(text), false, rel);
+    }
+    COMPETITORS.lastIndex = 0;
+    assert.equal(COMPETITORS.test(text), false, rel);
+  }
 });

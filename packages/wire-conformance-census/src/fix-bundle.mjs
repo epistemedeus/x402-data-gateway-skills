@@ -43,12 +43,25 @@ const PAYMENT = {
 const CARD = {
   $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   name: "replace-me",
+  version: "1.0.0",
+  description: "Streamable HTTP MCP server.",
   remotes: [{ type: "streamable-http", url: "https://example.invalid/mcp" }],
 };
 
 const CATALOG = {
-  specVersion: "2026-12-11",
-  entries: [{ name: "replace-me", transport: "streamable-http" }],
+  specVersion: "0.9",
+  host: { displayName: "Replace Me" },
+  entries: [{
+    identifier: "urn:air:example.invalid:mcp:replace-me",
+    type: "application/mcp-server-card+json",
+    url: "https://example.invalid/mcp/server-card",
+  }],
+};
+
+const ETAG = {
+  catalog: JSON.stringify('"catalog-v1"'),
+  card: JSON.stringify('"card-v1"'),
+  legacy: JSON.stringify('"legacy-v1"'),
 };
 
 const AGENT = {
@@ -162,17 +175,17 @@ export async function handle(req, res) {
   const path = req.url.split("?")[0];
   const cors = { "Access-Control-Allow-Origin": "*" };
   if (req.method === "GET" && path === "/.well-known/ai-catalog.json") {
-    res.writeHead(200, { ...cors, "Content-Type": "application/ai-catalog+json", ETag: "catalog-v1" });
+    res.writeHead(200, { ...cors, "Content-Type": "application/ai-catalog+json", ETag: ${ETAG.catalog} });
     res.end(JSON.stringify(catalog));
     return;
   }
   if (req.method === "GET" && path === "/.well-known/mcp/server-card.json") {
-    res.writeHead(200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: "legacy-v1" });
+    res.writeHead(200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: ${ETAG.legacy} });
     res.end(JSON.stringify(card));
     return;
   }
   if (req.method === "GET" && path.endsWith("/server-card")) {
-    res.writeHead(200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: "card-v1" });
+    res.writeHead(200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: ${ETAG.card} });
     res.end(JSON.stringify(card));
     return;
   }
@@ -223,13 +236,13 @@ export default {
     const url = new URL(request.url);
     const cors = { "Access-Control-Allow-Origin": "*" };
     if (request.method === "GET" && url.pathname === "/.well-known/ai-catalog.json") {
-      return jsonResponse(catalog, 200, { ...cors, "Content-Type": "application/ai-catalog+json", ETag: "catalog-v1" });
+      return jsonResponse(catalog, 200, { ...cors, "Content-Type": "application/ai-catalog+json", ETag: ${ETAG.catalog} });
     }
     if (request.method === "GET" && url.pathname === "/.well-known/mcp/server-card.json") {
-      return jsonResponse(card, 200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: "legacy-v1" });
+      return jsonResponse(card, 200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: ${ETAG.legacy} });
     }
     if (request.method === "GET" && url.pathname.endsWith("/server-card")) {
-      return jsonResponse(card, 200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: "card-v1" });
+      return jsonResponse(card, 200, { ...cors, "Content-Type": "application/mcp-server-card+json", ETag: ${ETAG.card} });
     }
     if (request.method === "POST") {
       const msg = await request.json();
@@ -265,19 +278,19 @@ function mcpNginx(code) {
 location = /.well-known/ai-catalog.json {
   default_type application/ai-catalog+json;
   add_header Access-Control-Allow-Origin "*" always;
-  add_header ETag "catalog-v1" always;
+  add_header ETag '"catalog-v1"' always;
   return 200 '${catalog}';
 }
 location = /.well-known/mcp/server-card.json {
   default_type application/mcp-server-card+json;
   add_header Access-Control-Allow-Origin "*" always;
-  add_header ETag "legacy-v1" always;
+  add_header ETag '"legacy-v1"' always;
   return 200 '${card}';
 }
 location = /mcp/server-card {
   default_type application/mcp-server-card+json;
   add_header Access-Control-Allow-Origin "*" always;
-  add_header ETag "card-v1" always;
+  add_header ETag '"card-v1"' always;
   return 200 '${card}';
 }
 `;
