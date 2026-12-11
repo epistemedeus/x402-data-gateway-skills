@@ -1,11 +1,11 @@
 ---
 name: x402-mcp-bridge
-description: Run the local x402 and MPP bridge for Claude Desktop, Cursor, and Windsurf. Use when an agent should list live paid tools, preview an HTTP 402 quote with no spend, or install the stdio MCP config on Windows, macOS, or Linux. Dry-run is the default. Do not put a private key on the command line.
+description: Run the local x402 and MPP bridge for Claude Desktop, Cursor, and Windsurf. Use when an agent should list live paid tools, preview an HTTP 402 quote with no spend, call an OpenAPI document through three MCP tools, or install the stdio MCP config on Windows, macOS, or Linux. Dry-run is the default. Do not put a private key on the command line.
 license: MIT
-compatibility: Requires Node.js 22 or newer. No runtime dependencies. Dry-run sends the unpaid request only.
+compatibility: Requires Node.js 22 or newer. Uses the pinned MCP SDK, @x402/fetch, and mppx packages. Dry-run sends the unpaid request only.
 metadata:
   author: neomorphic
-  version: "0.1.0"
+  version: "0.2.0"
   category: integrations
 ---
 
@@ -63,7 +63,17 @@ Set `X402_SIGNER_FILE` to an ES module that exports `signPayment(quote)` and ret
 node packages/x402-mcp-bridge/bin/x402-mcp-bridge.mjs --pay --max-per-call-usd 0.05 --max-daily-usd 1 --allow-hosts agents.samedaydesk.com
 ```
 
-The cap is reserved before the signer runs. A quote over the per-call cap or the daily cap never gets a payment header. Receipts land in `~/.x402-mcp-bridge/receipts.ndjson` without request arguments or response bodies.
+The cap is reserved before the signer runs. A quote over the per-call cap, the session cap, or the daily cap never gets a payment header. `--allow-recipients` rejects a payee that is not on the list. Receipts land in `~/.x402-mcp-bridge/receipts.ndjson` without request arguments or response bodies.
+
+## Three tools
+
+For one OpenAPI document instead of a paid-tool catalog:
+
+```bash
+node packages/x402-mcp-bridge/bin/x402-mcp-3tool.mjs --openapi ./openapi.json --dry-run
+```
+
+The server name is `x402-mcp-3tool`. The tools are `search_endpoints`, `describe_endpoint`, and `call_endpoint`. `/try` routes and `X-Credits-Token` or `SAMEDAYDESK_CREDITS_TOKEN` do not use a wallet. `call_endpoint` builds the URL from the spec server only.
 
 ## Boundaries
 

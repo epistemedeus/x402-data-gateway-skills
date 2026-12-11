@@ -1,0 +1,85 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SameDayDesk Gateway snapshot",
+    "version": "0.0.0",
+    "description": "Offline snapshot used when the live OpenAPI document cannot be fetched. Pass --openapi with a local file or URL for the current spec."
+  },
+  "servers": [
+    { "url": "https://agents.samedaydesk.com" }
+  ],
+  "tags": [
+    { "name": "read" },
+    { "name": "credits" }
+  ],
+  "paths": {
+    "/try/read": {
+      "get": {
+        "operationId": "tryRead",
+        "tags": ["read"],
+        "summary": "Keyless preview read",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "example": "https://example.com" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Preview markdown" }
+        }
+      }
+    },
+    "/read": {
+      "get": {
+        "operationId": "readPage",
+        "tags": ["read"],
+        "summary": "Paid page read",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Page markdown" },
+          "402": { "description": "Payment required" }
+        },
+        "x-payment-info": {
+          "price": { "amount": "0.05", "currency": "USD" }
+        }
+      }
+    },
+    "/extract": {
+      "post": {
+        "operationId": "extractPage",
+        "tags": ["read"],
+        "summary": "Paid extract",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": { "type": "string" }
+                },
+                "required": ["url"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Extracted fields" },
+          "402": { "description": "Payment required" }
+        },
+        "x-payment-info": {
+          "price": { "amount": "0.05", "currency": "USD" }
+        }
+      }
+    }
+  }
+}

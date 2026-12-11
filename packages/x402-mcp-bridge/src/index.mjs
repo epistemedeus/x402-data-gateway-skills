@@ -33,4 +33,15 @@ export {
   toolsFromDocument,
 } from "./catalog.mjs";
 export { buildHttpRequest, executeTool, filterPaymentHeaders } from "./bridge.mjs";
-export { createMcpHandler, serveStdio, startHttpServer } from "./mcp-server.mjs";
+export { createGuardedPaymentHeaders, inspectPaymentChallenge } from "./payment-adapters.mjs";
+export {
+  DEFAULT_OPENAPI_URL,
+  callEndpoint,
+  createThreeTools,
+  describeEndpoint,
+  indexOpenApi,
+  loadOpenApiDocument,
+  readBundledOpenApi,
+  searchEndpoints,
+} from "./openapi-facade.mjs";
+export { createBridgeServer, createMcpHandler, serveStdio, startHttpServer } from "./mcp-server.mjs";
