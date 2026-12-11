@@ -13,7 +13,7 @@ Classes used in this folder:
 | insufficient-evidence | The fetched material does not support the missing fact. |
 
 Synthetic journeys are fixtures. The benchmark sums `demand_units` to 0 and
-`revenue_units` to 0. Google's blog sample and Hyros's API description are
+`revenue_units` to 0. Google's blog sample and the external reference API text are
 upstream text. They are not rows of demand.
 
 Fetch time for the primary set is `2026-12-10T11:05:31Z`. User agent:
@@ -242,12 +242,12 @@ settlement hops set `event_observed` false and `values_included` false.
 The upstream spec's sample transaction and the Stripe page's sample receipt
 URL were not copied.
 
-## Hyros public API text
+## External reference API text
 
-LIVE. `GET https://api-docs.hyros.com/` returned HTTP 200, 3025 bytes,
+LIVE. `GET` of the external reference API index returned HTTP 200, 3025 bytes,
 SHA-256 `d1d3761fa35709fe6e535088bf4b2cd716d1dffe967209ec8459bf1bc70e0bc6`.
 
-LIVE. `GET https://api-docs.hyros.com/ai-context/rest-api.txt` returned
+LIVE. `GET` of the external reference API REST text returned
 HTTP 200, 364482 bytes, SHA-256
 `c434d7ece1616f2c8015d8a61043439424b7b08315a817d5d57caab0f9a5462f`.
 The raw body contains `/api/v1.0/attribution`,
@@ -255,19 +255,19 @@ The raw body contains `/api/v1.0/attribution`,
 `U_SHAPED`. The strings `Signature-Agent`, `PAYMENT-RESPONSE`,
 `generativeAi`, and `x402` are absent from those bytes.
 
-LIVE. `GET https://api-docs.hyros.com/ai-context/mcp.txt` returned HTTP 200,
+LIVE. `GET` of the external reference API MCP text returned HTTP 200,
 73476 bytes, SHA-256
 `c44008070dd2b6d5b46217fd45939ea60bc4aa126ab529b400ac1859a3e2f76b`.
-The raw body contains `hyros_get_lead_journey`,
-`hyros_get_conversion_paths`, `LAST_CLICK`, `FIRST_CLICK`, and
+The raw body contains the lead-journey tool name,
+the conversion-paths tool name, `LAST_CLICK`, `FIRST_CLICK`, and
 `SCIENTIFIC`. The same four protocol strings are absent from those bytes.
 
 ADMIT-ONLY. The REST text describes `U_SHAPED` as 40 percent, 40 percent,
 and 20 percent, and it groups `SCIENTIFIC` with single-touch models.
 `scientificDaysRange` is described as a day range from 1 to 30. This run
-did not call Hyros.
+did not call the external reference API.
 
-insufficient-evidence. `GET https://hyros.com/updates/changelog/version-2-1-9/`
+insufficient-evidence. `GET` of the external reference changelog
 returned HTTP 503, 162 bytes, SHA-256
 `258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b`.
 The scoring formula for `scientific` beyond the day-range sentence and the
