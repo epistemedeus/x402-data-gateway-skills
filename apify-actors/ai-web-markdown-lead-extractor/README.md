@@ -1,14 +1,14 @@
-URL to Markdown for a public page: LLM-ready Markdown, JSON-LD, emails, pricing signals, and tech clues. Call it from MCP at https://mcp.apify.com/?tools=epistemedeus/ai-web-markdown-lead-extractor. The `tools` query replaces the default MCP tool set, so this client URL loads this Actor instead of the default tools.
+URL to Markdown & Lead Extractor MCP Server turns a public page into LLM-ready Markdown, JSON-LD, emails, pricing signals, and tech clues. 1-click connect: https://mcp.apify.com/?tools=epistemedeus/ai-web-markdown-lead-extractor. The `tools` query replaces the default MCP tool set, so this client URL loads this Actor instead of the default tools. Live Standby HTTP: https://epistemedeus--ai-web-markdown-lead-extractor.apify.actor.
 
 Empty run, no charge. A valid saved page is $0.0015 per valid saved page on the free plan. Standby `GET /?url=https://example.com` uses that same price. A readiness probe is free, and a private or failed URL is free.
 
-## What does URL to Markdown and Lead Extractor do?
+## What does URL to Markdown & Lead Extractor MCP Server do?
 
-**URL to Markdown and Lead Extractor** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
+**URL to Markdown & Lead Extractor MCP Server** fetches public HTTPS pages and returns LLM-ready **Markdown**, the page title, meta description, canonical URL, Schema.org JSON-LD, public emails, social links, pricing signals, and a short tech-stack read. It also checks whether the same host publishes `llms.txt`, `ai-catalog.json`, and `/mcp`.
 
 It is a plain HTTPS fetch, not a headless browser. Static and lightly rendered pages work. A page that only paints content inside a client-side app will come back thin. Empty run, no charge: if zero valid pages are saved, the run stays at $0 and does not succeed. For a done-for-you repair of an agent-facing site, see [SameDayDesk](https://samedaydesk.com). The lab notes live at [neomorphic.io](https://neomorphic.io).
 
-## Why use URL to Markdown and Lead Extractor?
+## Why use URL to Markdown & Lead Extractor MCP Server?
 
 RAG pipelines, outbound research, and agent indexes all need the same first step: a clean reading of a company URL without standing up Chrome. This Actor does that step in batch, then bills per page.
 
@@ -18,7 +18,7 @@ RAG pipelines, outbound research, and agent indexes all need the same first step
 - Agent-readiness status for `llms.txt`, `/.well-known/ai-catalog.json`, and `/mcp`.
 - On Apify you also get scheduling, the dataset API, and MCP access through `https://mcp.apify.com` once the Actor is public.
 
-## What data can URL to Markdown and Lead Extractor extract?
+## What data can URL to Markdown & Lead Extractor MCP Server extract?
 
 | Field | Type | What it is |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Set the run's maximum charge to at least $0.0015 if you want one page. Apify sto
 
 ## Standby HTTP
 
-A normal Actor run still reads `url` or `urls` and writes the dataset. When Apify starts the run with `APIFY_META_ORIGIN` set to `STANDBY`, the same extractor also listens for HTTP on `ACTOR_WEB_SERVER_PORT` (or `APIFY_CONTAINER_PORT` when the first variable is unset).
+The live Standby HTTP endpoint is https://epistemedeus--ai-web-markdown-lead-extractor.apify.actor. A normal Actor run still reads `url` or `urls` and writes the dataset. When Apify starts the run with `APIFY_META_ORIGIN` set to `STANDBY`, the same extractor also listens for HTTP on `ACTOR_WEB_SERVER_PORT` (or `APIFY_CONTAINER_PORT` when the first variable is unset).
 
 - `GET /` with the header `x-apify-container-server-readiness-probe` returns HTTP 200 and charges $0. It does not fetch a page.
 - `GET /` with no `url` returns readiness JSON and charges $0.
@@ -72,6 +72,7 @@ A normal Actor run still reads `url` or `urls` and writes the dataset. When Apif
 
 One public page, without an Apify login:
 
+- One public page as Markdown: https://agents.samedaydesk.com/md/
 - Try a short sample: https://agents.samedaydesk.com/try/read
 - Pay per page with x402: https://agents.samedaydesk.com/read
 - $5 prepaid pack for 100 reads: https://agents.samedaydesk.com/credits/pack-100

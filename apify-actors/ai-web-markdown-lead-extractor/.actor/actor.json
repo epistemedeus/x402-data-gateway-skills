@@ -1,14 +1,14 @@
 {
   "actorSpecification": 1,
   "name": "ai-web-markdown-lead-extractor",
-  "title": "URL to Markdown and Lead Extractor",
-  "description": "Turn a public URL into LLM-ready Markdown, JSON-LD, emails, pricing, and tech signals. $0.0015 per valid saved page on the free plan. Empty run, no charge.",
+  "title": "URL to Markdown & Lead Extractor MCP Server",
+  "description": "MCP server for URL to Markdown and lead fields. $0.0015 for a saved HTTP 200 page, $0 when nothing is saved, no start event. Standby: https://epistemedeus--ai-web-markdown-lead-extractor.apify.actor",
   "version": "0.1",
   "buildTag": "latest",
   "meta": {
     "generatedBy": "Cursor with Grok 4.7"
   },
-  "categories": ["AI", "AUTOMATION", "DEVELOPER_TOOLS"],
+  "categories": ["AI", "AUTOMATION", "DEVELOPER_TOOLS", "MCP_SERVERS"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "defaultMemoryMbytes": 256,

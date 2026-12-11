@@ -199,14 +199,23 @@ describe('ai web markdown lead extractor', () => {
     assert.equal(actor.meta.generatedBy, 'Cursor with Grok 4.7');
     assert.equal(actor.dockerfile, '../Dockerfile');
     assert.equal(actor.usesStandbyMode, true);
+    assert.equal(actor.title, 'URL to Markdown & Lead Extractor MCP Server');
     assert.equal(actor.title.startsWith('URL to Markdown'), true);
-    assert.ok(actor.description.length <= 200);
+    assert.match(actor.title, /MCP Server/);
+    assert.ok(actor.title.length >= 40 && actor.title.length <= 50, String(actor.title.length));
+    assert.ok(actor.description.length > 0 && actor.description.length < 200, String(actor.description.length));
+    assert.equal(actor.description.includes('\u2014'), false);
+    assert.match(actor.description, /MCP server/);
+    assert.match(actor.description, /\$0\.0015 for a saved HTTP 200 page/);
+    assert.match(actor.description, /\$0 when nothing is saved/);
+    assert.match(actor.description, /no start event/);
+    assert.match(actor.description, /https:\/\/epistemedeus--ai-web-markdown-lead-extractor\.apify\.actor/);
     assert.equal(actor.minMemoryMbytes, 128);
     assert.equal(actor.maxMemoryMbytes, 512);
     assert.equal(actor.defaultMemoryMbytes, 256);
     assert.equal(actor.defaultRunOptions.memoryMbytes, 256);
     assert.ok(actor.defaultRunOptions.memoryMbytes <= actor.maxMemoryMbytes);
-    assert.deepEqual(actor.categories, ['AI', 'AUTOMATION', 'DEVELOPER_TOOLS']);
+    assert.deepEqual(actor.categories, ['AI', 'AUTOMATION', 'DEVELOPER_TOOLS', 'MCP_SERVERS']);
     assert.equal(JSON.parse(actor.exampleRunInput.body).url, 'https://example.com');
     assert.equal(input.schemaVersion, 1);
     assert.deepEqual(input.required, []);
@@ -259,6 +268,9 @@ describe('ai web markdown lead extractor', () => {
     assert.match(readme, /mcp\.apify\.com/);
     assert.match(readme.slice(0, 700), /https:\/\/mcp\.apify\.com\/\?tools=epistemedeus\/ai-web-markdown-lead-extractor/);
     assert.match(readme.slice(0, 700), /replaces the default/);
+    assert.match(readme.slice(0, 700), /1-click connect/);
+    assert.match(readme.slice(0, 700), /Live Standby HTTP: https:\/\/epistemedeus--ai-web-markdown-lead-extractor\.apify\.actor/);
+    assert.match(readme, /https:\/\/agents\.samedaydesk\.com\/md\//);
     assert.equal(readme.startsWith('# '), false);
   });
 
