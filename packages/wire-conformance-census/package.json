@@ -1,0 +1,29 @@
+{
+  "name": "@neomorphic/wire-conformance-census",
+  "version": "1.0.0",
+  "description": "Read-only census of public x402, MCP, MPP, and agent-card wire conformance.",
+  "type": "module",
+  "license": "(MIT OR CC0-1.0)",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "LICENSE-CC0",
+    "LICENSE-MIT",
+    "README.md",
+    "SHA256SUMS.json",
+    "data",
+    "schema",
+    "scripts",
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "census": "node scripts/run-census.mjs",
+    "test": "node --test test/ssrf.test.mjs test/fix-bundle.test.mjs test/verify.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
