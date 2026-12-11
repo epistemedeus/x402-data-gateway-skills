@@ -118,7 +118,7 @@ async function runWireChecks(call, manifest, options) {
   record(
     checks,
     "catalog",
-    catalog.status === 200 && catalogType.startsWith("application/ai-catalog+json") && String(catalogUrl).endsWith("/server-card"),
+    catalog.status === 200 && catalogType.startsWith("application/ai-catalog+json") && catalogJson?.specVersion === "0.9" && String(catalogUrl).endsWith("/server-card"),
     `status ${catalog.status}`,
   );
   const init = await call("POST", paths.mcpPath, {

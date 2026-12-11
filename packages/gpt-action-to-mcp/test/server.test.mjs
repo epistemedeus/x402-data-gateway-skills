@@ -86,7 +86,8 @@ test("streamable http server exposes discovery, hints, baggage, and payment", as
     const catalog = await httpCall(port, "GET", "/.well-known/ai-catalog.json");
     assert.equal(catalog.status, 200);
     assert.equal(catalog.headers["content-type"], "application/ai-catalog+json");
-    assert.equal(JSON.parse(catalog.body).specVersion, "1.0");
+    assert.equal(JSON.parse(catalog.body).specVersion, "0.9");
+    assert.equal(JSON.parse(card.body).specVersion, undefined);
     const old = await httpCall(port, "GET", "/.well-known/mcp/server-card.json");
     assert.equal(old.status, 404);
     const getMcp = await httpCall(port, "GET", "/mcp");

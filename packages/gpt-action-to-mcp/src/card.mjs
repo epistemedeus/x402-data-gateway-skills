@@ -59,7 +59,7 @@ export function buildServerCard(manifest) {
 
 export function buildCatalog(manifest) {
   return {
-    specVersion: "1.0",
+    specVersion: "0.9",
     entries: [
       {
         identifier: manifest.identifier,
