@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "samedaydesk": {
+      "url": "https://agents.samedaydesk.com/mcp"
+    },
+    "x402-mcp-3tool": {
+      "command": "npx",
+      "args": ["-y", "@neomorphic/x402-mcp-bridge", "--mode", "3tool"]
+    }
+  }
+}
