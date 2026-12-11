@@ -443,6 +443,38 @@ test("check-bots false skips bot requests and can still score 100", async () => 
   }
 });
 
+test("a body larger than the read cap keeps the HTTP status already received", async () => {
+  const site = await listen((req, res, url) => {
+    if (url.pathname !== "/") {
+      aGrade(req, res, url);
+      return;
+    }
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    const chunk = Buffer.alloc(1024, 0x61);
+    let sent = 0;
+    const write = () => {
+      while (sent < 160 * 1024) {
+        if (!res.write(chunk)) {
+          res.once("drain", write);
+          return;
+        }
+        sent += chunk.length;
+      }
+      res.end();
+    };
+    write();
+  });
+  try {
+    const result = await run({ url: site.url, allowLoopback: true, checkBots: false, stepSummary: false });
+    assert.equal(result.code, 0);
+    const origin = result.report.checks.find((item) => item.id === "origin");
+    assert.equal(origin.pass, true);
+    assert.match(origin.detail, /HTTP 200/);
+  } finally {
+    await site.close();
+  }
+});
+
 test("mapped and documentation addresses stay blocked", () => {
   assert.equal(assessAddress("::ffff:10.0.0.1").reason, "rfc1918");
   assert.equal(assessAddress("::ffff:169.254.169.254").reason, "link_local");

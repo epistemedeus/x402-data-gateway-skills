@@ -1,5 +1,7 @@
 # SameDayDesk Agent Skills
 
+[![SameDayDesk Wire score for agents.samedaydesk.com](https://samedaydesk.com/api/wire-repair/badge.svg?url=https%3A%2F%2Fagents.samedaydesk.com)](https://samedaydesk.com)
+
 Installable skills for discovering and using SameDayDesk's machine-commerce
 gateway. Read the [live HTTP action catalog](https://agents.samedaydesk.com/api/actions)
 for the current routes, prices and supported payment protocols. The selected
@@ -35,7 +37,7 @@ Run each command from the repository root. The `bin` name in a package is the sa
 
 ## Wire Check on every pull request
 
-`actions/wire-check` is a zero-dependency Node 22 action. It reads one public HTTPS URL and scores AI bot access (GPTBot, ClaudeBot, PerplexityBot), `llms.txt`, the MCP server card, the A2A agent card, and x402 or MPP payment signals. It sends GET only. It does not send cookies, tokens, or a request body.
+[`actions/wire-check`](actions/wire-check) is a zero-dependency Node 22 action. It reads one public HTTPS URL and scores AI bot access (GPTBot, ClaudeBot, PerplexityBot), `llms.txt`, the MCP server card, the A2A agent card, and x402 or MPP payment signals. It sends GET only. It does not send cookies, tokens, or a request body. [Wire Check lab](https://neomorphic.io/lab/wire-check). [SameDayDesk](https://samedaydesk.com).
 
 ```yaml
 - uses: epistemedeus/x402-data-gateway-skills/actions/wire-check@main
@@ -45,7 +47,7 @@ Run each command from the repository root. The `bin` name in a package is the sa
     check-bots: "true"
 ```
 
-`https://example.com` is a placeholder. The step summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose). Copy-paste configs for the keyless remote MCP (`https://agents.samedaydesk.com/mcp`) and the local 3-tool facade (`npx -y @neomorphic/x402-mcp-bridge --mode 3tool`) are in [examples/quickstarts](examples/quickstarts).
+`https://example.com` is a placeholder. The step summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose). The badge above is the live SameDayDesk score for `https://agents.samedaydesk.com`, and it opens [SameDayDesk](https://samedaydesk.com). `.github/workflows/wire-check.yml` runs this action on that gateway and on `https://samedaydesk.com` for pull requests, pushes to `main`, and every Monday at 16:17 UTC. `fail-below` is `0`, so the job records the grade and fails only when the action refuses the URL. Copy-paste configs for the keyless remote MCP (`https://agents.samedaydesk.com/mcp`) and the local 3-tool facade (`npx -y @neomorphic/x402-mcp-bridge --mode 3tool`) are in [examples/quickstarts](examples/quickstarts).
 
 Two commands install that door. `npx -y mcp-remote https://agents.samedaydesk.com/mcp` is the stdio shim. `npx -y @neomorphic/x402-mcp-bridge --mode 3tool` is the local Spend Guard facade. Streamable HTTP clients use one block with `"type": "streamable-http"` on that URL. The block is at the top of [packages/x402-mcp-bridge/README.md](packages/x402-mcp-bridge/README.md).
 
