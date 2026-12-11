@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agents",
+    "broadcast",
+    "by_failure_code",
+    "by_protocol",
+    "funnel",
+    "latency_ms",
+    "measured_at",
+    "read_only",
+    "receipt",
+    "response_hash",
+    "schema",
+    "score_max",
+    "score_min",
+    "score_sum",
+    "source",
+    "wall_clock_ms"
+  ],
+  "properties": {
+    "schema": { "const": "neomorphic.erc8004.wire-benchmark.v1" },
+    "measured_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$" },
+    "wall_clock_ms": { "type": "integer", "minimum": 0 },
+    "broadcast": { "const": false },
+    "read_only": { "const": true },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list_pages",
+        "list_rows",
+        "list_status",
+        "method",
+        "reported_agents",
+        "reported_chains",
+        "reported_feedbacks",
+        "reported_protocol_a2a",
+        "reported_protocol_mcp",
+        "reported_protocol_unknown",
+        "reported_validations",
+        "reported_validators",
+        "stats_bytes",
+        "stats_date",
+        "stats_sha256",
+        "stats_status"
+      ],
+      "properties": {
+        "method": { "const": "GET" },
+        "stats_status": { "const": 200 },
+        "stats_bytes": { "type": "integer", "minimum": 1 },
+        "stats_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "stats_date": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "reported_agents": { "type": "integer", "minimum": 0 },
+        "reported_feedbacks": { "type": "integer", "minimum": 0 },
+        "reported_validators": { "type": "integer", "minimum": 0 },
+        "reported_validations": { "type": "integer", "minimum": 0 },
+        "reported_chains": { "type": "integer", "minimum": 0 },
+        "reported_protocol_mcp": { "type": "integer", "minimum": 0 },
+        "reported_protocol_a2a": { "type": "integer", "minimum": 0 },
+        "reported_protocol_unknown": { "type": "integer", "minimum": 0 },
+        "list_pages": { "type": "integer", "minimum": 1 },
+        "list_rows": { "type": "integer", "minimum": 1 },
+        "list_status": { "const": 200 }
+      }
+    },
+    "funnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempted",
+        "checked",
+        "connect_failed",
+        "dns_unresolved",
+        "harvested",
+        "https_probes",
+        "non_http_uri",
+        "not_attempted",
+        "ssrf_blocked",
+        "timeout",
+        "tls_failed",
+        "unreachable"
+      ],
+      "properties": {
+        "harvested": { "type": "integer", "minimum": 100 },
+        "not_attempted": { "type": "integer", "minimum": 0 },
+        "attempted": { "type": "integer", "minimum": 100 },
+        "checked": { "type": "integer", "minimum": 0 },
+        "unreachable": { "type": "integer", "minimum": 0 },
+        "ssrf_blocked": { "type": "integer", "minimum": 0 },
+        "dns_unresolved": { "type": "integer", "minimum": 0 },
+        "tls_failed": { "type": "integer", "minimum": 0 },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "connect_failed": { "type": "integer", "minimum": 0 },
+        "non_http_uri": { "type": "integer", "minimum": 0 },
+        "https_probes": { "type": "integer", "minimum": 100 }
+      }
+    },
+    "score_sum": { "type": "integer", "minimum": 0 },
+    "score_min": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "score_max": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "by_failure_code": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "by_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a2a", "mcp", "mpp", "registration", "sep2127", "x402"],
+      "properties": {
+        "registration": { "$ref": "#/$defs/protocol" },
+        "sep2127": { "$ref": "#/$defs/protocol" },
+        "mcp": { "$ref": "#/$defs/protocol" },
+        "x402": { "$ref": "#/$defs/protocol" },
+        "mpp": { "$ref": "#/$defs/protocol" },
+        "a2a": { "$ref": "#/$defs/protocol" }
+      }
+    },
+    "latency_ms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max", "p50", "p95"],
+      "properties": {
+        "p50": { "type": "integer", "minimum": 0 },
+        "p95": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "receipt": { "type": "object" },
+    "response_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "agents": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_hash",
+          "earned",
+          "failure_codes",
+          "latency_ms",
+          "outcome",
+          "protocols",
+          "score",
+          "skip_reason",
+          "target_hash"
+        ],
+        "properties": {
+          "agent_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "target_hash": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "outcome": {
+            "enum": [
+              "checked",
+              "connect_failed",
+              "dns_unresolved",
+              "non_http_uri",
+              "not_attempted",
+              "ssrf_blocked",
+              "timeout",
+              "tls_failed"
+            ]
+          },
+          "skip_reason": {
+            "enum": [null, "deadline", "detail_unavailable", "host_cap", "no_uri"]
+          },
+          "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+          "latency_ms": { "type": "integer", "minimum": 0 },
+          "failure_codes": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+          },
+          "protocols": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["a2a", "mcp", "mpp", "registration", "sep2127", "x402"],
+            "properties": {
+              "registration": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "sep2127": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "mcp": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "x402": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "mpp": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "a2a": { "type": "integer", "minimum": 0, "maximum": 10 }
+            }
+          },
+          "earned": {
+            "type": "array",
+            "minItems": 18,
+            "maxItems": 18,
+            "items": { "type": "integer", "minimum": 0, "maximum": 20 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full", "points_sum"],
+      "properties": {
+        "points_sum": { "type": "integer", "minimum": 0 },
+        "full": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
