@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 1,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-invalid-gsc",
+  "note": "Synthetic fixture used to show a rejected shape.",
+  "hops": [
+    {
+      "hop_id": "hop-invalid-gsc",
+      "kind": "gsc_generative_ai",
+      "sequence": 1,
+      "synthetic": true,
+      "scope": "generativeAi",
+      "type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "dimension_list_source": "search_help_page",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "ctr"
+      ],
+      "position_included": false,
+      "query_dimension_included": false,
+      "split_control_found": false,
+      "counts": null,
+      "counts_are_measurements": false,
+      "page": "https://fixture.example/guide",
+      "surfaces_named": [
+        "AI Overviews",
+        "AI Mode"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_class": "fixture",
+  "demand_units": 0,
+  "revenue_units": 0,
+  "settlement_event_observed": false,
+  "journey_id": "fixture-invalid-settlement-values",
+  "note": "Synthetic fixture used to show rejected settlement values.",
+  "hops": [
+    {
+      "hop_id": "hop-invalid-values",
+      "kind": "settlement_shape",
+      "sequence": 1,
+      "synthetic": true,
+      "rail": "stripe",
+      "field_set": "charge",
+      "event_observed": false,
+      "values_included": true,
+      "http_header": null,
+      "public_fields": [
+        "id",
+        "object",
+        "amount",
+        "amount_captured",
+        "amount_refunded",
+        "currency",
+        "captured",
+        "paid",
+        "status",
+        "payment_intent",
+        "receipt_email",
+        "receipt_number",
+        "receipt_url",
+        "balance_transaction",
+        "created"
+      ]
+    }
+  ]
+}
