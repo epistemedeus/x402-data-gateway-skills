@@ -1,0 +1,14 @@
+name: neomorphic-commons
+type: remote
+meta:
+  category: developer-tools
+  tags:
+    - remote
+    - developer-tools
+about:
+  title: Neomorphic Commons
+  description: Search dated fixes and check public protocol endpoints.
+  icon: "https://www.google.com/s2/favicons?domain=neomorphic.io&sz=64"
+remote:
+  transport_type: streamable-http
+  url: https://api.neomorphic.io/commons/mcp

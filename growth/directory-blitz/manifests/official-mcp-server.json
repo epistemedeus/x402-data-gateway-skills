@@ -1,0 +1,89 @@
+{
+  "pr_submitted": false,
+  "posted": false,
+  "checked_at": "2026-12-11T15:43:05Z",
+  "publish_method": "cli-publish",
+  "schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "github_pr": null,
+  "do_not_post_this_file": "Each object in servers is already published. Do not POST this wrapper. Do not publish the same version again.",
+  "registry_status": {
+    "com.samedaydesk/task-evidence": {
+      "status": "active",
+      "statusChangedAt": "2026-10-10T11:03:41.415815Z",
+      "publishedAt": "2026-10-10T11:03:41.415815Z",
+      "updatedAt": "2026-10-10T11:03:41.415815Z",
+      "isLatest": true
+    },
+    "io.github.epistemedeus/neomorphic-commons": {
+      "status": "active",
+      "statusChangedAt": "2026-12-03T10:41:42.619366Z",
+      "publishedAt": "2026-12-03T10:41:42.619366Z",
+      "updatedAt": "2026-12-03T10:41:42.619366Z",
+      "isLatest": true
+    },
+    "io.github.epistemedeus/x402-data-gateway": {
+      "status": "active",
+      "statusChangedAt": "2026-10-31T07:04:24.988147Z",
+      "publishedAt": "2026-10-31T07:04:24.988147Z",
+      "updatedAt": "2026-10-31T07:04:24.988147Z",
+      "isLatest": true
+    }
+  },
+  "repository_url_note": "https://github.com/epistemedeus/neomorphic-io returned HTTP 404 on this read. The server object still copies the registry row, including that URL.",
+  "servers": [
+    {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "com.samedaydesk/task-evidence",
+      "description": "Readiness checks, a paid Fix Pack, TaskMarket reads, and caller-declared funnel evidence.",
+      "title": "SameDayDesk agent tools",
+      "repository": {
+        "url": "https://github.com/epistemedeus/samedaydesk",
+        "source": "github",
+        "id": "1275235172"
+      },
+      "version": "1.2.0",
+      "websiteUrl": "https://samedaydesk.com",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://samedaydesk.com/mcp"
+        }
+      ]
+    },
+    {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.epistemedeus/neomorphic-commons",
+      "description": "Search dated fixes and check public x402, MPP, MCP, and A2A endpoints.",
+      "title": "Neomorphic Commons",
+      "repository": {
+        "url": "https://github.com/epistemedeus/neomorphic-io",
+        "source": "github"
+      },
+      "version": "1.0.0",
+      "websiteUrl": "https://neomorphic.io/commons/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://api.neomorphic.io/commons/mcp"
+        }
+      ]
+    },
+    {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "io.github.epistemedeus/x402-data-gateway",
+      "description": "Agent tools for discovery, payment safety, data extraction, and DeFi.",
+      "repository": {
+        "url": "https://github.com/epistemedeus/x402-url-extractor",
+        "source": "github"
+      },
+      "version": "1.23.55",
+      "websiteUrl": "https://agents.samedaydesk.com/",
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://agents.samedaydesk.com/mcp"
+        }
+      ]
+    }
+  ]
+}
