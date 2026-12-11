@@ -1,0 +1,68 @@
+name: Convert OpenAPI action
+description: Convert an OpenAPI action document into a Streamable HTTP MCP server.
+inputs:
+  schema:
+    description: Path to the OpenAPI document, relative to the caller workspace
+    required: true
+  out:
+    description: Output directory, relative to the caller workspace
+    required: true
+  public-url:
+    description: Public HTTPS URL of the MCP endpoint
+    required: false
+    default: https://example.com/mcp
+  name:
+    description: Reverse-DNS server name
+    required: false
+    default: io.neomorphic/gpt-action
+  price:
+    description: Optional price in USD, from 0.01 through 349
+    required: false
+    default: ""
+  network:
+    description: CAIP-2 network for the exact offer
+    required: false
+    default: ""
+  asset:
+    description: Asset identifier for the offer
+    required: false
+    default: ""
+  mpp:
+    description: Include a Tempo MPP offer
+    required: false
+    default: "false"
+  mpp-network:
+    description: CAIP-2 network for the MPP offer
+    required: false
+    default: ""
+  conformance-receipt:
+    description: Public HTTPS URL of a seller-pull conformance receipt
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Convert
+      shell: bash
+      env:
+        SCHEMA: ${{ inputs.schema }}
+        OUT: ${{ inputs.out }}
+        PUBLIC_URL: ${{ inputs.public-url }}
+        SERVER_NAME: ${{ inputs.name }}
+        PRICE: ${{ inputs.price }}
+        NETWORK: ${{ inputs.network }}
+        ASSET: ${{ inputs.asset }}
+        MPP: ${{ inputs.mpp }}
+        MPP_NETWORK: ${{ inputs.mpp-network }}
+        RECEIPT: ${{ inputs.conformance-receipt }}
+      run: |
+        set -euo pipefail
+        ACTION="${{ github.action_path }}"
+        npm ci --omit=dev --ignore-scripts --prefix "$ACTION"
+        args=(convert --schema "$SCHEMA" --out "$OUT" --public-url "$PUBLIC_URL" --name "$SERVER_NAME")
+        if [ -n "$PRICE" ]; then args+=(--price "$PRICE"); fi
+        if [ -n "$NETWORK" ]; then args+=(--network "$NETWORK"); fi
+        if [ -n "$ASSET" ]; then args+=(--asset "$ASSET"); fi
+        if [ "$MPP" = "true" ]; then args+=(--mpp --mpp-network "$MPP_NETWORK"); fi
+        if [ -n "$RECEIPT" ]; then args+=(--conformance-receipt "$RECEIPT"); fi
+        node "$ACTION/bin/gpt-action-to-mcp.mjs" "${args[@]}"
