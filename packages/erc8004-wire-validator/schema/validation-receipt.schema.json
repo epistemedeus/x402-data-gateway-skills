@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checks", "failure_codes", "protocols", "schema", "score", "tag", "target_hash"],
+  "properties": {
+    "schema": { "const": "neomorphic.erc8004.wire-validation.v1" },
+    "tag": { "const": "wire-conformance-v1" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "target_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "checks": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["earned", "id", "max", "pass"],
+        "properties": {
+          "id": { "type": "string", "minLength": 3, "maxLength": 64 },
+          "max": { "type": "integer", "minimum": 0, "maximum": 20 },
+          "earned": { "type": "integer", "minimum": 0, "maximum": 20 },
+          "pass": { "type": "boolean" }
+        }
+      }
+    },
+    "failure_codes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+    },
+    "protocols": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a2a", "mcp", "mpp", "registration", "sep2127", "x402"],
+      "properties": {
+        "registration": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "sep2127": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "mcp": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "x402": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "mpp": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "a2a": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    }
+  }
+}
