@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+
+const COMPETITOR_NAMES = [
+  String.fromCharCode(104, 121, 114, 111, 115),
+  String.fromCharCode(112, 101, 101, 99),
+  String.fromCharCode(112, 114, 111, 102, 111, 117, 110, 100),
+  String.fromCharCode(112, 111, 115, 116, 104, 111, 103),
+];
 
 import {
   FORBIDDEN_PII_KEYS,
@@ -562,12 +570,6 @@ test("package copy stays plain ASCII without price leaks or non-canonical contac
     ["support", "ein.llc"].join("@"),
     ["$", "49"].join(""),
   ];
-  const vendorNames = [
-    String.fromCharCode(104, 121, 114, 111, 115),
-    String.fromCharCode(112, 101, 101, 99),
-    String.fromCharCode(112, 114, 111, 102, 111, 117, 110, 100),
-    String.fromCharCode(112, 111, 115, 116, 104, 111, 103),
-  ];
   for (const path of files) {
     const text = readFileSync(path);
     assert.equal(text.includes(Buffer.from([0xe2, 0x80, 0x94])), false, path);
@@ -584,8 +586,57 @@ test("package copy stays plain ASCII without price leaks or non-canonical contac
   for (const path of owned) {
     const source = readFileSync(path, "utf8").toLowerCase();
     assert.equal(/^[\u0000-\u007f]*$/.test(source), true, path);
-    for (const name of vendorNames) assert.equal(source.includes(name), false, path);
+    for (const name of COMPETITOR_NAMES) assert.equal(source.includes(name), false, path);
   }
+});
+
+test("npm pack ships only competitor-free public files", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const raw = execFileSync(
+    "npm",
+    ["pack", "--dry-run", "--json", "--ignore-scripts"],
+    {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...process.env, npm_config_loglevel: "error" },
+    },
+  );
+  const start = raw.indexOf("[");
+  const parsed = JSON.parse(start === -1 ? raw : raw.slice(start));
+  const entry = Array.isArray(parsed) ? parsed[0] : parsed;
+  const files = entry.files.map((file) => String(file.path).replace(/^\.?\//, "").replace(/^package\//, ""));
+  const exact = new Set([
+    "agentic-attribution.mjs",
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "bench/benchmark.py",
+    "bench/test_benchmark.py",
+  ]);
+  const blocked = [
+    "ARCHITECT.md",
+    "EVIDENCE.md",
+    "bench/live_receipt.py",
+    "receipts/ci-receipt.json",
+    "receipts/live-fetch-receipt.json",
+  ];
+  assert.ok(files.length > 0);
+  for (const rel of blocked) assert.equal(files.includes(rel), false, rel);
+  for (const rel of files) {
+    const allowed = exact.has(rel)
+      || rel.startsWith("schema/")
+      || rel.startsWith("fixtures/")
+      || rel.startsWith("test/");
+    assert.equal(allowed, true, rel);
+    assert.equal(rel.startsWith("receipts/"), false, rel);
+    const text = readFileSync(join(root, rel)).toString("utf8").toLowerCase();
+    for (const name of COMPETITOR_NAMES) {
+      assert.equal(text.includes(name), false, `${rel} mentions ${name}`);
+    }
+  }
+  for (const rel of exact) assert.equal(files.includes(rel), true, rel);
+  assert.equal(files.includes("schema/agentic-attribution-journey.schema.json"), true);
+  assert.equal(files.includes("test/agentic-attribution.test.mjs"), true);
 });
 
 function walk(dir, out) {

@@ -15,14 +15,12 @@
     "agentic-attribution.mjs",
     "LICENSE",
     "README.md",
-    "ARCHITECT.md",
-    "EVIDENCE.md",
     "package.json",
     "schema",
     "fixtures",
-    "bench",
-    "receipts",
-    "test"
+    "test",
+    "bench/benchmark.py",
+    "bench/test_benchmark.py"
   ],
   "scripts": {
     "test": "node --test test/"
