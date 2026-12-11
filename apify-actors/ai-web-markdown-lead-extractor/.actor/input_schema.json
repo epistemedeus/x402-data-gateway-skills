@@ -6,7 +6,7 @@
     "urls": {
       "title": "HTTPS URLs",
       "type": "array",
-      "description": "Public HTTPS pages to fetch. Company homepages, pricing pages, and docs all work. Maximum 500 URLs per run. HTTP and private hosts are skipped.",
+      "description": "Public HTTPS pages to fetch. Example: https://neomorphic.io. Maximum 500 URLs per run. A failed, blocked, or invalid URL is saved with charged set to false. If every URL fails that way, the run charges nothing and does not succeed.",
       "editor": "stringList",
       "prefill": ["https://neomorphic.io", "https://samedaydesk.com"],
       "minItems": 1,

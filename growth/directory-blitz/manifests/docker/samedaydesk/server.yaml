@@ -1,0 +1,14 @@
+name: samedaydesk
+type: remote
+meta:
+  category: developer-tools
+  tags:
+    - remote
+    - developer-tools
+about:
+  title: SameDayDesk
+  description: Free route check, a paid Fix Pack, and TaskMarket reads.
+  icon: "https://samedaydesk.com/favicon.ico"
+remote:
+  transport_type: streamable-http
+  url: https://samedaydesk.com/mcp

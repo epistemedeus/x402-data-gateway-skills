@@ -3,6 +3,19 @@
   "version": "0.1.0",
   "description": "Convert an OpenAPI action document into a Streamable HTTP MCP server.",
   "license": "MIT",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "keywords": [
+    "openapi",
+    "mcp",
+    "streamable-http",
+    "github-action",
+    "converter"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epistemedeus/x402-data-gateway-skills.git",
+    "directory": "packages/gpt-action-to-mcp"
+  },
   "type": "module",
   "bin": {
     "gpt-action-to-mcp": "./bin/gpt-action-to-mcp.mjs"

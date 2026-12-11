@@ -99,14 +99,18 @@ describe('ai web markdown lead extractor', () => {
         maxConcurrency: 2,
       }, runtime, { allowLoopback: true });
       const charged = runtime.dataset.filter((item) => item.charged);
-      assert.equal(charged.length, 3);
+      assert.equal(charged.length, 1);
       assert.deepEqual(runtime.charges.map((charge) => charge.eventName), [
         'actor-start',
         'page-extracted',
-        'page-extracted',
-        'page-extracted',
       ]);
-      assert.equal(runtime.totalChargedUsd(), 0.011);
+      assert.equal(runtime.totalChargedUsd(), 0.007);
+      const schema = JSON.parse(await readFile(join(actorDir, '.actor/dataset_schema.json'), 'utf8'));
+      const allowed = Object.keys(schema.fields.properties).sort();
+      for (const item of runtime.dataset) {
+        assert.deepEqual(Object.keys(item).sort(), allowed);
+        assert.equal(schema.fields.required.includes('charged'), true);
+      }
       const home = runtime.dataset.find((item) => item.url.endsWith('/go'));
       assert.equal(home.status, 200);
       assert.equal(home.title, 'Acme Widgets');
@@ -131,14 +135,15 @@ describe('ai web markdown lead extractor', () => {
       assert.equal(home.agentReadiness.aiCatalog.status, 404);
       const missing = runtime.dataset.find((item) => item.url.endsWith('/missing'));
       assert.equal(missing.status, 404);
-      assert.equal(missing.charged, true);
+      assert.equal(missing.error, null);
+      assert.equal(missing.charged, false);
       const stolen = runtime.dataset.find((item) => item.url.endsWith('/steal'));
       assert.equal(stolen.error, 'private_host');
-      assert.equal(stolen.charged, true);
+      assert.equal(stolen.charged, false);
       assert.equal(runtime.dataset.find((item) => item.url.startsWith('http://example.com')).error, 'https_required');
       assert.equal(runtime.dataset.find((item) => item.url.includes('user:pass')).error, 'credentials_in_url');
       assert.equal(runtime.dataset.find((item) => item.url.includes('10.1.1.1')).error, 'private_host');
-      assert.equal(runtime.dataset.filter((item) => item.error && !item.charged).length, 3);
+      assert.equal(runtime.dataset.filter((item) => item.error && !item.charged).length, 4);
     } finally {
       await new Promise((resolve) => server.close(resolve));
     }
@@ -200,8 +205,14 @@ describe('ai web markdown lead extractor', () => {
     assert.equal(dataset.views.overview.display.component, 'table');
     assert.equal(pricing['actor-start'].eventPriceUsd, 0.005);
     assert.equal(pricing['actor-start'].isOneTimeEvent, true);
+    assert.match(pricing['actor-start'].eventDescription, /empty run/i);
     assert.equal(pricing['page-extracted'].eventPriceUsd, 0.002);
+    assert.ok(pricing['page-extracted'].eventPriceUsd >= 0.0015);
+    assert.ok(pricing['page-extracted'].eventPriceUsd <= 0.002);
     assert.equal(pricing['page-extracted'].isPrimaryEvent, true);
+    assert.match(pricing['page-extracted'].eventDescription, /free/i);
+    assert.equal(dataset.fields.additionalProperties, false);
+    assert.deepEqual(dataset.fields.required, Object.keys(dataset.fields.properties));
     const files = await walk(actorDir);
     const banned = ['\u2014', '\u2013', `${String.fromCharCode(36)}49`, `OG${'-'}5`, `OG${'5'}`];
     for (const file of files) {
@@ -209,10 +220,61 @@ describe('ai web markdown lead extractor', () => {
       for (const token of banned) assert.equal(text.includes(token), false, `${file} contains ${token}`);
     }
     const readme = await readFile(join(actorDir, 'README.md'), 'utf8');
+    assert.match(readme, /Empty run, no charge/);
+    assert.match(readme, /\$0\.0015 to \$0\.002/);
     assert.match(readme, /https:\/\/samedaydesk\.com/);
     assert.match(readme, /https:\/\/neomorphic\.io/);
     assert.match(readme, /mcp\.apify\.com/);
     assert.equal(readme.startsWith('# '), false);
+  });
+
+  it('charges nothing and fails when every URL is invalid, blocked, or unsuccessful', async () => {
+    const server = await listen((_req, res) => {
+      res.writeHead(403, { 'content-type': 'text/plain' });
+      res.end('blocked');
+    });
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const runtime = await localRuntime();
+      await assert.rejects(
+        () => run({
+          urls: [
+            `${base}/blocked`,
+            'https://10.1.1.1/internal',
+            'http://example.com/plain',
+            'not a url',
+          ],
+        }, runtime, { allowLoopback: true }),
+        /Empty run is free/,
+      );
+      assert.equal(runtime.charges.length, 0);
+      assert.equal(runtime.totalChargedUsd(), 0);
+      assert.equal(runtime.dataset.length, 4);
+      assert.equal(runtime.dataset.every((item) => item.charged === false), true);
+      assert.equal(runtime.dataset.find((item) => item.url.endsWith('/blocked')).status, 403);
+      const schema = JSON.parse(await readFile(join(actorDir, '.actor/dataset_schema.json'), 'utf8'));
+      const allowed = Object.keys(schema.fields.properties).sort();
+      for (const item of runtime.dataset) {
+        assert.deepEqual(Object.keys(item).sort(), allowed);
+        for (const key of schema.fields.required) assert.equal(Object.hasOwn(item, key), true);
+      }
+      const storage = await mkdtemp(join(tmpdir(), 'lead-extractor-empty-'));
+      try {
+        const result = await runMain({
+          urls: ['https://192.168.0.8/secret', 'http://example.com/plain'],
+        }, storage);
+        assert.notEqual(result.code, 0);
+        const charges = JSON.parse(await readFile(join(storage, 'datasets/default/charges.json'), 'utf8'));
+        const items = JSON.parse(await readFile(join(storage, 'datasets/default/items.json'), 'utf8'));
+        assert.deepEqual(charges, []);
+        assert.equal(items.length, 2);
+        assert.equal(items.every((item) => item.charged === false), true);
+      } finally {
+        await rm(storage, { recursive: true, force: true });
+      }
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
   });
 
   it('runs the entrypoint against the local server and writes the dataset', async () => {

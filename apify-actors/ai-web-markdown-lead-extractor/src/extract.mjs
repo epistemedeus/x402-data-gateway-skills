@@ -27,6 +27,40 @@ const TECH_NEEDLES = [
 ];
 
 const PAGE_EVENT = 'page-extracted';
+const START_EVENT = 'actor-start';
+
+export const OUTPUT_KEYS = [
+  'url',
+  'finalUrl',
+  'status',
+  'title',
+  'metaDescription',
+  'canonicalUrl',
+  'markdown',
+  'wordCount',
+  'jsonLd',
+  'emails',
+  'socialLinks',
+  'contactLinks',
+  'pricingSignals',
+  'techSignals',
+  'agentReadiness',
+  'charged',
+  'error',
+];
+
+export function isValidExtraction(item) {
+  return item?.error == null
+    && Number.isInteger(item.status)
+    && item.status >= 200
+    && item.status < 300;
+}
+
+export function toDatasetItem(item) {
+  const out = {};
+  for (const key of OUTPUT_KEYS) out[key] = item[key];
+  return out;
+}
 
 export function clampInt(value, fallback, min, max) {
   const number = Number(value);
@@ -348,6 +382,10 @@ function roomFor(result, eventName) {
   return typeof room === 'number' ? room : Number.POSITIVE_INFINITY;
 }
 
+async function save(runtime, item) {
+  await runtime.pushData(toDatasetItem(item));
+}
+
 export async function run(input, runtime, options = {}) {
   const fetchOptions = {
     fetchImpl: options.fetchImpl || globalThis.fetch,
@@ -362,41 +400,62 @@ export async function run(input, runtime, options = {}) {
     extractTechSignals: input?.extractTechSignals !== false,
     maxConcurrency: clampInt(input?.maxConcurrency, 5, 1, 10),
   };
-  const started = await runtime.charge({ eventName: 'actor-start', idempotencyKey: 'actor-start' });
-  if (started.chargedCount !== 1) {
-    runtime.log.warning('Spending limit is below the actor start price. No pages were fetched.');
-    return;
-  }
   const planned = [];
   for (const raw of accepted) {
     const classified = classifyUrl(raw, fetchOptions);
     if (!classified.ok) {
       const item = baseItem(raw);
       item.error = classified.reason;
-      await runtime.pushData(item);
+      await save(runtime, item);
       continue;
     }
     planned.push(classified.url.href);
   }
   runtime.log.info(`Fetching ${planned.length} pages.`);
-  let budget = started;
+  let budget = null;
+  let started = false;
+  let validPages = 0;
   let index = 0;
   while (index < planned.length) {
-    const room = roomFor(budget, PAGE_EVENT);
-    if (room < 1) break;
-    const size = Math.min(settings.maxConcurrency, planned.length - index, room);
+    const room = started ? roomFor(budget, PAGE_EVENT) : Number.POSITIVE_INFINITY;
+    if (started && room < 1) break;
+    const size = Math.min(settings.maxConcurrency, planned.length - index, started ? room : settings.maxConcurrency);
     const wave = planned.slice(index, index + size);
     index += wave.length;
     const items = await Promise.all(wave.map((url) => extractPage(url, settings, fetchOptions)));
     for (const item of items) {
+      if (!isValidExtraction(item)) {
+        item.charged = false;
+        await save(runtime, item);
+        continue;
+      }
+      if (!started) {
+        if (typeof runtime.canAfford === 'function' && !runtime.canAfford([START_EVENT, PAGE_EVENT])) {
+          runtime.log.warning('Spending limit is below the start price plus one valid page. No pages were billed.');
+          return;
+        }
+        const start = await runtime.charge({ eventName: START_EVENT, idempotencyKey: START_EVENT });
+        if (start.chargedCount !== 1) {
+          runtime.log.warning('Spending limit is below the start price plus one valid page. No pages were billed.');
+          return;
+        }
+        started = true;
+        budget = start;
+      }
+      if (roomFor(budget, PAGE_EVENT) < 1) return;
       const charge = await runtime.charge({
         eventName: PAGE_EVENT,
         idempotencyKey: `page:${item.finalUrl || item.url}`,
       });
-      item.charged = charge.chargedCount === 1;
-      await runtime.pushData(item);
+      if (charge.chargedCount !== 1) return;
+      item.charged = true;
+      validPages += 1;
+      await save(runtime, item);
       budget = charge;
-      if (charge.chargedCount !== 1 || roomFor(charge, PAGE_EVENT) < 1) return;
+      if (roomFor(charge, PAGE_EVENT) < 1) return;
     }
+  }
+  if (validPages === 0) {
+    throw new Error('No valid pages were extracted. Empty run is free.');
   }
 }
