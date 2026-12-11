@@ -1,0 +1,199 @@
+{
+  "document": "cross-protocol-benchmark",
+  "license": "CC0-1.0",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-11",
+  "erc8004": {
+    "validators": 0,
+    "validations": 0,
+    "observations": [
+      {
+        "observed_at": "2026-12-11T10:46:39Z",
+        "date_header": "Fri, 11 Dec 2026 10:46:39 GMT",
+        "endpoint": "https://api.8004scan.io/api/v1/stats/global",
+        "http_status": 200,
+        "body_bytes": 20997,
+        "agents": 2590297,
+        "feedbacks": 5593102,
+        "users": 3696400,
+        "validators": 0,
+        "validations": 0,
+        "chains": 60,
+        "chain_agent_sum": 2574112,
+        "protocol_distribution": {
+          "a2a": 1707902,
+          "mcp": 56596,
+          "unknown": 825799
+        }
+      },
+      {
+        "observed_at": "2026-12-11T10:50:18Z",
+        "date_header": "Fri, 11 Dec 2026 10:50:18 GMT",
+        "endpoint": "https://8004scan.io/api/v1/public/stats",
+        "http_status": 200,
+        "agents": 2590303,
+        "feedbacks": 5593102,
+        "users": 3696408,
+        "validators": 0,
+        "validations": 0
+      },
+      {
+        "observed_at": "2026-12-11T10:56:17Z",
+        "date_header": "Fri, 11 Dec 2026 10:56:17 GMT",
+        "endpoint": "https://api.8004scan.io/api/v1/stats/global",
+        "http_status": 200,
+        "agents": 2590317,
+        "feedbacks": 5593104,
+        "users": 3696425,
+        "validators": 0,
+        "validations": 0,
+        "endpoints_matched": true
+      }
+    ]
+  },
+  "mpp": {
+    "endpoint": "https://mpp.dev/api/services",
+    "observed_at": "2026-12-11T10:58:04Z",
+    "date_header": "Fri, 11 Dec 2026 10:58:04 GMT",
+    "http_status": 200,
+    "body_bytes": 591738,
+    "body_sha256": "80993d7c3c67d9b5f8f0376dba23698652c5f57ea9565ec87730cdc5fee148a0",
+    "version": 1,
+    "services": 141,
+    "services_with_dates": 0,
+    "baseline_2026_12_04": {
+      "services": 144,
+      "body_bytes": 595961,
+      "body_sha256": "d763c3dd33f45c280298eabc6b4f9a9470ef94a18404cff18a17f9412218f0ea"
+    }
+  },
+  "bazaar": {
+    "endpoint": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+    "x402_version": 2,
+    "ignored_limit_query": true,
+    "page_limit": 20,
+    "page_offset": 0,
+    "reads": [
+      {
+        "observed_at": "2026-12-11T10:46:39Z",
+        "resources": 48528
+      },
+      {
+        "observed_at": "2026-12-11T10:56:18Z",
+        "date_header": "Fri, 11 Dec 2026 10:56:18 GMT",
+        "resources": 48532
+      }
+    ],
+    "resources": 48532,
+    "seller_discovery_doc": {
+      "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+      "observed_at": "2026-12-11T10:57:38Z",
+      "http_status": 200,
+      "bytes": 21350,
+      "sha256": "d86f15e66859132acdeb225fdb5a36e159f6b3d376143a98d01902e624590fb9",
+      "bytes_on_2026_12_10": 20969,
+      "sha256_on_2026_12_10": "99a1952e9da6b848f948b7cfff4a739b136456aa2e9320454682a4ed0c287c81",
+      "evict_count": 0,
+      "breaking_count": 0
+    },
+    "bazaar_extension_doc": {
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "observed_at": "2026-12-11T10:57:52Z",
+      "http_status": 200,
+      "bytes": 25617,
+      "sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+      "unchanged_from": "2026-12-10"
+    }
+  },
+  "mcp_registry": {
+    "endpoint": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "page_length_is_not_the_census": true,
+    "limit_1_metadata_count": 1,
+    "limit_1_next_cursor_present": true,
+    "limit_1_observed_at": "2026-12-11T10:46:39Z",
+    "dec10_full_walk_total_not_recounted": 82270,
+    "partial_walk_rows": 400,
+    "partial_walk_stamped_2026_12_11": 89,
+    "partial_walk_stamped_2026_12_10": 311,
+    "partial_walk_next_cursor_present": true,
+    "updated_since_2026_12_11_sample_rows": 10,
+    "updated_since_2026_12_11_all_stamped_that_day": true,
+    "updated_since_2026_12_11_next_cursor_present": true,
+    "updated_since_2026_12_11_observed_at": "2026-12-11T10:57:29Z"
+  },
+  "conformance_index": {
+    "endpoint": "https://api.neomorphic.io/api/lab/v1/conformance-index",
+    "schema_name": "neomorphic.lab.conformance-index.v1",
+    "artifact": "2026-12-03-v4",
+    "index_date": "2026-12-03",
+    "generated_at": "2026-12-03T08:46:20Z",
+    "refetched_at": "2026-12-11T11:16:26Z",
+    "date_header": "Fri, 11 Dec 2026 11:16:26 GMT",
+    "http_status": 200,
+    "body_bytes": 28254,
+    "body_sha256": "427ba79595a98b4c1e6d778906a242cf7cb8a0293744e8b4d0a892d00375b297",
+    "entries": 386,
+    "http_status_observed": 383,
+    "measured": 386,
+    "pass": 117,
+    "warn": 112,
+    "fail": 157,
+    "delta": {
+      "before_targets": 254,
+      "after_targets": 386,
+      "added_targets": 132,
+      "baseline_date": "2026-12-03"
+    },
+    "bazaar_header_ready": {
+      "http_402": 133,
+      "ready": 127,
+      "not_ready": 6,
+      "percent": 95.5
+    },
+    "by_protocol": {
+      "x402": {
+        "measured": 139,
+        "pass": 24,
+        "warn": 1,
+        "fail": 114,
+        "fail_percent": 82.0
+      },
+      "mcp": {
+        "measured": 117,
+        "pass": 30,
+        "warn": 82,
+        "fail": 5,
+        "fail_percent": 4.3
+      },
+      "a2a": {
+        "measured": 95,
+        "pass": 63,
+        "warn": 6,
+        "fail": 26,
+        "fail_percent": 27.4
+      },
+      "storefront": {
+        "measured": 35,
+        "pass": 0,
+        "warn": 23,
+        "fail": 12,
+        "fail_percent": 34.3
+      }
+    },
+    "mcp_initialize": {
+      "accepted": 38,
+      "protocol_version": "2025-03-26",
+      "tools_call_sent": false,
+      "paid": false
+    },
+    "webmcp": {
+      "fetched": 100,
+      "live_http_200": 89,
+      "canonical_document": 2,
+      "deprecated_navigator": 0,
+      "both": 5,
+      "absent": 82,
+      "unimplemented_percent": 92.1
+    }
+  }
+}
