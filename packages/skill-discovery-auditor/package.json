@@ -1,0 +1,31 @@
+{
+  "name": "@neomorphic/skill-discovery-auditor",
+  "version": "0.1.0",
+  "description": "Read-only auditor for ClawHub category slugs, skill installability, and Context7 snippet density.",
+  "license": "MIT OR CC0-1.0",
+  "author": "Neomorphic <contact@neomorphic.io>",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "skill-discovery-auditor": "bin/skill-discovery-auditor.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "files": [
+    "LICENSE-CC0",
+    "LICENSE-MIT",
+    "README.md",
+    "SHA256SUMS.json",
+    "bin",
+    "data",
+    "schema",
+    "scripts",
+    "src"
+  ],
+  "scripts": {
+    "snapshot": "node scripts/run-snapshot.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
