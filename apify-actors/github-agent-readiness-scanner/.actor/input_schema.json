@@ -6,7 +6,7 @@
     "repos": {
       "title": "Repositories",
       "type": "array",
-      "description": "GitHub repositories as owner/repo or as https://github.com/owner/repo URLs. Maximum 100 per run. Private repositories need a token that can read them.",
+      "description": "GitHub repositories as owner/repo or as https://github.com/owner/repo URLs. Maximum 100 per run. Private repositories need a token that can read them. A line that is not a repository is saved free. If zero repositories are scanned, the run charges $0 and does not succeed.",
       "editor": "stringList",
       "prefill": ["epistemedeus/x402-data-gateway-skills"],
       "minItems": 1,

@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "github-agent-readiness-scanner",
   "title": "GitHub Agent Readiness Scanner",
-  "description": "Score public GitHub repositories for MCP server files, GPT Action manifests, secret-shaped text, license, and agent discovery files.",
+  "description": "Score public GitHub repositories for AGENTS.md, CLAUDE.md, MCP manifests (server.json, glama.json, smithery.yaml), llms.txt over 100,000 bytes, and /.well-known/ agent discovery files. $0.005 per scanned repository. No start fee. An empty run costs $0. A failing check links to a published SameDayDesk repair.",
   "version": "0.1",
   "buildTag": "latest",
   "meta": {

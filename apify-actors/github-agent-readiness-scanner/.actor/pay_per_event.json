@@ -1,15 +1,8 @@
 {
-  "actor-start": {
-    "eventTitle": "Actor start",
-    "eventDescription": "Charged once when the run starts with at least one repository.",
-    "eventPriceUsd": 0.01,
-    "isOneTimeEvent": true,
-    "isPrimaryEvent": false
-  },
   "repo-scanned": {
     "eventTitle": "Repository scanned",
-    "eventDescription": "Charged once for each repository scanned and written to the dataset. 1,000 repositories cost $15.00.",
-    "eventPriceUsd": 0.015,
+    "eventDescription": "Charged once for each repository whose GitHub metadata was read and saved. Invalid owner/repo lines are free. An empty run, with zero repositories scanned, charges $0. This Actor does not charge actor-start, apify-actor-start, or apify-default-dataset-item. The price is $0.005 per repository. 1,000 repositories cost $5.00.",
+    "eventPriceUsd": 0.005,
     "isOneTimeEvent": false,
     "isPrimaryEvent": true
   }
