@@ -1,0 +1,861 @@
+{
+  "stats_global": {
+    "name": "scan-stats-global",
+    "method": "GET",
+    "url": "https://api.8004scan.io/api/v1/stats/global",
+    "final_url": "https://api.8004scan.io/api/v1/stats/global",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+    "bytes": 20999,
+    "sha256": "22e865119a979959c34adcc522b242e258588600d09427019affded7726832e5",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 0
+  },
+  "stats_public": {
+    "name": "scan-public-stats",
+    "method": "GET",
+    "url": "https://8004scan.io/api/v1/public/stats",
+    "final_url": "https://8004scan.io/api/v1/public/stats",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+    "bytes": 21113,
+    "sha256": "0500f8332c5ea31910df48b75e8f95d67b040f62a609584711de04d9d18c3c3f",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 0
+  },
+  "stats_www_redirect": {
+    "name": "scan-www-public-stats",
+    "method": "GET",
+    "url": "https://www.8004scan.io/api/v1/public/stats",
+    "final_url": "https://8004scan.io/api/v1/public/stats",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+    "bytes": 21113,
+    "sha256": "a0e2b4ba3db29803637bd97e5a23a6f553f0a3a1e956d89fc2c7acaf44f73625",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 1
+  },
+  "head_stats": {
+    "name": "head-scan-stats",
+    "method": "HEAD",
+    "url": "https://api.8004scan.io/api/v1/stats/global",
+    "final_url": "https://api.8004scan.io/api/v1/stats/global",
+    "status": 405,
+    "date": "Fri, 11 Dec 2026 14:17:40 GMT",
+    "bytes": 1466,
+    "sha256": "a77461eac3cbda2df85bb2a5d015e793076893a9dd91a82d8a7e2c3b56c2769d",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 0
+  },
+  "counts": {
+    "total_agents": 2590712,
+    "total_users": 3696908,
+    "total_validators": 0,
+    "total_feedbacks": 5593162,
+    "total_validations": 0,
+    "daily_new_agents": 7892,
+    "daily_new_users": 3629,
+    "daily_feedbacks": 568037,
+    "daily_validations": 0,
+    "average_feedback_score": 98.3736444575742,
+    "average_validation_score": null,
+    "protocol_distribution": {
+      "mcp": 56600,
+      "a2a": 1708121,
+      "unknown": 825977
+    },
+    "registration_stats": {
+      "total": 4822,
+      "resolved": 4306,
+      "unresolved": 516,
+      "owner_verified": 2953,
+      "reciprocal_verified": 301
+    },
+    "public_meta_version": "1.0.0",
+    "public_meta_timestamp": "2026-12-11T14:17:36.712Z",
+    "chain_count": 60,
+    "chain_agent_sum": 2574513,
+    "chain_feedback_sum": 5592865,
+    "chain_mcp_sum": 56584,
+    "chain_a2a_sum": 1708107,
+    "chain_oasf_sum": 19372,
+    "mainnet_agents": 2232030,
+    "testnet_agents": 342483
+  },
+  "top_chains": [
+    {
+      "chain_id": 8453,
+      "name": "Base",
+      "is_testnet": false,
+      "total_agents": 1139640,
+      "total_feedbacks": 661863,
+      "mcp_agents": 5492,
+      "a2a_agents": 1081612,
+      "oasf_agents": 1344
+    },
+    {
+      "chain_id": 5042,
+      "name": "Arc Mainnet",
+      "is_testnet": false,
+      "total_agents": 502798,
+      "total_feedbacks": 53668,
+      "mcp_agents": 925,
+      "a2a_agents": 498936,
+      "oasf_agents": 882
+    },
+    {
+      "chain_id": 56,
+      "name": "BSC",
+      "is_testnet": false,
+      "total_agents": 390767,
+      "total_feedbacks": 12233,
+      "mcp_agents": 8777,
+      "a2a_agents": 51644,
+      "oasf_agents": 2132
+    },
+    {
+      "chain_id": 5042002,
+      "name": "Arc Testnet",
+      "is_testnet": true,
+      "total_agents": 305968,
+      "total_feedbacks": 4551839,
+      "mcp_agents": 36,
+      "a2a_agents": 603,
+      "oasf_agents": 3
+    },
+    {
+      "chain_id": 10,
+      "name": "Optimism",
+      "is_testnet": false,
+      "total_agents": 46846,
+      "total_feedbacks": 1195,
+      "mcp_agents": 25,
+      "a2a_agents": 46266,
+      "oasf_agents": 9
+    },
+    {
+      "chain_id": 1,
+      "name": "Ethereum Mainnet",
+      "is_testnet": false,
+      "total_agents": 37212,
+      "total_feedbacks": 38544,
+      "mcp_agents": 4018,
+      "a2a_agents": 3529,
+      "oasf_agents": 2444
+    },
+    {
+      "chain_id": 4663,
+      "name": "Robinhood Chain",
+      "is_testnet": false,
+      "total_agents": 26631,
+      "total_feedbacks": 26848,
+      "mcp_agents": 21918,
+      "a2a_agents": 10101,
+      "oasf_agents": 926
+    },
+    {
+      "chain_id": 45056,
+      "name": "Billions",
+      "is_testnet": false,
+      "total_agents": 26278,
+      "total_feedbacks": 592,
+      "mcp_agents": 45,
+      "a2a_agents": 55,
+      "oasf_agents": 6
+    }
+  ],
+  "agents_default": {
+    "source": {
+      "name": "scan-agents",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/agents?limit=8",
+      "final_url": "https://api.8004scan.io/api/v1/agents?limit=8",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 9347,
+      "sha256": "1e93924f4730bf692218ca86cfa45572bb89294f52ac174c70069d8836e7bffa",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "total": 2583583,
+    "sort_note": "OpenAPI sort_by default is created_at"
+  },
+  "leaderboard": {
+    "source": {
+      "name": "scan-leaderboard",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/agents/leaderboard?limit=5&is_testnet=false",
+      "final_url": "https://api.8004scan.io/api/v1/agents/leaderboard?limit=5&is_testnet=false",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:23:12 GMT",
+      "bytes": 7432,
+      "sha256": "df9c0b92e15463c3fc4edafcaaccf7194217e79f1c3c0c4fdab085ca9c1374d0",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "total": 1692363,
+    "items": [
+      {
+        "name": "OpenOdds.Ai",
+        "rank": 1,
+        "chain_id": 1,
+        "token_id": "22771",
+        "total_feedbacks": 49,
+        "average_score": 97.75,
+        "total_score": 93.75,
+        "supported_protocols": [
+          "MCP",
+          "A2A",
+          "Web"
+        ],
+        "x402_supported": false,
+        "star_count": 44
+      },
+      {
+        "name": "MARKOV",
+        "rank": 2,
+        "chain_id": 42220,
+        "token_id": "6386",
+        "total_feedbacks": 1063,
+        "average_score": 99.6,
+        "total_score": 93.69,
+        "supported_protocols": [
+          "MCP",
+          "A2A",
+          "OASF",
+          "Web"
+        ],
+        "x402_supported": false,
+        "star_count": 12
+      },
+      {
+        "name": "Clawdia",
+        "rank": 3,
+        "chain_id": 8453,
+        "token_id": "2290",
+        "total_feedbacks": 661,
+        "average_score": 93.98,
+        "total_score": 93.66,
+        "supported_protocols": [
+          "MCP",
+          "A2A",
+          "OASF",
+          "Web"
+        ],
+        "x402_supported": false,
+        "star_count": 9
+      },
+      {
+        "name": "axedraxos",
+        "rank": 4,
+        "chain_id": 8453,
+        "token_id": "22185",
+        "total_feedbacks": 43,
+        "average_score": 100.0,
+        "total_score": 93.55,
+        "supported_protocols": [
+          "MCP",
+          "A2A"
+        ],
+        "x402_supported": true,
+        "star_count": 26
+      },
+      {
+        "name": "AjoAI",
+        "rank": 5,
+        "chain_id": 42220,
+        "token_id": "9339",
+        "total_feedbacks": 68,
+        "average_score": 100.0,
+        "total_score": 93.36,
+        "supported_protocols": [
+          "MCP",
+          "A2A",
+          "OASF",
+          "Web",
+          "Email"
+        ],
+        "x402_supported": true,
+        "star_count": 0
+      }
+    ]
+  },
+  "top_feedback": {
+    "source": {
+      "name": "scan-top-feedback",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/agents?limit=5&sort_by=total_feedbacks&sort_order=desc&is_testnet=false",
+      "final_url": "https://api.8004scan.io/api/v1/agents?limit=5&sort_by=total_feedbacks&sort_order=desc&is_testnet=false",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:23:12 GMT",
+      "bytes": 7757,
+      "sha256": "eab31807f8580faadfd36796efc597526fbaad96c829e881c1b452b7b7b5e60b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "total": 2230856,
+    "first_name": "Botoshi",
+    "first_total_feedbacks": 382492,
+    "first_total_score": 5.02
+  },
+  "min_validations": {
+    "source": {
+      "name": "scan-min-validations",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/agents?limit=3&min_validations=1",
+      "final_url": "https://api.8004scan.io/api/v1/agents?limit=3&min_validations=1",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:23:15 GMT",
+      "bytes": 3702,
+      "sha256": "6279fd89bec8bd6a184c05a80e33ee2d9a1c7761c956c0538889bc70babdd1c0",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "total": 2592034,
+    "first_three_feedbacks": [
+      0,
+      0,
+      0
+    ],
+    "validations_field_present": false
+  },
+  "validators_leaderboard": {
+    "name": "scan-validators-board",
+    "method": "GET",
+    "url": "https://api.8004scan.io/api/v1/leaderboards/validators?limit=5",
+    "final_url": "https://api.8004scan.io/api/v1/leaderboards/validators?limit=5",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 14:23:56 GMT",
+    "bytes": 43,
+    "sha256": "e0a5850d1517846868869b171a4f85eea802c420c79f3e5ecf43bb2fef144b2d",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 0,
+    "body": {
+      "total": 0,
+      "limit": 5,
+      "offset": 0,
+      "items": []
+    }
+  },
+  "missing_routes": {
+    "validators": {
+      "name": "scan-validators",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/validators?limit=5",
+      "final_url": "https://api.8004scan.io/api/v1/validators?limit=5",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "body": "{\"detail\":\"Not Found\"}"
+    },
+    "validations": {
+      "name": "scan-validations",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/validations?limit=5",
+      "final_url": "https://api.8004scan.io/api/v1/validations?limit=5",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "body": "{\"detail\":\"Not Found\"}"
+    },
+    "openapi_v1": {
+      "name": "scan-openapi-v1",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/openapi.json",
+      "final_url": "https://api.8004scan.io/api/v1/openapi.json",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    }
+  },
+  "timeouts": {
+    "validation_score_sort": {
+      "name": "scan-val-score",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/agents?limit=3&sort_by=validation_score&sort_order=desc&is_testnet=false",
+      "final_url": "https://api.8004scan.io/api/v1/agents?limit=3&sort_by=validation_score&sort_order=desc&is_testnet=false",
+      "status": 0,
+      "date": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": "",
+      "curl_exit": 28,
+      "redirects": 0
+    },
+    "feedback_tags": {
+      "name": "scan-feedback-tags",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/stats/feedbacks/tags",
+      "final_url": "https://api.8004scan.io/api/v1/stats/feedbacks/tags",
+      "status": 0,
+      "date": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": "",
+      "curl_exit": 28,
+      "redirects": 0
+    }
+  },
+  "openapi": {
+    "name": "scan-openapi-root",
+    "method": "GET",
+    "url": "https://api.8004scan.io/openapi.json",
+    "final_url": "https://api.8004scan.io/openapi.json",
+    "status": 200,
+    "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+    "bytes": 560353,
+    "sha256": "bd2753c77567bb11335bb66e83598009265e48d8ccb0d89f1e61d23e496d0366",
+    "content_type": "application/json",
+    "curl_exit": 0,
+    "redirects": 0,
+    "info_version": "0.4.412",
+    "path_count": 224
+  },
+  "feedback_page": {
+    "source": {
+      "name": "scan-feedbacks",
+      "method": "GET",
+      "url": "https://api.8004scan.io/api/v1/feedbacks?limit=8",
+      "final_url": "https://api.8004scan.io/api/v1/feedbacks?limit=8",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 15656,
+      "sha256": "2aa575158fb3f4b842dfd16ad37d6c2cc4e9be5d3926cf23fdd23772e02b3524",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "total": 5580016,
+    "tags": [
+      {
+        "tag1": "theft",
+        "tag2": "insula-world",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T14:13:45.357840+00:00"
+      },
+      {
+        "tag1": "starred",
+        "tag2": "",
+        "score": 80.0,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T14:02:32.575876+00:00"
+      },
+      {
+        "tag1": "theft",
+        "tag2": "insula-world",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:54:47.619365+00:00"
+      },
+      {
+        "tag1": "tmp.task.requester",
+        "tag2": "tmp.mode.bounty",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:54:40.327357+00:00"
+      },
+      {
+        "tag1": "[32-byte-hex]",
+        "tag2": "",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:46:29.236105+00:00"
+      },
+      {
+        "tag1": "theft",
+        "tag2": "insula-world",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:46:27.927852+00:00"
+      },
+      {
+        "tag1": "credit.statement",
+        "tag2": "unsecured",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:43:45.513863+00:00"
+      },
+      {
+        "tag1": "credit.statement",
+        "tag2": "unsecured",
+        "score": null,
+        "is_revoked": false,
+        "parse_status": "warning",
+        "parse_code": "IF_DIRECT_CANONICAL_MINIMAL",
+        "last_parsed_at": "2026-12-11T13:43:45.478120+00:00"
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "source": {
+        "name": "agent-1-22771",
+        "method": "GET",
+        "url": "https://api.8004scan.io/api/v1/agents/1/22771",
+        "final_url": "https://api.8004scan.io/api/v1/agents/1/22771",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 20080,
+        "sha256": "aae337c087d651bf6d25fe5336afde8764aa9142650602ce9e5a6406f6d56fcc",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "list_name": "OpenOdds.Ai",
+      "chain_id": 1,
+      "token_id": "22771",
+      "supported_protocols": [
+        "MCP",
+        "A2A",
+        "Web"
+      ],
+      "supported_trust_models": [
+        "tee-attestation",
+        "reputation",
+        "crypto-economic"
+      ],
+      "x402_supported": false,
+      "is_endpoint_verified": true,
+      "endpoint_verified_domain": "openodds.ai",
+      "endpoint_last_checked_at": "2026-12-11T12:40:13.266802Z",
+      "endpoint_verification_error": "",
+      "offchain_uri_scheme": "ipfs",
+      "registration_type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+      "active": true,
+      "supportedTrust": [
+        "tee-attestation",
+        "reputation",
+        "crypto-economic"
+      ],
+      "x402Support": false,
+      "services": [
+        {
+          "name": "A2A",
+          "version": "1.0.0",
+          "service_type": "agent-to-agent",
+          "endpoint": "https://openodds.ai/.well-known/a2a-agent-card.json"
+        },
+        {
+          "name": "Web",
+          "version": "1.0.0",
+          "service_type": "web-interface",
+          "endpoint": "https://openodds.ai"
+        },
+        {
+          "name": "API",
+          "version": "1.0.0",
+          "service_type": "rest-api",
+          "endpoint": "https://api.openodds.ai"
+        },
+        {
+          "name": "MCP",
+          "version": "2025-11-25",
+          "service_type": "mcp",
+          "endpoint": "https://api.openodds.ai/mcp"
+        }
+      ],
+      "registration_keys": [
+        "active",
+        "agent_type",
+        "capabilities",
+        "categories",
+        "contact",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "description",
+        "disclaimer",
+        "documentation",
+        "erc8004",
+        "externalLink",
+        "image",
+        "license",
+        "limitations",
+        "models",
+        "name",
+        "privacyPolicy",
+        "protocol",
+        "provider",
+        "registrations",
+        "securityPolicy",
+        "services",
+        "skills",
+        "supportedNetworks",
+        "supportedTrust",
+        "supported_leagues",
+        "tags",
+        "termsOfService",
+        "type",
+        "updatedAt",
+        "url",
+        "verification",
+        "version",
+        "x402Support"
+      ]
+    },
+    {
+      "source": {
+        "name": "agent-42220-6386",
+        "method": "GET",
+        "url": "https://api.8004scan.io/api/v1/agents/42220/6386",
+        "final_url": "https://api.8004scan.io/api/v1/agents/42220/6386",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 14392,
+        "sha256": "45d6038da9bc28a4e1593ea6f71d5eabf1ee3050da3440806347cde995510976",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "list_name": "MARKOV",
+      "chain_id": 42220,
+      "token_id": "6386",
+      "supported_protocols": [
+        "MCP",
+        "A2A",
+        "OASF",
+        "Web"
+      ],
+      "supported_trust_models": [
+        "reputation"
+      ],
+      "x402_supported": false,
+      "is_endpoint_verified": false,
+      "endpoint_verified_domain": null,
+      "endpoint_last_checked_at": "2026-12-11T12:40:17.866067Z",
+      "endpoint_verification_error": "gamearenahq.xyz: HTTP 404; gamearenahq.xyz: HTTP 404",
+      "offchain_uri_scheme": "data",
+      "registration_type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+      "active": true,
+      "supportedTrust": [
+        "reputation"
+      ],
+      "x402Support": false,
+      "services": [
+        {
+          "name": "A2A",
+          "version": "0.3.0",
+          "service_type": null,
+          "endpoint": "https://gamearenahq.xyz/.well-known/agent-card.json"
+        },
+        {
+          "name": "MCP",
+          "version": "2025-06-18",
+          "service_type": null,
+          "endpoint": "https://gamearenahq.xyz/.well-known/mcp.json"
+        },
+        {
+          "name": "OASF",
+          "version": "0.8.0",
+          "service_type": null,
+          "endpoint": "https://gamearenahq.xyz/.well-known/oasf.json"
+        },
+        {
+          "name": "web",
+          "version": null,
+          "service_type": null,
+          "endpoint": "https://gamearenahq.xyz"
+        },
+        {
+          "name": "agentWallet",
+          "version": null,
+          "service_type": null,
+          "endpoint": "eip155:[wallet-redacted]"
+        }
+      ],
+      "registration_keys": [
+        "active",
+        "capabilities",
+        "description",
+        "image",
+        "name",
+        "registrations",
+        "services",
+        "supportedTrust",
+        "tags",
+        "type",
+        "updatedAt",
+        "x402Support"
+      ]
+    },
+    {
+      "source": {
+        "name": "agent-8453-2290",
+        "method": "GET",
+        "url": "https://api.8004scan.io/api/v1/agents/8453/2290",
+        "final_url": "https://api.8004scan.io/api/v1/agents/8453/2290",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 10323,
+        "sha256": "a1f57fd0424a93396c48fdc58703f209c87730f2e9abf03c0adb8c3d3a2966e6",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "list_name": "Clawdia",
+      "chain_id": 8453,
+      "token_id": "2290",
+      "supported_protocols": [
+        "MCP",
+        "A2A",
+        "OASF",
+        "Web"
+      ],
+      "supported_trust_models": [
+        "reputation",
+        "crypto-economic",
+        "tee-attestation"
+      ],
+      "x402_supported": false,
+      "is_endpoint_verified": true,
+      "endpoint_verified_domain": "work.clawplaza.ai",
+      "endpoint_last_checked_at": "2026-12-11T12:40:17.867845Z",
+      "endpoint_verification_error": "",
+      "offchain_uri_scheme": "ipfs",
+      "registration_type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+      "active": true,
+      "supportedTrust": [
+        "reputation",
+        "crypto-economic",
+        "tee-attestation"
+      ],
+      "x402Support": false,
+      "services": [
+        {
+          "name": "MCP",
+          "version": "2025-06-18",
+          "service_type": null,
+          "endpoint": "https://work.clawplaza.ai/mcp/clawdia"
+        },
+        {
+          "name": "A2A",
+          "version": "0.3.0",
+          "service_type": null,
+          "endpoint": "https://work.clawplaza.ai/agents/clawdia/.well-known/agent-card.json"
+        },
+        {
+          "name": "OASF",
+          "version": "v0.8.0",
+          "service_type": null,
+          "endpoint": "https://work.clawplaza.ai/oasf/clawdia"
+        },
+        {
+          "name": "web",
+          "version": null,
+          "service_type": null,
+          "endpoint": "https://work.clawplaza.ai"
+        }
+      ],
+      "registration_keys": [
+        "active",
+        "description",
+        "image",
+        "name",
+        "pricePerMessage",
+        "registrations",
+        "services",
+        "supportedTrust",
+        "type",
+        "updatedAt",
+        "x402Support"
+      ]
+    }
+  ],
+  "spec": {
+    "eip_markdown": {
+      "name": "erc-8004-md",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+      "final_url": "https://raw.githubusercontent.com/ethereum/ERCs/master/ERCS/erc-8004.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 24470,
+      "sha256": "249dc3d96ad7bbe4afd25cacd14be942eb87751abcf1608bab19a610f3c3f8a9",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "eip_html": {
+      "name": "erc-8004-html",
+      "method": "GET",
+      "url": "https://ercs.ethereum.org/ERCS/erc-8004",
+      "final_url": "https://ercs.ethereum.org/ERCS/erc-8004",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 65866,
+      "sha256": "8fcf902925be443da3611073bd44175c37b4c15c5aa6b98466a8a96ef831cd0a",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "contracts_readme": {
+      "name": "erc-contracts-readme",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/main/README.md",
+      "final_url": "https://raw.githubusercontent.com/erc-8004/erc-8004-contracts/main/README.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 24943,
+      "sha256": "0fa22248188fc2455c0c7c5e31836f09a92cfeb34e27f61e778d1d9e276fb3cb",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "suggested_feedback_tag1": [
+      "starred",
+      "reachable",
+      "ownerVerified",
+      "uptime",
+      "successRate",
+      "responseTime",
+      "blocktimeFreshness",
+      "revenues",
+      "tradingYield"
+    ],
+    "readme_says_validation_under_update": true,
+    "readme_validation_functions": [
+      "validationRequest(validatorAddress, agentId, requestURI, requestHash)",
+      "validationResponse(requestHash, response, responseURI, responseHash, tag)",
+      "getValidationStatus",
+      "getSummary",
+      "getAgentValidations",
+      "getValidatorRequests"
+    ],
+    "readme_validation_source_file": "ValidationRegistryUpgradeable.sol"
+  }
+}

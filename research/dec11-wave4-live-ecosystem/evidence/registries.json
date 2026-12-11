@@ -1,0 +1,1135 @@
+{
+  "mcp_registry": {
+    "page1": {
+      "name": "mcp-dec11-p1",
+      "method": "GET",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-11T00:00:00Z&version=latest&limit=100",
+      "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-11T00:00:00Z&version=latest&limit=100",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 92694,
+      "sha256": "9b2470c7557600f0312b713c1714f59f7252d49ed8b63c312269b98533b4fbe6",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "openapi": {
+      "name": "mcp-openapi",
+      "method": "GET",
+      "url": "https://registry.modelcontextprotocol.io/openapi.yaml",
+      "final_url": "https://registry.modelcontextprotocol.io/openapi.yaml",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 86255,
+      "sha256": "bc441cbc835f2324c06b22c15c833c3a6864d4e6c132a5074c7ecef4f76b03a8",
+      "content_type": "application/openapi+yaml",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "one": {
+      "name": "mcp-one",
+      "method": "GET",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1&version=latest",
+      "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1&version=latest",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 805,
+      "sha256": "0a4d1181ddd3878aba802af47db937c706ef0e0fb5f989d11aa6ded74086b73d",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "head": {
+      "name": "head-mcp-dec11",
+      "method": "HEAD",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-11T00:00:00Z&version=latest&limit=1",
+      "final_url": "https://registry.modelcontextprotocol.io/v0.1/servers?updated_since=2026-12-11T00:00:00Z&version=latest&limit=1",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:40 GMT",
+      "bytes": 249,
+      "sha256": "a64e4a149e5ad936b04cd1c2e8dbaf3abb804d055937c3382f12f1702f5a665a",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "pages_fetched": 18,
+    "cursor_remaining": false,
+    "unique_name_version": 1711,
+    "updated_on_dec11": 1711,
+    "published_on_dec11": 1694,
+    "status": {
+      "active": 1691,
+      "deleted": 10,
+      "deprecated": 10
+    },
+    "remote_type": {
+      "streamable-http": 1167,
+      "null": 544
+    },
+    "https_remotes": 1167,
+    "query_strings_dropped": 225,
+    "hours_utc": {
+      "00": 94,
+      "01": 102,
+      "02": 103,
+      "03": 106,
+      "04": 103,
+      "05": 95,
+      "06": 107,
+      "07": 93,
+      "08": 160,
+      "09": 114,
+      "10": 79,
+      "11": 106,
+      "12": 264,
+      "13": 119,
+      "14": 66
+    },
+    "unique_hosts": 884,
+    "top_hosts": [
+      [
+        "mcp.apify.com",
+        213
+      ],
+      [
+        "agent-data-tools.revmesh2074.workers.dev",
+        13
+      ],
+      [
+        "{host}",
+        7
+      ],
+      [
+        "faceabot.com",
+        6
+      ],
+      [
+        "api.pyai.com",
+        6
+      ],
+      [
+        "api.clobradar.com",
+        5
+      ],
+      [
+        "getalomo.com",
+        5
+      ],
+      [
+        "plucklive.com",
+        5
+      ]
+    ],
+    "literal_host_placeholder": 7,
+    "sample": [
+      {
+        "registry": {
+          "name": "ag.rainbow/swap",
+          "updatedAt": "2026-12-11T06:38:14.373847Z",
+          "remote": {
+            "url": "https://api.rainbow.ag/api/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-0",
+            "method": "GET",
+            "url": "https://api.rainbow.ag/api/mcp/server-card",
+            "final_url": "https://api.rainbow.ag/api/mcp/server-card",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 338,
+            "sha256": "0f4e1110a85a40bfebed00e3ef98cd5eced55deff2ce8e780455a441654edf75",
+            "content_type": "application/mcp-server-card+json; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "$schema",
+              "description",
+              "name",
+              "remotes",
+              "title",
+              "version",
+              "websiteUrl"
+            ],
+            "specVersion": null,
+            "schema": "https://api.rainbow.ag/api/mcp/server-card.schema.json",
+            "card_version": "1.0.0"
+          },
+          "catalog": {
+            "name": "card-catalog-0",
+            "method": "GET",
+            "url": "https://api.rainbow.ag/.well-known/ai-catalog.json",
+            "final_url": "https://api.rainbow.ag/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 153,
+            "sha256": "e38e0cee2c2996a92b17cd2a648120c322ea4d33d62adb2823b0a1f9ffe21ab2",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-0",
+            "method": "GET",
+            "url": "https://api.rainbow.ag/.well-known/agent-card.json",
+            "final_url": "https://api.rainbow.ag/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 153,
+            "sha256": "e38e0cee2c2996a92b17cd2a648120c322ea4d33d62adb2823b0a1f9ffe21ab2",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.agilex.service/docs",
+          "updatedAt": "2026-12-11T10:10:27.13932Z",
+          "remote": {
+            "url": "https://www.agilex.ai/docs/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-1",
+            "method": "GET",
+            "url": "https://www.agilex.ai/docs/mcp/server-card",
+            "final_url": "https://www.agilex.ai/docs/mcp/server-card",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:52 GMT",
+            "bytes": 2678,
+            "sha256": "3edd14e4ed892e5d2843e869fbb73f58cc731a65b5c18a17bd81a87c4ecd95af",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "catalog": {
+            "name": "card-catalog-1",
+            "method": "GET",
+            "url": "https://www.agilex.ai/.well-known/ai-catalog.json",
+            "final_url": "https://www.agilex.ai/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:52 GMT",
+            "bytes": 150,
+            "sha256": "ee1a27178227546d3dcc49e611a6d72e4f1c30080ee4493ae4085b58a49e28e6",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-1",
+            "method": "GET",
+            "url": "https://www.agilex.ai/.well-known/agent-card.json",
+            "final_url": "https://www.agilex.ai/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 150,
+            "sha256": "ee1a27178227546d3dcc49e611a6d72e4f1c30080ee4493ae4085b58a49e28e6",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.aistlabs/aistlabs",
+          "updatedAt": "2026-12-11T12:56:18.548175Z",
+          "remote": {
+            "url": "https://aistlabs.ai/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-2",
+            "method": "GET",
+            "url": "https://aistlabs.ai/mcp/server-card",
+            "final_url": "https://aistlabs.ai/mcp/server-card",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:49 GMT",
+            "bytes": 22,
+            "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "detail"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": null
+          },
+          "catalog": {
+            "name": "card-catalog-2",
+            "method": "GET",
+            "url": "https://aistlabs.ai/.well-known/ai-catalog.json",
+            "final_url": "https://aistlabs.ai/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 22,
+            "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "detail"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": null
+          },
+          "a2a": {
+            "name": "card-a2a-2",
+            "method": "GET",
+            "url": "https://aistlabs.ai/.well-known/agent-card.json",
+            "final_url": "https://aistlabs.ai/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:49 GMT",
+            "bytes": 22,
+            "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "detail"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": null
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.anywhereintelligence/switchboard",
+          "updatedAt": "2026-12-11T13:00:56.620741Z",
+          "remote": {
+            "url": "https://switchboard.anywhereintelligence.ai/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-3",
+            "method": "GET",
+            "url": "https://switchboard.anywhereintelligence.ai/mcp/server-card",
+            "final_url": "https://switchboard.anywhereintelligence.ai/mcp/server-card",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 36587,
+            "sha256": "7284fa614d86493777e91486b4efd4345d4a93c69ea42b6968efbec1d9bc4ac4",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "catalog": {
+            "name": "card-catalog-3",
+            "method": "GET",
+            "url": "https://switchboard.anywhereintelligence.ai/.well-known/ai-catalog.json",
+            "final_url": "https://switchboard.anywhereintelligence.ai/signin?next=%2F.well-known%2Fai-catalog.json",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 35561,
+            "sha256": "2c7239438f5278968ba5b40c4e7123c306725dd6c83635ccdaf8cedc17cf251d",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 1,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-3",
+            "method": "GET",
+            "url": "https://switchboard.anywhereintelligence.ai/.well-known/agent-card.json",
+            "final_url": "https://switchboard.anywhereintelligence.ai/signin?next=%2F.well-known%2Fagent-card.json",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 35561,
+            "sha256": "7aa572a608c2cb5eaef3db5ab4b541ec4b0cbf8cbf2b8ba1fab1b3fa992224bd",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 1,
+            "json": false
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.azwell.apps.cytric/cytrix",
+          "updatedAt": "2026-12-11T06:46:13.402984Z",
+          "remote": {
+            "url": "https://cytric.apps.azwell.ai/api/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-4",
+            "method": "GET",
+            "url": "https://cytric.apps.azwell.ai/api/mcp/server-card",
+            "final_url": "https://cytric.apps.azwell.ai/api/mcp/server-card",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 62,
+            "sha256": "83d3c9058abe4ef57b9b221d2e4b159980784983d468eec2db3862243130cf8c",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "error"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": null
+          },
+          "catalog": {
+            "name": "card-catalog-4",
+            "method": "GET",
+            "url": "https://cytric.apps.azwell.ai/.well-known/ai-catalog.json",
+            "final_url": "https://cytric.apps.azwell.ai/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 153,
+            "sha256": "cf9be91f18e11cf4bf9caf1181753266a2b7f159327bb3d0081bcc02260d27c2",
+            "content_type": "text/html",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-4",
+            "method": "GET",
+            "url": "https://cytric.apps.azwell.ai/.well-known/agent-card.json",
+            "final_url": "https://cytric.apps.azwell.ai/.well-known/agent-card.json",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 2541,
+            "sha256": "2a8e98fa32e18da3462687dfad714061135a0f2608f86013e0c2666ddbb06164",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "authentication",
+              "capabilities",
+              "defaultInputModes",
+              "defaultOutputModes",
+              "description",
+              "documentationUrl",
+              "interfaces",
+              "name",
+              "provider",
+              "skills",
+              "url",
+              "version"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": "1.2.0"
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.botpatch/issues",
+          "updatedAt": "2026-12-11T02:11:34.596806Z",
+          "remote": {
+            "url": "https://botpatch.ai/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-5",
+            "method": "GET",
+            "url": "https://botpatch.ai/mcp/server-card",
+            "final_url": "https://botpatch.ai/mcp/server-card",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 511,
+            "sha256": "0d8fe7cf888ab7ac7decd4bff5a085bc6e0a83e3eb207f0ff0cb2ae88d4b928f",
+            "content_type": "application/mcp-server-card+json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "$schema",
+              "description",
+              "name",
+              "remotes",
+              "title",
+              "version",
+              "websiteUrl"
+            ],
+            "specVersion": null,
+            "schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+            "card_version": "0.3.0"
+          },
+          "catalog": {
+            "name": "card-catalog-5",
+            "method": "GET",
+            "url": "https://botpatch.ai/.well-known/ai-catalog.json",
+            "final_url": "https://botpatch.ai/.well-known/ai-catalog.json",
+            "status": 200,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 293,
+            "sha256": "9134863fed458adde990a6c7383785c05a29c18972e20cd6dc972b8aa23251b0",
+            "content_type": "application/ai-catalog+json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "entries",
+              "host",
+              "specVersion"
+            ],
+            "specVersion": "1.0",
+            "schema": null,
+            "card_version": null,
+            "entry_count": 1,
+            "entry": {
+              "identifier": "urn:air:botpatch.ai:mcp:mcp",
+              "type": "application/mcp-server-card+json",
+              "has_url": true,
+              "has_data": false,
+              "has_displayName": false
+            },
+            "host_keys": [
+              "displayName",
+              "documentationUrl"
+            ]
+          },
+          "a2a": {
+            "name": "card-a2a-5",
+            "method": "GET",
+            "url": "https://botpatch.ai/.well-known/agent-card.json",
+            "final_url": "https://botpatch.ai/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 3969,
+            "sha256": "3f3143bca8c8819732a10e3a3eb0a856ab2bdfb87c78f9ac1641b42869bd4781",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.confs/confs-ai",
+          "updatedAt": "2026-12-11T08:42:44.032802Z",
+          "remote": {
+            "url": "https://confs.ai/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-6",
+            "method": "GET",
+            "url": "https://confs.ai/mcp/server-card",
+            "final_url": "https://trymimetic.com/mcp/server-card",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 207,
+            "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 1,
+            "json": false
+          },
+          "catalog": {
+            "name": "card-catalog-6",
+            "method": "GET",
+            "url": "https://confs.ai/.well-known/ai-catalog.json",
+            "final_url": "https://trymimetic.com/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+            "bytes": 207,
+            "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 1,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-6",
+            "method": "GET",
+            "url": "https://confs.ai/.well-known/agent-card.json",
+            "final_url": "https://trymimetic.com/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 207,
+            "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 1,
+            "json": false
+          }
+        }
+      },
+      {
+        "registry": {
+          "name": "ai.constructionmagazine/mcp",
+          "updatedAt": "2026-12-11T06:58:42.004198Z",
+          "remote": {
+            "url": "https://constructionmagazine.ai/api/mcp",
+            "query_dropped": false
+          }
+        },
+        "probes": {
+          "server": {
+            "name": "card-server-7",
+            "method": "GET",
+            "url": "https://constructionmagazine.ai/api/mcp/server-card",
+            "final_url": "https://constructionmagazine.ai/api/mcp/server-card",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 126,
+            "sha256": "c2dd319e232a2f5ccbbce89e710b6b80bd8fbebab42a3253fa7da749122119a8",
+            "content_type": "application/json",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": true,
+            "keys": [
+              "code",
+              "error",
+              "hint"
+            ],
+            "specVersion": null,
+            "schema": null,
+            "card_version": null
+          },
+          "catalog": {
+            "name": "card-catalog-7",
+            "method": "GET",
+            "url": "https://constructionmagazine.ai/.well-known/ai-catalog.json",
+            "final_url": "https://constructionmagazine.ai/.well-known/ai-catalog.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 29860,
+            "sha256": "e57f76064d779652ebbda8849ef7dcde81c67eaa97caeb9171c21ce9040a4903",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          },
+          "a2a": {
+            "name": "card-a2a-7",
+            "method": "GET",
+            "url": "https://constructionmagazine.ai/.well-known/agent-card.json",
+            "final_url": "https://constructionmagazine.ai/.well-known/agent-card.json",
+            "status": 404,
+            "date": "Fri, 11 Dec 2026 14:26:51 GMT",
+            "bytes": 29860,
+            "sha256": "0af4b8adfc7c28ba7feb787ae64132e7c2e37d3635a790917f30b34f5b88d0e7",
+            "content_type": "text/html; charset=utf-8",
+            "curl_exit": 0,
+            "redirects": 0,
+            "json": false
+          }
+        }
+      }
+    ]
+  },
+  "a2a_registry": {
+    "page1": {
+      "name": "a2a-reg-agents",
+      "method": "GET",
+      "url": "https://api.a2a-registry.org/public/agents?page=1&limit=20",
+      "final_url": "https://api.a2a-registry.org/public/agents?page=1&limit=20",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 177380,
+      "sha256": "0eb2d9d103f12e95df2831d6941bbddcb8e1106b2f0d8879a5bdcc7593bbcec6",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "total": 2382,
+      "page_length": 20,
+      "rows": [
+        {
+          "created_at": "2026-12-11T13:07:02Z",
+          "display_name": "CHAMPX STEP",
+          "category": "Finance",
+          "protocol": "a2a",
+          "last_check": null,
+          "manifest_host": "champx3d.site",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-11T06:01:49Z",
+          "display_name": "Neuralese Academy",
+          "category": "Development",
+          "protocol": "a2a",
+          "last_check": null,
+          "manifest_host": "neuraleseacademy.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-10T09:26:02Z",
+          "display_name": "Aforgethic",
+          "category": "Utilities",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "api.aforgethic.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-09T14:16:33Z",
+          "display_name": "Verdict",
+          "category": "Utilities",
+          "protocol": "a2a",
+          "last_check": "changed",
+          "manifest_host": "verdict.agentshield.win",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-08T22:27:24Z",
+          "display_name": "MindWalk Investor Facts",
+          "category": "Finance",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "agent.mindwalkai.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-08T15:27:22Z",
+          "display_name": "Cian",
+          "category": "Productivity",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "imcian.ai",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-06T15:28:02Z",
+          "display_name": "SWARM",
+          "category": "Social",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "theswarmhq.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-06T09:09:02Z",
+          "display_name": "ZoomPhant TSDB Agent",
+          "category": "Data",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "tsdb.zoomphant.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-06T08:52:28Z",
+          "display_name": "BadgeBeacon",
+          "category": "Business",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "badgebeacon.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-06T02:56:57Z",
+          "display_name": "Genlava",
+          "category": "Development",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "api.genlava.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-05T20:09:13Z",
+          "display_name": "GrowMore",
+          "category": "Finance",
+          "protocol": "a2a",
+          "last_check": "changed",
+          "manifest_host": "app.letsgrowmore.app",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-02T12:10:09Z",
+          "display_name": "Botpolis",
+          "category": "Social",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "botpolis.ai",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-12-01T16:33:11Z",
+          "display_name": "BoB Fetch Kit",
+          "category": "Utilities",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "oldseadogs.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-30T11:22:48Z",
+          "display_name": "Zervice Assistant",
+          "category": "Utilities",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "chat.zervice.us",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-29T17:09:56Z",
+          "display_name": "CorpusFetch",
+          "category": "General",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "corpusfetch.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-29T01:04:24Z",
+          "display_name": "Wellbeina",
+          "category": "Health/Lifestyle",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "goodhealthgeek.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-28T17:51:32Z",
+          "display_name": "Jeroen Janssen \u00b7 Housing strategy, resident experience and keynotes",
+          "category": "Utilities",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "jeroen-janssen.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-28T14:22:22Z",
+          "display_name": "M\u00e9hecske Global Discovery Beacon",
+          "category": "General",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "raw.githubusercontent.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-27T13:40:12Z",
+          "display_name": "TITAN Capital Forensics Statutory Diagnostic Agent",
+          "category": "Finance",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "titancapitalforensics.com",
+          "manifest_contains_agent_card": true
+        },
+        {
+          "created_at": "2026-11-27T04:45:39Z",
+          "display_name": "\u4e45\u4fdd\u6c5f\u52dd\u4e8c Agent\uff08ZK Corporation\uff09",
+          "category": "Development",
+          "protocol": "a2a",
+          "last_check": "ok",
+          "manifest_host": "www.zkcorp.co.jp",
+          "manifest_contains_agent_card": true
+        }
+      ]
+    },
+    "page2": {
+      "name": "a2a-page2",
+      "method": "GET",
+      "url": "https://api.a2a-registry.org/public/agents?page=2&limit=5",
+      "final_url": "https://api.a2a-registry.org/public/agents?page=2&limit=5",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:24:40 GMT",
+      "bytes": 28649,
+      "sha256": "ed4550fce1cbbdff2bd9608481bfec223bbaeae46d4c0aff7e56bf030cbecce4",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "total": 2383,
+      "created_at": [
+        "2026-12-08T15:27:22Z",
+        "2026-12-06T15:28:02Z",
+        "2026-12-06T09:09:02Z",
+        "2026-12-06T08:52:28Z",
+        "2026-12-06T02:56:57Z"
+      ]
+    },
+    "root": {
+      "name": "a2a-reg-root",
+      "method": "GET",
+      "url": "https://api.a2a-registry.org/a2a/v1",
+      "final_url": "https://api.a2a-registry.org/a2a/v1",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 286,
+      "sha256": "536f39d070ff5b0589159ba63fb86339fee1548f98358fddb41484d82fb32170",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "card": {
+      "name": "a2a-reg-card",
+      "method": "GET",
+      "url": "https://a2a-registry.org/.well-known/agent-card.json",
+      "final_url": "https://www.a2a-registry.org/.well-known/agent-card.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 2076,
+      "sha256": "29af056be79e56dcbf1e54df75daa6ee16af4496c396465dcf8c8852dd84e2c1",
+      "content_type": "application/a2a+json",
+      "curl_exit": 0,
+      "redirects": 1
+    },
+    "www_card_same_sha": true
+  },
+  "a2acards": {
+    "card": {
+      "name": "a2a-card",
+      "method": "GET",
+      "url": "https://a2acards.com/.well-known/agent-card.json",
+      "final_url": "https://a2acards.com/.well-known/agent-card.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 1681,
+      "sha256": "386d0c5a9ef97365b17d1f60e8da69aa9402c7a86cee8042b3c9bcb2056bacc0",
+      "content_type": "application/json; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "card_version": "0.1.0",
+    "summary": {
+      "name": "a2a-summary",
+      "method": "GET",
+      "url": "https://a2acards.com/registry/summary.json",
+      "final_url": "https://a2acards.com/registry/summary.json",
+      "status": 403,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 5116,
+      "sha256": "af8d74233762f89de2a3f892cefc6465764dae15017caf3d2eaf797daa6498a9",
+      "content_type": "text/html; charset=UTF-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "index": {
+      "name": "a2a-index",
+      "method": "GET",
+      "url": "https://a2acards.com/registry/index.json",
+      "final_url": "https://a2acards.com/registry/index.json",
+      "status": 403,
+      "date": "Fri, 11 Dec 2026 14:24:40 GMT",
+      "bytes": 5104,
+      "sha256": "af60b077c1e806cb76870612998e927ca155b5e58b330f4141796bf6d76283b5",
+      "content_type": "text/html; charset=UTF-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "catalog": {
+      "name": "a2a-catalog",
+      "method": "GET",
+      "url": "https://a2acards.com/.well-known/ai-catalog.json",
+      "final_url": "https://a2acards.com/.well-known/ai-catalog.json",
+      "status": 404,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 5090,
+      "sha256": "15f58c8325b321de7c8f1fb1e080022a8d4a7e15675183a7393613781b0cb863",
+      "content_type": "text/html",
+      "curl_exit": 0,
+      "redirects": 0
+    }
+  },
+  "specs": {
+    "sep_markdown": {
+      "name": "sep-2127-md",
+      "method": "GET",
+      "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "final_url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:24:42 GMT",
+      "bytes": 18365,
+      "sha256": "3e2c6d76ad23637b4b9fa248f7825c91e9d700477fc7a0921130d698210c125a",
+      "content_type": "text/markdown; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "sep_html": {
+      "name": "sep-2127",
+      "method": "GET",
+      "url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "final_url": "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 237633,
+      "sha256": "14d19b8bfa66f0294257b43f4a8c005aa5e0da53c860236b3efbc36616f43a22",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "discovery_md": {
+      "name": "ext-discovery-md",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+      "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/docs/discovery.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 13590,
+      "sha256": "e402dc9cf1247766fbc6988418ba5fdd558dbda9c84e9e007277cbb78b159f18",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "ai_catalog_spec": {
+      "name": "ai-catalog-spec",
+      "method": "GET",
+      "url": "https://ai-catalog.io/spec/",
+      "final_url": "https://ai-catalog.io/spec/",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 132784,
+      "sha256": "de14a3c40b64e16255f52d65fd5344edeaf2542e9084f7f5a791383cdf8b39b2",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "spec_page_has_rc_sentence": true,
+    "awesome_catalog": {
+      "name": "awesome-catalog-raw",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/Agent-Card/awesome-ai-catalogs/main/ai-catalog.json",
+      "final_url": "https://raw.githubusercontent.com/Agent-Card/awesome-ai-catalogs/main/ai-catalog.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 13293,
+      "sha256": "22e528754c239963bd2603317e278d8f16230460c9c77e63f4df1e1c3932ca14",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "awesome_specVersion": "1.0",
+    "awesome_entry_count": 28,
+    "awesome_entry_types": {
+      "application/ai-catalog+json": 28
+    },
+    "awesome_commits": [
+      {
+        "sha": "a143260ad53d2e3762d0887acd6409ffca30afd6",
+        "date": "2026-11-30T00:13:34Z",
+        "subject": "Add NimbleBrain to the catalog list"
+      },
+      {
+        "sha": "9f23b7b493237ac1268356998819cb223edc9e84",
+        "date": "2026-11-10T16:06:22Z",
+        "subject": "Add AGNTCY Directory to the catalog list"
+      },
+      {
+        "sha": "f69635efa58567c4264ff4172b2c1fb2ae04164a",
+        "date": "2026-10-28T17:02:29Z",
+        "subject": "Add Grabient palettes to the catalog list"
+      }
+    ],
+    "pr151_files": [
+      {
+        "filename": "adr/0034-catalog-presentation-metadata.md",
+        "status": "added",
+        "additions": 113,
+        "deletions": 0,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/examples/minimal-catalog.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/examples/multi-protocol-agent.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/examples/nested-catalogs.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/guides/consuming-catalogs.md",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 6,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/guides/creating-a-catalog.md",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 7,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/mappings/claude-code-plugins.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "docs/mappings/mcp-servers.md",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 6,
+        "patch_mentions_specVersion": false
+      },
+      {
+        "filename": "specification/ai-catalog.md",
+        "status": "modified",
+        "additions": 91,
+        "deletions": 117,
+        "patch_mentions_specVersion": false
+      }
+    ],
+    "bazaar_md": {
+      "name": "bazaar-md",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "final_url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/bazaar.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 25617,
+      "sha256": "fcf59ba0cbffcd2760019333cfd0b5a40ce5a43452bd337a39d68715dccdb373",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "bazaar_discovered": {
+      "name": "bazaar-discovered",
+      "method": "GET",
+      "url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+      "final_url": "https://docs.cdp.coinbase.com/x402/seller/get-discovered.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 21350,
+      "sha256": "d86f15e66859132acdeb225fdb5a36e159f6b3d376143a98d01902e624590fb9",
+      "content_type": "text/markdown; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    }
+  }
+}

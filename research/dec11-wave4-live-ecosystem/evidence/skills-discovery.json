@@ -1,0 +1,1225 @@
+{
+  "clawhub": {
+    "categories": {
+      "source": {
+        "name": "claw-categories",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/skills/-/categories",
+        "final_url": "https://clawhub.ai/api/v1/skills/-/categories",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 2001,
+        "sha256": "f657cd50ab6c1ab3bc630988407d20c6e9561d02184d1c554ced616aa1a8c89c",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "slugs": [
+        "integrations",
+        "automation",
+        "research",
+        "development",
+        "productivity",
+        "communication",
+        "creative",
+        "knowledge",
+        "agents",
+        "operations",
+        "security",
+        "finance",
+        "lifestyle",
+        "other"
+      ]
+    },
+    "downloads": {
+      "source": {
+        "name": "claw-downloads",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/skills?limit=15&sort=downloads",
+        "final_url": "https://clawhub.ai/api/v1/skills?limit=15&sort=downloads",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 13690,
+        "sha256": "71ea8b1f428337d5a40c13680bc0ceaae73ba1e47ec9b44929d8aa1fb94c3a01",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "items": [
+        {
+          "slug": "self-improving-agent",
+          "displayName": "self-improving agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 498409,
+          "installs": 18567,
+          "stars": 4028,
+          "comments": 53,
+          "versions": 42
+        },
+        {
+          "slug": "skill-vetter",
+          "displayName": "Skill Vetter",
+          "categories": [
+            "security"
+          ],
+          "downloads": 286619,
+          "installs": 12289,
+          "stars": 1320,
+          "comments": 0,
+          "versions": 1
+        },
+        {
+          "slug": "self-improving",
+          "displayName": "Self-Improving + Proactive Agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 217357,
+          "installs": 7410,
+          "stars": 1306,
+          "comments": 0,
+          "versions": 22
+        },
+        {
+          "slug": "github",
+          "displayName": "Github",
+          "categories": [
+            "integrations"
+          ],
+          "downloads": 207818,
+          "installs": 7678,
+          "stars": 678,
+          "comments": 7,
+          "versions": 1
+        },
+        {
+          "slug": "ontology",
+          "displayName": "ontology",
+          "categories": [
+            "agents",
+            "knowledge",
+            "productivity"
+          ],
+          "downloads": 203309,
+          "installs": 7340,
+          "stars": 661,
+          "comments": 7,
+          "versions": 4
+        },
+        {
+          "slug": "gog",
+          "displayName": "Gog",
+          "categories": [
+            "communication"
+          ],
+          "downloads": 201704,
+          "installs": 5513,
+          "stars": 964,
+          "comments": 36,
+          "versions": 1
+        },
+        {
+          "slug": "skillscan",
+          "displayName": "SkillScan",
+          "categories": [
+            "security"
+          ],
+          "downloads": 184324,
+          "installs": 5965,
+          "stars": 41,
+          "comments": 0,
+          "versions": 2
+        },
+        {
+          "slug": "proactive-agent",
+          "displayName": "Proactive Agent",
+          "categories": [
+            "productivity"
+          ],
+          "downloads": 181912,
+          "installs": 7219,
+          "stars": 835,
+          "comments": 19,
+          "versions": 11
+        }
+      ]
+    },
+    "stars": {
+      "source": {
+        "name": "claw-stars",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/skills?limit=15&sort=stars",
+        "final_url": "https://clawhub.ai/api/v1/skills?limit=15&sort=stars",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 15521,
+        "sha256": "76c21853d0a6b9ff70b301a49d3e6be72f9a7067f1c605f4b837126d20629822",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "items": [
+        {
+          "slug": "self-improving-agent",
+          "displayName": "self-improving agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 498409,
+          "installs": 18567,
+          "stars": 4028,
+          "comments": 53,
+          "versions": 42
+        },
+        {
+          "slug": "skill-vetter",
+          "displayName": "Skill Vetter",
+          "categories": [
+            "security"
+          ],
+          "downloads": 286619,
+          "installs": 12289,
+          "stars": 1320,
+          "comments": 0,
+          "versions": 1
+        },
+        {
+          "slug": "self-improving",
+          "displayName": "Self-Improving + Proactive Agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 217357,
+          "installs": 7410,
+          "stars": 1306,
+          "comments": 0,
+          "versions": 22
+        },
+        {
+          "slug": "gog",
+          "displayName": "Gog",
+          "categories": [
+            "communication"
+          ],
+          "downloads": 201704,
+          "installs": 5513,
+          "stars": 964,
+          "comments": 36,
+          "versions": 1
+        },
+        {
+          "slug": "proactive-agent",
+          "displayName": "Proactive Agent",
+          "categories": [
+            "productivity"
+          ],
+          "downloads": 181912,
+          "installs": 7219,
+          "stars": 835,
+          "comments": 19,
+          "versions": 11
+        },
+        {
+          "slug": "multi-search-engine",
+          "displayName": "Multi Search Engine",
+          "categories": [
+            "security",
+            "integrations"
+          ],
+          "downloads": 167577,
+          "installs": 5549,
+          "stars": 772,
+          "comments": 6,
+          "versions": 7
+        },
+        {
+          "slug": "humanizer",
+          "displayName": "Humanizer",
+          "categories": [
+            "other"
+          ],
+          "downloads": 137028,
+          "installs": 4714,
+          "stars": 727,
+          "comments": 6,
+          "versions": 1
+        },
+        {
+          "slug": "github",
+          "displayName": "Github",
+          "categories": [
+            "integrations"
+          ],
+          "downloads": 207818,
+          "installs": 7678,
+          "stars": 678,
+          "comments": 7,
+          "versions": 1
+        }
+      ]
+    },
+    "recommended": {
+      "source": {
+        "name": "claw-recommended",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/skills?limit=15&sort=recommended",
+        "final_url": "https://clawhub.ai/api/v1/skills?limit=15&sort=recommended",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 15533,
+        "sha256": "37a8339b851e48fa7156307991675321e396635cef3e605a25838656304e152d",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "items": [
+        {
+          "slug": "self-improving-agent",
+          "displayName": "self-improving agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 498409,
+          "installs": 18567,
+          "stars": 4028,
+          "comments": 53,
+          "versions": 42
+        },
+        {
+          "slug": "skill-vetter",
+          "displayName": "Skill Vetter",
+          "categories": [
+            "security"
+          ],
+          "downloads": 286619,
+          "installs": 12289,
+          "stars": 1320,
+          "comments": 0,
+          "versions": 1
+        },
+        {
+          "slug": "self-improving",
+          "displayName": "Self-Improving + Proactive Agent",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "downloads": 217357,
+          "installs": 7410,
+          "stars": 1306,
+          "comments": 0,
+          "versions": 22
+        },
+        {
+          "slug": "gog",
+          "displayName": "Gog",
+          "categories": [
+            "communication"
+          ],
+          "downloads": 201704,
+          "installs": 5513,
+          "stars": 964,
+          "comments": 36,
+          "versions": 1
+        },
+        {
+          "slug": "proactive-agent",
+          "displayName": "Proactive Agent",
+          "categories": [
+            "productivity"
+          ],
+          "downloads": 181912,
+          "installs": 7219,
+          "stars": 835,
+          "comments": 19,
+          "versions": 11
+        },
+        {
+          "slug": "multi-search-engine",
+          "displayName": "Multi Search Engine",
+          "categories": [
+            "security",
+            "integrations"
+          ],
+          "downloads": 167577,
+          "installs": 5549,
+          "stars": 772,
+          "comments": 6,
+          "versions": 7
+        },
+        {
+          "slug": "humanizer",
+          "displayName": "Humanizer",
+          "categories": [
+            "other"
+          ],
+          "downloads": 137028,
+          "installs": 4714,
+          "stars": 727,
+          "comments": 6,
+          "versions": 1
+        },
+        {
+          "slug": "github",
+          "displayName": "Github",
+          "categories": [
+            "integrations"
+          ],
+          "downloads": 207818,
+          "installs": 7678,
+          "stars": 678,
+          "comments": 7,
+          "versions": 1
+        }
+      ]
+    },
+    "trending_sort": {
+      "source": {
+        "name": "claw-trending",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/skills?limit=15&sort=trending",
+        "final_url": "https://clawhub.ai/api/v1/skills?limit=15&sort=trending",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 9330,
+        "sha256": "aa751035bfc5146fe836fa0520846c03258faffa0736a8bed239d5153f3b045f",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "items": [
+        {
+          "slug": "sonoscli",
+          "displayName": "Sonoscli",
+          "categories": [
+            "other"
+          ],
+          "downloads": 91786,
+          "installs": 2842,
+          "stars": 57,
+          "comments": 1,
+          "versions": 1
+        },
+        {
+          "slug": "gog",
+          "displayName": "Gog",
+          "categories": [
+            "communication"
+          ],
+          "downloads": 201704,
+          "installs": 5513,
+          "stars": 964,
+          "comments": 36,
+          "versions": 1
+        },
+        {
+          "slug": "github",
+          "displayName": "Github",
+          "categories": [
+            "integrations"
+          ],
+          "downloads": 207818,
+          "installs": 7678,
+          "stars": 678,
+          "comments": 7,
+          "versions": 1
+        },
+        {
+          "slug": "weather",
+          "displayName": "Weather",
+          "categories": [
+            "lifestyle"
+          ],
+          "downloads": 175664,
+          "installs": 6531,
+          "stars": 432,
+          "comments": 6,
+          "versions": 1
+        },
+        {
+          "slug": "openai-whisper",
+          "displayName": "Openai Whisper",
+          "categories": [
+            "creative"
+          ],
+          "downloads": 91719,
+          "installs": 2986,
+          "stars": 344,
+          "comments": 2,
+          "versions": 1
+        },
+        {
+          "slug": "skill-creator",
+          "displayName": "Skill Creator",
+          "categories": [
+            "knowledge"
+          ],
+          "downloads": 106135,
+          "installs": 3517,
+          "stars": 340,
+          "comments": 3,
+          "versions": 1
+        },
+        {
+          "slug": "notion",
+          "displayName": "Notion",
+          "categories": [
+            "productivity"
+          ],
+          "downloads": 106825,
+          "installs": 3283,
+          "stars": 276,
+          "comments": 3,
+          "versions": 1
+        },
+        {
+          "slug": "obsidian",
+          "displayName": "Obsidian",
+          "categories": [
+            "automation"
+          ],
+          "downloads": 114481,
+          "installs": 4131,
+          "stars": 470,
+          "comments": 9,
+          "versions": 1
+        }
+      ]
+    },
+    "slug_order": {
+      "downloads": [
+        "self-improving-agent",
+        "skill-vetter",
+        "self-improving",
+        "github",
+        "ontology",
+        "gog",
+        "skillscan",
+        "proactive-agent",
+        "weather",
+        "multi-search-engine",
+        "agent-browser-clawdbot",
+        "humanizer",
+        "admapix",
+        "nano-pdf",
+        "obsidian"
+      ],
+      "stars": [
+        "self-improving-agent",
+        "skill-vetter",
+        "self-improving",
+        "gog",
+        "proactive-agent",
+        "multi-search-engine",
+        "humanizer",
+        "github",
+        "ontology",
+        "free-ride",
+        "obsidian",
+        "agent-browser-clawdbot",
+        "auto-updater",
+        "weather",
+        "nano-banana-pro"
+      ],
+      "recommended": [
+        "self-improving-agent",
+        "skill-vetter",
+        "self-improving",
+        "gog",
+        "proactive-agent",
+        "multi-search-engine",
+        "humanizer",
+        "github",
+        "ontology",
+        "free-ride",
+        "obsidian",
+        "agent-browser-clawdbot",
+        "auto-updater",
+        "weather",
+        "nano-banana-pro"
+      ],
+      "trending": [
+        "sonoscli",
+        "gog",
+        "github",
+        "weather",
+        "openai-whisper",
+        "skill-creator",
+        "notion",
+        "obsidian",
+        "gemini",
+        "mcporter",
+        "nano-banana-pro",
+        "model-usage",
+        "video-frames",
+        "blogwatcher",
+        "nano-pdf"
+      ]
+    },
+    "trending_feed": {
+      "source": {
+        "name": "claw-trending-feed",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/trending?kind=skills",
+        "final_url": "https://clawhub.ai/api/v1/trending?kind=skills",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+        "bytes": 25818,
+        "sha256": "d4206804c2a58c218c3f706570bd876c2b2bdf2d20cd9c44a6a3c80fa4a4638e",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "generatedAt": "2026-12-11T13:40:03.556Z",
+      "rankingVersion": "skills-trending-v6",
+      "windowHours": 24,
+      "totalItems": 1620,
+      "kind": "skills",
+      "items": [
+        {
+          "rank": 1,
+          "slug": "text-to-image-free",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "creative"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 40,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 558,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990496630
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 2,
+          "slug": "memory-never-forget",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "agents"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 192,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 442,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990496630
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 3,
+          "slug": "croo",
+          "lane": "clawhub-rising",
+          "source": "clawhub",
+          "categories": [
+            "agents"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 1,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 241,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990457897
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 4,
+          "slug": "instagram-scraper",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "integrations",
+            "research",
+            "creative"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 5,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 300,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990468978
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 5,
+          "slug": "x-scraper",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "research",
+            "integrations",
+            "communication"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 3,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 260,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990457897
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 6,
+          "slug": "xdrop",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "integrations",
+            "automation"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 295,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 260,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990435924
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 7,
+          "slug": "cournot",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "finance",
+            "research",
+            "integrations"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 4,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 251,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990468978
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 8,
+          "slug": "chatgpt-ads-landing",
+          "lane": "clawhub-rising",
+          "source": "clawhub",
+          "categories": [
+            "development",
+            "automation"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 1,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 1,
+            "trending24hDownloads": 139,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796989561749
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 9,
+          "slug": "thinking-frameworks",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "development"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 56,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 229,
+            "trending24hInstalls": 1,
+            "updatedAt": 1796990488802
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 10,
+          "slug": "self-improving-agent",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "agents",
+            "knowledge"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 18567,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 224,
+            "trending24hInstalls": 1,
+            "updatedAt": 1796990468978
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 11,
+          "slug": "2o-verification",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "integrations"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 26,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 165,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990488802
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        },
+        {
+          "rank": 12,
+          "slug": "skill-vetter",
+          "lane": "clawhub-trending",
+          "source": "clawhub",
+          "categories": [
+            "security"
+          ],
+          "official": false,
+          "metrics": {
+            "lifetimeInstalls": 12289,
+            "lifetimeInstallsPeriod": "lifetime",
+            "trending24hBookmarks": 0,
+            "trending24hDownloads": 131,
+            "trending24hInstalls": 0,
+            "updatedAt": 1796990468978
+          },
+          "trust": {
+            "clawHubVerdict": "clean",
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          }
+        }
+      ]
+    },
+    "search_mcp": {
+      "source": {
+        "name": "claw-search-mcp",
+        "method": "GET",
+        "url": "https://clawhub.ai/api/v1/search?q=mcp&limit=10",
+        "final_url": "https://clawhub.ai/api/v1/search?q=mcp&limit=10",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+        "bytes": 26368,
+        "sha256": "7b227e2e46875eda50f212344338a92d109e0e07b57a04597a2dfa67e23b9745",
+        "content_type": "application/json",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "results": [
+        {
+          "score": 4080,
+          "slug": "mcporter",
+          "categories": [
+            "other"
+          ],
+          "downloads": 72525,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 5
+        },
+        {
+          "score": 2040,
+          "slug": "qmd",
+          "categories": [
+            "research"
+          ],
+          "downloads": 37438,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 5
+        },
+        {
+          "score": 2040,
+          "slug": "e2e",
+          "categories": [
+            "development"
+          ],
+          "downloads": 492,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 0
+        },
+        {
+          "score": 6120,
+          "slug": "mcp",
+          "categories": [
+            "agents",
+            "automation",
+            "integrations"
+          ],
+          "downloads": 227,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 1
+        },
+        {
+          "score": 5095,
+          "slug": "multicloud-docs-mcp",
+          "categories": [
+            "knowledge",
+            "development"
+          ],
+          "downloads": 517,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 2
+        },
+        {
+          "score": 5095,
+          "slug": "novada-mcp",
+          "categories": [
+            "research",
+            "integrations"
+          ],
+          "downloads": 362,
+          "trust": {
+            "clawHubVerdict": null,
+            "installability": "installable",
+            "sourceFreshness": "native",
+            "upstreamScanners": null,
+            "visibility": "public"
+          },
+          "rolling60DayInstalls": 2
+        }
+      ]
+    },
+    "http_api_doc": {
+      "name": "claw-http-api-md",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/openclaw/clawhub/main/docs/http-api.md",
+      "final_url": "https://raw.githubusercontent.com/openclaw/clawhub/main/docs/http-api.md",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 93423,
+      "sha256": "88d2cf264a0d468269462f4af516e297e6034e05e56d67173ea41ab0eaba53f2",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "packages": {
+      "name": "claw-packages",
+      "method": "GET",
+      "url": "https://clawhub.ai/api/v1/packages?limit=5",
+      "final_url": "https://clawhub.ai/api/v1/packages?limit=5",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 3747,
+      "sha256": "8c3af4eeda2daefe233b3768b9d06f9bc2434994de64ca34308e08e39eb40b67",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "openapi": {
+      "name": "claw-openapi",
+      "method": "GET",
+      "url": "https://clawhub.ai/api/v1/openapi.json",
+      "final_url": "https://clawhub.ai/api/v1/openapi.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 114953,
+      "sha256": "c917a7ee8a2426aba802e4b3e9e06d44a7c53f5e3a38be14be6f80e413c1896b",
+      "content_type": "application/json; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    }
+  },
+  "skills_sh": {
+    "all_time": {
+      "name": "skills-alltime",
+      "method": "GET",
+      "url": "https://skills.sh/api/v1/skills?per_page=10&view=all-time",
+      "final_url": "https://skills.sh/api/v1/skills?per_page=10&view=all-time",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 206,
+      "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "trending": {
+      "name": "skills-trending",
+      "method": "GET",
+      "url": "https://skills.sh/api/v1/skills?per_page=10&view=trending",
+      "final_url": "https://skills.sh/api/v1/skills?per_page=10&view=trending",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 206,
+      "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "hot": {
+      "name": "skills-hot",
+      "method": "GET",
+      "url": "https://skills.sh/api/v1/skills?per_page=10&view=hot",
+      "final_url": "https://skills.sh/api/v1/skills?per_page=10&view=hot",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 206,
+      "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "search": {
+      "name": "skills-search",
+      "method": "GET",
+      "url": "https://skills.sh/api/v1/skills/search?q=mcp&limit=10",
+      "final_url": "https://skills.sh/api/v1/skills/search?q=mcp&limit=10",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 206,
+      "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "curated": {
+      "name": "skills-curated",
+      "method": "GET",
+      "url": "https://skills.sh/api/v1/skills/curated?per_page=10",
+      "final_url": "https://skills.sh/api/v1/skills/curated?per_page=10",
+      "status": 401,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 206,
+      "sha256": "9b050cfd797553100d46b3f91557b0e38f4e67e8331994f77431595f71972f7b",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "docs": {
+      "name": "skills-docs",
+      "method": "GET",
+      "url": "https://www.skills.sh/docs/api",
+      "final_url": "https://www.skills.sh/docs/api",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 138131,
+      "sha256": "973e8579d056bf3cdfeec03a0afb7957f9dcae2eba39a38cbea7870578219afa",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "error_code": "authentication_required",
+    "message_folded": "This endpoint requires authentication. Pass a Vercel OIDC token (Authorization: Bearer <VERCEL_OIDC_TOKEN>)  -  see https://skills.sh/docs/api#authentication."
+  },
+  "context7": {
+    "v2": {
+      "name": "ctx-libs",
+      "method": "GET",
+      "url": "https://context7.com/api/v2/libs/search?query=react",
+      "final_url": "https://context7.com/api/v2/libs/search?query=react",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:38 GMT",
+      "bytes": 2198,
+      "sha256": "033eb246edd1d14df7ef298afcbbdf3d6ed5e3d08082d3d151642e408887e13f",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "v2_result_count": 5,
+    "v2_first": {
+      "id": "/reactjs/react.dev",
+      "title": "React",
+      "stars": 11311,
+      "trustScore": 9.7,
+      "benchmarkScore": 81.61,
+      "totalTokens": 755121,
+      "totalSnippets": 5023,
+      "lastUpdateDate": "2026-12-11T01:07:05.913Z",
+      "state": "finalized"
+    },
+    "v1": {
+      "name": "ctx-v1",
+      "method": "GET",
+      "url": "https://context7.com/api/v1/search?query=react",
+      "final_url": "https://context7.com/api/v1/search?query=react",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 16871,
+      "sha256": "05d8d451aded58657fc375339e10b7f8ca75e27b6cfdbaf0309de5c3411f5693",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "result_count": 30
+    },
+    "v3": {
+      "name": "ctx-v3",
+      "method": "GET",
+      "url": "https://context7.com/api/v3/search?query=How%20do%20coding%20agents%20discover%20library%20documentation&type=json",
+      "final_url": "https://context7.com/api/v3/search?query=How%20do%20coding%20agents%20discover%20library%20documentation&type=json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:39 GMT",
+      "bytes": 29406,
+      "sha256": "c095ce94b9b765d8c88e07535a8c6e62003806be8b85cd1c998170fa0224a71c",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "redirects": 0,
+      "code_snippets": 1,
+      "info_snippets": 35,
+      "code_library": "/answerdotai/llms-txt",
+      "code_rank": 8,
+      "info_libraries": {
+        "/websites/llmstxt": 32,
+        "/llmstxt/llmstxt_llms_txt": 1,
+        "/answerdotai/llms-txt": 2
+      }
+    },
+    "guide": {
+      "name": "ctx-guide",
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/upstash/context7/master/docs/api-guide.mdx",
+      "final_url": "https://raw.githubusercontent.com/upstash/context7/master/docs/api-guide.mdx",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 16791,
+      "sha256": "4a7d72201b024915016eccbceced1bc424f88db19701930615e4ada7ecfbbff6",
+      "content_type": "text/plain; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "openapi": {
+      "name": "ctx-openapi",
+      "method": "GET",
+      "url": "https://context7.com/openapi.json",
+      "final_url": "https://context7.com/openapi.json",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:37 GMT",
+      "bytes": 643739,
+      "sha256": "7ea6be6b8e7cf863928b7f34677ee83ccf81e1f3e4acd7bea4f69bde70092dc9",
+      "content_type": "application/json; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    }
+  }
+}

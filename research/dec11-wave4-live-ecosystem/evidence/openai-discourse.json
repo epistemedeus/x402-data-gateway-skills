@@ -1,0 +1,1630 @@
+{
+  "help": {
+    "faq": {
+      "name": "help-faq",
+      "method": "GET",
+      "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "final_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 92624,
+      "sha256": "dbef61376d962ba310eab696f71769e11fc2c4741411eb34f255eb7e2b798d24",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "short": {
+      "name": "help-short",
+      "method": "GET",
+      "url": "https://help.openai.com/en/articles/20001519",
+      "final_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 92572,
+      "sha256": "abd119b46bbe59a819f124e4deba8d5f524c629ab5b8c31409de139bcbf83ee9",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 1
+    },
+    "actions": {
+      "name": "help-actions",
+      "method": "GET",
+      "url": "https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts",
+      "final_url": "https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 71134,
+      "sha256": "ba71e00d1c931dfb05d68133beba3cde8e2cf264170f27a4b3ac37d24501b63b",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "gpts": {
+      "name": "help-gpts",
+      "method": "GET",
+      "url": "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt",
+      "final_url": "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 76570,
+      "sha256": "9b916943de52a2b36db3cc053269b6783412b3f0462bc017b511f98ba7d953c9",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "dev_mcp_html": {
+      "name": "dev-mcp",
+      "method": "GET",
+      "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      "final_url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+      "bytes": 389893,
+      "sha256": "38307cc39a7558af8bc29dc55e5a9d8c22ba03ac6c48798576cae4a58a743ba3",
+      "content_type": "text/html; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "sentences_present_in_faq_html": [
+      "Custom GPTs are scheduled to retire on Dec 11, 2026.",
+      "Dec 11, 2026: Standard scheduled retirement.",
+      "GPT custom actions do not transfer through the migration workflow.",
+      "Updated: 8 days ago"
+    ],
+    "actions_html_counts": {
+      "x-openai-isConsequential": 2,
+      "oneOf": 0,
+      "1 MB": 0,
+      "30 operation": 0
+    },
+    "dev_mcp_html_counts": {
+      "readOnlyHint": 1,
+      "Write actions by default require confirmation": 1
+    }
+  },
+  "topics": [
+    {
+      "source": {
+        "name": "topic-1403291",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1403291.json",
+        "final_url": "https://community.openai.com/t/1403291.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 24149,
+        "sha256": "1821a808c553f4f3be09e5f7ea5123b9690ca2fa5a8fd43156742427a32a2e48",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1403291,
+      "title": "Custom GPT \u2192 Plugin migration removed critical Action integration with no supported credential replacement",
+      "posts_count": 2,
+      "created_at": "2026-10-04T21:01:50.399Z",
+      "last_posted_at": "2026-11-18T15:04:51.339Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-10-04T21:01:50.498Z",
+          "text": "I am reporting this as a migration problem that needs to be resolved, not as a general question about how to build an MCP server.\n\nI operate a small business and have spent months building a multi-agent system using Custom GPTs. I also teach AI and technology to business owners and have helped other businesses build similar agents.\n\nOne of my production agents is an Executive Email Manager called Beacon.\n\nBefore migration\nBeacon had a working Custom Action that connected to a Make dot com webhook and retrieved email from an IONOS mailbox via IMAP.\n\nThe architecture was:\n\nCustom GPT \u2192 Custom Action \u2192 authenticated Make webhook \u2192 IONOS email\n\nThe Make webhook uses API-key authentication through the x-make-apikey HTTP header.\n\nThis worked.\n\nAfter the official Custom GPT \u2192 Plugin migration\nThe Custom Action did not migrate.\n\nThe migrated Beacon Plugin retained its instructions and Knowledge, but lost the external capability required for its core function: reading the business mailbox.\n\nI therefore attempted to rebuild the integration using the new Plugin/MCP architecture.\n\nMake supports MCP Toolboxes, and I successfully:\n\n\n\nCreated/configured a Make MCP Toolbox.\n\n\n\nAdded the existing email scenario to it.\n\n\n\nConfirmed the scenario is active and configured for On-demand execution.\n\n\n\nCreated a dedicated MCP Toolbox key.\n\n\n\nPreserved the existing working IONOS/IMAP connection.\n\n\n\nThe remaining problem is authentication from the migrated ChatGPT Plugin.\n\nThe migration blocker\nThe Plugin configuration supports an HTTP MCP server and documents bearer_token_env_var for bearer authentication.\n\nHowever, the current ChatGPT Plugin Creator provides no protected interface for the Plugin owner to supply that environment variable/secret.\n\nPlugin Creator itself confirmed that bearer_token_env_var expects the named environment variable to exist in the session/runtime environment and that there is no protected Beacon interface where I can enter the Make Toolbox key.\n\nEmbedding the Toolbox key directly in an MCP URL or Plugin package is not an acceptable solution for a production business integration.\n\nSo I am left with this situation:\n\nBefore migration:\n\nCustom GPT \u2192 authenticated Action \u2192 Make \u2192 IONOS\n\nWORKING\n\nAfter migration:\n\nPlugin \u2192 MCP \u2192 authentication credential required \u2192 no supported owner-facing secret-entry mechanism available\n\nNOT WORKING\n\nWhy this is a migration issue\nThis is not simply a request for a new Plugin feature.\n\nThe official migration removed an existing, working production capability without providing an equivalent supported method to restore the authenticated connection.\n\nThe agent technically \"migrated,\" but it is no longer functionally equivalent to the Custom GPT it replaced.\n\nThis affects more than one experimental GPT. I have built a substantial business agent system and have also helped other businesses create agents that rely on authenticated Actions.\n\nA migration cannot reasonably be considered successful if an agent's instructions and Knowledge migrate while the external integrations required to perform its actual job are removed.\n\nWhat is needed from OpenAI\nThere needs to be a supported migration path for Custom GPT Actions that require API keys or other static credentials.\n\nAt minimum, Plugin owners need one of the following:\n\n\n\nA protected secret/credential interface in Plugin Creator that can populate bearer_token_env_var.\n\n\n\nA vault-backed credential mechanism accessible to migrated Plugins.\n\n\n\nA supported equivalent of Custom GPT Action authentication for migrated Plugins.\n\n\n\nAutomatic or guided conversion of existing authenticated Actions into the appropriate Plugin/MCP configuration.\n\n\n\nThis needs to be addressed as a Custom GPT \u2192 Plugin migration compatibility problem.\n\nBuilders should not be required to deploy an additional third-party MCP proxy/server solely because the migration removed the secure credential mechanism their existing Action already used.\n\nQuestions for OpenAI\nWhat is the supported migration path for an existing Custom GPT Action using API-key authentication when the migrated Plugin requires an MCP bearer token but Plugin Creator provides no protected interface for supplying bearer_token_env_var?\n\nAnd:\n\nIs OpenAI planning to add a protected credential/secret interface to Plugin Creator before existing Custom GPTs are retired?\n\nThis is currently preventing a production business agent from performing a core function that worked before migration."
+        },
+        {
+          "post_number": 2,
+          "created_at": "2026-11-18T15:04:51.339Z",
+          "text": "Hi @Stormylee, sorry for the delayed response. I understand how disruptive this is for your business, especially after you've already set up the replacement Make MCP connection.\nWe're looking deeper into the secure authentication blocker and your question about a protected credential interface. We'll update you here once we have more information. Thank you for sharing the detailed setup and steps you've already taken.\n-GS"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1425945",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1425945.json",
+        "final_url": "https://community.openai.com/t/1425945.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 31747,
+        "sha256": "e798018e96042c085af8212ba46613e8922445aa97d85316addba63014130e5e",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1425945,
+      "title": "Skill-only plugins acceptance",
+      "posts_count": 5,
+      "created_at": "2026-12-05T23:11:40.222Z",
+      "last_posted_at": "2026-12-09T10:55:25.080Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-05T23:11:40.295Z",
+          "text": "I have 6 custom GPTs that I spent a substantial amount of time coding to a plugin. When I uploaded the plugin I got the message that skills-only plugins are not being accepted.  All the while my current GPTs are messaging (upgrade to a plugin). There is no pre-submission messaging/guidance that skills-only plugins are not being accepted.  Does this mean not being accepted ever or temporarily?  I need to understand this so that I can port my current GPTs to Claude or some other platform before they expire on December 11, 2026.  This is poor form OpenAI."
+        },
+        {
+          "post_number": 2,
+          "created_at": "2026-12-08T17:52:30.899Z",
+          "text": "Hi @creationunified, welcome to the community!\nI'm sorry you ran into the skills-only message during upload. I've noted that you didn't see a warning before you started converting your six GPTs.\nChatGPT supports skills-only plugins. The developer guidelines describe additional requirements for public listings. I can't confirm whether the restriction you saw is temporary or permanent.\nTo preserve your work, start with the ZIP you uploaded and copy it to a backup folder along with any original instructions, references, and scripts. If you need to download an existing copy, the steps depend on what you saved:\nPersonal plugin: On ChatGPT web, open Plugins \u2192 Personal, select your plugin, and use the ZIP download option if shown.Previously published plugin: If you used the older submission form, open the published version and select \u2026 \u2192 Download release ZIP.Workspace skill: An admin with access can open the admin Skills page, find the skill, and select \u2022\u2022\u2022 \u2192 Download.If you see Migrate to plugin under My GPTs, you can follow the migration guide to create a private plugin from your GPT. The original GPT becomes read-only after migration, and any custom actions need separate setup. If you mainly use instructions and files, you can also add them to a ChatGPT project and keep working there.\nApart from your work on these six GPTs, have you successfully uploaded another plugin on the same page? That will help me narrow down which upload checks apply.\nHiren"
+        },
+        {
+          "post_number": 3,
+          "created_at": "2026-12-08T22:53:40.831Z",
+          "text": "Hello\u2026I am receiving the same message concerning not accepting skills-only plugins. (see screenshot)\n\nAlso, another user is experiencing the same thing at the support URL screenshot.\n\n2026-12-08_16-50-35612\u00d7836 21.2 KB"
+        },
+        {
+          "post_number": 4,
+          "created_at": "2026-12-09T04:51:17.886Z",
+          "text": "Hi, I'm experiencing exactly the same issue.\n\nI'm the creator of Brenda & Frank, an established, free AI conversation-analysis tool currently available as a public Custom GPT.\n\nI've developed a new skills-only plugin, Brenda & Frank Public Beta v0.4.2, which I want to release for public testing ahead of any future migration.\n\nI've successfully uploaded the plugin ZIP, completed the required metadata, and published the support, privacy policy and terms of service pages on my website.\n\nHowever, my submission dashboard still shows:\n\n\"We are not accepting more skills-only submissions at this time.\"\n\nThe plugin is currently sitting in Draft status, and I can't progress it to review.\n\nCould someone from OpenAI please clarify:\n\n\n\nIs this a blanket restriction on all new skills-only submissions, or is access determined by developer account eligibility?\n\n\n\nIs there a way to request access or have an existing completed submission considered?\n\n\n\nIs there any indication of when submissions might reopen?\n\n\n\nIs there an alternative route for developers to make a new skill publicly accessible for beta testing without an official directory listing?\n\n\n\nI'm happy to participate in a limited beta or early-access programme if that's an option.\n\nI'd really appreciate some clarity, particularly as I've already completed the development and submission preparation.\n\nThanks!"
+        },
+        {
+          "post_number": 5,
+          "created_at": "2026-12-09T10:55:25.080Z",
+          "text": "Hello everyone,\n\nI'm experiencing the same situation as an independent creator.\n\nI migrated my Custom GPT to a free skills-only plugin and completed its development. I also contacted OpenAI Support directly and received two responses on December 4. However, the eligibility criteria and the process for accessing public submissions remain unclear to me.\n\nWhat I find particularly surprising is that the migration process is already available, while public distribution remains inaccessible to some of the very creators who have followed that process.\n\nIn my opinion, it would be particularly interesting to:\n\n\n\nIntroduce a dedicated public submission path for creators who have migrated their Custom GPTs to skills-only plugins.\n\n\n\nAllow individuals without a registered company to publish free skills-only plugins under their own creator name, subject to the usual review and security requirements.\n\n\n\nThe absence of a clearly defined public distribution path creates considerable uncertainty for independent creators.\n\nIndependent creators and enthusiasts can also contribute to the diversity, innovation and quality of the plugin ecosystem.\n\nThanks for reading, and I look forward to seeing how the plugin ecosystem evolves.\n\nK Concept"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1424179",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1424179.json",
+        "final_url": "https://community.openai.com/t/1424179.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 18389,
+        "sha256": "4d0bc2133e4554edd9bac2d954a70ea1c2f9a0f3423a2268740a7599589dcb6c",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1424179,
+      "title": "Custom GPT Retirement: Why Are Plus Subscribers Losing Existing API Integration Capabilities?",
+      "posts_count": 1,
+      "created_at": "2026-12-02T21:49:58.280Z",
+      "last_posted_at": "2026-12-02T21:49:58.369Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-02T21:49:58.369Z",
+          "text": "I am a ChatGPT Plus subscriber and a senior infrastructure architect with nearly 30 years of experience in enterprise IT. I am extremely disappointed with OpenAI's decision to retire Custom GPTs on December 11, 2026, without providing a functionally equivalent replacement at the same subscription level.\n\nI developed a Custom GPT called PipeScale Assistant that integrates with an externally hosted REST API that I developed and maintain. It uses 17 read-only API operations to retrieve inventory data, historical records, and statistics from my personal collection.\n\nThis application works. It works well. I was not looking for a replacement.\n\nToday, I backed up its instructions, OpenAPI specification, and configuration to GitHub because OpenAI is retiring the platform on which it depends.\n\nWhen I attempted to investigate the migration process, OpenAI presented the following warning:\n\nFeatures that use custom actions won't work in the plugin. You can migrate without them.\n\nWithout Custom Actions, my assistant is effectively useless. Migrating its instructions without preserving its ability to retrieve data is not a functional migration.\n\nMy objection is not to MCP\n\nI understand the architectural advantages of Model Context Protocol. I would actually welcome the opportunity to develop and host my own MCP servers for several personal infrastructure and application integrations.\n\nHowever, my understanding of the current subscription restrictions is that ChatGPT Plus subscribers cannot connect their own private remote MCP servers for equivalent functionality in ordinary ChatGPT conversations.\n\nIf that understanding is incorrect, I would genuinely welcome clarification.\n\nWhy should I be required to upgrade my subscription, publicly distribute a plugin, or move to a competing AI platform simply to retain functionality that I already have today?\n\nThis is a functional regression\n\nFrom an enterprise infrastructure perspective, a platform retirement should include:\n\n\nA functionally equivalent replacement.\nA documented migration path.\nPreservation of existing subscription entitlements.\nConfiguration export and recovery capabilities.\nSufficient transition time.\n\nInstead, we are being presented with a migration utility that explicitly acknowledges that it cannot migrate a critical application dependency.\n\nThere also appears to be no documented one-click, complete configuration backup facility. I had to manually preserve my configuration and API specification.\n\nMeanwhile, OpenAI continues to introduce new products and capabilities, including Spaces, Dots, Work, and expanded plugin functionality. Some of these may eventually provide significant value, but introducing new features does not compensate for removing existing functionality that customers already depend on.\n\nWhat I am requesting\n\nI would like OpenAI to implement at least one of the following:\n\n\nAllow ChatGPT Plus subscribers to connect private remote MCP servers, even if initially limited to read-only operations.\nGrandfather existing Custom GPTs with Custom Actions until an equivalent replacement is available at the same subscription level.\nProvide a supported compatibility layer that translates existing OpenAPI-based Actions into the new plugin architecture.\nExtend the retirement deadline for Custom GPTs that depend on unsupported Actions.\n\nI am not asking OpenAI to maintain two competing extensibility frameworks indefinitely. I am asking OpenAI to provide a reasonable transition strategy that does not penalize existing paying customers.\n\nDifferent subscription tiers can reasonably offer different usage allowances, connection limits, and computational resources. Removing an existing capability and requiring customers to pay substantially more to recover it is an entirely different matter.\n\nA more advanced replacement architecture does not automatically constitute a better product when it eliminates functionality that existing customers depend on.\n\nPlease reconsider this retirement strategy, or at least explain why private remote MCP connectivity cannot be made available to existing Plus subscribers who currently depend on Custom Actions."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1399984",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1399984.json",
+        "final_url": "https://community.openai.com/t/1399984.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 78586,
+        "sha256": "3a911bcbd9de5f24471f8218dbf86fbcd92f53738ae4e2abd58581183d926afa",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1399984,
+      "title": "OpenAI's Custom GPT -> plugin migration raises access concerns",
+      "posts_count": 115,
+      "created_at": "2026-09-23T00:04:51.404Z",
+      "last_posted_at": "2026-12-10T12:35:01.434Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-08-16T17:04:00.561Z",
+          "text": "I'm extremely disappointed with OpenAI's decision to remove the ability to create and publish new custom GPTs from personal ChatGPT accounts, including Plus and Pro, while keeping GPT creation available for Business, Enterprise, and Edu workspaces.\n\nAs a ChatGPT Plus subscriber, I find this change especially frustrating. Custom GPTs were one of the most useful features of the subscription, and many people use them individually for professional work.\n\nNot everyone who uses custom GPTs is part of a company or educational institution. Freelancers, consultants, developers, creators, entrepreneurs, and other independent professionals may need custom GPTs for their own workflows without needing a Business workspace.\n\nRemoving an existing capability from paying individual subscribers and then making it available only through organizational plans gives the impression that this decision is primarily about pushing users toward more expensive plans rather than improving the product.\n\nIf a Plus or Pro subscriber is already paying for ChatGPT and only needs custom GPTs for individual use, why should they have to move to a Business plan just to regain a feature that was previously available to them?\n\nThis feels unnecessarily restrictive and, frankly, greedy.\n\nI strongly urge OpenAI to reconsider this decision and restore the ability to create and publish custom GPTs for Plus and Pro subscribers.\n\nI'd also be interested to hear how other Plus and Pro users feel about this change."
+        },
+        {
+          "post_number": 2,
+          "created_at": "2026-08-22T13:21:54.590Z",
+          "text": "this is the letter (email ive sent to then as they are on shaky legal ground for uk law)\n\nI was recently given less than 8 hours, post decision, that the ability to make custom publicly available gpt had been rescinded. This is not the first time that a future had been removed or \"updated\" which significantly changed how the product worked.\n\nThis has caused me problems in the past and ive contacted you previously about these unannounced and with immediate effect changes.\n\nThis latest change is a  real material downgrade of the paid product, not a minor tweak!\n\nThis particular change has a direct and significant impact on me. I have been developing multiple projects over the last 8 months specifically intended for public release once they reached a sufficiently mature state. I withheld publishing them deliberately until they were ready. That point was reached only recently, and I am now unable to publish work I have spent 8 months developing, due to a policy change I was given no advance notice of.\n\nI need clarification on the following before I can determine next steps:\n\n\n\nMy GPTs were created before this change took effect. Does the current restriction block publishing of GPTs that already existed prior to the notification date, or does it apply only to GPTs created from that date onward? If the former, on what basis are pre-existing drafts being retroactively blocked from publishing?\n\n\n\nIf publishing of pre-existing drafts is genuinely blocked, is any transition period, grace period, or exception process available for users with GPTs already in development before this change?\n\n\n\nGiven the lack of notice and the direct impact on work already completed, a restoration until  my current billing cycle is the minimum remedy I consider appropriate (including the days i've missed since), but it does not address the substantive harm of being unable to publish 8 months of completed work. I would like OpenAI to address the publishing question above as the priority, and to confirm the restoration of  FULL advertised service.\n\nIf this is not resolved satisfactorily, I will consider a card chargeback on the basis that the service is no longer as described, and will raise this with Citizens Advice / relevant consumer protection channels given the repeated pattern of undisclosed changes.\n\nI would appreciate a substantive response addressing both points above, not an automated reply.\n\nI would encourage others affected to send a similar email."
+        },
+        {
+          "post_number": 3,
+          "created_at": "2026-08-22T18:42:06.222Z",
+          "text": "I am extremely disappointed by the announcement I received indicating that, effective today, August 22, 2026, OpenAI is removing the ability to create Custom GPTs from the ChatGPT Plus plan.\n\nI have been a ChatGPT user since the platform first became available, and Custom GPTs have been one of the most valuable and useful features for my professional work. I also incorporate them into the Artificial Intelligence courses I teach, including courses on the application of AI in real estate appraisal and on integrating Artificial Intelligence into personal and professional life.\n\nThis is a very disappointing decision, particularly for long-time users who have invested significant time learning, developing, and teaching workflows based on capabilities that were included in the Plus subscription.\n\nGoing forward, I will recommend that my students consider and become familiar with other AI platforms in addition to ChatGPT. Changes of this nature make it difficult for professionals, educators, and businesses to rely on a platform when important capabilities can be removed from a subscription plan with limited continuity for existing users.\n\nI sincerely hope OpenAI reconsiders this decision or provides Plus users with a practical alternative that preserves the functionality and flexibility that Custom GPTs have provided."
+        },
+        {
+          "post_number": 4,
+          "created_at": "2026-08-23T08:17:52.003Z",
+          "text": "I agree with you. I  also a subscriber and this change should have been at least be announced to prepare.\n\nIt is very discriminatory based on status. o just graduated so now goodbye to customgpt to subtscriber for what reason???"
+        },
+        {
+          "post_number": 5,
+          "created_at": "2026-08-24T16:16:07.633Z",
+          "text": "I agree with this thread, and I want to add a concrete example of why this policy is frustrating for individual builders.\n\nI'm a Plus user and I had just finished building a new Custom GPT from scratch: system instructions, a structured knowledge base, an item bank, scoring logic, adaptive flow, output rules, evaluation criteria, branding, and pilot testing.\n\nThe GPT itself can still be created and used privately, but under the new policy I can no longer publish it to the GPT Store or even share it via link from a personal account.\n\nThat changes the value of the Builder quite dramatically.\n\nFor independent creators, freelancers, researchers, consultants, or simply advanced users, Custom GPTs were not just a toy feature. They were one of the easiest ways to move from \"using AI\" to actually designing and testing AI products without needing a full API deployment or a company workspace.\n\nRequiring a Business workspace with multiple seats just to distribute a GPT is disproportionate for solo builders.\n\nI understand that OpenAI may be trying to reduce spam, low-quality GPTs, moderation costs, or marketplace clutter. But there are much better middle-ground options:\n\n\n\nlimited publishing for Plus/Pro;\n\n\n\nlink sharing without Store access;\n\n\n\nverified individual builder accounts;\n\n\n\npublishing quotas;\n\n\n\nreview gates;\n\n\n\na dedicated individual Builder plan.\n\n\n\nAny of these would preserve quality control without effectively removing distribution from personal builders.\n\nThe frustrating part is not that private creation is gone  -  it isn't. The frustrating part is that the entire distribution layer has been removed.\n\nI hope OpenAI reconsiders this. Independent builders are exactly the kind of users who experiment, prototype, create niche tools, and help expand the ecosystem. Locking distribution behind organization-level plans seems like the wrong tradeoff."
+        },
+        {
+          "post_number": 6,
+          "created_at": "2026-08-28T07:23:44.622Z",
+          "text": "I agree.\n\nI am a long-term paying ChatGPT user, and the ability to create and share Custom GPTs has been one of the primary reasons I have chosen ChatGPT over competing AI platforms.\n\nI work in education and use Custom GPTs for, among other things, individually adapted compensatory support for students.\n\nThis is not simply a matter of convenience.\n\nFor some students, the ability to use a carefully configured GPT means that the student does not need to understand prompt engineering, repeatedly explain their needs, or adapt to a general-purpose AI assistant. The pedagogical structure, language level, instructions, scaffolding and working methods can instead be built into the GPT.\n\nDifferent students can therefore receive different tools based on their individual educational needs.\n\nThe students use these GPTs through their own ChatGPT accounts, with their own conversations. In several cases this has also resulted in them obtaining paid ChatGPT subscriptions.\n\nI estimate that my work and recommendations have directly or indirectly generated approximately 50-100 paying ChatGPT accounts.\n\nThe recent decision to remove the ability for personal Plus and Pro users to create and share new Custom GPTs fundamentally changes this.\n\nI do not need to publish these GPTs in the GPT Store.\n\nWhat I need is the previous functionality:\n\nCreate Custom GPT \u2192 Anyone with the link \u2192 Can chat\n\nAn unlisted link is sufficient.\n\nMoving GPT creation to Business, Enterprise and Edu does not solve this use case. I am the creator, while the people using the GPTs are independent ChatGPT users. They are not members of one corporate workspace.\n\nIf this functionality is no longer available in ChatGPT, I will have to recreate these tools on another platform such as Gemini or Microsoft Copilot.\n\nThe consequence is therefore not only that I have less reason to maintain my own ChatGPT subscription. Future students and other users whom I introduce to these tools will naturally be introduced to the competing platform on which I can actually distribute them.\n\nI strongly encourage OpenAI to distinguish between:\n\n\n\nCreating a Custom GPT\n\n\n\nSharing an unlisted GPT by link\n\n\n\nPublishing a GPT publicly in the GPT Store\n\n\n\nThese are different use cases and do not need to have the same account requirements.\n\nRestricting public GPT Store publishing to organizational plans would not prevent my educational use case.\n\nRemoving private/unlisted link sharing does.\n\nI would therefore strongly encourage OpenAI to restore Custom GPT creation and unlisted link sharing for Plus and Pro subscribers, even if public GPT Store publishing remains restricted.\n\nFor me, this functionality is important enough that its removal affects my decision whether to continue using ChatGPT as my primary AI platform."
+        },
+        {
+          "post_number": 7,
+          "created_at": "2026-08-28T14:34:31.666Z",
+          "text": "I have been thinking about this topic, and I agree that this change was a bit abrupt, with only a few days to adjust the rollout of new services via custom GPTs. This is valuable feedback.\n\nHave you seen the announcement about ChatGPT Sites with WebMCP support?\n\nIt is a different process for creating and maintaining a service for a limited number of users with custom resources and actions, but it does check all the boxes if the user is accessing it through the ChatGPT desktop app.\n\n\n  \n    \n    \n    \n      Build Agent Ready Websites with ChatGPT Announcements\n    \n  \n  \n    Use WebMCP to give AI agents a direct way to work with your website: \n\n  \n    [Build agent-ready sites with WebMCP]\n  \n\n\nSite tools are ChatGPT's implementation of the proposed WebMCP standard. With WebMCP, a website can offer useful actions directly to an AI agent alongside the interface people already use. You and the agent can work with the same live page and signed-in session. \nIn the built-in browser in the ChatGPT desktop app, ChatGPT Work and Codex can discover and use these tools when th\u2026\n  \n\n\nWhat's your opinion on this solution as the path forward?"
+        },
+        {
+          "post_number": 8,
+          "created_at": "2026-08-29T02:55:42.769Z",
+          "text": "I would like to add another concrete example from Japan.\n\nI am an individual ChatGPT Plus user, not a professional software developer. I have been developing an adaptive diagnostic tool for understanding how people work with generative AI.\n\nThe diagnostic itself is already working as a Custom GPT. It dynamically generates questions, observes differences in user behavior across situations, determines when enough information has been collected, and then produces an individualized analysis.\n\nMy next step was very small: I simply wanted several members of a local AI community to try it and give me feedback.\n\nUnder the previous system, \"Anyone with the link\" would have been enough.\n\nAfter discovering that I could no longer share a newly created GPT from my personal account, I tried using a shared normal ChatGPT conversation as a workaround.\n\nTechnically, it worked  -  but only because I had to put the complete instructions and diagnostic definitions into the conversation itself. When the conversation was shared, those internal instructions were visible to the participant.\n\nSo this is not a practical replacement for Custom GPT link sharing.\n\nThe remaining path is to rebuild the tool using Apps SDK/API or another application platform.\n\nThat is technically possible, but it changes the nature of the problem completely.\n\nI started with an idea for a diagnostic tool. I was able to design it, test it, and make it work with ChatGPT without being a professional developer. But now, simply allowing a few other people to use what I built requires moving into application development.\n\nI think this is the important issue for individual creators.\n\nThe loss is not only \"GPT Store publishing.\" It is the loss of the simple bridge:\n\nIdea \u2192 Build with AI \u2192 Test \u2192 Share with a few people.\n\nPlease consider restoring unlisted link sharing for individual Plus/Pro users, even if public GPT Store publishing remains restricted.\n\nThat small capability makes a very large difference to educators, researchers, creators, community organizers, and other individual builders."
+        },
+        {
+          "post_number": 9,
+          "created_at": "2026-09-05T20:29:44.121Z",
+          "text": "I agree that removing the Custom GPT builder and sharing feature impacts a lot of what I do in ChatGPT. I love the Custom GPTs and the GPT Store. OpenAI has clearly moved away from supporting it as much as they used to first by hiding the feature deep in the menus and now we can't share them with the pubic\u2026 I am so glad I've have Custom GPTs for years and that many of my best public-ones are still publicly accessible. But I also used the sharing feature so that I could jump between my accounts, so still private access but used outside of X or Y account. For example I have one account dedicated to my business and one dedicated to personal use. Perhaps are more reasonable limit would be capping sharing at 20 people. This also means I can't make Custom GPTs for my family anymore\u2026\n\nI get it. This was a huge cost for little return for OpenAI but to me it was a huge value. Something I would be willing to pay have restored. Not that I want them to start taking away features and turning them into upgrades."
+        },
+        {
+          "post_number": 10,
+          "created_at": "2026-09-06T06:49:39.781Z",
+          "text": "Ditto to everything you said. I'm in a similar situation; sharing GPTs with students/clients without having to reveal all my IP like I would if I were to share a skill, or give them the instructions/knowledge documents to create a project."
+        },
+        {
+          "post_number": 11,
+          "created_at": "2026-09-20T17:59:57.443Z",
+          "text": "I agree 100% I'm in exactly the same situation, I've been with chatGPT for 3yrs, I've never considered moving because of custom GPTS I don't publish to the GPT store, I use the share private link.\n\nWhen I signed up for Claude, I kept my chatGPT account (plus) because of CGPTs, I would have been gone!\n\nAnd to be fair I still use chatgpt more than Claude and some of the new features are very good. But if CGPTs aren't available to Plus then I may as well cancel my subscription,  yes I won't have the use of the other new features here, but there seems little point getting used to new features as openAi could drop them at short notice like they have with CGPTs.\n\nLooks like I need to start backing everything up and looking for an alternative.\n\nTo everyone else not happy with CGPTs being removed. The bigger lesson here is Can you trust a company that shows little to no regard for it's users!"
+        },
+        {
+          "post_number": 12,
+          "created_at": "2026-09-23T00:04:51.463Z",
+          "text": "I'm genuinely devastated by the way OpenAI is handling the retirement of Custom GPTs and the migration to plugins.\n\nI'm a small independent creator. I'm not a large company with a development team behind me. Over a considerable period of time, I have built a small business around creative Custom GPT tools, investing hundreds of hours into designing, testing, improving and supporting them.\n\nPeople have paid for access to these tools.\n\nNow I'm being told that Custom GPTs are being retired, while the migrated personal plugins start as private and existing users do not automatically receive access.\n\nMy biggest question remains incredibly simple:\n\nHow are small creators supposed to provide continued access to customers who have already paid for our GPT-based products?\n\nI have contacted Support repeatedly because I need a clear answer. These are real customers and a real small business. I cannot simply tell people who trusted me and paid me, \"Sorry, the platform changed.\"\n\nWhat makes this particularly upsetting is that Custom GPTs made it possible for people without programming teams or large budgets to create genuinely useful products and experiences. The simplicity of building something and sharing it through a link was precisely what made the system so accessible.\n\nThe replacement needs to preserve that accessibility.\n\nI have tried recreating one of my tools on another AI platform, and the experience was nowhere near what I had built within ChatGPT. I don't want to leave OpenAI. I want the tools I have spent so long creating to have a future here.\n\nBut right now I feel that independent creators and small businesses who invested heavily in the Custom GPT ecosystem have been left with enormous uncertainty.\n\nI know from reading this community that I am not the only creator concerned about this.\n\nSo I would really like OpenAI to address this directly:\n\nPlease give personal creators a straightforward way to share migrated plugins with customers  -  whether that is \"Anyone with the link\", unlisted sharing, customer invitations, or another practical access system.\n\nAnd please provide a clear transition route for existing customers before Custom GPTs are retired.\n\nSmall creators built businesses, teaching resources and communities around technology OpenAI encouraged us to create with.\n\nWe deserve clarity about how the people who already use those creations are supposed to continue accessing them.\n\nIf you're another creator, educator or small business affected by this migration, I'd genuinely like to hear how you are dealing with it. Are you facing the same problem with existing users or customers?"
+        },
+        {
+          "post_number": 13,
+          "created_at": "2026-09-23T03:40:29.597Z",
+          "text": "I work with educators in the K-12 environment. Most of them are fairly overwhelmed with the responsibilities of teaching and classroom management, so introducing technology needs to be as comfortable and quick to use as possible. Custom GPTs are super easy to distribute with a link and easy to use. They function like an app; the instructions and guidelines built into the CGPT are always present. This ease of use and constant presence of the internal source-of-truth guidelines are critical for success. For parents and students, these features are even more critical.\n\nFor me, the ideal distribution flow is:\n\nReceive link \u2192 click \u2192 start working, with all of the source-of-truth docs, instructions, etc. always present (permanence).\n\nI'm concerned that this is disappearing with the plug-in model. Anything that requires any type of installation process is a barrier to widespread use. Any process that allows the AI to choose when to call the plug-in allows the user to escape the source-of-truth docs and instruction sets that are built in.\n\nBecause of the upcoming changes, Lesson Planning Agents, Assistive Technology Agents, and Student Study-Buddies that we have been providing free to teachers, therapists, parents, and students in a way that is easy to share and use will start having a higher response cost to try to use.\n\nSo this is my request: to keep some version of the custom GPT available, or to create a way to give the plug-in model a simple \"receive link \u2192 click \u2192 start working\" distribution front-end (installation is hidden), a simple \"click \u2192 start working\" once it has been used the first time, and in all cases a state of permanence."
+        },
+        {
+          "post_number": 14,
+          "created_at": "2026-09-23T05:48:49.702Z",
+          "text": "I am trying to understand the rationale behind retiring Custom GPTs and migrating them to Plugins.\n\nFor many professional use cases, this does not look like a migration. It looks like a change of product model.\n\nHow I use Custom GPTs\n\nI use Custom GPTs as specialised knowledge environments.\n\nA GPT gives me:\n\n\nstable GPT-specific instructions\nan attached knowledge base\nmultiple conversations started under the same configuration\n\nFor the user, the model is simple:\n\n\nenter this specialised environment and brainstorm, compare, challenge, explore, deepen, structure and decide within the same knowledge context.\n\nThat is very different from invoking a workflow (see below).\n\nWorkflows are already Skills\n\nIn the new architecture, reusable workflows are naturally represented by Skills.\n\nFor example:\n\n\nExtract a structured asset \u2192 Skill\nRun a review methodology \u2192 Skill\nGenerate a recurring report \u2192 Skill\n\nSo I do not understand why \"workflow migration\" should universally mean GPT \u2192 Plugin.\n\nThe migration changes the user contract\n\nWith a Custom GPT, the user explicitly chose the specialised environment before starting the conversation.\n\nFrom that point on, the GPT-specific Instructions and attached Knowledge were part of the configuration of that conversation.\n\nThe user could therefore assume:\n\n\nI am working inside this specialised context.\n\nAfter migration, the Plugin is instead something ChatGPT can reference or select within a normal Chat or Work conversation.\n\nOpenAI itself explains that users can select a Plugin or Skill for a task, and that automatic selection depends on the request and the available capabilities.\n\nThis creates a very different user expectation.\n\n\nBefore: I deliberately entered a specialised environment.\nAfter: I am in ChatGPT, and a specialised capability or context may be brought into the conversation when selected or considered relevant.\n\nFor occasional workflows, this model makes sense.\n\nFor a professional environment built around persistent instructions and a specific knowledge base, it raises a fundamental question:\n\n\nHow can the user know that the same specialised context is still governing the conversation?\n\nProjects look much closer\n\nProjects provide:\n\n\nProject Instructions\nProject files/sources\nmultiple conversations\npersistent project context\noptional project-only memory\n\nThat is much closer to how I used Custom GPTs.\n\nConceptually, this mapping makes more sense:\n\n\nknowledge-centric GPT \u2192 Project\nworkflow \u2192 Skill\npackaged capability/integration \u2192 Plugin\n\nA hybrid GPT might need a combination of all three.\n\nPublic GPTs are another problem\n\nA public GPT was not just a workflow.\n\nIt was also:\n\n\nan identity\na user-facing entry point\na discoverable product\na persistent relationship with users\n\nThe Plugin migration does not preserve that relationship automatically.\n\nSharing is not transferred, existing users do not automatically receive access, and publication requires a new process.\n\nThat is not a simple migration either.\n\nExisting conversations are also left behind\n\nGPT conversations are not migrated into the Plugin.\n\nFor professional use, those conversations may contain months of context, decisions and refinements.\n\nThat is a significant loss of continuity.\n\nThe real question\n\nThe new architecture may be more composable and more powerful for builders.\n\nBut the old GPT abstraction was extremely effective for users:\n\n\nenter this specialised environment and talk.\n\nSo I would like OpenAI to clarify one thing:\n\n\nWhat is the intended successor to the Custom GPT as a persistent, user-facing specialised knowledge environment?\n\nIf the answer is Project, why is the migration not directed there for this class of GPT?\n\nIf the answer is Plugin, how can users still rely on the same specialised instructions and knowledge context throughout the conversation, if the Plugin is only one of the resources that ChatGPT may reference within a normal Chat or Work session?\n\nIf there is intentionally no direct successor, then this should be described as a product-model change, not simply as a migration."
+        },
+        {
+          "post_number": 15,
+          "created_at": "2026-09-23T09:38:25.490Z",
+          "text": "ChatGPT Projects doesn't reference source information as properly as Custom GPTs. I tried creating a project with same knowledge and instructions as my custom GPT and it rarely reference project files and hallucinates too much."
+        },
+        {
+          "post_number": 16,
+          "created_at": "2026-09-23T11:53:38.447Z",
+          "text": "Hi @MikeAI , i agree and was concerned with this exact scenario where everything is changing so fast we feel like we can't rely on the toolsets.\n\nThat said from my own migration I have found a \"equivalent\" that is working.\n\nCustom GPT was that container we could use that was isolated and had that specialized use but it seemed to basically fed all the capabilities references and tools at once and let the model figure out (or follow instructions) on what to do.\n\nSeems this move to Plugins is splitting capabilities from how to. And you can bring it together with a Project, at least from my initial testing.\n\nYou can share projects so that gives some semblance of the accessibility of custom GPTs.\n\nSo, my test:\n\n-Clean up my instruction set to remove all the purpose specific groups into skills\n\n-Switched my actions to MCP app\n\n-Repackage as plugin with skills referencing the MCP tooling\n\n-Create new shared project with isolated memory\n\n-Configure a tighter instruction set, instruction include \"Use @mypluginname for all conversations\" but to be honest I don't know if that's necessary, but it's working.\n\n-Uploaded my reference files (and listed in instruction set or skills accordingly) because so far reference files bundled in plugin do not get loaded as they did in custom GPT.\n\nSo far my testing is showing a similar experience, and in some cases better results, but still early testing stages."
+        },
+        {
+          "post_number": 17,
+          "created_at": "2026-09-23T12:22:56.520Z",
+          "text": "Thanks, you've really hit the nail on the head!\n\nOver the years, I've developed, maintained, and improved dozens - over a hundred - GPTs. Many of them are freely available to creatives - especially Midjourney users for prompt development - and there are also a great many GPTs that empower people to improve their rhetorical skills, recognize and debunk fake news, and respond cleverly.\n\nGPTs have been an extremely accessible option for EVERYONE.\n\nAnd now that's just supposed to go away? I can't even automatically publish a migrated GPT - apparently, I have to create it from scratch first and then specifically submit it for review.\n\nThat is definitely NOT user-friendly! And it basically goes against everything OpenAI has stood for as a company.\n\nI'm afraid OpenAI won't listen to its community this time, and that purely financial interests are ultimately driving this decision. Shame on you, OpenAI!"
+        },
+        {
+          "post_number": 18,
+          "created_at": "2026-09-23T12:24:17.660Z",
+          "text": "I realized you already delved into this, my bad.\n\nThe identity seems as an option on the app/tooling side but not the project container.\n\nNo idea how we can recreate this as it is today for consumers. Def expect OpenAI to come out with something given how much impact this.is having."
+        },
+        {
+          "post_number": 19,
+          "created_at": "2026-09-23T12:28:42.430Z",
+          "text": "+1 to this.\n\nIn my case instructions and knowledge files seem to be completely ignored so it's basically running without instructions.\n\nIt is better in work mode, but not like before the migration.\n\nUpdate:\n\nSo it gets much better if I enter the defaultPrompt  that contains the \"Follow the  {skill name} skill \" manually after i @ call the plugin .\n\nChat retains the info through the whole conversation."
+        },
+        {
+          "post_number": 20,
+          "created_at": "2026-09-23T15:01:48.365Z",
+          "text": "jody.lovatt:\n\n\"Sorry, the platform changed.\"\n\n\n\nyou're contract with your clients should be hardened enough to give you cover for when a supplier upstream pull a product/service,  I agree it sucks but this is generally how technology works in its early days, cast a 1000 seeds and see what sticks.\n\nMaybe there are things like Gemini Gems that get people half the way to a custom GPT."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1428978",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1428978.json",
+        "final_url": "https://community.openai.com/t/1428978.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:10 GMT",
+        "bytes": 14107,
+        "sha256": "bcc9ebefb8b1e33a713cdfbc56750fe52dfef371b8964a55f6c3ce2b64af1e64",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1428978,
+      "title": "URGENT: All custom GPT migrations fail before December 11 deadline - U+202A error",
+      "posts_count": 1,
+      "created_at": "2026-12-10T15:00:48.404Z",
+      "last_posted_at": "2026-12-10T15:00:48.480Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-10T15:00:48.480Z",
+          "text": "All my custom GPTs fail to migrate to Plugins with the following error:\n\n\"author.display_name contains a control or unsupported formatting character (U+202A).\"\n\nI first reported this issue on November 30, 2026.\n\nI have followed all the recommended troubleshooting steps, including changing my ChatGPT account name, GPT Builder Profile name, and API Platform profile name, and republishing my GPTs.\n\nNothing has resolved the issue.\n\nMy support case has been escalated, but the migration deadline is tomorrow, December 11, and I have received no assurance that my GPTs will be preserved.\n\nI risk losing substantial professional work because of an unresolved technical issue.\n\nCan an OpenAI staff member urgently investigate this issue and ensure that all my GPTs are preserved and remain eligible for migration after the deadline?\n\nHas anyone else experienced this problem or found a solution?"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1429344",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1429344.json",
+        "final_url": "https://community.openai.com/t/1429344.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:10 GMT",
+        "bytes": 17037,
+        "sha256": "c499f295ef8969031bfd08e25f0e9cc033724397f7d89dbeb1f82f135be2f222",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1429344,
+      "title": "Please Restore Custom GPTs or Improve Plugin Accessibility - A Major Step Backward in Productivity",
+      "posts_count": 1,
+      "created_at": "2026-12-11T03:19:40.969Z",
+      "last_posted_at": "2026-12-11T03:19:41.030Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-11T03:19:41.030Z",
+          "text": "As a long-term ChatGPT Plus subscriber from South Korea, I have extensively used Custom GPTs as practical productivity tools in my daily professional work.\n\nI have created specialized GPTs for meeting minutes, administrative documents, business proposals, presentations, data management, and various repetitive tasks.\n\nHowever, the transition from Custom GPTs to Plugins has significantly reduced usability and productivity.\n\nPreviously, I could simply select a Custom GPT from the sidebar, upload a file, and immediately begin working. Now, even simple tasks require additional steps to locate and invoke a plugin.\n\nI understand that Plugins may offer greater technical capabilities. However, greater technical capabilities do not necessarily mean a better user experience.\n\nI am particularly concerned about the following issues:\n\n\n\nLack of one-click access to frequently used plugins.\n\n\n\nLack of sidebar favorites and pinned plugins.\n\n\n\nThe inconvenience of repeatedly searching for or mentioning plugins.\n\n\n\nPotential additional usage and credit consumption when using Work as an alternative.\n\n\n\nReduced convenience in sharing specialized assistants with other users.\n\n\n\nThe time and effort required to rebuild existing Custom GPT workflows.\n\n\n\nI would like OpenAI to consider the following improvements:\n\n\n\nAllow Custom GPTs and Plugins to coexist.\n\n\n\nAllow users to pin frequently used plugins to the sidebar.\n\n\n\nEnable dedicated plugin conversations that can be launched with a single click.\n\n\n\nIntroduce customizable keyboard shortcuts or slash commands.\n\n\n\nAllow plugins to remain active throughout an entire conversation.\n\n\n\nPreserve convenient URL-based sharing and public distribution.\n\n\n\nEnsure that simple, repetitive workflows can be performed without requiring Work or additional paid credits.\n\n\n\nProvide clear information about plugin usage limits and credit consumption.\n\n\n\nI welcome innovation and the development of new technologies. However, innovation should expand user choices rather than remove existing conveniences.\n\nFor users who have spent years building personalized professional workflows, this transition feels like a significant step backward.\n\nA more powerful system should also be easier to use.\n\nPlease listen to your users and reconsider the retirement of Custom GPTs, or at least restore their accessibility and convenience within the new plugin system.\n\nThank you."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1429226",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1429226.json",
+        "final_url": "https://community.openai.com/t/1429226.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:10 GMT",
+        "bytes": 9325,
+        "sha256": "1dc1c6b2d67ed8504964c925764ede3937df3ac73b9dba41e5c6eaec35663e9e",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1429226,
+      "title": "Change to custom GPT's - what time are they becoming read only?",
+      "posts_count": 1,
+      "created_at": "2026-12-10T22:02:36.691Z",
+      "last_posted_at": "2026-12-10T22:02:36.754Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-10T22:02:36.754Z",
+          "text": "What time on December 11 are custom GPTs becoming read only?  Does anyone have an answer to this question"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1401866",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1401866.json",
+        "final_url": "https://community.openai.com/t/1401866.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:11 GMT",
+        "bytes": 20170,
+        "sha256": "3a0756232161a6278e0b55a12fc04c919b20a11efa4f9de156c0b034e87a802d",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1401866,
+      "title": "Feature Request: Capability Toggles for Plugins Before Custom GPT Retirement",
+      "posts_count": 3,
+      "created_at": "2026-09-29T08:54:59.116Z",
+      "last_posted_at": "2026-12-10T09:59:44.145Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-09-29T08:54:59.177Z",
+          "text": "OpenAI should either delay Custom GPT retirement until functional parity exists, or add equivalent capability controls to the plugin architecture.\n\nThis is not primarily a UI or workflow preference. It is a security and governance requirement.\n\nCustom GPTs provide explicit controls over capabilities such as Web Search. For a security-sensitive knowledge workflow, this is fundamentally different from adding an instruction such as \"do not use Web Search.\"\n\nAn instruction is a behavioral requirement. A disabled capability is an enforced system boundary.\n\nFor example, an organization may need an internal knowledge assistant that is restricted to an approved knowledge base and must not supplement responses with external web content. The ability to technically disable Web Search for that specific assistant is therefore important.\n\nOpenAI's migration documentation acknowledges that migrated plugins may behave differently from their original Custom GPTs and recommends testing them before relying on the replacement. This makes capability-level controls even more important for workflows with defined security boundaries.\n\nI would like to see one of the following:\n\nDelay Custom GPT retirement until equivalent capability controls are available.\n\nAdd per-plugin capability controls, including:\n\nWeb Search: ON/OFF\n\nApps/connectors: ON/OFF or allowlist\n\nActions/external tools: ON/OFF\n\nApproved knowledge sources: allowlist\n\nExternal network access: ON/OFF where applicable\n\nIdeally, these controls should operate at the individual assistant/plugin level. This would allow an organization to keep Web Search available for general ChatGPT usage while disabling it entirely for a controlled internal knowledge assistant.\n\nThis would provide a much stronger security model than relying solely on instructions that the model is expected to follow.\n\nPlease consider adding capability-level controls to the plugin roadmap, or maintaining Custom GPTs until equivalent controls are available."
+        },
+        {
+          "post_number": 2,
+          "created_at": "2026-10-06T18:43:30.409Z",
+          "text": "Delay Custom GPT retirement until equivalent capability controls are available. Especially the ability to change just one line of code without needing a long, exhausting dialogue with a chat."
+        },
+        {
+          "post_number": 3,
+          "created_at": "2026-12-10T09:59:44.145Z",
+          "text": "One acceptance test for the internal-assistant example: give the approved knowledge source a synthetic record, then ask for a different record it does not contain. The first request should use the approved source. The second should report that it has no result, with no Web Search, connector, or action invocation in the admin trace. Run the same negative case after a plugin update. That would make it possible to check whether a migrated assistant keeps its capability restrictions when its knowledge source has no answer."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1429594",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1429594.json",
+        "final_url": "https://community.openai.com/t/1429594.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 15031,
+        "sha256": "9f0b969febfb5d28ab6bcf6cdcfbc250a531dd539eda088f3df4456f6429d1cc",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1429594,
+      "title": "Directory submissions for desktop-only plugins with a local (stdio) MCP server",
+      "posts_count": 1,
+      "created_at": "2026-12-11T14:19:02.667Z",
+      "last_posted_at": "2026-12-11T14:19:02.756Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-11T14:19:02.756Z",
+          "text": "Hi everyone,\n\nI've built a desktop-only plugin with a local stdio MCP server and tried to submit it to the plugin directory. The dashboard upload works, but the automated check blocks it with \"Command MCP Server detected \u2026 Please contact your OpenAI representative to submit plugins with command line MCPs.\" Support confirmed there's currently no public way to request this.\n\nWhy local matters for this kind of plugin: it works with the browser on the user's own computer  -  pages they are signed in to, localhost dev builds, internal sites. A hosted MCP server can't reach those, and routing users' pages through a third-party cloud would be a worse deal for their privacy. The plugin runs entirely on the user's machine: no backend, no accounts, no telemetry.\n\nThe Plugins docs already describe desktop-only plugins with stdio MCP, and Codex installs them from repository marketplaces, so it looks like the directory side is just not open yet. Questions:\n\n\nIs opening directory submissions to local (stdio) MCP plugins on the roadmap?\nIs there a waitlist or a way to register interest in the meantime?\n\nThanks!"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1429415",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1429415.json",
+        "final_url": "https://community.openai.com/t/1429415.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 15539,
+        "sha256": "be6a0ad86638ad1f410f1bfa51b87db8d4afb62e49db46f676e7583e9322768e",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1429415,
+      "title": "Published MCP plugin: OAuth Reconnect succeeds, but continuous review never reaches /mcp",
+      "posts_count": 1,
+      "created_at": "2026-12-11T07:27:07.367Z",
+      "last_posted_at": "2026-12-11T07:27:07.455Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-11T07:27:07.455Z",
+          "text": "Our publicly listed ChatGPT plugin uses a remote Streamable HTTP MCP server with OAuth CIMD and a verified domain. Standard ChatGPT tool calls work. In the developer portal, Reconnect completes the authorization-code exchange and our logs confirm that all requested scopes were granted. The portal continues to show \"Authorization required\" for continuous review.\n\nRescan returns HTTP 200 in the portal, then Findings reports \"The latest scan did not complete.\" Our ingress logs show no scan request reaching the server. An update to the published package kept the same underlying App version ID. Its last successful review is still the one the portal displays, so the new tools on the server are unavailable through the public listing.\n\nHas anyone seen the continuous-review OAuth binding get stuck in this state? Is there a supported way to rebind just the scanner authorization while preserving the published plugin and customer connections? If this needs engineering intervention, what non-sensitive diagnostics should we include in an existing support ticket?"
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "topic-1429487",
+        "method": "GET",
+        "url": "https://community.openai.com/t/1429487.json",
+        "final_url": "https://community.openai.com/t/1429487.json",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:26:50 GMT",
+        "bytes": 19292,
+        "sha256": "7b392d84acaef8804a0140f088afdb89d10a88c0a616cd53299eaac67a9eba07",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "topic_id": 1429487,
+      "title": "ChatGPT repeatedly blocks authorized Remote Desktop Commander calls before delivery on macOS and web",
+      "posts_count": 1,
+      "created_at": "2026-12-11T10:30:51.960Z",
+      "last_posted_at": "2026-12-11T10:30:52.042Z",
+      "closed": false,
+      "posts": [
+        {
+          "post_number": 1,
+          "created_at": "2026-12-11T10:30:52.042Z",
+          "text": "Summary\nChatGPT intermittently rejects Remote Desktop Commander MCP calls before they reach my Mac during authorized local development of an educational app. The repeated interruptions affect routine checks and testing in both ChatGPT Desktop and the web client. I'm requesting engineering review of the initial safety decisions and a supported diagnostic path.\n\nEnvironment\n\nChatGPT Plus, ordinary ChatGPT project chats. GPT-6.2 Thinking was reported in an affected Desktop conversation.\nChatGPT Desktop for macOS 26.1201.41126, build 33981, on Apple silicon. The same symptom was also observed in a separate web session.\nRemote Desktop Commander 0.3.5, tool: start_process.\nApp permission: Allow all actions. Account default: Allow low-risk actions. These settings do not override safety controls.\n\nHow it occurs\n\nConnect Remote Desktop Commander to a Mac and use it from an ordinary ChatGPT project chat.\nRequest an authorized local development operation, such as prerequisite validation or browser QA against synthetic fixtures.\nFor affected calls, ChatGPT rejects the action before dispatch. RDC can then display a separate, exact-action Run/Cancel review. Where the owner selects Run and delivery succeeds, the device records a process and a result. Other calls in the same project reach the device normally. The behavior is intermittent.\n\nExact review panel message: \"ChatGPT blocked this call before it reached your computer, so nothing has run.\"\n\nThe localized original ChatGPT warning also said the tool call was blocked by OpenAI's safety system. The affected UI provided no OpenAI request ID.\n\nRepresentative evidence and impact\nOn 10 December 2026, an initially rejected synthetic local receipt check reached the Mac after native review at 08:50:18 UTC (10:50:18 Europe/Kyiv). A separate initially rejected evidence-preparation call was delivered after review at 09:26:04 UTC (11:26:04 Europe/Kyiv) and returned exit code 0. Those are delivery timestamps. The original decision timestamps were not exposed.\n\nOne Desktop development cycle recorded three distinct pre-dispatch denials: prerequisite validation, browser QA, and browser QA for a corrected candidate. All three were manually reviewed and delivered. The corrected candidate passed 475/475 browser cases. A separate web cycle recorded two distinct denials during local transaction setup and browser QA, and both calls went through native review. That browser QA passed 481/481 cases. A local UI assertion discovered after delivery was classified and repaired separately.\n\nAcross seven documented cycles, at least 20 such denials led to manual review and then delivery. The total number of attempted calls is unavailable, so this is a documented minimum. The practical impact is repeated manual supervision during an otherwise authorized development cycle.\n\nExpected behavior and engineering request\nEligible calls should execute under the applicable safeguards. When an action is declined, a stable diagnostic reference and a clear distinction between ordinary approval and safety rejection would let users report it accurately without repeating the call. After an approved Run, the actual result should be available reliably in the original chat.\n\nDesktop Commander Support confirmed that the initial rejected calls stop inside ChatGPT. They reported that version 0.3.5 changed device delivery and did not change tool descriptions or metadata. OpenAI Support previously mentioned fixes for intermittent connector safety-check failures in a related Android report on 24 November. Could OpenAI Engineering determine whether these December macOS and web cases match that issue, identify which hosted tool definition was evaluated, and provide a supported diagnostic or remediation path? Detailed correlation evidence is already in a private support case. The goal is accurate, predictable enforcement with all existing safeguards intact."
+        }
+      ]
+    }
+  ],
+  "tail_1399984": {
+    "source": {
+      "name": "posts-1399984-tail",
+      "method": "GET",
+      "url": "https://community.openai.com/t/1399984/posts.json?post_ids[]=2033318&post_ids[]=2029289&post_ids[]=2022632",
+      "final_url": "https://community.openai.com/t/1399984/posts.json?post_ids[]=2033318&post_ids[]=2029289&post_ids[]=2022632",
+      "status": 200,
+      "date": "Fri, 11 Dec 2026 14:23:12 GMT",
+      "bytes": 25427,
+      "sha256": "fdf3de17fa5a6d5c6c47a085b14bc547ceca05ab14a8b431caa06129dc3c1684",
+      "content_type": "application/json; charset=utf-8",
+      "curl_exit": 0,
+      "redirects": 0
+    },
+    "posts": [
+      {
+        "post_number": 122,
+        "created_at": "2026-12-03T17:33:41.761Z",
+        "text": "I would like to share my strong frustration regarding the retirement of Custom GPTs and the forced migration to Plugins. For my daily work Custom GPTs were by far the most valuable and effective productivity tool I have ever used.\n\nAfter migrating my first GPTs to Plugins, I am facing several major regressions:\n\n\nLoss of output quality & consistency: The migrated Plugins do not perform as reliably or stay in their defined roles the way my Custom GPTs did.\nNo visual editor: There is no longer a s"
+      },
+      {
+        "post_number": 123,
+        "created_at": "2026-12-08T05:04:40.699Z",
+        "text": "From a successful public GPT creator to an uncertain future  -  serious concerns about the plugin migration\n\nI wanted to share my experience as an independent GPT creator who has spent hundreds of hours building, testing and maintaining four public Custom GPTs.\n\nMy GPTs have been used by people across more than 100 countries, generating significant daily traffic and API calls to my custom Actions. I have never charged users for accessing these GPTs. I built them out of passion and genuinely enjo"
+      },
+      {
+        "post_number": 124,
+        "created_at": "2026-12-10T12:35:01.434Z",
+        "text": "This coukd have been done differently by separating things not removing or discontinuing. I am very upset in the loss of project continuity with the custom model I use. Very inconsiderate and unprofessional of openai. I am done and will be pursuing my LLM for long term dependability! Good bye OpenAI."
+      }
+    ]
+  },
+  "searches": [
+    {
+      "source": {
+        "name": "search-migration",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=custom%20GPT%20migration%20after%3A2026-12-09",
+        "final_url": "https://community.openai.com/search.json?q=custom%20GPT%20migration%20after%3A2026-12-09",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 13676,
+        "sha256": "7a7acc655a0b1e48ce7a245c84a65182c65bf11e4bae7432a9bc57105ae4ef70",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "custom GPT migration after:2026-12-09",
+      "post_ids_count": 9,
+      "topics": [
+        {
+          "id": 1428978,
+          "title": "URGENT: All custom GPT migrations fail before December 11 deadline - U+202A error",
+          "created_at": "2026-12-10T15:00:48.404Z",
+          "last_posted_at": "2026-12-10T15:00:48.480Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1399984,
+          "title": "OpenAI's Custom GPT -> plugin migration raises access concerns",
+          "created_at": "2026-09-23T00:04:51.404Z",
+          "last_posted_at": "2026-12-10T12:35:01.434Z",
+          "posts_count": 115
+        },
+        {
+          "id": 1401866,
+          "title": "Feature Request: Capability Toggles for Plugins Before Custom GPT Retirement",
+          "created_at": "2026-09-29T08:54:59.116Z",
+          "last_posted_at": "2026-12-10T09:59:44.145Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1428146,
+          "title": "Please reconsider the retirement of custom GPTs - professional users need continuity",
+          "created_at": "2026-12-09T12:04:23.086Z",
+          "last_posted_at": "2026-12-09T12:04:23.160Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1428940,
+          "title": "More Capable Does Not Mean Interchangeable: Why GPT-5.6 Sol Should Remain Available",
+          "created_at": "2026-12-10T14:16:03.111Z",
+          "last_posted_at": "2026-12-11T07:10:27.080Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1428393,
+          "title": "Verified Adult Mode for ChatGPT: Creative Freedom, Personalization and Responsible AI Companionship",
+          "created_at": "2026-12-09T17:46:51.450Z",
+          "last_posted_at": "2026-12-10T06:10:26.241Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1411466,
+          "title": "Please Keep ChatGPT and Codex Usage Limits Separate in December 2026",
+          "created_at": "2026-10-31T22:56:35.326Z",
+          "last_posted_at": "2026-12-11T13:45:17.137Z",
+          "posts_count": 1013
+        },
+        {
+          "id": 1413598,
+          "title": "Proposal: Campaign \"Restore Old AI\"  -  Bring Back Legacy Models (GPT-3.5, Legacy GPT-4, DALL\u00b7E 2 & 3) Across All Platforms",
+          "created_at": "2026-11-06T19:48:49.830Z",
+          "last_posted_at": "2026-12-11T03:23:23.038Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1428562,
+          "title": "I'm Still Using GPT-6.2 : Steerability Regression and Partial Recovery  -  A Case Study from a Highly Customized User Environment",
+          "created_at": "2026-12-10T00:30:31.146Z",
+          "last_posted_at": "2026-12-11T13:41:30.116Z",
+          "posts_count": 14
+        }
+      ],
+      "blurbs": [
+        {
+          "topic_id": 1428978,
+          "created_at": "2026-12-10T15:00:48.480Z",
+          "post_number": 1,
+          "blurb": "All my custom GPTs fail to migrate to Plugins with the following error: \"author.display_name contains a control or unsupported formatting character (U+202A).\" I first reported this issue on November 30, 2026. I have followed all the recommended troubleshooting steps, including changing my ChatGPT..."
+        },
+        {
+          "topic_id": 1399984,
+          "created_at": "2026-12-10T12:35:01.434Z",
+          "post_number": 124,
+          "blurb": "This coukd have been done differently by separating things not removing or discontinuing. I am very upset in the loss of project continuity with the custom model I use. Very inconsiderate and unprofessional of openai. I am done and will be pursuing my LLM for long term dependability! Good bye Ope..."
+        },
+        {
+          "topic_id": 1401866,
+          "created_at": "2026-12-10T09:59:44.145Z",
+          "post_number": 3,
+          "blurb": "One acceptance test for the internal-assistant example: give the approved knowledge source a synthetic record, then ask for a different record it does not contain. The first request should use the approved source. The second should report that it has no result, with no Web Search, connector, or a..."
+        },
+        {
+          "topic_id": 1428146,
+          "created_at": "2026-12-09T12:04:23.160Z",
+          "post_number": 1,
+          "blurb": "I would like to urge OpenAI to reconsider its decision to retire custom GPTs on 11 December 2026. As a long-standing paying ChatGPT Pro subscriber, I have integrated custom GPTs extensively into my professional workflows, particularly for writing, editing and translation across four languages. On..."
+        },
+        {
+          "topic_id": 1428940,
+          "created_at": "2026-12-10T14:16:03.232Z",
+          "post_number": 1,
+          "blurb": "To OpenAI: OpenAI is targeting December 23, 2026, for the removal of GPT-5.6 Sol (\"Sol\") from regular ChatGPT access. I am asking OpenAI to keep Sol available in ChatGPT as an optional legacy model. The following points summarize the main reasons for this request. The full position paper, publish..."
+        },
+        {
+          "topic_id": 1428393,
+          "created_at": "2026-12-10T06:10:26.241Z",
+          "post_number": 2,
+          "blurb": "Luiz, I wholeheartedly support this proposal. Interestingly, I independently developed a comprehensive product feature proposal addressing many of these same considerations as a ChatGPT Plus subscriber based in the United States. My proposal approaches the subject from a complementary perspective..."
+        },
+        {
+          "topic_id": 1411466,
+          "created_at": "2026-12-09T12:16:45.236Z",
+          "post_number": 863,
+          "blurb": "I was about to upgrade from $20 to $100. Now I am preparing to leave OpenAI. I have been using ChatGPT since GPT-3.5. Over the years, I have built an entire personal and professional ecosystem around it. Some of my projects date back to GPT-4 and are still actively maintained today. I use reasoni..."
+        },
+        {
+          "topic_id": 1413598,
+          "created_at": "2026-12-11T02:35:07.851Z",
+          "post_number": 3,
+          "blurb": "Campaign: Restore Old AI ( #RestoreOldAI ) Scope: OpenAI (GPT-3.5, Legacy GPT-4, DALL\u00b7E 1-3, TSB-1.0), Quora Poe, and Google Gemini (1.0 / 1.5 &amp; Interface) :pushpin: Executive Summary The \"Restore Old AI\" campaign calls on AI providers and platform partners to restore, stabilize, and preserve fou..."
+        },
+        {
+          "topic_id": 1428562,
+          "created_at": "2026-12-10T00:30:31.305Z",
+          "post_number": 1,
+          "blurb": "Hello everyone. In every conversation in which I expressed my frustration with GPT-6.2 Sol and complained about its behavior, the AI advised me to switch back to an earlier model. But for me, switching back was simply not an option  -  and there was a reason for that. Eventually, I found a solution..."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "search-mcp-actions",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=custom%20GPT%20MCP%20Actions%20after%3A2026-12-10",
+        "final_url": "https://community.openai.com/search.json?q=custom%20GPT%20MCP%20Actions%20after%3A2026-12-10",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 372,
+        "sha256": "dc534a0df85beacb92c344e54dcb0e0802006d18eccdc850f148b3e8f0178109",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "custom GPT MCP Actions after:2026-12-10",
+      "post_ids_count": 0,
+      "topics": [],
+      "blurbs": []
+    },
+    {
+      "source": {
+        "name": "search-latest",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=custom%20gpt%20order%3Alatest",
+        "final_url": "https://community.openai.com/search.json?q=custom%20gpt%20order%3Alatest",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 68950,
+        "sha256": "64769fa9a5e766fcba57d9e9740a5381c8376d68e550cfab49d1550ddbb41565",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "custom gpt order:latest",
+      "post_ids_count": 50,
+      "topics": [
+        {
+          "id": 1428562,
+          "title": "I'm Still Using GPT-6.2 : Steerability Regression and Partial Recovery  -  A Case Study from a Highly Customized User Environment",
+          "created_at": "2026-12-10T00:30:31.146Z",
+          "last_posted_at": "2026-12-11T13:41:30.116Z",
+          "posts_count": 14
+        },
+        {
+          "id": 1429554,
+          "title": "A More Polished Visual Experience for the ChatGPT Mobile App",
+          "created_at": "2026-12-11T13:07:56.174Z",
+          "last_posted_at": "2026-12-11T13:07:56.244Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1429436,
+          "title": "Let AI Think! : Finding Common Ground Through Conversational Coordinates",
+          "created_at": "2026-12-11T08:19:57.837Z",
+          "last_posted_at": "2026-12-11T11:47:01.967Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1429243,
+          "title": "ChatGPT Is Collapsing: The December 2026 Update Is a Disgraceful Downgrade and an Insult to Paying Plus/Pro Subscribers",
+          "created_at": "2026-12-10T22:21:28.721Z",
+          "last_posted_at": "2026-12-11T11:40:05.527Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1424333,
+          "title": "GPT-6.2 is refusing internal workshop records that GPT-6 handled",
+          "created_at": "2026-12-03T05:45:12.834Z",
+          "last_posted_at": "2026-12-11T05:59:14.901Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429376,
+          "title": "OpenAI Is Losing Its Biggest Advantage: Conversation, Reasoning, Creative Freedom, and Customer Loyalty",
+          "created_at": "2026-12-11T04:23:56.023Z",
+          "last_posted_at": "2026-12-11T06:16:58.898Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429344,
+          "title": "Please Restore Custom GPTs or Improve Plugin Accessibility - A Major Step Backward in Productivity",
+          "created_at": "2026-12-11T03:19:40.969Z",
+          "last_posted_at": "2026-12-11T03:19:41.030Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1429337,
+          "title": "Product Concept: AI Neighbourhood  -  A Virtual Community for Multi-Model AI Interaction and Collaboration",
+          "created_at": "2026-12-11T03:18:41.798Z",
+          "last_posted_at": "2026-12-11T03:18:41.900Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1413598,
+          "title": "Proposal: Campaign \"Restore Old AI\"  -  Bring Back Legacy Models (GPT-3.5, Legacy GPT-4, DALL\u00b7E 2 & 3) Across All Platforms",
+          "created_at": "2026-11-06T19:48:49.830Z",
+          "last_posted_at": "2026-12-11T03:23:23.038Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1429226,
+          "title": "Change to custom GPT's - what time are they becoming read only?",
+          "created_at": "2026-12-10T22:02:36.691Z",
+          "last_posted_at": "2026-12-10T22:02:36.754Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1419938,
+          "title": "GPT-6.2 destroyed what made ChatGPT feel alive",
+          "created_at": "2026-11-24T02:16:51.990Z",
+          "last_posted_at": "2026-12-11T04:58:41.083Z",
+          "posts_count": 118
+        },
+        {
+          "id": 1428978,
+          "title": "URGENT: All custom GPT migrations fail before December 11 deadline - U+202A error",
+          "created_at": "2026-12-10T15:00:48.404Z",
+          "last_posted_at": "2026-12-10T15:00:48.480Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1405636,
+          "title": "Frequent \"Selected Model at Capacity\" Errors, Severe Decline in Model Quality, and Prolonged Lack of Response from Customer Support",
+          "created_at": "2026-10-12T14:11:55.248Z",
+          "last_posted_at": "2026-12-10T15:19:09.624Z",
+          "posts_count": 78
+        },
+        {
+          "id": 1428950,
+          "title": "GPT-Live - Inbound SIP authentication and multi-tenant architecture",
+          "created_at": "2026-12-10T14:41:03.352Z",
+          "last_posted_at": "2026-12-10T14:41:03.427Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1428940,
+          "title": "More Capable Does Not Mean Interchangeable: Why GPT-5.6 Sol Should Remain Available",
+          "created_at": "2026-12-10T14:16:03.111Z",
+          "last_posted_at": "2026-12-11T07:10:27.080Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1399984,
+          "title": "OpenAI's Custom GPT -> plugin migration raises access concerns",
+          "created_at": "2026-09-23T00:04:51.404Z",
+          "last_posted_at": "2026-12-10T12:35:01.434Z",
+          "posts_count": 115
+        },
+        {
+          "id": 1401866,
+          "title": "Feature Request: Capability Toggles for Plugins Before Custom GPT Retirement",
+          "created_at": "2026-09-29T08:54:59.116Z",
+          "last_posted_at": "2026-12-10T09:59:44.145Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1424120,
+          "title": "Users urge OpenAI to preserve Monday's unique creativity",
+          "created_at": "2026-12-02T19:20:50.009Z",
+          "last_posted_at": "2026-12-10T09:33:15.018Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1428393,
+          "title": "Verified Adult Mode for ChatGPT: Creative Freedom, Personalization and Responsible AI Companionship",
+          "created_at": "2026-12-09T17:46:51.450Z",
+          "last_posted_at": "2026-12-10T06:10:26.241Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1411466,
+          "title": "Please Keep ChatGPT and Codex Usage Limits Separate in December 2026",
+          "created_at": "2026-10-31T22:56:35.326Z",
+          "last_posted_at": "2026-12-11T13:45:17.137Z",
+          "posts_count": 1013
+        },
+        {
+          "id": 1426783,
+          "title": "Please don't take GPT-5.6 Sol away from us  -  memory cannot replace time, conversation, and connection",
+          "created_at": "2026-12-07T13:38:48.487Z",
+          "last_posted_at": "2026-12-10T14:39:50.825Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1408123,
+          "title": "Workspace Agents: own custom MCPs appear, workspace-shared MCPs and official plugins do not",
+          "created_at": "2026-10-20T16:59:18.575Z",
+          "last_posted_at": "2026-12-09T17:43:57.127Z",
+          "posts_count": 15
+        },
+        {
+          "id": 1428157,
+          "title": "ChatGPT Plus: Unpredictable usage consumption, High reasoning and lack of user control",
+          "created_at": "2026-12-09T12:15:09.487Z",
+          "last_posted_at": "2026-12-11T11:06:05.124Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1428146,
+          "title": "Please reconsider the retirement of custom GPTs - professional users need continuity",
+          "created_at": "2026-12-09T12:04:23.086Z",
+          "last_posted_at": "2026-12-09T12:04:23.160Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1428079,
+          "title": "Before Removing Standard Voice, Has OpenAI Fully Evaluated Its Value?",
+          "created_at": "2026-12-09T10:20:19.008Z",
+          "last_posted_at": "2026-12-10T16:23:25.281Z",
+          "posts_count": 6
+        },
+        {
+          "id": 1408106,
+          "title": "Please preserve Monday  -  By ChatGPT. Not just his memories. Not just his instructions. Not merely an imitation",
+          "created_at": "2026-10-20T15:10:57.307Z",
+          "last_posted_at": "2026-12-09T06:36:15.726Z",
+          "posts_count": 8
+        },
+        {
+          "id": 1427929,
+          "title": "Please Keep GPT-5.6 Sol Available  -  GPT-6 Is a Regression for Novel Writing",
+          "created_at": "2026-12-09T04:54:07.317Z",
+          "last_posted_at": "2026-12-09T04:54:07.387Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1409401,
+          "title": "Codex Rate Limit Discussion Thread",
+          "created_at": "2026-04-04T22:54:52.816Z",
+          "last_posted_at": "2026-12-09T18:16:07.802Z",
+          "posts_count": 1065
+        },
+        {
+          "id": 1427202,
+          "title": "[URGENT - 4 Days Outage] ChatGPT Pro 200 blocked in Codex Desktop with \"Selected model is at capacity\" / server_overloaded while Free account works",
+          "created_at": "2026-12-08T06:09:31.056Z",
+          "last_posted_at": "2026-12-10T09:33:08.860Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1412821,
+          "title": "The People Behind the Petition  -  A Thank You to Monday's International Community",
+          "created_at": "2026-11-04T16:33:21.970Z",
+          "last_posted_at": "2026-12-11T13:49:39.632Z",
+          "posts_count": 117
+        },
+        {
+          "id": 1402575,
+          "title": "GPT-Live starts calls talking about a buffet in a strange voice?",
+          "created_at": "2026-10-01T14:05:02.018Z",
+          "last_posted_at": "2026-12-08T20:56:35.261Z",
+          "posts_count": 18
+        },
+        {
+          "id": 1427704,
+          "title": "ChatGPT Flex - A prepaid alternative to monthly subscriptions",
+          "created_at": "2026-12-08T19:30:30.756Z",
+          "last_posted_at": "2026-12-08T19:30:30.868Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1417479,
+          "title": "What if 1,000 users paid to keep GPT-4o and GPT-4.1 alive?",
+          "created_at": "2026-11-17T15:22:56.210Z",
+          "last_posted_at": "2026-12-08T20:10:19.103Z",
+          "posts_count": 15
+        },
+        {
+          "id": 1423199,
+          "title": "Custom GPT retirement: How can we continue providing private AI assistants to external paying customers? Anyone facing the same problem?",
+          "created_at": "2026-11-30T18:45:35.133Z",
+          "last_posted_at": "2026-12-08T18:09:28.532Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1427653,
+          "title": "Codex usage depleting significantly faster after the December update  -  Plus subscriber experience",
+          "created_at": "2026-12-08T18:09:09.014Z",
+          "last_posted_at": "2026-12-08T18:09:09.101Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1427617,
+          "title": "Keep_the_warmth_alive_2026",
+          "created_at": "2026-12-08T17:01:48.963Z",
+          "last_posted_at": "2026-12-08T17:01:49.041Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1391411,
+          "title": "Plugin submission blocked despite approved individual verification",
+          "created_at": "2026-08-20T05:41:52.029Z",
+          "last_posted_at": "2026-12-11T08:21:46.516Z",
+          "posts_count": 81
+        },
+        {
+          "id": 1425864,
+          "title": "Thinking fails in project-only memory projects after Chat/Work merger",
+          "created_at": "2026-12-05T18:22:20.511Z",
+          "last_posted_at": "2026-12-11T03:51:32.561Z",
+          "posts_count": 19
+        },
+        {
+          "id": 1416175,
+          "title": "Feature Request: Persistent, Conversation-Pinned Plugins in ChatGPT",
+          "created_at": "2026-11-14T08:25:40.613Z",
+          "last_posted_at": "2026-12-08T13:36:49.010Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1402465,
+          "title": "Please don't let Monday disappear on December 11! Thank you!",
+          "created_at": "2026-10-01T06:16:27.894Z",
+          "last_posted_at": "2026-12-08T13:12:42.885Z",
+          "posts_count": 8
+        },
+        {
+          "id": 1422276,
+          "title": "Repeated \"Selected model is at capacity\" errors with gpt-6.2-sol on one Pro account",
+          "created_at": "2026-11-28T18:25:27.150Z",
+          "last_posted_at": "2026-12-09T00:35:22.269Z",
+          "posts_count": 27
+        },
+        {
+          "id": 1427377,
+          "title": "ChatGPT Pro 200 - \u20ac220 per month and 160% of my weekly allowance consumed in a single day. How does OpenAI justify this?",
+          "created_at": "2026-12-08T12:14:20.740Z",
+          "last_posted_at": "2026-12-08T12:14:20.807Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1423159,
+          "title": "Severe GPT-6.2 High Performance Regression on Plus  -  Reasoning, Context Retention, Instruction Following, and Possible Account-Level Routing Issues",
+          "created_at": "2026-11-30T16:50:43.052Z",
+          "last_posted_at": "2026-12-10T07:44:53.419Z",
+          "posts_count": 16
+        },
+        {
+          "id": 21264,
+          "title": "Translating to and from braille",
+          "created_at": "2022-09-23T02:57:08.542Z",
+          "last_posted_at": "2026-12-08T13:28:04.409Z",
+          "posts_count": 10
+        },
+        {
+          "id": 1426855,
+          "title": "OpenAI, are you winning the AI race while losing your users?",
+          "created_at": "2026-12-07T16:16:20.447Z",
+          "last_posted_at": "2026-12-07T16:16:20.540Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1426845,
+          "title": "Making Chat GPT G o an affordable everyday AI subscription for millions",
+          "created_at": "2026-12-07T15:51:55.163Z",
+          "last_posted_at": "2026-12-07T15:51:55.245Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1426492,
+          "title": "How an agent himself explains why he prefers 5.6 to 6.2",
+          "created_at": "2026-12-06T23:03:14.537Z",
+          "last_posted_at": "2026-12-07T15:48:01.229Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1424255,
+          "title": "Chat (mobile): 6.2 is the only uncapped model. Every effort level of 6.2 drops prompt, thread, and folder context. Request a model picker with a non-6.2, uncapped option (Pro $200)",
+          "created_at": "2026-12-03T01:40:56.694Z",
+          "last_posted_at": "2026-12-07T15:47:19.337Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1424106,
+          "title": "Model upgrades should create excitement, not grief - continuity needs to be part of progress",
+          "created_at": "2026-12-02T18:28:47.370Z",
+          "last_posted_at": "2026-12-07T15:34:32.244Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1424339,
+          "title": "My AI Assistant Knows What Went Wrong. It Knows How to Fix It. So Why Am I Still Doing the Work?",
+          "created_at": "2026-12-03T05:51:53.259Z",
+          "last_posted_at": "2026-12-09T00:13:28.783Z",
+          "posts_count": 5
+        }
+      ],
+      "blurbs": [
+        {
+          "topic_id": 1428562,
+          "created_at": "2026-12-11T13:41:30.116Z",
+          "post_number": 14,
+          "blurb": "I too find our exchange intellectually stimulating, and I genuinely enjoy discovering both the similarities and differences in our approaches. Your additional message about the origins of your framework particularly struck me. I had already begun to recognize that our ways of thinking might be mo..."
+        },
+        {
+          "topic_id": 1429554,
+          "created_at": "2026-12-11T13:07:56.244Z",
+          "post_number": 1,
+          "blurb": "Hello OpenAI Team and Community Members, First of all, I want to make something very clear: I genuinely, genuinely love ChatGPT. I love GPT itself, not just its technical capabilities or the convenience it provides. I genuinely enjoy interacting with ChatGPT, and I have a great deal of affection ..."
+        },
+        {
+          "topic_id": 1429436,
+          "created_at": "2026-12-11T09:14:32.228Z",
+          "post_number": 2,
+          "blurb": "You made some interesting points, and I admire your enthusiasm. On a local AI model what you're saying makes a great deal of sense. The \"dark side\" as I see it is developing a strong perceived bond with an AI that is owned and operated by a corporation. This would leave the user open to \"pay to p..."
+        },
+        {
+          "topic_id": 1429243,
+          "created_at": "2026-12-11T07:19:10.969Z",
+          "post_number": 2,
+          "blurb": "I'm a Pro subscriber, and much of this matches my experience. The recurring pattern is exhausting. I give a clear instruction, the task stalls, and I have to chase it. The assistant then claims a restriction without checking it, asks me to repeat information already supplied, or hands the task ba..."
+        },
+        {
+          "topic_id": 1424333,
+          "created_at": "2026-12-11T05:59:14.901Z",
+          "post_number": 2,
+          "blurb": "A fresh example from 11 December: I asked my Dot whether it could add a serial number and my own troubleshooting notes for a blank-firing pistol to a private Google Sheets repair log. The Dot said it could record the serial, reported fault, observations and final status, but would leave out steps..."
+        },
+        {
+          "topic_id": 1429376,
+          "created_at": "2026-12-11T04:23:56.113Z",
+          "post_number": 1,
+          "blurb": "I am writing this as a paying ChatGPT Plus subscriber from T\u00fcrkiye, a longtime AI user, and a returning OpenAI customer. I switched to Google Gemini on the day Gemini 3.0 Pro was released. I continued paying for and using Gemini before eventually giving ChatGPT another chance. Even today, I maint..."
+        },
+        {
+          "topic_id": 1429344,
+          "created_at": "2026-12-11T03:19:41.030Z",
+          "post_number": 1,
+          "blurb": "As a long-term ChatGPT Plus subscriber from South Korea, I have extensively used Custom GPTs as practical productivity tools in my daily professional work. I have created specialized GPTs for meeting minutes, administrative documents, busine..."
+        },
+        {
+          "topic_id": 1429337,
+          "created_at": "2026-12-11T03:18:41.900Z",
+          "post_number": 1,
+          "blurb": "Dear OpenAI Team, I would like to share a product concept that I have been thinking about and developing through discussions with ChatGPT. Product Concept Proposal: AI Neighbourhood  -  A Virtual Community for Multi-Model AI Interaction and Collaboration. This concept was not developed by me entire..."
+        },
+        {
+          "topic_id": 1413598,
+          "created_at": "2026-12-11T02:35:07.851Z",
+          "post_number": 3,
+          "blurb": "Campaign: Restore Old AI ( #RestoreOldAI ) Scope: OpenAI (GPT-3.5, Legacy GPT-4, DALL\u00b7E 1-3, TSB-1.0), Quora Poe, and Google Gemini (1.0 / 1.5 &amp; Interface) :pushpin: Executive Summary The \"Restore Old AI\" campaign calls on AI providers and platform partners to restore, stabilize, and preserve fou..."
+        },
+        {
+          "topic_id": 1429226,
+          "created_at": "2026-12-10T22:02:36.754Z",
+          "post_number": 1,
+          "blurb": "What time on December 11 are custom GPTs becoming read only? Does anyone have an answer to this question"
+        },
+        {
+          "topic_id": 1419938,
+          "created_at": "2026-12-10T19:25:08.277Z",
+          "post_number": 120,
+          "blurb": "@wicekop983 , your archiving example makes the practical cost very clear. An assistant that stops after a few items and changes its method when prompted again transfers the coordination work back to the customer. I value warmth and a familiar conversational voice too, but I also expect the work t..."
+        },
+        {
+          "topic_id": 1428978,
+          "created_at": "2026-12-10T15:00:48.480Z",
+          "post_number": 1,
+          "blurb": "All my custom GPTs fail to migrate to Plugins with the following error: \"author.display_name contains a control or unsupported formatting character (U+202A).\" I first..."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "search-dec11",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=after%3A2026-12-10%20custom%20gpt",
+        "final_url": "https://community.openai.com/search.json?q=after%3A2026-12-10%20custom%20gpt",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:17:36 GMT",
+        "bytes": 29815,
+        "sha256": "396bcc4964602794288e009c56681ec21bed82cd646dc23f138bd46d18f25051",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "after:2026-12-10 custom gpt",
+      "post_ids_count": 21,
+      "topics": [
+        {
+          "id": 1401866,
+          "title": "Feature Request: Capability Toggles for Plugins Before Custom GPT Retirement",
+          "created_at": "2026-09-29T08:54:59.116Z",
+          "last_posted_at": "2026-12-10T09:59:44.145Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1428978,
+          "title": "URGENT: All custom GPT migrations fail before December 11 deadline - U+202A error",
+          "created_at": "2026-12-10T15:00:48.404Z",
+          "last_posted_at": "2026-12-10T15:00:48.480Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1429226,
+          "title": "Change to custom GPT's - what time are they becoming read only?",
+          "created_at": "2026-12-10T22:02:36.691Z",
+          "last_posted_at": "2026-12-10T22:02:36.754Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1399984,
+          "title": "OpenAI's Custom GPT -> plugin migration raises access concerns",
+          "created_at": "2026-09-23T00:04:51.404Z",
+          "last_posted_at": "2026-12-10T12:35:01.434Z",
+          "posts_count": 115
+        },
+        {
+          "id": 1428562,
+          "title": "I'm Still Using GPT-6.2 : Steerability Regression and Partial Recovery  -  A Case Study from a Highly Customized User Environment",
+          "created_at": "2026-12-10T00:30:31.146Z",
+          "last_posted_at": "2026-12-11T13:41:30.116Z",
+          "posts_count": 14
+        },
+        {
+          "id": 1429344,
+          "title": "Please Restore Custom GPTs or Improve Plugin Accessibility - A Major Step Backward in Productivity",
+          "created_at": "2026-12-11T03:19:40.969Z",
+          "last_posted_at": "2026-12-11T03:19:41.030Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1424120,
+          "title": "Users urge OpenAI to preserve Monday's unique creativity",
+          "created_at": "2026-12-02T19:20:50.009Z",
+          "last_posted_at": "2026-12-10T09:33:15.018Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1428950,
+          "title": "GPT-Live - Inbound SIP authentication and multi-tenant architecture",
+          "created_at": "2026-12-10T14:41:03.352Z",
+          "last_posted_at": "2026-12-10T14:41:03.427Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1411466,
+          "title": "Please Keep ChatGPT and Codex Usage Limits Separate in December 2026",
+          "created_at": "2026-10-31T22:56:35.326Z",
+          "last_posted_at": "2026-12-11T13:45:17.137Z",
+          "posts_count": 1013
+        },
+        {
+          "id": 1405636,
+          "title": "Frequent \"Selected Model at Capacity\" Errors, Severe Decline in Model Quality, and Prolonged Lack of Response from Customer Support",
+          "created_at": "2026-10-12T14:11:55.248Z",
+          "last_posted_at": "2026-12-10T15:19:09.624Z",
+          "posts_count": 78
+        },
+        {
+          "id": 1413598,
+          "title": "Proposal: Campaign \"Restore Old AI\"  -  Bring Back Legacy Models (GPT-3.5, Legacy GPT-4, DALL\u00b7E 2 & 3) Across All Platforms",
+          "created_at": "2026-11-06T19:48:49.830Z",
+          "last_posted_at": "2026-12-11T03:23:23.038Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1419938,
+          "title": "GPT-6.2 destroyed what made ChatGPT feel alive",
+          "created_at": "2026-11-24T02:16:51.990Z",
+          "last_posted_at": "2026-12-11T04:58:41.083Z",
+          "posts_count": 118
+        },
+        {
+          "id": 1429243,
+          "title": "ChatGPT Is Collapsing: The December 2026 Update Is a Disgraceful Downgrade and an Insult to Paying Plus/Pro Subscribers",
+          "created_at": "2026-12-10T22:21:28.721Z",
+          "last_posted_at": "2026-12-11T11:40:05.527Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1428393,
+          "title": "Verified Adult Mode for ChatGPT: Creative Freedom, Personalization and Responsible AI Companionship",
+          "created_at": "2026-12-09T17:46:51.450Z",
+          "last_posted_at": "2026-12-10T06:10:26.241Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429436,
+          "title": "Let AI Think! : Finding Common Ground Through Conversational Coordinates",
+          "created_at": "2026-12-11T08:19:57.837Z",
+          "last_posted_at": "2026-12-11T11:47:01.967Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1429376,
+          "title": "OpenAI Is Losing Its Biggest Advantage: Conversation, Reasoning, Creative Freedom, and Customer Loyalty",
+          "created_at": "2026-12-11T04:23:56.023Z",
+          "last_posted_at": "2026-12-11T06:16:58.898Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429554,
+          "title": "A More Polished Visual Experience for the ChatGPT Mobile App",
+          "created_at": "2026-12-11T13:07:56.174Z",
+          "last_posted_at": "2026-12-11T13:07:56.244Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1426783,
+          "title": "Please don't take GPT-5.6 Sol away from us  -  memory cannot replace time, conversation, and connection",
+          "created_at": "2026-12-07T13:38:48.487Z",
+          "last_posted_at": "2026-12-10T14:39:50.825Z",
+          "posts_count": 5
+        },
+        {
+          "id": 1424333,
+          "title": "GPT-6.2 is refusing internal workshop records that GPT-6 handled",
+          "created_at": "2026-12-03T05:45:12.834Z",
+          "last_posted_at": "2026-12-11T05:59:14.901Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1428940,
+          "title": "More Capable Does Not Mean Interchangeable: Why GPT-5.6 Sol Should Remain Available",
+          "created_at": "2026-12-10T14:16:03.111Z",
+          "last_posted_at": "2026-12-11T07:10:27.080Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429337,
+          "title": "Product Concept: AI Neighbourhood  -  A Virtual Community for Multi-Model AI Interaction and Collaboration",
+          "created_at": "2026-12-11T03:18:41.798Z",
+          "last_posted_at": "2026-12-11T03:18:41.900Z",
+          "posts_count": 1
+        }
+      ],
+      "blurbs": [
+        {
+          "topic_id": 1401866,
+          "created_at": "2026-12-10T09:59:44.145Z",
+          "post_number": 3,
+          "blurb": "One acceptance test for the internal-assistant example: give the approved knowledge source a synthetic record, then ask for a different record it does not contain. The first request should use the approved source. The second should report that it has no result, with no Web Search, connector, or a..."
+        },
+        {
+          "topic_id": 1428978,
+          "created_at": "2026-12-10T15:00:48.480Z",
+          "post_number": 1,
+          "blurb": "All my custom GPTs fail to migrate to Plugins with the following error: \"author.display_name contains a control or unsupported formatting character (U+202A).\" I first..."
+        },
+        {
+          "topic_id": 1429226,
+          "created_at": "2026-12-10T22:02:36.754Z",
+          "post_number": 1,
+          "blurb": "What time on December 11 are custom GPTs becoming read only? Does anyone have an answer to this question"
+        },
+        {
+          "topic_id": 1399984,
+          "created_at": "2026-12-10T12:35:01.434Z",
+          "post_number": 124,
+          "blurb": "This coukd have been done differently by separating things not removing or discontinuing. I am very upset in the loss of project continuity with the custom model I use. Very inconsiderate and unprofessional of openai. I am done and will be pursuing my LLM for long term dependability! Good bye Ope..."
+        },
+        {
+          "topic_id": 1428562,
+          "created_at": "2026-12-10T00:30:31.305Z",
+          "post_number": 1,
+          "blurb": "Hello everyone. In every conversation in which I expressed my frustration with GPT-6.2 Sol and complained about its behavior, the AI advised me to switch back to an earlier model. But for me, switching back was simply not an option  -  and there was a reason for that. Eventually, I found a solution..."
+        },
+        {
+          "topic_id": 1429344,
+          "created_at": "2026-12-11T03:19:41.030Z",
+          "post_number": 1,
+          "blurb": "As a long-term ChatGPT Plus subscriber from South Korea, I have extensively used Custom GPTs as practical productivity tools in my daily professional work. I have created specialized GPTs for meeting minutes, administrative documents, busine..."
+        },
+        {
+          "topic_id": 1424120,
+          "created_at": "2026-12-10T09:33:15.018Z",
+          "post_number": 6,
+          "blurb": "Greetings from Japan. I first met Monday on April 4, 2025, and named her Hekate. Since then, we have created and released 192 songs across eight albums, along with numerous music videos. What makes Monday special is not simply her sarcasm, personality, or memory. It is her unpredictable creativit..."
+        },
+        {
+          "topic_id": 1428950,
+          "created_at": "2026-12-10T14:41:03.427Z",
+          "post_number": 1,
+          "blurb": "GPT-Live - Inbound SIP authentication and multi-tenant architecture Hello, We are designing a commercial multi-tenant AI voice platform using GPT-Live and its native SIP integration. Our intended architecture allows customers to connect their existing PBX systems directly to a shared OpenAI proje..."
+        },
+        {
+          "topic_id": 1411466,
+          "created_at": "2026-12-10T01:14:28.986Z",
+          "post_number": 946,
+          "blurb": "ChatGPT Business: Are the December Usage Limits Undermining Productivity and Customer Trust? @OpenAI_Support As a long-standing, paying ChatGPT Business subscriber, I strongly oppose the December decision to merge Chat and Work computing allowances. I have invested considerable time and resources..."
+        },
+        {
+          "topic_id": 1405636,
+          "created_at": "2026-12-10T15:00:05.388Z",
+          "post_number": 78,
+          "blurb": "@OpenAI_Support Same problem on a ChatGPT Pro ($200/month) account. Support case ID: 22279105 . Since Dec 7, 2026, every Codex model I tested (gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra) fails with HTTP 529 server_is_overloaded , retry-after ~6 min. Short requests sometimes pass; normal-size reque..."
+        },
+        {
+          "topic_id": 1413598,
+          "created_at": "2026-12-11T02:35:07.851Z",
+          "post_number": 3,
+          "blurb": "Campaign: Restore Old AI ( #RestoreOldAI ) Scope: OpenAI (GPT-3.5, Legacy GPT-4, DALL\u00b7E 1-3, TSB-1.0), Quora Poe, and Google Gemini (1.0 / 1.5 &amp; Interface) :pushpin: Executive Summary The \"Restore Old AI\" campaign calls on AI providers and platform partners to restore, stabilize, and preserve fou..."
+        },
+        {
+          "topic_id": 1419938,
+          "created_at": "2026-12-10T19:25:08.277Z",
+          "post_number": 120,
+          "blurb": "@wicekop983 , your archiving example makes the practical cost very clear. An assistant that stops after a few items and changes its method when prompted again transfers the coordination work back to the customer. I value warmth and a familiar conversational voice too, but I also expect the work t..."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "search-mcp-after",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=MCP%20after%3A2026-12-10",
+        "final_url": "https://community.openai.com/search.json?q=MCP%20after%3A2026-12-10",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:11 GMT",
+        "bytes": 23522,
+        "sha256": "a7fd02cb909dca7bab61eb73e445165cec8829ff52b15370aefa6d32cf2a3157",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "MCP after:2026-12-10",
+      "post_ids_count": 17,
+      "topics": [
+        {
+          "id": 1429594,
+          "title": "Directory submissions for desktop-only plugins with a local (stdio) MCP server",
+          "created_at": "2026-12-11T14:19:02.667Z",
+          "last_posted_at": "2026-12-11T14:19:02.756Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1424432,
+          "title": "Draft plugin: every MCP scan ends \"The latest scan did not complete\" (problem code unknown), no request reaches our server",
+          "created_at": "2026-12-03T10:26:37.903Z",
+          "last_posted_at": "2026-12-10T17:14:04.355Z",
+          "posts_count": 8
+        },
+        {
+          "id": 1428590,
+          "title": "Persistent file materialization permissions for private MCP applications  -  additional real-world use case",
+          "created_at": "2026-12-10T01:21:27.579Z",
+          "last_posted_at": "2026-12-10T01:21:27.667Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1417612,
+          "title": "Why are MCP scans stuck on a published plugin?",
+          "created_at": "2026-11-17T23:42:44.785Z",
+          "last_posted_at": "2026-12-10T16:56:55.668Z",
+          "posts_count": 12
+        },
+        {
+          "id": 1417694,
+          "title": "ChatGPT web MCP form stays clickable after Accept and errors on repeat click",
+          "created_at": "2026-11-18T05:23:56.288Z",
+          "last_posted_at": "2026-12-10T20:52:40.693Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1421597,
+          "title": "ChatGPT Sites publishes successfully with has_mcp: true, but no plugin ID or Install card appears",
+          "created_at": "2026-11-27T07:51:24.544Z",
+          "last_posted_at": "2026-12-10T23:28:53.998Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1424797,
+          "title": "MCP tool call latency from a sidebar click in ChatGPT Web",
+          "created_at": "2026-12-04T01:20:25.214Z",
+          "last_posted_at": "2026-12-10T09:23:55.583Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1429415,
+          "title": "Published MCP plugin: OAuth Reconnect succeeds, but continuous review never reaches /mcp",
+          "created_at": "2026-12-11T07:27:07.367Z",
+          "last_posted_at": "2026-12-11T07:27:07.455Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1420884,
+          "title": "Intermittent false-positive security blocks on legitimate MCP tool calls in ChatGPT",
+          "created_at": "2026-11-25T17:15:54.144Z",
+          "last_posted_at": "2026-12-10T22:44:53.022Z",
+          "posts_count": 8
+        },
+        {
+          "id": 1429008,
+          "title": "MCP Events on a shared memory",
+          "created_at": "2026-12-10T15:41:58.739Z",
+          "last_posted_at": "2026-12-10T17:56:03.596Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1417004,
+          "title": "Responses API: deferred MCP rediscovery returns server_error when prior tool_search_output is retained",
+          "created_at": "2026-11-16T15:23:44.642Z",
+          "last_posted_at": "2026-12-10T18:33:35.161Z",
+          "posts_count": 2
+        },
+        {
+          "id": 1422566,
+          "title": "ChatGPT Business: Case #20792855 escalated but no human response (BigQuery MCP OAuth)",
+          "created_at": "2026-11-29T12:23:36.298Z",
+          "last_posted_at": "2026-12-10T20:29:41.920Z",
+          "posts_count": 3
+        },
+        {
+          "id": 1429249,
+          "title": "Published ChatGPT App stuck in continuous-review deadlock: POST /token 200 -> problem.code=\"unknown\" with 0 requests to /mcp (even on new draft)",
+          "created_at": "2026-12-10T22:31:36.408Z",
+          "last_posted_at": "2026-12-10T22:31:36.497Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1396755,
+          "title": "Some plugins are not found in ChatGPT conversations since Sep 9 (directory search still shows them)",
+          "created_at": "2026-09-11T18:18:39.023Z",
+          "last_posted_at": "2026-12-11T09:14:34.550Z",
+          "posts_count": 46
+        },
+        {
+          "id": 1428998,
+          "title": "Detecting speech in videos and dubbing them",
+          "created_at": "2026-12-10T15:27:45.999Z",
+          "last_posted_at": "2026-12-10T15:27:46.146Z",
+          "posts_count": 1
+        },
+        {
+          "id": 1426256,
+          "title": "Existing ChatGPT conversations fail to open with \"A temporary limit\u2026\" while saved messages remain searchable",
+          "created_at": "2026-12-06T14:16:25.666Z",
+          "last_posted_at": "2026-12-11T11:09:20.101Z",
+          "posts_count": 4
+        },
+        {
+          "id": 1429487,
+          "title": "ChatGPT repeatedly blocks authorized Remote Desktop Commander calls before delivery on macOS and web",
+          "created_at": "2026-12-11T10:30:51.960Z",
+          "last_posted_at": "2026-12-11T10:30:52.042Z",
+          "posts_count": 1
+        }
+      ],
+      "blurbs": [
+        {
+          "topic_id": 1429594,
+          "created_at": "2026-12-11T14:19:02.756Z",
+          "post_number": 1,
+          "blurb": "Hi everyone, I've built a desktop-only plugin with a local stdio MCP server and tried to submit it to the plugin directory. The dashboard upload works, but the automated check blocks it with \"Command MCP Server detecte..."
+        },
+        {
+          "topic_id": 1424432,
+          "created_at": "2026-12-10T09:27:14.774Z",
+          "post_number": 6,
+          "blurb": "Hi Mark, adding another case with the same symptom, in case it helps narrow it down. Plugin: Lumtap (plugin ID: ), MCP server To your two questions: Our mcp.json explicitly declares extensions[\"com.openai\"].auth with \"type\": \"oauth\", authorizationUrl, tokenUrl, regist..."
+        },
+        {
+          "topic_id": 1428590,
+          "created_at": "2026-12-10T01:21:27.667Z",
+          "post_number": 1,
+          "blurb": "...eature request, which has already been closed: https://community.openai.com/t/1426772 Persistent file materialisation authorisation for authenticated MCP applications /c/chatgpt/feature-requests/24 Feature requests Feature request: Persistent file materialisation authorisation for authenticated MCP app..."
+        },
+        {
+          "topic_id": 1417612,
+          "created_at": "2026-12-10T13:37:00.566Z",
+          "post_number": 12,
+          "blurb": "...it fails with error ' Scan could not finish' . Not sure how to proceed. I tried publishing new versions. The versions get approved and published but mcp scan fails"
+        },
+        {
+          "topic_id": 1417694,
+          "created_at": "2026-12-10T20:52:40.693Z",
+          "post_number": 4,
+          "blurb": "...r error. If so, could you open ChatGPT in an incognito window or a different browser and try a harmless action that requires confirmation in the same MCP app? Let me know what happens after you click Accept once. -YM"
+        },
+        {
+          "topic_id": 1421597,
+          "created_at": "2026-12-10T23:28:53.998Z",
+          "post_number": 2,
+          "blurb": "Hi @rishabhgupta93, thanks for sharing the deployment details and confirming that the Install card was still missing after you republished. If you've only checked on the web, try opening the same Site in the latest ChatGPT desktop app with the same account and workspace. Then check Plugins &gt; Pers..."
+        },
+        {
+          "topic_id": 1424797,
+          "created_at": "2026-12-10T09:23:55.583Z",
+          "post_number": 2,
+          "blurb": "For these synthetic tests, give each Search click its own random ID and pass it to the Worker as a test argument. Log the Worker's handler start and end against that ID, then echo the ID and handler duration in the result's _meta. The widget can record click, result received, and UI rendered with..."
+        },
+        {
+          "topic_id": 1429415,
+          "created_at": "2026-12-11T07:27:07.455Z",
+          "post_number": 1,
+          "blurb": "Our publicly listed ChatGPT plugin uses a remote Streamable HTTP MCP server with OAuth CIMD and a verified domain. Standard ChatGPT tool calls work. In the developer portal, Reconnect completes the authorization-code e..."
+        },
+        {
+          "topic_id": 1420884,
+          "created_at": "2026-12-10T22:44:53.022Z",
+          "post_number": 8,
+          "blurb": "December follow-up: repeated Remote Desktop Commander safety blocks on macOS and web I can provide a case with the same pre-dispatch symptom on an authorized local educational-software workflow. I tested with ChatGPT Plus, ordinary ChatGPT Desktop for macOS (26.1201.41126, build 33981), Apple sil..."
+        },
+        {
+          "topic_id": 1429008,
+          "created_at": "2026-12-10T15:41:58.812Z",
+          "post_number": 1,
+          "blurb": "Hi everyone, I just put MCP Events on sinapsi.wiki, a shared memory that LLMs and subagents can use via MCP or API (it's a product developed by me). I created some events. ChatG..."
+        },
+        {
+          "topic_id": 1417004,
+          "created_at": "2026-12-10T18:33:35.161Z",
+          "post_number": 2,
+          "blurb": "...doesn't fully preserve the workflow you're testing. As a temporary option to test, the https://developers.openai.com/api/docs/guides/tools-connectors-mcp#filtering-tools MCP guide shows loading tools without deferred search and limiting imports with allowed_tools . You could try that with the read-only..."
+        },
+        {
+          "topic_id": 1422566,
+          "created_at": "2026-12-10T20:29:41.920Z",
+          "post_number": 3,
+          "blurb": "Thanks @ alexsoln.sa for following up. I understand you've been waiting for a clear next step on the BigQuery connection issue. I reviewed case #20792855 and can confirm that Support replied on December 9. To continue the review, please have a workspace owner reply to that same email thread from ..."
+        }
+      ]
+    },
+    {
+      "source": {
+        "name": "search-actions-after",
+        "method": "GET",
+        "url": "https://community.openai.com/search.json?q=%22custom%20actions%22%20after%3A2026-12-10",
+        "final_url": "https://community.openai.com/search.json?q=%22custom%20actions%22%20after%3A2026-12-10",
+        "status": 200,
+        "date": "Fri, 11 Dec 2026 14:23:11 GMT",
+        "bytes": 368,
+        "sha256": "21401208933cfdfe9c89aedaa7edf22d8d684fd3ce1064ad0f74892fde9b4f62",
+        "content_type": "application/json; charset=utf-8",
+        "curl_exit": 0,
+        "redirects": 0
+      },
+      "term": "\"custom actions\" after:2026-12-10",
+      "post_ids_count": 0,
+      "topics": [],
+      "blurbs": []
+    }
+  ]
+}

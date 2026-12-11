@@ -1,0 +1,74 @@
+{
+  "track": "W4-7",
+  "captured_on": "2026-12-11",
+  "window": {
+    "first_date_header": "2026-12-11T14:17:36Z",
+    "last_date_header": "2026-12-11T14:26:52Z",
+    "timezone_note": "Date headers are GMT. 14:17Z is 6:17 AM America/Los_Angeles."
+  },
+  "branch": "research/phase2-w4-live-ecosystem-wave5-scout",
+  "base": "1ba0c16ead06fa4b1686c1fe0a0a08e751bf734a",
+  "methods": {
+    "GET": 158,
+    "HEAD": 3,
+    "POST": 0
+  },
+  "requests": 161,
+  "posted": false,
+  "pr_submitted": false,
+  "paid": false,
+  "headers": {
+    "User-Agent": "cursor-fleet-readonly/1.0",
+    "X-Pilot-QA": "1"
+  },
+  "redaction": [
+    "U+2014 and U+2013 folded to ASCII hyphen",
+    "email addresses replaced",
+    "IPv4 addresses replaced",
+    "40-hex 0x values replaced",
+    "MCP remote query strings dropped"
+  ],
+  "files": [
+    {
+      "path": "SYNTHESIS.md",
+      "bytes": 27961,
+      "sha256": "010aebc482313bd786cdb0466e7d18ec69776cde673fafbcdc6a0f03fd87c3f3"
+    },
+    {
+      "path": "evidence/erc8004.json",
+      "bytes": 25201,
+      "sha256": "b657a08fcd053db98519d7d06b2ed8490c5604591d1b0f70e2e8e1413eef5f73"
+    },
+    {
+      "path": "evidence/github-window.json",
+      "bytes": 42976,
+      "sha256": "e3b9bac784ebfca9db957a3ffbdeafec97270291eb290e9a80940c114e40748b"
+    },
+    {
+      "path": "evidence/mcp-dec11.json",
+      "bytes": 588553,
+      "sha256": "9c8ccb5d4e7c44dbdd4767be587e7d0041f1ece5f3abad1b20a3a5ac342717eb"
+    },
+    {
+      "path": "evidence/openai-discourse.json",
+      "bytes": 125387,
+      "sha256": "6b8b1d491ed3b6529834961dd3f6bac20e8fa3fd5f2831f036c42a7d0952a80c"
+    },
+    {
+      "path": "evidence/probe-log.json",
+      "bytes": 87753,
+      "sha256": "12aad303d2a592d5446db7ae2e263596de06067d6d63ba2f73b2cb502ad76139"
+    },
+    {
+      "path": "evidence/registries.json",
+      "bytes": 39020,
+      "sha256": "ed214db3121d685a60b402307e4d62ed084fb3ea72c5725a9028eb97650a60b4"
+    },
+    {
+      "path": "evidence/skills-discovery.json",
+      "bytes": 35120,
+      "sha256": "acbc52855453b10fa4363db5c270450945b9f6473428dfe67b9bd48bca9403d0"
+    }
+  ],
+  "manifest_excludes_itself": true
+}
