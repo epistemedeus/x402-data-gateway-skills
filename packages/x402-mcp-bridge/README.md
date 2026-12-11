@@ -24,6 +24,84 @@ npx -y @neomorphic/x402-mcp-bridge --mode 3tool
 
 ## 60 second quickstart
 
+### 30 second copy-paste
+
+Node.js 22 or newer. The local command is the Spend Guard facade. The remote URL is the live 3-tool compact facade and needs no API key.
+
+```bash
+npx -y @neomorphic/x402-mcp-bridge --mode 3tool
+npx -y mcp-remote https://agents.samedaydesk.com/mcp/compact
+```
+
+Claude Desktop reads `claude_desktop_config.json`. Quit the app fully, then open it again.
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://agents.samedaydesk.com/mcp/compact"]
+    },
+    "x402-mcp-3tool": {
+      "command": "npx",
+      "args": ["-y", "@neomorphic/x402-mcp-bridge", "--mode", "3tool"]
+    }
+  }
+}
+```
+
+Cursor reads `.cursor/mcp.json` in the project directory.
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "url": "https://agents.samedaydesk.com/mcp/compact"
+    },
+    "x402-mcp-3tool": {
+      "command": "npx",
+      "args": ["-y", "@neomorphic/x402-mcp-bridge", "--mode", "3tool"]
+    }
+  }
+}
+```
+
+Claude Code reads `.mcp.json` in the project directory.
+
+```json
+{
+  "mcpServers": {
+    "samedaydesk-compact": {
+      "type": "http",
+      "url": "https://agents.samedaydesk.com/mcp/compact"
+    },
+    "x402-mcp-3tool": {
+      "command": "npx",
+      "args": ["-y", "@neomorphic/x402-mcp-bridge", "--mode", "3tool"]
+    }
+  }
+}
+```
+
+### Zero-key verification
+
+These calls send no API key. `POST /mcp/compact` answers as `x402-mcp-3tool` with `search_endpoints`, `describe_endpoint`, and `call_endpoint`. `GET /try/read` returns markdown for a public page. The lab page scores any public URL.
+
+```bash
+curl -sS -X POST https://agents.samedaydesk.com/mcp/compact \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"quickstart","version":"0"}}}'
+
+curl -sS 'https://agents.samedaydesk.com/try/read?url=https%3A%2F%2Fexample.com'
+```
+
+Open [https://neomorphic.io/lab/wire-check](https://neomorphic.io/lab/wire-check).
+
+[![mcp-wire-check CI](https://github.com/epistemedeus/mcp-wire-check/actions/workflows/test.yml/badge.svg)](https://github.com/epistemedeus/mcp-wire-check/actions/workflows/test.yml)
+
+That badge is the [epistemedeus/mcp-wire-check](https://github.com/epistemedeus/mcp-wire-check) test workflow. SameDayDesk MCP and x402 wire repair is the [diagnose API](https://samedaydesk.com/api/wire-repair/diagnose?url=https%3A%2F%2Fagents.samedaydesk.com%2Fmcp). Replace the `url` query to score another public host.
+
 You need Node.js 22 or newer. From a checkout of this repository:
 
 ```bash
