@@ -77,6 +77,43 @@ const SPEC = `{
   }
 }`;
 
+test("explicit consequential true forces a destructive hint on GET", () => {
+  const spec = {
+    openapi: "3.1.0",
+    info: { title: "Flags", version: "1.0.0" },
+    servers: [{ url: "https://example.com" }],
+    paths: {
+      "/marked": {
+        get: {
+          operationId: "markedRead",
+          summary: "Read marked",
+          "x-openai-isConsequential": true,
+          responses: { 200: { description: "ok" } },
+        },
+      },
+      "/plain": {
+        get: {
+          operationId: "plainRead",
+          summary: "Read plain",
+          responses: { 200: { description: "ok" } },
+        },
+        head: {
+          operationId: "plainHead",
+          "x-openai-isConsequential": false,
+          responses: { 200: { description: "ok" } },
+        },
+      },
+    },
+  };
+  const tools = Object.fromEntries(convertOpenApi(JSON.stringify(spec)).manifest.tools.map((tool) => [tool.name, tool]));
+  assert.equal(tools.markedRead.annotations.readOnlyHint, false);
+  assert.equal(tools.markedRead.annotations.destructiveHint, true);
+  assert.equal(tools.plainRead.annotations.readOnlyHint, true);
+  assert.equal(tools.plainRead.annotations.destructiveHint, false);
+  assert.equal(tools.plainHead.annotations.readOnlyHint, true);
+  assert.equal(tools.plainHead.annotations.destructiveHint, false);
+});
+
 test("dual method detection rejects mixed safe and unsafe verbs", () => {
   assert.equal(isDualMethod(["GET", "POST"]), true);
   assert.equal(isDualMethod(["get", "head"]), false);

@@ -306,5 +306,77 @@ export function extractTools(doc, options = {}) {
     }
   }
   tools.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  return { tools, rejections, declaredServers: documentServers, callServer: documentOrigin };
+  return {
+    tools,
+    rejections,
+    declaredServers: documentServers,
+    callServer: documentOrigin,
+    warnings: collectWarnings(doc, tools),
+  };
+}
+
+const WALK_SKIP = new Set(["example", "examples", "default", "description", "summary", "externalDocs"]);
+
+function usesComposition(node, doc, seen, depth) {
+  if (!node || typeof node !== "object" || depth > 16) return false;
+  if (Array.isArray(node)) return node.some((item) => usesComposition(item, doc, seen, depth + 1));
+  if (node.oneOf || node.anyOf || node.allOf) return true;
+  if (typeof node.$ref === "string" && node.$ref.startsWith("#/") && !seen.has(node.$ref)) {
+    const target = pointer(doc, node.$ref);
+    if (target) {
+      seen.add(node.$ref);
+      if (usesComposition(target, doc, seen, depth + 1)) return true;
+    }
+  }
+  for (const [key, value] of Object.entries(node)) {
+    if (WALK_SKIP.has(key) || key === "$ref") continue;
+    if (value && typeof value === "object" && usesComposition(value, doc, seen, depth + 1)) return true;
+  }
+  return false;
+}
+
+function warning(code, message) {
+  return { code, message };
+}
+
+export function collectWarnings(doc, tools) {
+  const warnings = [];
+  const schemes = doc.components && doc.components.securitySchemes;
+  if (schemes && typeof schemes === "object" && !Array.isArray(schemes)) {
+    let header = false;
+    let query = false;
+    for (const scheme of Object.values(schemes)) {
+      const resolved = scheme && typeof scheme.$ref === "string" ? pointer(doc, scheme.$ref) : scheme;
+      if (!resolved || resolved.type !== "apiKey") continue;
+      const place = String(resolved.in || "").toLowerCase();
+      if (place === "header") header = true;
+      if (place === "query") query = true;
+    }
+    if (header) {
+      warnings.push(warning(
+        "custom-header-auth",
+        "Custom API-key headers must be supplied via server-side env vars and never embedded in MCP URLs.",
+      ));
+    }
+    if (query) {
+      warnings.push(warning(
+        "query-api-key-auth",
+        "Query API keys must be supplied via server-side env vars and never embedded in MCP URLs.",
+      ));
+    }
+  }
+  const paths = doc.paths && typeof doc.paths === "object" ? Object.values(doc.paths) : [];
+  if (paths.some((item) => usesComposition(item, doc, new Set(), 0))) {
+    warnings.push(warning(
+      "schema-composition",
+      "An operation schema uses oneOf, anyOf, or allOf.",
+    ));
+  }
+  if (!Array.isArray(tools) || tools.length === 0) {
+    warnings.push(warning(
+      "zero-tools-skills-only-risk",
+      "This document produced no tools. A skills-only result can be rejected by a plugin upload.",
+    ));
+  }
+  return warnings;
 }

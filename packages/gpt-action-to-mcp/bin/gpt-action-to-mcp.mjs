@@ -62,6 +62,7 @@ try {
         callServer: bundle.manifest.callServer,
         parser: bundle.manifest.parser,
         skillSha256: bundle.skillSha256,
+        warnings: bundle.manifest.warnings,
       }));
     }
   } else if (command === "serve") {

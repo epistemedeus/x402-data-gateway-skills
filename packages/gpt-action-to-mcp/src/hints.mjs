@@ -44,11 +44,12 @@ export function toolAnnotations(operation, method, title) {
   const verb = `${operation.operationId || ""} ${operation.summary || ""} ${operation.description || ""}`;
   const consequential = operation["x-openai-isConsequential"];
   let readOnly = false;
-  if (SAFE_METHODS.includes(method)) readOnly = true;
+  if (consequential === true) readOnly = false;
+  else if (SAFE_METHODS.includes(method)) readOnly = true;
   else if (method === "post") {
     const write = WRITE.test(verb);
     const read = READ.test(verb);
-    readOnly = consequential !== true && read && !write;
+    readOnly = read && !write;
   }
   const idempotent = method !== "post" && method !== "patch";
   return {

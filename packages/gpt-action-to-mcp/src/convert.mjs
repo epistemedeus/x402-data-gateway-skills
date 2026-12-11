@@ -59,6 +59,7 @@ export function convertOpenApi(text, options = {}) {
     callServer: extracted.callServer,
     tools: extracted.tools,
     rejections: extracted.rejections,
+    warnings: extracted.warnings,
     payment,
     conformance,
     protocols: ["2025-11-25", "2025-06-18", "2025-03-26"],
@@ -71,6 +72,7 @@ export function convertOpenApi(text, options = {}) {
     })),
     payment: manifest.payment,
     conformance: manifest.conformance,
+    warnings: manifest.warnings,
   });
   if (stored.length) throw new Error("Generated record kept a forbidden field.");
   const manifestJson = canonicalJson(manifest);

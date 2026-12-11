@@ -25,7 +25,7 @@ Set `--price` from 0.01 USD through 349 USD when a call should return HTTP 402 u
 
 Pass `--conformance-receipt` with a public HTTPS URL to embed a seller-pull receipt link in the server card.
 
-The server calls public HTTPS origins. It refuses loopback, link-local, private, documentation, benchmark `198.18.0.0/15`, and special IPv6 forms, including mapped, compatible, translated, Teredo, and other NAT64 prefixes. Well-known NAT64 and 6to4 are called only when the embedded IPv4 address is public. Tunnel hostnames are refused. Redirects are refused.
+The server calls public HTTPS origins. It refuses loopback, link-local, private, documentation, benchmark `198.18.0.0/15`, and special IPv6 forms, including mapped, compatible, translated, Teredo, 6to4, and other NAT64 prefixes. Well-known NAT64 is called only when the embedded IPv4 address is public. Tunnel hostnames are refused. Redirects are refused.
 
 Baggage on a tool call keeps only `hop` (0, 1, or 2) and `ref`.
 

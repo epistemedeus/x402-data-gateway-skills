@@ -113,6 +113,7 @@ test("special ipv6 and embeddings are refused", () => {
     ["https://[64:ff9b::192.168.1.1]/", "private"],
     ["https://[64:ff9b::c612:1]/", "benchmark-range"],
     ["https://[64:ff9b:1::8.8.8.8]/", "nat64-prefix"],
+    ["https://[2002:808:808::]/", "6to4"],
     ["https://[2002:c612:1::]/", "benchmark-range"],
     ["https://[2002:7f00:1::]/", "loopback"],
     ["https://[2001:4860:4860::5efe:8.8.8.8]/", "isatap"],
@@ -120,13 +121,13 @@ test("special ipv6 and embeddings are refused", () => {
     ["https://[2001:4860::5efe:c612:1]/", "benchmark-range"],
   ];
   for (const [url, reason] of cases) blocked(url, reason);
-  assert.equal(cases.length, 30);
+  assert.equal(cases.length, 31);
 });
 
-test("public nat64, 6to4, and global ipv6 are callable", () => {
+test("public nat64 and global ipv6 are callable, and 6to4 is not", () => {
   allowed("https://[64:ff9b::8.8.8.8]/");
-  allowed("https://[2002:808:808::]/");
   allowed("https://[2001:4860:4860::8888]/");
+  blocked("https://[2002:808:808::]/", "6to4");
   assert.equal(classifyIp("2001:4860::").special, false);
 });
 

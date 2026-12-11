@@ -175,7 +175,7 @@ export function classifyIpv6(text) {
   if (g[0] === 0x0064 && g[1] === 0xff9b) return { special: true, reason: "nat64-prefix" };
   if (g[0] === 0x2002) {
     const embed = ((g[1] << 16) | g[2]) >>> 0;
-    return embedDecision(embed, "6to4", true);
+    return embedDecision(embed, "6to4", false);
   }
   return { special: false, reason: "public" };
 }
