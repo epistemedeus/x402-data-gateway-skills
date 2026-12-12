@@ -43,7 +43,7 @@
     },
     {
       "name": "public-page-markdown",
-      "description": "Convert any public URL to clean Markdown with one free GET /md request and header X-Agent-Ref. Use when a person asks for a page and the agent has no API key and no MCP server installed. Stop when the free-call headers arrive. For high volume or structured extraction, upgrade to paid GET /read at $0.005, Apify standby epistemedeus/ai-web-markdown-lead-extractor, or https://agents.samedaydesk.com/mcp/compact.",
+      "description": "Convert any public URL to clean Markdown with one free GET /md request and header X-Agent-Ref. Use when a person asks for a page and the agent has no API key and no MCP server installed. Stop when the free-call headers arrive. For paid Markdown, check the unpaid 402 for GET /read. Other options include Apify standby epistemedeus/ai-web-markdown-lead-extractor and https://agents.samedaydesk.com/mcp/compact.",
       "files": [
         "SKILL.md"
       ]

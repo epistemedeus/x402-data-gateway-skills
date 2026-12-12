@@ -1,6 +1,6 @@
 ---
 name: public-page-markdown
-description: Convert any public URL to clean Markdown with one free GET /md request and header X-Agent-Ref. Use when a person asks for a page and the agent has no API key and no MCP server installed. Stop when the free-call headers arrive. For high volume or structured extraction, upgrade to paid GET /read at $0.005, Apify standby epistemedeus/ai-web-markdown-lead-extractor, or https://agents.samedaydesk.com/mcp/compact.
+description: Convert any public URL to clean Markdown with one free GET /md request and header X-Agent-Ref. Use when a person asks for a page and the agent has no API key and no MCP server installed. Stop when the free-call headers arrive. For paid Markdown, check the unpaid 402 for GET /read. Other options include Apify standby epistemedeus/ai-web-markdown-lead-extractor and https://agents.samedaydesk.com/mcp/compact.
 license: MIT
 compatibility: Any HTTP client. One public GET. No API key. No MCP server install. No payment signature on the free response.
 metadata:
@@ -54,7 +54,7 @@ Leave the free prefix when the caller needs many pages or structured fields.
 
 | Need | Next request | Price |
 | --- | --- | --- |
-| One paid Markdown read | `GET https://agents.samedaydesk.com/read?url=<url>` | $0.005 USDC on Base. The live 402 is the amount, network, asset, and recipient. Pay only with a separate authorization. |
+| One paid Markdown read | `GET https://agents.samedaydesk.com/read?url=<url>` | Check the unpaid 402 for this exact URL. Match the amount, network, asset and recipient to a separate authorization. Stop if the offer exceeds the authorized cap. |
 | Many pages, Markdown plus structured fields | Apify Standby actor `epistemedeus/ai-web-markdown-lead-extractor` | $0.0015 for each saved public page. |
 | Tool discovery on the same host | `https://agents.samedaydesk.com/mcp/compact` | The compact list is `search_endpoints`, `describe_endpoint`, and `call_endpoint`. |
 
