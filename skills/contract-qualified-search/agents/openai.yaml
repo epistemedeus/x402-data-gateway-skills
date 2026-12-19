@@ -1,4 +1,4 @@
 interface:
-  display_name: "Search Contract-Qualified Services"
-  short_description: "Find machine services with guaranteed outputs"
-  default_prompt: "Use $contract-qualified-search to find machine services matching my capability intent and required JSON output paths, then return a verified non-spending purchase intent."
+  display_name: "Check an Audit Sample or Plan a Search"
+  short_description: "Check sample JSON path names or plan a service search or audit"
+  default_prompt: "Use $contract-qualified-search to compare my required JSON path names with the fixed public synthetic audit sample. Fetch only that sample. List missing names and tell me whether the sample's flags pass. Report any errors. Do not search for sellers, run a live audit, validate a schema or spend money. A match cannot guarantee what a seller will return. Plan a service search or seller audit only if I ask. Live services may cost money."
