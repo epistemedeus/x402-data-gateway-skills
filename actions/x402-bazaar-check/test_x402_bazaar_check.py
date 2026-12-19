@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import importlib.util
 import io
 import json
@@ -515,6 +516,10 @@ class ProbeTests(unittest.TestCase):
             for banned in ("authorization", "payment-signature", "x-payment", "payment-required"):
                 self.assertNotIn(banned, headers)
             self.assertNotIn("content-length", headers)
+        summary = MOD.render_summary(report)
+        self.assertEqual(summary.count(MOD.PRICE_COMPARISON), 1)
+        self.assertIn("original limit", summary)
+        self.assertNotIn(MOD.PRICE_COMPARISON, json.dumps(report))
         rendered = MOD.render_text(report)
         self.assertNotIn(CONFORMANCE, rendered)
         self.assertNotIn(START, json.dumps(report))
@@ -545,6 +550,7 @@ class ProbeTests(unittest.TestCase):
         self.assertNotIn("0x", snippet)
         self.assertIn(CONFORMANCE, MOD.render_text(report))
         self.assertIn(START, MOD.render_summary(report))
+        self.assertNotIn(MOD.PRICE_COMPARISON, MOD.render_summary(report))
 
     def test_refuses_userinfo_private_and_public_http_without_connecting(self):
         report = MOD.check(["https://user:pass@example.com/resource"], timeout=5)
@@ -617,6 +623,13 @@ class CliTests(unittest.TestCase):
 
 
 class CopyTests(unittest.TestCase):
+    def test_installed_card_matches_distribution(self):
+        manifest = json.loads((ROOT / "distribution/clawhub-verification-manifest.json").read_bytes())
+        row, = (item for item in manifest["skills"] if item["skill"] == SKILL.parent.name)
+        card = SKILL.with_name("verification-card.json").read_bytes()
+        self.assertEqual(row["sha256"], hashlib.sha256(card).hexdigest())
+        self.assertEqual(row["fingerprint"], json.loads(card)["fingerprint"])
+
     def test_public_files_and_branding(self):
         skill = SKILL.read_text(encoding="utf-8")
         readme = (ACTION / "README.md").read_text(encoding="utf-8")
@@ -635,6 +648,7 @@ class CopyTests(unittest.TestCase):
             self.assertIn("HEAD", text)
             self.assertIn("OPTIONS", text)
             self.assertIn("QA marker header set to 1", text)
+            self.assertIn(MOD.PRICE_COMPARISON, text)
         self.assertIn("X-Pilot-QA", (ACTION / "x402_bazaar_check.py").read_text(encoding="utf-8"))
         blob = []
         allowed = {".py", ".md", ".yml", ".yaml", ""}
