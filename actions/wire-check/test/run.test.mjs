@@ -8,7 +8,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { assessAddress, gradeFor, run } from "../run.mjs";
+import { assessAddress, gradeFor, renderSummary, run } from "../run.mjs";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const runPath = fileURLToPath(new URL("../run.mjs", import.meta.url));
@@ -545,10 +545,12 @@ test("an llms.txt over 100,000 bytes is flagged and deducts 15 points", async ()
     assert.equal(size.earned, -15);
     assert.equal(size.byteLength, 135734);
     assert.match(size.detail, /context-bloat: 135,734 bytes > 100,000 byte budget/);
-    assert.match(size.detail, /Keep \/llms\.txt as a compact index under 100 KB and put verbose docs at \/llms-full\.txt/);
-    assert.match(size.detail, /first 80,000 characters/);
-    assert.match(size.detail, /One line for your customers' AI/);
-    assert.match(size.detail, /https:\/\/samedaydesk\.com\/care\/buy\?offer=agent_front_door/);
+    assert.match(size.detail, /Remove at least 35,734 bytes/);
+    assert.match(size.detail, /compact index.*llms-full\.txt/);
+    assert.match(size.detail, /Rerun Wire Check for free.*at most 100,000 bytes/);
+    assert.match(size.detail, /confirm scope/);
+    assert.doesNotMatch(size.detail, /offer=|agent_front_door|agent_workflow/);
+    assert.equal(result.report.links.diagnose, "");
     assert.equal(size.detail.includes("249"), false);
     assert.equal(size.detail.includes("USD"), false);
     assert.equal(size.detail.includes("\u2014"), false);
@@ -556,6 +558,32 @@ test("an llms.txt over 100,000 bytes is flagged and deducts 15 points", async ()
   } finally {
     await site.close();
   }
+});
+
+test("a size failure offers a free diagnosis of just the public origin", async () => {
+  const url = "https://docs.example.com:8443/private/item?draft=yes#preview";
+  const reads = [];
+  const { report } = await run({
+    url, checkBots: false, stepSummary: false, env: {},
+    resolve: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestImpl: async (target) => {
+      reads.push(target.hostname);
+      if (target.pathname === "/llms.txt") return { status: 200, body: "é".repeat(67867) };
+      if (target.pathname.endsWith("ai-catalog.json")) return { status: 404 };
+      return json({ name: "Fixture" });
+    },
+  });
+  assert.deepEqual(reads, Array(6).fill("docs.example.com"));
+  assert.deepEqual(report.failingChecks, ["llms_txt_oversized", "ai_catalog"]);
+  const summary = renderSummary(report);
+  for (const link of Object.values(report.links)) {
+    assert.deepEqual([...new URL(link).searchParams], [["url", "https://docs.example.com:8443/"]]);
+    assert.ok(summary.includes(`](${link})`));
+  }
+  assert.equal(new URL(report.links.diagnose).pathname, "/api/wire-repair/diagnose");
+  assert.match(summary, /free diagnosis.*public site root.*SameDayDesk/);
+  assert.match(summary, /other failures separately/);
+  assert.ok(report.badge.includes(encodeURIComponent(report.url)));
 });
 
 test("a chunked llms.txt of 135,734 bytes is counted without Content-Length", async () => {
@@ -618,7 +646,70 @@ test("Content-Length above the read cap still reports the declared llms.txt size
     assert.equal(size.byteLength, declared);
     assert.equal(size.pass, false);
     assert.equal(result.report.score, 85);
-    assert.match(size.detail, /400,000 bytes > 100,000 byte budget/);
+    assert.match(size.detail, /Content-Length declares 400,000 bytes > 100,000 byte budget/);
+  } finally {
+    await site.close();
+  }
+});
+
+test("a capped chunked llms.txt gives a lower bound, not a full size", async () => {
+  const site = await listen((req, res, url) => {
+    if (url.pathname !== "/llms.txt") return aGrade(req, res, url);
+    res.writeHead(200, { "content-type": "text/plain" });
+    res.write(Buffer.alloc(262144, 0x61));
+    res.end(Buffer.alloc(131072, 0x62));
+  });
+  try {
+    const { report } = await run({ url: site.url, allowLoopback: true, checkBots: false, stepSummary: false });
+    const size = sizeCheck(report);
+    assert.equal(size.earned, -15);
+    assert.ok(size.byteLength >= 262144 && size.byteLength < 393216);
+    assert.match(size.detail, /at least [0-9,]+ bytes > 100,000/);
+    assert.match(size.detail, /incomplete/i);
+  } finally {
+    await site.close();
+  }
+});
+
+test("a stalled GET keeps only observed size evidence and earns no presence points", async () => {
+  let mode = "large";
+  const site = await listen((req, res, url) => {
+    if (mode === "other") {
+      if (url.pathname === "/") return res.write("partial page");
+      if (url.pathname.endsWith("ai-catalog.json")) return res.write('{"name":"valid"}');
+    }
+    if (url.pathname !== "/llms.txt" || mode === "other" || mode === "fixed") {
+      return aGrade(req, res, url);
+    }
+    if (mode === "silent") return;
+    res.writeHead(200, { "content-length": 200000 });
+    res.write(Buffer.alloc(mode === "large" ? 135734 : 100000, 0x61));
+  });
+  const probe = async () => (await run({
+    url: site.url, allowLoopback: true, timeoutMs: 250, checkBots: false, stepSummary: false,
+  })).report;
+  try {
+    const large = await probe();
+    assert.deepEqual(large.failingChecks, ["llms_txt", "llms_txt_oversized"]);
+    assert.equal(large.score, 70);
+    assert.equal(sizeCheck(large).byteLength, 135734);
+    assert.match(sizeCheck(large).detail, /at least 135,734 bytes.*Remove at least 35,734 bytes/);
+    assert.match(renderSummary(large), /HTTP 200, read timed out/);
+    mode = "short";
+    const short = await probe();
+    assert.equal(short.score, 85);
+    assert.equal(sizeCheck(short).byteLength, 100000);
+    assert.equal(sizeCheck(short).skipped, true);
+    mode = "silent";
+    const silent = await probe();
+    assert.equal(silent.score, 85);
+    assert.equal(sizeCheck(silent).skipped, true);
+    assert.equal(sizeCheck(silent).byteLength, undefined);
+    assert.match(renderSummary(silent), /Timed out before HTTP status/);
+    mode = "other";
+    assert.deepEqual((await probe()).failingChecks, ["unreachable", "ai_catalog"]);
+    mode = "fixed";
+    assert.equal((await probe()).score, 100);
   } finally {
     await site.close();
   }

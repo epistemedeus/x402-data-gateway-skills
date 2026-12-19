@@ -16,7 +16,6 @@ const MAX_BYTES = 131072;
 const COUNT_CAP = 262144;
 const LLMS_BYTE_BUDGET = 100000;
 const LLMS_OVERSIZE_PENALTY = 15;
-const DISCOVERY_REPAIR_URL = "https://samedaydesk.com/care/buy?offer=agent_front_door";
 const DEFAULT_TIMEOUT_MS = 8000;
 const POINTS = {
   origin: 15,
@@ -284,6 +283,7 @@ function normalize(raw) {
     cloudflare,
     location: headers.location || "",
     byteLength,
+    sizeSource: raw?.sizeSource || (raw?.truncated ? "partial" : "body"),
   };
 }
 
@@ -301,6 +301,8 @@ function nodeRequest(target, ua, timeoutMs) {
       settled = true;
       resolve(value);
     };
+    let received = 0;
+    let responseStatus = 0;
     const req = lib.request({
       host: target.address,
       port: target.port,
@@ -319,7 +321,7 @@ function nodeRequest(target, ua, timeoutMs) {
     }, (res) => {
       const chunks = [];
       let stored = 0;
-      let received = 0;
+      responseStatus = res.statusCode || 0;
       let closed = false;
       const declared = contentLengthHeader(flattenHeaders(res.headers));
       // Keep at most MAX_BYTES for content checks. Count past that, up to
@@ -336,6 +338,7 @@ function nodeRequest(target, ua, timeoutMs) {
           headers: res.headers,
           body: Buffer.concat(chunks).toString("utf8"),
           byteLength: useDeclared ? declared : received,
+          sizeSource: useDeclared ? "declared" : reason === "end" ? "body" : "partial",
         }));
       };
       res.on("data", (chunk) => {
@@ -357,8 +360,10 @@ function nodeRequest(target, ua, timeoutMs) {
       res.on("error", () => finishBody("error"));
     });
     req.on("timeout", () => {
+      // Preserve only observations. A timeout must never supply usable content
+      // or a success status to the page, bot, redirect or metadata checks.
+      finish({ ...emptyResponse(), timeoutStatus: responseStatus, byteLength: received });
       req.destroy();
-      finish(emptyResponse());
     });
     req.on("error", () => finish(emptyResponse()));
     req.end();
@@ -410,9 +415,41 @@ function llmsByteLength(response) {
   return Buffer.byteLength(response?.body || "");
 }
 
+function llmsChecks(response) {
+  if (response.timeoutStatus !== undefined) {
+    const status = response.timeoutStatus;
+    const detail = status
+      ? `HTTP ${status}, read timed out. Restore a complete response and rerun for free.`
+      : "Timed out before HTTP status. Check reachability and rerun for free.";
+    // Only the size check can use a timed-out 200, as a lower bound.
+    const size = status === 200
+      ? llmsOversizedCheck({ status, byteLength: response.byteLength, sizeSource: "partial" })
+      : { id: "llms_txt_oversized", pass: false, skipped: true, points: 0, earned: 0,
+          detail: "Size unchecked. No HTTP 200 received." };
+    return [check("llms_txt", false, detail), size];
+  }
+  const present = llmsText(response);
+  return [
+    check("llms_txt", present, present ? "HTTP 200 text" : `HTTP ${response.status}`),
+    llmsOversizedCheck(response),
+  ];
+}
+
 function llmsOversizedCheck(response) {
   const byteLength = llmsByteLength(response);
   const oversized = Boolean(response && response.status === 200 && byteLength > LLMS_BYTE_BUDGET);
+  const partial = response?.sizeSource === "partial";
+  if (!oversized && partial && response.status === 200) {
+    return {
+      id: "llms_txt_oversized",
+      pass: false,
+      skipped: true,
+      points: 0,
+      earned: 0,
+      detail: `HTTP 200, incomplete response. Read at least ${formatGrouped(byteLength)} bytes. Rerun for free with a complete /llms.txt to check the 100,000 byte limit.`,
+      byteLength,
+    };
+  }
   if (!oversized) {
     const detail = response && response.status === 200
       ? `HTTP 200, ${formatGrouped(byteLength)} bytes within the 100,000 byte budget.`
@@ -427,11 +464,17 @@ function llmsOversizedCheck(response) {
       ...(response && response.status === 200 ? { byteLength } : {}),
     };
   }
+  const declared = response.sizeSource === "declared";
+  const qualifier = partial ? "at least " : declared ? "Content-Length declares " : "";
+  const excess = byteLength - LLMS_BYTE_BUDGET;
   const detail = [
-    `context-bloat: ${formatGrouped(byteLength)} bytes > 100,000 byte budget.`,
-    "Keep /llms.txt as a compact index under 100 KB and put verbose docs at /llms-full.txt.",
-    "Keep an index in the first 80,000 characters.",
-    `Discovery repair: One line for your customers' AI (${DISCOVERY_REPAIR_URL}).`,
+    `HTTP 200 /llms.txt, context-bloat: ${qualifier}${formatGrouped(byteLength)} bytes > 100,000 byte budget.`,
+    declared ? "Read capped. Verify the full size."
+      : `Remove at least ${formatGrouped(excess)} ${excess === 1 ? "byte" : "bytes"}.`,
+    ...(partial ? ["Incomplete read. Check the full byte count."] : []),
+    "Keep a compact index at /llms.txt and link to long docs at /llms-full.txt.",
+    "Rerun Wire Check for free on the same URL. Check for HTTP 200 text and at most 100,000 bytes.",
+    "Size alone cannot select a service. For paid help, confirm scope and price first.",
   ].join(" ");
   return {
     id: "llms_txt_oversized",
@@ -479,7 +522,10 @@ function scoreProbes(page, bots, files, checkBots) {
     return collapsed("server_error", `HTTP ${page.status} server error.`);
   }
   if (statuses.every((status) => status === 0)) {
-    return collapsed("unreachable", "The origin did not answer.");
+    const result = collapsed("unreachable", "The origin did not answer.");
+    // Keep the zero-score collapse even when the file supplied size evidence.
+    if (files.llms.timeoutStatus === 200) result.checks.push(...llmsChecks(files.llms));
+    return result;
   }
 
   const checks = [];
@@ -507,8 +553,7 @@ function scoreProbes(page, bots, files, checkBots) {
     checks.push({ ...check("ai_bots", pass, detail), cloudflare });
   }
 
-  checks.push(check("llms_txt", llmsText(files.llms), llmsText(files.llms) ? "HTTP 200 text" : `HTTP ${files.llms.status}`));
-  checks.push(llmsOversizedCheck(files.llms));
+  checks.push(...llmsChecks(files.llms));
   checks.push(check("mcp_server_card", jsonObject(files.mcp), jsonObject(files.mcp) ? "HTTP 200 JSON" : `HTTP ${files.mcp.status}`));
   checks.push(check("ai_catalog", jsonObject(files.catalog), jsonObject(files.catalog) ? "HTTP 200 JSON" : `HTTP ${files.catalog.status}`));
   checks.push(check("a2a_agent_card", jsonObject(files.a2a), jsonObject(files.a2a) ? "HTTP 200 JSON" : `HTTP ${files.a2a.status}`));
@@ -521,10 +566,22 @@ function scoreProbes(page, bots, files, checkBots) {
   return { classification, checks };
 }
 
+const WIRE_CHECK_LAB = "https://neomorphic.io/lab/wire-check";
+const DIAGNOSIS = "https://samedaydesk.com/api/wire-repair/diagnose";
+
+function needsSizeReview(item) {
+  return item.id === "llms_txt_oversized" && !item.pass && item.byteLength !== undefined;
+}
+
 function publicReport(url, built) {
   const encoded = encodeURIComponent(url);
-  const wireCheck = `https://neomorphic.io/lab/wire-check?url=${encoded}`;
-  const diagnose = `https://samedaydesk.com/api/wire-repair/diagnose?url=${encoded}`;
+  const wireCheck = `${WIRE_CHECK_LAB}?url=${encoded}`;
+  // /llms.txt belongs to the origin. Keep the original URL for the badge.
+  const sizeReview = built.checks.some(needsSizeReview);
+  const target = sizeReview ? new URL("/", url).href : url;
+  // Only the local test harness admits plain HTTP loopback.
+  const local = sizeReview && !target.startsWith("https:");
+  const query = `?url=${encodeURIComponent(target)}`;
   const score = Math.max(0, built.checks.reduce((sum, item) => sum + item.earned, 0));
   const failingChecks = built.checks.filter((item) => !item.pass && !item.skipped).map((item) => item.id);
   return {
@@ -544,7 +601,10 @@ function publicReport(url, built) {
       ...(Number.isSafeInteger(item.byteLength) ? { byteLength: item.byteLength } : {}),
     })),
     badge: `[![Agent Wire Score](https://neomorphic.io/api/lab/v1/badge.svg?url=${encoded})](${wireCheck})`,
-    links: { wireCheck, diagnose },
+    links: {
+      wireCheck: local ? WIRE_CHECK_LAB : WIRE_CHECK_LAB + query,
+      diagnose: local ? "" : DIAGNOSIS + query,
+    },
   };
 }
 
@@ -563,6 +623,15 @@ const CHECK_LABELS = {
   a2a_agent_card: "A2A agent card",
   payment_rail: "x402 or MPP",
 };
+
+function sizeHandoff(report) {
+  if (!report.links.diagnose) return ["Free diagnosis requires a public HTTPS site."];
+  const mixed = report.failingChecks.some(id => id !== "llms_txt_oversized");
+  return [
+    `Opening the optional [free diagnosis](${report.links.diagnose}) shares only the public site root with SameDayDesk. [Wire Check lab](${report.links.wireCheck}) also checks the root.`,
+    ...(mixed ? ["Review other failures separately and rerun the original URL."] : []),
+  ];
+}
 
 export function renderSummary(report) {
   const rows = report.checks.map((item) => {
@@ -584,10 +653,12 @@ export function renderSummary(report) {
     "| --- | --- | --- | --- |",
     ...rows,
     "",
-    "| Fix | Link |",
-    "| --- | --- |",
-    `| Wire Check lab | [Open the scored report](${report.links.wireCheck}) |`,
-    `| Repair diagnosis | [Diagnose this URL](${report.links.diagnose}) |`,
+    ...(report.checks.some(needsSizeReview) ? sizeHandoff(report) : [
+      "| Fix | Link |",
+      "| --- | --- |",
+      `| Wire Check lab | [Open the scored report](${report.links.wireCheck}) |`,
+      `| Repair diagnosis | [Diagnose this URL](${report.links.diagnose}) |`,
+    ]),
     "",
     "Badge:",
     "",
