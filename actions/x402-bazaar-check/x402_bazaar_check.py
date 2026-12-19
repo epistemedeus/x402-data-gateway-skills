@@ -25,6 +25,7 @@ from http import client as http_client
 
 CHECKER = "x402-bazaar-check"
 VERSION = "0.1.0"
+PRICE_COMPARISON = "https://gist.github.com/epistemedeus/ae7573b6cabde6e8c4f7ef93dccca6ab/9442714cfc0c5d074a3179ed44b4cd387e47ffb8"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} (unpaid read-only; {CONTACT})"
 ACCEPT = "application/json, text/plain;q=0.1, */*;q=0.05"
@@ -1558,6 +1559,14 @@ def render_summary(report):
         for link in step.get("links") or []:
             lines.append(f"- {link}")
         lines.append("")
+    elif report["ok"] and any(t["summary"]["inputMethod"] == "GET" for t in report["targets"]):
+        lines.append(
+            "Catalog price unchecked. No payment authorized. "
+            f"[Compare saved Bazaar and CDP prices offline]({PRICE_COMPARISON}) "
+            "only for one exact Base USDC GET offer. Multiple offers are unverified. "
+            "Stop if the quote exceeds the buyer's original limit, even after a refresh."
+        )
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -1664,7 +1673,11 @@ def parse_timeout(value):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(prog="x402_bazaar_check")
+    parser = argparse.ArgumentParser(
+        prog="x402_bazaar_check",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Compare saved Bazaar and CDP prices offline for one exact Base USDC GET offer\n" + PRICE_COMPARISON,
+    )
     parser.add_argument("--urls", action="append", default=[], help="HTTPS resource URL. Repeat or separate with commas.")
     parser.add_argument("--targets", help="JSON list of URLs or objects with a url field.")
     parser.add_argument("--timeout", default="20", help="Per request timeout in seconds.")

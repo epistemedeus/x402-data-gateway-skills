@@ -21,7 +21,13 @@ Grades: A at 90, B at 80, C at 70, D at 60, F below 60. `check-bots: false` skip
 
 HTTP 401 on every probe is `auth_gated`. HTTP 404 on every probe is `not_found`. Those are different results.
 
-The runner measures `/llms.txt` in bytes. It stores at most 128 KB for the content checks and counts bytes up to 256 KB. Above that cap it uses `Content-Length` when the header is an integer at least as large as the bytes already read. HTTP 200 over 100,000 bytes is context-bloat: keep `/llms.txt` as a compact index under 100 KB, keep an index in the first 80,000 characters, and put verbose docs at `/llms-full.txt`. That failure subtracts 15 points. The repair is the existing discovery offer, One line for your customers' AI, at the published $249 (`agent_front_door`, https://samedaydesk.com/care/buy?offer=agent_front_door). A file at or under 100,000 bytes passes. A missing file stays on `llms_txt`. The action name stays `Wire Check`. Badge markdown is unchanged.
+For `llms_txt_oversized`, keep a compact index at `/llms.txt` and link to longer docs at `/llms-full.txt`. Check bytes with `wc -c < llms.txt`. At 135,734 bytes, remove at least 35,734. Rerun for free on the same URL. Confirm HTTP 200 text and both checks passing at 100,000 bytes or less. Review other failures separately.
+
+The runner retains 131,072 bytes and counts through the chunk reaching 262,144. A capped read reports a valid declared length or a lower bound. An incomplete read at or below the limit leaves size unchecked.
+
+A timeout earns no file presence points. After HTTP 200, only bytes received count toward the size check. More than 100,000 already proves excess and costs 15 points, even if the read stalls. A timeout before any status cannot establish size or absence. Restore a complete response and rerun for free. Require both file checks to pass without skips.
+
+For oversized or incomplete HTTP 200 responses, opening the free diagnosis shares the public HTTPS site root with SameDayDesk. The lab link also uses the root. Neither opens automatically. The report and badge retain the input URL, so keep sensitive output private. A score cannot verify a repair or authorize spending. Confirm scope and price before choosing paid help.
 
 ## Safety
 
@@ -37,7 +43,7 @@ Public HTTPS only. The action resolves the name, refuses a private, loopback, li
     check-bots: "true"
 ```
 
-`https://example.com` is a placeholder. Replace it with the public page you want scored. The summary links to the [Wire Check lab](https://neomorphic.io/lab/wire-check) and [repair diagnosis](https://samedaydesk.com/api/wire-repair/diagnose), and it includes badge markdown. The repair service is [SameDayDesk](https://samedaydesk.com).
+`https://example.com` is a placeholder. Replace it with the public page you want scored. The summary includes badge markdown and optional links to the Wire Check lab and free repair diagnosis.
 
 Outputs: `score`, `grade`, `failing-checks`, `report-json`.
 

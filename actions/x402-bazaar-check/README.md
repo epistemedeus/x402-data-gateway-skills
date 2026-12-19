@@ -11,6 +11,42 @@ This command checks the first item. It does not send a wallet, a signature, a pa
 
 Marketplace branding for this action is icon `compass` and color `purple`.
 
+## Does the catalog match the quote?
+
+**Stop if the quote exceeds the buyer's original limit.** For example, a 50,000 atomic unit quote exceeds a 5,000 limit even if the listing catches up. A match never authorizes payment.
+
+Save both files from the [pinned comparator](https://gist.github.com/epistemedeus/ae7573b6cabde6e8c4f7ef93dccca6ab/9442714cfc0c5d074a3179ed44b4cd387e47ffb8) together. Try this free offline example with Python 3.11+ in that directory. It uses synthetic data and needs no wallet or service.
+
+```sh
+python3 test_compare_bazaar.py
+python3 - <<'PY'
+from test_compare_bazaar import ROUTE, documents
+from compare_bazaar import compare
+merchant, validation = documents()
+merchant["resources"][0]["accepts"][0]["amount"] = "5000"
+print(compare(merchant, validation, ROUTE))
+PY
+```
+
+Expect `price_difference` with `listedAtomic` 5000 and `validatedAtomic` 50000. For your own check, use two trusted captures taken close together. The Action report contains neither.
+
+- `merchant.json` is the Bazaar merchant response with one matching GET row.
+- `validation.json` is the CDP endpoint validation response for that route with the listing's `extensions.bazaar.info.input.queryParams` encoded in the URL.
+
+Replace the URL below with the exact listed HTTPS route without its query. The CLI compares one exact Base USDC offer per side for the same recipient and example.
+
+```sh
+python3 compare_bazaar.py merchant.json validation.json https://seller.example/read
+```
+
+| Exit | Result | Decision |
+| --- | --- | --- |
+| 0 | `match` | Check the buyer's actual input, quote and limit separately. |
+| 1 | `price_difference` | Check input pricing, route settings and docs. Compare `listedUpdated` and `indexLastCrawled` with the change time. The difference alone cannot establish why. |
+| 2 | `unverified` | Draw no price conclusion. Check the example, recipient, active index and successful validation. Resolve duplicate rows, keys or offers. |
+
+If reporting a discrepancy, share only the public route, safe example, UTC times, amounts, last crawl, buyer impact and a control route. Keep raw captures and private data out. Repeat with fresh captures for the same example.
+
 ## What it sends
 
 For each URL it sends three requests, in order: GET, HEAD, OPTIONS.

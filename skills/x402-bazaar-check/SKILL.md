@@ -28,6 +28,8 @@ python3 actions/x402-bazaar-check/x402_bazaar_check.py --urls https://example.co
 
 A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/x402-bazaar-check`, before running the command.
 
+For one exact Base USDC GET offer, [compare saved Bazaar and CDP prices offline](https://gist.github.com/epistemedeus/ae7573b6cabde6e8c4f7ef93dccca6ab/9442714cfc0c5d074a3179ed44b4cd387e47ffb8) using the listing's own example. A match cannot authorize payment. Stop if the quote exceeds the buyer's original limit, even after a refresh.
+
 ## Rules
 
 1. HTTP 402 on GET. Any other status fails. CDP description: https://docs.cdp.coinbase.com/x402/bazaar
