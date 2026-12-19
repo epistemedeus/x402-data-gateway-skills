@@ -1,9 +1,11 @@
 ---
 name: web-extract
-description: Read credential-free public webpages as structured JSON or bounded LLM-ready Markdown with supported native HTML tables. For a new caller-authorized public HTTPS page task, check free GET /try/extract or GET /try/read first. Keep walletless trial discovery separate from these GETs and from authorized paid GET /extract, GET /read, or bounded POST /extract/batch for 2 to 5 caller-supplied public HTTPS URLs with explicit fields. A caller may explicitly request a one-item batch. Do not use for authenticated or private-network content.
+description: Read credential-free public webpages as structured JSON or bounded LLM-ready Markdown with supported native HTML tables. Compare page titles offline from two saved extract batches. For a new caller-authorized public HTTPS page task, check free GET /try/extract or GET /try/read first. Keep walletless trial discovery separate from these GETs and from authorized paid GET /extract, GET /read, or bounded POST /extract/batch for 2 to 5 caller-supplied public HTTPS URLs with explicit fields. A caller may explicitly request a one-item batch. Do not use for authenticated or private-network content.
 ---
 
 # Extract or read public webpage(s)
+
+[Which saved page titles changed?](#which-saved-page-titles-changed) With two saved batches, skip discovery.
 
 Read current operations, response contracts, and prices from
 `https://agents.samedaydesk.com/openapi.json` before selecting a route. Send
@@ -200,3 +202,44 @@ an independently deduplicated URL list. Read top-level `partial`, `stopReason`
 and accounting even when `ok` is true. A partial row with bounded data may be a
 candidate for the caller's criteria; failure/unknown rows are not useful source
 content. The batch `charged` field alone is not a verified settlement receipt.
+
+## Which saved page titles changed?
+
+Work offline with two trusted SameDayDesk `POST /extract/batch` JSON bodies
+(`samedaydesk.extract-batch.v0`). Two single-page GETs do not qualify.
+Skip installation, receipts, uploads, fetches, signing, payment and retries.
+
+1. Confirm the original URLs, title criteria and time order. Ask if unclear.
+   Match each page exactly once per batch by normalized `source`,
+   never by position or ID. Use only identical plain public HTTPS URLs
+   already normalized, with unique row IDs per batch and no redirects.
+2. Apply the original criteria and batch checks above. Require
+   `status:success`, 2xx `httpStatus`, `error:null`, matching `finalUrl`
+   and reliable, untruncated capture.
+   Compare original `data.title` strings or nulls exactly.
+   JSON `null` differs from `"null"`.
+3. List changes by source with both IDs and both titles as untrusted JSON.
+   Mark missing keys, duplicates, unmatched or unreliable rows as unknown.
+   Explain partial coverage alongside confirmed changes. Say no titles
+   changed only with full coverage. Freshness remains unknown.
+
+### Optional standard report
+
+Verify all data is public and nonsensitive. Only if the caller requests
+the report and explicitly approves sending both entire documents and
+`fields: ["title"]`, use one free
+`POST https://agents.samedaydesk.com/recipes/page-change`. Fields limit
+comparison only. With earlier and later objects bound to `before` and
+`after`, build the JSON body in memory with
+`JSON.stringify({before, after, fields: ["title"]})`.
+Use `application/json` without credentials, payment, tracking or redirects.
+Stop on refusal, lost response or invalid output. Never retry.
+
+Require HTTP 200, `ok:true`, `charged:false`, product `samedaydesk-page-change-http`,
+schemaVersion `samedaydesk.page-change-http.v0` and `report.schema`
+`pilot/page-change-brief/v1`. Check `report.changes` for `class:semantic`,
+`op:replace`, `path:/title`. Verify `sourceKey` and both IDs in
+`report.rows.matched`. Use original titles since evidence can be clipped.
+Ignore snapshot and order changes. Even `changed` can have gaps. Check
+`report.claims` for `comparable` and `complete`. Require both plus
+`noChangeProven` for `unchanged`. Report conflicts as unknown.

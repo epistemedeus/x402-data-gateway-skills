@@ -1,3 +1,4 @@
+import {runInNewContext} from 'node:vm';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const root=new URL('../',import.meta.url);
 test('all installed skill files retain discoverable names and descriptions',()=>{
@@ -37,5 +38,37 @@ test('public installation docs defer payment authority to the live challenge',()
  for(const name of ['company-enrich','wallet-enrich','wallet-policy-safety']){
   const skill=fs.readFileSync(new URL(`skills/${name}/SKILL.md`,root),'utf8');
   assert.match(skill,/offer actually\s+present in the live challenge/,name);
+ }
+});
+
+test('saved titles stay offline unless the caller approves the full report request', () => {
+ const guide = fs.readFileSync(new URL('skills/web-extract/SKILL.md', root), 'utf8');
+ const [entry, comparison] = guide.split('## Which saved page titles changed?');
+ assert.ok(entry.indexOf('#which-saved-page-titles-changed') >= 0);
+ assert.ok(entry.indexOf('#which-saved-page-titles-changed') < entry.indexOf('openapi.json'));
+ assert.ok(entry.includes('## Choose a separate paid route'));
+ const [local, report] = comparison.split('### Optional standard report');
+ assert.match(local, /Work offline/);
+ assert.doesNotMatch(comparison, /fetch\s*\(|writeFile|curl /);
+ assert.ok(report.includes('POST https://agents.samedaydesk.com/recipes/page-change'));
+ assert.match(local, /exactly once per batch by normalized `source`,\s+never by position or ID/);
+ assert.match(local, /JSON `null` differs from `"null"`/);
+ assert.match(local, /missing keys, duplicates, unmatched or unreliable rows as unknown/);
+ assert.match(local, /no titles\s+changed only with full coverage/);
+ assert.match(report, /explicitly approves sending both entire documents and\s+`fields: \["title"\]`/);
+ assert.match(report, /Stop on refusal, lost response or invalid output\. Never retry/);
+
+ const [, expression] = report.match(/`(JSON\.stringify\([^`]+\))`/);
+ assert.equal(expression, 'JSON.stringify({before, after, fields: ["title"]})');
+ const build = (before, after) => JSON.parse(runInNewContext(expression, {before, after}));
+ // Exercise serialization only. A partial fixture is not approval to send.
+ const before = JSON.parse(fs.readFileSync(new URL('fixtures/extract-contract/partial-batch.json', root))).envelope;
+ const after = structuredClone(before);
+ after.sources.reverse();
+ const row = after.sources.at(-1);
+ for (const title of [null, 'null', undefined, 'New title']) {
+  if (title === undefined) delete row.data.title;
+  else row.data.title = title;
+  assert.deepEqual(build(before, after), {before, after, fields: ['title']});
  }
 });
