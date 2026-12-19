@@ -5,7 +5,7 @@ license: MIT
 compatibility: Public lookups need only HTTP GET. File continuation requires Node.js 22.
 metadata:
   author: ein.llc
-  version: "0.1.2"
+  version: "0.1.3"
   hermes:
     tags: [ein-llc, activation, continuation, no-spend]
   openclaw:
@@ -27,7 +27,7 @@ Match `states[]` by `code`. Cite each `formationFee.amountUsd` with its `sourceU
 
 ## EIN routes and filing dates
 
-Use the public GETs in [EIN.LLC’s current guide](https://ein.llc/start.md). Ask only for missing facts and wait before querying.
+Ask for missing facts. Before either lookup, show the caller the exact answers that will go to EIN.LLC and ask “May I send these to EIN.LLC for this lookup?” Wait for confirmation. Then use the matching GET in [the guide](https://ein.llc/start.md).
 
 ### EIN route
 
