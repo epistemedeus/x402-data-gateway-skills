@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 
 const SKILL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CLIENT_INFO = Object.freeze({ name: "samedaydesk-task-result", version: "0.1.1" });
 const MAX_INPUT_BYTES = 2 * 1024 * 1024;
 const MAX_CHILD_OUTPUT = 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
@@ -569,7 +570,7 @@ async function recover(flags) {
   const client = {
     async listTools(...args) {
       const endpoint = await endpointFor();
-      sdk ??= new installed.Client({ name: "samedaydesk-task-result", version: "0.1.0" });
+      sdk ??= new installed.Client(CLIENT_INFO);
       if (!client.connected) client.connected = sdk.connect(new installed.Transport(new URL(endpoint)));
       await client.connected;
       return sdk.listTools(...args);
@@ -674,7 +675,7 @@ async function feedback(flags) {
     let raw = null;
     const client = {
       async callTool(params) {
-        sdk ??= new installed.Client({ name: "samedaydesk-task-result", version: "0.1.0" });
+        sdk ??= new installed.Client(CLIENT_INFO);
         if (!client.connected) client.connected = sdk.connect(new installed.Transport(new URL(endpoint)));
         await client.connected;
         raw = await sdk.callTool(params);
