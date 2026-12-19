@@ -1,11 +1,11 @@
 ---
 name: ein-llc-activation-continuation
-description: How much does it cost to form an LLC in Wyoming vs Delaware? Compare US state filing fees with government sources, check an EIN route or filing dates, or continue one explicitly requested EIN.LLC task from caller-owned files.
+description: How much does it cost to form an LLC in Wyoming vs Delaware? Compare LLC filing fees with government sources, find how to get an EIN for a US company, check filing dates, or continue a requested EIN.LLC task from caller-owned files.
 license: MIT
 compatibility: Public lookups need only HTTP GET. File continuation requires Node.js 22.
 metadata:
   author: ein.llc
-  version: "0.1.3"
+  version: "0.1.4"
   hermes:
     tags: [ein-llc, activation, continuation, no-spend]
   openclaw:
@@ -29,9 +29,19 @@ Match `states[]` by `code`. Cite each `formationFee.amountUsd` with its `sourceU
 
 Ask for missing facts. Before either lookup, show the caller the exact answers that will go to EIN.LLC and ask “May I send these to EIN.LLC for this lookup?” Wait for confirmation. Then use the matching GET in [the guide](https://ein.llc/start.md).
 
-### EIN route
+### How do I get an EIN for a US company?
 
-Is the principal business in the US (`principalBusinessInUs`)? Does the responsible party have an SSN or ITIN (`hasSsnOrItin`)? Ask only for yes or no, never the number. Use `false` only for a confirmed no. Return `channels[]` with `available: true` and their IRS links.
+For a new EIN, ask these three questions. For the first two, include US territories.
+
+- Was the company formed in the US? (`entityFormedInUs`)
+- Is its principal place of business in the US? (`principalBusinessInUs`)
+- Does the responsible party have a valid SSN or ITIN? (`hasSsnOrItin`) Never ask for or send the number.
+
+Use `false` only for a confirmed no. If the place of formation is unknown, omit that field and explain that the answer is partial. Wait for both other facts. Show the exact answers and obtain permission as above.
+
+Use the caller’s answers in place of the guide’s example. List only `channels[]` with `available: true`. Include each channel’s `who` conditions and IRS source. Phone requires an entity formed outside the US and its territories and a caller authorized to receive the EIN and answer SS-4 questions.
+
+For a Wyoming LLC with its principal place of business abroad, use fax or mail with or without an SSN or ITIN. Share the guide’s line 7d condition. Check the IRS destination rules before giving an address or fax number. If the facts are incomplete, give the conditions and let the caller choose privately.
 
 ### Filing dates
 
