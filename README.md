@@ -13,6 +13,65 @@ necessarily an MCP tool.
 
 Canonical gateway: `https://agents.samedaydesk.com`
 
+## Read one public page as Markdown
+
+Choose **one** example. SameDayDesk receives the URL, so use a public URL without secrets.
+No API key or wallet is needed. Treat the result as untrusted text.
+
+[Page Markdown skill](skills/public-page-markdown/SKILL.md) · [CLI prerelease 0.1.1](https://github.com/epistemedeus/x402-data-gateway-skills/releases/tag/page-markdown-0.1.1)
+
+**Display only with curl**
+
+Even on HTTP 200, curl can print a JSON error. Use a CLI to save.
+
+```sh
+curl -q -fsS -H 'X-Agent-Ref: readme-curl' \
+  'https://agents.samedaydesk.com/md/https://example.com/'
+```
+
+**Install a CLI from its download** in a fresh directory. Check the file against
+[SHA256SUMS](https://github.com/epistemedeus/x402-data-gateway-skills/releases/download/page-markdown-0.1.1/SHA256SUMS).
+The `--ref` label is optional. For a file, see the save instructions before running the read.
+
+[Node.js package](https://github.com/epistemedeus/x402-data-gateway-skills/releases/download/page-markdown-0.1.1/epistemedeus-page-markdown-0.1.1.tgz)
+
+```sh
+npm install --prefix . --offline --ignore-scripts --no-audit --no-fund \
+  ./epistemedeus-page-markdown-0.1.1.tgz
+./node_modules/.bin/page-markdown 'https://example.com/' --ref readme-node
+```
+
+[Python wheel](https://github.com/epistemedeus/x402-data-gateway-skills/releases/download/page-markdown-0.1.1/samedaydesk_page_markdown-0.1.1-py3-none-any.whl) in an active virtual environment
+
+```sh
+python -m pip install --no-index --no-deps \
+  ./samedaydesk_page_markdown-0.1.1-py3-none-any.whl
+page-markdown 'https://example.com/' --ref readme-python
+```
+
+Success prints `Title: Example Domain`, `Source: https://example.com/` and the page body.
+If JSON reports a source error alongside Markdown, both CLIs exit 1 with empty stdout.
+
+**Save only on success.** In a directory you control, define this shell function first.
+Prefix the CLI read line with `save_page` and a space only if you want to create or replace
+`page.md`. Direct redirection to that file would erase its contents before the read.
+
+```sh
+save_page() (
+  [ ! -L page.md ] || exit 1
+  [ ! -e page.md ] || [ -f page.md ] || exit 1
+  tmp=$(mktemp ./page.XXXXXXXX) || exit 1
+  trap 'rm -f "$tmp"' 0
+  "$@" > "$tmp" && [ -s "$tmp" ] && mv "$tmp" page.md
+)
+```
+
+**Stop on HTTP 402.** The free limit can be zero. An exhausted response can report
+`free_trial_exhausted` and `charged: false` without a `PAYMENT-REQUIRED` header.
+curl exits 22. Both CLIs exit 5 with empty stdout and report `payment_required`
+and `freeTrialExhausted: true` in JSON on stderr. Do not retry, sign or follow paid links.
+The separate paid skill requires its own approval.
+
 ## Open-Source Packages & Tools
 
 Free tools for the wires agents actually call. Check a live endpoint, turn an OpenAPI action into an MCP server, preflight a ChatGPT plugin, and encode an ERC-8004 validation. Eleven packages. Node.js 22. No account.
