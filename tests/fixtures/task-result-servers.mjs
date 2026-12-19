@@ -15,6 +15,13 @@ function listen(server) {
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server.address().port)));
 }
 
+function observeClient(server) {
+  server.oninitialized = () => {
+    const { name, version } = server.getClientVersion();
+    process.stdout.write(`CLIENT ${name} ${version}\n`);
+  };
+}
+
 if (kind === "files") {
   const root = path.resolve(flags.root);
   const redirect = flags.redirect || "";
@@ -96,6 +103,7 @@ if (kind === "files") {
       });
       session.mcp = new serverMod.Server({ name: "loopback", version: "0" }, { capabilities: { tools: {} } });
       attach(session.mcp);
+      observeClient(session.mcp);
       await session.mcp.connect(session.transport);
     }
     await session.transport.handleRequest(req, res);
@@ -183,6 +191,7 @@ if (kind === "files") {
         const statement = { ok: true, accepted: true, bound: true, charged: false, payerIdentity: false, usefulness: "unknown", disposition: "useful", reasonCategory: "matched_task", idempotentReplay: false, parent: "bound", retainedDisposition: "useful", retainedReasonCategory: "matched_task", coverage: "this_retained_result_only" };
         return { content: [{ type: "text", text: JSON.stringify(statement) }], structuredContent: statement, isError: behavior === "refuse" };
       });
+      observeClient(session.mcp);
       await session.mcp.connect(session.transport);
     }
     await session.transport.handleRequest(req, res);

@@ -109,6 +109,14 @@ function waitNote(proc, text) {
   });
 }
 
+async function checkSkillClient(peer) {
+  const skill = readFileSync(path.join(root, "skills/samedaydesk-task-result/SKILL.md"), "utf8");
+  const version = skill.match(/^  version: "([^"]+)"$/m)?.[1];
+  assert.equal(version, "0.1.1");
+  await readCalls(peer, 1);
+  assert.equal(peer.notes.find((line) => line.startsWith("CLIENT ")), `CLIENT samedaydesk-task-result ${version}`);
+}
+
 function runDirect(caller, operationFile, grantFile) {
   const child = spawn(process.execPath, [fixture, "direct", "--caller", caller, "--operation", operationFile, "--grant", grantFile], { stdio: ["ignore", "pipe", "pipe"] });
   return new Promise((resolve, reject) => {
@@ -405,6 +413,7 @@ test("installed caller recovery retains the full result and matches direct clien
     const restored = run(["recover", "--caller", caller, "--action", "start", "--operation", op, "--checkpoint", checkpoint, "--grant", grant]);
     assert.equal(restored.status, 0, restored.stderr + restored.stdout);
     assert.equal(restored.body.outcome, "restored_result");
+    await checkSkillClient(mcp);
     assert.equal(restored.body.usefulness, "unknown");
     assert.equal(restored.body.paymentCreated, false);
     assert.equal(restored.body.newPaymentPermitted, false);
@@ -509,6 +518,7 @@ test("feedback separates acceptance, refusal, transport loss, and unsent HTTP", 
     assert.equal(acceptedRun.status, 0, acceptedRun.stdout + acceptedRun.stderr);
     assert.equal(acceptedRun.body.outcome, "caller_asserted_acceptance");
     assert.equal(acceptedRun.body.accepted, true);
+    await checkSkillClient(fb);
     assert.equal(acceptedRun.body.usefulness, "unknown");
     assert.equal(acceptedRun.body.isError, false);
     assert.equal(acceptedRun.body.posted, false);
