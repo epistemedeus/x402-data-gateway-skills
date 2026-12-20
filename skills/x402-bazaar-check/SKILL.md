@@ -1,11 +1,11 @@
 ---
 name: x402-bazaar-check
-description: Check an unpaid x402 402 for extensions.bazaar discoverability, three header byte counts, and CAIP-2 payment terms. Use before expecting Coinbase Bazaar to index a route.
+description: Compare a saved PAYMENT-REQUIRED header and JSON body offline, or check an unpaid x402 route for Bazaar metadata, header size and payment terms.
 license: MIT
-compatibility: Requires Python 3. Probes are unpaid GET, HEAD, and OPTIONS. No wallet, signature, payment, or telemetry.
+compatibility: Python 3 with the standard library. Saved comparisons run offline. Public URL checks use GET, HEAD and OPTIONS.
 metadata:
   author: neomorphic
-  version: "0.1.0"
+  version: "0.1.2"
 ---
 
 # Check x402 Bazaar discoverability
@@ -26,13 +26,13 @@ python3 actions/x402-bazaar-check/x402_bazaar_check.py --urls https://example.co
 
 `https://example.com/replace-with-your-route` is a placeholder. Pass the real resource URL. The command sends GET, HEAD, and OPTIONS. Each request includes a QA marker header set to 1 and a User-Agent that names contact@neomorphic.io.
 
-A skill-only install copies this directory and does not copy `actions/`. Clone `https://github.com/epistemedeus/x402-data-gateway-skills` to obtain `actions/x402-bazaar-check/x402_bazaar_check.py`.
+For a skill-only install, use the single file below. Run it from its folder and replace `actions/x402-bazaar-check/x402_bazaar_check.py` with `x402_bazaar_check.py`.
 
 ## Check a saved 402 offline
 
 Did the server put the Bazaar declaration in the response header? Save the base64 value of `PAYMENT-REQUIRED` as `payment-required.b64` and the JSON body from that response as `payment-required.json`.
 
-Download the [single Python file](https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/98ca9830965560d216a92010ba8488a9e80705c9/actions/x402-bazaar-check/x402_bazaar_check.py) beside the two captures. Its SHA-256 is `15b0154df12bc8609ab8509444150a497ac86c024c21a55fb04701cc51a0e881`.
+Download the [single Python file](https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/ee028b47c0aa56539d60e0c0f1c4bdfdccb551c5/actions/x402-bazaar-check/x402_bazaar_check.py) beside the two captures. Its SHA-256 is `3fe6aaf3a0ee548a75609c224c2e31e6d1c5b29285755c27cbc52a49d4397700`.
 
 ```bash
 python3 x402_bazaar_check.py --saved-header payment-required.b64 --saved-body payment-required.json
