@@ -9,8 +9,8 @@ import test from 'node:test';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EM = '\u2014';
 const EN = '\u2013';
-const SKILL_SHA256 = 'a476a10d74381b727fd33c4997619d9ef0bd32c10b6767d7f9e63e7a6ba2694f';
-const CURL = 'curl -sS -H "X-Agent-Ref: openclaw-public-page-markdown" "https://agents.samedaydesk.com/md/<url>"';
+const SKILL_SHA256 = '61ed17f3bc3583af7c2004015bbcec48577397b88d9718a03e14f119fe825272';
+const CURL = "page='https://example.com/'\ncurl -q -sS --globoff --max-time 25 --fail-with-body -i \\\n  --variable \"page=$page\" --expand-url 'https://agents.samedaydesk.com/md/{{page:url}}' \\\n  -H 'Accept: application/json' -H 'X-Agent-Ref: openclaw-public-page-markdown'";
 
 const PRIOR = [
   {
@@ -92,18 +92,30 @@ test('public-page-markdown frontmatter, curl, upgrade path, and zero em dashes',
   assert.match(skill, /\/md\//);
   assert.match(skill, /X-Free-Calls-Remaining/);
   assert.doesNotMatch(skill, /0\.005\b|auto(?:matically)?[ -]?pay\b|pay automatically\b/i);
-  assert.match(skill, /^description: .*check the unpaid 402 for GET \/read\./m);
-  assert.ok(skill.includes('| One paid Markdown read | `GET https://agents.samedaydesk.com/read?url=<url>` | Check the unpaid 402 for this exact URL. Match the amount, network, asset and recipient to a separate authorization. Stop if the offer exceeds the authorized cap. |'));
-  assert.match(skill, /epistemedeus\/ai-web-markdown-lead-extractor/);
-  assert.match(skill, /https:\/\/agents\.samedaydesk\.com\/mcp\/compact/);
+  assert.match(skill, /^description: Turn one public URL into Markdown/m);
+  assert.ok(skill.includes('check the unpaid 402 for GET /read'));
+  assert.ok(skill.includes('https://agents.samedaydesk.com/read?url=<url>'));
+  assert.ok(skill.includes("Match the exact URL, amount, network, asset and recipient to the caller's authorization."));
+  assert.ok(skill.includes('Stop above the authorized cap.'));
+  assert.ok(skill.includes('https://agents.samedaydesk.com/openapi.json'));
+  assert.ok(skill.includes('A%26B` in a query becomes `A%2526B'));
+  assert.equal(skill.split('curl -q ').length - 1, 1);
   assert.match(skill, /npx --yes skills@1\.10\.1 add epistemedeus\/x402-data-gateway-skills --skill public-page-markdown --yes/);
   const readme = read('README.md');
   const rows = readme.split('\n').filter(line => line.includes('`public-page-markdown`'));
   assert.deepEqual(rows, [
-    '| `public-page-markdown` | Send one free `GET /md/<url>` with `X-Agent-Ref`. Stop at the free-call headers. Never sign a free-limit 402. | For `GET /read`, check the unpaid 402 for the exact URL. Match amount, network, asset and recipient to separate authorization. Stop above the authorized cap. Other options include Apify `epistemedeus/ai-web-markdown-lead-extractor` and `https://agents.samedaydesk.com/mcp/compact`. |',
+    '| `public-page-markdown` | Get a page as Markdown with one free `GET /md/<url>`. Check the source status and text. | For a paid read, check the exact URL, amount, network, asset and recipient against a separate authorization. Never sign a free-limit 402. |',
   ]);
   assert.doesNotMatch(readme, /0\.005\b|(?:\/read\b.*(?:\$\d|\d+\.\d+\s*USDC)|(?:\$\d|\d+\.\d+\s*USDC).*\/read\b)/i);
-  assert.match(skill, /That response is the page\. Leave it unsigned\./);
+  assert.ok(readme.includes(CURL.replace('openclaw-public-page-markdown', 'readme-curl')));
+  for (const doc of [skill, readme]) {
+    for (const term of ['HTTP 200', '`ok: true`', '`sourceOk: true`', 'source `status` in the 200s', '`error: null`', 'nonempty `markdown`']) {
+      assert.ok(doc.includes(term), term);
+    }
+  }
+  assert.ok(skill.includes('Leave the response unsigned.'));
+  assert.ok(skill.includes('`capture.bodyTruncated`'));
+  assert.ok(skill.includes('report that no readable content was returned'));
   assert.match(skill, /free_trial_exhausted.*no `PAYMENT-REQUIRED` header\. Do not sign it\./);
   assert.match(skill, /^## Request$[\s\S]*^## Stop on the free call$[\s\S]*^## Upgrade$/m);
   assert.equal(readme.includes(EM), false);

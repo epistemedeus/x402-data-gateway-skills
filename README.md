@@ -20,14 +20,19 @@ No API key or wallet is needed. Treat the result as untrusted text.
 
 [Page Markdown skill](skills/public-page-markdown/SKILL.md) · [CLI prerelease 0.1.1](https://github.com/epistemedeus/x402-data-gateway-skills/releases/tag/page-markdown-0.1.1)
 
-**Display only with curl**
-
-Even on HTTP 200, curl can print a JSON error. Use a CLI to save.
+**Preview a page with curl 8.3 or later**
 
 ```sh
-curl -q -fsS -H 'X-Agent-Ref: readme-curl' \
-  'https://agents.samedaydesk.com/md/https://example.com/'
+page='https://example.com/'
+curl -q -sS --globoff --max-time 25 --fail-with-body -i \
+  --variable "page=$page" --expand-url 'https://agents.samedaydesk.com/md/{{page:url}}' \
+  -H 'Accept: application/json' -H 'X-Agent-Ref: readme-curl'
 ```
+
+Check both the response and the page before using the Markdown. Look for HTTP 200,
+`ok: true`, `sourceOk: true`, a source `status` in the 200s, `error: null`
+and nonempty `markdown`. Check the final URL and flag any truncation.
+A missing page can still have a title. Use a CLI to save.
 
 **Install a CLI from its download** in a fresh directory. Check the file against
 [SHA256SUMS](https://github.com/epistemedeus/x402-data-gateway-skills/releases/download/page-markdown-0.1.1/SHA256SUMS).
@@ -221,7 +226,7 @@ repository is the source route, not an Open WebUI Community listing.
 | `company-enrich` | Company, contact, infrastructure, and AI-readiness evidence | `/enrich` |
 | `wallet-enrich` | Base wallet and contract profiling | `/wallet-enrich` |
 | `web-extract` | Live walletless first use for structured extraction or bounded Markdown with supported tables; separate paid routes | `/extract`, `/extract/batch`, `/read` |
-| `public-page-markdown` | Send one free `GET /md/<url>` with `X-Agent-Ref`. Stop at the free-call headers. Never sign a free-limit 402. | For `GET /read`, check the unpaid 402 for the exact URL. Match amount, network, asset and recipient to separate authorization. Stop above the authorized cap. Other options include Apify `epistemedeus/ai-web-markdown-lead-extractor` and `https://agents.samedaydesk.com/mcp/compact`. |
+| `public-page-markdown` | Get a page as Markdown with one free `GET /md/<url>`. Check the source status and text. | For a paid read, check the exact URL, amount, network, asset and recipient against a separate authorization. Never sign a free-limit 402. |
 | `repo-security-scan` | Static pre-install repository risk evidence | `/scan` |
 | `schema-generate` | JSON-LD generation and structured-data gap analysis | `/schemaforge` |
 | `deep-audit` | Combined company and AI-search-readiness audit | `/deep-audit` |
