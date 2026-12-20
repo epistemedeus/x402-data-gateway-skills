@@ -256,7 +256,8 @@ class PinTests(unittest.TestCase):
         self.assertIn("ssl.create_default_context()", source)
         self.assertNotIn("_create_unverified_context", source)
         self.assertNotIn("CERT_NONE", source)
-        self.assertEqual(MOD.VERSION, "0.1.0")
+        self.assertRegex(MOD.VERSION, r"^\d+\.\d+\.\d+$")
+        self.assertEqual(MOD.USER_AGENT.split()[0], f"{MOD.CHECKER}/{MOD.VERSION}")
 
     def test_saved_mode_source_still_has_no_probe_entry(self):
         source = (ACTION / "x402_bazaar_check.py").read_text(encoding="utf-8")
