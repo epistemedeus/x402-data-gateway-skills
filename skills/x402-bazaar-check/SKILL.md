@@ -26,7 +26,19 @@ python3 actions/x402-bazaar-check/x402_bazaar_check.py --urls https://example.co
 
 `https://example.com/replace-with-your-route` is a placeholder. Pass the real resource URL. The command sends GET, HEAD, and OPTIONS. Each request includes a QA marker header set to 1 and a User-Agent that names contact@neomorphic.io.
 
-A skill-only install copies this directory and does not copy `actions/`. Clone the repository, or use a git tree that contains `actions/x402-bazaar-check`, before running the command.
+A skill-only install copies this directory and does not copy `actions/`. Clone `https://github.com/epistemedeus/x402-data-gateway-skills` to obtain `actions/x402-bazaar-check/x402_bazaar_check.py`.
+
+## Check a saved 402 offline
+
+Did the server put the Bazaar declaration in the response header? Save the base64 value of `PAYMENT-REQUIRED` as `payment-required.b64` and the JSON body from that response as `payment-required.json`.
+
+Download the [single Python file](https://raw.githubusercontent.com/epistemedeus/x402-data-gateway-skills/98ca9830965560d216a92010ba8488a9e80705c9/actions/x402-bazaar-check/x402_bazaar_check.py) beside the two captures. Its SHA-256 is `15b0154df12bc8609ab8509444150a497ac86c024c21a55fb04701cc51a0e881`.
+
+```bash
+python3 x402_bazaar_check.py --saved-header payment-required.b64 --saved-body payment-required.json
+```
+
+If the result is `body_only`, keep `extensions.bazaar` when the server serializes the header. Save a fresh response and check for `matching`. The captures stay on your machine.
 
 For one exact Base USDC GET offer, [compare saved Bazaar and CDP prices offline](https://gist.github.com/epistemedeus/ae7573b6cabde6e8c4f7ef93dccca6ab/9442714cfc0c5d074a3179ed44b4cd387e47ffb8) using the listing's own example. A match cannot authorize payment. Stop if the quote exceeds the buyer's original limit, even after a refresh.
 
