@@ -509,6 +509,18 @@ function collapsed(id, detail) {
   };
 }
 
+function aiBotFailureDetail(denied) {
+  const facts = denied.map(({ name, status, cloudflare }) => {
+    if (!status) return `${name} no response`;
+    const hint = status === 403 && cloudflare ? " (Cloudflare signal)" : "";
+    return `${name} HTTP ${status}${hint}`;
+  });
+  const detail = `${facts.join(", ")}.`;
+  if (denied.some((bot) => bot.status === 429)) return `${detail} Rate limited. Retry after the limit resets.`;
+  if (denied.some((bot) => !bot.status)) return `${detail} Check connectivity and retry.`;
+  return detail;
+}
+
 function scoreProbes(page, bots, files, checkBots) {
   const discovery = [files.llms, files.mcp, files.catalog, files.a2a, files.x402];
   const statuses = [page, ...discovery].map((item) => item.status);
@@ -544,12 +556,11 @@ function scoreProbes(page, bots, files, checkBots) {
     const allowed = (bot) => bot.status === 402 || (bot.status >= 200 && bot.status < 300);
     const pass = bots.length === BOTS.length && bots.every(allowed);
     const denied = bots.filter((bot) => !allowed(bot));
-    const cloudflare = denied.some((bot) => bot.cloudflare);
+    // A Cloudflare hint counts only with an observed HTTP 403.
+    const cloudflare = denied.some((bot) => bot.status === 403 && bot.cloudflare);
     const detail = pass
-      ? "GPTBot, ClaudeBot, and PerplexityBot were allowed."
-      : cloudflare
-        ? `HTTP 403 from Cloudflare for ${denied.map((bot) => bot.name).join(", ")}.`
-        : `Blocked user agents: ${denied.map((bot) => `${bot.name} HTTP ${bot.status}`).join(", ")}.`;
+      ? "All three bot probes returned 2xx or 402."
+      : aiBotFailureDetail(denied);
     checks.push({ ...check("ai_bots", pass, detail), cloudflare });
   }
 
@@ -684,7 +695,7 @@ async function audit(url, options) {
   const botPromise = options.checkBots
     ? Promise.all(BOTS.map(async (bot) => {
       const response = await fetchFollowing(pageUrl, bot.ua, options);
-      return { name: bot.name, status: response.status, cloudflare: response.status >= 400 && response.cloudflare };
+      return { name: bot.name, status: response.status, cloudflare: response.cloudflare };
     }))
     : Promise.resolve([]);
   const filePromise = Promise.all(Object.entries(files).map(async ([key, href]) => [key, await fetchFollowing(href, BROWSER_UA, options)]));

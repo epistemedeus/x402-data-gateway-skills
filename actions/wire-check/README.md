@@ -9,7 +9,7 @@ The action sends GET only. It does not send cookies, authorization headers, or a
 | Check | Points | Pass |
 | --- | --- | --- |
 | Origin | 15 | Browser GET returns HTTP 2xx, or HTTP 402 |
-| AI bots | 25 | GPTBot, ClaudeBot, and PerplexityBot are allowed. A Cloudflare or WAF HTTP 403 fails this check. |
+| AI bots | 25 | The GPTBot, ClaudeBot and PerplexityBot probes each return HTTP 2xx or 402. |
 | llms.txt | 15 | `/llms.txt` returns non-empty text |
 | llms.txt size | 0, or -15 | HTTP 200 at or under 100,000 bytes. A larger file fails `llms_txt_oversized` and subtracts 15. A missing file stays on `llms_txt`. |
 | MCP server card | 15 | `/.well-known/mcp/server-card.json` returns a JSON object |
@@ -20,6 +20,10 @@ The action sends GET only. It does not send cookies, authorization headers, or a
 Grades: A at 90, B at 80, C at 70, D at 60, F below 60. `check-bots: false` skips the bot probes and keeps those 25 points. `fail-below: 0` records the score and does not fail the step. A score below `fail-below` exits 1. A refused URL exits 2 and does not send the request.
 
 HTTP 401 on every probe is `auth_gated`. HTTP 404 on every probe is `not_found`. Those are different results.
+
+The runner sends each crawler name in the User-Agent header. HTTP 429 means the probe hit a rate limit. Wait for the limit to reset and rerun the check. Only HTTP 403 with a Cloudflare signal triggers `ai_bot_blocked`.
+
+To check actual crawler access, use verified requests in your provider logs. For ChatGPT search, look for OAI-SearchBot. [OpenAI uses GPTBot for training](https://developers.openai.com/api/docs/bots/).
 
 For `llms_txt_oversized`, keep a compact index at `/llms.txt` and link to longer docs at `/llms-full.txt`. Check bytes with `wc -c < llms.txt`. At 135,734 bytes, remove at least 35,734. Rerun for free on the same URL. Confirm HTTP 200 text and both checks passing at 100,000 bytes or less. Review other failures separately.
 
