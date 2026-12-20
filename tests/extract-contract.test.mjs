@@ -6,6 +6,25 @@ import {replayMerchant,MERCHANT_PIN} from './merchant-replay.mjs';
 const read=name=>JSON.parse(fs.readFileSync(new URL(`../fixtures/extract-contract/${name}.json`,import.meta.url)));
 const record=name=>read(name).envelope;
 
+const savedPage=()=>JSON.parse(fs.readFileSync(new URL('../skills/web-extract/examples/public-page.json',import.meta.url)));
+test('the installed example gives a title and 17 links from a bounded excerpt',()=>{
+ const page=savedPage(),out=interpretSingle(page);
+ assert.equal(out.usableCandidate,true);
+ assert.equal(out.coverage,'partial');
+ assert.equal(out.paymentVerified,false);
+ assert.equal(page.requestedUrl,'https://samedaydesk.com/first-use-report');
+ assert.ok(page.title.trim());
+ assert.equal(page.links.length,17);
+ assert.equal(page.text.length,1200);
+ assert.equal(page.capture.textTruncated,true);
+});
+test('identical sample content cannot hide a failed or unconfirmed source',()=>{
+ const page=savedPage();
+ for(const change of [{status:404,sourceOk:false},{status:404},{sourceOk:false},{sourceOk:undefined}]){
+  assert.equal(interpretSingle({...page,...change}).usableCandidate,false);
+ }
+});
+
 test('captured source refusals cannot become useful output through merchant ok',()=>{
  for(const status of [403,404,429,500]){
   const r=record('http-'+status);assert.equal(r.ok,true);assert.equal(r.sourceOk,false);
