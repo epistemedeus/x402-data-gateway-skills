@@ -220,6 +220,177 @@ test("Cloudflare AI bot 403 fails the bot check", async () => {
   }
 });
 
+function labeledBots(reply) {
+  const PUBLIC = [{ address: "8.8.8.8", family: 4 }];
+  const page = "<!doctype html><title>ok</title>";
+  const llms = "# Example\n\nThis site publishes an llms.txt file.\n";
+  const jsonBody = (body) => ({
+    status: 200,
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify(body),
+  });
+  return {
+    url: "https://docs.example.com/page",
+    stepSummary: false,
+    env: {},
+    resolve: async () => PUBLIC,
+    requestImpl: async (target, { ua }) => {
+      if (target.pathname === "/llms.txt") {
+        return { status: 200, headers: { "content-type": "text/plain" }, body: llms };
+      }
+      if (target.pathname === "/.well-known/mcp/server-card.json") return jsonBody({ name: "Example" });
+      if (target.pathname === "/.well-known/ai-catalog.json") return jsonBody({ specVersion: "0.9" });
+      if (target.pathname === "/.well-known/agent-card.json") return jsonBody({ name: "Example" });
+      if (target.pathname === "/.well-known/x402") return jsonBody({ resources: [] });
+      if (target.pathname !== "/page") return { status: 404, body: "missing" };
+      const name = /GPTBot/.test(ua) ? "GPTBot" : /ClaudeBot/.test(ua) ? "ClaudeBot" : /PerplexityBot/.test(ua) ? "PerplexityBot" : "browser";
+      if (name === "browser") return { status: 200, headers: { "content-type": "text/html" }, body: page };
+      return reply(name);
+    },
+  };
+}
+
+function aiBots(report) {
+  return report.checks.find((item) => item.id === "ai_bots");
+}
+
+function summaryRow(report) {
+  return renderSummary(report).split("\n").find((line) => line.startsWith("| AI bots |"));
+}
+
+test("a GPTBot-labeled HTTP 429 stays a rate limit with the same score", async () => {
+  const result = await run({
+    ...labeledBots((name) => name === "GPTBot" ? { status: 429, body: "slow down" } : { status: 200, body: "ok" }),
+    failBelow: 80,
+  });
+  const bots = aiBots(result.report);
+  assert.equal(result.code, 1);
+  assert.equal(result.report.score, 75);
+  assert.equal(result.report.grade, "C");
+  assert.equal(result.report.classification, "gaps");
+  assert.deepEqual(result.report.failingChecks, ["ai_bots"]);
+  assert.equal(bots.pass, false);
+  assert.equal(bots.earned, 0);
+  assert.equal(bots.points, 25);
+  assert.equal(Object.hasOwn(bots, "cloudflare"), false);
+  assert.equal(bots.detail, "GPTBot HTTP 429. Rate limited. Retry after the limit resets.");
+  assert.equal(summaryRow(result.report), `| AI bots | fail | 0/25 | ${bots.detail} |`);
+  assert.doesNotMatch(bots.detail, /Blocked user agents|HTTP 403|diagnos|USD|offer=/i);
+  assert.deepEqual(Object.keys(result.report), ["url", "score", "grade", "classification", "failingChecks", "checks", "badge", "links"]);
+  assert.match(result.report.links.diagnose, /https:\/\/samedaydesk\.com\/api\/wire-repair\/diagnose\?url=/);
+  assert.match(result.report.links.wireCheck, /https:\/\/neomorphic\.io\/lab\/wire-check\?url=/);
+});
+
+test("a Cloudflare hint on HTTP 429 does not relabel the status as 403", async () => {
+  const result = await run(labeledBots((name) => name === "GPTBot"
+    ? { status: 429, headers: { server: "cloudflare", "cf-ray": "inert-ray" }, body: "slow down" }
+    : { status: 200, body: "ok" }));
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 75);
+  assert.equal(result.report.classification, "gaps");
+  assert.equal(Object.hasOwn(bots, "cloudflare"), false);
+  assert.match(bots.detail, /^GPTBot HTTP 429\./);
+  assert.doesNotMatch(bots.detail, /HTTP 403/);
+  assert.equal(summaryRow(result.report).includes("GPTBot HTTP 429"), true);
+});
+
+test("mixed bot statuses stay in one row with each observed code", async () => {
+  const result = await run(labeledBots((name) => {
+    if (name === "GPTBot") return { status: 429, headers: { "cf-ray": "inert-ray" }, body: "slow" };
+    if (name === "ClaudeBot") return { status: 403, body: "no" };
+    return { status: 200, body: "ok" };
+  }));
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 75);
+  assert.equal(result.report.classification, "gaps");
+  assert.equal(Object.hasOwn(bots, "cloudflare"), false);
+  assert.match(bots.detail, /^GPTBot HTTP 429, ClaudeBot HTTP 403\./);
+  assert.match(bots.detail, /Retry after the limit resets\./);
+  assert.equal(summaryRow(result.report).includes("GPTBot HTTP 429, ClaudeBot HTTP 403"), true);
+});
+
+test("a missing bot response is reported as no response", async () => {
+  const result = await run(labeledBots((name) => name === "GPTBot" ? { status: 0 } : { status: 200, body: "ok" }));
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 75);
+  assert.equal(result.report.classification, "gaps");
+  assert.equal(bots.detail.startsWith("GPTBot no response."), true);
+  assert.match(bots.detail, /Check connectivity and retry\./);
+  assert.doesNotMatch(bots.detail, /Blocked user agents|HTTP 403|HTTP 0/);
+});
+
+test("HTTP 403 without the provider signal stays gaps and names the status", async () => {
+  const result = await run(labeledBots(() => ({ status: 403, body: "forbidden" })));
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 75);
+  assert.equal(result.report.classification, "gaps");
+  assert.equal(Object.hasOwn(bots, "cloudflare"), false);
+  assert.match(bots.detail, /^GPTBot HTTP 403, ClaudeBot HTTP 403, PerplexityBot HTTP 403\./);
+  assert.doesNotMatch(bots.detail, /Cloudflare|Rate limited/);
+});
+
+test("HTTP 403 with the current Cloudflare signal stays ai_bot_blocked", async () => {
+  const all = await run(labeledBots(() => ({
+    status: 403,
+    headers: { server: "cloudflare", "cf-ray": "inert-ray" },
+    body: "blocked",
+  })));
+  const one = await run(labeledBots((name) => name === "GPTBot"
+    ? { status: 403, headers: { server: "cloudflare", "cf-ray": "inert-ray" }, body: "blocked" }
+    : { status: 200, body: "ok" }));
+  assert.equal(all.report.classification, "ai_bot_blocked");
+  assert.equal(aiBots(all.report).cloudflare, true);
+  assert.equal(aiBots(all.report).detail, "GPTBot HTTP 403 (Cloudflare signal), ClaudeBot HTTP 403 (Cloudflare signal), PerplexityBot HTTP 403 (Cloudflare signal).");
+  assert.equal(one.report.classification, "ai_bot_blocked");
+  assert.equal(aiBots(one.report).cloudflare, true);
+  assert.equal(aiBots(one.report).detail, "GPTBot HTTP 403 (Cloudflare signal).");
+  assert.equal(one.report.score, 75);
+});
+
+test("a genuine Cloudflare 403 keeps a simultaneous rate limit and missing response distinct", async () => {
+  const result = await run(labeledBots((name) => {
+    if (name === "GPTBot") return { status: 429, headers: { server: "cloudflare" } };
+    if (name === "ClaudeBot") return { status: 403, headers: { server: "cloudflare" } };
+    return { status: 0 };
+  }));
+  assert.equal(result.report.classification, "ai_bot_blocked");
+  assert.equal(result.report.score, 75);
+  assert.equal(aiBots(result.report).detail, "GPTBot HTTP 429, ClaudeBot HTTP 403 (Cloudflare signal), PerplexityBot no response. Rate limited. Retry after the limit resets.");
+});
+
+test("HTTP 402 on labeled bot requests still counts as allowed", async () => {
+  const result = await run(labeledBots(() => ({ status: 402, headers: { "payment-required": "x" }, body: "pay" })));
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 100);
+  assert.equal(result.report.classification, "ok");
+  assert.equal(bots.pass, true);
+  assert.equal(bots.detail, "All three bot probes returned 2xx or 402.");
+});
+
+test("a later HTTP 200 recovers the bot check after a 429", async () => {
+  const limited = await run(labeledBots((name) => name === "GPTBot" ? { status: 429, body: "slow" } : { status: 200, body: "ok" }));
+  const recovered = await run(labeledBots(() => ({ status: 200, body: "ok" })));
+  assert.equal(limited.report.score, 75);
+  assert.equal(aiBots(limited.report).pass, false);
+  assert.equal(recovered.report.score, 100);
+  assert.equal(recovered.report.grade, "A");
+  assert.equal(recovered.report.classification, "ok");
+  assert.equal(aiBots(recovered.report).pass, true);
+  assert.equal(aiBots(recovered.report).detail, "All three bot probes returned 2xx or 402.");
+});
+
+test("skipped bot probes keep the existing skip row", async () => {
+  const result = await run({
+    ...labeledBots(() => ({ status: 500, body: "no" })),
+    checkBots: false,
+  });
+  const bots = aiBots(result.report);
+  assert.equal(result.report.score, 100);
+  assert.equal(bots.skipped, true);
+  assert.equal(bots.detail, "Bot probes skipped.");
+  assert.equal(summaryRow(result.report), "| AI bots | skipped | 25/25 | Bot probes skipped. |");
+});
+
 test("HTTP 401 is an auth gate and HTTP 404 is a dead URL", async () => {
   const gated = await listen(fixed(401, { "www-authenticate": "Bearer realm=api" }));
   const missing = await listen(fixed(404));
