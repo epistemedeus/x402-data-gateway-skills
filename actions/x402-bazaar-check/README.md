@@ -2,14 +2,37 @@
 
 Zero-dependency MIT GitHub Action and Python 3 CLI. It probes an x402 resource URL and reports whether the unpaid HTTP 402 challenge can be cataloged by Coinbase x402 Bazaar.
 
-Coinbase x402 Bazaar has no submit form. The CDP facilitator indexes a route only when both of these are true:
+The Python CLI checks an unpaid challenge. Use the separate catalog lookup below to see where buyers can find a listed URL.
 
-1. The unpaid challenge exposes valid `extensions.bazaar` metadata.
-2. One payment for that route has settled through the CDP facilitator, and the payment payload includes `paymentPayload.resource`.
+## Listed but missing from search?
 
-This command checks the first item. It does not send a wallet, a signature, a payment header, a request body, or a settlement. `challengeReady` means the unpaid challenge passed. It does not mean the catalog already lists the URL.
+A buyer can look up an exact tag even when a search for the same words misses your URL.
 
-Marketplace branding for this action is icon `compass` and color `purple`.
+Set `url` to your listed resource and `words` to one public tag, preserving case. This Bash example uses curl and jq. It sends the words to Coinbase twice and compares the URL locally.
+
+```bash
+(
+  set -eo pipefail
+  url='https://seller.example/read'
+  words='url to markdown'
+  for key in query tags; do
+    curl -fsSG --max-time 15 'https://api.cdp.coinbase.com/platform/v2/x402/discovery/search' \
+      --data-urlencode "$key=$words" -d limit=20 |
+    jq -e --arg key "$key" --arg url "$url" '
+      if (.resources|type) != "array" or (.partialResults|type) != "boolean"
+         or any(.resources[]; (.resource|type) != "string")
+      then error("Unexpected discovery response")
+      else [.resources[].resource] as $urls |
+        {filter:$key, rank:($urls|index($url)|if . == null then null else .+1 end),
+         shown:($urls|length), partialResults}
+      end'
+  done
+)
+```
+
+If only `tags` returns a rank, share the exact tag with the buyer. A rank of 1 means the first result. A `null` rank means the URL was absent from this page. When `partialResults` is true, more results exist.
+
+[Coinbase search parameters](https://github.com/coinbase/cdp-sdk/blob/91e48a6f775d14d0f45292583829e39b59596c21/typescript/packages/cdp-sdk/src/openapi-client/generated/coinbaseDeveloperPlatformAPIs.schemas.ts#L17055-L17101)
 
 ## Does the catalog match the quote?
 
