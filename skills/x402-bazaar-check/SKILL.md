@@ -1,22 +1,50 @@
 ---
 name: x402-bazaar-check
-description: Compare a saved PAYMENT-REQUIRED header and JSON body offline, or check an unpaid x402 route for Bazaar metadata, header size and payment terms.
+description: Find a listed x402 route by its exact Bazaar tag, compare a saved PAYMENT-REQUIRED header and JSON body offline, or check a public challenge.
 license: MIT
-compatibility: Python 3 with the standard library. Saved comparisons run offline. Public URL checks use GET, HEAD and OPTIONS.
+compatibility: Bash, curl and jq for catalog search. Python 3 with the standard library for offline comparisons and live URL checks.
 metadata:
   author: neomorphic
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Check x402 Bazaar discoverability
 
-Check one or more resource URLs with the zero-dependency CLI in this public repository. Do not pay, sign, attach a wallet, or send a request body. The command exit code is the result: 0 has no error, 1 has a failed check, and 2 means the arguments are not usable.
+Choose a catalog lookup for a listed URL, an offline comparison for a saved response, or a live check for a public endpoint. Keep wallet and payment details out of the check.
 
-This skill is `skills/x402-bazaar-check` in `epistemedeus/x402-data-gateway-skills`. The skills CLI reads `skills/<name>/SKILL.md`. It is not marked `metadata.internal`.
+## Listed but missing from search?
 
-Coinbase x402 Bazaar has no submit form. Indexing happens only when the unpaid 402 exposes valid `extensions.bazaar` metadata and one payment has settled through the CDP facilitator with `paymentPayload.resource`. This command checks the unpaid challenge. It does not settle a payment. `challengeReady` is not a catalog listing.
+A buyer can look up an exact tag even when a search for the same words misses your URL.
+
+Set `url` to your listed resource and `words` to one public tag, preserving case. This Bash example uses curl and jq. It sends the words to Coinbase twice and compares the URL locally.
+
+```bash
+(
+  set -eo pipefail
+  url='https://seller.example/read'
+  words='url to markdown'
+  for key in query tags; do
+    curl -fsSG --max-time 15 'https://api.cdp.coinbase.com/platform/v2/x402/discovery/search' \
+      --data-urlencode "$key=$words" -d limit=20 |
+    jq -e --arg key "$key" --arg url "$url" '
+      if (.resources|type) != "array" or (.partialResults|type) != "boolean"
+         or any(.resources[]; (.resource|type) != "string")
+      then error("Unexpected discovery response")
+      else [.resources[].resource] as $urls |
+        {filter:$key, rank:($urls|index($url)|if . == null then null else .+1 end),
+         shown:($urls|length), partialResults}
+      end'
+  done
+)
+```
+
+If only `tags` returns a rank, share the exact tag with the buyer. A rank of 1 means the first result. A `null` rank means the URL was absent from this page. When `partialResults` is true, more results exist.
+
+[Coinbase search parameters](https://github.com/coinbase/cdp-sdk/blob/91e48a6f775d14d0f45292583829e39b59596c21/typescript/packages/cdp-sdk/src/openapi-client/generated/coinbaseDeveloperPlatformAPIs.schemas.ts#L17055-L17101)
 
 ## Run the check
+
+Use a public example that accepts unpaid requests. Exit 0 means the checks passed, 1 indicates a failed check and 2 indicates invalid input. `challengeReady` describes the unpaid challenge. Use the catalog lookup above to check visibility.
 
 From a checkout of this repository:
 
