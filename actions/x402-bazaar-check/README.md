@@ -34,6 +34,41 @@ If only `tags` returns a rank, share the exact tag with the buyer. A rank of 1 m
 
 [Coinbase search parameters](https://github.com/coinbase/cdp-sdk/blob/91e48a6f775d14d0f45292583829e39b59596c21/typescript/packages/cdp-sdk/src/openapi-client/generated/coinbaseDeveloperPlatformAPIs.schemas.ts#L17055-L17101)
 
+## Is a paid route missing?
+
+Use a fresh folder. In `expected.txt`, list one paid route per line, like `GET https://seller.example/read`. Keep the exact method and path. Count free pages, metadata and aliases separately. Put sample inputs from `extensions.bazaar.info.input.queryParams` aside when the catalog stores a bare URL.
+
+Save each page from `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant` with your public `payTo`, `limit=100` and offsets 0, 100, ... up to the total. For 112 entries, save `merchant-0.json` and `merchant-100.json`. Set the same recipient below and compare locally.
+
+```bash
+(
+  shopt -s failglob
+  jq -es --arg owner 'YOUR_PUBLIC_PAYTO' --rawfile expected expected.txt '
+    def route: test("^[A-Z]+ https://[^[:space:]?#]+$");
+    ($expected | split("\n") | map(sub("\r$";"") | select(length > 0))) as $want
+    | sort_by(.pagination.offset) | .[0].pagination.total as $n
+    | if ($want | length) == 0 or any($want[]; route | not)
+      then error("Check expected.txt") else . end
+    | if ($n|type) != "number" or $n < 0 or $n != ($n|floor)
+        or length != ([1,($n/100|ceil)] | max)
+        or any(to_entries[]; (.key*100) as $i | .value |
+          .payTo != $owner or .pagination.offset != $i or .pagination.limit != 100
+          or .pagination.total != $n or (.resources|type) != "array"
+          or (.resources|length) != ([100, $n-$i]|min))
+      then error("Check merchant pages") else . end
+    | [.[] | .resources[] | .extensions.bazaar.info.input.method as $m |
+        if (.accepts|type) != "array" or (any(.accepts[]; .payTo == $owner)|not)
+          or ($m|type) != "string" or (.resource|type) != "string"
+        then error("Check route and payee") else $m+" "+.resource end] as $seen
+    | if ($seen|unique|length) != $n or any($seen[]; route|not)
+      then error("Check merchant routes") else . end
+    | {indexed:$n, missing:($want - $seen)}
+  ' merchant-*.json
+)
+```
+
+An empty `missing` list means every expected pair was present. For an indexed route a buyer still cannot find, compare the text and tag results above.
+
 ## Does the catalog match the quote?
 
 **Stop if the quote exceeds the buyer's original limit.** For example, a 50,000 atomic unit quote exceeds a 5,000 limit even if the listing catches up. A match never authorizes payment.
