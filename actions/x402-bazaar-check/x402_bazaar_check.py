@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import errno
 import ipaddress
 import json
 from decimal import Decimal, InvalidOperation
@@ -25,7 +26,7 @@ import urllib.parse
 from http import client as http_client
 
 CHECKER = "x402-bazaar-check"
-VERSION = "0.1.0"
+VERSION = "0.1.2"
 PRICE_COMPARISON = "https://gist.github.com/epistemedeus/ae7573b6cabde6e8c4f7ef93dccca6ab/9442714cfc0c5d074a3179ed44b4cd387e47ffb8"
 CONTACT = "contact@neomorphic.io"
 USER_AGENT = f"{CHECKER}/{VERSION} (unpaid read-only; {CONTACT})"
@@ -184,22 +185,22 @@ def checked_parts(url):
     return parsed
 
 
-def guard_url(url, allow_loopback):
+def checked_url(url, allow_loopback):
     if not isinstance(url, str) or not url or len(url) > 2048:
-        return "The URL is missing or longer than 2048 characters."
+        return "The URL is missing or longer than 2048 characters.", None
     try:
         parsed = checked_parts(url)
     except UsageError as exc:
-        return str(exc)
+        return str(exc), None
     host = parsed.hostname
     if parsed.scheme not in {"https", "http"} or not host:
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
+        return "Only https URLs are probed. Loopback http is available with --allow-loopback.", None
     if parsed.username is not None or parsed.password is not None:
-        return "Refusing a URL that contains userinfo."
+        return "Refusing a URL that contains userinfo.", None
     if parsed.fragment:
-        return "Refusing a URL that contains a fragment."
+        return "Refusing a URL that contains a fragment.", None
     if any(key.lower() in CREDENTIAL_QUERY_KEYS for key, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)):
-        return "Refusing a URL that contains credential query parameters."
+        return "Refusing a URL that contains credential query parameters.", None
     literal_host = host.strip("[]")
     literal_ip = None
     try:
@@ -208,12 +209,13 @@ def guard_url(url, allow_loopback):
         literal_ip = None
     named_loopback = host.lower().rstrip(".") in LOOPBACK_NAMES
     if parsed.scheme != "https" and literal_ip is None and not named_loopback:
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
+        return "Only https URLs are probed. Loopback http is available with --allow-loopback.", None
     try:
         infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
     except socket.gaierror:
-        return "DNS lookup failed."
+        return "DNS lookup failed.", None
     ips = []
+    records = []
     for info in infos:
         raw = info[4][0].split("%", 1)[0]
         if raw.startswith("::ffff:"):
@@ -221,18 +223,24 @@ def guard_url(url, allow_loopback):
         try:
             ips.append(ipaddress.ip_address(raw))
         except ValueError:
-            return "DNS returned an unreadable address."
+            return "DNS returned an unreadable address.", None
+        records.append(info)
     if not ips:
-        return "DNS returned no addresses."
+        return "DNS returned no addresses.", None
     if all(ip.is_loopback for ip in ips):
         if not allow_loopback:
-            return "Loopback is allowed only with --allow-loopback."
-        return None
+            return "Loopback is allowed only with --allow-loopback.", None
+        return None, records
     if not all(ip.is_global for ip in ips):
-        return "The host resolves to a non-public address. This check does not send to that address."
+        return "The host resolves to a non-public address. This check does not send to that address.", None
     if parsed.scheme != "https":
-        return "Only https URLs are probed. Loopback http is available with --allow-loopback."
-    return None
+        return "Only https URLs are probed. Loopback http is available with --allow-loopback.", None
+    return None, records
+
+
+def guard_url(url, allow_loopback):
+    refusal, _records = checked_url(url, allow_loopback)
+    return refusal
 
 
 def request_target(parsed):
@@ -1234,16 +1242,83 @@ def read_body(response, method):
     return raw, False
 
 
-def send_once(parsed, method, timeout):
+def numeric_sockaddr(family, sockaddr, port):
+    host = sockaddr[0]
+    ipaddress.ip_address(host.split("%", 1)[0])
+    if family == socket.AF_INET6:
+        flowinfo = sockaddr[2] if len(sockaddr) > 2 else 0
+        scope_id = sockaddr[3] if len(sockaddr) > 3 else 0
+        return (host, port, flowinfo, scope_id)
+    if family == socket.AF_INET:
+        return (host, port)
+    raise OSError("No validated address to connect.")
+
+
+def open_pinned_socket(records, port, timeout):
+    if not records:
+        raise OSError("No validated address to connect.")
+    last_error = None
+    for family, socktype, proto, _canon, sockaddr in records:
+        stream = None
+        try:
+            address = numeric_sockaddr(family, sockaddr, port)
+            stream = socket.socket(family, socktype or socket.SOCK_STREAM, proto)
+            stream.settimeout(timeout)
+            stream.connect(address)
+            try:
+                stream.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            except OSError as exc:
+                if exc.errno != errno.ENOPROTOOPT:
+                    raise
+            return stream
+        except (OSError, ValueError) as exc:
+            last_error = exc
+            if stream is not None:
+                stream.close()
+    if last_error is None:
+        raise OSError("No validated address to connect.")
+    raise last_error
+
+
+class PinnedHTTPConnection(http_client.HTTPConnection):
+    def __init__(self, host, port, timeout, records):
+        super().__init__(host, port=port, timeout=timeout)
+        self._records = list(records)
+
+    def connect(self):
+        sys.audit("http.client.connect", self, self.host, self.port)
+        self.sock = open_pinned_socket(self._records, self.port, self.timeout)
+        if self._tunnel_host:
+            self._tunnel()
+
+
+class PinnedHTTPSConnection(http_client.HTTPSConnection):
+    def __init__(self, host, port, timeout, context, records):
+        super().__init__(host, port=port, timeout=timeout, context=context)
+        self._records = list(records)
+
+    def connect(self):
+        sys.audit("http.client.connect", self, self.host, self.port)
+        raw = open_pinned_socket(self._records, self.port, self.timeout)
+        try:
+            self.sock = self._context.wrap_socket(raw, server_hostname=self.host)
+        except Exception:
+            raw.close()
+            raise
+
+
+def send_once(parsed, method, timeout, records):
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
     if parsed.scheme == "https":
-        connection = http_client.HTTPSConnection(
+        connection = PinnedHTTPSConnection(
             parsed.hostname,
-            parsed.port or 443,
-            timeout=timeout,
-            context=ssl.create_default_context(),
+            port,
+            timeout,
+            ssl.create_default_context(),
+            records,
         )
     else:
-        connection = http_client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+        connection = PinnedHTTPConnection(parsed.hostname, port, timeout, records)
     connection.response_class = AccountingResponse
     try:
         connection.request(
@@ -1281,7 +1356,7 @@ def probe_method(url, method, timeout, allow_loopback):
     current = url
     redirects = 0
     while True:
-        refusal = guard_url(current, allow_loopback)
+        refusal, records = checked_url(current, allow_loopback)
         if refusal:
             probe = empty_probe(method, url)
             probe["error"] = refusal
@@ -1293,7 +1368,7 @@ def probe_method(url, method, timeout, allow_loopback):
             probe["error"] = str(exc)
             return probe, None
         try:
-            observed = send_once(parsed, method, timeout)
+            observed = send_once(parsed, method, timeout, records)
         except Exception as exc:  # noqa: BLE001 - transport failures become findings
             probe = empty_probe(method, url)
             probe["finalUrl"] = display_url(current)
