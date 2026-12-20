@@ -47,6 +47,20 @@ python3 compare_bazaar.py merchant.json validation.json https://seller.example/r
 
 If reporting a discrepancy, share only the public route, safe example, UTC times, amounts, last crawl, buyer impact and a control route. Keep raw captures and private data out. Repeat with fresh captures for the same example.
 
+## Check a saved 402 offline
+
+Did the server put the Bazaar declaration in the response header? Save the base64 value of `PAYMENT-REQUIRED` as `payment-required.b64` and the JSON body from that response as `payment-required.json`.
+
+```sh
+python3 actions/x402-bazaar-check/x402_bazaar_check.py --saved-header payment-required.b64 --saved-body payment-required.json
+```
+
+- `body_only` means that header readers miss the declaration. Keep `extensions.bazaar` when building the header, then compare a fresh pair.
+- `matching` means both declarations agree. `no_mirror` means the header has the declaration and there is no copy in the body. You can also omit `--saved-body` to inspect the header alone.
+- Add `--json` for a machine-readable decision. Exit 0 means the comparison passed, 1 identifies a mismatch or missing wire data, and 2 means the saved inputs or options need correction.
+
+Run the included example with `python3 actions/x402-bazaar-check/test_saved_header_body.py` to see the original failure and the correction with fictional data.
+
 ## What it sends
 
 For each URL it sends three requests, in order: GET, HEAD, OPTIONS.
