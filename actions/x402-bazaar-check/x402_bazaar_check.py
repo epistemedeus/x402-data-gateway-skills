@@ -15,6 +15,7 @@ import argparse
 import base64
 import ipaddress
 import json
+from decimal import Decimal, InvalidOperation
 import os
 import re
 import socket
@@ -37,12 +38,24 @@ LINE_WARN = 6500
 MAX_URLS = 16
 MAX_REDIRECTS = 3
 MAX_BODY = 262144
+MAX_SAVED = 262144
 MAX_OFFERS = 8
+MAX_JSON_DEPTH = 64
+STD_B64_RE = re.compile(r"^[A-Za-z0-9+/]+={0,2}$")
 MAX_SCHEMA_DEPTH = 12
 MAX_MISMATCHES = 8
+SAVED_NEXT = {
+    "body_only": "Put the same extensions.bazaar object on the PAYMENT-REQUIRED header, save payment-required.b64, and compare again.",
+    "missing_header": "Save the PAYMENT-REQUIRED header value as payment-required.b64.",
+    "missing_extension": "Add extensions.bazaar to the PAYMENT-REQUIRED header JSON.",
+    "differing": "Make the header and body Bazaar declarations the same, including JSON types.",
+    "malformed": "Make extensions.bazaar a JSON object on each saved document that declares it.",
+    "wrong_version": "Save an x402Version 2 document.",
+}
 
 BAZAAR_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/extensions/bazaar.md"
 V2_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/x402-specification-v2.md"
+HTTP_V2_SPEC = "https://raw.githubusercontent.com/x402-foundation/x402/ab40a491a32de8378f86017e680190c52ebb6bfb/specs/transports-v2/http.md"
 CDP_BAZAAR = "https://docs.cdp.coinbase.com/x402/bazaar"
 CDP_FAQ = "https://docs.cdp.coinbase.com/x402/support/faq"
 CAIP2_SPEC = "https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-2.md"
@@ -1008,10 +1021,78 @@ def build_fix_snippet(document, probed_url):
     }
 
 
-def decode_payment_required(value):
+def reject_duplicate_keys(pairs):
+    seen = {}
+    for key, value in pairs:
+        if key in seen:
+            raise ValueError("JSON object has a duplicate key.")
+        seen[key] = value
+    return seen
+
+
+def reject_json_constant(_name):
+    raise ValueError("JSON number exceeds the saved input limit.")
+
+
+def saved_decimal(text):
+    try:
+        return Decimal(text)
+    except InvalidOperation as exc:
+        raise ValueError("Invalid number.") from exc
+
+
+def saved_json_problem(value):
+    stack = [(value, 1)]
+    while stack:
+        node, depth = stack.pop()
+        if depth > MAX_JSON_DEPTH:
+            return "JSON is nested too deeply."
+        if isinstance(node, Decimal) and not node.is_zero() and abs(node.adjusted()) > 308:
+            return "JSON number exceeds the saved input limit."
+        if isinstance(node, dict):
+            stack.extend((child, depth + 1) for child in node.values())
+        elif isinstance(node, list):
+            stack.extend((child, depth + 1) for child in node)
+    return None
+
+
+def parse_json_object(text, strict=False):
+    if strict:
+        parsed = json.loads(
+            text,
+            object_pairs_hook=reject_duplicate_keys,
+            parse_constant=reject_json_constant,
+            parse_float=saved_decimal,
+        )
+        problem = saved_json_problem(parsed)
+        if problem:
+            raise ValueError(problem)
+    else:
+        parsed = json.loads(text)
+    if not isinstance(parsed, dict):
+        raise ValueError("JSON did not decode to an object.")
+    return parsed
+
+
+def decode_standard_b64(text):
+    if any(ch.isspace() for ch in text) or not STD_B64_RE.fullmatch(text) or len(text) % 4:
+        raise ValueError("PAYMENT-REQUIRED is not standard base64.")
+    try:
+        decoded = base64.b64decode(text, validate=True)
+    except (ValueError, base64.binascii.Error) as exc:
+        raise ValueError("PAYMENT-REQUIRED is not standard base64.") from exc
+    if base64.b64encode(decoded).decode("ascii") != text:
+        raise ValueError("PAYMENT-REQUIRED is not standard base64.")
+    return decoded
+
+
+def decode_payment_required(value, saved_standard=False):
     text = str(value).strip().lstrip("\ufeff")
     if not text:
         raise ValueError("PAYMENT-REQUIRED is empty.")
+    if saved_standard:
+        decoded = decode_standard_b64(text)
+        return parse_json_object(decoded.decode("utf-8").lstrip("\ufeff").strip(), strict=True)
     if len(text) >= 2 and text[0] == text[-1] == '"':
         try:
             loaded = json.loads(text)
@@ -1672,6 +1753,170 @@ def parse_timeout(value):
     return timeout
 
 
+def read_saved_bytes(path):
+    try:
+        with open(path, "rb") as handle:
+            data = handle.read(MAX_SAVED + 1)
+    except OSError as exc:
+        raise UsageError("Could not read a saved input.") from exc
+    if len(data) > MAX_SAVED:
+        raise UsageError("A saved input is larger than the read limit.")
+    return data
+
+
+def bazaar_state(document):
+    if not isinstance(document, dict):
+        return "malformed", None
+    if "extensions" not in document:
+        return "missing", None
+    extensions = document.get("extensions")
+    if not isinstance(extensions, dict):
+        return "malformed", None
+    if "bazaar" not in extensions:
+        return "missing", None
+    bazaar = extensions.get("bazaar")
+    if not isinstance(bazaar, dict):
+        return "malformed", None
+    return "present", bazaar
+
+
+def json_equal_strict(left, right):
+    if type(left) in (int, Decimal) and type(right) in (int, Decimal):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        if left.keys() != right.keys():
+            return False
+        return all(json_equal_strict(left[key], right[key]) for key in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(json_equal_strict(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def version_is_v2(document):
+    version = document.get("x402Version") if isinstance(document, dict) else None
+    return isinstance(version, int) and not isinstance(version, bool) and version == 2
+
+
+def saved_report(decision, ok, header, body):
+    report = {
+        "name": CHECKER,
+        "version": VERSION,
+        "mode": "offline-saved",
+        "network": False,
+        "ok": ok,
+        "decision": decision,
+        "header": header,
+        "body": body,
+        "canonicalTransport": "PAYMENT-REQUIRED",
+        "nextStep": SAVED_NEXT.get(decision),
+    }
+    return report
+
+
+def compare_saved(header_doc, body_doc, body_present):
+    header_kind, header_bazaar = bazaar_state(header_doc)
+    body_kind, body_bazaar = bazaar_state(body_doc) if body_present else ("absent", None)
+    if not version_is_v2(header_doc) or (body_present and not version_is_v2(body_doc)):
+        decision, ok = "wrong_version", False
+    elif header_kind == "malformed" or body_kind == "malformed":
+        decision, ok = "malformed", False
+    elif header_kind != "present" and body_kind == "present":
+        decision, ok = "body_only", False
+    elif header_kind != "present":
+        decision, ok = "missing_extension", False
+    elif body_kind != "present":
+        decision, ok = "no_mirror", True
+    elif json_equal_strict(header_bazaar, body_bazaar):
+        decision, ok = "matching", True
+    else:
+        decision, ok = "differing", False
+    return saved_report(
+        decision,
+        ok,
+        {
+            "decoded": True,
+            "x402Version": header_doc.get("x402Version") if version_is_v2(header_doc) else None,
+            "bazaar": header_kind == "present",
+        },
+        {
+            "present": bool(body_present),
+            "decoded": bool(body_present),
+            "bazaar": body_kind == "present",
+        },
+    )
+
+
+def render_saved_text(report):
+    header = report["header"]
+    body = report["body"]
+    lines = [
+        f"{CHECKER} {VERSION}",
+        (
+            f"mode=offline-saved ok={str(report['ok']).lower()} decision={report['decision']} "
+            "network=false"
+        ),
+        (
+            f"headerBazaar={str(header['bazaar']).lower()} bodyPresent={str(body['present']).lower()} "
+            f"bodyBazaar={str(body['bazaar']).lower()}"
+        ),
+    ]
+    if report.get("nextStep"):
+        lines.append("next: " + report["nextStep"])
+    return "\n".join(lines) + "\n"
+
+
+def saved_requested(args):
+    return args.saved_header is not None or args.saved_body is not None
+
+
+def offline_mixed(args):
+    return bool(
+        args.urls
+        or args.targets is not None
+        or args.from_env
+        or args.allow_loopback
+        or args.strict
+        or args.summary is not None
+        or args.output is not None
+        or args.timeout is not None
+    )
+
+
+def run_offline(args):
+    if args.saved_header is None or args.saved_header == "":
+        raise UsageError("Saved comparison requires a saved PAYMENT-REQUIRED header file.")
+    if args.saved_body == "":
+        raise UsageError("Saved body comparison requires a saved JSON body file.")
+    if offline_mixed(args):
+        raise UsageError("Saved header comparison cannot be combined with live probe or write options.")
+    header_raw = read_saved_bytes(args.saved_header)
+    try:
+        header_text = header_raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise UsageError("The saved header is not a standard base64 v2 PAYMENT-REQUIRED value.") from exc
+    if not header_text.strip():
+        return saved_report(
+            "missing_header",
+            False,
+            {"decoded": False, "x402Version": None, "bazaar": False},
+            {"present": args.saved_body is not None, "decoded": False, "bazaar": False},
+        )
+    try:
+        header_doc = decode_payment_required(header_text, saved_standard=True)
+    except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError) as exc:
+        raise UsageError("The saved header is not a standard base64 v2 PAYMENT-REQUIRED value.") from exc
+    body_doc = None
+    if args.saved_body is not None:
+        body_raw = read_saved_bytes(args.saved_body)
+        try:
+            body_doc = parse_json_object(body_raw.decode("utf-8-sig"), strict=True)
+        except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError) as exc:
+            raise UsageError("The saved body is not a JSON object.") from exc
+    return compare_saved(header_doc, body_doc, args.saved_body is not None)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="x402_bazaar_check",
@@ -1680,19 +1925,35 @@ def build_parser():
     )
     parser.add_argument("--urls", action="append", default=[], help="HTTPS resource URL. Repeat or separate with commas.")
     parser.add_argument("--targets", help="JSON list of URLs or objects with a url field.")
-    parser.add_argument("--timeout", default="20", help="Per request timeout in seconds.")
+    parser.add_argument("--timeout", default=None, help="Per request timeout in seconds.")
     parser.add_argument("--strict", action="store_true", help="Warnings fail the process.")
     parser.add_argument("--allow-loopback", action="store_true", help="Permit loopback http and https fixtures.")
     parser.add_argument("--json", action="store_true", help="Print the JSON report.")
     parser.add_argument("--summary", help="Append markdown to this path.")
     parser.add_argument("--output", help="Write the JSON report to this path.")
     parser.add_argument("--from-env", action="store_true", help="Read INPUT_* variables for the GitHub Action.")
+    parser.add_argument("--saved-header", help="Local file with the standard base64 PAYMENT-REQUIRED header value.")
+    parser.add_argument("--saved-body", help="Optional local file with the saved JSON body from the same response.")
     return parser
 
 
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
+    if saved_requested(args):
+        try:
+            report = run_offline(args)
+        except UsageError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        if args.json:
+            json.dump(report, sys.stdout, indent=2)
+            sys.stdout.write("\n")
+        else:
+            sys.stdout.write(render_saved_text(report))
+        return 0 if report["ok"] else 1
+    if args.timeout is None:
+        args.timeout = "20"
     try:
         if args.from_env:
             args.strict = truthy(os.environ.get("INPUT_STRICT", "")) or args.strict
