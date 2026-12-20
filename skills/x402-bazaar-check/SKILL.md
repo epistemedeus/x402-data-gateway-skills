@@ -5,7 +5,7 @@ license: MIT
 compatibility: Bash, curl and jq for catalog search. Python 3 with the standard library for offline comparisons and live URL checks.
 metadata:
   author: neomorphic
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Check x402 Bazaar discoverability
@@ -39,6 +39,36 @@ Set `url` to your listed resource and `words` to one public tag, preserving case
 ```
 
 If only `tags` returns a rank, share the exact tag with the buyer. A rank of 1 means the first result. A `null` rank means the URL was absent from this page. When `partialResults` is true, more results exist.
+
+### Find a GET route without a tag
+
+Copy the public URL and `payTo` from the merchant record, preserving case. Run the buyer's search twice. The second request adds the public recipient. The URL stays local.
+
+```bash
+(
+  set -eo pipefail
+  url='https://seller.example/read'
+  words='read'
+  payTo='YOUR_PUBLIC_PAYTO'
+  find_get() {
+    curl -fsSG --max-time 15 'https://api.cdp.coinbase.com/platform/v2/x402/discovery/search' \
+      --data-urlencode "query=$words" -d limit=20 "$@" |
+    jq -e --arg url "$url" --arg p "$payTo" '
+      if (.resources|type) != "array" or (.partialResults|type) != "boolean"
+         or any(.resources[]; (.resource|type) != "string")
+      then error("Unexpected discovery response")
+      else {shown:(.resources|length), partialResults,
+        found:any(.resources[]; .resource == $url
+          and .extensions.bazaar.info.input.method == "GET"
+          and any(.accepts[]; .payTo == $p))}
+      end'
+  }
+  find_get
+  find_get --data-urlencode "payTo=$payTo"
+)
+```
+
+If only the second result says `found: true`, give the buyer the recipient filter. We saw an eight-result miss turn into one exact match with `partialResults: false` both times. If both miss, check the full inventory below.
 
 [Coinbase search parameters](https://github.com/coinbase/cdp-sdk/blob/91e48a6f775d14d0f45292583829e39b59596c21/typescript/packages/cdp-sdk/src/openapi-client/generated/coinbaseDeveloperPlatformAPIs.schemas.ts#L17055-L17101)
 
@@ -75,7 +105,7 @@ Save each page from `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery
 )
 ```
 
-An empty `missing` list means every expected pair was present. For an indexed route a buyer still cannot find, compare the text and tag results above.
+An empty `missing` list means every expected pair was present. For an indexed route a buyer still cannot find, compare the text, tag and recipient results above.
 
 ## Run the check
 
