@@ -1,9 +1,25 @@
 ---
 name: web-extract
-description: Read credential-free public webpages as structured JSON or bounded LLM-ready Markdown with supported native HTML tables. Compare page titles offline from two saved extract batches. For a new caller-authorized public HTTPS page task, check free GET /try/extract or GET /try/read first. Keep walletless trial discovery separate from these GETs and from authorized paid GET /extract, GET /read, or bounded POST /extract/batch for 2 to 5 caller-supplied public HTTPS URLs with explicit fields. A caller may explicitly request a one-item batch. Do not use for authenticated or private-network content.
+description: Scrape a public page as structured JSON or Markdown. Try a saved example offline, compare page titles, or start with free GET /try/extract or GET /try/read.
 ---
 
-# Extract or read public webpage(s)
+# Extract a public page as JSON or Markdown
+
+Get the title and link count from a [saved response](examples/public-page.json).
+Run this offline from the installed skill directory with Node.js.
+
+```sh
+node -e '
+const p = require("./examples/public-page.json")
+const served = Number.isInteger(p.status) && p.status >= 200 && p.status < 300
+if (!served || p.ok !== true || p.sourceOk !== true || p.error !== null) process.exit(1)
+if (typeof p.title !== "string" || !p.title.trim() || !Array.isArray(p.links)) process.exit(1)
+console.log({title: p.title, links: p.links.length, textTruncated: p.capture?.textTruncated ?? null})
+'
+```
+
+The sample has 17 links and a 1,200-character text excerpt. The title and
+links are useful even when `textTruncated` is true.
 
 [Which saved page titles changed?](#which-saved-page-titles-changed) With two saved batches, skip discovery.
 
@@ -28,6 +44,7 @@ Append `?` and `new URLSearchParams({url: target}).toString()` to the chosen
 path on `https://agents.samedaydesk.com`. Use the original URL (at most 2048
 characters) as `target` to encode it once. Send only `url` and no body.
 
+Keep walletless trial discovery separate from these GETs and paid requests.
 Both GETs and `GET /md/<url>` in `public-page-markdown` share one capped
 allowance per client IP per UTC day. No call is guaranteed. Never probe the
 cap, change identity, chain routes or retry. Stop on refusal or unknown
