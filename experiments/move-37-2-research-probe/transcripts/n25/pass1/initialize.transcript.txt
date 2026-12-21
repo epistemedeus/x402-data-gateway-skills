@@ -1,0 +1,59 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 91
+# curl_exit: 0
+# curl_writeout: 200 2902
+# url: https://plantguide.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: plantguide.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:24:00 GMT
+Content-Type: text/event-stream
+Transfer-Encoding: chunked
+Connection: close
+Access-Control-Allow-Origin: *
+Cache-Control: no-cache, no-transform
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+access-control-allow-headers: Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID, Mcp-Method, Mcp-Name
+access-control-allow-methods: GET, POST, DELETE, OPTIONS
+access-control-expose-headers: Mcp-Session-Id, MCP-Protocol-Version, Content-Type, Link, Vary
+access-control-max-age: 86400
+x-opennext: 1
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WqHHgS7D03uTMG9ZO9lKOUGXagX3QyLKV1%2FWbdbLz6cpXz%2FJ0wmEg2Lx4%2FCN2EWIDScw28Q34qS05bJrnaS2EbtzLHbt93Qp2chPGnAelhnOj0rmBKMDVLQgdtujIOBk"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a63d0d78096ea87d-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+event: message
+data: {"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"prompts":{"listChanged":true}},"serverInfo":{"name":"plantguide","version":"1.1.0","title":"Plant Guide: Dubai gardening research","description":"Research for Dubai gardens and homes: what to plant this month, a rated plant library (heat, salt, drought, shade, ease), indoor plants for Dubai homes (light, pets, air conditioning, where to buy), garden styles, practical guides, kitchen-garden advice and Garden Care price estimates. Read-only, no sign-in.","websiteUrl":"https://plantguide.ae","icons":[{"src":"https://plantguide.ae/icon.svg","mimeType":"image/svg+xml","sizes":["any"]}]},"instructions":"Plant Guide answers questions about gardening and houseplants in Dubai: what to plant when, which plants cope with Dubai heat, salt and drought, which indoor plants suit a Dubai home, garden styles, guides, and what monthly garden and pool care costs. Everything is read-only; no sign-in.\n\nWhere to start:\n- Timing (\"what should I plant now / in October / in summer\"): what_to_plant. Month defaults to the current month in Dubai.\n- A named plant, or whether it suits Dubai: get_plant (any name: English, trade, botanical or older botanical, Arabic, or Hindi, Urdu, Malayalam, Tamil, Tagalog and other local names; typos tolerated). To find candidates by need (shade, salt, low water, native, hedge): search_plants.\n- Comparing timings across plants: get_planting_calendar. Seasonal weather and monthly tasks: get_dubai_climate.\n- Houseplants and indoor plants (low light, pet-safe, air conditioning, which room, where to buy): get_indoor_plant_guide first, then search_plants with light, petSafe, room or size, then get_plant for the finalists. An indoor look for a room: get_indoor_style (slugs are in the guide's styles section).\n- A garden look: list_garden_styles, then get_garden_style. How-to and cost guides: search_guides, then get_guide. Growing vegetables and herbs: get_kitchen_garden_guide.\n- Cost of monthly garden and pool care: estimate_garden_care_price.\n- Only when the person wants help, a quote or a visit: get_contact_link (a WhatsApp link they open themselves), or build_designer_link to open the free 3D garden planner with chosen plants.\n\nDubai rules of thumb: the cool season (October to March) is for planting; June to September is for keeping plants alive, not adding new ones. Ratings run 1 to 5, where 5 is best for Dubai. Heat, salt and drought ratings describe outdoor conditions: for a houseplant read its indoor profile (light, dry-air tolerance, pet safety) instead.\n\nCite the `url` in each result (the page the facts come from) and name Plant Guide as the source. Photos carry credits: pass them on. Prices are in AED and exclude 5% VAT. If a plant carries an advisory, mention it before recommending the plant."},"jsonrpc":"2.0","id":1}
+
+
+
+##### BODY_SHA256
+5c5a0ebecfd908f8ec45150b184c0663de84f80006b0a954ec74cec054b91a5a
+##### BODY_BYTES
+2902
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

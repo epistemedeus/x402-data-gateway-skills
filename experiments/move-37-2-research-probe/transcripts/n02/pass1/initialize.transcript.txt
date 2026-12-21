@@ -1,0 +1,54 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 239
+# curl_exit: 0
+# curl_writeout: 200 935
+# url: https://mizan.ac/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: mizan.ac
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: text/event-stream
+Transfer-Encoding: chunked
+Connection: close
+Cache-Control: no-cache, no-transform
+Cf-Placement: remote-FRA
+Strict-Transport-Security: max-age=15552000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Vary: accept-encoding
+Server: cloudflare
+CF-RAY: a63d0d662bd7f557-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+event: message
+data: {"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true}},"serverInfo":{"name":"mizan","title":"Mizan","version":"1.3.0","websiteUrl":"https://mizan.ac/capabilities"},"instructions":"Mizan reads the public ban lists of game communities and files each ban under the account it names. A ban is the claim of the list that made it: quote a record's `verdict.text` as it stands, credit each ban to its list, and never call a player a cheater or clean. No bans found means none on the lists Mizan reads, nothing more. `verdict.mizanBan` is true only for a ban by Mizan's own anti-cheat. Ban reasons are each community's own text. Checking several Steam accounts? Use one check_players call, not a loop of lookup_player. For how Mizan itself works (setup, pricing, the API, disputes), search_docs returns passages from mizan.ac, each with its page's link to cite."},"jsonrpc":"2.0","id":1}
+
+
+
+##### BODY_SHA256
+e66e7ec0cecb39cb11312a1ab89e3b51fed769c12a5eb4a59aeaf02302365679
+##### BODY_BYTES
+935
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

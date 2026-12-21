@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 71,
+  "curl_exit": 0,
+  "curl_writeout": "402 84",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 7739,
+  "body_bytes": 84,
+  "body_sha256": "476a9bd899c78bc2cdf54e5bdf126ebc728df2f93b368798382be09590a2f08c",
+  "content_type": "application/json; charset=utf-8"
+}

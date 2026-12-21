@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://www.api-xpay.com/x402/ping",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 325,
+  "curl_exit": 0,
+  "curl_writeout": "402 1366",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 2923,
+  "body_bytes": 1366,
+  "body_sha256": "46de2b97933dcfd0f7913a6031081837390a66db9d41c6422ce1b3d4abf569ac",
+  "content_type": "application/json; charset=utf-8"
+}

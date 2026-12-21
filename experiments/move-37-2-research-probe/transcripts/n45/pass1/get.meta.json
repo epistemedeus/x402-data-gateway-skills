@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://api.flashpoint.ai/mcp",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 133,
+  "curl_exit": 0,
+  "curl_writeout": "402 3887",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 5356,
+  "body_bytes": 3887,
+  "body_sha256": "373c51684b0073d75159aeb0acb38c36e1d9a188f8689c2b7b922ad2d24de23c",
+  "content_type": "application/json"
+}

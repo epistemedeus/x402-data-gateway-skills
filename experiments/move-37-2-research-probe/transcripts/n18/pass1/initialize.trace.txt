@@ -1,0 +1,232 @@
+== Info: Host mcp.datadubai.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 159.194.253.172
+== Info:   Trying 159.194.253.172:443...
+== Info: Connected to mcp.datadubai.ae (159.194.253.172) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......f.W.......@......... ...3...t.3 .B..9.a..2^|...\..%.&3...
+0040: ..(U,.?.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mcp.datadubai.ae............................
+00c0: .............http/1.1.........1.....*.(.........................
+0100: ................+........-.....3.&.$... .?.JW...Q\.).g.V.<.9..ZK
+0140: .Tr.|X.C........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...~..x=1l-n.w..J...mq.......S7lV. .B..9.a..2^|...\..%.&3...
+0040: ..(U,.?......+.....3.$... .....F.c.......c.l......E+>k....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....x
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3431 bytes (0xd67)
+0000: ...c..._...0...0.. ........o.:E;*...4X....kx0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE10...261128113446Z..
+0080: 270226113445Z0.1.0...U....mcp.datadubai.ae0Y0...*.H.=....*.H.=..
+00c0: ..B..W....p.p.K>.A+....%......vgt../....<.. ...!.P..:M.W ;......
+0100: .IS.a...*0..&0...U...........0...U.%..0...+.......0...U.......0.
+0140: 0...U...... ....z ...].8sPOr...0...U.#..0.... .G........*..7E...
+0180: 03..+........'0%0#..+.....0...http://ye1.i.lencr.org/0...U....0.
+01c0: ..mcp.datadubai.ae0...U. ..0.0...g.....0/..U...(0&0$.". ..http:/
+0200: /ye1.c.lencr.org/121.crl0.....+.....y..............~....k......I
+0240: ...U...O.0.q.x..........."%?.......".:....G0E. F.af.g.....).w..U
+0280: +x.o..D...?...{.!..h..JN.>...bMTn...#....K|...l.n9.....G...j....
+02c0: .z..F.....>%..N..H......."%B|......Z?.*...H0F.!...]..%...a.wI.s.
+0300: .5..,.M..I..'....!..`l...P.c....M:........&.ml..B..0...*.H.=....
+0340: h.0e.0..Z....rD.xa..S..T....E.F....-.............e.....1........
+0380: 4....o...o...Q..%..r-.......$..s....9>G.......0...0..........].p
+03c0: .1...\.jz....0...*.H.=...0.1.0...U....US1.0...U....ISRG1.0...U..
+0400: ..Root YE0...250903000000Z..280902235959Z031.0...U....US1.0...U.
+0440: ...Let's Encrypt1.0...U....YE10v0...*.H.=....+...".b...ePu.h....
+0480: }+..T....h.W/?...6.)f.`..OBr...$"....bcHi%.?_t.|... .#.G......R.
+04c0: ...f.3..p6...q..&........0..0...U...........0...U.%..0...+......
+0500: .0...U.......0.......0...U....... .G........*..7E...0...U.#..0..
+0540: ...&Z..L.5c..#.:.V.OV02..+........&0$0"..+.....0...http://ye.i.l
+0580: encr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://ye.c.len
+05c0: cr.org/0...*.H.=....h.0e.1...A..T..p.jJ.=.K...g.-...8...{.._7x..
+0600: r.x.)woBu6}.0.X.D.o.....9..F..T......L.#.. .|....wf.Q...Y.jF....
+0640: ..0...0..+.........!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0
+0680: '..U... Internet Security Research Group1.0...U....ISRG Root X20
+06c0: ...260513000000Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0
+0700: ...U....Root YE0v0...*.H.=....+...".b..<......jq.h...#w...{..I9.
+0740: .L.b..0..|..D.1..N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy
+0780: .5..>.....0..0...U...........0...U.%..0...+.......0...U.......0.
+07c0: ...0...U........&Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..
+0800: r7.02..+........&0$0"..+.....0...http://x2.i.lencr.org/0...U. ..
+0840: 0.0...g.....0'..U... 0.0.......http://x2.c.lencr.org/0...*.H.=..
+0880: ..i.0f.1..5.`...M.....h..=g........N.N..[....ew.....x.MF..1..&..
+08c0: I...6%.^H.....$.L_.z..1~6g.4r.T.........i.:v....t0..p0..X.......
+0900: l...'...{..:....0...*.H........0O1.0...U....US1)0'..U... Interne
+0940: t Security Research Group1.0...U....ISRG Root X10...260513000000
+0980: Z..320902235959Z0O1.0...U....US1)0'..U... Internet Security Rese
+09c0: arch Group1.0...U....ISRG Root X20v0...*.H.=....+...".b.........
+0a00: ..J..J>\.w..g........Z....q`..E........*......2......8..E..jn..w
+0a40: ..Q}"..n.[w...A.9.u.h.......0..0...U...........0...U.%..0...+...
+0a80: ......+.......0...U.......0....0...U......|B...KH;......m..r7.0.
+0ac0: ..U.#..0...y.Y.{....s.....X...n02..+........&0$0"..+.....0...htt
+0b00: p://x1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http:
+0b40: //x1.c.lencr.org/0...*.H.............=.{....M.%t...z.>1].......v
+0b80: .G...a.N....a.uM^....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G
+0bc0: ....Y;.F.M.m4.%.L...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2
+0c00: ..v.H....,5>.t......F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.
+0c40: b..uy..@D8...n.R..Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*...
+0c80: ...E(0N.^.......K.....Q.....aLw..............]y..1-.o..%....I...
+0cc0: .4.h.a....X.U.....0Br.sS.z......U..K..g2.#?....0/qX.w....n......
+0d00: ...fE......w.H..YpF.......2....F........c.r..... ..5%...v.H...e.
+0d40: .M=&C.._ 80@"i..\...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....`
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!..@.i.-*.5.C......M|.W..S...Mt.$a. *.cX.qP..[A.e..3.
+0040: ..........._D..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..G..A...m..8J}...Ql..f-.~....-g.d.7[X...(.QfU>R
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.w[s.zB...... .}a.Z.9..WT..ud....Q..z...8.f..;4O
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=mcp.datadubai.ae
+== Info:  start date: Nov 28 11:34:46 2026 GMT
+== Info:  expire date: Feb 26 11:34:45 2027 GMT
+== Info:  subjectAltName: host "mcp.datadubai.ae" matched cert's "mcp.datadubai.ae"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 269 bytes (0x10d)
+0000: POST /mcp HTTP/1.1
+0014: Host: mcp.datadubai.ae
+002c: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006c: ic.io)
+0074: Connection: close
+0087: Content-Type: application/json
+00a7: Accept: application/json, text/event-stream
+00d4: MCP-Protocol-Version: 2025-03-26
+00f6: Content-Length: 172
+010b: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 281 bytes (0x119)
+0000: .......,..$^...........t.*V.....8.10>d.c..?.&/....X...........fM
+0040: .8...E......<........A.\9./.%C=..+.E......3..B..;...q.N....`.#.g
+0080: FI..... ...#.,......-.J....qD.r........B....u.(...[......... ...
+00c0: d.......E..eyK.._.....B..4>L..... .......=..h.u.B.rS.u..'._.....
+0100: ...Q......\..^tV...5`....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 281 bytes (0x119)
+0000: .......,...............t.*V.....8.10>d..|....k.y...r.&h...,./..j
+0040: ...URAZ..a.....%X.....:../1...2?..f..k..ho...l..'n@.(|....:`.'mb
+0080: ...B....r..2....E..#...R...P:.*.a..a.9.`.......-.S........2.!.2.
+00c0: M..:..p..>.........s.+.;..4:.9e.[..!8fi.........pn%c'f\N\Bw9J...
+0100: ..IBf........4*.c.*bH....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....!
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 15 bytes (0xf)
+0000: Server: nginx
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:59 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 1107
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=31536000
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 1107 bytes (0x453)
+0000: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26"
+0040: ,"capabilities":{"experimental":{},"prompts":{"listChanged":fals
+0080: e},"resources":{"subscribe":false,"listChanged":false},"tools":{
+00c0: "listChanged":false}},"serverInfo":{"name":"datadubai","version"
+0100: :"1.2.0","websiteUrl":"https://datadubai.ae"},"instructions":"Re
+0140: ad-only statistics on the Dubai property market, computed from r
+0180: egistered Dubai Land Department (DLD) transactions and rebuilt d
+01c0: aily by datadubai.ae: prices, price per square foot, sales volum
+0200: es, rents, gross yields, off-plan share, project registry and mo
+0240: nthly reports, for projects, communities, developers and DLD are
+0280: as. Start with `search` to find a place, then `get_entity` or `f
+02c0: etch` for its full record; `get_monthly_report` gives citable mo
+0300: nthly figures. Every response has a `url` on datadubai.ae and a 
+0340: `data_through` date. Descriptive statistics only ... not investm
+0380: ent advice or a valuation. Data: registered sales transactions f
+03c0: rom Dubai Land Department (DLD) open data, updated daily, licens
+0400: ed CC BY 4.0. Each response includes the url of the source page 
+0440: on datadubai.ae."}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

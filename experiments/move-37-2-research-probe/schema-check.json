@@ -1,0 +1,670 @@
+{
+  "checked_at_utc": "2026-12-02T20:34:06.947Z",
+  "zod_version": "4.6.6",
+  "schema_source": "x402-foundation/x402 typescript/packages/core/src/schemas/index.ts @ c0b465d57feaa53422ab92b835f8e50b32be836d",
+  "note": "Local replay of PaymentRequiredV2Schema.safeParse on decoded PAYMENT-REQUIRED headers. Not an import of @x402/core. Unknown keys are stripped by zod object default.",
+  "results": [
+    {
+      "n": 29,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://keyring-agent.blockchhub.link/api/send-native",
+      "accept_count": 1,
+      "amounts": [
+        "50000"
+      ]
+    },
+    {
+      "n": 30,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://keyring-agent.blockchhub.link/api/send-token",
+      "accept_count": 1,
+      "amounts": [
+        "50000"
+      ]
+    },
+    {
+      "n": 31,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 1,
+      "tags": [
+        "Gaming"
+      ],
+      "serviceName": "Clash of Coins Game Shop",
+      "resource_url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "accept_count": 1,
+      "amounts": [
+        "20000"
+      ]
+    },
+    {
+      "n": 32,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "weather",
+        "forecast",
+        "current-conditions",
+        "air-quality",
+        "alerts"
+      ],
+      "serviceName": "TBS Weather & Climate API",
+      "resource_url": "https://x402.tbs-digital.com/weather/current",
+      "accept_count": 1,
+      "amounts": [
+        "2000"
+      ]
+    },
+    {
+      "n": 33,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "payment",
+        "quote",
+        "pricing",
+        "merchant",
+        "invoice"
+      ],
+      "serviceName": "X Pay",
+      "resource_url": "https://www.api-xpay.com/x402/quote",
+      "accept_count": 1,
+      "amounts": [
+        "5000"
+      ]
+    },
+    {
+      "n": 34,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "recommendation",
+        "trust score x402",
+        "find paid api",
+        "compare paid APIs",
+        "recommend x402 service"
+      ],
+      "serviceName": "Agents Trust",
+      "resource_url": "https://api.agents-trust.com/recommend",
+      "accept_count": 3,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000"
+      ]
+    },
+    {
+      "n": 35,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+      "accept_count": 1,
+      "amounts": [
+        "2000"
+      ]
+    },
+    {
+      "n": 35,
+      "pass": "pass2",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+      "accept_count": 1,
+      "amounts": [
+        "2000"
+      ]
+    },
+    {
+      "n": 36,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "health",
+        "ping",
+        "monitoring",
+        "uptime",
+        "latency"
+      ],
+      "serviceName": "X Pay",
+      "resource_url": "https://www.api-xpay.com/x402/ping",
+      "accept_count": 1,
+      "amounts": [
+        "5000"
+      ]
+    },
+    {
+      "n": 37,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "crypto",
+        "market-brief",
+        "event-risk",
+        "macro",
+        "trading"
+      ],
+      "serviceName": "Crypto Market Brief for Agents",
+      "resource_url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "accept_count": 3,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000"
+      ]
+    },
+    {
+      "n": 38,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "automation",
+        "web-data",
+        "crawling",
+        "context",
+        "scraping"
+      ],
+      "serviceName": "Apify",
+      "resource_url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "accept_count": 3,
+      "amounts": [
+        "1000000",
+        "1000000",
+        "1000000"
+      ]
+    },
+    {
+      "n": 39,
+      "pass": "pass1",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 8,
+      "tags": [
+        "crypto",
+        "prices",
+        "token-price",
+        "defi",
+        "market-data",
+        "spot-price",
+        "historical",
+        "apitoll"
+      ],
+      "serviceName": "ApiToll Crypto Prices",
+      "resource_url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "accept_count": 2,
+      "amounts": [
+        "1000",
+        "1000"
+      ]
+    },
+    {
+      "n": 39,
+      "pass": "pass2",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 8,
+      "tags": [
+        "crypto",
+        "prices",
+        "token-price",
+        "defi",
+        "market-data",
+        "spot-price",
+        "historical",
+        "apitoll"
+      ],
+      "serviceName": "ApiToll Crypto Prices",
+      "resource_url": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "accept_count": 2,
+      "amounts": [
+        "1000",
+        "1000"
+      ]
+    },
+    {
+      "n": 40,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "accept_count": 3,
+      "amounts": [
+        "5000",
+        "5000",
+        "5000"
+      ]
+    },
+    {
+      "n": 40,
+      "pass": "pass2",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": null,
+      "tags": null,
+      "serviceName": null,
+      "resource_url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "accept_count": 3,
+      "amounts": [
+        "5000",
+        "5000",
+        "5000"
+      ]
+    },
+    {
+      "n": 41,
+      "pass": "pass1",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 6,
+      "tags": [
+        "gift-cards",
+        "vouchers",
+        "search",
+        "usdc",
+        "base",
+        "solana"
+      ],
+      "serviceName": "Bitrefill",
+      "resource_url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "accept_count": 7,
+      "amounts": [
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "4000"
+      ]
+    },
+    {
+      "n": 41,
+      "pass": "pass2",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 6,
+      "tags": [
+        "gift-cards",
+        "vouchers",
+        "search",
+        "usdc",
+        "base",
+        "solana"
+      ],
+      "serviceName": "Bitrefill",
+      "resource_url": "https://api.bitrefill.com/x402/gift-cards/search",
+      "accept_count": 7,
+      "amounts": [
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "4000"
+      ]
+    },
+    {
+      "n": 42,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 3,
+      "tags": [
+        "auth",
+        "sign-in",
+        "wallet"
+      ],
+      "serviceName": "Laso Finance",
+      "resource_url": "https://laso.finance/auth",
+      "accept_count": 2,
+      "amounts": [
+        "1000",
+        "1000"
+      ]
+    },
+    {
+      "n": 43,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "price",
+        "crypto",
+        "token-price",
+        "market-data",
+        "coinpaprika"
+      ],
+      "serviceName": "Crypto Token Price Data",
+      "resource_url": "https://api.kadec0.xyz/v1/token-price",
+      "accept_count": 1,
+      "amounts": [
+        "20000"
+      ]
+    },
+    {
+      "n": 44,
+      "pass": "pass1",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 9,
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "10-K",
+        "10-Q",
+        "8-K",
+        "annual-report",
+        "finance",
+        "apitoll"
+      ],
+      "serviceName": "ApiToll SEC Filings",
+      "resource_url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "accept_count": 2,
+      "amounts": [
+        "3000",
+        "3000"
+      ]
+    },
+    {
+      "n": 44,
+      "pass": "pass2",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 9,
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "10-K",
+        "10-Q",
+        "8-K",
+        "annual-report",
+        "finance",
+        "apitoll"
+      ],
+      "serviceName": "ApiToll SEC Filings",
+      "resource_url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "accept_count": 2,
+      "amounts": [
+        "3000",
+        "3000"
+      ]
+    },
+    {
+      "n": 45,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "mcp",
+        "ai-agent",
+        "surveys",
+        "research",
+        "panels"
+      ],
+      "serviceName": "Flashpoint.AI",
+      "resource_url": "https://api.flashpoint.ai/mcp",
+      "accept_count": 1,
+      "amounts": [
+        "50000"
+      ]
+    },
+    {
+      "n": 46,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "weather",
+        "forecast",
+        "api",
+        "data",
+        "live"
+      ],
+      "serviceName": "x402 Weather API",
+      "resource_url": "https://x402tap.com/api/weather",
+      "accept_count": 4,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000",
+        "10000"
+      ]
+    },
+    {
+      "n": 47,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "web page to markdown",
+        "url to markdown",
+        "web scraper",
+        "web-scraping",
+        "markdown"
+      ],
+      "serviceName": "ClawFetch",
+      "resource_url": "https://api.clawfetch.ai/fetch",
+      "accept_count": 1,
+      "amounts": [
+        "1000"
+      ]
+    },
+    {
+      "n": 48,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 1,
+      "tags": [
+        "Gaming"
+      ],
+      "serviceName": "Clash of Coins",
+      "resource_url": "https://x402.clashofcoins.com/x402/cheap-health",
+      "accept_count": 1,
+      "amounts": [
+        "1000"
+      ]
+    },
+    {
+      "n": 49,
+      "pass": "pass1",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 15,
+      "tags": [
+        "web-search",
+        "search",
+        "serp",
+        "web",
+        "internet-search",
+        "news",
+        "news-search",
+        "real-time",
+        "rag",
+        "ai-agents",
+        "llm-answer",
+        "current-events",
+        "json",
+        "grounding",
+        "fast-search"
+      ],
+      "serviceName": "Web Search, News & Page Reader",
+      "resource_url": "https://websearch.use.x402atlas.com/search",
+      "accept_count": 4,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000",
+        "10000"
+      ]
+    },
+    {
+      "n": 49,
+      "pass": "pass2",
+      "success": false,
+      "issue_count": 1,
+      "issues": [
+        {
+          "path": "resource.tags",
+          "code": "too_big",
+          "message": "Too big: expected array to have <=5 items"
+        }
+      ],
+      "tag_count": 15,
+      "tags": [
+        "web-search",
+        "search",
+        "serp",
+        "web",
+        "internet-search",
+        "news",
+        "news-search",
+        "real-time",
+        "rag",
+        "ai-agents",
+        "llm-answer",
+        "current-events",
+        "json",
+        "grounding",
+        "fast-search"
+      ],
+      "serviceName": "Web Search, News & Page Reader",
+      "resource_url": "https://websearch.use.x402atlas.com/search",
+      "accept_count": 4,
+      "amounts": [
+        "10000",
+        "10000",
+        "10000",
+        "10000"
+      ]
+    },
+    {
+      "n": 50,
+      "pass": "pass1",
+      "success": true,
+      "issue_count": 0,
+      "issues": [],
+      "tag_count": 5,
+      "tags": [
+        "price",
+        "oracle",
+        "crypto",
+        "market-data",
+        "btc-usd"
+      ],
+      "serviceName": "Vibe Springs",
+      "resource_url": "https://vibesprings.net/api/price/btc-usd",
+      "accept_count": 1,
+      "amounts": [
+        "2000"
+      ]
+    }
+  ]
+}

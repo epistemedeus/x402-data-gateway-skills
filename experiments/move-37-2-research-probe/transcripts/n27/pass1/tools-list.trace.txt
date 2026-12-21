@@ -1,0 +1,370 @@
+== Info: Host fenlight.waggle.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 104.155.14.37
+== Info:   Trying 104.155.14.37:443...
+== Info: Connected to fenlight.waggle.ae (104.155.14.37) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ........3QEa..E.....a..D`.Q...n.;..{.. `]0.g.....e.8.^....../..r
+0040: ..i..hp.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........fenlight.waggle.ae..........................
+00c0: ...............http/1.1.........1.....*.(.......................
+0100: ..................+........-.....3.&.$... ...u.u..>.............
+0140: ..^L5.o.hl......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.......z2..Z>...J.......;.J2.2sn+. `]0.g.....e.8.^....../..r
+0040: ..i..hp......+.....3.$... ..9..._.......lW,T.Q....o..a.b4B
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .............http/1.1....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....q
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3424 bytes (0xd60)
+0000: ...\...X...0...0............nH....SZ._..e[E.0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE20...261016033130Z..
+0080: 270114033129Z0.1.0...U....fenlight.waggle.ae0Y0...*.H.=....*.H.=
+00c0: ....B...E-.b.\j2.......@..X...P..._o....(9.....Fg...9..g.?.g.~4.
+0100: ...C.\.... 0...0...U...........0...U.%..0...+.......0...U.......
+0140: 0.0...U.........D..4`....H.KZ9.@y0...U.#..0....Y..."...7H.v.....
+0180: U.03..+........'0%0#..+.....0...http://ye2.i.lencr.org/0...U....
+01c0: 0...fenlight.waggle.ae0...U. ..0.0...g.....0...U...'0%0#.!....ht
+0200: tp://ye2.c.lencr.org/28.crl0.....+.....y............w...]..-.u.H
+0240: Ux./q..n.9})|...{.........B.Y......H0F.!..m{.-......3.X.}2rg..H.
+0280: ..W...O-..!......N.d'.,....#].9.)H.K...j.".[.}.....sN.n.G..@...T
+02c0: f..c.CPqn..N.......B.[.......%".....F0D. ,.nC..3.S.'..){.D..b...
+0300: 5.^qk.H.K. b...h..LEl2t`...6.=.....}7/.Y.y.0...*.H.=....h.0e.0W.
+0340: .|..nn..DP......=......'..F........O....uG]{&..1...'._.".]...&To
+0380: _.Dl....K.$H?..}m2...N?u..H.. qL......0...0..........M..]..xLP|.
+03c0: {X...0...*.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root Y
+0400: E0...250903000000Z..280902235959Z031.0...U....US1.0...U....Let's
+0440:  Encrypt1.0...U....YE20v0...*.H.=....+...".b..q..3.......{wt.-..
+0480: 8..dt4...S>.6.....&.E..U..yo.......[.!..........4..v...]...U....
+04c0: .b..W...=>.......0..0...U...........0...U.%..0...+.......0...U..
+0500: .....0.......0...U.......Y..."...7H.v.....U.0...U.#..0.....&Z..L
+0540: .5c..#.:.V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org
+0580: /0...U. ..0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0
+05c0: ...*.H.=....i.0f.1..r|9u.K7...u..B..+R$L.$....3z.h..{.......sg.8
+0600: }.'.1..3........a.mT.....oa...i:.:.{mA.U.x"..e.'?..p.(.....0...0
+0640: ..+.........!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U...
+0680:  Internet Security Research Group1.0...U....ISRG Root X20...2605
+06c0: 13000000Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U...
+0700: .Root YE0v0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0
+0740: ..|..D.1..N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>..
+0780: ...0..0...U...........0...U.%..0...+.......0...U.......0....0...
+07c0: U........&Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..
+0800: +........&0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g
+0840: .....0'..U... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.
+0880: 1..5.`...M.....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.
+08c0: ^H.....$.L_.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'..
+0900: .{..:....0...*.H........0O1.0...U....US1)0'..U... Internet Secur
+0940: ity Research Group1.0...U....ISRG Root X10...260513000000Z..3209
+0980: 02235959Z0O1.0...U....US1)0'..U... Internet Security Research Gr
+09c0: oup1.0...U....ISRG Root X20v0...*.H.=....+...".b...........J..J>
+0a00: \.w..g........Z....q`..E........*......2......8..E..jn..w..Q}"..
+0a40: n.[w...A.9.u.h.......0..0...U...........0...U.%..0...+.........+
+0a80: .......0...U.......0....0...U......|B...KH;......m..r7.0...U.#..
+0ac0: 0...y.Y.{....s.....X...n02..+........&0$0"..+.....0...http://x1.
+0b00: i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.
+0b40: lencr.org/0...*.H.............=.{....M.%t...z.>1].......v.G...a.
+0b80: N....a.uM^....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.
+0bc0: F.M.m4.%.L...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H..
+0c00: ..,5>.t......F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..
+0c40: @D8...n.R..Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N
+0c80: .^.......K.....Q.....aLw..............]y..1-.o..%....I....4.h.a.
+0cc0: ...X.U.....0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE..
+0d00: ....w.H..YpF.......2....F........c.r..... ..5%...v.H...e..M=&C..
+0d40: _ 80@"i..\...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....`
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E. JX..:X.......x..#..SDQv...*Q.0<..!..i.F..........R..
+0040: ....k..../....?
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... .G+"TBI.#..</Bo...H..jI`0.......
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... .j..A.R.7-..f........ft........h
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=fenlight.waggle.ae
+== Info:  start date: Oct 16 03:31:30 2026 GMT
+== Info:  expire date: Jan 14 03:31:29 2027 GMT
+== Info:  subjectAltName: host "fenlight.waggle.ae" matched cert's "fenlight.waggle.ae"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....Y
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 270 bytes (0x10e)
+0000: POST /mcp HTTP/1.1
+0014: Host: fenlight.waggle.ae
+002e: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006e: ic.io)
+0076: Connection: close
+0089: Content-Type: application/json
+00a9: Accept: application/json, text/event-stream
+00d6: MCP-Protocol-Version: 2025-03-26
+00f8: Content-Length: 58
+010c: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:....:..i.N.b......#......1...8..v.x0.EL.n."s..yx.._X..._.
+0040: ...D......m.F.#Z;y.....MC'.H$a..;......4X..F..... .}ox....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 32 bytes (0x20)
+0000: Alt-Svc: h3=":443"; ma=2592000
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 9518
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=63072000; includeSubDomains; 
+0040: preload
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 28 bytes (0x1c)
+0000: X-Fenlight-Latency-Ms: 2.9
+<= Recv header, 35 bytes (0x23)
+0000: X-Fenlight-Node: fenlight-node-01
+<= Recv header, 23 bytes (0x17)
+0000: X-Frame-Options: DENY
+<= Recv header, 23 bytes (0x17)
+0000: X-Ratelimit-Limit: 60
+<= Recv header, 27 bytes (0x1b)
+0000: X-Ratelimit-Remaining: 59
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....U
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2372 bytes (0x944)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"google_serp"
+0040: ,"title":"Google Search Results","description":"Execute a full G
+0080: oogle SERP search query with strict Google provenance (depth 10 
+00c0: to 100). Returns verified Google organic results with classifica
+0100: tion tagging (forums, video, ecommerce) and the results page's f
+0140: eatures (AI Overview, PAA, Knowledge Graph). The local pack and 
+0180: shopping are add-ons: set local_pack and/or shopping to true to 
+01c0: include them. A result searched in the last 24 hours is served f
+0200: rom the cache at a lower price; set fresh to true to search live
+0240: .","inputSchema":{"properties":{"query":{"title":"Query","type":
+0280: "string"},"location":{"anyOf":[{"type":"string"},{"type":"null"}
+02c0: ],"default":null,"title":"Location"},"gl":{"default":"us","title
+0300: ":"Gl","type":"string"},"hl":{"default":"en","title":"Hl","type"
+0340: :"string"},"depth":{"default":10,"title":"Depth","type":"integer
+0380: "},"local_pack":{"default":false,"title":"Local Pack","type":"bo
+03c0: olean"},"shopping":{"default":false,"title":"Shopping","type":"b
+0400: oolean"},"fresh":{"default":false,"title":"Fresh","type":"boolea
+0440: n"}},"required":["query"],"title":"google_serpArguments","type":
+0480: "object"},"annotations":{"readOnlyHint":true,"openWorldHint":tru
+04c0: e}},{"name":"find_discussion_candidates","title":"Forum and Disc
+0500: ussion Finder","description":"Search Google and filter organic r
+0540: esults (positions 1-100) specifically for community discussions 
+0580: and forum threads (Reddit, Quora, HackerNews, StackExchange, nic
+05c0: he forums). Ideal for sentiment analysis, user discussions, and 
+0600: customer problem discovery.","inputSchema":{"properties":{"query
+0640: ":{"title":"Query","type":"string"},"location":{"anyOf":[{"type"
+0680: :"string"},{"type":"null"}],"default":null,"title":"Location"},"
+06c0: gl":{"default":"us","title":"Gl","type":"string"},"hl":{"default
+0700: ":"en","title":"Hl","type":"string"},"depth":{"default":30,"titl
+0740: e":"Depth","type":"integer"},"fresh":{"default":false,"title":"F
+0780: resh","type":"boolean"}},"required":["query"],"title":"find_disc
+07c0: ussion_candidatesArguments","type":"object"},"annotations":{"rea
+0800: dOnlyHint":true,"openWorldHint":true}},{"name":"extract_local_pl
+0840: aces","title":"Google Local Places","description":"Extract Googl
+0880: e Local Pack (3-pack) and Google Places listings for local queri
+08c0: es. Returns place_id/cid, title, rating, review count, address, 
+0900: latitude/longitude, category, phone, and website.","inputSchema"
+0940: :{"p
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3558 bytes (0xde6)
+0000: roperties":{"query":{"title":"Query","type":"string"},"location"
+0040: :{"anyOf":[{"type":"string"},{"type":"null"}],"default":null,"ti
+0080: tle":"Location"},"gl":{"default":"us","title":"Gl","type":"strin
+00c0: g"},"hl":{"default":"en","title":"Hl","type":"string"},"fresh":{
+0100: "default":false,"title":"Fresh","type":"boolean"}},"required":["
+0140: query"],"title":"extract_local_placesArguments","type":"object"}
+0180: ,"annotations":{"readOnlyHint":true,"openWorldHint":true}},{"nam
+01c0: e":"extract_shopping_results","title":"Google Shopping Results",
+0200: "description":"Extract Google Shopping carousel listings for e-c
+0240: ommerce and product queries. Returns product title, price, curre
+0280: ncy, merchant, rating, reviews, image URL, link, and product ID.
+02c0: ","inputSchema":{"properties":{"query":{"title":"Query","type":"
+0300: string"},"location":{"anyOf":[{"type":"string"},{"type":"null"}]
+0340: ,"default":null,"title":"Location"},"gl":{"default":"us","title"
+0380: :"Gl","type":"string"},"hl":{"default":"en","title":"Hl","type":
+03c0: "string"},"fresh":{"default":false,"title":"Fresh","type":"boole
+0400: an"}},"required":["query"],"title":"extract_shopping_resultsArgu
+0440: ments","type":"object"},"annotations":{"readOnlyHint":true,"open
+0480: WorldHint":true}},{"name":"geo_citation_radar","title":"GEO Cita
+04c0: tion Radar","description":"Run GEO Citation & Injection Radar fo
+0500: r a topic query and brand. Calculates citation probability score
+0540:  (0-100), identifies high-impact Reddit/Quora threads with injec
+0580: tion playbooks, extracts listicle PR outreach targets with Vera 
+05c0: contacts payload, discovers AEO question gaps from PAA, and prod
+0600: uces an LLM-ready markdown injection brief.","inputSchema":{"pro
+0640: perties":{"query":{"title":"Query","type":"string"},"brand":{"an
+0680: yOf":[{"type":"string"},{"type":"null"}],"default":null,"title":
+06c0: "Brand"},"domain":{"anyOf":[{"type":"string"},{"type":"null"}],"
+0700: default":null,"title":"Domain"},"location":{"default":"Dubai","t
+0740: itle":"Location","type":"string"},"gl":{"default":"ae","title":"
+0780: Gl","type":"string"},"hl":{"default":"en","title":"Hl","type":"s
+07c0: tring"},"depth":{"default":30,"title":"Depth","type":"integer"},
+0800: "engine":{"default":"google","title":"Engine","type":"string"},"
+0840: fresh":{"default":false,"title":"Fresh","type":"boolean"}},"requ
+0880: ired":["query"],"title":"geo_citation_radarArguments","type":"ob
+08c0: ject"},"annotations":{"readOnlyHint":true,"openWorldHint":true}}
+0900: ,{"name":"company_serp_footprint","title":"Company Search Footpr
+0940: int","description":"Audit a company's SERP digital footprint, br
+0980: and reputation, owned domains, and entity profiles. Separates ow
+09c0: ned web properties, social/entity profiles (Wikipedia, LinkedIn,
+0a00:  Instagram, Crunchbase), Google Maps locations, third-party ment
+0a40: ions, and customer brand questions (PAA).","inputSchema":{"prope
+0a80: rties":{"company":{"title":"Company","type":"string"},"domain":{
+0ac0: "anyOf":[{"type":"string"},{"type":"null"}],"default":null,"titl
+0b00: e":"Domain"},"location":{"default":"Dubai","title":"Location","t
+0b40: ype":"string"},"gl":{"default":"ae","title":"Gl","type":"string"
+0b80: },"hl":{"default":"en","title":"Hl","type":"string"},"depth":{"d
+0bc0: efault":20,"title":"Depth","type":"integer"},"fresh":{"default":
+0c00: false,"title":"Fresh","type":"boolean"}},"required":["company"],
+0c40: "title":"company_serp_footprintArguments","type":"object"},"anno
+0c80: tations":{"readOnlyHint":true,"openWorldHint":true}},{"name":"ke
+0cc0: yword_ideas","title":"Keyword Ideas","description":"Keyword idea
+0d00: s for a seed keyword from Google autocomplete (the seed plus que
+0d40: stion words or the alphabet), People Also Ask and related search
+0d80: es, cleaned and de-duplicated. Each idea carries its sources and
+0dc0:  an intent label (question, comparison
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3588 bytes (0xe04)
+0000: , commercial, local, informational). Works in Arabic. Ideas only
+0040: : no search volumes. Charged for the results page (7 credits liv
+0080: e, 1 from your cache) plus 7 credits for each autocomplete call 
+00c0: that returns suggestions, so at most 14 credits for expand 'none
+0100: ', 70 for 'questions' (the default), 196 for 'alphabet' (210 for
+0140:  an Arabic seed) and 217 for 'all'; it stops early once `limit` 
+0180: ideas are found, which is 12. Set fresh to true to search the re
+01c0: sults page live; autocomplete is always live.","inputSchema":{"p
+0200: roperties":{"seed":{"title":"Seed","type":"string"},"gl":{"anyOf
+0240: ":[{"type":"string"},{"type":"null"}],"default":null,"title":"Gl
+0280: "},"hl":{"anyOf":[{"type":"string"},{"type":"null"}],"default":n
+02c0: ull,"title":"Hl"},"location":{"anyOf":[{"type":"string"},{"type"
+0300: :"null"}],"default":null,"title":"Location"},"location_code":{"a
+0340: nyOf":[{"type":"integer"},{"type":"null"}],"default":null,"title
+0380: ":"Location Code"},"limit":{"default":50,"title":"Limit","type":
+03c0: "integer"},"expand":{"anyOf":[{"type":"string"},{"type":"null"}]
+0400: ,"default":null,"title":"Expand"},"fresh":{"default":false,"titl
+0440: e":"Fresh","type":"boolean"}},"required":["seed"],"title":"keywo
+0480: rd_ideasArguments","type":"object"},"annotations":{"readOnlyHint
+04c0: ":true,"openWorldHint":true}},{"name":"ai_answers","title":"AI A
+0500: nswers and Brand Visibility","description":"Put a buyer's questi
+0540: on to an AI assistant that searches the live web, and see whethe
+0580: r a brand and its competitors are named in the answer, in what r
+05c0: ank, with the citations and cited domains behind it. The assista
+0600: nt is ChatGPT unless `engine` names claude, perplexity or gemini
+0640: ; an assistant the server has no key for answers not_configured 
+0680: and costs nothing. `samples` (1 to 5, default 1) asks the same q
+06c0: uestion more than once, for a mention rate. Returns metrics per 
+0700: assistant, not the raw answers. Charged per call to the assistan
+0740: t at the price list in credits (see llms.txt), the same as POST 
+0780: /v1/ai/answers: the worst case is held first, only the calls mad
+07c0: e are charged, and a call where the assistant failed is charged 
+0800: nothing. Gemini, when it searches Google, is a base price plus a
+0840:  price for each distinct search query it runs (the model decides
+0880:  how many; up to 10 a call are held for, and a call is only made
+08c0:  when that worst case fits in what is held): you are charged for
+0900:  the queries that ran.","inputSchema":{"properties":{"prompt":{"
+0940: description":"The question to put to the assistant, as a buyer w
+0980: ould ask it","title":"Prompt","type":"string"},"brand":{"descrip
+09c0: tion":"Brand name to look for in the answer","title":"Brand","ty
+0a00: pe":"string"},"brand_domain":{"anyOf":[{"type":"string"},{"type"
+0a40: :"null"}],"default":null,"description":"The brand's domain, for 
+0a80: example roasters.ae","title":"Brand Domain"},"competitors":{"any
+0ac0: Of":[{"items":{"type":"string"},"type":"array"},{"type":"null"}]
+0b00: ,"default":null,"description":"Competitor names or domains to tr
+0b40: ack","title":"Competitors"},"country":{"default":"ae","descripti
+0b80: on":"Two-letter ISO country code of the market","title":"Country
+0bc0: ","type":"string"},"language":{"default":"en","description":"Lan
+0c00: guage tag of the market, for example en or ar","title":"Language
+0c40: ","type":"string"},"samples":{"default":1,"description":"Times t
+0c80: he question is asked of the assistant","maximum":5,"minimum":1,"
+0cc0: title":"Samples","type":"integer"},"engine":{"default":"chatgpt"
+0d00: ,"description":"The assistant to ask","enum":["chatgpt","claude"
+0d40: ,"perplexity","gemini"],"title":"Engine","type":"string"}},"requ
+0d80: ired":["prompt","brand"],"title":"ai_answersArguments","type":"o
+0dc0: bject"},"annotations":{"readOnlyHint":true,"openWorldHint":true}
+0e00: }]}}
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

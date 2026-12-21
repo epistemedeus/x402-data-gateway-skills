@@ -1,0 +1,136 @@
+{
+  "n": 49,
+  "url": "https://websearch.use.x402atlas.com/search",
+  "kind": "x402",
+  "name": "Real-time web search for AI agents \u2014 search the web and get ranked SERP-style re",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:02Z",
+  "get": {
+    "phase": "get",
+    "url": "https://websearch.use.x402atlas.com/search",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:02Z",
+    "elapsed_ms": 116,
+    "curl_exit": 0,
+    "curl_writeout": "402 2278",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 5637,
+    "body_bytes": 2278,
+    "body_sha256": "1c6ebd38a059963698695c4bf4f1749676d79cfc5af7e8dc7087161ab3fca88c",
+    "content_type": "application/json",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 5360,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://websearch.use.x402atlas.com/search",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "10000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "10000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "10000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "3nXsChcZGke6xebDPmndNMCt8L3yi6xyN4Pd6q5cQrgv",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://websearch.use.x402atlas.com/search",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "10000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42161",
+          "amount": "10000",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "10000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "3nXsChcZGke6xebDPmndNMCt8L3yi6xyN4Pd6q5cQrgv",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

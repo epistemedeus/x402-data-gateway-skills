@@ -1,0 +1,51 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 177
+# curl_exit: 0
+# curl_writeout: 200 5187
+# url: https://jasonlau.academy/mcp
+# phase: tools-list
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: jasonlau.academy
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 5187
+Connection: close
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1CZMnwKGKZnHFKYA1GtG77RSE1O1EXyTEtjzXCYmvGCZ0RN8Yj4YWmkA9zcTjt0ffRP1hkU9OtJsA%2BE94v%2ByEo3C8F06tWKS4Cr9%2BXIYeEeRd2hVl0X2RPhE%2BPK%2FPDroeFhS"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a63d0d678f31d945-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"get_class_info","title":"Class information","description":"Facts about Jason Lau's vibe coding (AI app building) classes for teens in Hong Kong: who they are for, what teens build, the tools used, the teaching language and how to enquire. Quotes only what jasonlau.academy publishes. Fees, dates and venue are NOT published: say so and suggest enquiring; never guess them.","inputSchema":{"type":"object","properties":{},"additionalProperties":false},"annotations":{"title":"Class information","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}},{"name":"get_ai_tool_age_limits","title":"AI tool age limits in Hong Kong","description":"Minimum ages, rules for under 18s and Hong Kong availability for 12 AI tools (ChatGPT, Claude, Gemini, Copilot, Replit, Cursor and more), from Jason Lau's guide checked against each provider's terms in November 2026. Optionally filter by tool name. Terms change, so tell parents to check the provider's page.","inputSchema":{"type":"object","properties":{"tool":{"type":"string","maxLength":60,"description":"Part of a tool name, for example \"chatgpt\" or \"copilot\". Leave out for every tool."}},"additionalProperties":false},"annotations":{"title":"AI tool age limits in Hong Kong","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}},{"name":"list_guides","title":"Guides for parents","description":"Lists Jason Lau's guides and writing for parents of teens learning to build with AI, with URLs and one line summaries, in English and Traditional Chinese.","inputSchema":{"type":"object","properties":{"language":{"type":"string","enum":["en","zh-HK","all"],"default":"all","description":"Guides in English (en), Traditional Chinese (zh-HK) or both (all)."}},"additionalProperties":false},"annotations":{"title":"Guides for parents","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}},{"name":"search","title":"Search the site","description":"Searches jasonlau.academy (class information, the AI tool age limits guide, site facts, and guides and writing for parents, in English and Traditional Chinese) by keywords. Returns ids, titles and URLs; use fetch with an id to read the full text.","inputSchema":{"type":"object","properties":{"query":{"type":"string","maxLength":200,"description":"Keywords in English or Chinese, for example \"age limits chatgpt\" or \"安全\"."}},"required":["query"],"additionalProperties":false},"annotations":{"title":"Search the site","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}},{"name":"fetch","title":"Read a page from the site","description":"Returns the full text of one search result from jasonlau.academy, with its title, URL and metadata. Pass an id exactly as search returned it.","inputSchema":{"type":"object","properties":{"id":{"type":"string","minLength":1,"maxLength":120,"description":"An id from search, for example \"class-info\" or \"writing:python-or-vibe-coding\"."}},"required":["id"],"additionalProperties":false},"annotations":{"title":"Read a page from the site","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}},{"name":"send_enquiry","title":"Send a class enquiry to Jason","description":"Passes a class enquiry to Jason Lau by email, the same way as the enquiry form on jasonlau.academy. Use only when a parent (or a student aged 16 or over) asks you to, after they have given every field and explicitly agreed that you send their details to Jason. Never send for a student under 16 contacting Jason themselves; ask them to have a parent get in touch. Jason replies with dates and fees. Set consent_to_email to true only when the person has said yes to sending.","inputSchema":{"type":"object","properties":{"submitted_by":{"type":"string","enum":["parent","student_16_plus"],"description":"Who is sending the enquiry."},"contact_name":{"type":"string","minLength":1,"maxLength":80,"description":"Name of the person Jason should reply to."},"contact_method":{"type":"string","enum":["email","telegram","phone"],"description":"How Jason should reply."},"contact":{"type":"string","minLength":1,"maxLength":254,"description":"Email address, Telegram username (like @name) or phone number with country code (like +852)."},"teen_age":{"type":"integer","minimum":10,"maximum":19,"description":"The student's age in years."},"message":{"type":"string","minLength":1,"maxLength":2000,"description":"What the teen is interested in or wants to build, and any questions, in the person's own words."},"reply_language":{"type":"string","enum":["en","zh-HK"],"default":"en","description":"Language for Jason's reply."},"consent_to_email":{"type":"boolean","const":true,"description":"Must be true: the person agreed to send these details to Jason by email."}},"required":["submitted_by","contact_name","contact_method","contact","teen_age","message","consent_to_email"],"additionalProperties":false},"annotations":{"title":"Send a class enquiry to Jason","readOnlyHint":false,"destructiveHint":false,"idempotentHint":false,"openWorldHint":true}}]}}
+
+##### BODY_SHA256
+f8847efe4f90058eca434dd07bc08db4eded0b025c9098c5fd73f555977dc97b
+##### BODY_BYTES
+5187
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

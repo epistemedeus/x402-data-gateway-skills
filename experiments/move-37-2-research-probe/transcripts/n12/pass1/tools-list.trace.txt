@@ -1,0 +1,427 @@
+== Info: Host www.beachclubs.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 185.158.133.1
+== Info:   Trying 185.158.133.1:443...
+== Info: Connected to www.beachclubs.ae (185.158.133.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .........j.D..?.H41.!.JW.S..J.\.../z.. .O.rs..O....;.A..&.../[..
+0040: |..._4..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........www.beachclubs.ae...........................
+00c0: ..............http/1.1.........1.....*.(........................
+0100: .................+........-.....3.&.$... >..[JD..V..+.....88...2
+0140: .._.F..y{.......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v......K........J..l...+h......Uq3. .O.rs..O....;.A..&.../[..
+0040: |..._4.......3.$... .u.6<..u....).,!.?m..7.........O.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....i
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2492 bytes (0x9bc)
+0000: ...........0...0..&...........e....0).m...0...*.H.=...0;1.0...U.
+0040: ...US1.0...U....Google Trust Services1.0...U....WE10...261029124
+0080: 253Z..270127134251Z0.1.0...U....www.beachclubs.ae0Y0...*.H.=....
+00c0: *.H.=....B.......G....;... b62......-..+..-:..N^...XJW......U...
+0100: .......l...K...)0..%0...U...........0...U.%..0...+.......0...U..
+0140: .....0.0...U..........>t..R....4L..w..0...U.#..0....w.5g......{.
+0180: .y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0.
+01c0: ..U....0...www.beachclubs.ae0...U. ..0.0...g.....06..U.../0-0+.)
+0200: .'.%http://c.pki.goog/we1/BAOpssy6dWQ.crl0.....+.....y..........
+0240: ..~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y......9 ........qA...G0E. 4.
+0280: .._K.^...T.|Ru.-...O...F.1.Q.o.!...).....Oz....z. ..T.d(..0u.=s.
+02c0: ..v...]..-.u.HUx./q..n.9})|...{...........<......G0E. .`P..P.CKY
+0300: ..R...c'.O../n.d.~.....!..=3~.~..'/..`,..........@...T...0...*.H
+0340: .=....H.0E. k..5..d..f......E..k.5.a....s....!...j...K..J....m.:
+0380: .d....i/......Y.....0...0..%..........w.,"Jv.].....0...*.H.=...0
+03c0: G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS
+0400:  Root R40...231213090000Z..290220140000Z0;1.0...U....US1.0...U..
+0440: ..Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=....B..
+0480: o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...&%....V
+04c0: ...0..0...U...........0...U.%..0...+.........+.......0...U......
+0500: .0.......0...U.......w.5g......{..y{...80...U.#..0....L..t.I6...
+0540: ..>.j....04..+........(0&0$..+.....0...http://i.pki.goog/r4.crt0
+0580: +..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0...g....
+05c0: .0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>dy....
+0600: ,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V....~0..z
+0640: 0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE1.0...U
+0680: ....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root
+06c0:  CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U....Goo
+0700: gle Trust Services LLC1.0...U....GTS Root R40v0...*.H.=....+..."
+0740: .b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...js
+0780: ..r9.)...._^X.e...e......s..j/.........0..0...U...........0...U.
+07c0: %..0...+.........+.......0...U.......0....0...U.......L..t.I6...
+0800: ..>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0(0&..+.
+0840: ....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http://c.pk
+0880: i.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H..............B....
+08c0: ....?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B..q...-
+0900: .k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G...c~.
+0940: ...k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<..8.A..
+0980: ^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!...B.Q..O0_..o.....!..<.?.n?.5.... .......q...5.b/R.
+0040: .T...X.....9...
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0 .T..[P...L.F...jL..L.N..|.;DLL3s....R.D.....Ya.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0o..9.....S..K.#......MI...0Z......Lm.<>`..Wr.j.(
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=www.beachclubs.ae
+== Info:  start date: Oct 29 12:42:53 2026 GMT
+== Info:  expire date: Jan 27 13:42:51 2027 GMT
+== Info:  subjectAltName: host "www.beachclubs.ae" matched cert's "www.beachclubs.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....X
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 269 bytes (0x10d)
+0000: POST /mcp HTTP/1.1
+0014: Host: www.beachclubs.ae
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 58
+010b: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... j.l.......Y.[....S+....kU..b&./.!....}.....{......x.qKA.
+0040: ^.....D.@...SX`~^"Q'...+.4>R.2.h..t..y.....7.?m..N&...@a.l.Ue0.L
+0080: %O.....SQ..66-.{ .Q...Oq0J..."....!.%X..\.0.....C...j....'....<.
+00c0: !z=4.WiK|\..8.G./]..)....Y.xA.E.......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... .q........Y.[....S+....k.].plq.5<...A...........^b......
+0040: ._....V..6+....D....B.j1E..=.c..;.T...........<....0..;.)..r1.j}
+0080: h......W|.X..;J.i..T.T.t..$.... g\XF......L.}.s.......t]T..#....
+00c0: s....j...u.H>.?s].:o{..3.l..:AaH......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:59 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 23 bytes (0x17)
+0000: Content-Length: 11288
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains
+<= Recv header, 87 bytes (0x57)
+0000: Access-Control-Expose-Headers: WWW-Authenticate, Mcp-Session-Id,
+0040:  Mcp-Protocol-Version
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: X-Robots-Tag: noindex
+<= Recv header, 115 bytes (0x73)
+0000: x-deployment-id: psr2.3cbc4859-b190-4997-a994-c1475ad9e001.17968
+0040: 47839.SxkZSnxbcjOvvdS5kqYwnsRzoq6bmQRn7bjVEfuUN3s
+<= Recv header, 339 bytes (0x153)
+0000: set-cookie: __cf_bm=i6vy_7P_uYP8X8FrYGIoZbh5.qVIsia1DgkaTmhEE14-
+0040: 1796243039.059718-1.0.1.1-lKvaxBLkhNewDj3ftnrspcUkJswCWeXa8qE14t
+0080: ZM.mn3k002LpQuXYp3Ej8550Qx2z1woZ_li4erRDexQeIjjWtBG36_8cerjNtu12
+00c0: re_a7Notj_shHvI9iGMzm1Kjfo; HttpOnly; SameSite=None; Partitioned
+0100: ; Secure; Path=/; Domain=www.beachclubs.ae; Expires=Wed, 02 Dec 
+0140: 2026 20:53:59 GMT
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d721880610f-CMH
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: event: message.data: {"result":{"tools":[{"name":"search_beach_c
+0040: lubs","title":"Search beach clubs","description":"Searches the B
+0080: eachClubs.ae directory of beach clubs in the United Arab Emirate
+00c0: s by name, hotel, area, emirate, family suitability, amenities a
+0100: nd day pass price. Returns paginated club summaries with the Bea
+0140: chClubs.ae page link, a primary call-to-action link, price in AE
+0180: D (or a price-on-request note) and whether the club can be booke
+01c0: d instantly on BeachClubs.ae.","inputSchema":{"type":"object","p
+0200: roperties":{"query":{"type":"string","maxLength":200,"descriptio
+0240: n":"Free text matched against club name, hotel and area (ranked 
+0280: highest), plus headline, description, amenity names and child po
+02c0: licy, typo tolerant. Words such as family, kids, pool, adults on
+0300: ly, cheap or quiet and emirate names (including abbreviations li
+0340: ke RAK or DXB and Arabic names) are applied as filters."},"emira
+0380: te":{"type":"string","maxLength":50,"description":"Emirate filte
+03c0: r. Accepts names, abbreviations (DXB, AD, AUH, SHJ, RAK, UAQ, FU
+0400: J) and Arabic names."},"family_friendly":{"type":"boolean","desc
+0440: ription":"true returns only clubs with family-friendly listing s
+0480: tatus; false returns only adults-only listing status. Partial an
+04c0: d empty statuses are excluded when set."},"max_day_pass_price":{
+0500: "type":"number","exclusiveMinimum":0,"description":"Maximum day 
+0540: pass price in AED. Clubs 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: whose price is on request are excluded when set."},"amenities":{
+0040: "type":"array","items":{"type":"string","enum":["pool","kids_are
+0080: a","cabanas","beach_bar","pool_bar","spa","water_sports","valet_
+00c0: parking","wifi","dj_live_music","adults_only_area","vip_area","r
+0100: estaurant","showers","lockers"]},"maxItems":5,"description":"Onl
+0140: y clubs that list all of these amenities."},"limit":{"type":"int
+0180: eger","minimum":1,"maximum":50,"default":20,"description":"Numbe
+01c0: r of results per page, 1 to 50. Default 20."},"offset":{"type":"
+0200: integer","minimum":0,"default":0,"description":"Number of result
+0240: s to skip, for pagination. Default 0."}},"additionalProperties":
+0280: false,"$schema":"http://json-schema.org/draft-07/schema#","requi
+02c0: red":[]},"annotations":{"title":"Search beach clubs","readOnlyHi
+0300: nt":true,"destructiveHint":false,"idempotentHint":true,"openWorl
+0340: dHint":false},"execution":{"taskSupport":"forbidden"},"outputSch
+0380: ema":{"type":"object","properties":{"results":{"type":"array","i
+03c0: tems":{"type":"object","properties":{"url":{"type":"string","des
+0400: cription":"The club's BeachClubs.ae page."},"cta":{"type":"objec
+0440: t","properties":{"label":{"type":"string"},"url":{"type":"string
+0480: "}},"required":["label","url"],"additionalProperties":false,"des
+04c0: cription":"Primary link: BeachClubs.ae booking section for insta
+0500: nt-book clubs, else the BeachClubs.ae page."},"id":{"type":"stri
+0540: ng"},"name":{"type":"stri
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ng"},"emirate":{"type":["string","null"]},"area":{"type":["strin
+0040: g","null"]},"hotel_name":{"type":["string","null"]},"headline":{
+0080: "type":["string","null"]},"day_pass_price_aed":{"type":["number"
+00c0: ,"null"]},"price_note":{"type":["string","null"]},"family_access
+0100: ":{"anyOf":[{"type":"string","enum":["family-friendly","partial"
+0140: ,"adults-only"]},{"type":"null"}]},"family_friendly":{"type":["b
+0180: oolean","null"]},"family_friendly_source":{"type":"string","enum
+01c0: ":["listing","child_policy","unknown"]},"child_policy":{"type":[
+0200: "string","null"]},"temporarily_closed":{"type":"boolean"},"insta
+0240: nt_book":{"type":"boolean"},"beachclubs_booking_url":{"type":["s
+0280: tring","null"]}},"required":["url","cta","id","name","emirate","
+02c0: area","hotel_name","headline","day_pass_price_aed","price_note",
+0300: "family_access","family_friendly","family_friendly_source","chil
+0340: d_policy","temporarily_closed","instant_book","beachclubs_bookin
+0380: g_url"],"additionalProperties":false}},"total":{"type":"integer"
+03c0: },"offset":{"type":"integer"},"limit":{"type":"integer"},"next_o
+0400: ffset":{"anyOf":[{"type":"integer"},{"type":"null"}]},"message":
+0440: {"type":["string","null"]},"suggestions":{"type":"array","items"
+0480: :{"type":"object","properties":{"name":{"type":"string"},"url":{
+04c0: "type":"string"},"cta":{"type":"object","properties":{"label":{"
+0500: $ref":"#/properties/results/items/properties/cta/properties/labe
+0540: l"},"url":{"$ref":"#/prop
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: erties/results/items/properties/cta/properties/url"}},"required"
+0040: :["label","url"],"additionalProperties":false}},"required":["nam
+0080: e","url","cta"],"additionalProperties":false}},"applied_filters"
+00c0: :{"type":"object","properties":{"text":{"type":["string","null"]
+0100: },"emirate":{"type":["string","null"]},"family_friendly":{"type"
+0140: :["boolean","null"]},"amenities":{"type":"array","items":{"type"
+0180: :"string"}},"max_day_pass_price":{"type":["number","null"]},"sor
+01c0: t":{"type":"string"}},"required":["text","emirate","family_frien
+0200: dly","amenities","max_day_pass_price","sort"],"additionalPropert
+0240: ies":false}},"required":["results","total","offset","limit","nex
+0280: t_offset","message","suggestions","applied_filters"],"additional
+02c0: Properties":false,"$schema":"http://json-schema.org/draft-07/sch
+0300: ema#"}},{"name":"get_beach_club","title":"Get beach club details
+0340: ","description":"Returns public details for one beach club in th
+0380: e United Arab Emirates, looked up by id or by name (typo toleran
+03c0: t): BeachClubs.ae page and primary call-to-action link, descript
+0400: ion, location, pricing options in AED (day passes, cabanas, pack
+0440: ages), amenities, family suitability, policies and opening hours
+0480: .","inputSchema":{"type":"object","properties":{"id":{"type":"st
+04c0: ring","format":"uuid","description":"Beach club id (UUID)."},"na
+0500: me":{"type":"string","minLength":2,"maxLength":200,"description"
+0540: :"Club name, used when no
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  id is given. Typo tolerant."}},"additionalProperties":false,"$s
+0040: chema":"http://json-schema.org/draft-07/schema#","required":[]},
+0080: "annotations":{"title":"Get beach club details","readOnlyHint":t
+00c0: rue,"destructiveHint":false,"idempotentHint":true,"openWorldHint
+0100: ":false},"execution":{"taskSupport":"forbidden"},"outputSchema":
+0140: {"type":"object","properties":{"club":{"anyOf":[{"type":"object"
+0180: ,"properties":{"url":{"type":"string"},"cta":{"type":"object","p
+01c0: roperties":{"label":{"type":"string"},"url":{"type":"string"}},"
+0200: required":["label","url"],"additionalProperties":false},"id":{"t
+0240: ype":"string"},"name":{"type":"string"},"family_access":{"anyOf"
+0280: :[{"type":"string","enum":["family-friendly","partial","adults-o
+02c0: nly"]},{"type":"null"}]},"family_friendly":{"type":["boolean","n
+0300: ull"]},"child_policy":{"type":["string","null"]}},"required":["u
+0340: rl","cta","id","name","family_access","family_friendly","child_p
+0380: olicy"],"additionalProperties":true},{"type":"null"}]},"message"
+03c0: :{"type":["string","null"]},"suggestions":{"type":"array","items
+0400: ":{"type":"string"}}},"required":["club","message","suggestions"
+0440: ],"additionalProperties":false,"$schema":"http://json-schema.org
+0480: /draft-07/schema#"}},{"name":"list_events","title":"List beach c
+04c0: lub events","description":"Lists published upcoming events at be
+0500: ach clubs in the United Arab Emirates (brunches, ladies' days, p
+0540: arties, live music) with 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: Dubai local times, ticket prices and the BeachClubs.ae event pag
+0040: e link. Paginated.","inputSchema":{"type":"object","properties":
+0080: {"from":{"type":"string","maxLength":40,"description":"Start of 
+00c0: the date range: YYYY-MM-DD (Dubai date) or an ISO timestamp. Def
+0100: aults to now."},"to":{"type":"string","maxLength":40,"descriptio
+0140: n":"End of the date range, inclusive: YYYY-MM-DD (Dubai date) or
+0180:  an ISO timestamp."},"emirate":{"type":"string","maxLength":50,"
+01c0: description":"Emirate filter. Accepts names, abbreviations (DXB,
+0200:  AD, RAK, ...) and Arabic names."},"beach_club_id":{"type":"stri
+0240: ng","format":"uuid","description":"Beach club id (UUID) to limit
+0280:  events to one club."},"limit":{"type":"integer","minimum":1,"ma
+02c0: ximum":50,"default":20,"description":"Number of events per page,
+0300:  1 to 50. Default 20."},"offset":{"type":"integer","minimum":0,"
+0340: default":0,"description":"Number of events to skip, for paginati
+0380: on. Default 0."}},"additionalProperties":false,"$schema":"http:/
+03c0: /json-schema.org/draft-07/schema#","required":[]},"annotations":
+0400: {"title":"List beach club events","readOnlyHint":true,"destructi
+0440: veHint":false,"idempotentHint":true,"openWorldHint":false},"exec
+0480: ution":{"taskSupport":"forbidden"},"outputSchema":{"type":"objec
+04c0: t","properties":{"results":{"type":"array","items":{"type":"obje
+0500: ct","properties":{"event_url":{"type":"string"},"cta":{"type":"o
+0540: bject","properties":{"lab
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: el":{"type":"string"},"url":{"type":"string"}},"required":["labe
+0040: l","url"],"additionalProperties":false},"id":{"type":"string"},"
+0080: title":{"type":"string"}},"required":["event_url","cta","id","ti
+00c0: tle"],"additionalProperties":true}},"total":{"type":"integer"},"
+0100: offset":{"type":"integer"},"limit":{"type":"integer"},"next_offs
+0140: et":{"anyOf":[{"type":"integer"},{"type":"null"}]},"message":{"t
+0180: ype":["string","null"]}},"required":["results","total","offset",
+01c0: "limit","next_offset","message"],"additionalProperties":false,"$
+0200: schema":"http://json-schema.org/draft-07/schema#"}},{"name":"req
+0240: uest_booking_enquiry","title":"Request a booking enquiry","descr
+0280: iption":"Sends a booking enquiry for a beach club in the United 
+02c0: Arab Emirates to the BeachClubs.ae team, who reply to the guest 
+0300: by email. An enquiry is not a confirmed booking. Requires the gu
+0340: est's name, email, visit date, number of guests and acceptance o
+0380: f the BeachClubs.ae terms of service and privacy policy.","input
+03c0: Schema":{"type":"object","properties":{"club_id":{"type":"string
+0400: ","format":"uuid","description":"Beach club id (UUID)."},"club_n
+0440: ame":{"type":"string","minLength":2,"maxLength":200,"description
+0480: ":"Beach club name, used when no club_id is given. Typo tolerant
+04c0: ."},"visit_date":{"type":"string","maxLength":20,"description":"
+0500: Planned visit date, YYYY-MM-DD, today (Dubai time) or later."},"
+0540: guests":{"type":"integer"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"description":"Number of guests, 1 to 30."},"name":{"type":"str
+0040: ing","maxLength":200,"description":"Guest's full name."},"email"
+0080: :{"type":"string","maxLength":300,"description":"Guest's email a
+00c0: ddress; the BeachClubs.ae team replies here."},"phone":{"type":"
+0100: string","maxLength":60,"description":"Guest's phone number, opti
+0140: onal."},"message":{"type":"string","maxLength":1000,"description
+0180: ":"Optional message, up to 1000 characters (for example seating 
+01c0: preference or occasion)."},"agreed_to_terms":{"type":"boolean","
+0200: description":"Must be true: the guest accepts the BeachClubs.ae 
+0240: terms of service and privacy policy."}},"required":["visit_date"
+0280: ,"guests","name","email","agreed_to_terms"],"additionalPropertie
+02c0: s":false,"$schema":"http://json-schema.org/draft-07/schema#"},"a
+0300: nnotations":{"title":"Request a booking enquiry","readOnlyHint":
+0340: false,"destructiveHint":false,"idempotentHint":false,"openWorldH
+0380: int":true},"execution":{"taskSupport":"forbidden"},"outputSchema
+03c0: ":{"type":"object","properties":{"status":{"type":"string","enum
+0400: ":["received","rejected"]},"reference":{"type":"string"},"next_s
+0440: teps":{"type":"string"},"club":{"type":"object","properties":{"n
+0480: ame":{"type":"string"},"url":{"type":"string"}},"required":["nam
+04c0: e","url"],"additionalProperties":false},"cta":{"type":"object","
+0500: properties":{"label":{"type":"string"},"url":{"type":"string"}},
+0540: "required":["label","url"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....a
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 336 bytes (0x150)
+0000: ],"additionalProperties":false},"terms_url":{"type":"string"},"p
+0040: rivacy_url":{"type":"string"},"errors":{"type":"array","items":{
+0080: "type":"string"}},"suggestions":{"type":"array","items":{"type":
+00c0: "string"}}},"required":["status"],"additionalProperties":false,"
+0100: $schema":"http://json-schema.org/draft-07/schema#"}}]},"jsonrpc"
+0140: :"2.0","id":2}..
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

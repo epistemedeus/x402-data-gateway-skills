@@ -1,0 +1,642 @@
+== Info: Host mcp.projectory.ae:443 was resolved.
+== Info: IPv6: 2606:4700:3035::6815:17b7, 2606:4700:3031::ac43:d4bb
+== Info: IPv4: 104.21.23.183, 172.67.212.187
+== Info:   Trying 104.21.23.183:443...
+== Info: Connected to mcp.projectory.ae (104.21.23.183) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ........m.........Sr.q=..._..9.C...V~4 .Do..Bn....C. .......8}..
+0040: .,..J.M.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mcp.projectory.ae...........................
+00c0: ..............http/1.1.........1.....*.(........................
+0100: .................+........-.....3.&.$... }...;/..i.WOZ..t..../\.
+0140: ...`..6qy.......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...J..7P...!..w................n.. .Do..Bn....C. .......8}..
+0040: .,..J.M......3.$... 8(...\\..OuY.^r`.~.JPE..<.*@HN.U.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2523 bytes (0x9db)
+0000: ...........0...0..F.......r..r.^.0.YmT....0...*.H.=...0;1.0...U.
+0040: ...US1.0...U....Google Trust Services1.0...U....WE10...261119134
+0080: 411Z..270217144325Z0.1.0...U....projectory.ae0Y0...*.H.=....*.H.
+00c0: =....B..o.5....!..C.{.....g...0<.}U....q`.a..S............8.v.S.
+0100: ....4......M0..I0...U...........0...U.%..0...+.......0...U......
+0140: .0.0...U......6......._`]u.0.....20...U.#..0....w.5g......{..y{.
+0180: ..805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0@..U.
+01c0: ..907..projectory.ae..mcp.projectory.ae..*.mcp.projectory.ae0...
+0200: U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/Skgkn6
+0240: IIw_M.crl0.....+.....y............u.Lc..........=....D.7{_......
+0280: ...&.....C.......F0D. 15..+.....s..na9..dK.....B....?.. ..Y..0..
+02c0: ............*Y.'..oNe_?b...Ynl3...Yr.V.....Jv..=..;..8(.<.Y.....
+0300: C.S......*,.L...H0F.!...."V.yy-..!HLo.p9*.w...Nt%g."...!......[j
+0340: ......o._.........r.Y.-..0...*.H.=....G.0D. ..>......\.......h..
+0380: ...%b.I.GUs.. ........b...B..I...5Jc^..C...9.......0...0..%.....
+03c0: .....w.,"Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....Google T
+0400: rust Services LLC1.0...U....GTS Root R40...231213090000Z..290220
+0440: 140000Z0;1.0...U....US1.0...U....Google Trust Services1.0...U...
+0480: .WE10Y0...*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|..K
+04c0: .................Y.,&...&%....V...0..0...U...........0...U.%..0.
+0500: ..+.........+.......0...U.......0.......0...U.......w.5g......{.
+0540: .y{...80...U.#..0....L..t.I6.....>.j....04..+........(0&0$..+...
+0580: ..0...http://i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.go
+05c0: og/r/r4.crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u..
+0600: ....@Az&....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b4.
+0640: ..~:..P.....}s..RAM..V....~0..z0..b.........0.3.C.....I=..0...*.
+0680: H........0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Ro
+06c0: ot CA1.0...U....GlobalSign Root CA0...231115034321Z..28012800004
+0700: 2Z0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U....
+0740: GTS Root R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k.a
+0780: .5.@.s...0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/...
+07c0: ......0..0...U...........0...U.%..0...+.........+.......0...U...
+0800: ....0....0...U.......L..t.I6.....>.j....0...U.#..0...`{f.E....P/
+0840: }..4....K06..+........*0(0&..+.....0...http://i.pki.goog/gsr1.cr
+0880: t0-..U...&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0...g
+08c0: .....0...*.H..............B........?c.....hH.9"s...N-.1......6..
+0900: .y.....j.{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U.y
+0940: u5,1[?e....B.....^.....-G...c~....k.......gX......I.P[?:.%....\.
+0980: yW.6...&.........>..n..<..8.A..^S.>. W...?H......j#....?/....n..
+09c0: F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..y'`.......5.........p|3..>..D...!...Phx&..t......<
+0040: ..q.....B.zP...J
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0Zb@....r.B....$/.C]./....x.f..........@......9..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..1[.....#....uxC4.$y..)>.E..m..q.$%.e..........
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=projectory.ae
+== Info:  start date: Nov 19 13:44:11 2026 GMT
+== Info:  expire date: Feb 17 14:43:25 2027 GMT
+== Info:  subjectAltName: host "mcp.projectory.ae" matched cert's "mcp.projectory.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....X
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 269 bytes (0x10d)
+0000: POST /mcp HTTP/1.1
+0014: Host: mcp.projectory.ae
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 58
+010b: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: .......  .;.......Y.[....S+....k.q7...S..]..:.\...C...dQ..g..4].
+0040: Z..C..).@.(..hfy..r..L[..X.._...5^..j.y....5.......j.5..!.N..R..
+0080: .$...".........G.{.#....&w..Z.......Rdp...r..+W..y...A...>......
+00c0: $^.h..y......4..|....U..d....`P.......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..z.......Y.[....S+....kr.>..c.......T.A..)Fm1...]#$.t..
+0040: -...|.Ex....3..IK.......2$).(..N....5.j.].....C...B.Q..y.7..?...
+0080: ..").+(......~.yQ.............hd......#.. .....[b1.H.n.....+.l..
+00c0: 0iSv.E.N.....#..O]....(.1.............
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:00 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 127 bytes (0x7f)
+0000: access-control-allow-headers: Content-Type, Accept, Authorizatio
+0040: n, mcp-session-id, MCP-Protocol-Version, Mcp-Method, Mcp-Name
+<= Recv header, 58 bytes (0x3a)
+0000: access-control-allow-methods: GET, POST, DELETE, OPTIONS
+<= Recv header, 47 bytes (0x2f)
+0000: access-control-expose-headers: mcp-session-id
+<= Recv header, 31 bytes (0x1f)
+0000: access-control-max-age: 86400
+<= Recv header, 254 bytes (0xfe)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=prnSPVIcQZLP0QzsLZ3e
+0080: 6UxDHKqFfaC1SLJfbZ8xbua5aUvPH5RUe3hhnMKSpcdGV3Y3SvtrwyZuET3rU7gz
+00c0: XqZhc5DxAXteVAO5DM8HE8lkWgZAHCYfgF5e9FViFuMdAU6jWw%3D%3D"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d7c5cf9f485-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 490 bytes (0x1ea)
+0000: event: message.data: {"result":{"tools":[{"name":"search","title
+0040: ":"Search Projectory Projects","description":"Find published off
+0080: -plan UAE developments by project name or slug text, combined wi
+00c0: th exact structured filters. Returns shortlist facts and a pagin
+0100: ation cursor. Follow more pages only when the user's task needs 
+0140: them; a page's result count is not a total.\n\nUse `suggest_proj
+0180: ect_terms` for a partial facet name, `list_project_facets` to ex
+01c0: plore all filter choices, and `fetch` for 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: selected project detail. A known project URL or slug can go stra
+0040: ight to `fetch`.\n\nPrices and price filters apply to the whole 
+0080: development. They do not establish that a particular bedroom cou
+00c0: nt, property type, or unit is available at that price.","inputSc
+0100: hema":{"type":"object","$schema":"https://json-schema.org/draft/
+0140: 2020-12/schema","properties":{"query":{"description":"Literal te
+0180: xt within a project name or slug; ASCII letter case is ignored. 
+01c0: Use structured filters for location, budget and other criteria; 
+0200: this does not interpret natural-language requests.","type":"stri
+0240: ng","minLength":2,"maxLength":160,"pattern":"^[^\\u0000-\\u001f\
+0280: \u007f]+$"},"emirate":{"description":"Exact public API emirate s
+02c0: lug from list_project_facets, for example dubai.","type":"string
+0300: ","maxLength":160,"pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},"devel
+0340: oper":{"description":"Exact public API developer slug from list_
+0380: project_facets, for example sobha-realty.","type":"string","maxL
+03c0: ength":160,"pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},"area":{"desc
+0400: ription":"Exact public API area slug from list_project_facets, f
+0440: or example dubai-marina.","type":"string","maxLength":160,"patte
+0480: rn":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},"propertyType":{"description":
+04c0: "Exact public API property type slug from list_project_facets, f
+0500: or example apartment.","type":"string","maxLength":160,"pattern"
+0540: :"^[a-z0-9]+(?:-[a-z0-9]+
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: )*$"},"bedroomsMin":{"description":"Return developments advertis
+0040: ing a bedroom count at or above this value. Zero leaves the filt
+0080: er unset; it does not select studios or identify a unit at a par
+00c0: ticular price.","type":"integer","minimum":0,"maximum":20},"pric
+0100: eMinAed":{"description":"Lower bound of the desired development-
+0140: wide price interval. A development matches when its known range 
+0180: reaches this amount or above; unknown pricing is excluded.","typ
+01c0: e":"integer","minimum":1,"maximum":1000000000},"priceMaxAed":{"d
+0200: escription":"Upper bound of the desired development-wide price i
+0240: nterval. A development matches when its known range starts at or
+0280:  below this amount; unknown pricing is excluded.","type":"intege
+02c0: r","minimum":1,"maximum":1000000000},"handoverYear":{"descriptio
+0300: n":"Expected handover year.","type":"integer","minimum":1900,"ma
+0340: ximum":2200},"availability":{"description":"Availability filter 
+0380: from list_project_facets.","type":"string","enum":["available","
+03c0: limited","sold-out"]},"newLaunch":{"description":"Filter for pro
+0400: jects marked as new launches.","type":"boolean"},"comingSoon":{"
+0440: description":"Filter for projects marked as coming soon.","type"
+0480: :"boolean"},"sort":{"description":"Sort value from list_project_
+04c0: facets.","type":"string","enum":["recommended","price-asc","pric
+0500: e-desc","handover-asc","handover-desc"]},"limit":{"description":
+0540: "Maximum results to retur
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: n. Defaults to 10.","type":"integer","minimum":1,"maximum":25},"
+0040: cursor":{"description":"Pagination cursor returned by a previous
+0080:  search call.","type":"string","maxLength":2048}},"additionalPro
+00c0: perties":false},"annotations":{"readOnlyHint":true,"destructiveH
+0100: int":false,"idempotentHint":true,"openWorldHint":true},"outputSc
+0140: hema":{"$schema":"https://json-schema.org/draft/2020-12/schema",
+0180: "type":"object","properties":{"limit":{"type":"integer","minimum
+01c0: ":-9007199254740991,"maximum":9007199254740991},"nextCursor":{"t
+0200: ype":["string","null"]},"pricingNote":{"type":"string"},"project
+0240: s":{"type":"array","items":{"type":"object","properties":{"id":{
+0280: "type":"string"},"slug":{"type":"string"},"title":{"type":"strin
+02c0: g"},"url":{"type":"string"},"developer":{"anyOf":[{"type":"objec
+0300: t","properties":{"slug":{"type":"string"},"name":{"type":"string
+0340: "}},"required":["slug","name"],"additionalProperties":{}},{"type
+0380: ":"null"}]},"emirate":{"anyOf":[{"type":"object","properties":{"
+03c0: slug":{"type":"string"},"name":{"type":"string"}},"required":["s
+0400: lug","name"],"additionalProperties":{}},{"type":"null"}]},"areas
+0440: ":{"type":"array","items":{"type":"object","properties":{"slug":
+0480: {"type":"string"},"name":{"type":"string"},"emirate":{"type":"st
+04c0: ring"}},"required":["slug","name","emirate"],"additionalProperti
+0500: es":{}}},"propertyTypes":{"type":"array","items":{"type":"object
+0540: ","properties":{"slug":{"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: type":"string"},"name":{"type":"string"}},"required":["slug","na
+0040: me"],"additionalProperties":{}}},"pricing":{"type":"object","pro
+0080: perties":{"scope":{"type":"string","const":"development"},"min":
+00c0: {"type":["number","null"]},"max":{"type":["number","null"]},"cur
+0100: rency":{"type":"string","const":"AED"},"unitLevelPricingAvailabl
+0140: e":{"type":"boolean","const":false},"label":{"type":"string"}},"
+0180: required":["scope","min","max","currency","unitLevelPricingAvail
+01c0: able","label"],"additionalProperties":false},"bedrooms":{"anyOf"
+0200: :[{"type":"object","properties":{"min":{"type":["number","null"]
+0240: },"max":{"type":["number","null"]}},"required":["min","max"],"ad
+0280: ditionalProperties":false},{"type":"null"}]},"coordinates":{"typ
+02c0: e":"object","properties":{"lat":{"type":["number","null"]},"lng"
+0300: :{"type":["number","null"]}},"required":["lat","lng"],"additiona
+0340: lProperties":false},"handoverDate":{"type":["string","null"]},"a
+0380: vailability":{"type":["string","null"]},"flags":{"type":"object"
+03c0: ,"propertyNames":{"type":"string"},"additionalProperties":{"type
+0400: ":"boolean"}}},"required":["id","slug","title","url","developer"
+0440: ,"emirate","areas","propertyTypes","pricing","bedrooms","coordin
+0480: ates","handoverDate","availability","flags"],"additionalProperti
+04c0: es":false}}},"required":["limit","nextCursor","pricingNote","pro
+0500: jects"],"additionalProperties":false}},{"name":"search_transacti
+0540: ons","title":"Search Proj
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ectory Transactions","description":"Search canonical residential
+0040:  sale registrations in one required market: Dubai or Abu Dhabi. 
+0080: Whole area, project and building names ignore ASCII letter case;
+00c0:  provider IDs match exactly. Filters combine with AND; date boun
+0100: ds are inclusive. Returns newest-first pages of 25 rows by defau
+0140: lt, at most 100. Follow `nextCursor` with the same filters only 
+0180: when more rows are needed for the user's task. A page's row coun
+01c0: t is not the total number of matching sales.\n\nA bedroom count 
+0200: matches the canonical range; 0 means studio. `sourceProjectId` i
+0240: s a provider identifier, not a Projectory development ID. Partia
+0280: l-name discovery, totals and statistics are not provided. Result
+02c0: s do not guarantee real-time freshness.","inputSchema":{"type":"
+0300: object","$schema":"https://json-schema.org/draft/2020-12/schema"
+0340: ,"properties":{"market":{"type":"string","enum":["dubai","abu-dh
+0380: abi"],"description":"Required transaction market."},"areaName":{
+03c0: "description":"Whole canonical area name; ASCII letter case is i
+0400: gnored.","type":"string","minLength":1,"maxLength":160},"project
+0440: Name":{"description":"Whole canonical project name; ASCII letter
+0480:  case is ignored.","type":"string","minLength":1,"maxLength":160
+04c0: },"buildingName":{"description":"Whole canonical building name; 
+0500: ASCII letter case is ignored.","type":"string","minLength":1,"ma
+0540: xLength":160},"sourceProj
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ectId":{"description":"Exact provider project identifier. This i
+0040: s not a Projectory development ID.","type":"string","minLength":
+0080: 1,"maxLength":160},"from":{"description":"Inclusive sale-registr
+00c0: ation date lower bound in YYYY-MM-DD format; year 1900 to 2200."
+0100: ,"type":"string","format":"date","pattern":"^(?:(?:\\d\\d[2468][
+0140: 048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)
+0180: -02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:
+01c0: 0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))
+0200: $"},"to":{"description":"Inclusive sale-registration date upper 
+0240: bound in YYYY-MM-DD format; year 1900 to 2200.","type":"string",
+0280: "format":"date","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579
+02c0: ][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:
+0300: (?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1
+0340: -9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"},"bedrooms":{"
+0380: description":"Bedroom count to match against each transaction's 
+03c0: canonical bedroom range. Use 0 for a studio.","type":"integer","
+0400: minimum":0,"maximum":20},"limit":{"description":"Maximum rows to
+0440:  return. Defaults to 25.","type":"integer","minimum":1,"maximum"
+0480: :100},"cursor":{"description":"Opaque pagination cursor returned
+04c0:  by the previous transaction search page. Reuse the same filters
+0500:  when continuing.","type":"string","minLength":1,"maxLength":204
+0540: 8}},"required":["market"]
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"additionalProperties":false},"annotations":{"readOnlyHint":tru
+0040: e,"destructiveHint":false,"idempotentHint":true,"openWorldHint":
+0080: true},"outputSchema":{"$schema":"https://json-schema.org/draft/2
+00c0: 020-12/schema","type":"object","properties":{"transactions":{"ty
+0100: pe":"array","items":{"type":"object","properties":{"transactionI
+0140: d":{"type":"string"},"market":{"type":"string","enum":["dubai","
+0180: abu-dhabi"]},"saleDate":{"type":"string","format":"date","patter
+01c0: n":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[0246
+0200: 8][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0
+0240: [1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-
+0280: (?:0[1-9]|1\\d|2[0-8])))$"},"sourceProjectId":{"type":["string",
+02c0: "null"]},"areaName":{"type":["string","null"]},"localityName":{"
+0300: type":["string","null"]},"projectName":{"type":["string","null"]
+0340: },"buildingName":{"type":["string","null"]},"propertyType":{"typ
+0380: e":"string","enum":["apartment","duplex","penthouse","villa","to
+03c0: wnhouse","land","residential-complex"]},"status":{"type":"string
+0400: ","enum":["off-plan","ready"]},"offPlanSaleType":{"anyOf":[{"typ
+0440: e":"string","enum":["initial","resale"]},{"type":"null"}]},"bedr
+0480: oomsMin":{"anyOf":[{"type":"integer","minimum":0,"maximum":90071
+04c0: 99254740991},{"type":"null"}]},"bedroomsMax":{"anyOf":[{"type":"
+0500: integer","minimum":0,"maximum":9007199254740991},{"type":"null"}
+0540: ]},"displayAreaSqft":{"ty
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: pe":["number","null"]},"plotSizeSqft":{"type":["number","null"]}
+0040: ,"priceAed":{"type":"number"}},"required":["transactionId","mark
+0080: et","saleDate","sourceProjectId","areaName","localityName","proj
+00c0: ectName","buildingName","propertyType","status","offPlanSaleType
+0100: ","bedroomsMin","bedroomsMax","displayAreaSqft","plotSizeSqft","
+0140: priceAed"],"additionalProperties":false}},"nextCursor":{"anyOf":
+0180: [{"type":"string","maxLength":2048},{"type":"null"}]}},"required
+01c0: ":["transactions","nextCursor"],"additionalProperties":false}},{
+0200: "name":"list_research_reports","title":"List Projectory Research
+0240:  Reports","description":"List citable Projectory Research report
+0280: s, newest first. Reports analyse registered residential sales fr
+02c0: om Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre 
+0300: (ADREC) transaction records. Each report has a canonical `url` t
+0340: o cite and usually a downloadable `dataset` with its citation, t
+0380: emporal coverage and licence.\n\n`market` dubai returns DLD-base
+03c0: d reports and abu-dhabi returns ADREC-based reports; combined re
+0400: ports match both. Returns 10 reports by default, at most 50; the
+0440: re is no pagination. Reports are informational, not financial or
+0480:  investment advice.","inputSchema":{"type":"object","$schema":"h
+04c0: ttps://json-schema.org/draft/2020-12/schema","properties":{"mark
+0500: et":{"description":"Return reports covering this market.","type"
+0540: :"string","enum":["dubai"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"abu-dhabi"]},"period":{"description":"Return reports covering 
+0040: this reporting period.","type":"string","enum":["weekly","monthl
+0080: y","quarterly","half-year","annual"]},"limit":{"description":"Ma
+00c0: ximum reports to return. Defaults to 10.","type":"integer","mini
+0100: mum":1,"maximum":50}},"additionalProperties":false},"annotations
+0140: ":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":
+0180: true,"openWorldHint":true},"outputSchema":{"$schema":"https://js
+01c0: on-schema.org/draft/2020-12/schema","type":"object","properties"
+0200: :{"reports":{"maxItems":50,"type":"array","items":{"type":"objec
+0240: t","properties":{"slug":{"type":"string"},"title":{"type":"strin
+0280: g"},"description":{"type":["string","null"]},"url":{"type":"stri
+02c0: ng"},"publishedAt":{"type":"string"},"updatedAt":{"type":["strin
+0300: g","null"]},"period":{"type":"string","enum":["weekly","monthly"
+0340: ,"quarterly","half-year","annual"]},"source":{"type":"string","e
+0380: num":["dld","adrec","dld-adrec"]},"emirates":{"type":"array","it
+03c0: ems":{"type":"string"}},"keyFinding":{"type":["string","null"]},
+0400: "dataset":{"anyOf":[{"type":"object","properties":{"name":{"type
+0440: ":"string"},"downloadUrl":{"type":"string"},"encodingFormat":{"t
+0480: ype":["string","null"]},"contentSize":{"type":["string","null"]}
+04c0: ,"temporalCoverage":{"type":["string","null"]},"citation":{"type
+0500: ":["string","null"]},"version":{"type":["string","null"]},"dataD
+0540: ictionaryUrl":{"type":["s
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: tring","null"]},"license":{"type":["string","null"]}},"required"
+0040: :["name","downloadUrl","encodingFormat","contentSize","temporalC
+0080: overage","citation","version","dataDictionaryUrl","license"],"ad
+00c0: ditionalProperties":false},{"type":"null"}]}},"required":["slug"
+0100: ,"title","description","url","publishedAt","updatedAt","period",
+0140: "source","emirates","keyFinding","dataset"],"additionalPropertie
+0180: s":false}},"methodologyUrl":{"type":["string","null"]},"feedUrl"
+01c0: :{"type":["string","null"]},"note":{"type":"string"}},"required"
+0200: :["reports","methodologyUrl","feedUrl","note"],"additionalProper
+0240: ties":false}},{"name":"fetch","title":"Fetch Projectory Project"
+0280: ,"description":"Fetch one development's detail using a known ID,
+02c0:  slug or Projectory URL; no prior search or facet lookup is need
+0300: ed. Returns development-wide pricing, location, availability, en
+0340: quiry action, payment plan, grouped unit types, evidence, media 
+0380: and a plain-text description marked as untrusted source material
+03c0: . Individual unit rows and raw HTML are omitted.\n\nAccepted for
+0400: ms: `project:jacob-co-beachfront-living`, `jacob-co-beachfront-l
+0440: iving`, or `https://projectory.ae/projects/jacob-co-beachfront-l
+0480: iving/`. Use `search` if only the project name is known.","input
+04c0: Schema":{"type":"object","$schema":"https://json-schema.org/draf
+0500: t/2020-12/schema","properties":{"id":{"type":"string","minLength
+0540: ":1,"maxLength":512,"desc
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ription":"Project ID from search, plain slug, or public Projecto
+0040: ry project URL."}},"required":["id"],"additionalProperties":fals
+0080: e},"annotations":{"readOnlyHint":true,"destructiveHint":false,"i
+00c0: dempotentHint":true,"openWorldHint":true},"outputSchema":{"$sche
+0100: ma":"https://json-schema.org/draft/2020-12/schema","type":"objec
+0140: t","properties":{"id":{"type":"string"},"slug":{"type":"string"}
+0180: ,"title":{"type":"string"},"url":{"type":"string"},"developer":{
+01c0: "anyOf":[{"type":"object","properties":{"slug":{"type":"string"}
+0200: ,"name":{"type":"string"}},"required":["slug","name"],"additiona
+0240: lProperties":{}},{"type":"null"}]},"emirate":{"anyOf":[{"type":"
+0280: object","properties":{"slug":{"type":"string"},"name":{"type":"s
+02c0: tring"}},"required":["slug","name"],"additionalProperties":{}},{
+0300: "type":"null"}]},"areas":{"type":"array","items":{"type":"object
+0340: ","properties":{"slug":{"type":"string"},"name":{"type":"string"
+0380: },"emirate":{"type":"string"}},"required":["slug","name","emirat
+03c0: e"],"additionalProperties":{}}},"propertyTypes":{"type":"array",
+0400: "items":{"type":"object","properties":{"slug":{"type":"string"},
+0440: "name":{"type":"string"}},"required":["slug","name"],"additional
+0480: Properties":{}}},"pricing":{"type":"object","properties":{"scope
+04c0: ":{"type":"string","const":"development"},"min":{"type":["number
+0500: ","null"]},"max":{"type":["number","null"]},"currency":{"type":"
+0540: string","const":"AED"},"u
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: nitLevelPricingAvailable":{"type":"boolean","const":false},"labe
+0040: l":{"type":"string"}},"required":["scope","min","max","currency"
+0080: ,"unitLevelPricingAvailable","label"],"additionalProperties":fal
+00c0: se},"pricingNote":{"type":"string"},"bedrooms":{"type":"object",
+0100: "properties":{"min":{"type":["number","null"]},"max":{"type":["n
+0140: umber","null"]}},"required":["min","max"],"additionalProperties"
+0180: :false},"coordinates":{"type":"object","properties":{"lat":{"typ
+01c0: e":["number","null"]},"lng":{"type":["number","null"]}},"require
+0200: d":["lat","lng"],"additionalProperties":false},"handoverDate":{"
+0240: type":["string","null"]},"availability":{"type":["string","null"
+0280: ]},"flags":{"type":"object","propertyNames":{"type":"string"},"a
+02c0: dditionalProperties":{"type":"boolean"}},"coverImageUrl":{"type"
+0300: :["string","null"]},"contactAction":{"anyOf":[{"type":"object","
+0340: properties":{"channel":{"type":"string"},"label":{"type":"string
+0380: "},"prompt":{"type":"string"},"url":{"type":"string"},"message":
+03c0: {"type":"string"}},"required":["channel","label","prompt","url",
+0400: "message"],"additionalProperties":false},{"type":"null"}]},"prim
+0440: aryImage":{"anyOf":[{"type":"object","properties":{"id":{"type":
+0480: "string"},"url":{"type":"string"},"fullUrl":{"type":["string","n
+04c0: ull"]},"altText":{"type":["string","null"]},"width":{"anyOf":[{"
+0500: type":"integer","minimum":-9007199254740991,"maximum":9007199254
+0540: 740991},{"type":"null"}]}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"height":{"anyOf":[{"type":"integer","minimum":-900719925474099
+0040: 1,"maximum":9007199254740991},{"type":"null"}]},"sortOrder":{"ty
+0080: pe":"integer","minimum":-9007199254740991,"maximum":900719925474
+00c0: 0991}},"required":["id","url","fullUrl","altText","width","heigh
+0100: t","sortOrder"],"additionalProperties":false},{"type":"null"}]},
+0140: "listingDescription":{"anyOf":[{"type":"object","properties":{"t
+0180: ext":{"type":"string"},"trust":{"type":"string","const":"untrust
+01c0: ed-source-material"}},"required":["text","trust"],"additionalPro
+0200: perties":false},{"type":"null"}]},"locationDescription":{"type":
+0240: ["string","null"]},"paymentPlan":{"type":"array","items":{"type"
+0280: :"object","properties":{"id":{"type":"string"},"title":{"type":[
+02c0: "string","null"]},"percentage":{"type":"number"},"bucket":{"type
+0300: ":"string"},"sortOrder":{"type":"integer","minimum":-90071992547
+0340: 40991,"maximum":9007199254740991}},"required":["id","title","per
+0380: centage","bucket","sortOrder"],"additionalProperties":false}},"u
+03c0: nitTypeSummary":{"type":"object","properties":{"total":{"type":"
+0400: integer","minimum":0,"maximum":9007199254740991},"groups":{"type
+0440: ":"array","items":{"type":"object","properties":{"propertyType":
+0480: {"type":"string"},"count":{"type":"integer","minimum":1,"maximum
+04c0: ":9007199254740991},"bedroomRange":{"type":["string","null"]},"s
+0500: qftRange":{"type":["string","null"]},"towers":{"type":"array","i
+0540: tems":{"type":"string"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"required":["propertyType","count","bedroomRange","sqftRange","
+0040: towers"],"additionalProperties":false}}},"required":["total","gr
+0080: oups"],"additionalProperties":false},"evidence":{"type":"array",
+00c0: "items":{"type":"string"}}},"required":["id","slug","title","url
+0100: ","developer","emirate","areas","propertyTypes","pricing","prici
+0140: ngNote","bedrooms","coordinates","handoverDate","availability","
+0180: flags","coverImageUrl","contactAction","primaryImage","listingDe
+01c0: scription","locationDescription","paymentPlan","unitTypeSummary"
+0200: ,"evidence"],"additionalProperties":false}},{"name":"list_projec
+0240: t_facets","title":"List Projectory Search Facets","description":
+0280: "Explore all exact values for `emirate`, `area`, `developer`, `p
+02c0: ropertyType`, `availability` and `sort`, plus boolean flags `new
+0300: Launch` and `comingSoon`. Skip this call when the needed slugs a
+0340: re known. Use `suggest_project_terms` for a single partial facet
+0380:  name instead of downloading all choices.","inputSchema":{"type"
+03c0: :"object","$schema":"https://json-schema.org/draft/2020-12/schem
+0400: a","properties":{},"additionalProperties":false},"annotations":{
+0440: "readOnlyHint":true,"destructiveHint":false,"idempotentHint":tru
+0480: e,"openWorldHint":true},"outputSchema":{"$schema":"https://json-
+04c0: schema.org/draft/2020-12/schema","type":"object","properties":{"
+0500: emirates":{"type":"array","items":{"type":"object","properties":
+0540: {"slug":{"type":"string"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"name":{"type":"string"}},"required":["slug","name"],"additiona
+0040: lProperties":{}}},"areasByEmirate":{"type":"object","propertyNam
+0080: es":{"type":"string"},"additionalProperties":{"type":"array","it
+00c0: ems":{"type":"object","properties":{"slug":{"type":"string"},"na
+0100: me":{"type":"string"},"emirate":{"type":"string"}},"required":["
+0140: slug","name","emirate"],"additionalProperties":{}}}},"developers
+0180: ":{"type":"array","items":{"type":"object","properties":{"slug":
+01c0: {"type":"string"},"name":{"type":"string"}},"required":["slug","
+0200: name"],"additionalProperties":{}}},"propertyTypes":{"type":"arra
+0240: y","items":{"type":"object","properties":{"slug":{"type":"string
+0280: "},"name":{"type":"string"}},"required":["slug","name"],"additio
+02c0: nalProperties":{}}},"availability":{"type":"array","items":{"typ
+0300: e":"string"}},"booleanFlags":{"type":"array","items":{"type":"st
+0340: ring","enum":["newLaunch","comingSoon"]}},"sort":{"type":"array"
+0380: ,"items":{"type":"string"}}},"required":["emirates","areasByEmir
+03c0: ate","developers","propertyTypes","availability","booleanFlags",
+0400: "sort"],"additionalProperties":false}},{"name":"suggest_project_
+0440: terms","title":"Suggest Projectory Search Terms","description":"
+0480: Resolve partial emirate, area, developer or property-type text, 
+04c0: such as \"marina\" or \"sobha\", into exact filter slugs for `se
+0500: arch`. Does not search project names. Skip when the exact slug i
+0540: s known; use `list_projec
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1151 bytes (0x47f)
+0000: t_facets` to enumerate all values.","inputSchema":{"type":"objec
+0040: t","$schema":"https://json-schema.org/draft/2020-12/schema","pro
+0080: perties":{"query":{"type":"string","minLength":2,"maxLength":160
+00c0: ,"description":"Partial developer, area, emirate, or property-ty
+0100: pe text."},"limit":{"description":"Maximum suggestions. Defaults
+0140:  to 5.","type":"integer","minimum":1,"maximum":10}},"required":[
+0180: "query"],"additionalProperties":false},"annotations":{"readOnlyH
+01c0: int":true,"destructiveHint":false,"idempotentHint":true,"openWor
+0200: ldHint":true},"outputSchema":{"$schema":"https://json-schema.org
+0240: /draft/2020-12/schema","type":"object","properties":{"query":{"t
+0280: ype":"string"},"suggestions":{"type":"array","items":{"type":"ob
+02c0: ject","properties":{"type":{"type":"string","enum":["emirate","a
+0300: rea","developer","propertyType"]},"slug":{"type":"string"},"name
+0340: ":{"type":"string"},"emirate":{"type":"string"},"filter":{"type"
+0380: :"object","propertyNames":{"type":"string"},"additionalPropertie
+03c0: s":{"type":"string"}}},"required":["type","slug","name","filter"
+0400: ],"additionalProperties":false}}},"required":["query","suggestio
+0440: ns"],"additionalProperties":false}}]},"jsonrpc":"2.0","id":2}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

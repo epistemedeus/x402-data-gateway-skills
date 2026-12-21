@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 189,
+  "curl_exit": 0,
+  "curl_writeout": "402 160",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 4262,
+  "body_bytes": 160,
+  "body_sha256": "117bcbab9656bae4fc9dcb15877130b53768b0398e888aa039679f2d4c0b15a6",
+  "content_type": "application/json"
+}

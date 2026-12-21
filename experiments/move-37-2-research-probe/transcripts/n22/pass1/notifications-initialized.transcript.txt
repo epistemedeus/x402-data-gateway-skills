@@ -1,0 +1,53 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 173
+# curl_exit: 0
+# curl_writeout: 202 0
+# url: https://genosys.ae/mcp
+# phase: notifications-initialized
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: genosys.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 202 Accepted
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID
+Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Version
+Access-Control-Max-Age: 86400
+Cache-Control: no-store
+Content-Length: 0
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Matched-Path: /mcp
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::fra1::txhjg-1796243039412-b849bd06705b
+Connection: close
+
+
+
+##### RESPONSE_BODY
+
+
+##### BODY_SHA256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### BODY_BYTES
+0
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

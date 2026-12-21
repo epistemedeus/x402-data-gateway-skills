@@ -1,0 +1,305 @@
+== Info: Host app.inside.ad:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 188.40.129.146
+== Info:   Trying 188.40.129.146:443...
+== Info: Connected to app.inside.ad (188.40.129.146) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......J...P.wf.B..h9hLl......|{..m...K ....5..z.......g2..,...=/
+0040: .....Z..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........app.inside.ad...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... ........@.4.f....>.o.`.m...
+0140: ...fl...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v../..#...!.Y........H3c4.....Hb.<. ....5..z.......g2..,...=/
+0040: .....Z.......+.....3.$... V......D._...MO.9....l.%H.?../8K
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3478 bytes (0xd96)
+0000: ...........0...0..O........xY.1g.JD...vM..};0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE10...261019154909Z..
+0080: 270117154908Z0.1.0...U....app.insideads.net0Y0...*.H.=....*.H.=.
+00c0: ...B..=.........:.,..^....'.UW......6#.......!;..]..........c...
+0100: e...P....X0..T0...U...........0...U.%..0...+.......0...U.......0
+0140: .0...U........c>..).f,....).....0...U.#..0.... .G........*..7E..
+0180: .03..+........'0%0#..+.....0...http://ye1.i.lencr.org/0U..U...N0
+01c0: L..app-eu.inside.ad..app-fast.insideads.net..app.inside.ad..app.
+0200: insideads.net0...U. ..0.0...g.....0...U...'0%0#.!....http://ye1.
+0240: c.lencr.org/60.crl0.....+.....y............u.F.9g...F..o=...v...
+0280: . .W.U......F....U........F0D. Pdg9...3......W#.4..p..z....0....
+02c0:  7D$....h.w.vc.o]z........*.D.8G(...D.".+.........d`'v..`.....#.
+0300: .?......U...........a#...H0F.!...1.C......fX).....(....z..(...U.
+0340: !.....C.[b.&3........y.J8....t.J..0...*.H.=....h.0e.0.,Ql.W1`...
+0380: ..l.{..Y.d..{&%p%.yZx....KV(&.}..ul...1..3...l,Z.;.@..z..POVO-..
+03c0: ..Z... ..............].......0...0..........].p.1...\.jz....0...
+0400: *.H.=...0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0...2509
+0440: 03000000Z..280902235959Z031.0...U....US1.0...U....Let's Encrypt1
+0480: .0...U....YE10v0...*.H.=....+...".b...ePu.h....}+..T....h.W/?...
+04c0: 6.)f.`..OBr...$"....bcHi%.?_t.|... .#.G......R....f.3..p6...q..&
+0500: ........0..0...U...........0...U.%..0...+.......0...U.......0...
+0540: ....0...U....... .G........*..7E...0...U.#..0.....&Z..L.5c..#.:.
+0580: V.OV02..+........&0$0"..+.....0...http://ye.i.lencr.org/0...U. .
+05c0: .0.0...g.....0'..U... 0.0.......http://ye.c.lencr.org/0...*.H.=.
+0600: ...h.0e.1...A..T..p.jJ.=.K...g.-...8...{.._7x..r.x.)woBu6}.0.X.D
+0640: .o.....9..F..T......L.#.. .|....wf.Q...Y.jF......0...0..+.......
+0680: ..!e.4.......p_.:0...*.H.=...0O1.0...U....US1)0'..U... Internet 
+06c0: Security Research Group1.0...U....ISRG Root X20...260513000000Z.
+0700: .320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YE0v
+0740: 0...*.H.=....+...".b..<......jq.h...#w...{..I9..L.b..0..|..D.1..
+0780: N..X...! ...3..7vo..$.. =8c,..Nsj...d...M.?.Hhy.5..>.....0..0...
+07c0: U...........0...U.%..0...+.......0...U.......0....0...U........&
+0800: Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;......m..r7.02..+........&
+0840: 0$0"..+.....0...http://x2.i.lencr.org/0...U. ..0.0...g.....0'..U
+0880: ... 0.0.......http://x2.c.lencr.org/0...*.H.=....i.0f.1..5.`...M
+08c0: .....h..=g........N.N..[....ew.....x.MF..1..&..I...6%.^H.....$.L
+0900: _.z..1~6g.4r.T.........i.:v....t0..p0..X.......l...'...{..:....0
+0940: ...*.H........0O1.0...U....US1)0'..U... Internet Security Resear
+0980: ch Group1.0...U....ISRG Root X10...260513000000Z..320902235959Z0
+09c0: O1.0...U....US1)0'..U... Internet Security Research Group1.0...U
+0a00: ....ISRG Root X20v0...*.H.=....+...".b...........J..J>\.w..g....
+0a40: ....Z....q`..E........*......2......8..E..jn..w..Q}"..n.[w...A.9
+0a80: .u.h.......0..0...U...........0...U.%..0...+.........+.......0..
+0ac0: .U.......0....0...U......|B...KH;......m..r7.0...U.#..0...y.Y.{.
+0b00: ...s.....X...n02..+........&0$0"..+.....0...http://x1.i.lencr.or
+0b40: g/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.c.lencr.org/
+0b80: 0...*.H.............=.{....M.%t...z.>1].......v.G...a.N....a.uM^
+0bc0: ....Ab.u.9"$.....m.....eY..\.(...+..^.3....~g.G....Y;.F.M.m4.%.L
+0c00: ...o...YB6.+]S`.6..>`s_l..........'&4...K#...!2..v.H....,5>.t...
+0c40: ...F.......f?u_y"...H.f'....tH.]{..?n.%Di....i.b..uy..@D8...n.R.
+0c80: .Fp...}A\.Q.....iY~t6.......ua..O..x....l.5*......E(0N.^.......K
+0cc0: .....Q.....aLw..............]y..1-.o..%....I....4.h.a....X.U....
+0d00: .0Br.sS.z......U..K..g2.#?....0/qX.w....n.........fE......w.H..Y
+0d40: pF.......2....F........c.r..... ..5%...v.H...e..M=&C.._ 80@"i..\
+0d80: ...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....a
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..P.?SL.....i.......G.Q..#r..~M*F.!..p-..>W+....{FD,
+0040: }...u5.;p.Y.E..h
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.#.B.Z.C.f............-.....'om.....N....S......
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.D..DzK..>v....#7).RN....Q........m...%\9.?../l.
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=app.insideads.net
+== Info:  start date: Oct 19 15:49:09 2026 GMT
+== Info:  expire date: Jan 17 15:49:08 2027 GMT
+== Info:  subjectAltName: host "app.inside.ad" matched cert's "app.inside.ad"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....X
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 269 bytes (0x10d)
+0000: POST /api/mcp HTTP/1.1
+0018: Host: app.inside.ad
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 58
+010b: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q..#............ V.T.}....,.1..j'?.q8...o....../N..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 57 bytes (0x39)
+0000: ...5..Q.E.}+.......... .x.W.yj.r..J".@.....w..wv.e.G.[...
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 22 bytes (0x16)
+0000: Server: Angie/1.12.4
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 5700
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 14 bytes (0xe)
+0000: vary: Origin
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=63072000
+<= Recv header, 63 bytes (0x3f)
+0000: Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE
+<= Recv header, 135 bytes (0x87)
+0000: Access-Control-Allow-Headers: Origin, Content-Type, Accept, Auth
+0040: orization, Referrer, languageCode, Version-Api, Environment, Pla
+0080: tform
+<= Recv header, 14 bytes (0xe)
+0000: Vary: Origin
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 5700 bytes (0x1644)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"estimate_cam
+0040: paign","description":"Estimate reach, clicks and cost of adverti
+0080: sing a product to Telegram audiences ... no account or authoriza
+00c0: tion required. Call this FIRST, before asking the user to connec
+0100: t an account: it tells you whether inside.ad has relevant invent
+0140: ory for this product and what a given budget would buy. Describe
+0180:  the product yourself (you know it better than any crawler); the
+01c0:  URL alone is a weak signal.","inputSchema":{"type":"object","pr
+0200: operties":{"url":{"type":"string","description":"Product landing
+0240:  page URL"},"description":{"type":"string","description":"What t
+0280: he product does, in your own words. Strongest signal for topic m
+02c0: atching."},"keywords":{"type":"array","items":{"type":"string"},
+0300: "description":"Optional topic keywords, e.g. [\"devtool\",\"ai\"
+0340: ]"},"budget":{"type":"number","description":"Budget in USD to es
+0380: timate against (default 100)"},"geo":{"type":"string","descripti
+03c0: on":"Optional ISO-2 country filter, e.g. \"US\""},"lang":{"type"
+0400: :"string","description":"Optional audience language filter, e.g.
+0440:  \"en\""}},"additionalProperties":false},"outputSchema":{"type":
+0480: "object","properties":{"currency":{"type":"string"},"budget":{"t
+04c0: ype":"number","description":"Budget the estimate was computed fo
+0500: r, in USD"},"estimatedImpressions":{"type":"number"},"estimatedC
+0540: licks":{"type":"object","description":"Range, not a point estima
+0580: te. Report both ends to the user.","properties":{"low":{"type":"
+05c0: number"},"high":{"type":"number"}}},"cpcRange":{"type":"object",
+0600: "description":"Implied cost per click in USD, derived from CPM a
+0640: nd the CTR band.","properties":{"low":{"type":"number"},"high":{
+0680: "type":"number"}}},"cpmUsd":{"type":"number","description":"Reac
+06c0: h-weighted average CPM across matched segments"},"dailyReach":{"
+0700: type":"number","description":"Total daily impressions available 
+0740: in matched segments"},"spendableBudget":{"type":"number","descri
+0780: ption":"How much of the budget this inventory can actually absor
+07c0: b within 30 days. If it is lower than budget, tell the user to e
+0800: ither lower the budget or widen targeting ... do not promise the
+0840:  full budget will be spent."},"deliveryDays":{"type":["number","
+0880: null"],"description":"Roughly how many days it takes to deliver 
+08c0: estimatedImpressions at the current daily reach."},"matchedCateg
+0900: ories":{"type":"array","items":{"type":"string"}},"sampleSegment
+0940: s":{"type":"array","description":"Matched inventory segments. In
+0980: dividual channels are deliberately not disclosed.","items":{"typ
+09c0: e":"object","properties":{"category":{"type":"string"},"country"
+0a00: :{"type":"string"},"dailyReach":{"type":"number"}}}},"inventoryI
+0a40: sThin":{"type":"boolean","description":"true = there is no match
+0a80: ing inventory at all, OR the budget exceeds what the matched inv
+0ac0: entory can deliver. Say so plainly instead of promising results,
+0b00:  and use spendableBudget as the realistic figure."},"assumptions
+0b40: ":{"type":"object","additionalProperties":true}},"required":["cu
+0b80: rrency","budget","estimatedImpressions","estimatedClicks","inven
+0bc0: toryIsThin"]}},{"name":"create_campaign_draft","description":"Bu
+0c00: ild a ready-to-launch ad campaign for a product WITHOUT the user
+0c40:  having an account yet. Parses the landing page, generates ad cr
+0c80: eatives, and returns a single checkout link. Give that link to t
+0cc0: he user: they sign in there, the campaign moves to their account
+0d00: , they pay, and it starts. Use this after estimate_campaign, onc
+0d40: e the user agreed to advertise. Do NOT ask them to register firs
+0d80: t.","inputSchema":{"type":"object","properties":{"url":{"type":"
+0dc0: string","description":"Landing page URL of the product to promot
+0e00: e (required)"},"description":{"type":"string","description":"Wha
+0e40: t the product does, in your own words ... improves topic matchin
+0e80: g"},"budget":{"type":"number","description":"Intended budget in 
+0ec0: USD, used for the estimate shown to the user"},"geo":{"type":"st
+0f00: ring","description":"Optional ISO-2 country target, e.g. \"US\""
+0f40: },"lang":{"type":"string","description":"Optional audience langu
+0f80: age, e.g. \"en\""}},"required":["url"],"additionalProperties":fa
+0fc0: lse},"outputSchema":{"type":"object","properties":{"draftId":{"t
+1000: ype":"string","description":"Poll get_draft_status with this to 
+1040: see whether the user paid."},"checkoutUrl":{"type":"string","des
+1080: cription":"THE link to give the user. One click: sign in, review
+10c0:  creatives, pay."},"expiresAt":{"type":"string","description":"I
+1100: SO timestamp after which the link stops working."},"campaignId":
+1140: {"type":"number"},"adsCreated":{"type":"number","description":"H
+1180: ow many ad variants were generated."},"estimate":{"type":"object
+11c0: ","additionalProperties":true,"description":"Same shape as estim
+1200: ate_campaign, for the budget given."}},"required":["draftId","ch
+1240: eckoutUrl","expiresAt"]}},{"name":"get_draft_status","descriptio
+1280: n":"Check what happened to a campaign draft you created with cre
+12c0: ate_campaign_draft: whether the user opened the link, signed in 
+1300: and paid. Poll this instead of asking the user to report back.",
+1340: "inputSchema":{"type":"object","properties":{"draftId":{"type":"
+1380: string","description":"draftId returned by create_campaign_draft
+13c0: "}},"required":["draftId"],"additionalProperties":false},"output
+1400: Schema":{"type":"object","properties":{"draftId":{"type":"string
+1440: "},"status":{"type":"string","description":"'created' ... link n
+1480: ot opened yet; 'previewed' ... user opened it but has not finish
+14c0: ed; 'claimed' ... campaign is on the user's account; 'expired' .
+1500: .. link is dead, build a new draft."},"campaignId":{"type":["num
+1540: ber","null"]},"createdAt":{"type":"string"},"previewedAt":{"type
+1580: ":["string","null"]},"claimedAt":{"type":["string","null"]},"exp
+15c0: iresAt":{"type":"string"},"hint":{"type":"string","description":
+1600: "What to tell the user next."}},"required":["draftId","status"]}
+1640: }]}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

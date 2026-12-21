@@ -1,0 +1,469 @@
+== Info: Host laso.finance:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 199.36.158.100
+== Info:   Trying 199.36.158.100:443...
+== Info: Connected to laso.finance (199.36.158.100) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......FF.......>..~..:..K...h... ...1 ...n.d.Y.........Z.......
+0040: ....6...>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........laso.finance................................
+00c0: .........http/1.1.........1.....*.(.............................
+0100: ............+........-.....3.&.$... g...[...+F...x.0..a;.$4U...<
+0140: "..p............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.....*..6...1...7.,.:F`L.d.[..C..A ...n.d.Y.........Z.......
+0040: ....6........+.....3.$... ...s.i.q.Q.y.-...1}{....@c.....~
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 6830 bytes (0x1aae)
+0000: ...........0...0................d@.e..b.].0...*.H........0;1.0..
+0040: .U....US1.0...U....Google Trust Services1.0...U....WR30...261020
+0080: 152910Z..270118162734Z0+1)0'..U... www.giftcards.farmaciasgaleno
+00c0: .cl0.."0...*.H.............0..........4....b.\o,D..C.#.<.-....1.
+0100: .$Pq....._P...^....~.$/B.Y...a...k...J.=@4..X9.Z...5....=.X...y.
+0140: ~......$z)......6.N.sr.Q....hw..~.c.....t@C2U..........B........
+0180: w>@=.......m....S.._@.@4........-....5........&k.".k....0.....Cs
+01c0: ./....q......L..N.......^=-..Y`.^UTU.........0...0...U..........
+0200: .0...U.%..0...+.......0...U.......0.0...U......!E.;.L,.kO.....j.
+0240: ...0...U.#..0...........<Mc.P1$..#.#05..+........)0'0%..+.....0.
+0280: ..http://i.pki.goog/wr3.crt0.....U......0.... www.giftcards.farm
+02c0: aciasgaleno.cl..dev.pappstor.com..app.boost.taxi..refiner.gg..ga
+0300: mbl.fun..restmap.io..signerdemo.caisias.com..www.connectedtribe.
+0340: com..curlsandscissors.co.in..www.sammchale.dev..savemytax.net..c
+0380: oach-anneke.nl..themerida.in..www.impetum.mx..petfi.io..www.echo
+03c0: board.io..printservice.io..laso.finance..frontundfreundlich.de..
+0400: signalprivat.online..insta.vyaparapp.in..bwpsm.engineous.net..ro
+0440: binleber.de..www.physio-dobrea.de..ember.brandongong.org..univer
+0480: sity.wello.jp..goodapp.in..skillbee.org..www.dmak.com.br. rueckz
+04c0: ahlung.mission-personal.de..www.bitwav.org..jtpr.co.uk..plooupre
+0500: mium.ploou.com..sparkr.tech..ferdi.photography..nikomed.hu..blog
+0540: .awsreparaciones.com..lafouleedebussigny.ch..maxmamone.it..editv
+0580: ortex.com..ferzilla.com..auth.mygameplan.ai..www.sglashes.com.au
+05c0: ..changran.autos..bernardozambrano.com..fnfapp.com..www.bernardo
+0600: zambrano.com..eklavyajobs.com..www.chauhanvijay.in..synworks.jp.
+0640: .app.oddysia.com..cadenarthur.me..www.fnfapp.com..globalindustri
+0680: alization.com..misfinanzas.blacki0.com..seo-reviewer.orangeradis
+06c0: h.com..levelfieldsystems.com..www.blreats.com..mybasehabit.com..
+0700: scw.gosselin-moving.com..www.movesforall.com..www.pandom.cl..www
+0740: .hodanwalhadskinclinic.com..platanosalome.com..pedidos.figgoapp.
+0780: com..purpaw.autos..kss.rocks..www.tentetsuten.com..www.platanosa
+07c0: lome.com..www.sorbarikorinene.com..www.aewa.au..love4human.org..
+0800: amania.ca..yugotree.buzz..blocks.zizzlelab.com..mkkfamily.autos.
+0840: .vip.poolbees.com..www.datadrifter.dev..www.changran.autos..leny
+0880: tola.modelosbolivia.com..sirmuel.tecrozon.com..admin.twyfordroun
+08c0: dtable.org..longwen.cfd..user.treinahub.com.br..dev.app.stage.en
+0900: kept.com..www.ramen.im..ankit.app.stage.enkept.com..appwalk.in..
+0940: www.altimaconseil.com..www.newdakshata.com..divyanshu.app.stage.
+0980: enkept.com..arapski.nucleus.ba..www.ciheng.rest..apps.sevengreen
+09c0: .co.id..wordrace.co.za..baocaolamdong.xbot.com.vn..cleander.vive
+0a00: kanand.me..workspace.harisha.co.id..cecast.net.pe..codexlab.co0.
+0a40: ..U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/wr3/EHVL
+0a80: GGRafuE.crl0.....+.....y............v.......S.jJ..WI.....,....d.
+0ac0: ..........Z%:......G0E.!......:....:...vd..^.....s..X}u... 8.E..
+0b00: :.....EN.J..T...Y..0..2.....~....k......I...U...O.0.q.x.........
+0b40: ..Z%>........?.....G0E.!..(...9.~..+.J9.kX....0Z.4..7.E.9. .....
+0b80: 9R|Pz..-H.].......".g....K.0...*.H.............r..........S.j..A
+0bc0: ..."I.Q.G...@..z.qQ..R.|.7F.q.*$+>~(.......`..o6)..e1V..u.4.....
+0c00: ...T.{.8......K.,.q@..2-..d,...T...2.&..&...k.....\...o........R
+0c40: _'..3._.^5......e.....WR....4C....v....mR.\.O0.....^...z.|...zT+
+0c80: .(y......W..U&rg!.bC.&m.....3.......C...cd...#......0...0.......
+0cc0: ........h.:."....KZ0...*.H........0G1.0...U....US1"0 ..U....Goog
+0d00: le Trust Services LLC1.0...U....GTS Root R10...231213090000Z..29
+0d40: 0220140000Z0;1.0...U....US1.0...U....Google Trust Services1.0...
+0d80: U....WR30.."0...*.H.............0.........4u...r.....o.....5....
+0dc0: ..4l..z.......|.T..y.....|...8..^.3.F.oF..7c.....N2.{.#...{IC...
+0e00: W.Sx....T.|...TE....Y.......OF+b^.:.*.#......^.q.}..#}.R.4......
+0e40: LY_..O.u...0F.......g.?T.'e...J,./e_..\...A[.L?...}..<S*....w.CJ
+0e80: ...H...c.%k.r..Eo.i...xL1.....s.....r............0..0...U.......
+0ec0: ....0...U.%..0...+.........+.......0...U.......0.......0...U....
+0f00: ..........<Mc.P1$..#.#0...U.#..0.....+&q.+H'./Rf,....q>04..+....
+0f40: ....(0&0$..+.....0...http://i.pki.goog/r1.crt0+..U...$0"0 ......
+0f80: http://c.pki.goog/r/r1.crl0...U. ..0.0...g.....0...*.H..........
+0fc0: .....C..3H..o%......(....3*.......U...v...o.,8.<.S.j\):..=.y....
+1000: ..U...=.....7..d...,.`I..6.>.Z.j..^..'&hv.o|k.....85....a.=...?.
+1040: Lf...o..z._bah...^../....p.*3SE+.8...DX.....~.I.[H.O..n..kS.n~.j
+1080: F..C...@2.:2..._2SZ.F.U`.@=.......m.........:2...J...f..s.g/..1M
+10c0: .\.m....,R...r.......<...ZZ.....2Ty.\.......O.......a2.S..&.....
+1100: -..Uk[KR\..2.u...0.g...kvl.J....72....Ag5p...v.a......b.C..r.PH.
+1140: 5.p...y...p......6.hq.g..Ph:.9..?6z.....2..5.n1..yK...9....^L...
+1180: ........_)Y.........VpZk."..g..n....U3~..Nm'.o.%..Kc*...6...xe..
+11c0: .......f0..b0..J.......w..l.6...!...X..0...*.H........0W1.0...U.
+1200: ...BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0...U....Glo
+1240: balSign Root CA0...200619000042Z..280128000042Z0G1.0...U....US1"
+1280: 0 ..U....Google Trust Services LLC1.0...U....GTS Root R10.."0...
+12c0: *.H.............0...............w.;...>...@<....}2..q........j..
+1300: ...K.+...................^..R..#'....c...~..^.h...ZG.M.3.N.....l
+1340: K......d)%#....=.`.......H.M..z.....Y........1.......ml....~&.E.
+1380: =.y..(...&......<h.S..:.+.....z..u....Vd..Oh.=......@..\....5l..
+13c0: P...L... .3.R..2.).%*.H.r..d...........8f..c...x.{\w.v......y.W.
+1400: .&..............U.....K)...2%N*.eD.....I...|..@{.C..l..}...L....
+1440: ..K.....E.v..@+.S....;......1..w.o{>...".....2..c.Qr.]....)h3.:f
+1480: ...&...Wex'.^I.......!............lH<@.~.Z.V<.....K.9K..?.U.n$..
+14c0: q..........A...=:..z.7...........80..40...U...........0...U.....
+1500: ..0....0...U........+&q.+H'./Rf,....q>0...U.#..0...`{f.E....P/}.
+1540: .4....K0`..+........T0R0%..+.....0...http://ocsp.pki.goog/gsr10)
+1580: ..+.....0...http://pki.goog/gsr1/gsr1.crt02..U...+0)0'.%.#.!http
+15c0: ://crl.pki.goog/gsr1/gsr1.crl0;..U. .4020...g.....0...g.....0...
+1600: +.....y....0...+.....y....0...*.H.............4...(...v..1z!..R>
+1640: ..t.A..=5......\_...|......W.&o[..Fh.7okz...7.%Q..h...I.Z...#...
+1680: +.....Ij.u.......XHW.5.....o..o.......*..Ni..-.h..+s....".7..f.I
+16c0: ..U.g.2..&.p.=.gm=|.4..2..n.jo.....K.;..7..D.~.l..F.....!.f...Ul
+1700: .)...f[.wIH(....3rS..5.b..$...9..~*A.R.......?....y0..u0..].....
+1740: .........KZ..0...*.H........0W1.0...U....BE1.0...U....GlobalSign
+1780:  nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...9809011
+17c0: 20000Z..280128120000Z0W1.0...U....BE1.0...U....GlobalSign nv-sa1
+1800: .0...U....Root CA1.0...U....GlobalSign Root CA0.."0...*.H.......
+1840: ......0................O.~....%k.H..*.......c..gf.....H+......).
+1880: e...-....Lp..=.0...O....P...P......R..}.m.50.^Cs.A..j...:V98o.<.
+18c0: i[*M..T.l....<......<.x...tn.Da...F.u......ml.x......8..$.OsT...
+1900: :...4.....w.... ...Sn..{7t.pG."Qc.y...A&...+.F.H.d*..4.,*.l.CJ..
+1940: ..|.!h...R...........B0@0...U...........0...U.......0....0...U..
+1980: ....`{f.E....P/}..4....K0...*.H..............s.|Ov.......4.(2.|.
+19c0: l.,+...S.k^..H......=aM.F..>...cU.....9.C.8../.&;..PV....8...pQ.
+1a00: ....._.....A..]ud...U0......,.cF.....i...Hd......).........i,i$x
+1a40: ....qb......]...G.n*.V1..g..+.l.]F......Q.p..V=a.j.\...=.A...cR.
+1a80: SS.+......_..A..........o. .......fU..H.)&i...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: .............]...G~.4U..06=.^J...E....Z*....k:.T..+.S.....u...{.
+0040: pT.W7T.6...9.h..Dh.k^../f..*..R.......,.\X..t.b#;..{......Mt.S/.
+0080: k..}..e.nq1yE........!...........+...u;#.......w,.....U.....q.N.
+00c0: ..K..a...LW2=.#.#...p6...I-.o..e(.......~.].&bR..@...O.......|..
+0100: ...;...o
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ... .w.k..Ot.....f....*...2.....
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... .R.~3.....z....._.6.G>*.?.......
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=www.giftcards.farmaciasgaleno.cl
+== Info:  start date: Oct 20 15:29:10 2026 GMT
+== Info:  expire date: Jan 18 16:27:34 2027 GMT
+== Info:  subjectAltName: host "laso.finance" matched cert's "laso.finance"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 159 bytes (0x9f)
+0000: GET /auth HTTP/1.1
+0014: Host: laso.finance
+0028: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0068: ic.io)
+0070: Connection: close
+0083: Accept: application/json
+009d: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 193 bytes (0xc1)
+0000: ......Q...|.....p.7...^....xH.....(...S8S.H{b......:T...O..!....
+0040: :.MV..).-t.:..`N^..m/..}_....@..#.....(7..W..#.(..?......S1.+P..
+0080: .K.g........."..=/......M.1..E...!.k..~!.4............3.........
+00c0: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 3011
+<= Recv header, 286 bytes (0x11e)
+0000: Access-Control-Expose-Headers: X-Laso-Docs-Version, X-Laso-Docs-
+0040: Manifest, X-Laso-Api-Version, Deprecation, Sunset, Link, WWW-Aut
+0080: henticate, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset
+00c0: , RateLimit-Policy, X-RateLimit-Limit, X-RateLimit-Remaining, X-
+0100: RateLimit-Reset, Retry-After
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 43 bytes (0x2b)
+0000: Etag: W/"bc3-V1rQNExb274UgYjnyGPVsZu6Ndo"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 1032 bytes (0x408)
+0000: Link: <https://laso.finance/.well-known/api-catalog>; rel="api-c
+0040: atalog"; type="application/linkset+json", <https://laso.finance/
+0080: .well-known/ai-catalog.json>; rel="ai-catalog"; type="applicatio
+00c0: n/json"; title="Agentic Resource Discovery manifest", <https://l
+0100: aso.finance/.well-known/ard.json>; rel="ard"; type="application/
+0140: json", <https://laso.finance/openapi.json>; rel="service-desc"; 
+0180: type="application/json"; title="Laso Finance x402 API (OpenAPI 3
+01c0: .1)", <https://laso.finance/for-llms>; rel="service-doc"; type="
+0200: text/html"; title="API documentation", <https://laso.finance/SKI
+0240: LL.md>; rel="describedby"; type="text/markdown"; title="Agent sk
+0280: ill", <https://laso.finance/llms.txt>; rel="describedby"; type="
+02c0: text/plain", <https://laso.finance/.well-known/docs-version.json
+0300: >; rel="service-meta"; type="application/json"; title="Docs vers
+0340: ion beacon", <https://laso.finance/user-agreement>; rel="terms-o
+0380: f-service"; type="text/html", <https://laso.finance/agent-terms.
+03c0: md>; rel="terms-of-service"; type="text/markdown"; title="Agent 
+0400: Terms"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....P
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 4036 bytes (0xfc4)
+0000: Payment-Required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9sYXNvLmZpbmFuY2
+0080: UvYXV0aCIsImRlc2NyaXB0aW9uIjoiR2V0IGEgRmlyZWJhc2UgSUQgdG9rZW4gZm
+00c0: 9yIGF1dGhlbnRpY2F0aW5nIHdpdGggdGhlIGNhbGxhYmxlIEFQSXMiLCJtaW1lVH
+0100: lwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6Ikxhc28gRmluYW
+0140: 5jZSIsInRhZ3MiOlsiYXV0aCIsInNpZ24taW4iLCJ3YWxsZXQiXSwiaWNvblVybC
+0180: I6Imh0dHBzOi8vbGFzby5maW5hbmNlL2FuZHJvaWQtY2hyb21lLTUxMng1MTIucG
+01c0: 5nIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcD
+0200: E1NTo4NDUzIiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZU
+0240: RiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwicGF5VG8iOiIweDMyOTFlOT
+0280: ZiM2JmZjdlZDU2ZTNjYTgzNjQyNzNjNWI0NjU0YjJiMzciLCJtYXhUaW1lb3V0U2
+02c0: Vjb25kcyI6MzAwLCJleHRyYSI6eyJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIj
+0300: oiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6InNvbGFuYTo1ZXlrdD
+0340: RVc0Z2OFA4TkpkVFJFcFkxdnpxS3FaS3ZkcCIsImFtb3VudCI6IjEwMDAiLCJhc3
+0380: NldCI6IkVQakZXZGQ1QXVmcVNTcWVNMnFOMXh6eWJhcEM4RzR3RUdHa1p3eVREdD
+03c0: F2IiwicGF5VG8iOiIzTVpWazk3eDlTZVJ4YllwYzNqaHpSZlUyZnlBM2VtWXV0bn
+0400: FmbjlrTmZZWCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7ImZlZV
+0440: BheWVyIjoiQkVOckxvVWJuZHhvTk1VUzVKWEFwR010TnlrTGpGWFhpeE10cER3RF
+0480: I5U1AifX1dLCJleHRlbnNpb25zIjp7InNpZ24taW4td2l0aC14Ijp7ImluZm8iOn
+04c0: siZG9tYWluIjoibGFzby5maW5hbmNlIiwidXJpIjoiaHR0cHM6Ly9sYXNvLmZpbm
+0500: FuY2UvYXV0aCIsInZlcnNpb24iOiIxIiwibm9uY2UiOiJlZTgyNGYwYTc3ZmNmNz
+0540: U0YTBjYmI2OTg3ZGM2YmY0MiIsImlzc3VlZEF0IjoiMjAyNi0xMi0wMlQyMDoyND
+0580: owMS45MTBaIiwicmVzb3VyY2VzIjpbImh0dHBzOi8vbGFzby5maW5hbmNlL2F1dG
+05c0: giXSwiZXhwaXJhdGlvblRpbWUiOiIyMDI2LTEyLTAyVDIwOjI5OjAxLjkxMFoiLC
+0600: JzdGF0ZW1lbnQiOiJTaWduIGluIHRvIExhc28gRmluYW5jZSJ9LCJzdXBwb3J0ZW
+0640: RDaGFpbnMiOlt7ImNoYWluSWQiOiJlaXAxNTU6ODQ1MyIsInR5cGUiOiJlaXAxOT
+0680: EifSx7ImNoYWluSWQiOiJzb2xhbmE6NWV5a3Q0VXNGdjhQOE5KZFRSRXBZMXZ6cU
+06c0: txWkt2ZHAiLCJ0eXBlIjoiZWQyNTUxOSJ9XSwic2NoZW1hIjp7IiRzY2hlbWEiOi
+0700: JodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsIn
+0740: R5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImRvbWFpbiI6eyJ0eXBlIjoic3
+0780: RyaW5nIn0sImFkZHJlc3MiOnsidHlwZSI6InN0cmluZyJ9LCJzdGF0ZW1lbnQiOn
+07c0: sidHlwZSI6InN0cmluZyJ9LCJ1cmkiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdC
+0800: I6InVyaSJ9LCJ2ZXJzaW9uIjp7InR5cGUiOiJzdHJpbmcifSwiY2hhaW5JZCI6ey
+0840: J0eXBlIjoic3RyaW5nIn0sInR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJub25jZS
+0880: I6eyJ0eXBlIjoic3RyaW5nIn0sImlzc3VlZEF0Ijp7InR5cGUiOiJzdHJpbmciLC
+08c0: Jmb3JtYXQiOiJkYXRlLXRpbWUifSwiZXhwaXJhdGlvblRpbWUiOnsidHlwZSI6In
+0900: N0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJub3RCZWZvcmUiOnsidHlwZS
+0940: I6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJyZXF1ZXN0SWQiOnsidH
+0980: lwZSI6InN0cmluZyJ9LCJyZXNvdXJjZXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbX
+09c0: MiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6InVyaSJ9fSwic2lnbmF0dXJlIj
+0a00: p7InR5cGUiOiJzdHJpbmcifX0sInJlcXVpcmVkIjpbImRvbWFpbiIsImFkZHJlc3
+0a40: MiLCJ1cmkiLCJ2ZXJzaW9uIiwiY2hhaW5JZCIsInR5cGUiLCJub25jZSIsImlzc3
+0a80: VlZEF0Iiwic2lnbmF0dXJlIl19fSwiYmF6YWFyIjp7ImluZm8iOnsiaW5wdXQiOn
+0ac0: sidHlwZSI6Imh0dHAiLCJxdWVyeVBhcmFtcyI6e30sIm1ldGhvZCI6IkdFVCJ9LC
+0b00: JvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImF1dGgiOnsiaWRfdG
+0b40: 9rZW4iOiJleUouLi4iLCJyZWZyZXNoX3Rva2VuIjoiQU1mLi4uIiwiZXhwaXJlc1
+0b80: 9pbiI6IjM2MDAifSwidXNlcl9pZCI6IjB4YWJjLi4uIiwiY2FsbGFibGVfYmFzZV
+0bc0: 91cmwiOiJodHRwczovL2xhc28uZmluYW5jZSJ9fX0sInNjaGVtYSI6eyIkc2NoZW
+0c00: 1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbW
+0c40: EiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIj
+0c80: oib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLC
+0cc0: Jjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIj
+0d00: pbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3Blcn
+0d40: RpZXMiOnt9fX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb2
+0d80: 5hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLC
+0dc0: Jwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIj
+0e00: p7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImF1dGgiOnsidHlwZSI6Im
+0e40: 9iamVjdCIsInByb3BlcnRpZXMiOnsiaWRfdG9rZW4iOnsidHlwZSI6InN0cmluZy
+0e80: IsImRlc2NyaXB0aW9uIjoiRmlyZWJhc2UgSUQgdG9rZW4gZm9yIHRoZSBjYWxsYW
+0ec0: JsZSBBUElzIn0sInJlZnJlc2hfdG9rZW4iOnsidHlwZSI6InN0cmluZyJ9LCJleH
+0f00: BpcmVzX2luIjp7InR5cGUiOiJzdHJpbmcifX19LCJ1c2VyX2lkIjp7InR5cGUiOi
+0f40: JzdHJpbmcifSwiY2FsbGFibGVfYmFzZV91cmwiOnsidHlwZSI6InN0cmluZyJ9fX
+0f80: 19LCJyZXF1aXJlZCI6WyJ0eXBlIl19fSwicmVxdWlyZWQiOlsiaW5wdXQiXX19fX
+0fc0: 0=
+<= Recv header, 22 bytes (0x16)
+0000: Ratelimit-Limit: 120
+<= Recv header, 28 bytes (0x1c)
+0000: Ratelimit-Policy: 120;w=60
+<= Recv header, 26 bytes (0x1a)
+0000: Ratelimit-Remaining: 120
+<= Recv header, 21 bytes (0x15)
+0000: Ratelimit-Reset: 60
+<= Recv header, 25 bytes (0x19)
+0000: Server: Google Frontend
+<= Recv header, 610 bytes (0x262)
+0000: Www-Authenticate: Payment id="CFG7WQN_mmgluT29ycN6lpTeM51JDH17Uo
+0040: ucagQJAKo", realm="laso.finance", method="evm", intent="charge",
+0080:  request="eyJhbW91bnQiOiIxMDAwIiwiY3VycmVuY3kiOiIweDgzMzU4OWZDRD
+00c0: ZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJtZXRob2REZXRhaWxzIj
+0100: p7ImNoYWluSWQiOjg0NTMsImNyZWRlbnRpYWxUeXBlcyI6WyJhdXRob3JpemF0aW
+0140: 9uIl0sImRlY2ltYWxzIjo2fSwicmVjaXBpZW50IjoiMHgzMjkxRTk2YjNiZmY3ZU
+0180: Q1NmUzY2E4MzY0MjczQzViNDY1NGIyQjM3In0", description="Get a Fireb
+01c0: ase ID token for authenticating with the callable APIs", expires
+0200: ="2026-12-02T20:29:01.911Z", opaque="eyJfbXBweF9zY29wZSI6Imh0dHB
+0240: zOi8vbGFzby5maW5hbmNlL2F1dGgifQ"
+<= Recv header, 57 bytes (0x39)
+0000: X-Cloud-Trace-Context: f3f4eb5a42a36c9d1aa73b1acac1d844
+<= Recv header, 27 bytes (0x1b)
+0000: X-Laso-Api-Version: 1.0.0
+<= Recv header, 74 bytes (0x4a)
+0000: X-Laso-Docs-Manifest: https://laso.finance/.well-known/docs-vers
+0040: ion.json
+<= Recv header, 35 bytes (0x23)
+0000: X-Laso-Docs-Version: bec43a623cce
+<= Recv header, 23 bytes (0x17)
+0000: X-Powered-By: Express
+<= Recv header, 24 bytes (0x18)
+0000: X-Ratelimit-Limit: 120
+<= Recv header, 28 bytes (0x1c)
+0000: X-Ratelimit-Remaining: 120
+<= Recv header, 23 bytes (0x17)
+0000: X-Ratelimit-Reset: 60
+<= Recv header, 22 bytes (0x16)
+0000: Accept-Ranges: bytes
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 35 bytes (0x23)
+0000: X-Served-By: cache-cmh1290051-CMH
+<= Recv header, 15 bytes (0xf)
+0000: X-Cache: MISS
+<= Recv header, 17 bytes (0x11)
+0000: X-Cache-Hits: 0
+<= Recv header, 38 bytes (0x26)
+0000: X-Timer: S1796243042.860297,VS0,VE72
+<= Recv header, 52 bytes (0x34)
+0000: Vary: Origin, x-fh-requested-host, accept-encoding
+<= Recv header, 73 bytes (0x49)
+0000: alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";m
+0040: a=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: {"x402Version":2,"error":"Payment required","resource":{"url":"h
+0040: ttps://laso.finance/auth","description":"Get a Firebase ID token
+0080:  for authenticating with the callable APIs","mimeType":"applicat
+00c0: ion/json","serviceName":"Laso Finance","tags":["auth","sign-in",
+0100: "wallet"],"iconUrl":"https://laso.finance/android-chrome-512x512
+0140: .png"},"accepts":[{"scheme":"exact","network":"eip155:8453","amo
+0180: unt":"1000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+01c0: ,"payTo":"0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37","maxTimeou
+0200: tSeconds":300,"extra":{"name":"USD Coin","version":"2"}},{"schem
+0240: e":"exact","network":"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp","
+0280: amount":"1000","asset":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyT
+02c0: Dt1v","payTo":"3MZVk97x9SeRxbYpc3jhzRfU2fyA3emYutnqfn9kNfYX","ma
+0300: xTimeoutSeconds":300,"extra":{"feePayer":"BENrLoUbndxoNMUS5JXApG
+0340: MtNykLjFXXixMtpDwDR9SP"}}],"extensions":{"sign-in-with-x":{"info
+0380: ":{"domain":"laso.finance","uri":"https://laso.finance/auth","ve
+03c0: rsion":"1","nonce":"ee824f0a77fcf754a0cbb6987dc6bf42","issuedAt"
+0400: :"2026-12-02T20:24:01.910Z","resources":["https://laso.finance/a
+0440: uth"],"expirationTime":"2026-12-02T20:29:01.910Z","statement":"S
+0480: ign in to Laso Finance"},"supportedChains":[{"chainId":"eip155:8
+04c0: 453","type":"eip191"},{"chainId":"solana:5eykt4UsFv8P8NJdTREpY1v
+0500: zqKqZKvdp","type":"ed25519"}],"schema":{"$schema":"https://json-
+0540: schema.org/draft/2020-12/schema","
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: type":"object","properties":{"domain":{"type":"string"},"address
+0040: ":{"type":"string"},"statement":{"type":"string"},"uri":{"type":
+0080: "string","format":"uri"},"version":{"type":"string"},"chainId":{
+00c0: "type":"string"},"type":{"type":"string"},"nonce":{"type":"strin
+0100: g"},"issuedAt":{"type":"string","format":"date-time"},"expiratio
+0140: nTime":{"type":"string","format":"date-time"},"notBefore":{"type
+0180: ":"string","format":"date-time"},"requestId":{"type":"string"},"
+01c0: resources":{"type":"array","items":{"type":"string","format":"ur
+0200: i"}},"signature":{"type":"string"}},"required":["domain","addres
+0240: s","uri","version","chainId","type","nonce","issuedAt","signatur
+0280: e"]}},"bazaar":{"info":{"input":{"type":"http","queryParams":{},
+02c0: "method":"GET"},"output":{"type":"json","example":{"auth":{"id_t
+0300: oken":"eyJ...","refresh_token":"AMf...","expires_in":"3600"},"us
+0340: er_id":"0xabc...","callable_base_url":"https://laso.finance"}}},
+0380: "schema":{"$schema":"https://json-schema.org/draft/2020-12/schem
+03c0: a","type":"object","properties":{"input":{"type":"object","prope
+0400: rties":{"type":{"type":"string","const":"http"},"method":{"type"
+0440: :"string","enum":["GET"]},"queryParams":{"type":"object","proper
+0480: ties":{}}},"required":["type","method"],"additionalProperties":f
+04c0: alse},"output":{"type":"object","properties":{"type":{"type":"st
+0500: ring"},"example":{"type":"object","properties":{"auth":{"type":"
+0540: object","properties":{"id_token":{
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 255 bytes (0xff)
+0000: "type":"string","description":"Firebase ID token for the callabl
+0040: e APIs"},"refresh_token":{"type":"string"},"expires_in":{"type":
+0080: "string"}}},"user_id":{"type":"string"},"callable_base_url":{"ty
+00c0: pe":"string"}}}},"required":["type"]}},"required":["input"]}}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

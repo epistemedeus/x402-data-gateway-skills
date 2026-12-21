@@ -1,0 +1,238 @@
+== Info: Host www.beachclubs.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 185.158.133.1
+== Info:   Trying 185.158.133.1:443...
+== Info: Connected to www.beachclubs.ae (185.158.133.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ...........~.6s......"....!..p.5C..B.+ .-.*...%...US..E[^r'..]'.
+0040: *UT6EP..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........www.beachclubs.ae...........................
+00c0: ..............http/1.1.........1.....*.(........................
+0100: .................+........-.....3.&.$... ....._.9,.7....H..{D.w.
+0140: ..8r..,.J.......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...}...T}..........m..B......{4R.i .-.*...%...US..E[^r'..]'.
+0040: *UT6EP.......3.$... ...0......%..`.;.T...W.........N.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....i
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2492 bytes (0x9bc)
+0000: ...........0...0..&...........e....0).m...0...*.H.=...0;1.0...U.
+0040: ...US1.0...U....Google Trust Services1.0...U....WE10...261029124
+0080: 253Z..270127134251Z0.1.0...U....www.beachclubs.ae0Y0...*.H.=....
+00c0: *.H.=....B.......G....;... b62......-..+..-:..N^...XJW......U...
+0100: .......l...K...)0..%0...U...........0...U.%..0...+.......0...U..
+0140: .....0.0...U..........>t..R....4L..w..0...U.#..0....w.5g......{.
+0180: .y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0.
+01c0: ..U....0...www.beachclubs.ae0...U. ..0.0...g.....06..U.../0-0+.)
+0200: .'.%http://c.pki.goog/we1/BAOpssy6dWQ.crl0.....+.....y..........
+0240: ..~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y......9 ........qA...G0E. 4.
+0280: .._K.^...T.|Ru.-...O...F.1.Q.o.!...).....Oz....z. ..T.d(..0u.=s.
+02c0: ..v...]..-.u.HUx./q..n.9})|...{...........<......G0E. .`P..P.CKY
+0300: ..R...c'.O../n.d.~.....!..=3~.~..'/..`,..........@...T...0...*.H
+0340: .=....H.0E. k..5..d..f......E..k.5.a....s....!...j...K..J....m.:
+0380: .d....i/......Y.....0...0..%..........w.,"Jv.].....0...*.H.=...0
+03c0: G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS
+0400:  Root R40...231213090000Z..290220140000Z0;1.0...U....US1.0...U..
+0440: ..Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=....B..
+0480: o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...&%....V
+04c0: ...0..0...U...........0...U.%..0...+.........+.......0...U......
+0500: .0.......0...U.......w.5g......{..y{...80...U.#..0....L..t.I6...
+0540: ..>.j....04..+........(0&0$..+.....0...http://i.pki.goog/r4.crt0
+0580: +..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0...g....
+05c0: .0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>dy....
+0600: ,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V....~0..z
+0640: 0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE1.0...U
+0680: ....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root
+06c0:  CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U....Goo
+0700: gle Trust Services LLC1.0...U....GTS Root R40v0...*.H.=....+..."
+0740: .b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...js
+0780: ..r9.)...._^X.e...e......s..j/.........0..0...U...........0...U.
+07c0: %..0...+.........+.......0...U.......0....0...U.......L..t.I6...
+0800: ..>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0(0&..+.
+0840: ....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http://c.pk
+0880: i.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H..............B....
+08c0: ....?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B..q...-
+0900: .k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G...c~.
+0940: ...k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<..8.A..
+0980: ^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!...k..P.3....>..j....7..-v......X. 8.-=e.S.&0!,..m>.
+0040: ........;{.....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.~...*.}....~;...L.....Q9+f....L;9....c......&.?
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.\.A....%........U.L...%...[,z...hb.XW.."mE.e..z
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=www.beachclubs.ae
+== Info:  start date: Oct 29 12:42:53 2026 GMT
+== Info:  expire date: Jan 27 13:42:51 2027 GMT
+== Info:  subjectAltName: host "www.beachclubs.ae" matched cert's "www.beachclubs.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 270 bytes (0x10e)
+0000: POST /mcp HTTP/1.1
+0014: Host: www.beachclubs.ae
+002d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006d: ic.io)
+0075: Connection: close
+0088: Content-Type: application/json
+00a8: Accept: application/json, text/event-stream
+00d5: MCP-Protocol-Version: 2025-03-26
+00f7: Content-Length: 172
+010c: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... G..,......Y.[....S+....k..6`N.$..6(....6tC.....?4.Pj....
+0040: ...4.\M....D6.z..K...9..g.y..>`.t.i..p...........T.=h%.fW.0..6..
+0080: ..U..J..3...TZs..G.B....D...N....GC.z..K..7Me=z..Ed.]]q.ZGW... %
+00c0: .....*........\....^..q.....+.t(..zz..
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... .y........Y.[....S+....k....+.3[.6E+....Yl.....U..*un.5.
+0040: ...4.+.'wv.R#Cy"............ .pFwn...._i.1.u.u..I1.~..HB5....h..
+0080: \..i.v.qP...3;rf......`3...p1.?..$.nAi42*I.0wc.f..e_.........t..
+00c0: .:Anc.8..s#,...ZQ...x\>KL.........zz..
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains
+<= Recv header, 87 bytes (0x57)
+0000: Access-Control-Expose-Headers: WWW-Authenticate, Mcp-Session-Id,
+0040:  Mcp-Protocol-Version
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: X-Robots-Tag: noindex
+<= Recv header, 115 bytes (0x73)
+0000: x-deployment-id: psr2.3cbc4859-b190-4997-a994-c1475ad9e001.17968
+0040: 47838.PIq2ZHXLj3PyujWdciCeNqWZ_ClSEHIQ0eqtPX2n4t0
+<= Recv header, 340 bytes (0x154)
+0000: set-cookie: __cf_bm=n_6flk1LU.mdnRBzpX6RgrGFeZnHvCC8aYa6SJOWQ6Y-
+0040: 1796243038.1150138-1.0.1.1-Bu2P0FMVDjX86B4qO30eSyHj8C21Ta5pC9d_u
+0080: stnmJsrMQOBDoOir2in0DQ8QrYH8bF9UkIm7bDSoYqIya4beWXhsy7_tC15.sGSj
+00c0: ur7CesrZc5tCe9HuLwKxBQ51VY0; HttpOnly; SameSite=None; Partitione
+0100: d; Secure; Path=/; Domain=www.beachclubs.ae; Expires=Wed, 02 Dec
+0140:  2026 20:53:58 GMT
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d6c3e434652-CMH
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 427 bytes (0x1ab)
+0000: event: message.data: {"result":{"protocolVersion":"2025-03-26","
+0040: capabilities":{"tools":{"listChanged":true}},"serverInfo":{"name
+0080: ":"beachclubs","version":"0.3.3","title":"BeachClubs.ae"},"instr
+00c0: uctions":"BeachClubs.ae is a directory of beach clubs in the Uni
+0100: ted Arab Emirates (Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwa
+0140: in, Ras Al Khaimah, Fujairah). Places outside the UAE are not co
+0180: vered.\nRecommended flow: search_beach_club
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1206 bytes (0x4b6)
+0000: s to find clubs, get_beach_club for details of one club, then sh
+0040: ow the club's cta link (its BeachClubs.ae page, or the BeachClub
+0080: s.ae booking section for instant-book clubs). For clubs that are
+00c0:  not instant-bookable, offer request_booking_enquiry. For events
+0100: , use list_events and show event_url.\nPrefer BeachClubs.ae link
+0140: s (url, cta, event_url); club_website_booking_url and external_t
+0180: icket_url are secondary.\nPrices are in AED and may change; a nu
+01c0: ll price with price_note \"Price on request\" means the price is
+0200:  not published, not free. family_access reflects listing status;
+0240:  partial means some areas adults only. family_friendly is true f
+0280: or family-friendly, false for adults-only, and null for partial 
+02c0: or empty status.\nEvent times are given in UTC and in Dubai loca
+0300: l time (UTC+4).\nBefore calling request_booking_enquiry, collect
+0340:  the guest's name, email, visit date and number of guests, and a
+0380: sk them to accept the BeachClubs.ae terms of service (https://ww
+03c0: w.beachclubs.ae/terms-of-service) and privacy policy (https://ww
+0400: w.beachclubs.ae/privacy-policy). An enquiry is not a confirmed b
+0440: ooking; the BeachClubs.ae team replies by email. Guests should c
+0480: onfirm details at booking."},"jsonrpc":"2.0","id":1}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

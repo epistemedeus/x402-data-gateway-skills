@@ -1,0 +1,347 @@
+== Info: Host api.flashpoint.ai:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 3.212.28.203, 54.173.68.137
+== Info:   Trying 3.212.28.203:443...
+== Info: Connected to api.flashpoint.ai (3.212.28.203) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......K3......p..&.........9ZD.U-..+.7 ..\51.Iz.....i.T......._.
+0040: ......W.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........api.flashpoint.ai...........................
+00c0: ..............http/1.1.........1.....*.(........................
+0100: .................+........-.....3.&.$... .@.......8.\.....t.oW5O
+0140: ..../...d.......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v......u.o.8e.Vv.:.....!.../.p.d... ..\51.Iz.....i.T......._.
+0040: ......W......+.....3.$... 7..y.n....-....V(.<.......(n.C.F
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3797 bytes (0xed5)
+0000: ...........0...0...........!.....=..(q...!0...*.H........0<1.0..
+0040: .U....US1.0...U....Amazon1.0...U....Amazon RSA 2048 M010...26102
+0080: 0000000Z..270505235959Z0.1.0...U....api.flashpoint.ai0.."0...*.H
+00c0: .............0..........+...fzz.Q.G......._\^...:H?.`....N.T._."
+0100: ....v..\pY....:../....o.a0.=.i.V..|.zA....E.d#...._.....V.1^Q...
+0140: .[...m.B...%/.......5.4t..)..=...".....TJoS.?F.U.K.'"'..1....M..
+0180: ...XL.n.%.]@.v.2J........v9.5.?...|.m.0.N....V...6y.7wM.#|....n#
+01c0: {.p..3.q.z...(..B=M............0...0...U.#..0......c......;;P...
+0200: ....0...U.........C......7..IK.....0...U....0...api.flashpoint.a
+0240: i0...U. ..0.0...g.....0...U...........0...U.%..0...+.......0;..U
+0280: ...40200...,.*http://crl.r2m01.amazontrust.com/r2m01.crl0u..+...
+02c0: .....i0g0-..+.....0..!http://ocsp.r2m01.amazontrust.com06..+....
+0300: .0..*http://crt.r2m01.amazontrust.com/r2m01.cer0...U.......0.0..
+0340: |..+.....y......l...h.f.v.Lc..........=....D.7{_.........&....ZV
+0380: .B.....G0E. ..CNp.}...z.Q.v......)$P.....I9..!...Y.o.H3...%Mr...
+03c0: ..x#..\..._...^.u.......S.jJ..WI.....,....d...........ZV.?.....F
+0400: 0D. 6........w.JG....4...\M.z~-6..d.. 3.V..i&IbJ...1.d.lj....#..
+0440: .;.....u...h,...EiP.......2..L.....RJ..Y.....ZV.......F0D. .O.6'
+0480: M$I%^sS.Or!oB....<....b\.... a...H..8.B...3.Gk.Mq.l.....X^..90..
+04c0: .*.H................D.'..z....u.....w......]....9.H..]..w...[.c.
+0500: ..Y...7~]...A......w.ML....^oAF@w..;.F......$V..c'.LR.I..Q].....
+0540: ...#DS....5s.\.....].?6~..Cm..&/Q4....H...n......SW....sj)L.1...
+0580: ..'.].._u...l......a..2 ..h...ooc-.,g1%.w....R...Zy.=.]7+.(3`.T.
+05c0: .......Y...5.nkXT....b0..^0..F........s.8..f..;.........0...*.H.
+0600: .......091.0...U....US1.0...U....Amazon1.0...U....Amazon Root CA
+0640:  10...220823222128Z..300823222128Z0<1.0...U....US1.0...U....Amaz
+0680: on1.0...U....Amazon RSA 2048 M010.."0...*.H.............0.......
+06c0: ..q,....(.20..W.x.7%.U..g\.."....gk|.g...*.V.]..G.g...z........6
+0700: ../..O..N.]S....3. .....tPB...s.O.D$.-..."..6!3.u..'.........^&.
+0740: &&g..?..2.k.xd.....<....xr...u..(...n...P...T.qn.mb....^.......$
+0780: .....%...q..[k8.H7G.......v7}..BNMX....q.x.z.K[.7.....$..r.e.K.Q
+07c0: .........Z0..V0...U.......0.......0...U...........0...U.%..0...+
+0800: .........+.......0...U.........c......;;P.......0...U.#..0......
+0840: .4.......Y....N..0{..+........o0m0/..+.....0..#http://ocsp.rootc
+0880: a1.amazontrust.com0:..+.....0...http://crt.rootca1.amazontrust.c
+08c0: om/rootca1.cer0?..U...80604.2.0..http://crl.rootca1.amazontrust.
+0900: com/rootca1.crl0...U. ..0.0...g.....0...*.H..................#..
+0940: 2b.k.....@.+.Y.5....+A....9...=..G.......W.........Hu..O0.JjB..=
+0980: .....[.<..WR..n.....K.......jz4..d.=.j...c.K....4... ......s..M9
+09c0: ....6......P?.~.......P..\..D...a@`.a%.....su...B..._DH.[{......
+0a00: K.b........m.....8[....[z.IKl......I....k......Xi.. ~........0..
+0a40: .0..z..........J*'.....+.......0...*.H........0..1.0...U....US1.
+0a80: 0...U....Arizona1.0...U....Scottsdale1%0#..U....Starfield Techno
+0ac0: logies, Inc.1;09..U...2Starfield Services Root Certificate Autho
+0b00: rity - G20...150525120000Z..371231010000Z091.0...U....US1.0...U.
+0b40: ...Amazon1.0...U....Amazon Root CA 10.."0...*.H.............0...
+0b80: ......x.q.x..q.G.Pt}n...v..h.X!`.t../..-...CzN...6.....H...6L...
+0bc0: #.>.7....Ih....v8.a....6..JV.E......t...59/.. P.lz.......G..P8..
+0c00: ..9X.....Hg0...x^o..Q.0.f.Ef.T.....H....0-}-tp5..$...Yn.s...2F(.
+0c40: C........$.-K.q\^i.....8..P8o..-b....T.w.g....#.?@ . ...L>;$&...
+0c80: l............10..-0...U.......0....0...U...........0...U........
+0cc0: ..4.......Y....N..0...U.#..0...._.....0+8...mJ.....0x..+........
+0d00: l0j0...+.....0.."http://ocsp.rootg2.amazontrust.com08..+.....0..
+0d40: ,http://crt.rootg2.amazontrust.com/rootg2.cer0=..U...60402.0...,
+0d80: http://crl.rootg2.amazontrust.com/rootg2.crl0...U. ..0.0...U. .0
+0dc0: ...*.H.............b7B\...>.,...lE...z..X....>..%<.oP..5j..4.2!.
+0e00: HD...=..sm.....l.(...Gy..~0[.;.`.w.....|^....{"....~.F....&W.09b
+0e40: .........>.ChlW.... ....j]..Jm.X...91_|s...j...'....F.~.r..R>...
+0e80: cw.i..9....EM.Q:.]]7dL~0.U$B.6.]...a.....$...t..{E)P9....5%..jG#
+0ec0: 1/\.....bQ.*...4.!...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ............G>...QU..#Y....'R..b.*..].....M`%..a.#.C..;../w....G
+0040: i..|R...a...+c...i...G.^......9..6..4..s.v..........f~......iF9.
+0080: .~..pu...).Y(..OZ.....k{.2\]..MF.....H...RMX5..)......O...Rv ..7
+00c0: .I....`...)./..........<....%...[.N...,.....m..:.t.....NDp.^..iF
+0100: ..Xoa.~{
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... .s.*7..k...s...[!.{..]..........
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... ....y..x.....2d.E.......y..+.. N
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=api.flashpoint.ai
+== Info:  start date: Oct 20 00:00:00 2026 GMT
+== Info:  expire date: May  5 23:59:59 2027 GMT
+== Info:  subjectAltName: host "api.flashpoint.ai" matched cert's "api.flashpoint.ai"
+== Info:  issuer: C=US; O=Amazon; CN=Amazon RSA 2048 M01
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 163 bytes (0xa3)
+0000: GET /mcp HTTP/1.1
+0013: Host: api.flashpoint.ai
+002c: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006c: ic.io)
+0074: Connection: close
+0087: Accept: application/json
+00a1: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 157 bytes (0x9d)
+0000: ......."...+.......w.i....\...y6...,..._#..yA.HUj..dR..r.8..}...
+0040: .\I\>h.....'.#..K...).....ZDp.k....Q..j.`.sc>....$..&`N........m
+0080: ......L..oQM7....r.I.s..E-z..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:02 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 3887
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 17 bytes (0x11)
+0000: server: uvicorn
+<= Recv header, 5204 bytes (0x1454)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6IDIsICJhY2NlcHRzIjogW3sic2
+0040: NoZW1lIjogImV4YWN0IiwgIm5ldHdvcmsiOiAiZWlwMTU1Ojg0NTMiLCAiYW1vdW
+0080: 50IjogIjUwMDAwIiwgIm1heEFtb3VudFJlcXVpcmVkIjogIjUwMDAwIiwgInJlc2
+00c0: 91cmNlIjogImh0dHBzOi8vYXBpLmZsYXNocG9pbnQuYWkvbWNwIiwgImRlc2NyaX
+0100: B0aW9uIjogIllvdXIgYWdlbnQgc3VydmV5cyByZWFsIHBlb3BsZSwgYW55d2hlcm
+0140: UuIiwgIm1pbWVUeXBlIjogImFwcGxpY2F0aW9uL2pzb24iLCAicGF5VG8iOiAiMH
+0180: hiYWY1MmIwZmM1NDhhOTNmMDRFOTc5MTRhYmI0MzkxQjJEY2U2ZTg3IiwgIm1heF
+01c0: RpbWVvdXRTZWNvbmRzIjogNjAsICJhc3NldCI6ICIweDgzMzU4OWZDRDZlRGI2RT
+0200: A4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCAiZXh0cmEiOiB7Im5hbWUiOiAiVV
+0240: NEIENvaW4iLCAidmVyc2lvbiI6ICIyIiwgImFzc2V0VHJhbnNmZXJNZXRob2QiOi
+0280: AiZWlwMzAwOSIsICJyZXNvdXJjZVVybCI6ICJodHRwczovL2FwaS5mbGFzaHBvaW
+02c0: 50LmFpL21jcCJ9fV0sICJyZXNvdXJjZSI6IHsidXJsIjogImh0dHBzOi8vYXBpLm
+0300: ZsYXNocG9pbnQuYWkvbWNwIiwgImRlc2NyaXB0aW9uIjogIllvdXIgYWdlbnQgc3
+0340: VydmV5cyByZWFsIHBlb3BsZSwgYW55d2hlcmUuIFBheS1wZXItY2FsbCBNQ1Agc2
+0380: VydmVyIGJhY2tlZCBieSBGbGFzaHBvaW50LkFJJ3MgcGFuZWwgbmV0d29yayBcdT
+03c0: IwMTQgZGVtb2dyYXBoaWNzLCBzeW50aGV0aWMgcmVzcG9uZGVudHMsIGZ1bGwgc3
+0400: VydmV5IGxpZmVjeWNsZSwgYW5kIEFJLXBvd2VyZWQgYW5hbHlzaXMuIFBlci1jYW
+0440: xsIHByaWNlcyBhcmUgbGlzdGVkIGluIGB0b29sc2AgYmVsb3c7IHNldHRsZW1lbn
+0480: Qgb24gQmFzZSBtYWlubmV0IHZpYSB4NDAyLiIsICJtaW1lVHlwZSI6ICJhcHBsaW
+04c0: NhdGlvbi9qc29uIiwgInNlcnZpY2VOYW1lIjogIkZsYXNocG9pbnQuQUkiLCAidG
+0500: FncyI6IFsibWNwIiwgImFpLWFnZW50IiwgInN1cnZleXMiLCAicmVzZWFyY2giLC
+0540: AicGFuZWxzIl0sICJpY29uVXJsIjogImh0dHBzOi8vYXBpLmZsYXNocG9pbnQuYW
+0580: kvaWNvbi5wbmcifSwgImRlc2NyaXB0aW9uIjogIllvdXIgYWdlbnQgc3VydmV5cy
+05c0: ByZWFsIHBlb3BsZSwgYW55d2hlcmUuIFBheS1wZXItY2FsbCBNQ1Agc2VydmVyIG
+0600: JhY2tlZCBieSBGbGFzaHBvaW50LkFJJ3MgcGFuZWwgbmV0d29yayBcdTIwMTQgZG
+0640: Vtb2dyYXBoaWNzLCBzeW50aGV0aWMgcmVzcG9uZGVudHMsIGZ1bGwgc3VydmV5IG
+0680: xpZmVjeWNsZSwgYW5kIEFJLXBvd2VyZWQgYW5hbHlzaXMuIFBlci1jYWxsIHByaW
+06c0: NlcyBhcmUgbGlzdGVkIGluIGB0b29sc2AgYmVsb3c7IHNldHRsZW1lbnQgb24gQm
+0700: FzZSBtYWlubmV0IHZpYSB4NDAyLiIsICJ0eXBlIjogImh0dHAiLCAiZXJyb3IiOi
+0740: AiWC1QQVlNRU5UIGhlYWRlciByZXF1aXJlZCIsICJleHRlbnNpb25zIjogeyJiYX
+0780: phYXIiOiB7Im5hbWUiOiAiRmxhc2hwb2ludC5BSSIsICJkZXNjcmlwdGlvbiI6IC
+07c0: JZb3VyIGFnZW50IHN1cnZleXMgcmVhbCBwZW9wbGUsIGFueXdoZXJlLiBQYXktcG
+0800: VyLWNhbGwgTUNQIHNlcnZlciBiYWNrZWQgYnkgRmxhc2hwb2ludC5BSSdzIHBhbm
+0840: VsIG5ldHdvcmsgXHUyMDE0IGRlbW9ncmFwaGljcywgc3ludGhldGljIHJlc3Bvbm
+0880: RlbnRzLCBmdWxsIHN1cnZleSBsaWZlY3ljbGUsIGFuZCBBSS1wb3dlcmVkIGFuYW
+08c0: x5c2lzLiBQZXItY2FsbCBwcmljZXMgYXJlIGxpc3RlZCBpbiBgdG9vbHNgIGJlbG
+0900: 93OyBzZXR0bGVtZW50IG9uIEJhc2UgbWFpbm5ldCB2aWEgeDQwMi4iLCAiZGlzY2
+0940: 92ZXJhYmxlIjogdHJ1ZSwgImNhdGVnb3J5IjogInJlc2VhcmNoIiwgInRhZ3MiOi
+0980: BbIm1jcCIsICJhaS1hZ2VudCIsICJzdXJ2ZXlzIiwgInJlc2VhcmNoIiwgInBhbm
+09c0: VscyIsICJkZW1vZ3JhcGhpY3MiLCAic3ludGhldGljIl0sICJ0b29scyI6IFt7Im
+0a00: 5hbWUiOiAiY2hhdCIsICJkZXNjcmlwdGlvbiI6ICJNdWx0aS1kb21haW4gb3JjaG
+0a40: VzdHJhdG9yOiBjb21iaW5lcyBkZW1vZ3JhcGhpY3MgKyBwYW5lbHMgKyBwcmVzZW
+0a80: 50YXRpb25zIGluIG9uZSBhc2suIiwgInByaWNlVXNkIjogMC4wMX0sIHsibmFtZS
+0ac0: I6ICJkZW1vZ3JhcGhpY3MiLCAiZGVzY3JpcHRpb24iOiAiUG9wdWxhdGlvbiwgYW
+0b00: dlLCByYWNlLCBnZW5kZXIsIGVkdWNhdGlvbiwgaW5jb21lIGZvciBhbnkgd29ybG
+0b40: R3aWRlIGxvY2F0aW9uIHdpdGggQUkgaW5zaWdodHMuIiwgInByaWNlVXNkIjogMC
+0b80: 4wNX0sIHsibmFtZSI6ICJwcmVzZW50YXRpb24iLCAiZGVzY3JpcHRpb24iOiAiR2
+0bc0: VuZXJhdGUgYSBuYXRpdmUgUG93ZXJQb2ludCAoLnBwdHgpIGRlY2sgd2l0aCBlZG
+0c00: l0YWJsZSBjaGFydHMgZnJvbSBhIGRhdGEgY29udGV4dC4iLCAicHJpY2VVc2QiOi
+0c40: AwLjI1fSwgeyJuYW1lIjogInRvb2xfc3VydmV5IiwgImRlc2NyaXB0aW9uIjogIk
+0c80: Z1bGwgc3VydmV5IGxpZmVjeWNsZTogZGVzaWduLCBsYXVuY2gsIHBhaWQgcmVjcn
+0cc0: VpdCAoUHJvbGlmaWMvRHluYXRhKSwgZGlzdHJpYnV0ZSwgYW5hbHl6ZSwgZXhwb3
+0d00: J0LiIsICJwcmljZVVzZCI6IDAuNX1dLCAiaW5mbyI6IHsiaW5wdXQiOiB7InR5cG
+0d40: UiOiAiaHR0cCIsICJtZXRob2QiOiAiUE9TVCIsICJkaXNjb3ZlcmFibGUiOiB0cn
+0d80: VlLCAiYm9keVR5cGUiOiAianNvbiIsICJib2R5RmllbGRzIjogeyJqc29ucnBjIj
+0dc0: ogeyJ0eXBlIjogInN0cmluZyIsICJyZXF1aXJlZCI6IHRydWUsICJkZXNjcmlwdG
+0e00: lvbiI6ICJKU09OLVJQQyB2ZXJzaW9uLCBhbHdheXMgMi4wIn0sICJpZCI6IHsidH
+0e40: lwZSI6ICJudW1iZXIiLCAicmVxdWlyZWQiOiB0cnVlLCAiZGVzY3JpcHRpb24iOi
+0e80: AiUmVxdWVzdCBJRDsgZWNob2VkIGJhY2sgb24gdGhlIHJlc3BvbnNlIn0sICJtZX
+0ec0: Rob2QiOiB7InR5cGUiOiAic3RyaW5nIiwgInJlcXVpcmVkIjogdHJ1ZSwgImRlc2
+0f00: NyaXB0aW9uIjogIk1DUCBtZXRob2Q6IHRvb2xzL2NhbGwsIHRvb2xzL2xpc3QsIG
+0f40: 9yIGluaXRpYWxpemUifSwgInBhcmFtcyI6IHsidHlwZSI6ICJvYmplY3QiLCAiZG
+0f80: VzY3JpcHRpb24iOiAiRm9yIHRvb2xzL2NhbGw6IHsgbmFtZSwgYXJndW1lbnRzIH
+0fc0: 0ifX0sICJib2R5IjogeyJqc29ucnBjIjogIjIuMCIsICJpZCI6IDEsICJtZXRob2
+1000: QiOiAidG9vbHMvY2FsbCIsICJwYXJhbXMiOiB7Im5hbWUiOiAiZGVtb2dyYXBoaW
+1040: NzIiwgImFyZ3VtZW50cyI6IHsibG9jYXRpb24iOiAiOTQxMTAifX19fSwgIm91dH
+1080: B1dCI6IHsidHlwZSI6ICJqc29uIiwgImV4YW1wbGUiOiB7Impzb25ycGMiOiAiMi
+10c0: 4wIiwgImlkIjogMSwgInJlc3VsdCI6IHsiY29udGVudCI6IFt7InR5cGUiOiAidG
+1100: V4dCIsICJ0ZXh0IjogIntcImRlbW9ncmFwaGljc1wiOiB7XCJhZ2VcIjoge1wiXH
+1140: UyMDI2XCI6IFwiXHUyMDI2XCJ9LCBcImluY29tZVwiOiB7XCJcdTIwMjZcIjogXC
+1180: JcdTIwMjZcIn19LCBcImluc2lnaHRzXCI6IFwiXHUyMDI2XCJ9In1dLCAiaXNFcn
+11c0: JvciI6IGZhbHNlfX19fSwgInNjaGVtYSI6IHsiJHNjaGVtYSI6ICJodHRwczovL2
+1200: pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsICJ0eXBlIjogIm
+1240: 9iamVjdCIsICJwcm9wZXJ0aWVzIjogeyJpbnB1dCI6IHsidHlwZSI6ICJvYmplY3
+1280: QiLCAicHJvcGVydGllcyI6IHsidHlwZSI6IHsidHlwZSI6ICJzdHJpbmciLCAiY2
+12c0: 9uc3QiOiAiaHR0cCJ9LCAibWV0aG9kIjogeyJ0eXBlIjogInN0cmluZyIsICJlbn
+1300: VtIjogWyJQT1NUIl19LCAiYm9keVR5cGUiOiB7InR5cGUiOiAic3RyaW5nIiwgIm
+1340: VudW0iOiBbImpzb24iXX19LCAicmVxdWlyZWQiOiBbInR5cGUiLCAibWV0aG9kIl
+1380: 19LCAib3V0cHV0IjogeyJ0eXBlIjogIm9iamVjdCIsICJwcm9wZXJ0aWVzIjogey
+13c0: J0eXBlIjogeyJ0eXBlIjogInN0cmluZyJ9LCAiZXhhbXBsZSI6IHsidHlwZSI6IC
+1400: JvYmplY3QifX0sICJyZXF1aXJlZCI6IFsidHlwZSJdfX0sICJyZXF1aXJlZCI6IF
+1440: siaW5wdXQiXX19fX0=
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....@
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3887 bytes (0xf2f)
+0000: {"x402Version": 2, "accepts": [{"scheme": "exact", "network": "e
+0040: ip155:8453", "amount": "50000", "maxAmountRequired": "50000", "r
+0080: esource": "https://api.flashpoint.ai/mcp", "description": "Your 
+00c0: agent surveys real people, anywhere.", "mimeType": "application/
+0100: json", "payTo": "0xbaf52b0fc548a93f04E97914abb4391B2Dce6e87", "m
+0140: axTimeoutSeconds": 60, "asset": "0x833589fCD6eDb6E08f4c7C32D4f71
+0180: b54bdA02913", "extra": {"name": "USD Coin", "version": "2", "ass
+01c0: etTransferMethod": "eip3009", "resourceUrl": "https://api.flashp
+0200: oint.ai/mcp"}}], "resource": {"url": "https://api.flashpoint.ai/
+0240: mcp", "description": "Your agent surveys real people, anywhere. 
+0280: Pay-per-call MCP server backed by Flashpoint.AI's panel network 
+02c0: \u2014 demographics, synthetic respondents, full survey lifecycl
+0300: e, and AI-powered analysis. Per-call prices are listed in `tools
+0340: ` below; settlement on Base mainnet via x402.", "mimeType": "app
+0380: lication/json", "serviceName": "Flashpoint.AI", "tags": ["mcp", 
+03c0: "ai-agent", "surveys", "research", "panels"], "iconUrl": "https:
+0400: //api.flashpoint.ai/icon.png"}, "description": "Your agent surve
+0440: ys real people, anywhere. Pay-per-call MCP server backed by Flas
+0480: hpoint.AI's panel network \u2014 demographics, synthetic respond
+04c0: ents, full survey lifecycle, and AI-powered analysis. Per-call p
+0500: rices are listed in `tools` below; settlement on Base mainnet vi
+0540: a x402.", "type": "http", "error": "X-PAYMENT header required", 
+0580: "extensions": {"bazaar": {"name": "Flashpoint.AI", "description"
+05c0: : "Your agent surveys real people, anywhere. Pay-per-call MCP se
+0600: rver backed by Flashpoint.AI's panel network \u2014 demographics
+0640: , synthetic respondents, full survey lifecycle, and AI-powered a
+0680: nalysis. Per-call prices are listed in `tools` below; settlement
+06c0:  on Base mainnet via x402.", "discoverable": true, "category": "
+0700: research", "tags": ["mcp", "ai-agent", "surveys", "research", "p
+0740: anels", "demographics", "synthetic"], "tools": [{"name": "chat",
+0780:  "description": "Multi-domain orchestrator: combines demographic
+07c0: s + panels + presentations in one ask.", "priceUsd": 0.01}, {"na
+0800: me": "demographics", "description": "Population, age, race, gend
+0840: er, education, income for any worldwide location with AI insight
+0880: s.", "priceUsd": 0.05}, {"name": "presentation", "description": 
+08c0: "Generate a native PowerPoint (.pptx) deck with editable charts 
+0900: from a data context.", "priceUsd": 0.25}, {"name": "tool_survey"
+0940: , "description": "Full survey lifecycle: design, launch, paid re
+0980: cruit (Prolific/Dynata), distribute, analyze, export.", "priceUs
+09c0: d": 0.5}], "info": {"input": {"type": "http", "method": "POST", 
+0a00: "discoverable": true, "bodyType": "json", "bodyFields": {"jsonrp
+0a40: c": {"type": "string", "required": true, "description": "JSON-RP
+0a80: C version, always 2.0"}, "id": {"type": "number", "required": tr
+0ac0: ue, "description": "Request ID; echoed back on the response"}, "
+0b00: method": {"type": "string", "required": true, "description": "MC
+0b40: P method: tools/call, tools/list, or initialize"}, "params": {"t
+0b80: ype": "object", "description": "For tools/call: { name, argument
+0bc0: s }"}}, "body": {"jsonrpc": "2.0", "id": 1, "method": "tools/cal
+0c00: l", "params": {"name": "demographics", "arguments": {"location":
+0c40:  "94110"}}}}, "output": {"type": "json", "example": {"jsonrpc": 
+0c80: "2.0", "id": 1, "result": {"content": [{"type": "text", "text": 
+0cc0: "{\"demographics\": {\"age\": {\"\u2026\": \"\u2026\"}, \"income
+0d00: \": {\"\u2026\": \"\u2026\"}}, \"insights\": \"\u2026\"}"}], "is
+0d40: Error": false}}}}, "schema": {"$schema": "https://json-schema.or
+0d80: g/draft/2020-12/schema", "type": "object", "properties": {"input
+0dc0: ": {"type": "object", "properties": {"type": {"type": "string", 
+0e00: "const": "http"}, "method": {"type": "string", "enum": ["POST"]}
+0e40: , "bodyType": {"type": "string", "enum": ["json"]}}, "required":
+0e80:  ["type", "method"]}, "output": {"type": "object", "properties":
+0ec0:  {"type": {"type": "string"}, "example": {"type": "object"}}, "r
+0f00: equired": ["type"]}}, "required": ["input"]}}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

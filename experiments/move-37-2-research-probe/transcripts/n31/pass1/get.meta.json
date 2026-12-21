@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://x402.clashofcoins.com/shop/x402/buy",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 303,
+  "curl_exit": 0,
+  "curl_writeout": "402 6128",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 3986,
+  "body_bytes": 6128,
+  "body_sha256": "ad4956404d6a2dbc8ce49da97cb41e5c5e16343215c16c0c8c7a1033f531cb10",
+  "content_type": "application/json; charset=utf-8"
+}

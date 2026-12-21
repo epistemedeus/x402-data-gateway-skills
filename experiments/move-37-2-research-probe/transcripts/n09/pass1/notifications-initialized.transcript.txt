@@ -1,0 +1,59 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 203
+# curl_exit: 0
+# curl_writeout: 202 0
+# url: https://mcp.pantheon.ad/mcp
+# phase: notifications-initialized
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: mcp.pantheon.ad
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 202 Accepted
+Date: Wed, 02 Dec 2026 20:23:58 GMT
+Content-Type: application/json
+Content-Length: 0
+Connection: close
+CF-Ray: a63d0d6a8d851330-CMH
+CF-Cache-Status: DYNAMIC
+Server: cloudflare
+Strict-Transport-Security: max-age=15552000
+Vary: Origin, Origin
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sq%2Bif%2F3%2F3hS1MZSSd73JCdJPFqgCsPtHHYeUjVoZBWFPgfGsQDZkxEsPJgcV5Vr%2BR7YfbQTVjF3LvKBdZc7L9IeboiPZQveYGXWbV64bzjB1ElqOJwI4ne3VrZI5EYfCv8Q%3D"}]}
+expect-ct: max-age=86400, enforce
+referrer-policy: same-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-hikari-trace: yyz1.gre5
+x-railway-edge: yyz1
+x-railway-request-id: phNznXjZT-K6Zr77nTga3g
+x-xss-protection: 1; mode=block
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+
+
+##### BODY_SHA256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### BODY_BYTES
+0
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

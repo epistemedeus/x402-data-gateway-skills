@@ -1,0 +1,549 @@
+== Info: Host mcp.discond.ae:443 was resolved.
+== Info: IPv6: 2606:4700:3030::6815:20d3, 2606:4700:3030::ac43:bb7b
+== Info: IPv4: 172.67.187.123, 104.21.32.211
+== Info:   Trying 172.67.187.123:443...
+== Info: Connected to mcp.discond.ae (172.67.187.123) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......^_......S.itO..3]x.H....1..$..9. a...`A...`.=.......C...q.
+0040: ./....w.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mcp.discond.ae..............................
+00c0: ...........http/1.1.........1.....*.(...........................
+0100: ..............+........-.....3.&.$... .e...N.c........#:...v.zM.
+0140: `....I..........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.......QQt...B..<..YP.2L.<k.Oj.v.. a...`A...`.=.......C...q.
+0040: ./....w......3.$... ..n|.Z,....K..H.3....j...........+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....k
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2493 bytes (0x9bd)
+0000: ...........0...0..&.......K..wW.f...|h+L.`0...*.H.=...0;1.0...U.
+0040: ...US1.0...U....Google Trust Services1.0...U....WE10...261114112
+0080: 633Z..270212122510Z0.1.0...U....discond.ae0Y0...*.H.=....*.H.=..
+00c0: ..B..)....1..Z.IC.!G_.C8...>.W..'F..Y......8....A'GT.Cc....%..81
+0100: ..2.....00..,0...U...........0...U.%..0...+.......0...U.......0.
+0140: 0...U.......j.Z...-.....-..6#..0...U.#..0....w.5g......{..y{...8
+0180: 05..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0#..U....
+01c0: 0...discond.ae..*.discond.ae0...U. ..0.0...g.....06..U.../0-0+.)
+0200: .'.%http://c.pki.goog/we1/BqJtcNTprCM.crl0.....+.....y..........
+0240: ..u.F.9g...F..o=...v.... .W.U......F.............F0D. `D`...r...
+0280: _.j.......xG.r....I.Q.. 6..'..ckH....M.7..{..}.,.r...j.t.....G..
+02c0: .j.....z..F.....>%..N..H..........E......G.W....H0F.!..~.r...c..
+0300: ......=.......U.....W..!.........K......../Ha.<%..4.~....0...*.H
+0340: .=....I.0F.!...|$...`...(1m~9x./1...?i.8.?D,..!..H...J[..h.?.._.
+0380: ...i#.....F&J........0...0..%..........w.,"Jv.].....0...*.H.=...
+03c0: 0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U....GT
+0400: S Root R40...231213090000Z..290220140000Z0;1.0...U....US1.0...U.
+0440: ...Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=....B.
+0480: .o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...&%....
+04c0: V...0..0...U...........0...U.%..0...+.........+.......0...U.....
+0500: ..0.......0...U.......w.5g......{..y{...80...U.#..0....L..t.I6..
+0540: ...>.j....04..+........(0&0$..+.....0...http://i.pki.goog/r4.crt
+0580: 0+..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0...g...
+05c0: ..0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>dy...
+0600: .,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V....~0..
+0640: z0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE1.0...
+0680: U....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Roo
+06c0: t CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U....Go
+0700: ogle Trust Services LLC1.0...U....GTS Root R40v0...*.H.=....+...
+0740: ".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...j
+0780: s..r9.)...._^X.e...e......s..j/.........0..0...U...........0...U
+07c0: .%..0...+.........+.......0...U.......0....0...U.......L..t.I6..
+0800: ...>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0(0&..+
+0840: .....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http://c.p
+0880: ki.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H..............B...
+08c0: .....?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B..q...
+0900: -.k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G...c~
+0940: ....k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<..8.A.
+0980: .^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..FP..q1....$u.v./.........,:s.!u.!..0...0T........U
+0040: .h....'....e\o..
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..../..;3..-.2..-.E.O.....ND.c...W.n..K..}..az..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0`...l.DM.....zk $.&.t^....(W.wE.$S'{...j..`.....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=discond.ae
+== Info:  start date: Nov 14 11:26:33 2026 GMT
+== Info:  expire date: Feb 12 12:25:10 2027 GMT
+== Info:  subjectAltName: host "mcp.discond.ae" matched cert's "*.discond.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....U
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 266 bytes (0x10a)
+0000: POST /mcp HTTP/1.1
+0014: Host: mcp.discond.ae
+002a: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006a: ic.io)
+0072: Connection: close
+0085: Content-Type: application/json
+00a5: Accept: application/json, text/event-stream
+00d2: MCP-Protocol-Version: 2025-03-26
+00f4: Content-Length: 58
+0108: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... Aq........Y.[....S+....k.Q.8..O..A.U..;./.]>A......m...<
+0040: A...../Mm.H. .e..UR=.L...}.........,O..<.N$.&x.*..F}..G..l..,...
+0080: ..1k..,.{..."...(=..K.....T.)s..I=..O.JV.z..K.n.~...por..v.+.+.X
+00c0: ......?..0....V..]~.6go....O.kk.......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... O.........Y.[....S+....k\].........C?..a.........j..#xnU
+0040: ......`....L.].8.x.|e.....z...M;.\....j.=ggg_1y.y....3..}hW..S..
+0080: .Tza.3#Ur..G7N...++.P....O....&..j...]...5..+.-..e...)n....y....
+00c0: .....J..<../P+..v..u1./.U...a.........
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:59 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 23 bytes (0x17)
+0000: Content-Length: 16669
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 52 bytes (0x34)
+0000: x-request-id: 2d8676a7-4355-425c-8d17-b932235e407f
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 30 bytes (0x1e)
+0000: referrer-policy: no-referrer
+<= Recv header, 23 bytes (0x17)
+0000: x-frame-options: DENY
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 32 bytes (0x20)
+0000: access-control-allow-origin: *
+<= Recv header, 50 bytes (0x32)
+0000: access-control-allow-methods: GET, POST, OPTIONS
+<= Recv header, 138 bytes (0x8a)
+0000: access-control-allow-headers: Authorization, Content-Type, Accep
+0040: t, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID, X-Discon
+0080: d-Locale
+<= Recv header, 92 bytes (0x5c)
+0000: access-control-expose-headers: WWW-Authenticate, Mcp-Session-Id,
+0040:  Retry-After, X-Request-Id
+<= Recv header, 31 bytes (0x1f)
+0000: access-control-max-age: 86400
+<= Recv header, 64 bytes (0x40)
+0000: strict-transport-security: max-age=31536000; includeSubDomains
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 258 bytes (0x102)
+0000: Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url
+0040: ":"https://a.nel.cloudflare.com/report/v4?s=oldC3j%2FZ%2Fao3WK31
+0080: kUZ7rPYG84PS0eLwpK8bLLy43MgghbOQ20Wxdn79KYhasRnweGzPrMabfl1sIwbW
+00c0: O%2F2Htz2pBTeSeTzLQOT%2BYW43PkkvGQn4Stc6TqJkaLqXu69tuA%3D%3D"}]}
+<= Recv header, 69 bytes (0x45)
+0000: Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":6048
+0040: 00}
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d75e95c4af4-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 236 bytes (0xec)
+0000: {"result":{"tools":[{"name":"discond_find_discounts","title":"Fi
+0040: nd Discond discounts","description":"Search UAE merchants with l
+0080: ive discounts on Discond by free text, place (emirate or area su
+00c0: ch as \"Dubai Marina\"), coordinates, discou
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: nt provider, or category. Returns merchants with links; when the
+0040:  user is signed in to Discond it also returns their best current
+0080:  offers.","inputSchema":{"type":"object","properties":{"q":{"typ
+00c0: e":"string","maxLength":200,"description":"Merchant name or part
+0100:  of it (matches names only). A bare kind of place such as \"spa\
+0140: ", \"gym\" or \"dinner\" is searched as its category."},"place":
+0180: {"type":"string","maxLength":200,"description":"Emirate (e.g. Du
+01c0: bai, Abu Dhabi) or a UAE area (e.g. \"Dubai Marina\", \"JBR\", \
+0200: "Business Bay\", \"Yas Island\"). Known areas search around the 
+0240: area centre; other areas fall back to their emirate. lat/lng ove
+0280: rrides."},"lat":{"type":"number","minimum":-90,"maximum":90,"des
+02c0: cription":"Latitude to search around (with lng). Overrides place
+0300: ."},"lng":{"type":"number","minimum":-180,"maximum":180,"descrip
+0340: tion":"Longitude to search around (with lat)."},"radius_m":{"typ
+0380: e":"integer","minimum":500,"maximum":25000,"description":"Nearby
+03c0:  radius in meters (500...25000)"},"provider":{"type":"string","m
+0400: axLength":200,"description":"Provider name e.g. Entertainer, Faz
+0440: aa, Talabat"},"provider_ids":{"type":"array","items":{"type":"in
+0480: teger","exclusiveMinimum":0},"maxItems":20,"description":"Provid
+04c0: er ids from discond_list_providers. Use instead of provider when
+0500:  you already have ids."},"only_my_providers":{"type":"boolean","
+0540: description":"Signed-in u
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: sers can save the cards and memberships they hold on Discond. tr
+0040: ue: only offers from those providers. false: every provider. Lea
+0080: ve out to follow the user's own Discond setting."},"category":{"
+00c0: type":"string","maxLength":200,"description":"One of Discond's 1
+0100: 3 broad categories, e.g. \"Restaurants & Caf..s\", \"Beauty & Sp
+0140: a\", \"Fitness & Sports\", \"Travel & Hotels\". There are no cui
+0180: sine categories."},"category_ids":{"type":"array","items":{"type
+01c0: ":"integer","exclusiveMinimum":0},"maxItems":20,"description":"C
+0200: ategory ids from discond_list_categories. Use instead of categor
+0240: y when you already have ids."},"online_only":{"type":"boolean","
+0280: description":"true: only merchants with online offers (delivery,
+02c0:  e-shop)."},"with_active_offers":{"type":"boolean","default":tru
+0300: e,"description":"Only merchants with at least one live offer (de
+0340: fault true)."},"sort":{"type":"string","enum":["discover","nearb
+0380: y"],"description":"nearby: closest first (used when a place or l
+03c0: at/lng is given). discover: a mixed list. Chosen automatically f
+0400: rom the location."},"limit":{"type":"integer","minimum":1,"maxim
+0440: um":25,"default":10,"description":"Max results (1...25, default 
+0480: 10)"},"cursor":{"type":"string","maxLength":512,"description":"P
+04c0: agination cursor from a previous response meta.next_cursor"},"re
+0500: sponse_format":{"type":"string","enum":["markdown","json"],"defa
+0540: ult":"markdown","descript
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ion":"markdown (default, human-readable) or json (structured)"}}
+0040: ,"additionalProperties":false,"$schema":"http://json-schema.org/
+0080: draft-07/schema#"},"annotations":{"readOnlyHint":true,"destructi
+00c0: veHint":false,"idempotentHint":true,"openWorldHint":true,"title"
+0100: :"Find Discond discounts"},"execution":{"taskSupport":"forbidden
+0140: "}},{"name":"discond_find_venues","title":"Find venues","descrip
+0180: tion":"Find UAE restaurants, caf..s and other venues near an are
+01c0: a or landmark (e.g. \"Burj Khalifa\", \"Dubai Marina\", \"Yas Is
+0200: land\") that fit a cuisine, a budget per person and must-haves s
+0240: uch as alcohol, kids or outdoor seating. Each venue says which a
+0280: sks are confirmed and which are not known, with a short descript
+02c0: ion when we have one, price per person, rating, photos, any live
+0300:  Discond deal and a link. A whole emirate is too wide: the resul
+0340: t then names what is missing.","inputSchema":{"type":"object","p
+0380: roperties":{"place":{"type":"string","maxLength":200,"descriptio
+03c0: n":"Area or landmark, e.g. \"Burj Khalifa\", \"Downtown Dubai\",
+0400:  \"JBR\", \"Dubai Mall\". lat/lng overrides."},"lat":{"type":"nu
+0440: mber","minimum":22,"maximum":27,"description":"Latitude to searc
+0480: h around (with lng). Overrides place."},"lng":{"type":"number","
+04c0: minimum":51,"maximum":57,"description":"Longitude to search arou
+0500: nd (with lat)."},"radius_m":{"type":"integer","minimum":300,"max
+0540: imum":10000,"description"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: :"Search radius in meters (default: the area size, about 1.5 km)
+0040: "},"cuisines":{"type":"array","items":{"type":"string","maxLengt
+0080: h":40},"maxItems":6,"description":"Cuisines or families, e.g. [\
+00c0: "European\"], [\"Italian\", \"French\"], [\"sushi\"]"},"must_hav
+0100: e":{"type":"array","items":{"type":"string","enum":["serves_alco
+0140: hol","good_for_kids","kids_menu","high_chairs","good_for_groups"
+0180: ,"private_dining","accepts_reservations","outdoor_seating","live
+01c0: _music","wheelchair_accessible","parking","valet_parking","veget
+0200: arian_options","halal","breakfast","brunch","lunch","dinner","ha
+0240: s_a_view","serves_shisha","rooftop"]},"maxItems":8,"description"
+0280: :"Requirements: a venue that is known not to meet one is left ou
+02c0: t"},"budget_per_person":{"type":"number","exclusiveMinimum":0,"m
+0300: aximum":10000,"description":"Budget per person"},"currency":{"ty
+0340: pe":"string","enum":["AED","USD"],"default":"AED","description":
+0380: "Currency of budget_per_person"},"adults":{"type":"integer","min
+03c0: imum":1,"maximum":200,"description":"Number of adults in the gro
+0400: up."},"kids":{"type":"integer","minimum":0,"maximum":100,"descri
+0440: ption":"Number of children. More than 0 also asks for kid-friend
+0480: ly venues."},"kind":{"type":"string","enum":["dining","any"],"de
+04c0: fault":"dining","description":"dining (restaurants and caf..s, d
+0500: efault) or any venue type"},"limit":{"type":"integer","minimum":
+0540: 1,"maximum":10,"default":
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: 6,"description":"How many venues to return (1...10, default 6)."
+0040: },"response_format":{"type":"string","enum":["markdown","json"],
+0080: "default":"markdown","description":"markdown (default, human-rea
+00c0: dable) or json (structured)"}},"additionalProperties":false,"$sc
+0100: hema":"http://json-schema.org/draft-07/schema#"},"annotations":{
+0140: "readOnlyHint":true,"destructiveHint":false,"idempotentHint":tru
+0180: e,"openWorldHint":true,"title":"Find venues"},"execution":{"task
+01c0: Support":"forbidden"},"_meta":{"ui":{"resourceUri":"ui://discond
+0200: /venue-cards.html"},"ui/resourceUri":"ui://discond/venue-cards.h
+0240: tml"}},{"name":"discond_autocomplete_businesses","title":"Autoco
+0280: mplete merchants","description":"Typo-tolerant autocomplete of U
+02c0: AE merchant names on Discond. Returns matching merchant ids and 
+0300: names for partial or misspelled input.","inputSchema":{"type":"o
+0340: bject","properties":{"q":{"type":"string","maxLength":200,"minLe
+0380: ngth":1,"description":"Partial merchant name"},"limit":{"type":"
+03c0: integer","minimum":1,"maximum":20,"default":8,"description":"How
+0400:  many suggestions (1...20, default 8)."},"offset":{"type":"integ
+0440: er","minimum":0,"default":0,"description":"Skip this many result
+0480: s, for the next page."},"response_format":{"type":"string","enum
+04c0: ":["markdown","json"],"default":"markdown","description":"markdo
+0500: wn (default, human-readable) or json (structured)"}},"required":
+0540: ["q"],"additionalProperti
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: es":false,"$schema":"http://json-schema.org/draft-07/schema#"},"
+0040: annotations":{"readOnlyHint":true,"destructiveHint":false,"idemp
+0080: otentHint":true,"openWorldHint":true,"title":"Autocomplete merch
+00c0: ants"},"execution":{"taskSupport":"forbidden"}},{"name":"discond
+0100: _get_business","title":"Get business","description":"Get one Dis
+0140: cond merchant by id: name, a short description when we have one,
+0180:  categories, providers, link and its branches. Pass the user's l
+01c0: at/lng when known so branches come nearest first, with distance.
+0200:  When the user is signed in to Discond, its top live offers are 
+0240: included.","inputSchema":{"type":"object","properties":{"busines
+0280: s_id":{"type":"integer","exclusiveMinimum":0,"description":"Merc
+02c0: hant id from discond_find_discounts or discond_autocomplete_busi
+0300: nesses."},"include_offers":{"type":"boolean","description":"Incl
+0340: ude live offers (signed-in users only). Default: true when signe
+0380: d in."},"offer_limit":{"type":"integer","minimum":1,"maximum":25
+03c0: ,"default":10,"description":"Max results (1...25, default 10)"},
+0400: "lat":{"type":"number","minimum":-90,"maximum":90,"description":
+0440: "User's latitude (with lng). Branches are then sorted nearest fi
+0480: rst."},"lng":{"type":"number","minimum":-180,"maximum":180,"desc
+04c0: ription":"User's longitude (with lat)."},"response_format":{"typ
+0500: e":"string","enum":["markdown","json"],"default":"markdown","des
+0540: cription":"markdown (defa
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ult, human-readable) or json (structured)"}},"required":["busine
+0040: ss_id"],"additionalProperties":false,"$schema":"http://json-sche
+0080: ma.org/draft-07/schema#"},"annotations":{"readOnlyHint":true,"de
+00c0: structiveHint":false,"idempotentHint":true,"openWorldHint":true,
+0100: "title":"Get business"},"execution":{"taskSupport":"forbidden"}}
+0140: ,{"name":"discond_get_menu","title":"Get menu and price per pers
+0180: on","description":"What a UAE restaurant serves and what it cost
+01c0: s: dishes with AED prices (from the merchant's menu on Talabat, 
+0200: or dine-in menu photos on Zomato read by a vision model), price 
+0240: per person worked out from menu prices, Zomato's own cost for tw
+0280: o, and how much higher or lower Talabat delivery prices are than
+02c0:  dine-in. Use the business id from discond_find_venues, discond_
+0300: find_discounts or discond_autocomplete_businesses. Prices may ha
+0340: ve changed; service charge and delivery fees are not included.",
+0380: "inputSchema":{"type":"object","properties":{"business_id":{"typ
+03c0: e":"integer","exclusiveMinimum":0,"description":"Merchant id."},
+0400: "response_format":{"type":"string","enum":["markdown","json"],"d
+0440: efault":"markdown","description":"markdown (default, human-reada
+0480: ble) or json (structured)"}},"required":["business_id"],"additio
+04c0: nalProperties":false,"$schema":"http://json-schema.org/draft-07/
+0500: schema#"},"annotations":{"readOnlyHint":true,"destructiveHint":f
+0540: alse,"idempotentHint":tru
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: e,"openWorldHint":true,"title":"Get menu and price per person"},
+0040: "execution":{"taskSupport":"forbidden"}},{"name":"discond_list_o
+0080: ffers","title":"List offers","description":"List live Discond of
+00c0: fers, filtered by merchant, branch, provider, category, validity
+0100:  or online-only, sorted by newest, expiring or biggest discount.
+0140:  Has no place filter: filter by merchant id instead. Requires th
+0180: e user to be signed in to Discond.","inputSchema":{"type":"objec
+01c0: t","properties":{"q":{"type":"string","maxLength":200,"descripti
+0200: on":"Words in the offer or merchant name."},"business_id":{"type
+0240: ":"integer","exclusiveMinimum":0,"description":"Only offers of t
+0280: his merchant (id from discond_find_discounts)."},"business_branc
+02c0: h_id":{"type":"integer","exclusiveMinimum":0,"description":"Only
+0300:  offers valid at this branch of the merchant."},"include_all_bra
+0340: nches":{"type":"boolean","description":"With business_branch_id:
+0380:  also include offers valid at all of the merchant's branches."},
+03c0: "provider_ids":{"type":"array","items":{"type":"integer","exclus
+0400: iveMinimum":0},"maxItems":20,"description":"Provider ids from di
+0440: scond_list_providers."},"only_my_providers":{"type":"boolean","d
+0480: escription":"Signed-in users can save the cards and memberships 
+04c0: they hold on Discond. true: only offers from those providers. fa
+0500: lse: every provider. Leave out to follow the user's own Discond 
+0540: setting."},"category_ids"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: :{"type":"array","items":{"type":"integer","exclusiveMinimum":0}
+0040: ,"maxItems":20,"description":"Category ids from discond_list_cat
+0080: egories."},"valid_now":{"type":"boolean","default":true,"descrip
+00c0: tion":"Only offers valid today (default true)."},"online_only":{
+0100: "type":"boolean","description":"true: only online offers (delive
+0140: ry, e-shop)."},"sort":{"type":"string","enum":["newest","expirin
+0180: g","discount"],"default":"discount","description":"discount: big
+01c0: gest first (default). newest: most recently added. expiring: end
+0200: ing soonest."},"benefit":{"type":"string","enum":["off","cashbac
+0240: k"],"description":"Client-side filter on benefit_type"},"limit":
+0280: {"type":"integer","minimum":1,"maximum":25,"default":10,"descrip
+02c0: tion":"Max results (1...25, default 10)"},"cursor":{"type":"stri
+0300: ng","maxLength":512,"description":"Pagination cursor from a prev
+0340: ious response meta.next_cursor"},"response_format":{"type":"stri
+0380: ng","enum":["markdown","json"],"default":"markdown","description
+03c0: ":"markdown (default, human-readable) or json (structured)"}},"a
+0400: dditionalProperties":false,"$schema":"http://json-schema.org/dra
+0440: ft-07/schema#"},"annotations":{"readOnlyHint":true,"destructiveH
+0480: int":false,"idempotentHint":true,"openWorldHint":true,"title":"L
+04c0: ist offers"},"execution":{"taskSupport":"forbidden"}},{"name":"d
+0500: iscond_get_offer","title":"Get offer","description":"Get one Dis
+0540: cond offer by id: headlin
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: e, terms, validity and redeem links. Requires the user to be sig
+0040: ned in to Discond.","inputSchema":{"type":"object","properties":
+0080: {"offer_id":{"type":"integer","exclusiveMinimum":0,"description"
+00c0: :"Offer id from discond_list_offers, discond_get_business or dis
+0100: cond_find_discounts."},"response_format":{"type":"string","enum"
+0140: :["markdown","json"],"default":"markdown","description":"markdow
+0180: n (default, human-readable) or json (structured)"}},"required":[
+01c0: "offer_id"],"additionalProperties":false,"$schema":"http://json-
+0200: schema.org/draft-07/schema#"},"annotations":{"readOnlyHint":true
+0240: ,"destructiveHint":false,"idempotentHint":true,"openWorldHint":t
+0280: rue,"title":"Get offer"},"execution":{"taskSupport":"forbidden"}
+02c0: },{"name":"discond_list_categories","title":"List categories","d
+0300: escription":"List Discond merchant categories with ids, optional
+0340: ly filtered by name.","inputSchema":{"type":"object","properties
+0380: ":{"q":{"type":"string","maxLength":200,"description":"Part of t
+03c0: he name to filter by."},"limit":{"type":"integer","minimum":1,"m
+0400: aximum":100,"default":30,"description":"How many to return (1...
+0440: 100, default 30)."},"offset":{"type":"integer","minimum":0,"defa
+0480: ult":0,"description":"Skip this many results, for the next page.
+04c0: "},"response_format":{"type":"string","enum":["markdown","json"]
+0500: ,"default":"markdown","description":"markdown (default, human-re
+0540: adable) or json (structur
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ed)"}},"additionalProperties":false,"$schema":"http://json-schem
+0040: a.org/draft-07/schema#"},"annotations":{"readOnlyHint":true,"des
+0080: tructiveHint":false,"idempotentHint":true,"openWorldHint":true,"
+00c0: title":"List categories"},"execution":{"taskSupport":"forbidden"
+0100: }},{"name":"discond_list_providers","title":"List providers","de
+0140: scription":"List the discount providers Discond covers (for exam
+0180: ple Fazaa, The Entertainer, Talabat) with ids and offer counts, 
+01c0: optionally filtered by name.","inputSchema":{"type":"object","pr
+0200: operties":{"q":{"type":"string","maxLength":200,"description":"P
+0240: art of the name to filter by."},"limit":{"type":"integer","minim
+0280: um":1,"maximum":100,"default":30,"description":"How many to retu
+02c0: rn (1...100, default 30)."},"offset":{"type":"integer","minimum"
+0300: :0,"default":0,"description":"Skip this many results, for the ne
+0340: xt page."},"response_format":{"type":"string","enum":["markdown"
+0380: ,"json"],"default":"markdown","description":"markdown (default, 
+03c0: human-readable) or json (structured)"}},"additionalProperties":f
+0400: alse,"$schema":"http://json-schema.org/draft-07/schema#"},"annot
+0440: ations":{"readOnlyHint":true,"destructiveHint":false,"idempotent
+0480: Hint":true,"openWorldHint":true,"title":"List providers"},"execu
+04c0: tion":{"taskSupport":"forbidden"}},{"name":"discond_resolve_plac
+0500: e","title":"Resolve place","description":"Resolve a UAE place na
+0540: me to Discond place ids (
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: emirate, community, settlement) or to a known area. A known area
+0040:  or landmark (Burj Khalifa, Dubai Mall...) has level \"area\" or
+0080:  \"landmark\" and id 0; its name works as the place filter of di
+00c0: scond_find_discounts.","inputSchema":{"type":"object","propertie
+0100: s":{"q":{"type":"string","maxLength":200,"minLength":1,"descript
+0140: ion":"Place name to resolve"},"level":{"type":"string","enum":["
+0180: region","community","settlement","area","landmark","auto"],"defa
+01c0: ult":"auto","description":"What kind of place to look for. auto 
+0200: (default) tries all."},"region_id":{"type":"integer","exclusiveM
+0240: inimum":0,"description":"Only places inside this emirate (region
+0280:  id from an earlier result)."},"community_id":{"type":"integer",
+02c0: "exclusiveMinimum":0,"description":"Only places inside this comm
+0300: unity (id from an earlier result)."},"limit":{"type":"integer","
+0340: minimum":1,"maximum":50,"default":15,"description":"How many mat
+0380: ches (1...50, default 15)."},"response_format":{"type":"string",
+03c0: "enum":["markdown","json"],"default":"markdown","description":"m
+0400: arkdown (default, human-readable) or json (structured)"}},"requi
+0440: red":["q"],"additionalProperties":false,"$schema":"http://json-s
+0480: chema.org/draft-07/schema#"},"annotations":{"readOnlyHint":true,
+04c0: "destructiveHint":false,"idempotentHint":true,"openWorldHint":tr
+0500: ue,"title":"Resolve place"},"execution":{"taskSupport":"forbidde
+0540: n"}}]},"jsonrpc":"2.0","i
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 5 bytes (0x5)
+0000: d":2}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

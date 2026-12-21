@@ -1,0 +1,49 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 484
+# curl_exit: 0
+# curl_writeout: 200 166
+# url: https://app.inside.ad/api/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /api/mcp HTTP/1.1
+Host: app.inside.ad
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Server: Angie/1.12.4
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 166
+Connection: close
+vary: Origin
+Strict-Transport-Security: max-age=63072000
+Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE
+Access-Control-Allow-Headers: Origin, Content-Type, Accept, Authorization, Referrer, languageCode, Version-Api, Environment, Platform
+Vary: Origin
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"inside-ads","version":"1.0.0"}}}
+
+##### BODY_SHA256
+63a359c2ab257ee3e9e7f314ce7ff00ae0ccc7b75aac0027037a12b695401278
+##### BODY_BYTES
+166
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

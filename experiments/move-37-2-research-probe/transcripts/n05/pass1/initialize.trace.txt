@@ -1,0 +1,226 @@
+== Info: Host ase.academy:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 216.198.79.1
+== Info:   Trying 216.198.79.1:443...
+== Info: Connected to ase.academy (216.198.79.1) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......z.W........|.Z.\...S....b./9we.. ......H.Q,.y6...x[....##m
+0040: a..b....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........ase.academy.................................
+00c0: ........http/1.1.........1.....*.(..............................
+0100: ...........+........-.....3.&.$... ..R..r.....W+m.&uwP...J.+....
+0140: ..6.............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v....X.'}.M...yN..?s.b}..XRL...sva0 ......H.Q,.y6...x[....##m
+0040: a..b.........+.....3.$... .....1.q~......B....O.?9.F.!'..`
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .............http/1.1....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 4066 bytes (0xfe2)
+0000: ...........0...0..............~2..-"......$e0...*.H........031.0
+0040: ...U....US1.0...U....Let's Encrypt1.0...U....YR20...261104051636
+0080: Z..270202051635Z0.1.0...U....ase.academy0.."0...*.H.............
+00c0: 0..........'............xK.SC..ON<5....XLQ.cx+'.=.G.'p~I.....5.)
+0100: ..M.1..$5.`.`.....S.r....\....d..0....)t5M.....x1_l.:{....W..}.U
+0140: 9..%TI....tRv.Y...0.~k4....Y..:.E..>.i..Dh6.o.>9U._...G.....9...
+0180: ...\'x....bX.......I|...n.>.~YZ_.....=..\...eL.|h...0s.. .d...}.
+01c0: ......J.}.........0...0...U...........0...U.%..0...+.......0...U
+0200: .......0.0...U.......`.C\..3.8......4k M0...U.#..0...@.-&y.2 ...
+0240: r..2.....03..+........'0%0#..+.....0...http://yr2.i.lencr.org/0.
+0280: ..U....0...ase.academy0...U. ..0.0...g.....0/..U...(0&0$.". ..ht
+02c0: tp://yr2.c.lencr.org/102.crl0.....+.....y............v.F.9g...F.
+0300: .o=...v.... .W.U......F.....2i@.....G0E.!..[..{.K........'.%.3..
+0340: ..).C...... f2.@.J.}..z5.+C,.....c.w.H.P..a..~...G...j.....z..F.
+0380: ....>%..N..H........2j.......7..Q...G0E. `I.^K/..v...~..Eq......
+03c0: .\..k.:,..!..H...T~....,S.K-d.ns%..C-.g.A.4J0...*.H.............
+0400: ..3.Jx.5....]...p.,....V....[..v_yW..1k.....}[.E.r...G.. ....oF8
+0440: 2..._.....r...V...d.J.h7l..+O....eWG.BOhD...XZp9i..j... '..z....
+0480: 1.).<...0........P..3..kC_..]\..4X........-...i..x....T...&.^...
+04c0: L\..?n._."^Z4M..&...b..`U...s.3......W...F... ..6{.......va....]
+0500: .....0...0..........N.$.~$...-../...0...*.H........0.1.0...U....
+0540: US1.0...U....ISRG1.0...U....Root YR0...250903000000Z..2809022359
+0580: 59Z031.0...U....US1.0...U....Let's Encrypt1.0...U....YR20.."0...
+05c0: *.H.............0...........p..j..%...._.x..]..-./...X.[.....!..
+0600: ..P'...NG....:.o.p..N..h...n...r.*....o|........................
+0640: ...L.\.G.......j..<Z.8e @......o;..i...P.+..Q.....*i..z+..}..2M.
+0680: ......u..n[.DMq/..k\.E[R.........8...8..._...(.O..6..7....6sWM.C
+06c0: ..<^W......h....h.N.&Q=o.........0..0...U...........0...U.%..0..
+0700: .+.......0...U.......0.......0...U......@.-&y.2 ...r..2.....0...
+0740: U.#..0.....[`."m@(}?.....R.Q.02..+........&0$0"..+.....0...http:
+0780: //yr.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://
+07c0: yr.c.lencr.org/0...*.H.............teD.g.......>%..2pt.K..o...*^
+0800: .7.....ef.Sx2....x.........O.....S.K...../M..c....h....'z..w....
+0840: -.q?..0..I._2.%..|..Jf5bTF..:....L.+#1'*`.N...a.....L..RHz.k..Mx
+0880: ..Ik...^[.Wg?W..PZ....g....WM...p..^t.@.X...l..?.|Wu...}.r......
+08c0: w..!........Z...y.s..1.i.._..+....*..\l....@bT((.J.^j....8...."&
+0900: .*...!....!'...WQ...n6e..s..1R..../..M....q.C...U^..?....s......
+0940: y..3..m.z........5...4..%.x.5.A%|..1.:....9.k.[.......A..F. .`^.
+0980: W..K....ZfwYa......M.7{...<..c.YS.O.J....o..&q`W...|r-.`..)....1
+09c0: .1.Q..>Bzt.......3...+..3.........|.....0...0............Km....|
+0a00: ......i.0...*.H........0O1.0...U....US1)0'..U... Internet Securi
+0a40: ty Research Group1.0...U....ISRG Root X10...260513000000Z..32090
+0a80: 2235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root YR0.."0...
+0ac0: *.H.............0..........&s{.$.ub......yN.A&....Q^.[....cb.@C.
+0b00: .....@"H3\D.p......,.@X...?...]0.........a....s#...!.NW...../..{
+0b40: +........`.........$:..PM$.>8...U/`...?...e.... H...B*..kVS..S..
+0b80: Xq..4....f..4..\...&.Y7.$........n<..7...T...D;.; .A....83..+.!.
+0bc0: ..'^Y.. p.X...Y......h....n. e..8Ou...u...&nV.[F.%/......9.\(.C.
+0c00: .. ....6.T....7a|.D.V+....s..4.......wA!3W.,x.-......?...Y......
+0c40: 5p.P@...sa.~.4...C...9........)!.GCR........g..y..B.urIZT.}j....
+0c80: 3..G.y.S2&.#..<.....j[$C[...>x<...8~..M..!hG..J.u.$B-../..[c.i..
+0cc0: ..Pz<Q....G+l.z..~vDX............0..0...U...........0...U.%..0..
+0d00: .+.......0...U.......0....0...U........[`."m@(}?.....R.Q.0...U.#
+0d40: ..0...y.Y.{....s.....X...n02..+........&0$0"..+.....0...http://x
+0d80: 1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://x1.
+0dc0: c.lencr.org/0...*.H.............<......~}..c&...%#.-...owr(.....
+0e00: ._....R..-....9.0.g..96..#.$.....!R(.V.u....].U.....Auc.Uq..Y...
+0e40: ......O..A..&.-I.4.s...F...D.q.hH.....p.%#.a..$.0......Uf.......
+0e80: .>{..;2...v{..G&.....!.B..\e...D&.42ygU.ho...`Y.y.....7.Zv.>/..$
+0ec0: ...z.6.....?G.&...KC........,%9..e.....r....$..B..oj.6...J...B..
+0f00: .xnL.&.v.....I..,...1.....w.....S..y.v.|..:3~.Y...|<7^5..e.....u
+0f40: O....b1...dR..d.~./.O?n.Dc..i.KxE".S|.k.F}G4..A.+......)m.....C 
+0f80: ..c.fW(.3.C2/....H.B.C0..2/..........V...L...*..<;.+..R..1q.....
+0fc0: .S...j..F....1.}7.......\.K....`..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........V..G..L......J=.....z=E...Q.x.f.)....o....W..wo...:2..".
+0040: .}.O...h.|@|.i....Zn..z.iT..F..W...H.W....IMT.8.?.(. .^.#.b.3...
+0080: .L....w..6..G...2.S.[g...g*....J.0.H....{.Y."...;...............
+00c0: ..4."y.t..bO..N*f....&.....7...E..X...y....i.....u.n..$..i.9y.`.
+0100: .F....v.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ...+1.7.]..`.X*...".E..E..&...BJ
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... \..L....Q-......&A....W...a.n..O
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=ase.academy
+== Info:  start date: Nov  4 05:16:36 2026 GMT
+== Info:  expire date: Feb  2 05:16:35 2027 GMT
+== Info:  subjectAltName: host "ase.academy" matched cert's "ase.academy"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YR2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 264 bytes (0x108)
+0000: POST /mcp HTTP/1.1
+0014: Host: ase.academy
+0027: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0067: ic.io)
+006f: Connection: close
+0082: Content-Type: application/json
+00a2: Accept: application/json, text/event-stream
+00cf: MCP-Protocol-Version: 2025-03-26
+00f1: Content-Length: 172
+0106: 
+=> Send data, 172 bytes (0xac)
+0000: {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protoco
+0040: lVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"m
+0080: ove37-2-research-probe","version":"1.0.0"}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:..Iq...i.~%7.a.M>..g4=a.g...TC.R.)..3.r....#....".CK..XG0
+0040: .S.w9o...ry.;$.r....mh...E2z.;...s.Rn..egH...l.....%)L....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....?
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 16 bytes (0x10)
+0000: Server: Vercel
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=63072000
+<= Recv header, 22 bytes (0x16)
+0000: X-Vercel-Cache: MISS
+<= Recv header, 59 bytes (0x3b)
+0000: X-Vercel-Id: cle1::iad1::h49zc-1796243037279-cba2e769829a
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 419 bytes (0x1a3)
+0000: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26"
+0040: ,"capabilities":{"tools":{},"prompts":{}},"serverInfo":{"name":"
+0080: periodic-system","version":"2026.4.1"},"instructions":"The Agent
+00c0: ic Engineering Periodic System (ase.academy, CC BY 4.0). Call ov
+0100: erview first. To check a repository, call repository_checklist a
+0140: nd read the files yourself; the server does not ask for your cod
+0180: e and keeps no request contents."}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

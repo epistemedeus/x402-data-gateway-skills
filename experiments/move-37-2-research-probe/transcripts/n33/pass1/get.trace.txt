@@ -1,0 +1,304 @@
+== Info: Host www.api-xpay.com:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 153.52.255.58
+== Info:   Trying 153.52.255.58:443...
+== Info: Connected to www.api-xpay.com (153.52.255.58) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......P.zC...-..\.,...=...'...HE.n}... .....5N.D.c..8...cu_7!V..
+0040: 4z....6.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........www.api-xpay.com............................
+00c0: .............http/1.1.........1.....*.(.........................
+0100: ................+........-.....3.&.$... .....~$.P./...4........-
+0140: Z...............................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..~C....A.Io+f.p.KG&.$idG.$....L.H .....5N.D.c..8...cu_7!V..
+0040: 4z....6......3.$... 4...........X}.ZX...fI......sM.|.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....M
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 21 bytes (0x15)
+0000: .............http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 4075 bytes (0xfeb)
+0000: ...........0...0...........!.B......}...6'B.0...*.H........031.0
+0040: ...U....US1.0...U....Let's Encrypt1.0...U....YR10...261110083158
+0080: Z..270208083157Z0.1.0...U....www.api-xpay.com0.."0...*.H........
+00c0: .....0.........3m..m....i.:...1b9.z..]Y.7.k*..:K.;.~.A.Km`3.?.b.
+0100: ..Z.C......I*C..SoT....[b...p.f.Z.>....|.4.....[o.. .......>8...
+0140: .D./....'.S}..4.=.Fz1-..t66...?.V.?7..,>...i.V..<..`.-ob...C..u.
+0180: .F.M...)..Y.7~>...=........(..B....v.....P......0.5R/..c.%R..u[.
+01c0: ../F..*../B.11.........0...0...U...........0...U.%..0...+.......
+0200: 0...U.......0.0...U.......!IC5.t....< ..`.3P.0...U.#..0..../5.F.
+0240: ..@..y,Ux...h.03..+........'0%0#..+.....0...http://yr1.i.lencr.o
+0280: rg/0...U....0...www.api-xpay.com0...U. ..0.0...g.....0...U...'0%
+02c0: 0#.!....http://yr1.c.lencr.org/14.crl0.....+.....y............v.
+0300: Lc..........=....D.7{_.........&......m;.....G0E.!..F..I......U.
+0340:  Zv.{...M.{C.c...... 6.?Q..lCT....$i.,./.T..q`=W....B.}.Ynl3...Y
+0380: r.V.....Jv..=..;..8(.<.Y......m.......!R)....F0D. n..0L.>./.....
+03c0: ..\..(.......^v.... Q.'...?ij..[.#R.8..i]..*|.Y..l.t0...*.H.....
+0400: ..........u..Qu,......l.....wwu..GJ........A...lV.a...;.%.7....#
+0440: Q.g.oE........D..X.1ND..X........B...M...)%...w..c/..f....^Fm"..
+0480: ......+..8.go.I#.5.rNp..P.V......Q.ic... .r9..........4.k....m.p
+04c0: ....j....Y.g(..Y.\N....~E2..g..zX....+.....73......i.U*.9c..(?!.
+0500: .y..-........0...0.............S._&..]......N0...*.H........0.1.
+0540: 0...U....US1.0...U....ISRG1.0...U....Root YR0...250903000000Z..2
+0580: 80902235959Z031.0...U....US1.0...U....Let's Encrypt1.0...U....YR
+05c0: 10.."0...*.H.............0.........X._lBb....M<...]wP.&<.A..B,..
+0600: .y..[.d.R.]tW$.?>...j...s..6]@u....'k6..='>.......=..C!..t....Al
+0640: .6.!.E A0.......qv....9.../..HM..0.k..7.....!....bL..e....W.....
+0680: }..V..[.........cM....T...<...._I.D......jU.*^.3............eNe.
+06c0: cMy'..z\......6.*._oW$..2C..Z.tnn3........0..0...U...........0..
+0700: .U.%..0...+.......0...U.......0.......0...U......./5.F...@..y,Ux
+0740: ...h.0...U.#..0.....[`."m@(}?.....R.Q.02..+........&0$0"..+.....
+0780: 0...http://yr.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.....
+07c0: ..http://yr.c.lencr.org/0...*.H................2...(5u...o......
+0800: i_.8n..0.jm_."...0.7y.k...+...].)#..!..P-..:..p..tc.../u..HP*.a.
+0840: .Y.3{...z...J........3....7x...>..[..D4*....K..(B..!.9.......M.=
+0880: ........ .R.......yq...@U<..N..p...icQ.=n.S.#.X....c.f..B@H.d.&.
+08c0: E..\..?..+...k.......e.V{.k..w8L.#....6.......f"....k.wr..Y..t.P
+0900: ..]rUc......'...B.@.,.....p..D.1..#.......?U........H-...... ...
+0940: -.kf)i..C...R'..9%@.5....E7...R.J.0.I..{\.y9]P.6..G%.E8d..{..J..
+0980: *..!.5.......r9XU....7....@...*...W....]9....t.....D.....+..?A.v
+09c0: .^KMp.[....C.....<.)@....._..A.?.......g.m?......0...0..........
+0a00: ..Km....|......i.0...*.H........0O1.0...U....US1)0'..U... Intern
+0a40: et Security Research Group1.0...U....ISRG Root X10...26051300000
+0a80: 0Z..320902235959Z0.1.0...U....US1.0...U....ISRG1.0...U....Root Y
+0ac0: R0.."0...*.H.............0..........&s{.$.ub......yN.A&....Q^.[.
+0b00: ...cb.@C......@"H3\D.p......,.@X...?...]0.........a....s#...!.NW
+0b40: ...../..{+........`.........$:..PM$.>8...U/`...?...e.... H...B*.
+0b80: .kVS..S..Xq..4....f..4..\...&.Y7.$........n<..7...T...D;.; .A...
+0bc0: .83..+.!...'^Y.. p.X...Y......h....n. e..8Ou...u...&nV.[F.%/....
+0c00: ..9.\(.C... ....6.T....7a|.D.V+....s..4.......wA!3W.,x.-......?.
+0c40: ..Y......5p.P@...sa.~.4...C...9........)!.GCR........g..y..B.urI
+0c80: ZT.}j....3..G.y.S2&.#..<.....j[$C[...>x<...8~..M..!hG..J.u.$B-..
+0cc0: /..[c.i....Pz<Q....G+l.z..~vDX............0..0...U...........0..
+0d00: .U.%..0...+.......0...U.......0....0...U........[`."m@(}?.....R.
+0d40: Q.0...U.#..0...y.Y.{....s.....X...n02..+........&0$0"..+.....0..
+0d80: .http://x1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......h
+0dc0: ttp://x1.c.lencr.org/0...*.H.............<......~}..c&...%#.-...
+0e00: owr(......_....R..-....9.0.g..96..#.$.....!R(.V.u....].U.....Auc
+0e40: .Uq..Y.........O..A..&.-I.4.s...F...D.q.hH.....p.%#.a..$.0......
+0e80: Uf........>{..;2...v{..G&.....!.B..\e...D&.42ygU.ho...`Y.y.....7
+0ec0: .Zv.>/..$...z.6.....?G.&...KC........,%9..e.....r....$..B..oj.6.
+0f00: ..J...B...xnL.&.v.....I..,...1.....w.....S..y.v.|..:3~.Y...|<7^5
+0f40: ..e.....uO....b1...dR..d.~./.O?n.Dc..i.KxE".S|.k.F}G4..A.+......
+0f80: )m.....C ..c.fW(.3.C2/....H.B.C0..2/..........V...L...*..<;.+..R
+0fc0: ..1q......S...j..F....1.}7.......\.K....`..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ............)...........+...d#Y.X...B...~q=...~....a.V.4.@(0...k
+0040: ..........K%I..........y..W#.........q.FN+.r..J...>o..>.>A}.....
+0080: ._P..||.}.1.=!..M.a....#.[^...sP..0g.~.p..'.>....`V4....>...)*..
+00c0: 2..z....o.F...dqN.O.....5m...v......}...|w........... ..>ld....s
+0100: .L.}@.~+
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0...K.z.....Z.-.{.q1ls...:.(.....)...:I.n`I...qf(
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0(=.|.=jR.\h.&.|..O....;..m.....'l..EL.<...dU.X.1
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=www.api-xpay.com
+== Info:  start date: Nov 10 08:31:58 2026 GMT
+== Info:  expire date: Feb  8 08:31:57 2027 GMT
+== Info:  subjectAltName: host "www.api-xpay.com" matched cert's "www.api-xpay.com"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YR1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 169 bytes (0xa9)
+0000: GET /x402/quote HTTP/1.1
+001a: Host: www.api-xpay.com
+0032: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0072: ic.io)
+007a: Connection: close
+008d: Accept: application/json
+00a7: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 214 bytes (0xd6)
+0000: ........8..E........}..h..o.)....+..O.8...Q>........]*V.3.+.....
+0040: .z.......t.......4@.x.i.....:.v..|.Q.x%.B.;....f.$z!.GK.uw.?~...
+0080: ...)..~..v........4.\...bU...5.....W......G..1...e.TEU.Pce....8.
+00c0: ...k.. .fC............
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 214 bytes (0xd6)
+0000: ........ .2.........}..h..o.)....l.4...1Z..?.7Q...O.gv<.........
+0040: .ubr".|.#..z_......#Se..:.....p=.yW..\k.O..5......,..D...j .....
+0080: 9q.bn2..^...6cp3......\. &..~..*.......\..R*.^t..jB...{....6.~..
+00c0: .."..3..D&ou.V.d......
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....W
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 85 bytes (0x55)
+0000: access-control-expose-headers: PAYMENT-REQUIRED,PAYMENT-RESPONSE
+0040: ,X-PAYMENT-RESPONSE
+<= Recv header, 278 bytes (0x116)
+0000: content-security-policy: default-src 'self';base-uri 'self';font
+0040: -src 'self' https: data:;form-action 'self';frame-ancestors 'sel
+0080: f';img-src 'self' data:;object-src 'none';script-src 'self';scri
+00c0: pt-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgra
+0100: de-insecure-requests
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 41 bytes (0x29)
+0000: cross-origin-opener-policy: same-origin
+<= Recv header, 44 bytes (0x2c)
+0000: cross-origin-resource-policy: cross-origin
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 43 bytes (0x2b)
+0000: etag: W/"5e7-0UkehlvYidMddxgTXodWDgAkFlk"
+<= Recv header, 26 bytes (0x1a)
+0000: origin-agent-cluster: ?1
+<= Recv header, 2036 bytes (0x7f4)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQQVlNRU5ULV
+0040: NJR05BVFVSRSBoZWFkZXIgaXMgcmVxdWlyZWQiLCJyZXNvdXJjZSI6eyJ1cmwiOi
+0080: JodHRwczovL3d3dy5hcGkteHBheS5jb20veDQwMi9xdW90ZSIsImRlc2NyaXB0aW
+00c0: 9uIjoiUGF5bWVudCBxdW90ZSB3aXRoIGFtb3VudCwgYXNzZXQsIGFuZCBtZXJjaG
+0100: FudCB3YWxsZXQiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aW
+0140: NlTmFtZSI6IlggUGF5IiwiaWNvblVybCI6Imh0dHBzOi8vd3d3LmFwaS14cGF5Lm
+0180: NvbS9sb2dvLnBuZyIsInRhZ3MiOlsicGF5bWVudCIsInF1b3RlIiwicHJpY2luZy
+01c0: IsIm1lcmNoYW50IiwiaW52b2ljZSJdfSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZX
+0200: hhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiI1MDAwIiwiYX
+0240: NzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MT
+0280: MiLCJwYXlUbyI6IjB4NTg5YTIzMTRhMkUwNUY0NWU0MEM0ODIzRGEzQmE1OEQ0Mj
+02c0: FkQjNkOCIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwicmVzb3VyY2UiOiJodHRwcz
+0300: ovL3d3dy5hcGkteHBheS5jb20veDQwMi9xdW90ZSIsImV4dHJhIjp7Im5hbWUiOi
+0340: JVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwiZXh0ZW5zaW9ucyI6eyJiYXphYX
+0380: IiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIm1ldGhvZCI6IkdFVC
+03c0: J9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7InN1Y2Nlc3MiOn
+0400: RydWUsInNlcnZpY2UiOiJYIFBheSIsInF1b3RlIjp7ImFtb3VudCI6IjAuMDA1Ii
+0440: wiYXNzZXQiOiJVU0RDIiwibmV0d29yayI6ImJhc2UiLCJwYXlUbyI6IjB4NTg5YT
+0480: IzMTRhMkUwNUY0NWU0MEM0ODIzRGEzQmE1OEQ0MjFkQjNkOCIsInByb3RvY29sIj
+04c0: oieDQwMiIsInJlcXVlc3RJZCI6InJlcV9hYmMxMjMifX19fSwic2NoZW1hIjp7Ii
+0500: RzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3
+0540: NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7In
+0580: R5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cm
+05c0: luZyIsImNvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsIm
+0600: VudW0iOlsiR0VUIiwiSEVBRCIsIkRFTEVURSJdfSwicXVlcnlQYXJhbXMiOnsidH
+0640: lwZSI6Im9iamVjdCIsImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7InR5cGUiOiJzdH
+0680: JpbmcifX0sImhlYWRlcnMiOnsidHlwZSI6Im9iamVjdCIsImFkZGl0aW9uYWxQcm
+06c0: 9wZXJ0aWVzIjp7InR5cGUiOiJzdHJpbmcifX19LCJyZXF1aXJlZCI6WyJ0eXBlIi
+0700: wibWV0aG9kIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sIm91dHB1dC
+0740: I6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOi
+0780: JzdHJpbmcifSwiZXhhbXBsZSI6eyJ0eXBlIjoib2JqZWN0In19LCJyZXF1aXJlZC
+07c0: I6WyJ0eXBlIl19fSwicmVxdWlyZWQiOlsiaW5wdXQiXX19fX0=
+<= Recv header, 30 bytes (0x1e)
+0000: referrer-policy: no-referrer
+<= Recv header, 24 bytes (0x18)
+0000: Server: railway-hikari
+<= Recv header, 64 bytes (0x40)
+0000: strict-transport-security: max-age=31536000; includeSubDomains
+<= Recv header, 14 bytes (0xe)
+0000: vary: Origin
+<= Recv header, 23 bytes (0x17)
+0000: vary: accept-encoding
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 29 bytes (0x1d)
+0000: x-dns-prefetch-control: off
+<= Recv header, 28 bytes (0x1c)
+0000: x-download-options: noopen
+<= Recv header, 29 bytes (0x1d)
+0000: x-frame-options: SAMEORIGIN
+<= Recv header, 41 bytes (0x29)
+0000: x-permitted-cross-domain-policies: none
+<= Recv header, 46 bytes (0x2e)
+0000: x-railway-request-id: XDA7NOErTy-GAjlf0ubPiw
+<= Recv header, 21 bytes (0x15)
+0000: x-xss-protection: 0
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 1511
+<= Recv header, 27 bytes (0x1b)
+0000: x-hikari-trace: jfk1.pqzh
+<= Recv header, 22 bytes (0x16)
+0000: x-railway-edge: jfk1
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1511 bytes (0x5e7)
+0000: {"x402Version":2,"error":"PAYMENT-SIGNATURE header is required",
+0040: "resource":{"url":"https://www.api-xpay.com/x402/quote","descrip
+0080: tion":"Payment quote with amount, asset, and merchant wallet","m
+00c0: imeType":"application/json","serviceName":"X Pay","iconUrl":"htt
+0100: ps://www.api-xpay.com/logo.png","tags":["payment","quote","prici
+0140: ng","merchant","invoice"]},"accepts":[{"scheme":"exact","network
+0180: ":"eip155:8453","amount":"5000","asset":"0x833589fCD6eDb6E08f4c7
+01c0: C32D4f71b54bdA02913","payTo":"0x589a2314a2E05F45e40C4823Da3Ba58D
+0200: 421dB3d8","maxTimeoutSeconds":60,"resource":"https://www.api-xpa
+0240: y.com/x402/quote","extra":{"name":"USD Coin","version":"2"}}],"e
+0280: xtensions":{"bazaar":{"info":{"input":{"type":"http","method":"G
+02c0: ET"},"output":{"type":"json","example":{"success":true,"service"
+0300: :"X Pay","quote":{"amount":"0.005","asset":"USDC","network":"bas
+0340: e","payTo":"0x589a2314a2E05F45e40C4823Da3Ba58D421dB3d8","protoco
+0380: l":"x402","requestId":"req_abc123"}}}},"schema":{"$schema":"http
+03c0: s://json-schema.org/draft/2020-12/schema","type":"object","prope
+0400: rties":{"input":{"type":"object","properties":{"type":{"type":"s
+0440: tring","const":"http"},"method":{"type":"string","enum":["GET","
+0480: HEAD","DELETE"]},"queryParams":{"type":"object","additionalPrope
+04c0: rties":{"type":"string"}},"headers":{"type":"object","additional
+0500: Properties":{"type":"string"}}},"required":["type","method"],"ad
+0540: ditionalProperties":false},"output":{"type":"object","properties
+0580: ":{"type":{"type":"string"},"example":{"type":"object"}},"requir
+05c0: ed":["type"]}},"required":["input"]}}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

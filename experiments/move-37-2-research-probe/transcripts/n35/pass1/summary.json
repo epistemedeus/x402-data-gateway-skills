@@ -1,0 +1,218 @@
+{
+  "n": 35,
+  "url": "https://blockrun.ai/api/v1/chat/completions",
+  "kind": "x402",
+  "name": "AI chat completions API - pay per request with USDC on Base",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://blockrun.ai/api/v1/chat/completions",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 185,
+    "curl_exit": 0,
+    "curl_writeout": "402 549",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 7714,
+    "body_bytes": 549,
+    "body_sha256": "37aec726f94bf0e2054a3a2c67ede532ffe9b47b25ceb8a75f473615921f6819",
+    "content_type": "application/json",
+    "findings": [
+      "header-body-conflict"
+    ],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 2392,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": null,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [
+      {
+        "x402Version": 2,
+        "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+            "maxTimeoutSeconds": 300,
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": null
+          }
+        ]
+      },
+      {
+        "x402Version": 2,
+        "resource_url": null,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+            "maxTimeoutSeconds": 300,
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": null
+          }
+        ]
+      }
+    ],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": [
+      "X402 requirements=\"eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4ZTkwMzAwMTRGNURBZTIxN2QwQTE1MmYwMkEwNDM1NjdiMTZjMWFCZiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9ibG9ja3J1bi5haS9hcGkvdjEvY2hhdC9jb21wbGV0aW9ucyIsImRlc2NyaXB0aW9uIjoiQUkgY2hhdCBjb21wbGV0aW9ucyBBUEkgLSBwYXkgcGVyIHJlcXVlc3Qgd2l0aCBVU0RDIG9uIEJhc2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsic2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImJvZHkiOnsidHlwZSI6Im9iamVjdCIsInJlcXVpcmVkIjpbIm1vZGVsIiwibWVzc2FnZXMiXSwicHJvcGVydGllcyI6eyJtb2RlbCI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJBSSBtb2RlbCBJRCAoZS5nLiwgZ3B0LTRvLW1pbmksIGNsYXVkZS1oYWlrdS00LjUpIn0sIm1lc3NhZ2VzIjp7InR5cGUiOiJhcnJheSIsImRlc2NyaXB0aW9uIjoiQXJyYXkgb2YgY2hhdCBtZXNzYWdlcyB3aXRoIHJvbGUgYW5kIGNvbnRlbnQiLCJpdGVtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJyb2xlIjp7InR5cGUiOiJzdHJpbmcifSwiY29udGVudCI6eyJ0eXBlIjoic3RyaW5nIn19fX0sIm1heF90b2tlbnMiOnsidHlwZSI6ImludGVnZXIiLCJkZXNjcmlwdGlvbiI6Ik1heGltdW0gdG9rZW5zIHRvIGdlbmVyYXRlIn0sInRlbXBlcmF0dXJlIjp7InR5cGUiOiJudW1iZXIiLCJkZXNjcmlwdGlvbiI6IlNhbXBsaW5nIHRlbXBlcmF0dXJlICgwLTIpIn0sInN0cmVhbSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiRW5hYmxlIHN0cmVhbWluZyByZXNwb25zZXMifX19fX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImNob2ljZXMiOnsidHlwZSI6ImFycmF5In0sInVzYWdlIjp7InR5cGUiOiJvYmplY3QifX19fX19fSwiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIm1ldGhvZCI6IlBPU1QiLCJkaXNjb3ZlcmFibGUiOnRydWUsImJvZHlGaWVsZHMiOnsibW9kZWwiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiQUkgbW9kZWwgSUQgKGUuZy4sIGdwdC00by1taW5pLCBjbGF1ZGUtaGFpa3UtNC41KSJ9LCJtZXNzYWdlcyI6eyJ0eXBlIjoiYXJyYXkiLCJkZXNjcmlwdGlvbiI6IkFycmF5IG9mIGNoYXQgbWVzc2FnZXMgd2l0aCByb2xlIGFuZCBjb250ZW50In0sIm1heF90b2tlbnMiOnsidHlwZSI6ImludGVnZXIiLCJkZXNjcmlwdGlvbiI6Ik1heGltdW0gdG9rZW5zIHRvIGdlbmVyYXRlIn0sInRlbXBlcmF0dXJlIjp7InR5cGUiOiJudW1iZXIiLCJkZXNjcmlwdGlvbiI6IlNhbXBsaW5nIHRlbXBlcmF0dXJlICgwLTIpIn0sInN0cmVhbSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiRW5hYmxlIHN0cmVhbWluZyByZXNwb25zZXMifX19LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImNob2ljZXMiOltdLCJ1c2FnZSI6e319fX19fX0=\""
+    ]
+  },
+  "post": {
+    "meta": {
+      "phase": "post-empty",
+      "url": "https://blockrun.ai/api/v1/chat/completions",
+      "method": "POST",
+      "started_utc": "2026-12-02T20:24:01Z",
+      "elapsed_ms": 430,
+      "curl_exit": 0,
+      "curl_writeout": "402 999",
+      "stderr": "",
+      "status_line": "HTTP/1.1 402 Payment Required",
+      "status": 402,
+      "header_bytes": 7843,
+      "body_bytes": 999,
+      "body_sha256": "1cb40b2a88261b13921453e8934b01c38809302621ca9006c8685e59193cafed",
+      "content_type": "application/json"
+    },
+    "status": 402,
+    "findings": [
+      "header-body-conflict"
+    ],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 2392,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": null,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [
+      {
+        "x402Version": 2,
+        "resource_url": "https://blockrun.ai/api/v1/chat/completions",
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+            "maxTimeoutSeconds": 300,
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": null
+          }
+        ]
+      },
+      {
+        "x402Version": 2,
+        "resource_url": null,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+            "maxTimeoutSeconds": 300,
+            "name": "USD Coin",
+            "version": "2",
+            "assetTransferMethod": null
+          }
+        ]
+      }
+    ],
+    "expose_headers": [
+      "x-blockrun-gateway-request-id"
+    ],
+    "allow_origin": [],
+    "www_authenticate": [
+      "X402 requirements=\"eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4ZTkwMzAwMTRGNURBZTIxN2QwQTE1MmYwMkEwNDM1NjdiMTZjMWFCZiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9ibG9ja3J1bi5haS9hcGkvdjEvY2hhdC9jb21wbGV0aW9ucyIsImRlc2NyaXB0aW9uIjoiQUkgY2hhdCBjb21wbGV0aW9ucyBBUEkgLSBwYXkgcGVyIHJlcXVlc3Qgd2l0aCBVU0RDIG9uIEJhc2UiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsic2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImJvZHkiOnsidHlwZSI6Im9iamVjdCIsInJlcXVpcmVkIjpbIm1vZGVsIiwibWVzc2FnZXMiXSwicHJvcGVydGllcyI6eyJtb2RlbCI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJBSSBtb2RlbCBJRCAoZS5nLiwgZ3B0LTRvLW1pbmksIGNsYXVkZS1oYWlrdS00LjUpIn0sIm1lc3NhZ2VzIjp7InR5cGUiOiJhcnJheSIsImRlc2NyaXB0aW9uIjoiQXJyYXkgb2YgY2hhdCBtZXNzYWdlcyB3aXRoIHJvbGUgYW5kIGNvbnRlbnQiLCJpdGVtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJyb2xlIjp7InR5cGUiOiJzdHJpbmcifSwiY29udGVudCI6eyJ0eXBlIjoic3RyaW5nIn19fX0sIm1heF90b2tlbnMiOnsidHlwZSI6ImludGVnZXIiLCJkZXNjcmlwdGlvbiI6Ik1heGltdW0gdG9rZW5zIHRvIGdlbmVyYXRlIn0sInRlbXBlcmF0dXJlIjp7InR5cGUiOiJudW1iZXIiLCJkZXNjcmlwdGlvbiI6IlNhbXBsaW5nIHRlbXBlcmF0dXJlICgwLTIpIn0sInN0cmVhbSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiRW5hYmxlIHN0cmVhbWluZyByZXNwb25zZXMifX19fX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImNob2ljZXMiOnsidHlwZSI6ImFycmF5In0sInVzYWdlIjp7InR5cGUiOiJvYmplY3QifX19fX19fSwiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIm1ldGhvZCI6IlBPU1QiLCJkaXNjb3ZlcmFibGUiOnRydWUsImJvZHlGaWVsZHMiOnsibW9kZWwiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiQUkgbW9kZWwgSUQgKGUuZy4sIGdwdC00by1taW5pLCBjbGF1ZGUtaGFpa3UtNC41KSJ9LCJtZXNzYWdlcyI6eyJ0eXBlIjoiYXJyYXkiLCJkZXNjcmlwdGlvbiI6IkFycmF5IG9mIGNoYXQgbWVzc2FnZXMgd2l0aCByb2xlIGFuZCBjb250ZW50In0sIm1heF90b2tlbnMiOnsidHlwZSI6ImludGVnZXIiLCJkZXNjcmlwdGlvbiI6Ik1heGltdW0gdG9rZW5zIHRvIGdlbmVyYXRlIn0sInRlbXBlcmF0dXJlIjp7InR5cGUiOiJudW1iZXIiLCJkZXNjcmlwdGlvbiI6IlNhbXBsaW5nIHRlbXBlcmF0dXJlICgwLTIpIn0sInN0cmVhbSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiRW5hYmxlIHN0cmVhbWluZyByZXNwb25zZXMifX19LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7ImNob2ljZXMiOltdLCJ1c2FnZSI6e319fX19fX0=\""
+    ]
+  },
+  "findings": [
+    "header-body-conflict",
+    "post-also-defective",
+    "post-header-body-conflict"
+  ],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": [
+    "header-body-conflict",
+    "post-also-defective",
+    "post-header-body-conflict"
+  ]
+}

@@ -1,0 +1,62 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:59Z
+# elapsed_ms: 274
+# curl_exit: 0
+# curl_writeout: 200 942
+# url: https://employerofrecord.ae/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: employerofrecord.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: close
+access-control-allow-headers: content-type, authorization, accept, mcp-protocol-version, mcp-session-id, last-event-id
+access-control-allow-methods: GET, POST, DELETE, OPTIONS
+access-control-allow-origin: *
+access-control-expose-headers: mcp-session-id, www-authenticate
+access-control-max-age: 600
+Cache-Control: no-store
+cf-cache-status: DYNAMIC
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+referrer-policy: strict-origin-when-cross-origin
+rndr-id: cf99e592-3fd5-4c52
+Server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: Render
+CF-RAY: a63d0d73288721ca-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false}},"serverInfo":{"name":"moha","title":"Moha, Employer of Record UAE","version":"1.0.0","websiteUrl":"https://employerofrecord.ae"},"instructions":"Moha is an Employer of Record in the UAE: it employs people for companies that have no legal entity in the UAE, sponsors their work permits and visas, runs payroll through WPS and looks after them on arrival. how_to_hire_in_the_uae explains the process and the information needed. get_quote prices a hire. prepare_account (or prepare_hire for one person) returns a link: the person opens it, checks the details and creates their account, and the hires are added then. On the signed-in endpoint, tools act as the person within their role's rights, and every change is recorded in their activity log."}}
+
+##### BODY_SHA256
+f67e2ded04810d7d1f518b88aab5f2fb2a6c079fe1d0c022b7eac415e8b92ccc
+##### BODY_BYTES
+942
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

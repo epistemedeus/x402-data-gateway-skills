@@ -1,0 +1,284 @@
+== Info: Host vibesprings.net:443 was resolved.
+== Info: IPv6: 2a02:4780:4a:9a9f:4aa5:31ce:b1:c1a2, 2a02:4780:4b:7d42:3ee5:4a41:72e0:dc96
+== Info: IPv4: 147.79.79.77, 145.223.124.34
+== Info:   Trying 147.79.79.77:443...
+== Info: Connected to vibesprings.net (147.79.79.77) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......1.....(lHV...A....\.D...|.....A* ..'...!...q.!0..Rt...../d
+0040: _l......>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........vibesprings.net.............................
+00c0: ............http/1.1.........1.....*.(..........................
+0100: ...............+........-.....3.&.$... ...u... ..8I..-....i...X.
+0140: .....\..........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.....gT....Y.&..P.Vn.e.!....q'wK.O ..'...!...q.!0..Rt...../d
+0040: _l...........+.....3.$... .V.f.8!.M..0....LIQ.n...........
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3438 bytes (0xd6e)
+0000: ...j...f...0...0..&.........9.....@.@..y....0...*.H.=...031.0...
+0040: U....US1.0...U....Let's Encrypt1.0...U....YE20...261013100544Z..
+0080: 270111100543Z0.1.0...U....vibesprings.net0Y0...*.H.=....*.H.=...
+00c0: .B..s.k.*.S.S.B}HD...<.{.s=...(.e.......+.P...C./.q......F._q.Eh
+0100: .1.....10..-0...U...........0...U.%..0...+.......0...U.......0.0
+0140: ...U......o...V(;V.....q...f..0...U.#..0....Y..."...7H.v.....U.0
+0180: 3..+........'0%0#..+.....0...http://ye2.i.lencr.org/0/..U...(0&.
+01c0: .vibesprings.net..www.vibesprings.net0...U. ..0.0...g.....0-..U.
+0200: ..&0$0". ....http://ye2.c.lencr.org/5.crl0.....+.....y..........
+0240: ..v.D......d..J...Z..5.......h*.D..f....4.73.....G0E.!..?b.)n.d.
+0280: N..w...........o....@.[. S.`....n....~>r.4...;/...b....AM.~.D.".
+02c0: +.........d`'v..`.....#..?......4.+|.............G0E. Q.Q{.Q....
+0300: ......M..8...'M...5....!..Q..l....j..........-....D....'.0...*.H
+0340: .=....h.0e.0"?..|..[.K.[v_.e..Gt.^N.....:..c\...S...E........1..
+0380: ..qyb`..}.........P..[2.z..u.'..P..a. ..tV.$........0...0.......
+03c0: ...M..]..xLP|.{X...0...*.H.=...0.1.0...U....US1.0...U....ISRG1.0
+0400: ...U....Root YE0...250903000000Z..280902235959Z031.0...U....US1.
+0440: 0...U....Let's Encrypt1.0...U....YE20v0...*.H.=....+...".b..q..3
+0480: .......{wt.-..8..dt4...S>.6.....&.E..U..yo.......[.!..........4.
+04c0: .v...]...U.....b..W...=>.......0..0...U...........0...U.%..0...+
+0500: .......0...U.......0.......0...U.......Y..."...7H.v.....U.0...U.
+0540: #..0.....&Z..L.5c..#.:.V.OV02..+........&0$0"..+.....0...http://
+0580: ye.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.......http://ye
+05c0: .c.lencr.org/0...*.H.=....i.0f.1..r|9u.K7...u..B..+R$L.$....3z.h
+0600: ..{.......sg.8}.'.1..3........a.mT.....oa...i:.:.{mA.U.x"..e.'?.
+0640: .p.(.....0...0..+.........!e.4.......p_.:0...*.H.=...0O1.0...U..
+0680: ..US1)0'..U... Internet Security Research Group1.0...U....ISRG R
+06c0: oot X20...260513000000Z..320902235959Z0.1.0...U....US1.0...U....
+0700: ISRG1.0...U....Root YE0v0...*.H.=....+...".b..<......jq.h...#w..
+0740: .{..I9..L.b..0..|..D.1..N..X...! ...3..7vo..$.. =8c,..Nsj...d...
+0780: M.?.Hhy.5..>.....0..0...U...........0...U.%..0...+.......0...U..
+07c0: .....0....0...U........&Z..L.5c..#.:.V.OV0...U.#..0...|B...KH;..
+0800: ....m..r7.02..+........&0$0"..+.....0...http://x2.i.lencr.org/0.
+0840: ..U. ..0.0...g.....0'..U... 0.0.......http://x2.c.lencr.org/0...
+0880: *.H.=....i.0f.1..5.`...M.....h..=g........N.N..[....ew.....x.MF.
+08c0: .1..&..I...6%.^H.....$.L_.z..1~6g.4r.T.........i.:v....t0..p0..X
+0900: .......l...'...{..:....0...*.H........0O1.0...U....US1)0'..U... 
+0940: Internet Security Research Group1.0...U....ISRG Root X10...26051
+0980: 3000000Z..320902235959Z0O1.0...U....US1)0'..U... Internet Securi
+09c0: ty Research Group1.0...U....ISRG Root X20v0...*.H.=....+...".b..
+0a00: .........J..J>\.w..g........Z....q`..E........*......2......8..E
+0a40: ..jn..w..Q}"..n.[w...A.9.u.h.......0..0...U...........0...U.%..0
+0a80: ...+.........+.......0...U.......0....0...U......|B...KH;......m
+0ac0: ..r7.0...U.#..0...y.Y.{....s.....X...n02..+........&0$0"..+.....
+0b00: 0...http://x1.i.lencr.org/0...U. ..0.0...g.....0'..U... 0.0.....
+0b40: ..http://x1.c.lencr.org/0...*.H.............=.{....M.%t...z.>1].
+0b80: ......v.G...a.N....a.uM^....Ab.u.9"$.....m.....eY..\.(...+..^.3.
+0bc0: ...~g.G....Y;.F.M.m4.%.L...o...YB6.+]S`.6..>`s_l..........'&4...
+0c00: K#...!2..v.H....,5>.t......F.......f?u_y"...H.f'....tH.]{..?n.%D
+0c40: i....i.b..uy..@D8...n.R..Fp...}A\.Q.....iY~t6.......ua..O..x....
+0c80: l.5*......E(0N.^.......K.....Q.....aLw..............]y..1-.o..%.
+0cc0: ...I....4.h.a....X.U.....0Br.sS.z......U..K..g2.#?....0/qX.w....
+0d00: n.........fE......w.H..YpF.......2....F........c.r..... ..5%...v
+0d40: .H...e..M=&C.._ 80@"i..\...De.g\.l*'..........
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....a
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..5....R..E..v..9.$./d..f3.Ep.....!.......%Yt:.=..*.
+0040: ...2.@.z"....nS.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0dRj.k.L..'..xR.n.+;.=I..o6..5.F\.j4..8../VfZP_..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0[..>.H}2..G...1...X.......^.C..F:.....rQ.#Pm....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=vibesprings.net
+== Info:  start date: Oct 13 10:05:44 2026 GMT
+== Info:  expire date: Jan 11 10:05:43 2027 GMT
+== Info:  subjectAltName: host "vibesprings.net" matched cert's "vibesprings.net"
+== Info:  issuer: C=US; O=Let's Encrypt; CN=YE2
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 1: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 3: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 175 bytes (0xaf)
+0000: GET /api/price/btc-usd HTTP/1.1
+0021: Host: vibesprings.net
+0038: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0078: ic.io)
+0080: Connection: close
+0093: Accept: application/json
+00ad: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 281 bytes (0x119)
+0000: ......Q.^..J................I..D.}.1.P"[Av7.!...:.....[........j
+0040: ..,;..{.*...F|....r.......`($....WIl.?..;...Vs....XC. 3..}..!.:.
+0080: ..U..p..\.k.F....j]....k.=....O.7[...wP'(.LQ."\}..........+.g...
+00c0: r...m.=.P.Dq[.b|5.]....7.c.N.......do(.!....hV|.JD..1U6bRL...B].
+0100: .P/J.2Um.|...#.D...,.!...
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 281 bytes (0x119)
+0000: ......Q...-a................I..D.}.1.P"..E.....v..H.......Rf..k.
+0040: =r..n,Ko.....q.Hr.._\..&<......... ....h.......e.f.........k..y.
+0080: T?....U.i.!-.g........D.............JR.!..E....G).s..e........s.
+00c0: ...r3....fb(r..J...N7..Jenn...\O....`....e.....p6.B?.v.........Y
+0100: -/.....B...gF..'t..,.....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:02 GMT
+<= Recv header, 32 bytes (0x20)
+0000: Content-Type: application/json
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 23 bytes (0x17)
+0000: Vary: Accept-Encoding
+<= Recv header, 52 bytes (0x34)
+0000: Cache-Control: no-cache, no-store, must-revalidate
+<= Recv header, 18 bytes (0x12)
+0000: Pragma: no-cache
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: X-Frame-Options: DENY
+<= Recv header, 33 bytes (0x21)
+0000: X-XSS-Protection: 1; mode=block
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=63072000; includeSubDomains; 
+0040: preload
+<= Recv header, 212 bytes (0xd4)
+0000: Content-Security-Policy: default-src * 'unsafe-inline' 'unsafe-e
+0040: val' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval'; st
+0080: yle-src * 'unsafe-inline'; img-src * data: blob:; font-src * dat
+00c0: a:; connect-src *;
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....c
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 2116 bytes (0x844)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly92aWJlc3ByaW5ncy
+0080: 5uZXQvYXBpL3ByaWNlL2J0Yy11c2QiLCJkZXNjcmlwdGlvbiI6IlJlYWwtdGltZS
+00c0: BCVEMvVVNEIHByaWNlIGZlZWQgb3JhY2xlLiBSZXRyaWV2ZXMgbGl2ZSBzcG90IH
+0100: JhdGUsIDI0aCBoaWdoL2xvdywgYW5kIHZvbHVtZSBkaXJlY3RseSBmcm9tIENvaW
+0140: 5iYXNlIEV4Y2hhbmdlLiIsIm1pbWVUeXBlIjoiYXBwbGljYXRpb24vanNvbiIsIn
+0180: NlcnZpY2VOYW1lIjoiVmliZSBTcHJpbmdzIiwidGFncyI6WyJwcmljZSIsIm9yYW
+01c0: NsZSIsImNyeXB0byIsIm1hcmtldC1kYXRhIiwiYnRjLXVzZCJdLCJpY29uVXJsIj
+0200: oiaHR0cHM6Ly92aWJlc3ByaW5ncy5uZXQvbG9nby5wbmcifSwiYWNjZXB0cyI6W3
+0240: sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bn
+0280: QiOiIyMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0Zj
+02c0: cxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4MzhDMDYzMzEyNzE5MjIwYzY3NkU5OD
+0300: hmMERFRTE0QjRlYzBlNDRDOCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dH
+0340: JhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwiZXh0ZW5zaW
+0380: 9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIn
+03c0: F1ZXJ5UGFyYW1zIjp7fSwibWV0aG9kIjoiR0VUIn0sIm91dHB1dCI6eyJ0eXBlIj
+0400: oianNvbiIsImV4YW1wbGUiOnsidHlwZSI6ImNyeXB0b19zcG90Iiwic3ltYm9sIj
+0440: oiQlRDIiwibmFtZSI6IkJUQyAvIFVTRCIsInByaWNlIjo2NDY2MS44OCwiY2hhbm
+0480: dlMjRoIjotMi42OCwiaGlnaDI0aCI6NjY3NzQuMDUsImxvdzI0aCI6NjQ0OTEuOD
+04c0: gsInZvbHVtZTI0aCI6NjMzMi45OCwiY3VycmVuY3kiOiJVU0QiLCJleGNoYW5nZS
+0500: I6IkNvaW5iYXNlIiwicHJvY2Vzc2luZ1RpbWUiOiIxMjBtcyJ9fX0sInNjaGVtYS
+0540: I6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC
+0580: 0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dC
+05c0: I6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOi
+0600: JzdHJpbmciLCJjb25zdCI6Imh0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbm
+0640: ciLCJlbnVtIjpbIkdFVCJdfSwicXVlcnlQYXJhbXMiOnsidHlwZSI6Im9iamVjdC
+0680: IsInByb3BlcnRpZXMiOnt9LCJyZXF1aXJlZCI6W119fSwicmVxdWlyZWQiOlsidH
+06c0: lwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdX
+0700: RwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eX
+0740: BlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCJ9fSwicmVxdW
+0780: lyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19LCJjYXRlZ29yeS
+07c0: I6ImRhdGEtcHJvdmlkZXIiLCJ0YWdzIjpbInByaWNlIiwib3JhY2xlIiwiY3J5cH
+0800: RvIiwibWFya2V0LWRhdGEiLCJidGMtdXNkIiwiYmFzZSIsImdhcyIsImV2bSJdfX
+0840: 19
+<= Recv header, 21 bytes (0x15)
+0000: platform: hostinger
+<= Recv header, 15 bytes (0xf)
+0000: panel: hpanel
+<= Recv header, 52 bytes (0x34)
+0000: Content-Security-Policy: upgrade-insecure-requests
+<= Recv header, 87 bytes (0x57)
+0000: Vary: rsc, next-router-state-tree, next-router-prefetch, next-ro
+0040: uter-segment-prefetch
+<= Recv header, 14 bytes (0xe)
+0000: Server: hcdn
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 63 bytes (0x3f)
+0000: x-hcdn-request-id: 4bbf41a4886cded3ab31a9f3c821ca15-bos-edge9
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 2 bytes (0x2)
+0000: {}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

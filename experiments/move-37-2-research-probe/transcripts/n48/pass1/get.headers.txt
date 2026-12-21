@@ -1,0 +1,30 @@
+HTTP/1.1 402 Payment Required
+Date: Wed, 02 Dec 2026 20:24:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2333
+Connection: close
+Server: cloudflare
+X-Request-ID: 58943f75-ccc1-4b3c-98aa-12bdaf908635
+X-FLOW-ID: 58943f75-ccc1-4b3c-98aa-12bdaf908635
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+X-DNS-Prefetch-Control: off
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Access-Control-Allow-Methods: GET,POST,OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type, PAYMENT-SIGNATURE, X-PAYMENT, Authorization, X-FLOW-ID
+Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, EXTENSION-RESPONSES, X-PAYMENT-RESPONSE, Payment-Receipt, WWW-Authenticate, X-FLOW-ID, Content-Type
+Access-Control-Max-Age: 86400
+Link: <https://x402.clashofcoins.com/openapi.json>; rel="service-desc"; type="application/openapi+json", <https://x402.clashofcoins.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", <https://x402.clashofcoins.com/llms.txt>; rel="describedby"; type="text/plain", <https://x402.clashofcoins.com/skill.md>; rel="alternate"; type="text/markdown", <https://x402.clashofcoins.com/openapi.full.json>; rel="alternate"; type="application/json"
+RateLimit-Policy: 120;w=60
+RateLimit-Limit: 120
+RateLimit-Remaining: 119
+RateLimit-Reset: 60
+PAYMENT-REQUIRED: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly94NDAyLmNsYXNob2Zjb2lucy5jb20veDQwMi9jaGVhcC1oZWFsdGgiLCJkZXNjcmlwdGlvbiI6Ikxvdy1jb3N0IGdhdGV3YXkgaGVhbHRoIHByb2JlIGZvciByZWFsIHg0MDIgc2V0dGxlbWVudCBjaGVja3MiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6IkNsYXNoIG9mIENvaW5zIiwidGFncyI6WyJHYW1pbmciXSwiaWNvblVybCI6Imh0dHBzOi8veDQwMi5jbGFzaG9mY29pbnMuY29tL2Zhdmljb24ucG5nIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwicGF5VG8iOiIweDhiMjlEQUJENmZCYjVBMDlEQWNiQzc5NzhlYWVkNjZBODU0MDcyMWQiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIjoiMiJ9fV0sImV4dGVuc2lvbnMiOnsiYnVpbGRlci1jb2RlIjp7ImluZm8iOnsiYSI6ImJjX2puejBzejh6In0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cHM6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJhIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXowLTlfXXsxLDMyfSQiLCJkZXNjcmlwdGlvbiI6IkFwcCBidWlsZGVyIGNvZGUifSwidyI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bYS16MC05X117MSwzMn0kIiwiZGVzY3JpcHRpb24iOiJXYWxsZXQgYnVpbGRlciBjb2RlIn0sInMiOnsidHlwZSI6ImFycmF5IiwibWF4SXRlbXMiOjExLCJpdGVtcyI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bYS16MC05X117MSwzMn0kIn0sImRlc2NyaXB0aW9uIjoiU2VydmljZSBidWlsZGVyIGNvZGVzIn19LCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fSwiYmF6YWFyIjp7ImluZm8iOnsiaW5wdXQiOnsidHlwZSI6Imh0dHAiLCJtZXRob2QiOiJHRVQiLCJxdWVyeVBhcmFtcyI6e319LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7fX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX19fQ==
+Cache-Control: no-store
+ETag: W/"91d-bsaMM1/hDujGCHPTQe8WYTzTwm4"
+cf-cache-status: DYNAMIC
+CF-RAY: a63d0d856f3b48fc-CMH
+

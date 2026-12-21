@@ -1,0 +1,398 @@
+== Info: Host x402.clashofcoins.com:443 was resolved.
+== Info: IPv6: 2606:4700::6812:1042, 2606:4700::6812:1142
+== Info: IPv4: 104.18.17.66, 104.18.16.66
+== Info:   Trying 104.18.17.66:443...
+== Info: Connected to x402.clashofcoins.com (104.18.17.66) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ............V.....^...3...K.i.....EKk. ..W..g.~O.z......TF..O...
+0040: ........>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........x402.clashofcoins.com.......................
+00c0: ..................http/1.1.........1.....*.(....................
+0100: .....................+........-.....3.&.$... ..p....i.o.mBM.l!..
+0140: E?/..[..._I.....................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v........L.X..S.i.s_...r..ls.}U&.P. ..W..g.~O.z......TF..O...
+0040: .............3.$... .{...J.Y..M1`..Uiftu.W.z.......1.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....}
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2511 bytes (0x9cf)
+0000: ...........0...0..9..........wzk..=..cZ|.L.0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26101508
+0080: 3010Z..270113092540Z0.1.0...U....clashofcoins.com0Y0...*.H.=....
+00c0: *.H.=....B....._y...Uv.64TL..\.....({.i...z...=..[...[l.d~;R...E
+0100: #.\gd{..}.K....<0..80...U...........0...U.%..0...+.......0...U..
+0140: .....0.0...U.......X...Z...u.7s..e+;..0...U.#..0....w.5g......{.
+0180: .y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0/
+01c0: ..U...(0&..clashofcoins.com..*.clashofcoins.com0...U. ..0.0...g.
+0200: ....06..U.../0-0+.).'.%http://c.pki.goog/we1/QQJY8S8wsTs.crl0...
+0240: ..+.....y............w...]..-.u.HUx./q..n.9})|...{.........>....
+0280: ....H0F.!...7c&1/...r..b...:D.zr.$s...5....!....Y....G/....i....
+02c0: ..~..;..(..h..}...G...j.....z..F.....>%..N..H.......>.........$x
+0300: !....F0D. z..?b..=.ik..;^.45[.q..MTZ<..J.z. uw........b.C+....."
+0340: ..3t...Z...Z0...*.H.=....H.0E. wd..f...}>.i.kC....#.:.+.Q..rb...
+0380: !..../.....B... .m.......#.#}2.H.......0...0..%..........w.,"Jv.
+03c0: ].....0...*.H.=...0G1.0...U....US1"0 ..U....Google Trust Service
+0400: s LLC1.0...U....GTS Root R40...231213090000Z..290220140000Z0;1.0
+0440: ...U....US1.0...U....Google Trust Services1.0...U....WE10Y0...*.
+0480: H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|..K............
+04c0: .....Y.,&...&%....V...0..0...U...........0...U.%..0...+.........
+0500: +.......0...U.......0.......0...U.......w.5g......{..y{...80...U
+0540: .#..0....L..t.I6.....>.j....04..+........(0&0$..+.....0...http:/
+0580: /i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.goog/r/r4.crl0
+05c0: ...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u......@Az&....
+0600: 2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....
+0640: }s..RAM..V....~0..z0..b.........0.3.C.....I=..0...*.H........0W1
+0680: .0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0...U
+06c0: ....GlobalSign Root CA0...231115034321Z..280128000042Z0G1.0...U.
+0700: ...US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root R40
+0740: v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.
+0780: <..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/.........0..0..
+07c0: .U...........0...U.%..0...+.........+.......0...U.......0....0..
+0800: .U.......L..t.I6.....>.j....0...U.#..0...`{f.E....P/}..4....K06.
+0840: .+........*0(0&..+.....0...http://i.pki.goog/gsr1.crt0-..U...&0$
+0880: 0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H
+08c0: ..............B........?c.....hH.9"s...N-.1......6...y.....j.{.}
+0900: .t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U.yu5,1[?e....B
+0940: .....^.....-G...c~....k.......gX......I.P[?:.%....\.yW.6...&....
+0980: .....>..n..<..8.A..^S.>. W...?H......j#....?/....n..F...g.3&...K
+09c0: ..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!.......l'(.W............3....m..>.!...C..6..`......S
+0040: S.0%.......(Y..,
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0.b..........A.6.a?Y.m.%...7..6.-......c;>..E.=tL
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..o....F.!..='.?.a/..*/..a.....xZJ........$.....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=clashofcoins.com
+== Info:  start date: Oct 15 08:30:10 2026 GMT
+== Info:  expire date: Jan 13 09:25:40 2027 GMT
+== Info:  subjectAltName: host "x402.clashofcoins.com" matched cert's "*.clashofcoins.com"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 177 bytes (0xb1)
+0000: GET /shop/x402/buy HTTP/1.1
+001d: Host: x402.clashofcoins.com
+003a: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+007a: ic.io)
+0082: Connection: close
+0095: Accept: application/json
+00af: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....k..2.....+*..y.d./.N..s>...u|H.u.
+0040: .........^...o....y.....(]+4.n.c.._k.&......t..K...=.."(.s.U..R.
+0080: A..j....1.l."..]..J..8.&..v.xQk..Yh7D.D.....Q.........Y.WR5+.GM.
+00c0: .....+..C....s.......p...D..mx.1..**..
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....k....J...<.....1.}..-.4E..:[.ie0`
+0040: ..4v........S.qq..$..g......F.$`^...."m...'...Q.......B.C65.....
+0080: .7N.5B.9-@..n.M`r..$..q.}.:.,.B,.z....T[x82S...P?..D_..d3.v.....
+00c0: E:...........d.g4...`~S....lGxhE..**..
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 22 bytes (0x16)
+0000: Content-Length: 6128
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 52 bytes (0x34)
+0000: X-Request-ID: 0aff1411-d51b-4c7d-be0e-7205b7db16d1
+<= Recv header, 49 bytes (0x31)
+0000: X-FLOW-ID: 0aff1411-d51b-4c7d-be0e-7205b7db16d1
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: X-Frame-Options: DENY
+<= Recv header, 30 bytes (0x1e)
+0000: Referrer-Policy: no-referrer
+<= Recv header, 29 bytes (0x1d)
+0000: X-DNS-Prefetch-Control: off
+<= Recv header, 62 bytes (0x3e)
+0000: Permissions-Policy: camera=(), microphone=(), geolocation=()
+<= Recv header, 199 bytes (0xc7)
+0000: Content-Security-Policy: default-src 'none'; img-src 'self' data
+0040: :; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-sr
+0080: c 'self'; base-uri 'none'; frame-ancestors 'none'; form-action '
+00c0: self'
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains
+<= Recv header, 48 bytes (0x30)
+0000: Access-Control-Allow-Methods: GET,POST,OPTIONS
+<= Recv header, 108 bytes (0x6c)
+0000: Access-Control-Allow-Headers: Accept, Content-Type, PAYMENT-SIGN
+0040: ATURE, X-PAYMENT, Authorization, X-FLOW-ID
+<= Recv header, 168 bytes (0xa8)
+0000: Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONS
+0040: E, EXTENSION-RESPONSES, X-PAYMENT-RESPONSE, Payment-Receipt, WWW
+0080: -Authenticate, X-FLOW-ID, Content-Type
+<= Recv header, 31 bytes (0x1f)
+0000: Access-Control-Max-Age: 86400
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 468 bytes (0x1d4)
+0000: Link: <https://x402.clashofcoins.com/openapi.json>; rel="service
+0040: -desc"; type="application/openapi+json", <https://x402.clashofco
+0080: ins.com/.well-known/api-catalog>; rel="api-catalog"; type="appli
+00c0: cation/linkset+json", <https://x402.clashofcoins.com/llms.txt>; 
+0100: rel="describedby"; type="text/plain", <https://x402.clashofcoins
+0140: .com/skill.md>; rel="alternate"; type="text/markdown", <https://
+0180: x402.clashofcoins.com/openapi.full.json>; rel="alternate"; type=
+01c0: "application/json"
+<= Recv header, 28 bytes (0x1c)
+0000: RateLimit-Policy: 120;w=60
+<= Recv header, 22 bytes (0x16)
+0000: RateLimit-Limit: 120
+<= Recv header, 26 bytes (0x1a)
+0000: RateLimit-Remaining: 119
+<= Recv header, 21 bytes (0x15)
+0000: RateLimit-Reset: 60
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 2252 bytes (0x8cc)
+0000: PAYMENT-REQUIRED: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly94NDAyLmNsYXNob2
+0080: Zjb2lucy5jb20vc2hvcC94NDAyL2J1eSIsImRlc2NyaXB0aW9uIjoiQWdlbnRpYy
+00c0: BjaGVja291dCBmb3IgQ2xhc2ggb2YgQ29pbnMiLCJtaW1lVHlwZSI6ImFwcGxpY2
+0100: F0aW9uL2pzb24iLCJzZXJ2aWNlTmFtZSI6IkNsYXNoIG9mIENvaW5zIEdhbWUgU2
+0140: hvcCIsInRhZ3MiOlsiR2FtaW5nIl0sImljb25VcmwiOiJodHRwczovL3g0MDIuY2
+0180: xhc2hvZmNvaW5zLmNvbS9mYXZpY29uLnBuZyJ9LCJhY2NlcHRzIjpbeyJzY2hlbW
+01c0: UiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MyIsImFtb3VudCI6IjIwMD
+0200: AwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0Ym
+0240: RBMDI5MTMiLCJwYXlUbyI6IjB4OGIyOURBQkQ2ZkJiNUEwOURBY2JDNzk3OGVhZW
+0280: Q2NkE4NTQwNzIxZCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im
+02c0: 5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwiZXh0ZW5zaW9ucyI6ey
+0300: JidWlsZGVyLWNvZGUiOnsiaW5mbyI6eyJhIjoiYmNfam56MHN6OHoifSwic2NoZW
+0340: 1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMD
+0380: IwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImEiOn
+03c0: sidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOiJeW2EtejAtOV9dezEsMzJ9JCIsIm
+0400: Rlc2NyaXB0aW9uIjoiQXBwIGJ1aWxkZXIgY29kZSJ9LCJ3Ijp7InR5cGUiOiJzdH
+0440: JpbmciLCJwYXR0ZXJuIjoiXlthLXowLTlfXXsxLDMyfSQiLCJkZXNjcmlwdGlvbi
+0480: I6IldhbGxldCBidWlsZGVyIGNvZGUifSwicyI6eyJ0eXBlIjoiYXJyYXkiLCJtYX
+04c0: hJdGVtcyI6MTEsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXl
+0500: thLXowLTlfXXsxLDMyfSQifSwiZGVzY3JpcHRpb24iOiJTZXJ2aWNlIGJ1aWxkZX
+0540: IgY29kZXMifX0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19LCJiYXphYX
+0580: IiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIm1ldGhvZCI6IlBPU1
+05c0: QiLCJib2R5VHlwZSI6Impzb24iLCJib2R5Ijp7fX0sIm91dHB1dCI6eyJ0eXBlIj
+0600: oianNvbiIsImV4YW1wbGUiOnt9fX0sInNjaGVtYSI6eyIkc2NoZW1hIjoiaHR0cH
+0640: M6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQvMjAyMC0xMi9zY2hlbWEiLCJ0eXBlIj
+0680: oib2JqZWN0IiwicHJvcGVydGllcyI6eyJpbnB1dCI6eyJ0eXBlIjoib2JqZWN0Ii
+06c0: wicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6Im
+0700: h0dHAifSwibWV0aG9kIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIlBPU1QiXX
+0740: 0sImJvZHlUeXBlIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbImpzb24iLCJmb3
+0780: JtLWRhdGEiLCJ0ZXh0Il19LCJib2R5Ijp7fX0sInJlcXVpcmVkIjpbInR5cGUiLC
+07c0: JtZXRob2QiLCJib2R5VHlwZSIsImJvZHkiXSwiYWRkaXRpb25hbFByb3BlcnRpZX
+0800: MiOmZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIj
+0840: p7InR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYm
+0880: plY3QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dC
+08c0: JdfX19fQ==
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 44 bytes (0x2c)
+0000: ETag: W/"17f0-v9Iw9BNMsmvnBrCdgoLLTTPta8E"
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d7fef72845c-CMH
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 91 bytes (0x5b)
+0000: {"catalogTitle":"Clash of Coins Game Shop","catalogLocale":"en",
+0040: "catalogDescription":"Brows
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: e in-game goods for Clash of Coins, pay via x402 or MPP, and del
+0040: iver to a verified player identified by nickname, game address, 
+0080: or payer.","checkoutType":"shop","discountBps":1000,"discountPer
+00c0: cent":"10","hasDiscount":true,"catalogFetchedAt":null,"catalogRe
+0100: vision":null,"protocol":"x402","error":"payment_required","recip
+0140: ient":{"nickname":"PreviewPlayer","address":null,"lookup":"probe
+0180: "},"items":[{"itemId":"ax1-hourly-resource-pack","quantity":1,"t
+01c0: otalPriceUsd":"0.02","totalPriceAtomic":"20000","offer":{"id":"a
+0200: x1-hourly-resource-pack","slug":"ax1-hourly-resource-pack","titl
+0240: e":"ax1-hourly-resource-pack","description":"Includes 50 technol
+0280: ogy-resource, 50 infected-resource, 10 loyality-resource, 300000
+02c0:  soft-currency-resource.","shortDescription":"50 technology-reso
+0300: urce, 50 infected-resource, 10 loyality-resource, 300000 soft-cu
+0340: rrency-resource","priceUsd":"0.02","basePriceUsd":"0.022223","di
+0380: scountedPriceUsd":"0.02","discountBps":1000,"discountPercent":"1
+03c0: 0","hasDiscount":true,"totalPriceUsd":"0.02","baseTotalPriceUsd"
+0400: :"0.022223","discountedTotalPriceUsd":"0.02","totalPriceAtomic":
+0440: "20000","quantity":1,"active":true,"available":true,"availableAt
+0480: ":null,"retryAfterSeconds":null,"payment":{"protocol":"x402","ch
+04c0: annel":"x402","scheme":"exact","network":"eip155:8453","networkN
+0500: ame":"Base","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+0540: ,"assetSymbol":"USDC","as
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 759 bytes (0x2f7)
+0000: setDecimals":6,"payTo":"0x8b29DABD6fBb5A09DAcbC7978eaed66A854072
+0040: 1d","facilitator":"https://api.cdp.coinbase.com/platform/v2/x402
+0080: "},"imageUrl":"technology-resource.png","externalUrl":null,"meta
+00c0: dataUrl":null,"activityPoints":null,"tokenId":412,"contentsSumma
+0100: ry":"50 technology-resource, 50 infected-resource, 10 loyality-r
+0140: esource, 300000 soft-currency-resource","contents":[{"type":"TEC
+0180: HNOLOGY_RESOURCE","name":"technology-resource","quantity":50,"ex
+01c0: traAmount":null,"image":"technology-resource.png","displayName":
+0200: "50 technology-resource"},{"type":"INFECTED_RESOURCE","name":"in
+0240: fected-resource","quantity":50,"extraAmount":null,"image":"infec
+0280: ted-resource.png","displayName":"50 infected-resource"},{"type":
+02c0: "LOYALITY_RESOURCE","name":"loyality-resource","quantit
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: y":10,"extraAmount":null,"image":"loyality-resource.png","displa
+0040: yName":"10 loyality-resource"},{"type":"SOFT_CURRENCY","name":"s
+0080: oft-currency-resource","quantity":300000,"extraAmount":null,"ima
+00c0: ge":"i-soft-1.png","displayName":"300000 soft-currency-resource"
+0100: }],"rewards":[{"image":"technology-resource.png","name":"technol
+0140: ogy-resource","type":"TECHNOLOGY_RESOURCE","amount":50},{"image"
+0180: :"infected-resource.png","name":"infected-resource","type":"INFE
+01c0: CTED_RESOURCE","amount":50},{"image":"loyality-resource.png","na
+0200: me":"loyality-resource","type":"LOYALITY_RESOURCE","amount":10},
+0240: {"image":"i-soft-1.png","name":"soft-currency-resource","type":"
+0280: SOFT_CURRENCY","amount":300000}],"delivery":{"type":"money","off
+02c0: erId":"ax1-hourly-resource-pack"},"routes":{"offersEndpoint":"/s
+0300: hop/x402/offers","quoteEndpoint":"/shop/x402/quote","purchaseEnd
+0340: point":"/shop/x402/buy","purchaseStatusEndpointTemplate":"/shop/
+0380: x402/purchases/{paymentReference}"}}}],"totalQuantity":1,"totalP
+03c0: riceUsd":"0.02","totalPriceAtomic":"20000","paymentFieldHints":{
+0400: "amountType":"string_atomic","nonceFormat":"hex_32bytes_with_0x_
+0440: prefix","paidRetryHeader":"PAYMENT-SIGNATURE","preserveRequestBo
+0480: dy":true,"acceptedMustEchoFromHeader":true,"challengeRequirement
+04c0: sField":"accepts","paidRetryAcceptedSource":"accepts[0]","paidRe
+0500: tryAcceptedFieldName":"accepted"},"userMessage":"To complete thi
+0540: s purchase of ax1-hourly-
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: resource-pack, I need $0.02 USDC. Confirm to proceed?","presenta
+0040: tion":{"kind":"payment_required","flow":"shop","protocol":"x402"
+0080: ,"title":"Payment required","subtitle":"ax1-hourly-resource-pack
+00c0:  for player PreviewPlayer","message":"To complete this purchase 
+0100: of ax1-hourly-resource-pack, I need $0.02 USDC. Confirm to proce
+0140: ed?","bullets":["Amount: $0.02 USDC","Recipient: player PreviewP
+0180: layer","Protocol: x402"],"nextAction":"confirm_payment","suggest
+01c0: edPrompt":"To complete this purchase of ax1-hourly-resource-pack
+0200: , I need $0.02 USDC. Confirm to proceed?"},"paymentRetry":{"head
+0240: er":"PAYMENT-SIGNATURE","preserveRequestBody":true,"requiredPaym
+0280: entPayloadFields":["resource","accepted"],"facilitatorSettlement
+02c0: ":"required","note":"Reuse the latest PAYMENT-REQUIRED challenge
+0300: , copy its resource plus one accepted requirement into the paid 
+0340: retry payload, then encode that payload in PAYMENT-SIGNATURE."},
+0380: "x402Version":2,"resource":{"url":"https://x402.clashofcoins.com
+03c0: /shop/x402/buy","description":"Agentic checkout for Clash of Coi
+0400: ns","mimeType":"application/json","serviceName":"Clash of Coins 
+0440: Game Shop","tags":["Gaming"],"iconUrl":"https://x402.clashofcoin
+0480: s.com/favicon.png"},"accepts":[{"scheme":"exact","network":"eip1
+04c0: 55:8453","amount":"20000","asset":"0x833589fCD6eDb6E08f4c7C32D4f
+0500: 71b54bdA02913","payTo":"0x8b29DABD6fBb5A09DAcbC7978eaed66A854072
+0540: 1d","maxTimeoutSeconds":3
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1171 bytes (0x493)
+0000: 00,"extra":{"name":"USD Coin","version":"2"}}],"extensions":{"bu
+0040: ilder-code":{"info":{"a":"bc_jnz0sz8z"},"schema":{"$schema":"htt
+0080: ps://json-schema.org/draft/2020-12/schema","type":"object","prop
+00c0: erties":{"a":{"type":"string","pattern":"^[a-z0-9_]{1,32}$","des
+0100: cription":"App builder code"},"w":{"type":"string","pattern":"^[
+0140: a-z0-9_]{1,32}$","description":"Wallet builder code"},"s":{"type
+0180: ":"array","maxItems":11,"items":{"type":"string","pattern":"^[a-
+01c0: z0-9_]{1,32}$"},"description":"Service builder codes"}},"additio
+0200: nalProperties":false}},"bazaar":{"info":{"input":{"type":"http",
+0240: "method":"POST","bodyType":"json","body":{}},"output":{"type":"j
+0280: son","example":{}}},"schema":{"$schema":"https://json-schema.org
+02c0: /draft/2020-12/schema","type":"object","properties":{"input":{"t
+0300: ype":"object","properties":{"type":{"type":"string","const":"htt
+0340: p"},"method":{"type":"string","enum":["POST"]},"bodyType":{"type
+0380: ":"string","enum":["json","form-data","text"]},"body":{}},"requi
+03c0: red":["type","method","bodyType","body"],"additionalProperties":
+0400: false},"output":{"type":"object","properties":{"type":{"type":"s
+0440: tring"},"example":{"type":"object"}},"required":["type"]}},"requ
+0480: ired":["input"]}}}}
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

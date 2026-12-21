@@ -1,0 +1,48 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 81
+# curl_exit: 0
+# curl_writeout: 200 1566
+# url: https://ase.academy/mcp
+# phase: tools-list
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: ase.academy
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::iad1::shtrm-1796243037473-5a5d7b767040
+Connection: close
+Transfer-Encoding: chunked
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"overview","description":"The Agentic Engineering Periodic System: what it is, how to read it (rows, columns, judging and reading rules), the roles. Call this first.","inputSchema":{"type":"object","properties":{}}},{"name":"find_elements","description":"Find elements of the table by words in their name, problem or test, by role (dev, lead, plat, qa, ...), by group (security, verification, ...) or by row (task, change, system, organisation). Returns one line per element.","inputSchema":{"type":"object","properties":{"query":{"type":"string","maxLength":200},"role":{"type":"string","maxLength":200},"group":{"type":"string","maxLength":200},"row":{"type":"string","maxLength":200}}}},{"name":"get_element","description":"One element in full: problem, observable test with its clauses and evidence kinds, when it applies, when it adds work without helping, activities, relations, page link. By ID (ae-006), symbol (Sx) or name.","inputSchema":{"type":"object","properties":{"ref":{"type":"string","maxLength":200}},"required":["ref"]}},{"name":"repository_checklist","description":"What a repository can show for each test, clause by clause, what it cannot, and the judging rules. Use it to check the current project; read the files yourself. Optional: element IDs, a role or a group to narrow it.","inputSchema":{"type":"object","properties":{"ids":{"type":"array","items":{"type":"string","maxLength":20},"maxItems":60},"role":{"type":"string","maxLength":200},"group":{"type":"string","maxLength":200}}}}]}}
+
+##### BODY_SHA256
+3d9f8f3042726e853d2b99d2d8b9f89da009f4cef06a23ce2e3df5fca04a5ca1
+##### BODY_BYTES
+1566
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

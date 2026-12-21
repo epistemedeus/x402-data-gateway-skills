@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: Mcp-Session-Id, Mcp-Protocol-Version
+Access-Control-Max-Age: 86400
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Date: Wed, 02 Dec 2026 20:23:59 GMT
+Mcp-Protocol-Version: 2025-06-18
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Matched-Path: /api/mcp
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::iad1::sckhm-1796243039805-e88505fb8f0b
+Connection: close
+Transfer-Encoding: chunked
+

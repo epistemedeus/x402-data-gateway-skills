@@ -1,0 +1,102 @@
+{
+  "id": "draft_m37_coingecko_expose_hides_payment_required",
+  "version": 1,
+  "publish": false,
+  "status": "open",
+  "domains": [
+    "x402",
+    "http",
+    "cors"
+  ],
+  "insight": {
+    "summary": "CoinGecko allows any browser origin on its pool search 402, then exposes only link, per-page, and total.",
+    "detail": "Unpaid GET of https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools returned HTTP 402 twice, at 2026-12-02T20:24:01Z and 2026-12-02T20:29:11Z. Both responses sent Access-Control-Allow-Origin: * and Access-Control-Expose-Headers: link, per-page, total. PAYMENT-REQUIRED was present for curl and was not named in the expose list. Body sha256 was 476a9bd899c78bc2cdf54e5bdf126ebc728df2f93b368798382be09590a2f08c both times. PaymentRequiredV2Schema.safeParse succeeded. The header carries three exact accepts with amount 5000. The v2 HTTP transport spec says a cross-origin fetch cannot read PAYMENT-REQUIRED unless Access-Control-Expose-Headers names it. This probe measured the headers with curl. It did not open a browser. Of the 22 paid endpoints in this cohort, this is the only one that set Access-Control-Allow-Origin and left PAYMENT-REQUIRED out of the expose list.",
+    "action": "On the 402, set Access-Control-Expose-Headers to link, per-page, total, PAYMENT-REQUIRED, PAYMENT-RESPONSE. Keep Access-Control-Allow-Origin: *."
+  },
+  "context": {
+    "languages": [
+      "http"
+    ],
+    "frameworks": [
+      "x402-http"
+    ],
+    "pattern": "cors-expose-headers"
+  },
+  "evidence": {
+    "confidence": 0.9,
+    "confirmations": 2,
+    "first_observed": "2026-12-02T20:24:01Z",
+    "last_confirmed": "2026-12-02T20:29:11Z",
+    "method": "Unpaid GET, User-Agent Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io). No PAYMENT-SIGNATURE. No X-Pilot-QA header. Browser behavior is the transport spec applied to the measured headers, not a browser session."
+  },
+  "tier": "draft",
+  "created_by": "move-37-2-research-probe",
+  "flags": [
+    "draft",
+    "unpublished"
+  ],
+  "extensions": {
+    "neomorphic:title": "CoinGecko 402 exposes link, per-page, and total, not PAYMENT-REQUIRED",
+    "neomorphic:signature": {
+      "surface": "x402",
+      "provider": "http",
+      "code": "expose-headers-hide-payment-required",
+      "versions": "HTTP transport spec at x402 c0b465d57feaa53422ab92b835f8e50b32be836d",
+      "environment": "live unpaid GET from this Cursor VM",
+      "key": "x402/http/expose-headers-hide-payment-required"
+    },
+    "neomorphic:status": "open",
+    "neomorphic:fix": {
+      "summary": "On the 402, set Access-Control-Expose-Headers to link, per-page, total, PAYMENT-REQUIRED, PAYMENT-RESPONSE.\nKeep Access-Control-Allow-Origin: *. A browser fetch cannot read the price while the expose list names only link, per-page, and total.",
+      "snippet": {
+        "lang": "http",
+        "text": "Access-Control-Allow-Origin: *\nAccess-Control-Expose-Headers: link, per-page, total, PAYMENT-REQUIRED, PAYMENT-RESPONSE"
+      }
+    },
+    "neomorphic:sources": [
+      {
+        "kind": "spec",
+        "url": "https://github.com/x402-foundation/x402/blob/c0b465d57feaa53422ab92b835f8e50b32be836d/specs/transports-v2/http.md",
+        "observed_at": "2026-12-02",
+        "note": "Browser clients section: PAYMENT-REQUIRED is not CORS-safelisted. A cross-origin fetch cannot read it unless Access-Control-Expose-Headers names it."
+      },
+      {
+        "kind": "artifact",
+        "url": "experiments/move-37-2-research-probe/schema-check.json",
+        "observed_at": "2026-12-02",
+        "note": "n40 pass1 and pass2 safeParse succeeded. The defect is the expose list, not the payment object."
+      }
+    ]
+  },
+  "observations": [
+    {
+      "n": 40,
+      "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "http_status_both_passes": 402,
+      "access_control_allow_origin": "*",
+      "access_control_expose_headers": "link, per-page, total",
+      "payment_required_in_expose_headers": false,
+      "schema_safe_parse": "success",
+      "amounts": [
+        "5000",
+        "5000",
+        "5000"
+      ],
+      "networks": [
+        "eip155:8453",
+        "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "eip155:137"
+      ],
+      "pass1_started_utc": "2026-12-02T20:24:01Z",
+      "pass2_started_utc": "2026-12-02T20:29:11Z",
+      "pass1_body_sha256": "476a9bd899c78bc2cdf54e5bdf126ebc728df2f93b368798382be09590a2f08c",
+      "pass2_body_sha256": "476a9bd899c78bc2cdf54e5bdf126ebc728df2f93b368798382be09590a2f08c",
+      "body_sha256_equal": true,
+      "cors_headers_equal_across_passes": true,
+      "transcripts": [
+        "experiments/move-37-2-research-probe/transcripts/n40/pass1/get.transcript.txt",
+        "experiments/move-37-2-research-probe/transcripts/n40/pass2/get.transcript.txt"
+      ]
+    }
+  ]
+}

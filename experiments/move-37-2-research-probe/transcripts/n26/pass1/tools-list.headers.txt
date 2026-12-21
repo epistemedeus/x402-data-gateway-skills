@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:24:00 GMT
+Content-Type: text/event-stream
+Transfer-Encoding: chunked
+Connection: close
+Access-Control-Allow-Origin: *
+Cache-Control: no-cache, no-transform
+access-control-allow-headers: Content-Type, Accept, Authorization, mcp-session-id, MCP-Protocol-Version, Mcp-Method, Mcp-Name
+access-control-allow-methods: GET, POST, DELETE, OPTIONS
+access-control-expose-headers: mcp-session-id
+access-control-max-age: 86400
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=prnSPVIcQZLP0QzsLZ3e6UxDHKqFfaC1SLJfbZ8xbua5aUvPH5RUe3hhnMKSpcdGV3Y3SvtrwyZuET3rU7gzXqZhc5DxAXteVAO5DM8HE8lkWgZAHCYfgF5e9FViFuMdAU6jWw%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a63d0d7c5cf9f485-CMH
+alt-svc: h3=":443"; ma=86400
+

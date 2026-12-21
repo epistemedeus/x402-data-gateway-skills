@@ -1,0 +1,114 @@
+{
+  "n": 38,
+  "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+  "kind": "x402",
+  "name": "Apify is the largest and most trusted marketplace of tools for web scraping, cra",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 83,
+    "curl_exit": 0,
+    "curl_writeout": "402 3323",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 4691,
+    "body_bytes": 3323,
+    "body_sha256": "524eee3b2218dfffee1fa64a22b632c55c58031af1e2a1ef32cfb3817458fad4",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 4432,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4aAbE17C239eF71c3A26bA7C2b3e0AeBbfC1DF26",
+          "maxTimeoutSeconds": 60,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "ECUPkq6DP8VUSEueL4qNznyNDJLwu6PQhnMQ5cuZsTLH",
+          "maxTimeoutSeconds": 60,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000000",
+          "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "payTo": "ECUPkq6DP8VUSEueL4qNznyNDJLwu6PQhnMQ5cuZsTLH",
+          "maxTimeoutSeconds": 60,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4aAbE17C239eF71c3A26bA7C2b3e0AeBbfC1DF26",
+          "maxTimeoutSeconds": 60,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "ECUPkq6DP8VUSEueL4qNznyNDJLwu6PQhnMQ5cuZsTLH",
+          "maxTimeoutSeconds": 60,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000000",
+          "asset": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "payTo": "ECUPkq6DP8VUSEueL4qNznyNDJLwu6PQhnMQ5cuZsTLH",
+          "maxTimeoutSeconds": 60,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:01Z",
+  "material": []
+}

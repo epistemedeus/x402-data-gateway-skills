@@ -1,0 +1,80 @@
+{
+  "n": 37,
+  "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+  "kind": "x402",
+  "name": "Market brief in one parameter-free call: BTC, ETH, SOL and XRP on Blockchain IQ'",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 189,
+    "curl_exit": 0,
+    "curl_writeout": "402 160",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 4262,
+    "body_bytes": 160,
+    "body_sha256": "117bcbab9656bae4fc9dcb15877130b53768b0398e888aa039679f2d4c0b15a6",
+    "content_type": "application/json",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 3420,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "10000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "HJF8qQWbgwHM3yzVSnsGDupTaZ2mfpjwwyzUfgqwvZUu",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:137",
+          "amount": "10000",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": null,
+    "body_conflict": [],
+    "expose_headers": [
+      "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, Retry-After"
+    ],
+    "allow_origin": [
+      "*"
+    ],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:01Z",
+  "material": []
+}

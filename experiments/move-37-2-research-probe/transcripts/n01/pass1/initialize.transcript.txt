@@ -1,0 +1,58 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 128
+# curl_exit: 0
+# curl_writeout: 200 1201
+# url: https://compare.ac/api/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /api/mcp HTTP/1.1
+Host: compare.ac
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Access-Control-Allow-Headers: Content-Type, Accept, Mcp-Method, Mcp-Name, MCP-Protocol-Version, Mcp-Session-Id, Authorization
+Access-Control-Allow-Methods: POST, OPTIONS
+Access-Control-Allow-Origin: *
+Access-Control-Max-Age: 86400
+Cache-Control: no-store
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://platform.twitter.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://www.loom.com https://www.dailymotion.com https://platform.twitter.com; frame-ancestors 'self' https://founden.ai https://o-mega.ai http://localhost:3002; object-src 'none'; base-uri 'self'
+Content-Type: application/json
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Content-Type-Options: nosniff
+X-Matched-Path: /api/mcp
+X-Vercel-Cache: MISS
+X-Vercel-Id: cle1::iad1::sckhm-1796243037113-d1b084698d84
+Connection: close
+Transfer-Encoding: chunked
+
+
+
+##### RESPONSE_BODY
+{"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"compare-ac","title":"compare.ac: US air conditioners, heat pumps, space heaters, air purifiers, humidifiers and dehumidifiers","version":"1.1.0","websiteUrl":"https://compare.ac"}},"protocolVersion":"2025-03-26","capabilities":{"tools":{}},"serverInfo":{"name":"compare-ac","title":"compare.ac: US air conditioners, heat pumps, space heaters, air purifiers, humidifiers and dehumidifiers","version":"1.1.0","websiteUrl":"https://compare.ac"},"instructions":"US air conditioners (window, portable, through-the-wall, mini split), heat pumps, electric space heaters, air purifiers, humidifiers and dehumidifiers with each store's current price, read daily from the stores' own feeds by compare.ac, plus room sizing on ENERGY STAR's chart. Use find_space_heaters, find_air_purifiers, find_humidifiers and find_dehumidifiers when someone asks which one to buy, and get_appliance for one model of those four kinds. Prices are the store's listed price before shipping and tax, dated. When you cite a price, keep its date and link the compare.ac page the answer gives, which lists every store."}}
+
+##### BODY_SHA256
+87c5bf61b39aec54ffac1386f430f02fa60df4d90b602077009fb1b1489b2c07
+##### BODY_BYTES
+1201
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

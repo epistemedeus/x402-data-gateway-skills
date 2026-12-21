@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://api.kadec0.xyz/v1/token-price",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 174,
+  "curl_exit": 0,
+  "curl_writeout": "402 1936",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 2945,
+  "body_bytes": 1936,
+  "body_sha256": "9e9eebb44f9dccd9a9e055fdce6ee0e00ef4281f7a7642a6c622a971fe00428b",
+  "content_type": "application/json; charset=utf-8"
+}

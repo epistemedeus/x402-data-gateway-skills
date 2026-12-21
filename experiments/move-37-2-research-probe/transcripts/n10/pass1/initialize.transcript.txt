@@ -1,0 +1,56 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:57Z
+# elapsed_ms: 417
+# curl_exit: 0
+# curl_writeout: 200 1198
+# url: https://api.tide.ad/mcp
+# phase: initialize
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: api.tide.ad
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"move37-2-research-probe","version":"1.0.0"}}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:57 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: close
+access-control-allow-origin: *
+access-control-expose-headers: mcp-session-id, mcp-protocol-version, x-request-id
+Cache-Control: no-store
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+vary: Accept-Encoding
+x-request-id: 292c1f45-e6db-422b-a0df-335c44abfa02
+cf-cache-status: DYNAMIC
+Strict-Transport-Security: max-age=15552000; includeSubDomains
+X-Content-Type-Options: nosniff
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xBrqzJx3JL%2B7YDJEmGONn1zfAawSe8Oxy5DvaJXxKsn0uG7xiPeruN2%2FCli3k1lCFaqQZVQCyeYKEuOpcTkpN%2BeAAPGgaffQBXBAY8DfHG2r4kKxC2PMTE%2BP9hNOUg%3D%3D"}]}
+CF-RAY: a63d0d690b2906b8-CMH
+alt-svc: h3=":443"; ma=86400
+
+
+
+##### RESPONSE_BODY
+{"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"tide","title":"tide","version":"2.0.0","websiteUrl":"https://tide.ad/docs/mcp"},"instructions":"tide answers questions about the Sui blockchain from its full history since genesis. Tools return a plain-English summary, compact facts and a link to the tide.ad page; quote the summary and share the link. Start with wallet_profile for an address or name.sui, explain_transaction for a digest, token_info for a coin, and search when you only have a name or symbol. wallet_history pages through a wallet's past, balance_at gives exact past balances, trace_funds follows money between addresses, price gives USD prices, and sql runs SQL over all of Sui (with a key). To act: yield_options and yield_plan find where to earn, build_transaction (or yield_plan with build: true) returns an unsigned transaction already dry-run and checked, withdraw_plan builds exits, and explain_unsigned checks any transaction; the agent's own wallet signs, tide never does. Lists are capped; pass cursor for more. Amounts are in whole coins (SUI, not MIST) unless a field ends in Raw."},"jsonrpc":"2.0","id":1}
+
+##### BODY_SHA256
+a4539c2de4337dbb76cb594111b8c2d8b499b8cfc060a65a2d6b924cfae1d842
+##### BODY_BYTES
+1198
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

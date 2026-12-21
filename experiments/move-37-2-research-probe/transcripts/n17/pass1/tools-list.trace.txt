@@ -1,0 +1,2792 @@
+== Info: Host prices.brainy.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 199.36.158.100
+== Info:   Trying 199.36.158.100:443...
+== Info: Connected to prices.brainy.ae (199.36.158.100) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ...........6.p.\..~~....w.../.D5...-.. t.....0...:...../../4..*+
+0040: ....n...>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........prices.brainy.ae............................
+00c0: .............http/1.1.........1.....*.(.........................
+0100: ................+........-.....3.&.$... dV.y..$....6"~...ZX.p.66
+0140: g.v..`{h........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v....!.3#Y&B..*.7...r..5...G...$... t.....0...:...../../4..*+
+0040: ....n........+.....3.$... .#...g.nV.p...o....C@l.b~;.S.].s
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....J
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 4921 bytes (0x1339)
+0000: ...5...1../0..+0.............|.R.......^W..0...*.H........0;1.0.
+0040: ..U....US1.0...U....Google Trust Services1.0...U....WR30...26101
+0080: 4031103Z..270112041018Z0.1.0...U....chef.brainy.ae0.."0...*.H...
+00c0: ..........0......... 8...Z.,r0.z+0z.?.O....(...........Y. ....D.
+0100: ...9..b...9..8i.............>0.....8*..Xr..?c-..ih........\..,H.
+0140: .e..=.....{_v7..k...C.QO....|s.....[vMN..Y..'.R.....U0..N......v
+0180: ...%..e...D-...S.e}....%5..x.!.d?6.z....P..G....\.......<.>v%...
+01c0: .F...JE..9...Wesw..........J0..F0...U...........0...U.%..0...+..
+0200: .....0...U.......0.0...U...........=P.............0...U.#..0....
+0240: .......<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pki.go
+0280: og/wr3.crt0>..U...705..chef.brainy.ae..prices.brainy.ae..shopper
+02c0: .brainy.ae0...U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.g
+0300: oog/wr3/MhJ2qTP8ZSQ.crl0.....+.....y............v.D......d..J...
+0340: Z..5.......h*.D..f....8.Jn.....G0E. |K..t..o..67.. #.z.Fg*...'Ml
+0380: o9...!...........E....A...o.{...P..2.n..}.Ynl3...Yr.V.....Jv..=.
+03c0: .;..8(.<.Y....8.LY........O0...F0D. m...4....$........./...._`.U
+0400: ug</. !.q.4`.F.m.W.M4/W.i`8...&W.2...V0...*.H.............0E.R5.
+0440: ..B....;x.O....48P....}z....0.[Bz#...yd~.......*.Rdf....E..p....
+0480: D.e.......};..*q...x%..yh..X.>..p-.......5h...;..[.U6>Q.F7...2(.
+04c0: ......o..V..M...<BGGWT( .......[.L......".S..T..\0%0.Cu.h..y....
+0500: ..b.u.*..Z.i..+p......lS...<.._..........8........... q.A......0
+0540: ...0...............h.:."....KZ0...*.H........0G1.0...U....US1"0 
+0580: ..U....Google Trust Services LLC1.0...U....GTS Root R10...231213
+05c0: 090000Z..290220140000Z0;1.0...U....US1.0...U....Google Trust Ser
+0600: vices1.0...U....WR30.."0...*.H.............0.........4u...r.....
+0640: o.....5......4l..z.......|.T..y.....|...8..^.3.F.oF..7c.....N2.{
+0680: .#...{IC...W.Sx....T.|...TE....Y.......OF+b^.:.*.#......^.q.}..#
+06c0: }.R.4......LY_..O.u...0F.......g.?T.'e...J,./e_..\...A[.L?...}..
+0700: <S*....w.CJ...H...c.%k.r..Eo.i...xL1.....s.....r............0..0
+0740: ...U...........0...U.%..0...+.........+.......0...U.......0.....
+0780: ..0...U..............<Mc.P1$..#.#0...U.#..0.....+&q.+H'./Rf,....
+07c0: q>04..+........(0&0$..+.....0...http://i.pki.goog/r1.crt0+..U...
+0800: $0"0 ......http://c.pki.goog/r/r1.crl0...U. ..0.0...g.....0...*.
+0840: H...............C..3H..o%......(....3*.......U...v...o.,8.<.S.j\
+0880: ):..=.y......U...=.....7..d...,.`I..6.>.Z.j..^..'&hv.o|k.....85.
+08c0: ...a.=...?.Lf...o..z._bah...^../....p.*3SE+.8...DX.....~.I.[H.O.
+0900: .n..kS.n~.jF..C...@2.:2..._2SZ.F.U`.@=.......m.........:2...J...
+0940: f..s.g/..1M.\.m....,R...r.......<...ZZ.....2Ty.\.......O.......a
+0980: 2.S..&.....-..Uk[KR\..2.u...0.g...kvl.J....72....Ag5p...v.a.....
+09c0: .b.C..r.PH.5.p...y...p......6.hq.g..Ph:.9..?6z.....2..5.n1..yK..
+0a00: .9....^L..........._)Y.........VpZk."..g..n....U3~..Nm'.o.%..Kc*
+0a40: ...6...xe.........f0..b0..J.......w..l.6...!...X..0...*.H.......
+0a80: .0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0
+0ac0: ...U....GlobalSign Root CA0...200619000042Z..280128000042Z0G1.0.
+0b00: ..U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root
+0b40:  R10.."0...*.H.............0...............w.;...>...@<....}2..q
+0b80: ........j.....K.+...................^..R..#'....c...~..^.h...ZG.
+0bc0: M.3.N.....lK......d)%#....=.`.......H.M..z.....Y........1.......
+0c00: ml....~&.E.=.y..(...&......<h.S..:.+.....z..u....Vd..Oh.=......@
+0c40: ..\....5l..P...L... .3.R..2.).%*.H.r..d...........8f..c...x.{\w.
+0c80: v......y.W..&..............U.....K)...2%N*.eD.....I...|..@{.C..l
+0cc0: ..}...L......K.....E.v..@+.S....;......1..w.o{>...".....2..c.Qr.
+0d00: ]....)h3.:f...&...Wex'.^I.......!............lH<@.~.Z.V<.....K.9
+0d40: K..?.U.n$..q..........A...=:..z.7...........80..40...U..........
+0d80: .0...U.......0....0...U........+&q.+H'./Rf,....q>0...U.#..0...`{
+0dc0: f.E....P/}..4....K0`..+........T0R0%..+.....0...http://ocsp.pki.
+0e00: goog/gsr10)..+.....0...http://pki.goog/gsr1/gsr1.crt02..U...+0)0
+0e40: '.%.#.!http://crl.pki.goog/gsr1/gsr1.crl0;..U. .4020...g.....0..
+0e80: .g.....0...+.....y....0...+.....y....0...*.H.............4...(..
+0ec0: .v..1z!..R>..t.A..=5......\_...|......W.&o[..Fh.7okz...7.%Q..h..
+0f00: .I.Z...#...+.....Ij.u.......XHW.5.....o..o.......*..Ni..-.h..+s.
+0f40: ...".7..f.I..U.g.2..&.p.=.gm=|.4..2..n.jo.....K.;..7..D.~.l..F..
+0f80: ...!.f...Ul.)...f[.wIH(....3rS..5.b..$...9..~*A.R.......?....y0.
+0fc0: .u0..]..............KZ..0...*.H........0W1.0...U....BE1.0...U...
+1000: .GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA
+1040: 0...980901120000Z..280128120000Z0W1.0...U....BE1.0...U....Global
+1080: Sign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root CA0.."0..
+10c0: .*.H.............0................O.~....%k.H..*.......c..gf....
+1100: .H+......).e...-....Lp..=.0...O....P...P......R..}.m.50.^Cs.A..j
+1140: ...:V98o.<.i[*M..T.l....<......<.x...tn.Da...F.u......ml.x......
+1180: 8..$.OsT...:...4.....w.... ...Sn..{7t.pG."Qc.y...A&...+.F.H.d*..
+11c0: 4.,*.l.CJ....|.!h...R...........B0@0...U...........0...U.......0
+1200: ....0...U......`{f.E....P/}..4....K0...*.H..............s.|Ov...
+1240: ....4.(2.|.l.,+...S.k^..H......=aM.F..>...cU.....9.C.8../.&;..PV
+1280: ....8...pQ......_.....A..]ud...U0......,.cF.....i...Hd......)...
+12c0: ......i,i$x....qb......]...G.n*.V1..g..+.l.]F......Q.p..V=a.j.\.
+1300: ..=.A...cR.SS.+......_..A..........o. .......fU..H.)&i...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: .............G..}.P.*..i...I.1....K..0.{.^....^..y....s..^....0.
+0040: .:.8#..['..xJ........xT.....f*..,..........<.MYf[%._...d.,4-....
+0080: ..n......Hi..4Xs4c.#.....X"....H./..#[........_....Ki....N.;..d.
+00c0: i(..MF.....A..2,S......_.O..Q....\...R.^dNz..h...C.....$."M...^.
+0100: ...me@.!
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ..L.Wa..........5.R...]*Y=i.....
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... ..l......(..h.7<QT...ktB.{.*..<.
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=chef.brainy.ae
+== Info:  start date: Oct 14 03:11:03 2026 GMT
+== Info:  expire date: Jan 12 04:10:18 2027 GMT
+== Info:  subjectAltName: host "prices.brainy.ae" matched cert's "prices.brainy.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....Z
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 271 bytes (0x10f)
+0000: POST /mcp/v2 HTTP/1.1
+0017: Host: prices.brainy.ae
+002f: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006f: ic.io)
+0077: Connection: close
+008a: Content-Type: application/json
+00aa: Accept: application/json, text/event-stream
+00d7: MCP-Protocol-Version: 2025-03-26
+00f9: Content-Length: 58
+010d: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 193 bytes (0xc1)
+0000: ......Q..p......p.7...^....xH...A..)..WGe......c..J.E....M......
+0040: R).(k..".......B-..##zU.......00.>.". MN.15>.~.&.....T.8....+...
+0080: ..8/.).....9...b.w.p.......:......./...u..oU>.5......w..[....ow.
+00c0: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 102 bytes (0x66)
+0000: Access-Control-Allow-Headers: Content-Type, Accept, Accept-Langu
+0040: age, MCP-Protocol-Version, X-API-Key
+<= Recv header, 45 bytes (0x2d)
+0000: Access-Control-Allow-Methods: POST, OPTIONS
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 127 bytes (0x7f)
+0000: Access-Control-Expose-Headers: RateLimit, RateLimit-Policy, Retr
+0040: y-After, X-Request-Id, Content-Language, MCP-Protocol-Version
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 22 bytes (0x16)
+0000: Content-Language: en
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 34 bytes (0x22)
+0000: Mcp-Protocol-Version: 2025-03-26
+<= Recv header, 75 bytes (0x4b)
+0000: Ratelimit: "anon-minute";r=29;t=60, "anon-day";r=900719925474099
+0040: 0;t=12960
+<= Recv header, 82 bytes (0x52)
+0000: Ratelimit-Policy: "anon-minute";q=30;w=60, "anon-day";q=90071992
+0040: 54740991;w=86400
+<= Recv header, 25 bytes (0x19)
+0000: Server: Google Frontend
+<= Recv header, 45 bytes (0x2d)
+0000: Strict-Transport-Security: max-age=31556926
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 20 bytes (0x14)
+0000: X-Country-Code: US
+<= Recv header, 52 bytes (0x34)
+0000: X-Request-Id: 5fb3d417-afa5-4d7e-a172-9f88c4c0f3f7
+<= Recv header, 22 bytes (0x16)
+0000: Accept-Ranges: bytes
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:00 GMT
+<= Recv header, 35 bytes (0x23)
+0000: X-Served-By: cache-cmh1290086-CMH
+<= Recv header, 15 bytes (0xf)
+0000: X-Cache: MISS
+<= Recv header, 17 bytes (0x11)
+0000: X-Cache-Hits: 0
+<= Recv header, 39 bytes (0x27)
+0000: X-Timer: S1796243040.965292,VS0,VE856
+<= Recv header, 90 bytes (0x5a)
+0000: Vary: Accept, Accept-Language,cookie,authorization, x-fh-request
+0040: ed-host, accept-encoding
+<= Recv header, 73 bytes (0x49)
+0000: alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";m
+0040: a=86400
+<= Recv header, 28 bytes (0x1c)
+0000: transfer-encoding: chunked
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....A
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1328 bytes (0x530)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"commute_cost
+0040: ","description":"Use when asked about car commute fuel or Salik;
+0080:  e.g. {\"km_per_day\":40}. Monthly/annual car commute cost (fuel
+00c0: +Salik), or published area routes. No parking.","inputSchema":{"
+0100: type":"object","additionalProperties":false,"properties":{"km_pe
+0140: r_day":{"type":"number","minimum":0,"maximum":1000},"days_per_we
+0180: ek":{"type":"number","minimum":0,"maximum":7,"default":5},"l_per
+01c0: _100km":{"type":"number","minimum":1,"maximum":40,"default":8},"
+0200: fuel":{"enum":["super98","special95","eplus91","diesel"],"defaul
+0240: t":"special95"},"salik_per_day":{"type":"integer","minimum":0,"m
+0280: aximum":30},"emirate_id":{"enum":["dubai","abu_dhabi","sharjah",
+02c0: "ajman","umm_al_quwain","ras_al_khaimah","fujairah"]},"from_area
+0300: ":{"type":"string","maxLength":120,"minLength":1},"to_hub_id":{"
+0340: enum":["downtown_difc","internet_city_marina","jafza_dubai_south
+0380: ","dxb_deira"]},"sort":{"enum":["distance_km","car_monthly_aed",
+03c0: "from_area"],"default":"distance_km"},"page_size":{"type":"integ
+0400: er","minimum":1,"maximum":50,"default":20},"cursor":{"type":"str
+0440: ing","minLength":1,"maxLength":512},"to_area":{"type":"string","
+0480: minLength":1,"maxLength":120}}},"annotations":{"readOnlyHint":tr
+04c0: ue,"destructiveHint":false,"idempotentHint":true,"openWorldHint"
+0500: :false},"outputSchema":{"type":"object","anyOf":
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 649 bytes (0x289)
+0000: [{"type":"object","additionalProperties":false,"required":["meta
+0040: ","data","links"],"properties":{"meta":{"$ref":"#/$defs/Response
+0080: Meta"},"data":{"anyOf":[{"type":"object","additionalProperties":
+00c0: false,"required":["fuel_month","inputs","price_per_litre_aed","s
+0100: alik_rate_aed","days_per_month","litres_per_month","monthly_aed"
+0140: ,"annual_total_aed","missing","not_included","provenance"],"prop
+0180: erties":{"salik_offpeak_rate_aed":{"type":["number","null"]},"ca
+01c0: lculation_basis":{"type":"object","additionalProperties":false,"
+0200: required":["weeks_per_year","months_per_year","kilometres_per_co
+0240: nsumption_unit"],"properties":{"weeks_per_year":{"type":"integer
+0280: "},"month
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: s_per_year":{"type":"integer"},"kilometres_per_consumption_unit"
+0040: :{"type":"integer"}}},"fuel_month":{"anyOf":[{"type":"string"},{
+0080: "type":"null"}]},"inputs":{"type":"object","additionalProperties
+00c0: ":false,"required":["km_per_day","days_per_week","l_per_100km","
+0100: fuel","salik_per_day"],"properties":{"km_per_day":{"type":"numbe
+0140: r"},"days_per_week":{"type":"number"},"l_per_100km":{"type":"num
+0180: ber"},"fuel":{"enum":["super98","special95","eplus91","diesel"]}
+01c0: ,"salik_per_day":{"type":"integer"}}},"price_per_litre_aed":{"ty
+0200: pe":["number","null"]},"salik_rate_aed":{"type":["number","null"
+0240: ]},"days_per_month":{"type":"number"},"litres_per_month":{"type"
+0280: :"number"},"monthly_aed":{"type":"object","additionalProperties"
+02c0: :false,"required":["fuel","salik","total"],"properties":{"fuel":
+0300: {"type":["number","null"]},"salik":{"type":["number","null"]},"t
+0340: otal":{"type":["number","null"]}}},"annual_total_aed":{"type":["
+0380: number","null"]},"missing":{"type":"array","items":{"type":"stri
+03c0: ng"}},"not_included":{"type":"array","items":{"type":"string"}},
+0400: "provenance":{"$ref":"#/$defs/Provenance"}}},{"type":"null"}]},"
+0440: links":{"$ref":"#/$defs/Links"}}},{"type":"object","additionalPr
+0480: operties":false,"required":["meta","data","links"],"properties":
+04c0: {"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"type":"array","
+0500: items":{"type":"object","additionalProperties":false,"required":
+0540: ["emirate_id","from_area","to_hub_
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: id","to_hub_name","distance_km","minutes_free_flow","minutes_pea
+0040: k","car","provenance"],"properties":{"emirate_id":{"enum":["duba
+0080: i","abu_dhabi","sharjah","ajman","umm_al_quwain","ras_al_khaimah
+00c0: ","fujairah"]},"from_area":{"type":"string"},"to_hub_id":{"type"
+0100: :"string"},"to_hub_name":{"type":"string"},"distance_km":{"type"
+0140: :"number"},"minutes_free_flow":{"type":["integer","null"]},"minu
+0180: tes_peak":{"type":"null"},"car":{"type":["object","null"],"addit
+01c0: ionalProperties":false,"required":["monthly_aed","km_per_day","t
+0200: olls_per_day","days_per_week","litres_per_100km","depart_times",
+0240: "fuel_aed","tolls_aed","parking","gates","crossings"],"propertie
+0280: s":{"monthly_aed":{"type":"number"},"km_per_day":{"type":"number
+02c0: "},"tolls_per_day":{"type":"number"},"days_per_week":{"type":"in
+0300: teger"},"litres_per_100km":{"type":"number"},"depart_times":{"ty
+0340: pe":"array","items":{"type":"string"}},"fuel_aed":{"type":"numbe
+0380: r"},"tolls_aed":{"type":"number"},"parking":{"const":"not_includ
+03c0: ed"},"gates":{"type":"array","items":{"type":"string"}},"crossin
+0400: gs":{"type":"array","items":{"type":"object","additionalProperti
+0440: es":false,"required":["gate","trip","at","aed"],"properties":{"g
+0480: ate":{"type":"string"},"trip":{"enum":["morning","evening"]},"at
+04c0: ":{"type":"string"},"aed":{"type":"number"}}}}}},"provenance":{"
+0500: $ref":"#/$defs/Provenance"}}}},"links":{"$ref":"#/$defs/Links"}}
+0540: },{"type":"object","required":["er
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1332 bytes (0x534)
+0000: ror","request_id"]}],"$defs":{"Links":{"type":"object","addition
+0040: alProperties":false,"required":["self","next","open_in_browser",
+0080: "docs"],"properties":{"self":{"type":"string"},"next":{"type":["
+00c0: string","null"]},"open_in_browser":{"type":["string","null"]},"d
+0100: ocs":{"type":"string"}}},"Provenance":{"type":"object","required
+0140: ":["source_id","license_id","source_url","observed_on","observed
+0180: _at","published_on","published_at","retrieved_at","stale","statu
+01c0: s","paused_since","flags"],"additionalProperties":true},"Respons
+0200: eMeta":{"type":"object","required":["api_version","content_langu
+0240: age","generated_at","currency","attribution","disclaimer","datas
+0280: et","page"],"additionalProperties":true}}}},{"name":"costs_by_ar
+02c0: ea","description":"Use when asked about Dubai area costs; e.g. {
+0300: \"area\":\"JVC\"}. Dubai areas ranked by monthly cost: rent, fee
+0340: s, bills (+school). Not full budgets.","inputSchema":{"type":"ob
+0380: ject","additionalProperties":false,"properties":{"bedrooms":{"ty
+03c0: pe":"integer","minimum":0,"maximum":10},"property_type":{"enum":
+0400: ["apartment","villa"]},"include_school":{"type":"boolean"},"zone
+0440: _id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"},
+0480: "transport":{"enum":["car_commute_no_tolls","car_commute_with_sa
+04c0: lik","public_transport_one_zone","public_transport_two_zones"]},
+0500: "min_contracts":{"type":"integer","minimum":10,"maxi
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: mum":100000},"sort":{"enum":["total_monthly_aed","-total_monthly
+0040: _aed","rent_monthly_aed","total_with_school_monthly_aed","name"]
+0080: ,"default":"total_monthly_aed"},"page_size":{"type":"integer","m
+00c0: inimum":1,"maximum":50,"default":20},"cursor":{"type":"string","
+0100: minLength":1,"maxLength":512},"area":{"type":"string","minLength
+0140: ":1,"maxLength":120}}},"annotations":{"readOnlyHint":true,"destr
+0180: uctiveHint":false,"idempotentHint":true,"openWorldHint":false},"
+01c0: outputSchema":{"type":"object","anyOf":[{"type":"object","additi
+0200: onalProperties":false,"required":["meta","context","data","links
+0240: "],"properties":{"meta":{"type":"object","required":["api_versio
+0280: n","content_language","generated_at","currency","attribution","d
+02c0: isclaimer","dataset","page"],"additionalProperties":true},"conte
+0300: xt":{"anyOf":[{"type":"object","required":["rent_period","profil
+0340: e","assumptions","shared_monthly_aed","not_included"],"additiona
+0380: lProperties":true},{"type":"null"}]},"data":{"type":"array","ite
+03c0: ms":{"type":"object","additionalProperties":false,"properties":{
+0400: "rank":{"type":"integer"},"cheapest_school_annual_aed":{"type":[
+0440: "number","null"]},"schools_with_fees":{"type":["integer","null"]
+0480: },"zone_id":{"type":"string"},"name":{"type":"string"},"communit
+04c0: ies":{"type":"array","items":{"type":"string"}},"rent_monthly_ae
+0500: d":{"type":["number","null"]},"rent_p25
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: _monthly_aed":{"type":["number","null"]},"rent_p75_monthly_aed":
+0040: {"type":["number","null"]},"housing_fee_monthly_aed":{"type":["n
+0080: umber","null"]},"total_monthly_aed":{"type":["number","null"]},"
+00c0: contracts":{"type":"integer"},"cheapest_school_monthly_aed":{"ty
+0100: pe":["number","null"]},"total_with_school_monthly_aed":{"type":[
+0140: "number","null"]},"open_in_browser":{"type":["string","null"]},"
+0180: provenance":{"type":"object","required":["source_id","license_id
+01c0: ","source_url","observed_on","observed_at","published_on","publi
+0200: shed_at","retrieved_at","stale","status","paused_since","flags"]
+0240: ,"additionalProperties":true},"housing_fee":{"$ref":"#/$defs/Hou
+0280: singFeePause"},"status":{"const":"partial"},"subtotal_aed":{"typ
+02c0: e":["number","null"]},"fuel_surcharge":{"$ref":"#/$defs/HousingF
+0300: eePause"},"meter_service_charge":{"$ref":"#/$defs/HousingFeePaus
+0340: e"},"subtotal_label":{"type":"string"},"dewa_consumption_charge_
+0380: aed":{"type":["number","null"]}}}},"links":{"type":"object","add
+03c0: itionalProperties":false,"required":["self","next","open_in_brow
+0400: ser","docs"],"properties":{"self":{"type":"string"},"next":{"typ
+0440: e":["string","null"]},"open_in_browser":{"type":["string","null"
+0480: ]},"docs":{"type":"string"}}}}},{"type":"object","required":["er
+04c0: ror","request_id"]}],"$defs":{"HousingFeePause":{"type":"object"
+0500: ,"additionalProperties":false,"required
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ":["status","since","notice"],"properties":{"status":{"const":"p
+0040: aused"},"since":{"type":["string","null"]},"notice":{"type":"str
+0080: ing"}}}}}},{"name":"costs_by_emirate","description":"Use when as
+00c0: ked about rent or bills by emirate. Compare emirates: rent, util
+0100: ities, schools. Non-Dubai rent unknown.","inputSchema":{"type":"
+0140: object","additionalProperties":false,"properties":{"page_size":{
+0180: "type":"integer","minimum":1,"maximum":50,"default":20},"cursor"
+01c0: :{"type":"string","minLength":1,"maxLength":512},"emirate_id":{"
+0200: enum":["dubai","abu_dhabi","sharjah","ajman","umm_al_quwain","ra
+0240: s_al_khaimah","fujairah"]}}},"annotations":{"readOnlyHint":true,
+0280: "destructiveHint":false,"idempotentHint":true,"openWorldHint":fa
+02c0: lse},"outputSchema":{"type":"object","anyOf":[{"type":"object","
+0300: additionalProperties":false,"required":["meta","context","data",
+0340: "links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMeta"},"c
+0380: ontext":{"anyOf":[{"$ref":"#/$defs/EmirateCostContext"},{"type":
+03c0: "null"}]},"data":{"type":"array","items":{"$ref":"#/$defs/Emirat
+0400: eCosts"}},"links":{"$ref":"#/$defs/Links"}}},{"type":"object","a
+0440: dditionalProperties":false,"required":["meta","context","data","
+0480: links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMeta"},"co
+04c0: ntext":{"anyOf":[{"$ref":"#/$defs/EmirateCostContext"},{"type":"
+0500: null"}]},"data":{"anyOf":[{"$ref":"#/$defs/EmirateCosts"},{"type
+0540: ":"null"}]},"links":{"$ref":"#/$de
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1260 bytes (0x4ec)
+0000: fs/Links"}}},{"type":"object","required":["error","request_id"]}
+0040: ],"$defs":{"EmirateCostContext":{"type":"object","required":["co
+0080: nsumption","hubs","notes"],"additionalProperties":true},"Emirate
+00c0: Costs":{"type":"object","additionalProperties":false,"properties
+0100: ":{"emirate_id":{"enum":["dubai","abu_dhabi","sharjah","ajman","
+0140: umm_al_quwain","ras_al_khaimah","fujairah"]},"name":{"type":"str
+0180: ing"},"rent":{"type":"object","additionalProperties":false,"prop
+01c0: erties":{"status":{"enum":["ok","no_comparable_open_data","no_of
+0200: ficial_data_found","not_published"]},"note":{"type":["string","n
+0240: ull"]},"period":{"anyOf":[{"type":"object","additionalProperties
+0280: ":false,"required":["from","to","months"],"properties":{"from":{
+02c0: "type":"string"},"to":{"type":"string"},"months":{"type":["integ
+0300: er","null"]}}},{"type":"null"}]},"attribution":{"type":["string"
+0340: ,"null"]},"medians":{"type":"array","items":{"type":"object","ad
+0380: ditionalProperties":false,"properties":{"area":{"type":"string"}
+03c0: ,"property_type":{"enum":["apartment","villa"]},"bedrooms":{"typ
+0400: e":"integer"},"median_monthly_aed":{"type":"number"},"median_ann
+0440: ual_aed":{"type":"number"},"p25_annual_aed":{"type":["number","n
+0480: ull"]},"p75_annual_aed":{"type":["number","null"]},"contracts":{
+04c0: "type":"integer"}}}},"source_urls":{"type":"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: array","items":{"type":"string"}}}},"utilities":{"anyOf":[{"type
+0040: ":"object","additionalProperties":false,"properties":{"provider"
+0080: :{"type":"string"},"monthly_aed":{"type":["number","null"]},"ele
+00c0: ctricity_aed":{"type":["number","null"]},"water_aed":{"type":["n
+0100: umber","null"]},"basis":{"type":"string"},"vat_note":{"type":["s
+0140: tring","null"]},"calculated":{"type":"boolean"},"missing":{"type
+0180: ":"array","items":{"type":"string"}},"source_urls":{"type":"arra
+01c0: y","items":{"type":"string"}}}},{"$ref":"#/$defs/HousingFeePause
+0200: "}]},"housing_fee":{"anyOf":[{"type":"object","additionalPropert
+0240: ies":false,"properties":{"status":{"enum":["ok","partial","no_of
+0280: ficial_data_found"]},"percent_of_annual_rent":{"type":["number",
+02c0: "null"]},"min_aed":{"type":["number","null"]},"how":{"type":["st
+0300: ring","null"]},"source_url":{"anyOf":[{"type":"string"},{"type":
+0340: "null"}]}}},{"$ref":"#/$defs/HousingFeePause"}]},"schools":{"typ
+0380: e":"object","additionalProperties":false,"properties":{"status":
+03c0: {"enum":["ok","no_official_open_data_found"]},"note":{"type":["s
+0400: tring","null"]}}},"intercity_buses":{"type":"array","items":{"ty
+0440: pe":"object","additionalProperties":false,"properties":{"route":
+0480: {"type":"string"},"from":{"type":"string"},"to_dubai_station":{"
+04c0: type":"string"},"fare_one_way_aed":{"type":["number","null"]},"m
+0500: inutes":{"type":["integer","null"]},"fr
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: equency":{"type":["string","null"]},"source_url":{"anyOf":[{"typ
+0040: e":"string"},{"type":"null"}]}}}},"areas":{"type":"array","items
+0080: ":{"type":"object","additionalProperties":false,"properties":{"a
+00c0: rea_id":{"type":"string"},"name":{"type":"string"},"point":{"typ
+0100: e":"object","additionalProperties":false,"required":["lat","lon"
+0140: ,"approximate"],"properties":{"lat":{"type":"number"},"lon":{"ty
+0180: pe":"number"},"approximate":{"type":"boolean"}}},"nearest_airpor
+01c0: t":{"type":["object","null"],"additionalProperties":false,"prope
+0200: rties":{"code":{"type":"string"},"name":{"type":"string"},"km":{
+0240: "type":"number"}}}}}},"provenance":{"type":"object","required":[
+0280: "source_id","license_id","source_url","observed_on","observed_at
+02c0: ","published_on","published_at","retrieved_at","stale","status",
+0300: "paused_since","flags"],"additionalProperties":true},"status":{"
+0340: const":"partial"},"fuel_surcharge":{"$ref":"#/$defs/HousingFeePa
+0380: use"},"meter_service_charge":{"$ref":"#/$defs/HousingFeePause"},
+03c0: "subtotal_label":{"type":"string"},"dewa_consumption_charge_aed"
+0400: :{"type":["number","null"]}}},"HousingFeePause":{"type":"object"
+0440: ,"additionalProperties":false,"required":["status","since","noti
+0480: ce"],"properties":{"status":{"const":"paused"},"since":{"type":[
+04c0: "string","null"]},"notice":{"type":"string"}}},"Links":{"type":"
+0500: object","additionalProperties":false,"required":["self","next","
+0540: open_in_browser","docs"],"properti
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: es":{"self":{"type":"string"},"next":{"type":["string","null"]},
+0040: "open_in_browser":{"type":["string","null"]},"docs":{"type":"str
+0080: ing"}}},"ResponseMeta":{"type":"object","required":["api_version
+00c0: ","content_language","generated_at","currency","attribution","di
+0100: sclaimer","dataset","page"],"additionalProperties":true}}}},{"na
+0140: me":"data_sources","description":"Use when asked about publisher
+0180: s, dates or paused data. Where each number comes from: publisher
+01c0: s, licences, dates, paused sources.","inputSchema":{"type":"obje
+0200: ct","additionalProperties":false,"properties":{"status":{"enum":
+0240: ["ok","paused","unreadable","not_published"]},"license_status":{
+0280: "enum":["confirmed","restricted","unconfirmed","paused"]},"datas
+02c0: et_id":{"$ref":"#/$defs/Code"},"page_size":{"type":"integer","mi
+0300: nimum":1,"maximum":50,"default":20},"cursor":{"type":"string","m
+0340: inLength":1,"maxLength":512},"source_id":{"$ref":"#/$defs/Code"}
+0380: },"$defs":{"Code":{"type":"string","pattern":"^[a-z0-9]+(_[a-z0-
+03c0: 9]+)*$","maxLength":80}}},"annotations":{"readOnlyHint":true,"de
+0400: structiveHint":false,"idempotentHint":true,"openWorldHint":false
+0440: },"outputSchema":{"type":"object","anyOf":[{"type":"object","add
+0480: itionalProperties":false,"required":["meta","data","links"],"pro
+04c0: perties":{"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"type":
+0500: "array","items":{"$ref":"#/$defs/Source"}},"links":{"$ref":"#/$d
+0540: efs/Links"}}},{"type":"object","ad
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ditionalProperties":false,"required":["meta","data","links"],"pr
+0040: operties":{"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"$ref"
+0080: :"#/$defs/Source"},"links":{"$ref":"#/$defs/Links"}}},{"type":"o
+00c0: bject","required":["error","request_id"]}],"$defs":{"Links":{"ty
+0100: pe":"object","additionalProperties":false,"required":["self","ne
+0140: xt","open_in_browser","docs"],"properties":{"self":{"type":"stri
+0180: ng"},"next":{"type":["string","null"]},"open_in_browser":{"type"
+01c0: :["string","null"]},"docs":{"type":"string"}}},"ResponseMeta":{"
+0200: type":"object","required":["api_version","content_language","gen
+0240: erated_at","currency","attribution","disclaimer","dataset","page
+0280: "],"additionalProperties":true},"Source":{"type":"object","requi
+02c0: red":["source_id","name","publisher","url","terms_url","license"
+0300: ,"attribution","status","paused_since","notice","dataset_ids"],"
+0340: additionalProperties":true}}}},{"name":"dewa","description":"Use
+0380:  when asked about Dubai electricity or water tariffs. DEWA elect
+03c0: ricity/water: tariff slabs, or bill estimate from kwh (+water, V
+0400: AT, fee).","inputSchema":{"type":"object","additionalProperties"
+0440: :false,"properties":{"kwh":{"type":"number","minimum":0,"maximum
+0480: ":1000000},"water_m3":{"type":["number","null"],"minimum":0,"max
+04c0: imum":1000000},"water_gallons":{"type":["number","null"],"minimu
+0500: m":0,"maximum":100000000,"description":"Imperial gallons."},"ann
+0540: ual_rent_aed":{"type":["number","n
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ull"],"minimum":0,"maximum":100000000}}},"annotations":{"readOnl
+0040: yHint":true,"destructiveHint":false,"idempotentHint":true,"openW
+0080: orldHint":false},"outputSchema":{"type":"object","anyOf":[{"type
+00c0: ":"object","additionalProperties":false,"required":["meta","data
+0100: ","links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMeta"},
+0140: "data":{"anyOf":[{"$ref":"#/$defs/DewaTariff"},{"type":"null"}]}
+0180: ,"links":{"$ref":"#/$defs/Links"}}},{"type":"object","additional
+01c0: Properties":false,"required":["meta","data","links"],"properties
+0200: ":{"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"anyOf":[{"typ
+0240: e":"object","additionalProperties":false,"properties":{"tariff":
+0280: {"$ref":"#/$defs/DewaTariff"},"water_gallons":{"type":["number",
+02c0: "null"]},"annual_rent_aed":{"type":["number","null"]},"housing_f
+0300: ee_percent":{"type":["number","null"]},"months_per_year":{"type"
+0340: :"integer"},"surcharge_month":{"anyOf":[{"type":"string"},{"type
+0380: ":"null"}]},"electricity_fuel_surcharge_aed_per_kwh":{"type":["n
+03c0: umber","null"]},"water_fuel_surcharge_aed_per_m3":{"type":["numb
+0400: er","null"]},"kwh":{"type":["number","null"]},"water_m3":{"type"
+0440: :["number","null"]},"electricity_aed":{"type":["number","null"]}
+0480: ,"water_aed":{"type":["number","null"]},"meter_service_aed":{"ty
+04c0: pe":["number","null"]},"subtotal_aed":{"type":["number","null"]}
+0500: ,"vat_aed":{"type":["number","null"]},"housing_fee_aed":{"type":
+0540: ["number","null"]},"total_aed":{"t
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....L
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1083 bytes (0x43b)
+0000: ype":["number","null"]},"not_included":{"type":["string","null"]
+0040: },"provenance":{"$ref":"#/$defs/Provenance"},"housing_fee":{"$re
+0080: f":"#/$defs/HousingFeePause"},"status":{"const":"partial"},"fuel
+00c0: _surcharge":{"$ref":"#/$defs/HousingFeePause"},"meter_service_ch
+0100: arge":{"$ref":"#/$defs/HousingFeePause"},"subtotal_label":{"type
+0140: ":"string"},"dewa_consumption_charge_aed":{"type":["number","nul
+0180: l"]},"vat_percent":{"type":["number","null"]}}},{"type":"null"}]
+01c0: },"links":{"$ref":"#/$defs/Links"}}},{"type":"object","required"
+0200: :["error","request_id"]}],"$defs":{"DewaTariff":{"type":"object"
+0240: ,"additionalProperties":false,"properties":{"imperial_gallons_pe
+0280: r_m3":{"type":"number"},"surcharge_month":{"anyOf":[{"type":"str
+02c0: ing"},{"type":"null"}]},"vat_percent":{"type":["number","null"]}
+0300: ,"electricity":{"type":"object","additionalProperties":false,"pr
+0340: operties":{"unit":{"const":"kWh per month"},"slabs":{"type":"arr
+0380: ay","items":{"type":"object","additionalProperties":false,"prope
+03c0: rties":{"from":{"type":"number"},"to":{"type":["number","null"]}
+0400: ,"aed_per_unit":{"type":"number"}}}},"fuel_surcharge_aed_pe
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: r_kwh":{"type":["number","null"]},"meter_service_charges":{"anyO
+0040: f":[{"type":"array","items":{"type":"object","additionalProperti
+0080: es":false,"properties":{"meter_type":{"type":["integer","null"]}
+00c0: ,"amount_aed":{"type":"number"}}}},{"$ref":"#/$defs/HousingFeePa
+0100: use"}]},"fuel_surcharge":{"$ref":"#/$defs/HousingFeePause"},"met
+0140: er_service_charge":{"$ref":"#/$defs/HousingFeePause"}}},"water":
+0180: {"type":"object","additionalProperties":false,"properties":{"uni
+01c0: t":{"const":"m.. per month"},"slabs":{"type":"array","items":{"t
+0200: ype":"object","additionalProperties":false,"properties":{"from":
+0240: {"type":"number"},"to":{"type":["number","null"]},"aed_per_unit"
+0280: :{"type":"number"}}}},"fuel_surcharge_aed_per_m3":{"type":["numb
+02c0: er","null"]},"meter_service_charges":{"anyOf":[{"type":"array","
+0300: items":{"type":"object","additionalProperties":false,"properties
+0340: ":{"meter_type":{"type":["integer","null"]},"amount_aed":{"type"
+0380: :"number"}}}},{"$ref":"#/$defs/HousingFeePause"}]},"fuel_surchar
+03c0: ge":{"$ref":"#/$defs/HousingFeePause"},"meter_service_charge":{"
+0400: $ref":"#/$defs/HousingFeePause"}}},"housing_fee_rate_of_annual_r
+0440: ent":{"type":["number","null"]},"typical":{"type":"array","items
+0480: ":{"type":"object","additionalProperties":false,"properties":{"p
+04c0: rofile_id":{"enum":["light","medium","heavy"]},"kwh":{"type":"nu
+0500: mber"},"m3":{"type":"number"},"monthly_aed":{"type":["number","n
+0540: ull"]},"status":{"const":"not-avai
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: lable"},"subtotal_aed":{"type":["number","null"]},"subtotal_labe
+0040: l":{"type":"string"}}}},"not_included":{"type":["string","null"]
+0080: },"provenance":{"$ref":"#/$defs/Provenance"},"housing_fee":{"$re
+00c0: f":"#/$defs/HousingFeePause"},"status":{"const":"partial"},"subt
+0100: otal_aed":{"type":["number","null"]},"fuel_surcharge":{"$ref":"#
+0140: /$defs/HousingFeePause"},"meter_service_charge":{"$ref":"#/$defs
+0180: /HousingFeePause"},"subtotal_label":{"type":"string"},"dewa_cons
+01c0: umption_charge_aed":{"type":["number","null"]}}},"HousingFeePaus
+0200: e":{"type":"object","additionalProperties":false,"required":["st
+0240: atus","since","notice"],"properties":{"status":{"const":"paused"
+0280: },"since":{"type":["string","null"]},"notice":{"type":"string"}}
+02c0: },"Links":{"type":"object","additionalProperties":false,"require
+0300: d":["self","next","open_in_browser","docs"],"properties":{"self"
+0340: :{"type":"string"},"next":{"type":["string","null"]},"open_in_br
+0380: owser":{"type":["string","null"]},"docs":{"type":"string"}}},"Pr
+03c0: ovenance":{"type":"object","required":["source_id","license_id",
+0400: "source_url","observed_on","observed_at","published_on","publish
+0440: ed_at","retrieved_at","stale","status","paused_since","flags"],"
+0480: additionalProperties":true},"ResponseMeta":{"type":"object","req
+04c0: uired":["api_version","content_language","generated_at","currenc
+0500: y","attribution","disclaimer","dataset","page"],"additionalPrope
+0540: rties":true}}}},{"name":"end_of_se
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 438 bytes (0x1b6)
+0000: rvice_gratuity","description":"Use when asked about UAE gratuity
+0040:  or severance pay. UAE private-sector end-of-service gratuity es
+0080: timate (Decree-Law 33/2021 art. 51): basic wage + dates ... amou
+00c0: nt or range; not legal advice.","inputSchema":{"type":"object","
+0100: additionalProperties":false,"properties":{"basic_monthly_aed":{"
+0140: type":"number","exclusiveMinimum":0},"start_date":{"type":"strin
+0180: g","format":"date"},"end_date":{"type":"string","forma
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: t":"date"},"unpaid_days":{"type":"integer","minimum":0,"default"
+0040: :0},"total_monthly_wage_aed":{"type":"number"},"work_pattern":{"
+0080: enum":["full-time","part-time","other-pay"],"default":"full-time
+00c0: "}},"required":["basic_monthly_aed","start_date","end_date"]},"a
+0100: nnotations":{"readOnlyHint":true,"destructiveHint":false,"idempo
+0140: tentHint":true,"openWorldHint":false},"outputSchema":{"type":"ob
+0180: ject","properties":{"meta":{"type":"object"},"links":{"type":"ob
+01c0: ject"},"error":{"type":"object"},"request_id":{"type":["string",
+0200: "null"]},"data":{"type":"object","properties":{"covered":{"type"
+0240: :"boolean"},"not_covered":{"type":"array","items":{"type":"objec
+0280: t"}},"service_days":{"type":"integer"},"service_years":{"type":"
+02c0: number"},"daily_basic_aed":{"type":"number"},"warnings":{"type":
+0300: "array","items":{"type":"object"}},"eligible":{"type":"boolean"}
+0340: ,"parts":{"type":"array","items":{"type":"object"}},"gratuity_da
+0380: ys":{"type":"number"},"uncapped_aed":{"type":"number"},"cap":{"t
+03c0: ype":"object"},"amount_aed":{"type":["number","null"]},"amount_m
+0400: in_aed":{"type":"number"},"amount_max_aed":{"type":"number"},"la
+0440: w":{"type":"object"},"page_url":{"type":"string"}}}}}},{"name":"
+0480: fixed_monthly_costs","description":"Use when asked about monthly
+04c0:  bills or fixed costs. Monthly fixed costs for a household profi
+0500: le, with assumptions. Not a full budget.","inputSchema":{"type":
+0540: "object","additionalProperties":fa
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: lse,"properties":{"page_size":{"type":"integer","minimum":1,"max
+0040: imum":50,"default":20},"profile":{"enum":["single","couple","fam
+0080: ily4"]}}},"annotations":{"readOnlyHint":true,"destructiveHint":f
+00c0: alse,"idempotentHint":true,"openWorldHint":false},"outputSchema"
+0100: :{"type":"object","anyOf":[{"type":"object","additionalPropertie
+0140: s":false,"required":["meta","context","data","links"],"propertie
+0180: s":{"meta":{"type":"object","required":["api_version","content_l
+01c0: anguage","generated_at","currency","attribution","disclaimer","d
+0200: ataset","page"],"additionalProperties":true},"context":{"type":"
+0240: object","required":["month","groceries_reference","not_included"
+0280: ],"additionalProperties":true},"data":{"type":"array","items":{"
+02c0: type":"object","additionalProperties":false,"properties":{"profi
+0300: le_id":{"enum":["single","couple","family4"]},"label":{"type":"s
+0340: tring"},"covers":{"type":"string"},"fixed_monthly_costs_aed":{"t
+0380: ype":["number","null"]},"lines":{"type":"array","items":{"type":
+03c0: "object","additionalProperties":false,"required":["line_id","lab
+0400: el","monthly_aed","range_aed","assumption","source"],"properties
+0440: ":{"options":{"type":"object","additionalProperties":false,"prop
+0480: erties":{"default":{"const":"own_car"},"own_car":{"$ref":"#/$def
+04c0: s/TransportOption"},"no_car":{"$ref":"#/$defs/TransportOption"}}
+0500: ,"required":["default","own_car","no_car"]},"status":{"type":"st
+0540: ring"},"missing_parts":{"type":"ar
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ray","items":{"type":"string"}},"doubtful_parts":{"type":"array"
+0040: ,"items":{"type":"string"}},"second_commuter_not_included":{"typ
+0080: e":"boolean"},"line_id":{"enum":["rent","housing_fee","dewa","tr
+00c0: ansport","mobile","internet","school","groceries","health_insura
+0100: nce"]},"label":{"type":"string"},"monthly_aed":{"type":["number"
+0140: ,"null"]},"range_aed":{"$ref":"#/$defs/HouseholdMonthlyRange"},"
+0180: assumption":{"type":["string","null"]},"source":{"type":["object
+01c0: ","null"],"additionalProperties":false,"required":["name","url",
+0200: "period_label"],"properties":{"name":{"type":"string"},"url":{"t
+0240: ype":["string","null"]},"period_label":{"type":["string","null"]
+0280: }}},"kind":{"enum":["estimate","observed"]},"method":{"const":"f
+02c0: ao_supply_x_basket_prices"},"basis":{"type":"object","required":
+0300: ["source_ids","note"],"additionalProperties":false,"properties":
+0340: {"source_ids":{"type":"array","items":{"type":"string"}},"note":
+0380: {"type":"string"},"observed_from":{"type":"string"},"observed_to
+03c0: ":{"type":"string"}}},"coverage":{"type":"array","items":{"anyOf
+0400: ":[{"type":"string"},{"type":"object","additionalProperties":tru
+0440: e}]}},"attribution":{"type":"string"},"use_condition":{"const":"
+0480: Do not show this figure with affiliate links, store recommendati
+04c0: ons or a shopping cart (FAO additional terms of use)."},"doubtfu
+0500: l":{"type":"boolean"},"persons":{"type":"integer"},"dependents":
+0540: {"type":"integer"},"per_dependent_
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: monthly_aed":{"$ref":"#/$defs/HouseholdMonthlyRange"},"variants"
+0040: :{"type":"object","additionalProperties":false,"required":["spou
+0080: se_employed"],"properties":{"spouse_employed":{"type":"object","
+00c0: additionalProperties":false,"required":["dependents","monthly_ae
+0100: d","range_aed"],"properties":{"dependents":{"type":"integer"},"m
+0140: onthly_aed":{"type":["number","null"]},"range_aed":{"$ref":"#/$d
+0180: efs/HouseholdMonthlyRange"}}}}},"group_coverage":{"type":"array"
+01c0: ,"items":{"type":"object","additionalProperties":true}},"missing
+0200: _groups":{"type":"array","items":{"type":"string"}},"pause":{"$r
+0240: ef":"#/$defs/HousingFeePause"},"fuel_surcharge":{"$ref":"#/$defs
+0280: /HousingFeePause"},"meter_service_charge":{"$ref":"#/$defs/Housi
+02c0: ngFeePause"}}}},"provenance":{"type":"object","required":["sourc
+0300: e_id","license_id","source_url","observed_on","observed_at","pub
+0340: lished_on","published_at","retrieved_at","stale","status","pause
+0380: d_since","flags"],"additionalProperties":true},"with_estimates_a
+03c0: ed":{"type":"object","additionalProperties":false,"required":["v
+0400: alue","low","high"],"properties":{"value":{"type":"number"},"low
+0440: ":{"type":"number"},"high":{"type":"number"}}},"housing_fee":{"$
+0480: ref":"#/$defs/HousingFeePause"},"status":{"const":"partial"},"su
+04c0: btotal_aed":{"type":["number","null"]},"fuel_surcharge":{"$ref":
+0500: "#/$defs/HousingFeePause"},"meter_service_charge":{"$ref":"#/$de
+0540: fs/HousingFeePause"},"subtotal_lab
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: el":{"type":"string"},"dewa_consumption_charge_aed":{"type":["nu
+0040: mber","null"]}}}},"links":{"type":"object","additionalProperties
+0080: ":false,"required":["self","next","open_in_browser","docs"],"pro
+00c0: perties":{"self":{"type":"string"},"next":{"type":["string","nul
+0100: l"]},"open_in_browser":{"type":["string","null"]},"docs":{"type"
+0140: :"string"}}}}},{"type":"object","required":["error","request_id"
+0180: ]}],"$defs":{"HouseholdMonthlyRange":{"type":["object","null"],"
+01c0: additionalProperties":false,"required":["low_aed","high_aed"],"p
+0200: roperties":{"low_aed":{"type":"number"},"high_aed":{"type":"numb
+0240: er"}}},"HousingFeePause":{"type":"object","additionalProperties"
+0280: :false,"required":["status","since","notice"],"properties":{"sta
+02c0: tus":{"const":"paused"},"since":{"type":["string","null"]},"noti
+0300: ce":{"type":"string"}}},"TransportOption":{"type":"object","addi
+0340: tionalProperties":false,"properties":{"id":{"type":"string"},"mo
+0380: nthly_aed":{"type":"number"},"status":{"type":"string"},"missing
+03c0: _parts":{"type":"array","items":{"type":"string"}},"not_included
+0400: ":{"type":"array","items":{"type":"string"}},"parts":{"type":"ar
+0440: ray","items":{"type":"object","additionalProperties":false,"prop
+0480: erties":{"id":{"type":"string"},"monthly_aed":{"type":["number",
+04c0: "null"]},"status":{"type":"string"},"flag":{"type":"string"},"so
+0500: urce":{"type":["object","null"],"additionalProperties":true},"no
+0540: tice":{"type":"string"},"vat_basis
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ":{"type":"string"},"monthly_aed_with_vat":{"type":["number","nu
+0040: ll"]},"vat":{"type":["object","null"],"additionalProperties":tru
+0080: e},"assumption":{"type":["object","null"],"additionalProperties"
+00c0: :true}},"required":["id","monthly_aed","status"]}},"second_commu
+0100: ter":{"type":["object","null"],"additionalProperties":true},"nev
+0140: er_default":{"type":"boolean"},"note":{"type":"string"}},"requir
+0180: ed":["monthly_aed","status","parts"]}}}},{"name":"free_zone_comp
+01c0: anies","description":"Use when asked about UAE free zone setup o
+0200: r packages. Free zone company setup: package prices, annual/mont
+0240: hly cost, visas.","inputSchema":{"type":"object","additionalProp
+0280: erties":false,"properties":{"published":{"enum":["one_visa","par
+02c0: tial","none","paused"]},"page_size":{"type":"integer","minimum":
+0300: 1,"maximum":50,"default":20},"cursor":{"type":"string","minLengt
+0340: h":1,"maxLength":512},"emirate":{"enum":["dubai","abu_dhabi","sh
+0380: arjah","ajman","umm_al_quwain","ras_al_khaimah","fujairah"]},"zo
+03c0: ne":{"type":"string","minLength":1,"maxLength":120}}},"annotatio
+0400: ns":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint
+0440: ":true,"openWorldHint":false},"outputSchema":{"type":"object","a
+0480: nyOf":[{"type":"object","additionalProperties":false,"required":
+04c0: ["meta","context","data","links"],"properties":{"meta":{"type":"
+0500: object","required":["api_version","content_language","generated_
+0540: at","currency","attribution","disc
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: laimer","dataset","page"],"additionalProperties":true},"context"
+0040: :{"anyOf":[{"type":"object","required":["mainland"],"additionalP
+0080: roperties":true},{"type":"null"}]},"data":{"type":"array","items
+00c0: ":{"type":"object","additionalProperties":false,"required":["zon
+0100: e_id","name","emirate_id","official_site","published","packages"
+0140: ,"provenance"],"properties":{"zone_id":{"type":"string"},"name":
+0180: {"type":"string"},"emirate_id":{"enum":["dubai","abu_dhabi","sha
+01c0: rjah","ajman","umm_al_quwain","ras_al_khaimah","fujairah",null]}
+0200: ,"official_site":{"type":["string","null"]},"published":{"enum":
+0240: ["one_visa","partial","none","paused"]},"packages":{"type":"arra
+0280: y","items":{"type":"object","additionalProperties":false,"requir
+02c0: ed":["name","visas_included","first_year_aed","monthly_aed","ren
+0300: ewal_aed","qualifier","quote","source_url","retrieved_at"],"prop
+0340: erties":{"name":{"type":"string"},"visas_included":{"type":["int
+0380: eger","null"]},"first_year_aed":{"type":["number","null"]},"mont
+03c0: hly_aed":{"type":["number","null"]},"renewal_aed":{"type":["numb
+0400: er","null"]},"qualifier":{"enum":["exact","from"]},"quote":{"typ
+0440: e":"string"},"source_url":{"type":"string"},"retrieved_at":{"any
+0480: Of":[{"type":"string"},{"type":"null"}]}}}},"provenance":{"type"
+04c0: :"object","required":["source_id","license_id","source_url","obs
+0500: erved_on","observed_at","published_on","published_at","retrieved
+0540: _at","stale","status","paused_sinc
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: e","flags"],"additionalProperties":true}}}},"links":{"type":"obj
+0040: ect","additionalProperties":false,"required":["self","next","ope
+0080: n_in_browser","docs"],"properties":{"self":{"type":"string"},"ne
+00c0: xt":{"type":["string","null"]},"open_in_browser":{"type":["strin
+0100: g","null"]},"docs":{"type":"string"}}}}},{"type":"object","requi
+0140: red":["error","request_id"]}],"$defs":{}}},{"name":"fuel_prices"
+0180: ,"description":"Use when asked about UAE petrol or diesel prices
+01c0: . UAE petrol/diesel prices this month and last, change, 50/70 L 
+0200: tank cost, history.","inputSchema":{"type":"object","additionalP
+0240: roperties":false,"properties":{"sort":{"enum":["month","-month"]
+0280: ,"default":"-month"},"page_size":{"type":"integer","minimum":1,"
+02c0: maximum":50,"default":20},"cursor":{"type":"string","minLength":
+0300: 1,"maxLength":512},"include_history":{"type":"boolean"},"from":{
+0340: "type":"string","pattern":"^[0-9]{4}-(0[1-9]|1[0-2])$"},"to":{"t
+0380: ype":"string","pattern":"^[0-9]{4}-(0[1-9]|1[0-2])$"}}},"annotat
+03c0: ions":{"readOnlyHint":true,"destructiveHint":false,"idempotentHi
+0400: nt":true,"openWorldHint":false},"outputSchema":{"type":"object",
+0440: "anyOf":[{"type":"object","additionalProperties":false,"required
+0480: ":["meta","data","links"],"properties":{"meta":{"$ref":"#/$defs/
+04c0: ResponseMeta"},"data":{"anyOf":[{"type":"object","additionalProp
+0500: erties":false,"required":["month","unit","prices","previous","ch
+0540: ange","tank_costs","announcement",
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: "missing_months","provenance"],"properties":{"transport_context"
+0040: :{"type":"object","required":["tolls","parking","public_transpor
+0080: t"],"additionalProperties":true},"history_summary":{"type":"obje
+00c0: ct","additionalProperties":false,"required":["tracked_months","f
+0100: rom","to","missing_months"],"properties":{"tracked_months":{"typ
+0140: e":"integer"},"from":{"type":["string","null"]},"to":{"type":["s
+0180: tring","null"]},"missing_months":{"type":"integer"}}},"month":{"
+01c0: type":"string"},"unit":{"const":"AED per litre"},"prices":{"$ref
+0200: ":"#/$defs/FuelGradePrices"},"previous":{"type":["object","null"
+0240: ],"additionalProperties":false,"required":["month","prices"],"pr
+0280: operties":{"month":{"type":"string"},"prices":{"$ref":"#/$defs/F
+02c0: uelGradePrices"}}},"change":{"anyOf":[{"$ref":"#/$defs/FuelGrade
+0300: Prices"},{"type":"null"}]},"tank_costs":{"type":"array","items":
+0340: {"type":"object","additionalProperties":false,"required":["tank_
+0380: litres","super98_aed","special95_aed","eplus91_aed","diesel_aed"
+03c0: ],"properties":{"tank_litres":{"type":"integer"},"super98_aed":{
+0400: "type":["number","null"]},"special95_aed":{"type":["number","nul
+0440: l"]},"eplus91_aed":{"type":["number","null"]},"diesel_aed":{"typ
+0480: e":["number","null"]}}}},"announcement":{"type":["object","null"
+04c0: ],"additionalProperties":false,"required":["publisher","url","pu
+0500: blished_at"],"properties":{"publisher":{"type":"string"},"url":{
+0540: "type":"string"},"published_at":{"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1140 bytes (0x474)
+0000: anyOf":[{"type":"string"},{"type":"null"}]}}},"missing_months":{
+0040: "type":"array","items":{"type":"string"}},"provenance":{"$ref":"
+0080: #/$defs/Provenance"}}},{"type":"null"}]},"links":{"$ref":"#/$def
+00c0: s/Links"}}},{"type":"object","additionalProperties":false,"requi
+0100: red":["meta","data","links"],"properties":{"meta":{"$ref":"#/$de
+0140: fs/ResponseMeta"},"data":{"type":"array","items":{"type":"object
+0180: ","additionalProperties":false,"required":["month","prices","pro
+01c0: venance"],"properties":{"month":{"type":"string"},"prices":{"$re
+0200: f":"#/$defs/FuelGradePrices"},"provenance":{"$ref":"#/$defs/Prov
+0240: enance"}}}},"links":{"$ref":"#/$defs/Links"}}},{"type":"object",
+0280: "required":["error","request_id"]}],"$defs":{"FuelGradePrices":{
+02c0: "type":"object","additionalProperties":false,"required":["super9
+0300: 8","special95","eplus91","diesel"],"properties":{"super98":{"typ
+0340: e":["number","null"]},"special95":{"type":["number","null"]},"ep
+0380: lus91":{"type":["number","null"]},"diesel":{"type":["number","nu
+03c0: ll"]}}},"Links":{"type":"object","additionalProperties":false,"r
+0400: equired":["self","next","open_in_browser","docs"],"properties":{
+0440: "self":{"type":"string"},"next":{"type":["string","n
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ull"]},"open_in_browser":{"type":["string","null"]},"docs":{"typ
+0040: e":"string"}}},"Provenance":{"type":"object","required":["source
+0080: _id","license_id","source_url","observed_on","observed_at","publ
+00c0: ished_on","published_at","retrieved_at","stale","status","paused
+0100: _since","flags"],"additionalProperties":true},"ResponseMeta":{"t
+0140: ype":"object","required":["api_version","content_language","gene
+0180: rated_at","currency","attribution","disclaimer","dataset","page"
+01c0: ],"additionalProperties":true}}}},{"name":"fx_rates","descriptio
+0200: n":"Use when asked about AED exchange rates; e.g. {\"currency\":
+0240: \"USD\"}. Dated ECB-based AED FX rates. Not bank quotes.","input
+0280: Schema":{"type":"object","additionalProperties":false,"propertie
+02c0: s":{"currency":{"type":"string","pattern":"^[A-Z]{3}$"}}},"annot
+0300: ations":{"readOnlyHint":true,"destructiveHint":false,"idempotent
+0340: Hint":true,"openWorldHint":false},"outputSchema":{"type":"object
+0380: ","anyOf":[{"type":"object","additionalProperties":false,"requir
+03c0: ed":["meta","data","links"],"properties":{"meta":{"type":"object
+0400: ","required":["api_version","content_language","generated_at","c
+0440: urrency","attribution","disclaimer","dataset","page"],"additiona
+0480: lProperties":true},"data":{"anyOf":[{"type":"object","additional
+04c0: Properties":false,"required":["base","unit","rates_on","publishe
+0500: d_label","rates","provenance"],"properties":{"base":{"const":"AE
+0540: D"},"unit":{"const":"AED per 1 uni
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: t of currency"},"rates_on":{"type":"string"},"published_label":{
+0040: "type":["string","null"]},"rates":{"type":"array","items":{"type
+0080: ":"object","additionalProperties":false,"required":["currency","
+00c0: aed_per_unit"],"properties":{"currency":{"type":"string"},"aed_p
+0100: er_unit":{"type":"number"}}}},"provenance":{"type":"object","req
+0140: uired":["source_id","license_id","source_url","observed_on","obs
+0180: erved_at","published_on","published_at","retrieved_at","stale","
+01c0: status","paused_since","flags"],"additionalProperties":true}}},{
+0200: "type":"null"}]},"links":{"type":"object","additionalProperties"
+0240: :false,"required":["self","next","open_in_browser","docs"],"prop
+0280: erties":{"self":{"type":"string"},"next":{"type":["string","null
+02c0: "]},"open_in_browser":{"type":["string","null"]},"docs":{"type":
+0300: "string"}}}}},{"type":"object","required":["error","request_id"]
+0340: }],"$defs":{}}},{"name":"grocery_compare_list","description":"Us
+0380: e when asked about a grocery basket; e.g. {\"items\":[\"milk\"]}
+03c0: . Cheapest store for a list: subtotals, delivery fees, minimums.
+0400:  items: [\"milk\"]. Observed + labelled estimates.","inputSchema
+0440: ":{"type":"object","additionalProperties":false,"properties":{"i
+0480: tems":{"type":"array","items":{"type":"string","maxLength":120,"
+04c0: minLength":1},"minItems":1,"maxItems":40},"area":{"type":["strin
+0500: g","null"],"maxLength":80}},"required":["items"]},"annotations":
+0540: {"readOnlyHint":true,"destructiveH
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....E
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1332 bytes (0x534)
+0000: int":false,"idempotentHint":true,"openWorldHint":false},"outputS
+0040: chema":{"type":"object","anyOf":[{"type":"object","additionalPro
+0080: perties":false,"required":["meta","data","links"],"properties":{
+00c0: "meta":{"type":"object","required":["api_version","content_langu
+0100: age","generated_at","currency","attribution","disclaimer","datas
+0140: et","page"],"additionalProperties":true},"data":{"anyOf":[{"type
+0180: ":"object","additionalProperties":false,"required":["outcome","c
+01c0: onfidence","single_product_mode","catalog_compiled_at","area","r
+0200: ecommended_store","ranking","items","below_minimum_stores","brow
+0240: ser_handoff_truncated"],"properties":{"outcome":{"enum":["estima
+0280: ted","provisional","insufficient","single_store","empty","blocke
+02c0: d"]},"confidence":{"enum":["high","medium","low","none"]},"singl
+0300: e_product_mode":{"type":"boolean"},"catalog_compiled_at":{"anyOf
+0340: ":[{"type":"string"},{"type":"null"}]},"area":{"type":"object","
+0380: additionalProperties":false,"required":["ok","reason","value"],"
+03c0: properties":{"ok":{"type":"boolean"},"reason":{"type":["string",
+0400: "null"]},"value":{"type":"string"}}},"recommended_store":{"anyOf
+0440: ":[{"$ref":"#/$defs/StoreTotal"},{"type":"null"}]},"ranking":{"t
+0480: ype":"array","items":{"$ref":"#/$defs/StoreTotal"}},"items":{"ty
+04c0: pe":"array","items":{"type":"object","additionalProperties":fals
+0500: e,"required":["text","status","match","product","qua
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ntity","at_recommended_store","cheapest_seen","unresolved_reason
+0040: ","candidates","next_step"],"properties":{"text":{"type":"string
+0080: "},"status":{"enum":["compared","not_compared","unresolved"]},"m
+00c0: atch":{"type":["string","null"]},"product":{"type":["object","nu
+0100: ll"],"additionalProperties":false,"required":["product_id","name
+0140: ","comparison","unit"],"properties":{"product_id":{"type":"strin
+0180: g"},"name":{"type":"string"},"comparison":{"enum":["exact","equi
+01c0: valent"]},"unit":{"enum":["each","kg","l"]}}},"quantity":{"type"
+0200: :["object","null"],"additionalProperties":false,"required":["val
+0240: ue","unit","source","assumed"],"properties":{"value":{"type":"nu
+0280: mber"},"unit":{"enum":["each","kg","l"]},"source":{"type":"strin
+02c0: g"},"assumed":{"type":"boolean"}}},"at_recommended_store":{"anyO
+0300: f":[{"$ref":"#/$defs/OfferAt"},{"type":"null"}]},"cheapest_seen"
+0340: :{"type":["object","null"],"additionalProperties":false,"require
+0380: d":["store_id","store_name","cost_aed"],"properties":{"store_id"
+03c0: :{"type":"string"},"store_name":{"type":"string"},"cost_aed":{"t
+0400: ype":"number"}}},"unresolved_reason":{"type":["string","null"]},
+0440: "candidates":{"type":"array","items":{"type":"object","additiona
+0480: lProperties":false,"required":["product_id","name"],"properties"
+04c0: :{"product_id":{"type":"string"},"name":{"type":"string"}}}},"ne
+0500: xt_step":{"type":["string","null"]},"estimate":{"type":"object",
+0540: "additionalProperties":false,"prop
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: erties":{"unit":{"enum":["kg","l","each"]},"kind":{"const":"esti
+0040: mate"},"value_aed":{"type":"number"},"range_aed":{"type":"object
+0080: ","additionalProperties":false,"properties":{"low_aed":{"type":"
+00c0: number"},"high_aed":{"type":"number"}}},"method":{"enum":["offic
+0100: ial_same_product","own_last_observed","official_category","categ
+0140: ory_median","shopper_reports"]},"basis":{"type":"object","additi
+0180: onalProperties":true},"confidence":{"enum":["high","medium","low
+01c0: "]},"as_of":{"type":"string"},"label":{"const":"Estimate ... not
+0200:  a store price"},"packs":{"type":["number","null"]},"unit_value_
+0240: aed":{"type":"number"}}},"price":{"type":"null"}}}},"below_minim
+0280: um_stores":{"type":"array","items":{"type":"object","additionalP
+02c0: roperties":false,"required":["store_id","store_name","minimum_or
+0300: der_aed","subtotal_aed","shortfall_aed"],"properties":{"store_id
+0340: ":{"type":"string"},"store_name":{"type":"string"},"minimum_orde
+0380: r_aed":{"type":"number"},"subtotal_aed":{"type":"number"},"short
+03c0: fall_aed":{"type":"number"}}}},"browser_handoff_truncated":{"typ
+0400: e":"boolean"},"totals":{"$ref":"#/$defs/EstimateTotals"}}},{"typ
+0440: e":"null"}]},"links":{"type":"object","additionalProperties":fal
+0480: se,"required":["self","next","open_in_browser","docs"],"properti
+04c0: es":{"self":{"type":"string"},"next":{"type":["string","null"]},
+0500: "open_in_browser":{"type":["string","null"]},"docs":{"type":"str
+0540: ing"}}}}},{"type":"object","requir
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ed":["error","request_id"]}],"$defs":{"EstimateTotals":{"type":"
+0040: object","additionalProperties":false,"properties":{"observed_aed
+0080: ":{"type":"number"},"estimated_aed":{"type":"object","additional
+00c0: Properties":false,"properties":{"value_aed":{"type":"number"},"l
+0100: ow_aed":{"type":"number"},"high_aed":{"type":"number"}}},"items_
+0140: observed":{"type":"integer"},"items_estimated":{"type":"integer"
+0180: },"items_unknown":{"type":"integer"}}},"OfferAt":{"type":"object
+01c0: ","additionalProperties":false,"required":["store_id","store_nam
+0200: e","title","pack_quantity","unit","packs","sale_mode","price_aed
+0240: ","cost_aed","purchased_quantity","unit_price_aed","estimated","
+0280: observed_on","observed_at","url"],"properties":{"store_id":{"typ
+02c0: e":"string"},"store_name":{"type":"string"},"title":{"type":"str
+0300: ing"},"pack_quantity":{"type":"number"},"unit":{"enum":["each","
+0340: kg","l"]},"packs":{"type":["integer","null"]},"sale_mode":{"enum
+0380: ":["pack","weight"]},"price_aed":{"type":"number"},"cost_aed":{"
+03c0: type":"number"},"purchased_quantity":{"type":"number"},"unit_pri
+0400: ce_aed":{"type":["number","null"]},"estimated":{"type":"boolean"
+0440: },"observed_on":{"anyOf":[{"type":"string"},{"type":"null"}]},"o
+0480: bserved_at":{"anyOf":[{"type":"string"},{"type":"null"}]},"url":
+04c0: {"type":["string","null"]}}},"StoreTotal":{"type":"object","addi
+0500: tionalProperties":false,"required":["store_id","store_name","url
+0540: ","covered","of","subtotal_aed","f
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ee_known","fee_min_aed","fee_max_aed","fee_partial","total_min_a
+0040: ed","total_max_aed","free","free_from_aed","free_from_inclusive"
+0080: ,"order_charge_aed","minimum_order_aed","below_minimum","shortfa
+00c0: ll_aed","ship_reason","unit","unit_price_aed","offer"],"properti
+0100: es":{"store_id":{"type":"string"},"store_name":{"type":"string"}
+0140: ,"url":{"type":["string","null"]},"covered":{"type":"integer"},"
+0180: of":{"type":"integer"},"subtotal_aed":{"type":"number"},"fee_kno
+01c0: wn":{"type":"boolean"},"fee_min_aed":{"type":["number","null"]},
+0200: "fee_max_aed":{"type":["number","null"]},"fee_partial":{"type":"
+0240: boolean"},"total_min_aed":{"type":["number","null"]},"total_max_
+0280: aed":{"type":["number","null"]},"free":{"type":"boolean"},"free_
+02c0: from_aed":{"type":["number","null"]},"free_from_inclusive":{"typ
+0300: e":"boolean"},"order_charge_aed":{"type":["number","null"]},"min
+0340: imum_order_aed":{"type":["number","null"]},"below_minimum":{"typ
+0380: e":"boolean"},"shortfall_aed":{"type":["number","null"]},"ship_r
+03c0: eason":{"enum":["no_zone","outside_dubai","no_policy","policy_st
+0400: ale","policy_invalid","fee_below_threshold_unknown","checkout_un
+0440: confirmed",null]},"unit":{"enum":["each","kg","l",null]},"unit_p
+0480: rice_aed":{"type":["number","null"]},"offer":{"anyOf":[{"$ref":"
+04c0: #/$defs/OfferAt"},{"type":"null"}]},"totals":{"$ref":"#/$defs/Es
+0500: timateTotals"},"estimated_label":{"const":"items not priced at t
+0540: his store ... estimated generic pr
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ice"},"cart":{"type":"object","additionalProperties":false,"prop
+0040: erties":{"method":{"const":"links"},"add_all_url":{"type":"null"
+0080: },"items":{"type":"array","items":{"type":"object","additionalPr
+00c0: operties":false,"properties":{"text":{"type":"string"},"url":{"t
+0100: ype":"string"},"packs":{"type":["number","null"]}}}}}}}}}}},{"na
+0140: me":"grocery_products","description":"Use when asked about groce
+0180: ry prices; e.g. {\"query\":\"milk\"}. Dubai supermarket prices: 
+01c0: per-store pack/unit offers, dates, history. Give query (product 
+0200: name), e.g. milk, or product_id. Not MOET.","inputSchema":{"type
+0240: ":"object","additionalProperties":false,"properties":{"compariso
+0280: n":{"enum":["exact","equivalent"]},"store_id":{"type":"string","
+02c0: pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"},"available_only":{"type
+0300: ":"boolean"},"sort":{"enum":["relevance","name","-name","lowest_
+0340: price_aed","-lowest_price_aed"],"default":"relevance"},"page_siz
+0380: e":{"type":"integer","minimum":1,"maximum":50,"default":20},"cur
+03c0: sor":{"type":"string","minLength":1,"maxLength":512},"product_id
+0400: ":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"},"av
+0440: ailability":{"enum":["available","unavailable","unknown"]},"quer
+0480: y":{"type":"string","maxLength":120,"minLength":1},"include_offe
+04c0: rs":{"type":"boolean"}}},"annotations":{"readOnlyHint":true,"des
+0500: tructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+0540: ,"outputSchema":{"type":"object","
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: anyOf":[{"type":"object","additionalProperties":false,"required"
+0040: :["meta","data","links"],"properties":{"meta":{"$ref":"#/$defs/R
+0080: esponseMeta"},"data":{"type":"array","items":{"type":"object","a
+00c0: dditionalProperties":false,"required":["product_id","name","comp
+0100: arison","unit","default_quantity","offers_count","lowest_price_a
+0140: ed","page_url","open_in_browser","provenance"],"properties":{"of
+0180: fers":{"type":"array","items":{"$ref":"#/$defs/GroceryOffer"}},"
+01c0: product_id":{"type":"string"},"name":{"type":"string"},"comparis
+0200: on":{"enum":["exact","equivalent"]},"unit":{"enum":["each","kg",
+0240: "l"]},"default_quantity":{"type":["number","null"]},"offers_coun
+0280: t":{"type":"integer"},"lowest_price_aed":{"type":["number","null
+02c0: "]},"page_url":{"type":["string","null"]},"open_in_browser":{"ty
+0300: pe":"string"},"provenance":{"$ref":"#/$defs/Provenance"},"estima
+0340: te":{"$ref":"#/$defs/PriceEstimate"},"price":{"type":"null"}}}},
+0380: "links":{"$ref":"#/$defs/Links"}}},{"type":"object","additionalP
+03c0: roperties":false,"required":["meta","data","links"],"properties"
+0400: :{"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"anyOf":[{"type
+0440: ":"object","additionalProperties":false,"required":["product_id"
+0480: ,"name","comparison","unit","default_quantity","page_url","open_
+04c0: in_browser","offers","price_history","provenance"],"properties":
+0500: {"product_id":{"type":"string"},"name":{"type":"string"},"compar
+0540: ison":{"enum":["exact","equivalent
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: "]},"unit":{"enum":["each","kg","l"]},"default_quantity":{"type"
+0040: :["number","null"]},"page_url":{"type":["string","null"]},"open_
+0080: in_browser":{"type":"string"},"offers":{"type":"array","items":{
+00c0: "$ref":"#/$defs/GroceryOffer"}},"price_history":{"type":"object"
+0100: ,"additionalProperties":false,"required":["status","note","point
+0140: s"],"properties":{"status":{"enum":["available","not_published"]
+0180: },"note":{"type":"string"},"points":{"type":"array","items":{"ty
+01c0: pe":"object","additionalProperties":false,"required":["date","pr
+0200: ice_aed","store_id"],"properties":{"date":{"type":"string"},"pri
+0240: ce_aed":{"type":"number"},"store_id":{"anyOf":[{"type":"string"}
+0280: ,{"type":"null"}]}}}}}},"provenance":{"$ref":"#/$defs/Provenance
+02c0: "},"estimate":{"$ref":"#/$defs/PriceEstimate"},"price":{"type":"
+0300: null"}}},{"type":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"
+0340: type":"object","additionalProperties":false,"required":["meta","
+0380: data","links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMet
+03c0: a"},"data":{"type":"array","items":{"$ref":"#/$defs/GroceryOffer
+0400: "}},"links":{"$ref":"#/$defs/Links"}}},{"type":"object","require
+0440: d":["error","request_id"]}],"$defs":{"GroceryOffer":{"type":"obj
+0480: ect","additionalProperties":false,"required":["store_id","store_
+04c0: name","title","price_aed","unit_price_aed","unit","pack_quantity
+0500: ","sale_mode","comparison","availability","freshness","url","pro
+0540: venance"],"properties":{"store_id"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: :{"type":"string"},"store_name":{"type":"string"},"title":{"type
+0040: ":"string"},"price_aed":{"type":"number"},"unit_price_aed":{"typ
+0080: e":["number","null"]},"unit":{"enum":["each","kg","l"]},"pack_qu
+00c0: antity":{"type":"number"},"sale_mode":{"enum":["pack","weight"]}
+0100: ,"comparison":{"enum":["exact","equivalent"]},"availability":{"e
+0140: num":["available","unavailable","unknown"]},"freshness":{"enum":
+0180: ["fresh","stale","future","invalid"]},"url":{"type":["string","n
+01c0: ull"]},"provenance":{"$ref":"#/$defs/Provenance"}}},"Links":{"ty
+0200: pe":"object","additionalProperties":false,"required":["self","ne
+0240: xt","open_in_browser","docs"],"properties":{"self":{"type":"stri
+0280: ng"},"next":{"type":["string","null"]},"open_in_browser":{"type"
+02c0: :["string","null"]},"docs":{"type":"string"}}},"PriceEstimate":{
+0300: "type":"object","additionalProperties":false,"properties":{"unit
+0340: ":{"enum":["kg","l","each"]},"kind":{"const":"estimate"},"value_
+0380: aed":{"type":"number"},"range_aed":{"type":"object","additionalP
+03c0: roperties":false,"properties":{"low_aed":{"type":"number"},"high
+0400: _aed":{"type":"number"}}},"method":{"enum":["official_same_produ
+0440: ct","own_last_observed","official_category","category_median","s
+0480: hopper_reports"]},"basis":{"type":"object","additionalProperties
+04c0: ":true},"confidence":{"enum":["high","medium","low"]},"as_of":{"
+0500: type":"string"},"label":{"const":"Estimate ... not a store price
+0540: "},"packs":{"type":["number","null
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: "]},"unit_value_aed":{"type":"number"}}},"Provenance":{"type":"o
+0040: bject","required":["source_id","license_id","source_url","observ
+0080: ed_on","observed_at","published_on","published_at","retrieved_at
+00c0: ","stale","status","paused_since","flags"],"additionalProperties
+0100: ":true},"ResponseMeta":{"type":"object","required":["api_version
+0140: ","content_language","generated_at","currency","attribution","di
+0180: sclaimer","dataset","page"],"additionalProperties":true}}}},{"na
+01c0: me":"grocery_stores","description":"Use when asked about grocery
+0200:  delivery fees or minimums. Grocery stores: delivery fees, free-
+0240: delivery thresholds, minimum orders.","inputSchema":{"type":"obj
+0280: ect","additionalProperties":false,"properties":{"delivery_rule_s
+02c0: tatus":{"enum":["valid","stale","invalid","none"]},"sort":{"enum
+0300: ":["name","-name"],"default":"name"},"page_size":{"type":"intege
+0340: r","minimum":1,"maximum":50,"default":20},"cursor":{"type":"stri
+0380: ng","minLength":1,"maxLength":512},"store_id":{"type":"string","
+03c0: pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"}}},"annotations":{"readO
+0400: nlyHint":true,"destructiveHint":false,"idempotentHint":true,"ope
+0440: nWorldHint":false},"outputSchema":{"type":"object","anyOf":[{"ty
+0480: pe":"object","additionalProperties":false,"required":["meta","da
+04c0: ta","links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMeta"
+0500: },"data":{"type":"array","items":{"$ref":"#/$defs/GroceryStore"}
+0540: },"links":{"$ref":"#/$defs/Links"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: }},{"type":"object","additionalProperties":false,"required":["me
+0040: ta","data","links"],"properties":{"meta":{"$ref":"#/$defs/Respon
+0080: seMeta"},"data":{"anyOf":[{"$ref":"#/$defs/GroceryStore"},{"type
+00c0: ":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"type":"object",
+0100: "required":["error","request_id"]}],"$defs":{"GroceryStore":{"ty
+0140: pe":"object","additionalProperties":false,"required":["store_id"
+0180: ,"name","url","kind","integrated","coverage_note","minimum_order
+01c0: _aed","minimum_order_source_url","delivery_rule","delivery_rule_
+0200: status","delivery_rule_reason","provenance"],"properties":{"stor
+0240: e_id":{"type":"string"},"name":{"type":"string"},"url":{"type":[
+0280: "string","null"]},"kind":{"enum":["retailer","marketplace","aggr
+02c0: egator"]},"integrated":{"type":"boolean"},"coverage_note":{"type
+0300: ":["string","null"]},"minimum_order_aed":{"type":["number","null
+0340: "]},"minimum_order_source_url":{"type":["string","null"]},"deliv
+0380: ery_rule":{"anyOf":[{"type":"object","additionalProperties":fals
+03c0: e,"required":["scope","fee_min_aed","fee_max_aed","free_from_aed
+0400: ","free_from_inclusive","possibly_free_from_aed","possibly_free_
+0440: from_inclusive","minimum_order_aed","notes","source_url","checke
+0480: d_at"],"properties":{"scope":{"type":"string"},"fee_min_aed":{"t
+04c0: ype":["number","null"]},"fee_max_aed":{"type":["number","null"]}
+0500: ,"free_from_aed":{"type":["number","null"]},"free_from_inclusive
+0540: ":{"type":"boolean"},"possibly_fre
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: e_from_aed":{"type":["number","null"]},"possibly_free_from_inclu
+0040: sive":{"type":["boolean","null"]},"minimum_order_aed":{"type":["
+0080: number","null"]},"notes":{"type":["string","null"]},"source_url"
+00c0: :{"type":["string","null"]},"checked_at":{"anyOf":[{"type":"stri
+0100: ng"},{"type":"null"}]}}},{"type":"null"}]},"delivery_rule_status
+0140: ":{"enum":["valid","stale","invalid","none"]},"delivery_rule_rea
+0180: son":{"type":["string","null"]},"provenance":{"type":"object","r
+01c0: equired":["source_id","license_id","source_url","observed_on","o
+0200: bserved_at","published_on","published_at","retrieved_at","stale"
+0240: ,"status","paused_since","flags"],"additionalProperties":true}}}
+0280: ,"Links":{"type":"object","additionalProperties":false,"required
+02c0: ":["self","next","open_in_browser","docs"],"properties":{"self":
+0300: {"type":"string"},"next":{"type":["string","null"]},"open_in_bro
+0340: wser":{"type":["string","null"]},"docs":{"type":"string"}}},"Res
+0380: ponseMeta":{"type":"object","required":["api_version","content_l
+03c0: anguage","generated_at","currency","attribution","disclaimer","d
+0400: ataset","page"],"additionalProperties":true}}}},{"name":"health_
+0440: insurance","description":"Use when asked about Dubai health cove
+0480: r rules or fines. Dubai health insurance rules: who pays, basic 
+04c0: plan band/benefits, fines. Not quotes.","inputSchema":{"type":"o
+0500: bject","additionalProperties":false,"properties":{"emirate":{"en
+0540: um":["dubai","abu_dhabi","sharjah"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1226 bytes (0x4ca)
+0000: ,"ajman","umm_al_quwain","ras_al_khaimah","fujairah"]},"page_siz
+0040: e":{"type":"integer","minimum":1,"maximum":50,"default":20}}},"a
+0080: nnotations":{"readOnlyHint":true,"destructiveHint":false,"idempo
+00c0: tentHint":true,"openWorldHint":false},"outputSchema":{"type":"ob
+0100: ject","anyOf":[{"type":"object","additionalProperties":false,"re
+0140: quired":["meta","data","links"],"properties":{"meta":{"type":"ob
+0180: ject","required":["api_version","content_language","generated_at
+01c0: ","currency","attribution","disclaimer","dataset","page"],"addit
+0200: ionalProperties":true},"data":{"type":"array","items":{"type":"o
+0240: bject","additionalProperties":false,"required":["scope_id","emir
+0280: ates","status","notice","paused_since","facts","not_published","
+02c0: provenance"],"properties":{"scope_id":{"type":"string"},"emirate
+0300: s":{"type":"array","items":{"enum":["dubai","abu_dhabi","sharjah
+0340: ","ajman","umm_al_quwain","ras_al_khaimah","fujairah"]}},"status
+0380: ":{"enum":["ok","paused"]},"notice":{"type":["string","null"]},"
+03c0: paused_since":{"anyOf":[{"type":"string"},{"type":"null"}]},"fac
+0400: ts":{"type":"array","items":{"type":"object","additionalProperti
+0440: es":false,"required":["fact_id","text","amount_aed","legal_sourc
+0480: e"],"properties":{"fact_id":{"type":"string"},"text":{"type":"st
+04c0: ring"},"am
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: ount_aed":{"type":["object","null"],"additionalProperties":false
+0040: ,"required":["min","max"],"properties":{"min":{"type":["number",
+0080: "null"]},"max":{"type":["number","null"]}}},"legal_source":{"typ
+00c0: e":["object","null"],"additionalProperties":false,"required":["t
+0100: itle","publisher","url","article","document_date","doubtful"],"p
+0140: roperties":{"title":{"type":"string"},"publisher":{"type":["stri
+0180: ng","null"]},"url":{"type":["string","null"]},"article":{"type":
+01c0: ["string","null"]},"document_date":{"type":["string","null"]},"d
+0200: oubtful":{"type":"boolean"}}}}}},"not_published":{"type":"array"
+0240: ,"items":{"type":"string"}},"provenance":{"type":"object","requi
+0280: red":["source_id","license_id","source_url","observed_on","obser
+02c0: ved_at","published_on","published_at","retrieved_at","stale","st
+0300: atus","paused_since","flags"],"additionalProperties":true}}}},"l
+0340: inks":{"type":"object","additionalProperties":false,"required":[
+0380: "self","next","open_in_browser","docs"],"properties":{"self":{"t
+03c0: ype":"string"},"next":{"type":["string","null"]},"open_in_browse
+0400: r":{"type":["string","null"]},"docs":{"type":"string"}}}}},{"typ
+0440: e":"object","required":["error","request_id"]}],"$defs":{}}},{"n
+0480: ame":"housing_rents","description":"Use when asked about Dubai r
+04c0: ents; e.g. {\"zone\":\"JVC\"}. Registered Dubai rent: annual/mon
+0500: thly medians, contract counts. zone or q: JVC. Not listings.","i
+0540: nputSchema":{"type":"object","addi
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1260 bytes (0x4ec)
+0000: tionalProperties":false,"properties":{"zone_id":{"type":"string"
+0040: ,"pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"},"property_type":{"enu
+0080: m":["apartment","villa"]},"bedrooms":{"type":"integer","minimum"
+00c0: :0,"maximum":10},"min_contracts":{"type":"integer","minimum":10,
+0100: "maximum":100000},"sort":{"enum":["median_annual_aed","-median_a
+0140: nnual_aed","-contracts","zone_name"],"default":"median_annual_ae
+0180: d"},"page_size":{"type":"integer","minimum":1,"maximum":50,"defa
+01c0: ult":20},"cursor":{"type":"string","minLength":1,"maxLength":512
+0200: },"q":{"type":"string","maxLength":80,"minLength":1},"zone":{"ty
+0240: pe":"string","minLength":1,"maxLength":120},"contract":{"enum":[
+0280: "new","renewal"]}}},"annotations":{"readOnlyHint":true,"destruct
+02c0: iveHint":false,"idempotentHint":true,"openWorldHint":false},"out
+0300: putSchema":{"type":"object","anyOf":[{"type":"object","additiona
+0340: lProperties":false,"required":["meta","data","links"],"propertie
+0380: s":{"context":{"type":"object","required":["zone","rents","sales
+03c0: "],"additionalProperties":true},"meta":{"$ref":"#/$defs/Response
+0400: Meta"},"data":{"type":"array","items":{"$ref":"#/$defs/RentMedia
+0440: n"}},"links":{"$ref":"#/$defs/Links"}}},{"type":"object","additi
+0480: onalProperties":false,"required":["meta","data","links"],"proper
+04c0: ties":{"meta":{"$ref":"#/$defs/ResponseMeta"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: },"data":{"type":"array","items":{"type":"object","additionalPro
+0040: perties":false,"required":["zone_id","name","name_ar","communiti
+0080: es","communities_ar","rent_contracts","sale_transactions","open_
+00c0: in_browser","provenance"],"properties":{"zone_id":{"type":"strin
+0100: g"},"name":{"type":"string"},"name_ar":{"type":["string","null"]
+0140: },"communities":{"type":"array","items":{"type":"string"}},"comm
+0180: unities_ar":{"type":"array","items":{"type":"string"}},"rent_con
+01c0: tracts":{"type":["integer","null"]},"sale_transactions":{"type":
+0200: ["integer","null"]},"open_in_browser":{"type":["string","null"]}
+0240: ,"provenance":{"$ref":"#/$defs/Provenance"}}}},"links":{"$ref":"
+0280: #/$defs/Links"}}},{"type":"object","additionalProperties":false,
+02c0: "required":["meta","data","links"],"properties":{"meta":{"$ref":
+0300: "#/$defs/ResponseMeta"},"data":{"anyOf":[{"type":"object","addit
+0340: ionalProperties":false,"required":["zone_id","name","name_ar","c
+0380: ommunities","communities_ar","rent_contracts","sale_transactions
+03c0: ","open_in_browser","rents","sales","method","provenance"],"prop
+0400: erties":{"zone_id":{"type":"string"},"name":{"type":"string"},"n
+0440: ame_ar":{"type":["string","null"]},"communities":{"type":"array"
+0480: ,"items":{"type":"string"}},"communities_ar":{"type":"array","it
+04c0: ems":{"type":"string"}},"rent_contracts":{"type":["integer","nul
+0500: l"]},"sale_transactions":{"type":["integer","null"]},"open_in_br
+0540: owser":{"type":["string","null"]},
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....s
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1378 bytes (0x562)
+0000: "rents":{"type":"array","items":{"$ref":"#/$defs/RentMedian"}},"
+0040: sales":{"type":"array","items":{"type":"object","additionalPrope
+0080: rties":false,"required":["zone_id","zone_name","property_type","
+00c0: bedrooms","market","transactions","median_price_aed","p25_price_
+0100: aed","p75_price_aed","median_aed_per_sqft","p25_aed_per_sqft","p
+0140: 75_aed_per_sqft","provenance"],"properties":{"zone_id":{"type":"
+0180: string"},"zone_name":{"type":"string"},"property_type":{"enum":[
+01c0: "apartment","villa"]},"bedrooms":{"type":"integer"},"market":{"e
+0200: num":["ready","off_plan"]},"transactions":{"type":["integer","nu
+0240: ll"]},"median_price_aed":{"type":["number","null"]},"p25_price_a
+0280: ed":{"type":["number","null"]},"p75_price_aed":{"type":["number"
+02c0: ,"null"]},"median_aed_per_sqft":{"type":["number","null"]},"p25_
+0300: aed_per_sqft":{"type":["number","null"]},"p75_aed_per_sqft":{"ty
+0340: pe":["number","null"]},"provenance":{"$ref":"#/$defs/Provenance"
+0380: }}}},"method":{"type":["string","null"]},"provenance":{"$ref":"#
+03c0: /$defs/Provenance"}}},{"type":"null"}]},"links":{"$ref":"#/$defs
+0400: /Links"}}},{"type":"object","required":["error","request_id"]}],
+0440: "$defs":{"Links":{"type":"object","additionalProperties":false,"
+0480: required":["self","next","open_in_browser","docs"],"properties":
+04c0: {"self":{"type":"string"},"next":{"type":["string","null"]},"ope
+0500: n_in_browser":{"type":["string","null"]},"docs":{"type":"string"
+0540: }}},"Provenance":{"type":"object",
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1201 bytes (0x4b1)
+0000: "required":["source_id","license_id","source_url","observed_on",
+0040: "observed_at","published_on","published_at","retrieved_at","stal
+0080: e","status","paused_since","flags"],"additionalProperties":true}
+00c0: ,"RentMedian":{"type":"object","additionalProperties":false,"req
+0100: uired":["zone_id","zone_name","property_type","bedrooms","contra
+0140: cts","median_annual_aed","p25_annual_aed","p75_annual_aed","medi
+0180: an_monthly_aed","new_contracts","renewals","provenance"],"proper
+01c0: ties":{"display_monthly_aed":{"type":["number","null"]},"zone_id
+0200: ":{"type":"string"},"zone_name":{"type":"string"},"property_type
+0240: ":{"enum":["apartment","villa"]},"bedrooms":{"type":"integer"},"
+0280: contracts":{"type":"integer"},"median_annual_aed":{"type":"numbe
+02c0: r"},"p25_annual_aed":{"type":["number","null"]},"p75_annual_aed"
+0300: :{"type":["number","null"]},"median_monthly_aed":{"type":["numbe
+0340: r","null"]},"new_contracts":{"anyOf":[{"$ref":"#/$defs/RentSplit
+0380: "},{"type":"null"}]},"renewals":{"anyOf":[{"$ref":"#/$defs/RentS
+03c0: plit"},{"type":"null"}]},"provenance":{"$ref":"#/$defs/Provenanc
+0400: e"}}},"RentSplit":{"type":"object","additionalProperties":false,
+0440: "required":["contracts","median_annual_aed","p25_annual_aed","p7
+0480: 5_annual_aed"],"properties":{"contracts":{"type":
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...._
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2638 bytes (0xa4e)
+0000: ["integer","null"]},"median_annual_aed":{"type":["number","null"
+0040: ]},"p25_annual_aed":{"type":["number","null"]},"p75_annual_aed":
+0080: {"type":["number","null"]}}},"ResponseMeta":{"type":"object","re
+00c0: quired":["api_version","content_language","generated_at","curren
+0100: cy","attribution","disclaimer","dataset","page"],"additionalProp
+0140: erties":true}}}},{"name":"housing_sales","description":"Use when
+0180:  asked about Dubai home sales; e.g. {\"zone\":\"JVC\"}. Sale pri
+01c0: ces by Dubai area: ready/off-plan registered medians. Not listin
+0200: gs.","inputSchema":{"type":"object","additionalProperties":false
+0240: ,"properties":{"zone_id":{"type":"string","pattern":"^[a-z0-9][a
+0280: -z0-9._-]{0,119}$"},"property_type":{"enum":["apartment","villa"
+02c0: ]},"bedrooms":{"type":"integer","minimum":0,"maximum":10},"marke
+0300: t":{"enum":["ready","off_plan"]},"sort":{"enum":["median_price_a
+0340: ed","-median_price_aed","median_aed_per_sqft","-median_aed_per_s
+0380: qft","-transactions","zone_name"],"default":"median_price_aed"},
+03c0: "page_size":{"type":"integer","minimum":1,"maximum":50,"default"
+0400: :20},"cursor":{"type":"string","minLength":1,"maxLength":512},"z
+0440: one":{"type":"string","minLength":1,"maxLength":120}}},"annotati
+0480: ons":{"readOnlyHint":true,"destructiveHint":false,"idempotentHin
+04c0: t":true,"openWorldHint":false},"outputSchema":{"type":"object","
+0500: anyOf":[{"type":"object","additionalProperties":false,"required"
+0540: :["meta","data","links"],"properties":{"context":{"type":"object
+0580: ","required":["zone","rents","sales"],"additionalProperties":tru
+05c0: e},"meta":{"type":"object","required":["api_version","content_la
+0600: nguage","generated_at","currency","attribution","disclaimer","da
+0640: taset","page"],"additionalProperties":true},"data":{"type":"arra
+0680: y","items":{"type":"object","additionalProperties":false,"requir
+06c0: ed":["zone_id","zone_name","property_type","bedrooms","market","
+0700: transactions","median_price_aed","p25_price_aed","p75_price_aed"
+0740: ,"median_aed_per_sqft","p25_aed_per_sqft","p75_aed_per_sqft","pr
+0780: ovenance"],"properties":{"zone_id":{"type":"string"},"zone_name"
+07c0: :{"type":"string"},"property_type":{"enum":["apartment","villa"]
+0800: },"bedrooms":{"type":"integer"},"market":{"enum":["ready","off_p
+0840: lan"]},"transactions":{"type":["integer","null"]},"median_price_
+0880: aed":{"type":["number","null"]},"p25_price_aed":{"type":["number
+08c0: ","null"]},"p75_price_aed":{"type":["number","null"]},"median_ae
+0900: d_per_sqft":{"type":["number","null"]},"p25_aed_per_sqft":{"type
+0940: ":["number","null"]},"p75_aed_per_sqft":{"type":["number","null"
+0980: ]},"provenance":{"type":"object","required":["source_id","licens
+09c0: e_id","source_url","observed_on","observed_at","published_on","p
+0a00: ublished_at","retrieved_at","stale","status","paused_since","fla
+0a40: gs"],"addition
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...._
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2638 bytes (0xa4e)
+0000: alProperties":true}}}},"links":{"type":"object","additionalPrope
+0040: rties":false,"required":["self","next","open_in_browser","docs"]
+0080: ,"properties":{"self":{"type":"string"},"next":{"type":["string"
+00c0: ,"null"]},"open_in_browser":{"type":["string","null"]},"docs":{"
+0100: type":"string"}}}}},{"type":"object","required":["error","reques
+0140: t_id"]}],"$defs":{}}},{"name":"labour_calculator","description":
+0180: "Use when asked about overtime, leave or settlement. UAE labour 
+01c0: law estimates (Decree-Law 33/2021): overtime pay, annual leave, 
+0200: final settlement. Not legal advice.","inputSchema":{"type":"obje
+0240: ct","additionalProperties":false,"properties":{"calculator":{"en
+0280: um":["overtime","annual_leave","final_settlement"]},"basic_month
+02c0: ly_aed":{"type":"number"},"total_monthly_wage_aed":{"type":"numb
+0300: er"},"start_date":{"type":"string"},"end_date":{"type":"string"}
+0340: ,"leave_taken_days":{"type":"number"},"unused_leave_days":{"type
+0380: ":"number"},"notice_days":{"type":"integer"},"notice_worked_days
+03c0: ":{"type":"integer"},"notice_cut_by":{"enum":["employer","worker
+0400: "]},"wages_owed_aed":{"type":"number"},"day_hours":{"type":"numb
+0440: er"},"night_hours":{"type":"number"}},"required":["calculator","
+0480: basic_monthly_aed"]},"annotations":{"readOnlyHint":true,"destruc
+04c0: tiveHint":false,"idempotentHint":true,"openWorldHint":false},"ou
+0500: tputSchema":{"type":"object"}},{"name":"ministry_shop_prices","d
+0540: escription":"Use when asked about MOET shop prices; e.g. {\"cate
+0580: gory\":\"bread\"}. MOET-published Dubai shop prices. category: b
+05c0: read or chain_id/product_id. Not online offers.","inputSchema":{
+0600: "type":"object","additionalProperties":false,"properties":{"q":{
+0640: "type":"string","maxLength":120,"minLength":1},"category":{"enum
+0680: ":["bread","chicken","cooking_oil","dairy","eggs","legumes","ric
+06c0: e","sugar"]},"chain_id":{"enum":["al_maya","carrefour","emirates
+0700: _coop","lulu","nesto","safeer","spinneys","union_coop"]},"produc
+0740: t_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"}
+0780: ,"sort":{"enum":["name","category"],"default":"name"},"page_size
+07c0: ":{"type":"integer","minimum":1,"maximum":50,"default":20},"curs
+0800: or":{"type":"string","minLength":1,"maxLength":512}}},"annotatio
+0840: ns":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint
+0880: ":true,"openWorldHint":false},"outputSchema":{"type":"object","a
+08c0: nyOf":[{"type":"object","additionalProperties":false,"required":
+0900: ["meta","data","links"],"properties":{"meta":{"type":"object","r
+0940: equired":["api_version","content_language","generated_at","curre
+0980: ncy","attribution","disclaimer","dataset","page"],"additionalPro
+09c0: perties":true},"data":{"type":"array","items":{"type":"object","
+0a00: additionalProperties":false,"required":["product_id","name","cat
+0a40: egory","brand"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 425 bytes (0x1a9)
+0000: ,"size","chains","low_branch_rows","excluded_rows","provenance"]
+0040: ,"properties":{"product_id":{"type":"string"},"name":{"type":"st
+0080: ring"},"category":{"enum":["bread","chicken","cooking_oil","dair
+00c0: y","eggs","legumes","rice","sugar"]},"brand":{"type":["string","
+0100: null"]},"size":{"type":"object","additionalProperties":false,"re
+0140: quired":["quantity","unit"],"properties":{"quantity":{"type":"nu
+0180: mber"},"unit":{"enum":["g","ml","pc"]}}},
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....0
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1311 bytes (0x51f)
+0000: "chains":{"type":"array","items":{"type":"object","additionalPro
+0040: perties":false,"required":["chain_id","chain_name","min_price_ae
+0080: d","median_price_aed","branches","single_branch"],"properties":{
+00c0: "chain_id":{"enum":["al_maya","carrefour","emirates_coop","lulu"
+0100: ,"nesto","safeer","spinneys","union_coop"]},"chain_name":{"type"
+0140: :"string"},"min_price_aed":{"type":"number"},"median_price_aed":
+0180: {"type":"number"},"branches":{"type":"integer"},"single_branch":
+01c0: {"type":"boolean"}}}},"low_branch_rows":{"type":"integer"},"excl
+0200: uded_rows":{"type":"integer"},"provenance":{"type":"object","req
+0240: uired":["source_id","license_id","source_url","observed_on","obs
+0280: erved_at","published_on","published_at","retrieved_at","stale","
+02c0: status","paused_since","flags"],"additionalProperties":true}}}},
+0300: "links":{"type":"object","additionalProperties":false,"required"
+0340: :["self","next","open_in_browser","docs"],"properties":{"self":{
+0380: "type":"string"},"next":{"type":["string","null"]},"open_in_brow
+03c0: ser":{"type":["string","null"]},"docs":{"type":"string"}}}}},{"t
+0400: ype":"object","required":["error","request_id"]}],"$defs":{}}},{
+0440: "name":"mobile_internet_plans","description":"Use when asked abo
+0480: ut UAE mobile or home internet. UAE mobile and home internet pla
+04c0: ns: VAT-inclusive price, data, contract.","inputSchema":{"type":
+0500: "object","additionalProperties"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2777 bytes (0xad9)
+0000: :false,"properties":{"operator":{"type":"string","maxLength":40,
+0040: "minLength":1},"min_data_gb":{"type":"number","minimum":0},"stat
+0080: us":{"enum":["ranked","unverified","excluded"]},"sort":{"enum":[
+00c0: "price_aed_per_month","aed_per_gb","-data_gb","name"],"default":
+0100: "price_aed_per_month"},"page_size":{"type":"integer","minimum":1
+0140: ,"maximum":50,"default":20},"cursor":{"type":"string","minLength
+0180: ":1,"maxLength":512},"plan_id":{"type":"string","pattern":"^[a-z
+01c0: 0-9][a-z0-9._-]{0,119}$"},"type":{"enum":["mobile_postpaid","mob
+0200: ile_prepaid","home_internet"]},"max_aed":{"type":"number","minim
+0240: um":0,"maximum":100000}}},"annotations":{"readOnlyHint":true,"de
+0280: structiveHint":false,"idempotentHint":true,"openWorldHint":false
+02c0: },"outputSchema":{"type":"object","anyOf":[{"type":"object","add
+0300: itionalProperties":false,"required":["meta","data","links"],"pro
+0340: perties":{"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"type":
+0380: "array","items":{"$ref":"#/$defs/TelecomPlan"}},"links":{"$ref":
+03c0: "#/$defs/Links"}}},{"type":"object","additionalProperties":false
+0400: ,"required":["meta","data","links"],"properties":{"meta":{"$ref"
+0440: :"#/$defs/ResponseMeta"},"data":{"anyOf":[{"$ref":"#/$defs/Telec
+0480: omPlan"},{"type":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"
+04c0: type":"object","required":["error","request_id"]}],"$defs":{"Lin
+0500: ks":{"type":"object","additionalProperties":false,"required":["s
+0540: elf","next","open_in_browser","docs"],"properties":{"self":{"typ
+0580: e":"string"},"next":{"type":["string","null"]},"open_in_browser"
+05c0: :{"type":["string","null"]},"docs":{"type":"string"}}},"Response
+0600: Meta":{"type":"object","required":["api_version","content_langua
+0640: ge","generated_at","currency","attribution","disclaimer","datase
+0680: t","page"],"additionalProperties":true},"TelecomPlan":{"type":"o
+06c0: bject","additionalProperties":false,"required":["plan_id","opera
+0700: tor","category","name","status","excluded_reason","price_aed_per
+0740: _month","price_basis","regular_aed_per_month","promo_months","up
+0780: front_aed","days","aed_per_day","data_gb","unlimited_data","loca
+07c0: l_minutes","intl_minutes","speed_mbps","contract_months","aed_pe
+0800: r_gb","url","citation","provenance"],"properties":{"plan_id":{"t
+0840: ype":"string"},"operator":{"type":"string"},"category":{"enum":[
+0880: "mobile_postpaid","mobile_prepaid","home_internet"]},"name":{"ty
+08c0: pe":"string"},"status":{"enum":["ranked","unverified","excluded"
+0900: ]},"excluded_reason":{"type":["string","null"]},"price_aed_per_m
+0940: onth":{"type":["number","null"]},"price_basis":{"enum":["publish
+0980: ed_with_vat","calculated_vat_added",null]},"regular_aed_per_mont
+09c0: h":{"type":["number","null"]},"promo_months":{"type":["integer",
+0a00: "null"]},"upfront_aed":{"type":["number","null"]},"days":{"type"
+0a40: :["integer","null"]},"aed_per_day":{"type":["number","null"]},"d
+0a80: ata_gb":{"type":["number","null"]},"unlimited_data":{"type":["bo
+0ac0: olean","null"]},"local_mi
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: nutes":{"type":["number","null"]},"intl_minutes":{"type":["numbe
+0040: r","null"]},"speed_mbps":{"type":["number","null"]},"contract_mo
+0080: nths":{"type":["number","null"]},"aed_per_gb":{"type":["number",
+00c0: "null"]},"url":{"type":["string","null"]},"citation":{"type":["s
+0100: tring","null"]},"provenance":{"type":"object","required":["sourc
+0140: e_id","license_id","source_url","observed_on","observed_at","pub
+0180: lished_on","published_at","retrieved_at","stale","status","pause
+01c0: d_since","flags"],"additionalProperties":true}}}}}},{"name":"mov
+0200: e_to_dubai","description":"Use when asked about moving or net pa
+0240: y; e.g. {\"country\":\"GB\",\"gross_annual\":60000}. Move to Dub
+0280: ai? Home vs Dubai net pay, taxes, FX, costs, savings. No country
+02c0: : models. Owner: household=business_owner + profit. Not tax advi
+0300: ce.","inputSchema":{"type":"object","additionalProperties":false
+0340: ,"properties":{"country":{"type":"string","maxLength":2,"minLeng
+0380: th":2,"pattern":"^[A-Z]{2}$"},"gross_annual":{"type":"number","e
+03c0: xclusiveMinimum":0,"maximum":10000000000000},"currency":{"type":
+0400: ["string","null"],"pattern":"^[A-Z]{3}$"},"household":{"anyOf":[
+0440: {"type":["object","null"],"additionalProperties":false,"properti
+0480: es":{"status":{"enum":["single","married"]},"children":{"type":"
+04c0: integer","minimum":0,"maximum":10}}},{"const":"business_owner"}]
+0500: },"area":{"type":["string","null"],"max
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: Length":80},"bedrooms":{"type":["integer","null"],"minimum":0,"m
+0040: aximum":10},"property_type":{"enum":["apartment","villa",null]},
+0080: "variant":{"type":["string","null"],"maxLength":40},"dubai_gross
+00c0: _annual_aed":{"type":["number","null"],"exclusiveMinimum":0,"max
+0100: imum":10000000000000},"home_monthly_costs":{"type":["number","nu
+0140: ll"],"minimum":0,"maximum":10000000000000},"profit":{"type":"num
+0180: ber","exclusiveMinimum":0,"maximum":10000000000000},"spouse_empl
+01c0: oyed":{"type":"boolean","default":false},"iso2":{"type":"string"
+0200: ,"pattern":"^[A-Z]{2}$"},"status":{"enum":["complete","incomplet
+0240: e"]},"sort":{"enum":["name","iso2"],"default":"name"},"page_size
+0280: ":{"type":"integer","minimum":1,"maximum":50,"default":20},"curs
+02c0: or":{"type":"string","minLength":1,"maxLength":512}}},"annotatio
+0300: ns":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint
+0340: ":true,"openWorldHint":false},"outputSchema":{"type":"object","a
+0380: nyOf":[{"type":"object","additionalProperties":false,"required":
+03c0: ["meta","data","links"],"properties":{"meta":{"$ref":"#/$defs/Re
+0400: sponseMeta"},"data":{"anyOf":[{"type":"object","additionalProper
+0440: ties":false,"properties":{"transport_budget":{"$ref":"#/$defs/Ho
+0480: useholdEstimateLine"},"estimate":{"const":true},"disclaimer":{"t
+04c0: ype":"string"},"country":{"type":"object","additionalProperties"
+0500: :false,"properties":{"iso2":{"type":"st
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3957 bytes (0xf75)
+0000: ring"},"name":{"type":"string"},"currency":{"type":"string"},"ta
+0040: x_year":{"type":["string","null"]},"tax_year_period":{"type":["s
+0080: tring","null"]},"variant":{"anyOf":[{"type":"string"},{"type":"n
+00c0: ull"}]},"variant_label":{"type":["string","null"]}}},"household"
+0100: :{"type":"object","additionalProperties":false,"properties":{"st
+0140: atus":{"enum":["single","married"]},"children":{"type":"integer"
+0180: }}},"gross_annual":{"type":"object","additionalProperties":false
+01c0: ,"properties":{"amount":{"type":"number"},"currency":{"type":"st
+0200: ring"},"aed":{"type":["number","null"]}}},"home":{"type":"object
+0240: ","additionalProperties":false,"properties":{"effective_rate_per
+0280: cent":{"type":"number"},"currency":{"type":"string"},"net_annual
+02c0: ":{"type":"number"},"net_monthly":{"type":"number"},"income_tax"
+0300: :{"type":"number"},"social_contributions":{"type":"number"},"eff
+0340: ective_rate":{"type":"number"},"breakdown":{"type":"array","item
+0380: s":{"type":"object","additionalProperties":false,"properties":{"
+03c0: component_id":{"type":"string"},"label":{"type":"string"},"kind"
+0400: :{"type":"string"},"amount":{"type":"number"}}}},"net_annual_aed
+0440: ":{"type":["number","null"]}}},"dubai":{"type":"object","additio
+0480: nalProperties":false,"properties":{"gross_annual_aed":{"type":["
+04c0: number","null"]},"net_annual_aed":{"type":["number","null"]},"ne
+0500: t_monthly_aed":{"type":["number","null"]},"income_tax_aed":{"enu
+0540: m":[0,null]}}},"fx":{"type":"object","additionalProperties":fals
+0580: e,"properties":{"aed_per_unit":{"type":["number","null"]},"rates
+05c0: _on":{"anyOf":[{"type":"string"},{"type":"null"}]},"source":{"ty
+0600: pe":["string","null"]}}},"dubai_monthly_costs_aed":{"type":"obje
+0640: ct","additionalProperties":false,"properties":{"rent":{"type":["
+0680: number","null"]},"school":{"type":["number","null"]},"groceries"
+06c0: :{"type":["number","null"]},"utilities":{"type":["number","null"
+0700: ]},"transport":{"type":["number","null"]},"health":{"type":["num
+0740: ber","null"]}}},"groceries_basket":{"type":"object","additionalP
+0780: roperties":false,"required":["items","observed_aed","estimated_a
+07c0: ed","items_observed","items_estimated","items_unknown","note"],"
+0800: properties":{"items":{"type":"integer"},"observed_aed":{"type":"
+0840: number"},"estimated_aed":{"type":"object","additionalProperties"
+0880: :false,"required":["value_aed","low_aed","high_aed"],"properties
+08c0: ":{"value_aed":{"type":"number"},"low_aed":{"type":"number"},"hi
+0900: gh_aed":{"type":"number"}}},"items_observed":{"type":"integer"},
+0940: "items_estimated":{"type":"integer"},"items_unknown":{"type":"in
+0980: teger"},"note":{"type":"string"}}},"savings":{"type":"object","a
+09c0: dditionalProperties":false,"properties":{"home_monthly_net":{"ty
+0a00: pe":["number","null"]},"dubai_monthly_net":{"type":["number","nu
+0a40: ll"]},"net_gain_monthly":{"type":["number","null"]},"net_gain_an
+0a80: nual":{"type":["number","null"]},"dubai_monthly_costs":{"type":[
+0ac0: "number","null"]},"missing_costs":{"type":"array","items":{"enum
+0b00: ":["rent","school","groceries","utilities","transport","health"]
+0b40: }},"costs_complete":{"type":"boolean"},"dubai_monthly_savings":{
+0b80: "type":["number","null"]},"dubai_annual_savings":{"type":["numbe
+0bc0: r","null"]},"home_monthly_savings":{"type":["number","null"]},"h
+0c00: ome_annual_savings":{"type":["number","null"]},"savings_differen
+0c40: ce_monthly":{"type":["number","null"]},"savings_difference_annua
+0c80: l":{"type":["number","null"]},"withheld_reason":{"enum":["rent_u
+0cc0: nknown",null,"housing_fee_pending","dewa_pending","fx_not_availa
+0d00: ble"]}}},"transport_reference":{"type":["object","null"],"additi
+0d40: onalProperties":false,"properties":{"car_monthly_aed":{"type":"n
+0d80: umber"},"km_per_day":{"type":"number"},"salik_per_day":{"type":"
+0dc0: integer"},"public_transport_min_aed":{"type":"number"},"public_t
+0e00: ransport_max_aed":{"type":"number"},"fuel_month":{"type":"string
+0e40: "}}},"notices":{"type":"array","items":{"type":"string"}},"count
+0e80: ry_notes":{"type":"array","items":{"type":"string"}},"not_modell
+0ec0: ed":{"type":"array","items":{"type":"string"}},"assumptions":{"t
+0f00: ype":"array","items":{"type":"string"}},"provenance":{"$ref":"#/
+0f40: $defs/Provenance"},"household_type":{"const":"busines
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3957 bytes (0xf75)
+0000: s_owner"},"profit_annual":{"type":"object","additionalProperties
+0040: ":false,"properties":{"amount":{"type":"number"},"currency":{"ty
+0080: pe":"string"},"aed":{"type":["number","null"]}}},"owner_comparis
+00c0: on":{"type":"object","properties":{"currency":{"type":"string"},
+0100: "tax_year":{"type":"string"},"observed_on":{"anyOf":[{"type":"st
+0140: ring"},{"type":"null"}]},"home":{"type":"object","properties":{"
+0180: corporate_tax":{"type":"number"},"dividend_tax":{"type":"number"
+01c0: },"total_tax":{"type":"number"},"distributed_profit":{"type":"nu
+0200: mber"},"net_annual":{"type":"number"},"effective_rate":{"type":"
+0240: number"}},"additionalProperties":false},"dubai":{"type":"object"
+0280: ,"properties":{"mainland":{"$ref":"#/$defs/BusinessDubaiScenario
+02c0: "},"free_zone":{"$ref":"#/$defs/BusinessDubaiScenario"},"free_zo
+0300: ne_condition":{"type":"string"}},"additionalProperties":false},"
+0340: sources":{"type":"object","additionalProperties":true},"leaving"
+0380: :{"type":"array","items":{"type":"object","additionalProperties"
+03c0: :true}},"small_business_relief":{"type":"object","additionalProp
+0400: erties":true}},"additionalProperties":false},"groceries_estimate
+0440: ":{"$ref":"#/$defs/HouseholdEstimateLine"},"health_insurance":{"
+0480: $ref":"#/$defs/HouseholdEstimateLine"},"left_over_after_grocerie
+04c0: s_aed":{"anyOf":[{"type":"object","additionalProperties":false,"
+0500: required":["value","low","high"],"properties":{"value":{"type":"
+0540: number"},"low":{"type":"number"},"high":{"type":"number"}}},{"ty
+0580: pe":"null"}]},"left_over_after_fixed_costs_aed":{"type":["number
+05c0: ","null"]},"conversion_available":{"type":"boolean"},"conversion
+0600: ":{"type":"object","additionalProperties":false,"properties":{"a
+0640: vailable":{"const":false},"currency":{"type":"string"},"reason":
+0680: {"const":"fx_not_available"},"last_reading_date":{"anyOf":[{"typ
+06c0: e":"string"},{"type":"null"}]},"not_available_from":{"anyOf":[{"
+0700: type":"string"},{"type":"null"}]}}},"housing_fee":{"$ref":"#/$de
+0740: fs/HousingFeePause"},"status":{"const":"partial"},"subtotal_aed"
+0780: :{"type":["number","null"]},"fuel_surcharge":{"$ref":"#/$defs/Ho
+07c0: usingFeePause"},"meter_service_charge":{"$ref":"#/$defs/HousingF
+0800: eePause"},"subtotal_label":{"type":"string"},"dewa_consumption_c
+0840: harge_aed":{"type":["number","null"]},"day_one_cash":{"type":"ob
+0880: ject","properties":{"status":{"enum":["complete","partial","unav
+08c0: ailable"]},"profile":{"enum":["employee","founder"]},"known_subt
+0900: otal_aed":{"type":["object","null"]},"items":{"type":"array","it
+0940: ems":{"type":"object"}},"pending":{"type":"array","items":{"type
+0980: ":"string"}},"not_covered":{"type":"array","items":{"type":"stri
+09c0: ng"}},"free_zones":{"type":"array","items":{"type":"object"}}},"
+0a00: additionalProperties":true}}},{"type":"null"}]},"links":{"$ref":
+0a40: "#/$defs/Links"}}},{"type":"object","additionalProperties":false
+0a80: ,"required":["meta","data","links"],"properties":{"meta":{"$ref"
+0ac0: :"#/$defs/ResponseMeta"},"data":{"type":"array","items":{"type":
+0b00: "object","additionalProperties":false,"required":["iso2","name",
+0b40: "currency","status","incomplete_reason","tax_year","tax_year_per
+0b80: iod","variants","sources","provenance"],"properties":{"iso2":{"t
+0bc0: ype":"string"},"name":{"type":"string"},"currency":{"type":"stri
+0c00: ng"},"status":{"enum":["complete","incomplete"]},"incomplete_rea
+0c40: son":{"type":["string","null"]},"tax_year":{"type":["string","nu
+0c80: ll"]},"tax_year_period":{"type":["string","null"]},"variants":{"
+0cc0: type":"array","items":{"type":"object","additionalProperties":fa
+0d00: lse,"required":["variant_id","label"],"properties":{"variant_id"
+0d40: :{"type":"string"},"label":{"type":"string"}}}},"sources":{"type
+0d80: ":"array","items":{"type":"object","additionalProperties":false,
+0dc0: "required":["title","url","accessed_on"],"properties":{"title":{
+0e00: "type":"string"},"url":{"type":"string"},"accessed_on":{"anyOf":
+0e40: [{"type":"string"},{"type":"null"}]}}}},"provenance":{"$ref":"#/
+0e80: $defs/Provenance"}}}},"links":{"$ref":"#/$defs/Links"}}},{"type"
+0ec0: :"object","required":["error","request_id"]}],"$defs":{"Business
+0f00: DubaiScenario":{"type":"object","properties":{"corporate_tax_aed
+0f40: ":{"type":"number"},"corporate_tax":{"type":"number"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 3957 bytes (0xf75)
+0000: ,"net_annual":{"type":"number"},"net_annual_aed":{"type":"number
+0040: "},"effective_rate":{"type":"number"},"saving_annual":{"type":"n
+0080: umber"},"saving_annual_aed":{"type":"number"}},"required":["corp
+00c0: orate_tax_aed","corporate_tax","net_annual","net_annual_aed","ef
+0100: fective_rate","saving_annual","saving_annual_aed"],"additionalPr
+0140: operties":false},"HouseholdEstimateLine":{"type":"object","addit
+0180: ionalProperties":false,"required":["id","label","monthly_aed","r
+01c0: ange_aed","assumption","source"],"properties":{"options":{"type"
+0200: :"object","additionalProperties":false,"properties":{"default":{
+0240: "const":"own_car"},"own_car":{"$ref":"#/$defs/TransportOption"},
+0280: "no_car":{"$ref":"#/$defs/TransportOption"}},"required":["defaul
+02c0: t","own_car","no_car"]},"status":{"type":"string"},"missing_part
+0300: s":{"type":"array","items":{"type":"string"}},"doubtful_parts":{
+0340: "type":"array","items":{"type":"string"}},"second_commuter_not_i
+0380: ncluded":{"type":"boolean"},"label":{"type":"string"},"monthly_a
+03c0: ed":{"type":["number","null"]},"range_aed":{"$ref":"#/$defs/Hous
+0400: eholdMonthlyRange"},"assumption":{"type":["string","null"]},"sou
+0440: rce":{"type":["object","null"],"additionalProperties":false,"req
+0480: uired":["name","url","date"],"properties":{"name":{"type":"strin
+04c0: g"},"url":{"type":["string","null"]},"date":{"type":["string","n
+0500: ull"]}}},"kind":{"enum":["estimate","observed"]},"method":{"cons
+0540: t":"fao_supply_x_basket_prices"},"basis":{"type":"object","requi
+0580: red":["source_ids","note"],"additionalProperties":false,"propert
+05c0: ies":{"source_ids":{"type":"array","items":{"type":"string"}},"n
+0600: ote":{"type":"string"},"observed_from":{"type":"string"},"observ
+0640: ed_to":{"type":"string"}}},"coverage":{"type":"array","items":{"
+0680: anyOf":[{"type":"string"},{"type":"object","additionalProperties
+06c0: ":true}]}},"attribution":{"type":"string"},"use_condition":{"con
+0700: st":"Do not show this figure with affiliate links, store recomme
+0740: ndations or a shopping cart (FAO additional terms of use)."},"do
+0780: ubtful":{"type":"boolean"},"id":{"enum":["groceries","healthInsu
+07c0: rance","transport"]},"persons":{"type":"integer"},"dependents":{
+0800: "type":"integer"},"per_dependent_monthly_aed":{"$ref":"#/$defs/H
+0840: ouseholdMonthlyRange"},"variants":{"type":"object","additionalPr
+0880: operties":false,"required":["spouse_employed"],"properties":{"sp
+08c0: ouse_employed":{"type":"object","additionalProperties":false,"re
+0900: quired":["dependents","monthly_aed","range_aed"],"properties":{"
+0940: dependents":{"type":"integer"},"monthly_aed":{"type":["number","
+0980: null"]},"range_aed":{"$ref":"#/$defs/HouseholdMonthlyRange"}}}}}
+09c0: ,"group_coverage":{"type":"array","items":{"type":"object","addi
+0a00: tionalProperties":true}},"missing_groups":{"type":"array","items
+0a40: ":{"type":"string"}}}},"HouseholdMonthlyRange":{"type":["object"
+0a80: ,"null"],"additionalProperties":false,"required":["low_aed","hig
+0ac0: h_aed"],"properties":{"low_aed":{"type":"number"},"high_aed":{"t
+0b00: ype":"number"}}},"HousingFeePause":{"type":"object","additionalP
+0b40: roperties":false,"required":["status","since","notice"],"propert
+0b80: ies":{"status":{"const":"paused"},"since":{"type":["string","nul
+0bc0: l"]},"notice":{"type":"string"}}},"Links":{"type":"object","addi
+0c00: tionalProperties":false,"required":["self","next","open_in_brows
+0c40: er","docs"],"properties":{"self":{"type":"string"},"next":{"type
+0c80: ":["string","null"]},"open_in_browser":{"type":["string","null"]
+0cc0: },"docs":{"type":"string"}}},"Provenance":{"type":"object","requ
+0d00: ired":["source_id","license_id","source_url","observed_on","obse
+0d40: rved_at","published_on","published_at","retrieved_at","stale","s
+0d80: tatus","paused_since","flags"],"additionalProperties":true},"Res
+0dc0: ponseMeta":{"type":"object","required":["api_version","content_l
+0e00: anguage","generated_at","currency","attribution","disclaimer","d
+0e40: ataset","page"],"additionalProperties":true},"TransportOption":{
+0e80: "type":"object","additionalProperties":false,"properties":{"id":
+0ec0: {"type":"string"},"monthly_aed":{"type":"number"},"status":{"typ
+0f00: e":"string"},"missing_parts":{"type":"array","items":{"type":"st
+0f40: ring"}},"not_included":{"type":"array","items":{"type
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....d
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1875 bytes (0x753)
+0000: ":"string"}},"parts":{"type":"array","items":{"type":"object","a
+0040: dditionalProperties":false,"properties":{"id":{"type":"string"},
+0080: "monthly_aed":{"type":["number","null"]},"status":{"type":"strin
+00c0: g"},"flag":{"type":"string"},"source":{"type":["object","null"],
+0100: "additionalProperties":true},"notice":{"type":"string"},"vat_bas
+0140: is":{"type":"string"},"monthly_aed_with_vat":{"type":["number","
+0180: null"]},"vat":{"type":["object","null"],"additionalProperties":t
+01c0: rue},"assumption":{"type":["object","null"],"additionalPropertie
+0200: s":true}},"required":["id","monthly_aed","status"]}},"second_com
+0240: muter":{"type":["object","null"],"additionalProperties":true},"n
+0280: ever_default":{"type":"boolean"},"note":{"type":"string"}},"requ
+02c0: ired":["monthly_aed","status","parts"]}}}},{"name":"residence_vi
+0300: sas","description":"Use when asked about UAE visa routes or fees
+0340: . UAE residence visas by route: payer, requirements, fees, medic
+0380: al/insurance bands.","inputSchema":{"type":"object","additionalP
+03c0: roperties":false,"properties":{"route_id":{"enum":["employment",
+0400: "family","golden","remote","freelance","investor"]},"page_size":
+0440: {"type":"integer","minimum":1,"maximum":50,"default":20},"includ
+0480: e_common_fees":{"type":"boolean"}}},"annotations":{"readOnlyHint
+04c0: ":true,"destructiveHint":false,"idempotentHint":true,"openWorldH
+0500: int":false},"outputSchema":{"type":"object","anyOf":[{"type":"ob
+0540: ject","additionalProperties":false,"required":["meta","context",
+0580: "data","links"],"properties":{"meta":{"$ref":"#/$defs/ResponseMe
+05c0: ta"},"context":{"anyOf":[{"$ref":"#/$defs/ResidenceContext"},{"t
+0600: ype":"null"}]},"data":{"type":"array","items":{"$ref":"#/$defs/R
+0640: esidenceRoute"}},"links":{"$ref":"#/$defs/Links"}}},{"type":"obj
+0680: ect","additionalProperties":false,"required":["meta","data","lin
+06c0: ks"],"properties":{"context":{"$ref":"#/$defs/ResidenceContext"}
+0700: ,"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"anyOf":[{"$ref"
+0740: :"#/$defs/Residence
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: Route"},{"type":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"t
+0040: ype":"object","additionalProperties":false,"required":["meta","c
+0080: ontext","data","links"],"properties":{"meta":{"$ref":"#/$defs/Re
+00c0: sponseMeta"},"context":{"anyOf":[{"$ref":"#/$defs/ResidenceConte
+0100: xt"},{"type":"null"}]},"data":{"type":"array","items":{"type":"o
+0140: bject","additionalProperties":false,"required":["item_id","title
+0180: ","status","authority","url","paused_since","card","provenance"]
+01c0: ,"properties":{"item_id":{"type":"string"},"title":{"type":"stri
+0200: ng"},"status":{"enum":["ok","paused"]},"authority":{"type":["str
+0240: ing","null"]},"url":{"type":["string","null"]},"paused_since":{"
+0280: anyOf":[{"type":"string"},{"type":"null"}]},"card":{"anyOf":[{"$
+02c0: ref":"#/$defs/FeeCard"},{"type":"null"}]},"provenance":{"$ref":"
+0300: #/$defs/Provenance"}}}},"links":{"$ref":"#/$defs/Links"}}},{"typ
+0340: e":"object","required":["error","request_id"]}],"$defs":{"AedRan
+0380: ge":{"type":"object","additionalProperties":false,"required":["m
+03c0: in_aed","max_aed"],"properties":{"min_aed":{"type":"number"},"ma
+0400: x_aed":{"type":"number"}}},"FeeCard":{"type":"object","additiona
+0440: lProperties":false,"required":["card_id","title","fees","total_f
+0480: rom_abroad","total_inside_uae","official_total_aed","processing_
+04c0: time","notes","authority_source"],"properties":{"citation":{"typ
+0500: e":"string"},"effective_from":{"type":"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...._
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2638 bytes (0xa4e)
+0000: string"},"doubtful":{"type":"boolean"},"card_id":{"type":"string
+0040: "},"title":{"type":"string"},"fees":{"type":"array","items":{"ty
+0080: pe":"object","additionalProperties":false,"required":["fee_id","
+00c0: quote","amount_aed","amount_max_aed","percent","when","alternati
+0100: ve_id","optional"],"properties":{"fee_id":{"type":"string"},"quo
+0140: te":{"type":"string"},"amount_aed":{"type":["number","null"]},"a
+0180: mount_max_aed":{"type":["number","null"]},"percent":{"type":["nu
+01c0: mber","null"]},"when":{"type":["string","null"]},"alternative_id
+0200: ":{"anyOf":[{"type":"string"},{"type":"null"}]},"optional":{"typ
+0240: e":"boolean"}}}},"total_from_abroad":{"anyOf":[{"$ref":"#/$defs/
+0280: AedRange"},{"type":"null"}]},"total_inside_uae":{"anyOf":[{"$ref
+02c0: ":"#/$defs/AedRange"},{"type":"null"}]},"official_total_aed":{"t
+0300: ype":["number","null"]},"processing_time":{"type":["string","nul
+0340: l"]},"notes":{"type":"array","items":{"type":"object","additiona
+0380: lProperties":false,"required":["note_id","quote"],"properties":{
+03c0: "note_id":{"type":"string"},"quote":{"type":"string"}}}},"author
+0400: ity_source":{"type":["object","null"],"additionalProperties":fal
+0440: se,"required":["authority","title","url"],"properties":{"authori
+0480: ty":{"type":"string"},"title":{"type":"string"},"url":{"type":"s
+04c0: tring"}}}}},"Links":{"type":"object","additionalProperties":fals
+0500: e,"required":["self","next","open_in_browser","docs"],"propertie
+0540: s":{"self":{"type":"string"},"next":{"type":["string","null"]},"
+0580: open_in_browser":{"type":["string","null"]},"docs":{"type":"stri
+05c0: ng"}}},"Provenance":{"type":"object","required":["source_id","li
+0600: cense_id","source_url","observed_on","observed_at","published_on
+0640: ","published_at","retrieved_at","stale","status","paused_since",
+0680: "flags"],"additionalProperties":true},"ResidenceContext":{"type"
+06c0: :"object","required":["unknown_costs"],"additionalProperties":tr
+0700: ue},"ResidenceRoute":{"type":"object","additionalProperties":fal
+0740: se,"required":["route_id","title","description","payer","payer_n
+0780: ote","validity","steps","paused_steps","requirements","provenanc
+07c0: e"],"properties":{"route_id":{"enum":["employment","family","gol
+0800: den","remote","freelance","investor"]},"title":{"type":"string"}
+0840: ,"description":{"type":"string"},"payer":{"enum":["employer","sp
+0880: onsor","self",null]},"payer_note":{"type":["string","null"]},"va
+08c0: lidity":{"type":["string","null"]},"steps":{"type":"array","item
+0900: s":{"$ref":"#/$defs/FeeCard"}},"paused_steps":{"type":"array","i
+0940: tems":{"type":"object","additionalProperties":false,"required":[
+0980: "step_id","title","authority","url","paused_since"],"properties"
+09c0: :{"step_id":{"enum":["work_permit","entry_permit","residence","r
+0a00: enewal"]},"title":{"type":"string"},"authority":{"type":["string
+0a40: ","null"]},"ur
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...0.
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 12427 bytes (0x308b)
+0000: l":{"type":["string","null"]},"paused_since":{"anyOf":[{"type":"
+0040: string"},{"type":"null"}]}}}},"requirements":{"type":"array","it
+0080: ems":{"type":"object","additionalProperties":false,"required":["
+00c0: requirement_id","quote"],"properties":{"requirement_id":{"type":
+0100: "string"},"quote":{"type":"string"}}}},"provenance":{"$ref":"#/$
+0140: defs/Provenance"}}},"ResponseMeta":{"type":"object","required":[
+0180: "api_version","content_language","generated_at","currency","attr
+01c0: ibution","disclaimer","dataset","page"],"additionalProperties":t
+0200: rue}}}},{"name":"schools","description":"Use when asked about Du
+0240: bai school fees; e.g. {\"near\":\"JVC\"}. Dubai school fees: KHD
+0280: A tuition by grade/year, bus fees, distance. q: school name; nea
+02c0: r: zone (JVC). Year ... Grade; uniforms paused.","inputSchema":{
+0300: "type":"object","additionalProperties":false,"properties":{"q":{
+0340: "type":"string","maxLength":120,"minLength":1,"description":"sch
+0380: ool name or part of it"},"area":{"type":"string","maxLength":80,
+03c0: "minLength":1},"curriculum":{"type":"string","maxLength":60,"min
+0400: Length":1},"grade":{"type":"string","maxLength":30,"minLength":1
+0440: },"rating":{"type":"string","maxLength":40},"near":{"type":"stri
+0480: ng","maxLength":80,"minLength":1,"description":"Zone, not school
+04c0: ."},"radius_km":{"enum":[5,10,15,20,30],"default":10},"sort":{"e
+0500: num":["name","distance_km","annual_fee_aed","-annual_fee_aed"],"
+0540: default":"name"},"page_size":{"type":"integer","minimum":1,"maxi
+0580: mum":50,"default":20},"cursor":{"type":"string","minLength":1,"m
+05c0: axLength":512},"grades":{"type":"string"},"school_id":{"type":"s
+0600: tring","pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"},"max_fee_aed":{
+0640: "type":"number","minimum":0,"maximum":1000000}}},"annotations":{
+0680: "readOnlyHint":true,"destructiveHint":false,"idempotentHint":tru
+06c0: e,"openWorldHint":false},"outputSchema":{"type":"object","anyOf"
+0700: :[{"type":"object","additionalProperties":false,"required":["met
+0740: a","data","links"],"properties":{"fee_policy":{"$ref":"#/$defs/S
+0780: choolFeePolicySummary"},"context":{"$ref":"#/$defs/SchoolSearchC
+07c0: ontext"},"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"type":"
+0800: array","items":{"type":"object","additionalProperties":false,"re
+0840: quired":["school_id","name","area","curricula","rating","academi
+0880: c_year","annual_fee_range","grade_fee_aed","website","source_url
+08c0: ","distance_km","location_approximate","bus","uniforms_status","
+0900: open_in_browser","provenance"],"properties":{"school_id":{"type"
+0940: :"string"},"name":{"type":"string"},"area":{"type":["string","nu
+0980: ll"]},"curricula":{"type":"array","items":{"type":"string"}},"ra
+09c0: ting":{"type":["string","null"]},"academic_year":{"type":["strin
+0a00: g","null"]},"annual_fee_range":{"anyOf":[{"$ref":"#/$defs/AedRan
+0a40: ge"},{"type":"null"}]},"grade_fee_aed":{"type":["number","null"]
+0a80: },"website":{"type":["string","null"]},"source_url":{"type":["st
+0ac0: ring","null"]},"distance_km":{"type":["number","null"]},"locatio
+0b00: n_approximate":{"type":["boolean","null"]},"bus":{"anyOf":[{"typ
+0b40: e":"object","additionalProperties":false,"required":["operator",
+0b80: "academic_year","zones","source_url"],"properties":{"operator":{
+0bc0: "type":"string"},"academic_year":{"type":"string"},"zones":{"typ
+0c00: e":"array","items":{"type":"object","additionalProperties":false
+0c40: ,"required":["zone","annual_aed"],"properties":{"zone":{"type":"
+0c80: integer"},"annual_aed":{"type":"number"}}}},"source_url":{"type"
+0cc0: :"string"}}},{"type":"null"}]},"uniforms_status":{"enum":["avail
+0d00: able","paused","not_published"]},"open_in_browser":{"type":"stri
+0d40: ng"},"provenance":{"$ref":"#/$defs/Provenance"},"family_total_ae
+0d80: d":{"type":["number","null"]},"grades_missing":{"type":"array","
+0dc0: items":{"type":"string"}}}}},"links":{"$ref":"#/$defs/Links"}}},
+0e00: {"type":"object","additionalProperties":false,"required":["meta"
+0e40: ,"data","links"],"properties":{"fee_policy":{"$ref":"#/$defs/Sch
+0e80: oolFeePolicySummary"},"context":{"$ref":"#/$defs/SchoolSearchCon
+0ec0: text"},"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"anyOf":[{
+0f00: "type":"object","additionalProperties":false,"required":["school
+0f40: _id","name","area","curricula","rating","academic_year","fees","
+0f80: annual_fee_range","grade_fee_aed","website","source_url","distan
+0fc0: ce_km","location_approximate","bus","uniforms_status","open_in_b
+1000: rowser","provenance"],"properties":{"school_id":{"type":"string"
+1040: },"name":{"type":"string"},"area":{"type":["string","null"]},"cu
+1080: rricula":{"type":"array","items":{"type":"string"}},"rating":{"t
+10c0: ype":["string","null"]},"academic_year":{"type":["string","null"
+1100: ]},"fees":{"type":"array","items":{"type":"object","additionalPr
+1140: operties":false,"required":["grade","annual_fee_aed"],"propertie
+1180: s":{"grade":{"type":"string"},"annual_fee_aed":{"type":"number"}
+11c0: }}},"annual_fee_range":{"anyOf":[{"$ref":"#/$defs/AedRange"},{"t
+1200: ype":"null"}]},"grade_fee_aed":{"type":["number","null"]},"websi
+1240: te":{"type":["string","null"]},"source_url":{"type":["string","n
+1280: ull"]},"distance_km":{"type":["number","null"]},"location_approx
+12c0: imate":{"type":["boolean","null"]},"bus":{"anyOf":[{"type":"obje
+1300: ct","additionalProperties":false,"required":["operator","academi
+1340: c_year","zones","source_url"],"properties":{"operator":{"type":"
+1380: string"},"academic_year":{"type":"string"},"zones":{"type":"arra
+13c0: y","items":{"type":"object","additionalProperties":false,"requir
+1400: ed":["zone","annual_aed","areas"],"properties":{"zone":{"type":"
+1440: integer"},"annual_aed":{"type":"number"},"areas":{"type":"array"
+1480: ,"items":{"type":"string"}}}}},"source_url":{"type":"string"}}},
+14c0: {"type":"null"}]},"uniforms_status":{"enum":["available","paused
+1500: ","not_published"]},"open_in_browser":{"type":"string"},"provena
+1540: nce":{"$ref":"#/$defs/Provenance"},"family_total_aed":{"type":["
+1580: number","null"]},"grades_missing":{"type":"array","items":{"type
+15c0: ":"string"}}}},{"type":"null"}]},"links":{"$ref":"#/$defs/Links"
+1600: }}},{"type":"object","required":["error","request_id"]}],"$defs"
+1640: :{"AedRange":{"type":"object","additionalProperties":false,"requ
+1680: ired":["min_aed","max_aed"],"properties":{"min_aed":{"type":"num
+16c0: ber"},"max_aed":{"type":"number"}}},"Links":{"type":"object","ad
+1700: ditionalProperties":false,"required":["self","next","open_in_bro
+1740: wser","docs"],"properties":{"self":{"type":"string"},"next":{"ty
+1780: pe":["string","null"]},"open_in_browser":{"type":["string","null
+17c0: "]},"docs":{"type":"string"}}},"Provenance":{"type":"object","re
+1800: quired":["source_id","license_id","source_url","observed_on","ob
+1840: served_at","published_on","published_at","retrieved_at","stale",
+1880: "status","paused_since","flags"],"additionalProperties":true},"R
+18c0: esponseMeta":{"type":"object","required":["api_version","content
+1900: _language","generated_at","currency","attribution","disclaimer",
+1940: "dataset","page"],"additionalProperties":true},"SchoolFeePolicyS
+1980: ummary":{"anyOf":[{"type":"object","additionalProperties":false,
+19c0: "required":["note","rules"],"properties":{"note":{"type":["strin
+1a00: g","null"]},"rules":{"type":"array","items":{"type":"object","ad
+1a40: ditionalProperties":false,"required":["id","academic_year","kind
+1a80: ","cap_pct","announced","publisher","url","quote","summary"],"pr
+1ac0: operties":{"id":{"type":"string"},"academic_year":{"type":"strin
+1b00: g"},"kind":{"enum":["cap","no-increase"]},"cap_pct":{"type":["nu
+1b40: mber","null"]},"announced":{"type":"string"},"publisher":{"type"
+1b80: :"string"},"url":{"type":"string"},"quote":{"type":"string"},"su
+1bc0: mmary":{"type":"string"}}}}}},{"type":"null"}]},"SchoolSearchCon
+1c00: text":{"type":"object","required":["search"],"additionalProperti
+1c40: es":true}}}},{"name":"shopper_price_reports","description":"Use 
+1c80: when asked about shopper store price reports. Community price re
+1cc0: ports by product/store, with date and promos.","inputSchema":{"t
+1d00: ype":"object","additionalProperties":false,"properties":{"produc
+1d40: t_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{0,119}$"}
+1d80: ,"store_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{0,1
+1dc0: 19}$"},"purchased_since":{"type":"string","format":"date"},"sort
+1e00: ":{"enum":["-purchased_on","purchased_on","unit_price_aed"],"def
+1e40: ault":"-purchased_on"},"page_size":{"type":"integer","minimum":1
+1e80: ,"maximum":50,"default":20},"cursor":{"type":"string","minLength
+1ec0: ":1,"maxLength":512},"area":{"type":"string","minLength":1,"maxL
+1f00: ength":120}}},"annotations":{"readOnlyHint":true,"destructiveHin
+1f40: t":false,"idempotentHint":true,"openWorldHint":false},"outputSch
+1f80: ema":{"type":"object","anyOf":[{"type":"object","additionalPrope
+1fc0: rties":false,"required":["meta","data","links"],"properties":{"m
+2000: eta":{"type":"object","required":["api_version","content_languag
+2040: e","generated_at","currency","attribution","disclaimer","dataset
+2080: ","page"],"additionalProperties":true},"data":{"type":"array","i
+20c0: tems":{"type":"object","additionalProperties":false,"required":[
+2100: "report_id","product_id","store_id","purchased_on","unit_price_a
+2140: ed","promo","moderation_status","provenance"],"properties":{"rep
+2180: ort_id":{"type":"string"},"product_id":{"type":"string"},"store_
+21c0: id":{"type":"string"},"purchased_on":{"type":"string"},"unit_pri
+2200: ce_aed":{"type":"number"},"promo":{"type":"boolean"},"moderation
+2240: _status":{"const":"accepted"},"provenance":{"type":"object","req
+2280: uired":["source_id","license_id","source_url","observed_on","obs
+22c0: erved_at","published_on","published_at","retrieved_at","stale","
+2300: status","paused_since","flags"],"additionalProperties":true}}}},
+2340: "links":{"type":"object","additionalProperties":false,"required"
+2380: :["self","next","open_in_browser","docs"],"properties":{"self":{
+23c0: "type":"string"},"next":{"type":["string","null"]},"open_in_brow
+2400: ser":{"type":["string","null"]},"docs":{"type":"string"}}}}},{"t
+2440: ype":"object","required":["error","request_id"]}],"$defs":{}}},{
+2480: "name":"start_here","description":"Use first when unsure which t
+24c0: ool fits; returns a tool map with examples. Tool selection help:
+2500:  examples and citations.","inputSchema":{"type":"object","additi
+2540: onalProperties":false,"properties":{}},"annotations":{"readOnlyH
+2580: int":true,"destructiveHint":false,"idempotentHint":true,"openWor
+25c0: ldHint":false},"outputSchema":{"type":"object","anyOf":[{"type":
+2600: "object","additionalProperties":false,"required":["meta","data",
+2640: "links"],"properties":{"meta":{"type":"object","required":["api_
+2680: version","content_language","generated_at","currency","attributi
+26c0: on","disclaimer","dataset","page"],"additionalProperties":true},
+2700: "data":{"type":"object","additionalProperties":false,"required":
+2740: ["summary","first_calls","freshness_tool","sources_tool","citati
+2780: on","not_covered","docs"],"properties":{"summary":{"type":"strin
+27c0: g"},"first_calls":{"type":"array","items":{"type":"object","addi
+2800: tionalProperties":false,"required":["tool","question","arguments
+2840: ","rest"],"properties":{"tool":{"type":"string"},"question":{"ty
+2880: pe":"string"},"arguments":{"type":"object","additionalProperties
+28c0: ":true},"rest":{"type":"object","additionalProperties":false,"re
+2900: quired":["method","path"],"properties":{"method":{"enum":["GET",
+2940: "POST"]},"path":{"type":"string"},"body":{"type":"object","addit
+2980: ionalProperties":true}}}}}},"freshness_tool":{"type":"string"},"
+29c0: sources_tool":{"type":"string"},"citation":{"type":"string"},"no
+2a00: t_covered":{"type":"array","items":{"type":"string"}},"docs":{"t
+2a40: ype":"string"}}},"links":{"type":"object","additionalProperties"
+2a80: :false,"required":["self","next","open_in_browser","docs"],"prop
+2ac0: erties":{"self":{"type":"string"},"next":{"type":["string","null
+2b00: "]},"open_in_browser":{"type":["string","null"]},"docs":{"type":
+2b40: "string"}}}}},{"type":"object","required":["error","request_id"]
+2b80: }],"$defs":{}}},{"name":"tax_savings_by_country","description":"
+2bc0: Use when asked about country taxes; e.g. {\"country\":\"GB\"}. T
+2c00: ax saved by moving to Dubai, per country, typical pay. Not tax a
+2c40: dvice.","inputSchema":{"type":"object","additionalProperties":fa
+2c80: lse,"properties":{"page_size":{"type":"integer","minimum":1,"max
+2cc0: imum":50,"default":20},"cursor":{"type":"string","minLength":1,"
+2d00: maxLength":512},"country":{"type":"string","pattern":"^[A-Z]{2}$
+2d40: "},"household":{"enum":["employee","business_owner"]}}},"annotat
+2d80: ions":{"readOnlyHint":true,"destructiveHint":false,"idempotentHi
+2dc0: nt":true,"openWorldHint":false},"outputSchema":{"type":"object",
+2e00: "anyOf":[{"type":"object","additionalProperties":false,"required
+2e40: ":["meta","context","data","links"],"properties":{"meta":{"type"
+2e80: :"object","required":["api_version","content_language","generate
+2ec0: d_at","currency","attribution","disclaimer","dataset","page"],"a
+2f00: dditionalProperties":true},"context":{"anyOf":[{"type":"object",
+2f40: "required":["dubai_corporate","fx"],"additionalProperties":true}
+2f80: ,{"type":"null"}]},"data":{"type":"array","items":{"type":"objec
+2fc0: t","additionalProperties":false,"required":["iso2","name","curre
+3000: ncy","tax_year","fx_aed_per_unit","employees","statistics","busi
+3040: ness_owners","provenance"],"properties":{"iso2":{"type":"string"
+3080: },"name":{"
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1319 bytes (0x527)
+0000: type":"string"},"currency":{"type":"string"},"tax_year":{"type":
+0040: ["string","null"]},"fx_aed_per_unit":{"type":["number","null"]},
+0080: "employees":{"type":"array","items":{"type":"object","additional
+00c0: Properties":false,"required":["scenario_id","label","statistic_i
+0100: d","household_status","children","available","gross","gross_aed"
+0140: ,"income_tax","social_contributions","net","saving","saving_mont
+0180: hly","saving_aed","saving_share"],"properties":{"scenario_id":{"
+01c0: type":"string"},"label":{"type":"string"},"statistic_id":{"type"
+0200: :"string"},"household_status":{"enum":["single","married"]},"chi
+0240: ldren":{"type":"integer"},"available":{"type":"boolean"},"gross"
+0280: :{"type":["number","null"]},"gross_aed":{"type":["number","null"
+02c0: ]},"income_tax":{"type":["number","null"]},"social_contributions
+0300: ":{"type":["number","null"]},"net":{"type":["number","null"]},"s
+0340: aving":{"type":["number","null"]},"saving_monthly":{"type":["num
+0380: ber","null"]},"saving_aed":{"type":["number","null"]},"saving_sh
+03c0: are":{"type":["number","null"]}}}},"statistics":{"type":"array",
+0400: "items":{"type":"object","additionalProperties":false,"required"
+0440: :["statistic_id","label","measure","value","annual_factor","peri
+0480: od_label","basis","population","published_on","source","quote"],
+04c0: "properties":{"statistic_id":{"type":"string"},"label":{"type":"
+0500: string"},"measure":{"type":"string"},"v
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...@.
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 16384 bytes (0x4000)
+0000: alue":{"type":"number"},"annual_factor":{"type":"number"},"perio
+0040: d_label":{"type":"string"},"basis":{"type":"string"},"population
+0080: ":{"type":"string"},"published_on":{"anyOf":[{"type":"string"},{
+00c0: "type":"null"}]},"source":{"$ref":"#/$defs/SourceDoc"},"quote":{
+0100: "type":["string","null"]}}}},"business_owners":{"anyOf":[{"type"
+0140: :"object","additionalProperties":false,"required":["status","tax
+0180: _year","default_case","scenarios","component_labels","assumption
+01c0: s","not_modelled","leaving_rules","sources"],"properties":{"stat
+0200: us":{"enum":["complete","incomplete"]},"tax_year":{"type":["stri
+0240: ng","null"]},"default_case":{"type":["string","null"]},"scenario
+0280: s":{"type":"array","items":{"type":"object","additionalPropertie
+02c0: s":false,"required":["profit","profit_aed","corporate_tax","pers
+0300: onal_tax","total_tax","net","effective_rate","choice","regime","
+0340: dubai"],"properties":{"profit":{"type":"number"},"profit_aed":{"
+0380: type":["number","null"]},"corporate_tax":{"type":["number","null
+03c0: "]},"personal_tax":{"type":["number","null"]},"total_tax":{"type
+0400: ":["number","null"]},"net":{"type":["number","null"]},"effective
+0440: _rate":{"type":["number","null"]},"choice":{"anyOf":[{"type":"st
+0480: ring"},{"type":"null"}]},"regime":{"anyOf":[{"type":"string"},{"
+04c0: type":"null"}]},"dubai":{"type":"object","additionalProperties":
+0500: false,"required":["mainland","free_zone"],"properties":{"mainlan
+0540: d":{"$ref":"#/$defs/DubaiOwnerOutcome"},"free_zone":{"$ref":"#/$
+0580: defs/DubaiOwnerOutcome"}}}}}},"component_labels":{"type":"array"
+05c0: ,"items":{"type":"object","additionalProperties":false,"required
+0600: ":["component_id","label"],"properties":{"component_id":{"type":
+0640: "string"},"label":{"type":"string"}}}},"assumptions":{"type":"ar
+0680: ray","items":{"type":"string"}},"not_modelled":{"type":"array","
+06c0: items":{"type":"string"}},"leaving_rules":{"type":"array","items
+0700: ":{"type":"object","additionalProperties":false,"required":["rul
+0740: e_id","text","sources"],"properties":{"rule_id":{"type":"string"
+0780: },"text":{"type":"string"},"sources":{"type":"array","items":{"$
+07c0: ref":"#/$defs/SourceDoc"}}}}},"sources":{"type":"array","items":
+0800: {"$ref":"#/$defs/SourceDoc"}}}},{"type":"null"}]},"provenance":{
+0840: "type":"object","required":["source_id","license_id","source_url
+0880: ","observed_on","observed_at","published_on","published_at","ret
+08c0: rieved_at","stale","status","paused_since","flags"],"additionalP
+0900: roperties":true}}}},"links":{"type":"object","additionalProperti
+0940: es":false,"required":["self","next","open_in_browser","docs"],"p
+0980: roperties":{"self":{"type":"string"},"next":{"type":["string","n
+09c0: ull"]},"open_in_browser":{"type":["string","null"]},"docs":{"typ
+0a00: e":"string"}}}}},{"type":"object","required":["error","request_i
+0a40: d"]}],"$defs":{"DubaiOwnerOutcome":{"type":"object","additionalP
+0a80: roperties":false,"required":["tax_aed","tax","net","effective_ra
+0ac0: te","saving","saving_aed","saving_share"],"properties":{"tax_aed
+0b00: ":{"type":["number","null"]},"tax":{"type":["number","null"]},"n
+0b40: et":{"type":["number","null"]},"effective_rate":{"type":["number
+0b80: ","null"]},"saving":{"type":["number","null"]},"saving_aed":{"ty
+0bc0: pe":["number","null"]},"saving_share":{"type":["number","null"]}
+0c00: }},"SourceDoc":{"type":"object","required":["title","url","acces
+0c40: sed_on"],"additionalProperties":true}}}},{"name":"today","descri
+0c80: ption":"Use when asked about daily Dubai cost highlights. Today'
+0cc0: s headline Dubai cost figures, each with source.","inputSchema":
+0d00: {"type":"object","additionalProperties":false,"properties":{}},"
+0d40: annotations":{"readOnlyHint":true,"destructiveHint":false,"idemp
+0d80: otentHint":true,"openWorldHint":false},"outputSchema":{"type":"o
+0dc0: bject","anyOf":[{"type":"object","additionalProperties":false,"r
+0e00: equired":["meta","context","data","links"],"properties":{"meta":
+0e40: {"type":"object","required":["api_version","content_language","g
+0e80: enerated_at","currency","attribution","disclaimer","dataset","pa
+0ec0: ge"],"additionalProperties":true},"context":{"anyOf":[{"type":"o
+0f00: bject","required":["date","lead","post","image"],"additionalProp
+0f40: erties":true},{"type":"null"}]},"data":{"type":"array","items":{
+0f80: "type":"object","additionalProperties":false,"required":["item_i
+0fc0: d","text","url","source_label","observed_on","values","provenanc
+1000: e"],"properties":{"item_id":{"enum":["fuel","rent","tax_savings"
+1040: ,"school_fees"]},"text":{"type":"string"},"url":{"type":["string
+1080: ","null"]},"source_label":{"type":["string","null"]},"observed_o
+10c0: n":{"anyOf":[{"type":"string"},{"type":"null"}]},"values":{"oneO
+1100: f":[{"type":"object","additionalProperties":false,"required":["m
+1140: onth","super98","special95","eplus91","diesel","previous_month",
+1180: "previous_super98","pct_super98"],"properties":{"month":{"type":
+11c0: "string"},"super98":{"type":"number"},"special95":{"type":"numbe
+1200: r"},"eplus91":{"type":"number"},"diesel":{"type":"number"},"prev
+1240: ious_month":{"type":"string"},"previous_super98":{"type":"number
+1280: "},"pct_super98":{"type":"number"}}},{"type":"object","additiona
+12c0: lProperties":false,"required":["zone","zone_id","bedrooms","medi
+1300: an_annual_aed","p25_annual_aed","p75_annual_aed","contracts","fr
+1340: om","to"],"properties":{"zone":{"type":"string"},"zone_id":{"typ
+1380: e":"string"},"bedrooms":{"type":"integer"},"median_annual_aed":{
+13c0: "type":"number"},"p25_annual_aed":{"type":["number","null"]},"p7
+1400: 5_annual_aed":{"type":["number","null"]},"contracts":{"type":"in
+1440: teger"},"from":{"type":"string"},"to":{"type":"string"}}},{"type
+1480: ":"object","additionalProperties":false,"required":["country","c
+14c0: urrency","saving_local","saving_aed","statistic","period_label",
+1500: "tax_year"],"properties":{"country":{"type":"string"},"currency"
+1540: :{"type":"string"},"saving_local":{"type":"number"},"saving_aed"
+1580: :{"type":"number"},"statistic":{"type":"string"},"period_label":
+15c0: {"type":"string"},"tax_year":{"type":"string"}}},{"type":"object
+1600: ","additionalProperties":false,"required":["schools","lowest_aed
+1640: ","highest_aed","academic_year"],"properties":{"schools":{"type"
+1680: :"integer"},"lowest_aed":{"type":"number"},"highest_aed":{"type"
+16c0: :"number"},"academic_year":{"type":"string"}}}]},"provenance":{"
+1700: type":"object","required":["source_id","license_id","source_url"
+1740: ,"observed_on","observed_at","published_on","published_at","retr
+1780: ieved_at","stale","status","paused_since","flags"],"additionalPr
+17c0: operties":true}}}},"links":{"type":"object","additionalPropertie
+1800: s":false,"required":["self","next","open_in_browser","docs"],"pr
+1840: operties":{"self":{"type":"string"},"next":{"type":["string","nu
+1880: ll"]},"open_in_browser":{"type":["string","null"]},"docs":{"type
+18c0: ":"string"}}}}},{"type":"object","required":["error","request_id
+1900: "]}],"$defs":{}}},{"name":"transport_fares","description":"Use w
+1940: hen asked about taxi, parking or tolls; e.g. {\"mode\":\"taxi\",
+1980: \"km\":10}. Taxi fare estimate, or metro/bus fares, parking and 
+19c0: toll tariffs. Not app quotes.","inputSchema":{"type":"object","a
+1a00: dditionalProperties":false,"properties":{"km":{"type":"number","
+1a40: minimum":0.1,"maximum":300},"booking":{"enum":["street_day","str
+1a80: eet_night","ehail_offpeak","ehail_peak","ehail_night"]},"wait_mi
+1ac0: nutes":{"type":"number","minimum":0,"maximum":180},"to_sharjah":
+1b00: {"type":"boolean"},"emirate":{"enum":["dubai","abu_dhabi","sharj
+1b40: ah","ajman","umm_al_quwain","ras_al_khaimah","fujairah"]},"opera
+1b80: tor_id":{"enum":["salik","darb"]},"page_size":{"type":"integer",
+1bc0: "minimum":1,"maximum":50,"default":20},"mode":{"enum":["taxi","p
+1c00: ublic","parking","tolls"]}},"required":["mode"]},"annotations":{
+1c40: "readOnlyHint":true,"destructiveHint":false,"idempotentHint":tru
+1c80: e,"openWorldHint":false},"outputSchema":{"type":"object","anyOf"
+1cc0: :[{"type":"object","additionalProperties":false,"required":["met
+1d00: a","data","links"],"properties":{"meta":{"$ref":"#/$defs/Respons
+1d40: eMeta"},"data":{"anyOf":[{"type":"object","additionalProperties"
+1d80: :false,"required":["operator_name","street_hail_starting_aed","e
+1dc0: hail_starting_aed","per_km_aed","minimum_fare_aed","waiting_per_
+1e00: minute_aed","sharjah_surcharge_aed","trip","abu_dhabi","not_incl
+1e40: uded","provenance"],"properties":{"sharjah_taxi_notice":{"type":
+1e80: ["string","null"]},"public_transport":{"type":"array","items":{"
+1ec0: $ref":"#/$defs/PublicTransportFare"}},"operator_name":{"type":"s
+1f00: tring"},"street_hail_starting_aed":{"type":"array","items":{"$re
+1f40: f":"#/$defs/TaxiBand"}},"ehail_starting_aed":{"type":"object","a
+1f80: dditionalProperties":false,"required":["weekdays","friday","week
+1fc0: ends"],"properties":{"weekdays":{"type":"array","items":{"$ref":
+2000: "#/$defs/TaxiBand"}},"friday":{"type":"array","items":{"$ref":"#
+2040: /$defs/TaxiBand"}},"weekends":{"type":"array","items":{"$ref":"#
+2080: /$defs/TaxiBand"}}}},"per_km_aed":{"type":["number","null"]},"mi
+20c0: nimum_fare_aed":{"type":"object","additionalProperties":false,"r
+2100: equired":["street","ehail"],"properties":{"street":{"type":["num
+2140: ber","null"]},"ehail":{"type":["number","null"]}}},"waiting_per_
+2180: minute_aed":{"type":["number","null"]},"sharjah_surcharge_aed":{
+21c0: "type":["number","null"]},"trip":{"anyOf":[{"type":"object","add
+2200: itionalProperties":false,"required":["km","booking","wait_minute
+2240: s","to_sharjah","starting_aed","distance_aed","waiting_aed","sur
+2280: charge_aed","minimum_aed","minimum_applied","total_aed"],"proper
+22c0: ties":{"km":{"type":"number"},"booking":{"enum":["street_day","s
+2300: treet_night","ehail_offpeak","ehail_peak","ehail_night"]},"wait_
+2340: minutes":{"type":"number"},"to_sharjah":{"type":"boolean"},"star
+2380: ting_aed":{"type":"number"},"distance_aed":{"type":"number"},"wa
+23c0: iting_aed":{"type":"number"},"surcharge_aed":{"type":"number"},"
+2400: minimum_aed":{"type":"number"},"minimum_applied":{"type":"boolea
+2440: n"},"total_aed":{"type":"number"}}},{"type":"null"}]},"abu_dhabi
+2480: ":{"type":"object","additionalProperties":false,"required":["sta
+24c0: tus","notice","paused_since"],"properties":{"status":{"enum":["o
+2500: k","paused"]},"notice":{"type":["string","null"]},"paused_since"
+2540: :{"anyOf":[{"type":"string"},{"type":"null"}]}}},"not_included":
+2580: {"type":["string","null"]},"provenance":{"$ref":"#/$defs/Provena
+25c0: nce"}}},{"type":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"t
+2600: ype":"object","additionalProperties":false,"required":["meta","d
+2640: ata","links"],"properties":{"context":{"$ref":"#/$defs/Transport
+2680: ReferenceContext"},"meta":{"$ref":"#/$defs/ResponseMeta"},"data"
+26c0: :{"type":"array","items":{"$ref":"#/$defs/PublicTransportFare"}}
+2700: ,"links":{"$ref":"#/$defs/Links"}}},{"type":"object","additional
+2740: Properties":false,"required":["meta","data","links"],"properties
+2780: ":{"context":{"$ref":"#/$defs/TransportReferenceContext"},"meta"
+27c0: :{"$ref":"#/$defs/ResponseMeta"},"data":{"anyOf":[{"type":"objec
+2800: t","additionalProperties":false,"required":["emirate","operator_
+2840: name","effective_on","chargeable_hours","peak_hours","off_peak_h
+2880: ours","free_days","zones","posted_hourly_aed","posted_hourly_not
+28c0: e","average_paid_per_hour","seasonal_cards","multi_storey","gran
+2900: d_events","provenance"],"properties":{"emirate":{"enum":["dubai"
+2940: ,"abu_dhabi","sharjah","ajman","umm_al_quwain","ras_al_khaimah",
+2980: "fujairah"]},"operator_name":{"type":"string"},"effective_on":{"
+29c0: anyOf":[{"type":"string"},{"type":"null"}]},"chargeable_hours":{
+2a00: "type":"array","items":{"$ref":"#/$defs/TimeRange"}},"peak_hours
+2a40: ":{"type":"array","items":{"$ref":"#/$defs/TimeRange"}},"off_pea
+2a80: k_hours":{"type":"array","items":{"$ref":"#/$defs/TimeRange"}},"
+2ac0: free_days":{"type":"string"},"zones":{"type":"array","items":{"t
+2b00: ype":"object","additionalProperties":false,"required":["code","k
+2b40: ind","premium_code"],"properties":{"code":{"type":"string"},"kin
+2b80: d":{"enum":["on_street","off_street"]},"premium_code":{"type":["
+2bc0: string","null"]}}}},"posted_hourly_aed":{"type":"null"},"posted_
+2c00: hourly_note":{"type":"string"},"average_paid_per_hour":{"type":[
+2c40: "object","null"],"additionalProperties":false,"required":["perio
+2c80: d","compared_with","what","by_zone","all_zones_aed","previous_al
+2cc0: l_zones_aed"],"properties":{"period":{"type":"string"},"compared
+2d00: _with":{"type":"string"},"what":{"type":"string"},"by_zone":{"ty
+2d40: pe":"array","items":{"type":"object","additionalProperties":fals
+2d80: e,"required":["zones","aed","previous_aed"],"properties":{"zones
+2dc0: ":{"type":"string"},"aed":{"type":"number"},"previous_aed":{"typ
+2e00: e":["number","null"]}}}},"all_zones_aed":{"type":["number","null
+2e40: "]},"previous_all_zones_aed":{"type":["number","null"]}}},"seaso
+2e80: nal_cards":{"type":["object","null"],"additionalProperties":fals
+2ec0: e,"required":["as_of","options"],"properties":{"as_of":{"type":"
+2f00: string"},"options":{"type":"array","items":{"type":"object","add
+2f40: itionalProperties":false,"required":["option_id","zones","prices
+2f80: "],"properties":{"option_id":{"type":"string"},"zones":{"type":"
+2fc0: string"},"prices":{"type":"array","items":{"type":"object","addi
+3000: tionalProperties":false,"required":["months","aed"],"properties"
+3040: :{"months":{"type":"integer"},"aed":{"type":"number"}}}}}}}}},"m
+3080: ulti_storey":{"type":["object","null"],"additionalProperties":fa
+30c0: lse,"required":["aed_per_hour","chargeable","max_aed_over_8_hour
+3100: s_in_24"],"properties":{"aed_per_hour":{"type":"number"},"charge
+3140: able":{"type":"string"},"max_aed_over_8_hours_in_24":{"type":["n
+3180: umber","null"]}}},"grand_events":{"type":["object","null"],"addi
+31c0: tionalProperties":false,"required":["aed_per_hour","hours","wher
+3200: e"],"properties":{"aed_per_hour":{"type":"number"},"hours":{"typ
+3240: e":"array","items":{"$ref":"#/$defs/TimeRange"}},"where":{"type"
+3280: :"string"}}},"provenance":{"$ref":"#/$defs/Provenance"}}},{"type
+32c0: ":"null"}]},"links":{"$ref":"#/$defs/Links"}}},{"type":"object",
+3300: "additionalProperties":false,"required":["meta","data","links"],
+3340: "properties":{"context":{"$ref":"#/$defs/TransportReferenceConte
+3380: xt"},"meta":{"$ref":"#/$defs/ResponseMeta"},"data":{"type":"arra
+33c0: y","items":{"type":"object","additionalProperties":false,"requir
+3400: ed":["operator_id","operator_name","emirate","status","notice","
+3440: paused_since","effective_on","gate_count","gates_named","schedul
+3480: e","notes","provenance"],"properties":{"operator_id":{"enum":["s
+34c0: alik","darb"]},"operator_name":{"type":"string"},"emirate":{"enu
+3500: m":["dubai","abu_dhabi","sharjah","ajman","umm_al_quwain","ras_a
+3540: l_khaimah","fujairah"]},"status":{"enum":["ok","paused"]},"notic
+3580: e":{"type":["string","null"]},"paused_since":{"anyOf":[{"type":"
+35c0: string"},{"type":"null"}]},"effective_on":{"anyOf":[{"type":"str
+3600: ing"},{"type":"null"}]},"gate_count":{"type":["integer","null"]}
+3640: ,"gates_named":{"type":"array","items":{"type":"object","additio
+3680: nalProperties":false,"required":["name","road","opened_on"],"pro
+36c0: perties":{"name":{"type":"string"},"road":{"type":["string","nul
+3700: l"]},"opened_on":{"anyOf":[{"type":"string"},{"type":"null"}]}}}
+3740: },"schedule":{"type":"array","items":{"type":"object","additiona
+3780: lProperties":false,"required":["days","period","hours","aed_per_
+37c0: crossing"],"properties":{"days":{"enum":["mon_sat","sun"]},"peri
+3800: od":{"enum":["peak","off_peak","late_night"]},"hours":{"type":"a
+3840: rray","items":{"$ref":"#/$defs/TimeRange"}},"aed_per_crossing":{
+3880: "type":"number"}}}},"notes":{"type":"array","items":{"type":"str
+38c0: ing"}},"provenance":{"$ref":"#/$defs/Provenance"}}}},"links":{"$
+3900: ref":"#/$defs/Links"}}},{"type":"object","required":["error","re
+3940: quest_id"]}],"$defs":{"Links":{"type":"object","additionalProper
+3980: ties":false,"required":["self","next","open_in_browser","docs"],
+39c0: "properties":{"self":{"type":"string"},"next":{"type":["string",
+3a00: "null"]},"open_in_browser":{"type":["string","null"]},"docs":{"t
+3a40: ype":"string"}}},"Provenance":{"type":"object","required":["sour
+3a80: ce_id","license_id","source_url","observed_on","observed_at","pu
+3ac0: blished_on","published_at","retrieved_at","stale","status","paus
+3b00: ed_since","flags"],"additionalProperties":true},"PublicTransport
+3b40: Fare":{"type":"object","additionalProperties":false,"required":[
+3b80: "operator_id","operator_name","emirate","status","notice","pause
+3bc0: d_since","fares","service_area","provenance"],"properties":{"ope
+3c00: rator_id":{"enum":["rta_nol","srta_bus","srta_bus_on_demand"]},"
+3c40: operator_name":{"type":"string"},"emirate":{"enum":["dubai","abu
+3c80: _dhabi","sharjah","ajman","umm_al_quwain","ras_al_khaimah","fuja
+3cc0: irah"]},"status":{"enum":["ok","paused"]},"notice":{"type":["str
+3d00: ing","null"]},"paused_since":{"anyOf":[{"type":"string"},{"type"
+3d40: :"null"}]},"fares":{"type":"array","items":{"type":"object","add
+3d80: itionalProperties":false,"required":["fare_id","label","aed","pe
+3dc0: r"],"properties":{"fare_id":{"type":"string"},"label":{"type":"s
+3e00: tring"},"aed":{"type":"number"},"per":{"enum":["ticket","month",
+3e40: "card","passenger"]}}}},"service_area":{"type":["string","null"]
+3e80: },"provenance":{"$ref":"#/$defs/Provenance"}}},"ResponseMeta":{"
+3ec0: type":"object","required":["api_version","content_language","gen
+3f00: erated_at","currency","attribution","disclaimer","dataset","page
+3f40: "],"additionalProperties":true},"TaxiBand":{"type":"object","add
+3f80: itionalProperties":false,"required":["from","to","aed"],"propert
+3fc0: ies":{"from":{"type":"string"},"to":{"type":"string"},"aed":{"ty
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 262 bytes (0x106)
+0000: pe":"number"}}},"TimeRange":{"type":"object","additionalProperti
+0040: es":false,"required":["from","to"],"properties":{"from":{"type":
+0080: "string"},"to":{"type":"string"}}},"TransportReferenceContext":{
+00c0: "type":"object","required":["fuel"],"additionalProperties":true}
+0100: }}}]}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

@@ -1,0 +1,348 @@
+== Info: Host pro-api.coingecko.com:443 was resolved.
+== Info: IPv6: 2606:4700::6812:129, 2606:4700::6812:29
+== Info: IPv4: 104.18.0.41, 104.18.1.41
+== Info:   Trying 104.18.0.41:443...
+== Info: Connected to pro-api.coingecko.com (104.18.0.41) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......x...G+...bn...t..[..........1.i .2.j....~CR.o.W4q4...-8..
+0040: #%tU....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........pro-api.coingecko.com.......................
+00c0: ..................http/1.1.........1.....*.(....................
+0100: .....................+........-.....3.&.$... .O..]..o.<pj..>pr..
+0140: V.y.#0.g....N...................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v...J..kd.N.%%.......f-S0.......... .2.j....~CR.o.W4q4...-8..
+0040: #%tU.........3.$... .-!.U....M....R..$......)...../\.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2530 bytes (0x9e2)
+0000: ...........0...0..K...........2.J.....9....0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26101716
+0080: 2446Z..270115172443Z0 1.0...U....pro-api.coingecko.com0Y0...*.H.
+00c0: =....*.H.=....B..f..:.1.xi....#....JD.Rl[....^..........KLm..`x.
+0100: g......eW.P>..3.....I0..E0...U...........0...U.%..0...+.......0.
+0140: ..U.......0.0...U.......r..6...........<H.00...U.#..0....w.5g...
+0180: ...{..y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.
+01c0: crt0;..U...402..pro-api.coingecko.com..mcp.pro-api.coingecko.com
+0200: 0...U. ..0.0...g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/MT
+0240: CRWGzHDzE.crl0.....+.....y............v...]..-.u.HUx./q..n.9})|.
+0280: ..{.........J........G0E. i...Hb,........?..l..+...d..2K[p.!..S.
+02c0: ...L..y...VX%....[%...j.D..H....D.".+.........d`'v..`.....#..?..
+0300: ....J............<...H0F.!..g...........y4W.H...S.E.v.Y..e..!...
+0340: ..-.a.......2.....`.....F....L0...*.H.=....I.0F.!....kO.S..= z.T
+0380: ...P...M.....y.C...!...<.$.:....4.M.........f...O..k~.....0...0.
+03c0: .%..........w.,"Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....G
+0400: oogle Trust Services LLC1.0...U....GTS Root R40...231213090000Z.
+0440: .290220140000Z0;1.0...U....US1.0...U....Google Trust Services1.0
+0480: ...U....WE10Y0...*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....
+04c0: 7..|..K.................Y.,&...&%....V...0..0...U...........0...
+0500: U.%..0...+.........+.......0...U.......0.......0...U.......w.5g.
+0540: .....{..y{...80...U.#..0....L..t.I6.....>.j....04..+........(0&0
+0580: $..+.....0...http://i.pki.goog/r4.crt0+..U...$0"0 ......http://c
+05c0: .pki.goog/r/r4.crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q.
+0600: .C..u......@Az&....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI
+0640: ..l.b4...~:..P.....}s..RAM..V....~0..z0..b.........0.3.C.....I=.
+0680: .0...*.H........0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...
+06c0: U....Root CA1.0...U....GlobalSign Root CA0...231115034321Z..2801
+0700: 28000042Z0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0.
+0740: ..U....GTS Root R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a.
+0780: ..F.k.a.5.@.s...0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s
+07c0: ..j/.........0..0...U...........0...U.%..0...+.........+.......0
+0800: ...U.......0....0...U.......L..t.I6.....>.j....0...U.#..0...`{f.
+0840: E....P/}..4....K06..+........*0(0&..+.....0...http://i.pki.goog/
+0880: gsr1.crt0-..U...&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..
+08c0: 0.0...g.....0...*.H..............B........?c.....hH.9"s...N-.1..
+0900: ....6...y.....j.{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ....
+0940: ....U.yu5,1[?e....B.....^.....-G...c~....k.......gX......I.P[?:.
+0980: %....\.yW.6...&.........>..n..<..8.A..^S.>. W...?H......j#....?/
+09c0: ....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 78 bytes (0x4e)
+0000: ...J...F0D. ..........'..s....3.;XT.62.w...^. ..Z....W2.b.z....(
+0040: ..W...B4q..U.`
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0...V..79..5.......t...*q..jCVlE,h..y..t...?....F
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0.>_]..2.vr6_@,...c.......Q..u."Fp=.!.Y.a.Ob.E.^c
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=pro-api.coingecko.com
+== Info:  start date: Oct 17 16:24:46 2026 GMT
+== Info:  expire date: Jan 15 17:24:43 2027 GMT
+== Info:  subjectAltName: host "pro-api.coingecko.com" matched cert's "pro-api.coingecko.com"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 196 bytes (0xc4)
+0000: GET /api/v3/x402/onchain/search/pools HTTP/1.1
+0030: Host: pro-api.coingecko.com
+004d: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+008d: ic.io)
+0095: Connection: close
+00a8: Accept: application/json
+00c2: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..L.......Y.[....S+....k...H.......xY./...?.`.<..ZS.L!.n
+0040: r.... E..X.K....9....."..I..<.0.3K.9.M.!....@..Z..@...@p.'......
+0080: .<...~.N.....F...:....u.....A.o.x.!..F..ki..r....>'...l.Z.Y....i
+00c0: Z...F(...^?,.I...L...x.'..MkN(Is......
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 230 bytes (0xe6)
+0000: ....... ..........Y.[....S+....k4.rW...6........U..,....*.....#.
+0040: }2X2....%.*'t.........,.}...Gp..C....4J~*v.;...Q...6.js.m7..q..V
+0080: ....%4.x..[.3...b.E.Y..rP..@....l.......m..c#..c.t..5..@s....8}.
+00c0: .A.....}.*...."...Ea.. .U....\........
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:01 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 29 bytes (0x1d)
+0000: x-frame-options: SAMEORIGIN
+<= Recv header, 21 bytes (0x15)
+0000: x-xss-protection: 0
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 41 bytes (0x29)
+0000: x-permitted-cross-domain-policies: none
+<= Recv header, 50 bytes (0x32)
+0000: referrer-policy: strict-origin-when-cross-origin
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 6664 bytes (0x1a08)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIj
+0040: oiaHR0cHM6Ly9wcm8tYXBpLmNvaW5nZWNrby5jb20vYXBpL3YzL3g0MDIvb25jaG
+0080: Fpbi9zZWFyY2gvcG9vbHMiLCJkZXNjcmlwdGlvbiI6IlNlYXJjaCBvbmNoYWluIE
+00c0: RFWCBwb29scyBhbmQgdG9rZW4sIGJ5IGNvbnRyYWN0IGFkZHJlc3MsIG5hbWUsIG
+0100: 9yIHRva2VuIHN5bWJvbC4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifS
+0140: wiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Oj
+0180: g0NTMiLCJhbW91bnQiOiI1MDAwIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RT
+01c0: A4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4MTEwY2RCYmE3Rk
+0200: U2NDM0RWM0Q0UzNDY0Q0M1MjM5NDJhZDZGYjc4NCIsIm1heFRpbWVvdXRTZWNvbm
+0240: RzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX
+0280: 0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJzb2xhbmE6NWV5a3Q0VXNGdj
+02c0: hQOE5KZFRSRXBZMXZ6cUtxWkt2ZHAiLCJhbW91bnQiOiI1MDAwIiwiYXNzZXQiOi
+0300: JFUGpGV2RkNUF1ZnFTU3FlTTJxTjF4enliYXBDOEc0d0VHR2tad3lURHQxdiIsIn
+0340: BheVRvIjoiOFhobmdUUml0VGNVSk1pYURKNmF6dzhHUlNpRlBwd2hubVYzSFlRTE
+0380: hVcEwiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7ImZlZVBheWVyIj
+03c0: oiRDZaaHROUTVuVDlablRIVWJxWFpzVHg1TUgyclBGaUJCZ2dYNGhZMVdlUE0ifX
+0400: 0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MTM3IiwiYW1vdW
+0440: 50IjoiNTAwMCIsImFzc2V0IjoiMHgzYzQ5OWM1NDJjRUY1RTM4MTFlMTE5MmNlNz
+0480: BkOGNDMDNkNWMzMzU5IiwicGF5VG8iOiIweDExMGNkQmJhN0ZFNjQzNEVjNENFMz
+04c0: Q2NENDNTIzOTQyYWQ2RmI3ODQiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dH
+0500: JhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XSwiZXh0ZW5zaW
+0540: 9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsIm
+0580: 1ldGhvZCI6IkdFVCIsInF1ZXJ5UGFyYW1zIjp7InF1ZXJ5Ijoid2V0aCIsIm5ldH
+05c0: dvcmsiOiJldGgiLCJpbmNsdWRlIjoiYmFzZV90b2tlbiIsInBhZ2UiOjF9fSwib3
+0600: V0cHV0Ijp7InR5cGUiOiJqc29uIiwiZXhhbXBsZSI6eyJkYXRhIjpbeyJpZCI6Im
+0640: V0aF8weDg4ZTZhMGMyZGRkMjZmZWViNjRmMDM5YTJjNDEyOTZmY2IzZjU2NDAiLC
+0680: J0eXBlIjoicG9vbCIsImF0dHJpYnV0ZXMiOnsiYmFzZV90b2tlbl9wcmljZV91c2
+06c0: QiOiIzNjUzLjEyNDkxNjQ1MTc2IiwiYmFzZV90b2tlbl9wcmljZV9uYXRpdmVfY3
+0700: VycmVuY3kiOiIxLjAiLCJxdW90ZV90b2tlbl9wcmljZV91c2QiOiIwLjk5ODM0Mz
+0740: cwNzkyNjI0NSIsInF1b3RlX3Rva2VuX3ByaWNlX25hdGl2ZV9jdXJyZW5jeSI6Ij
+0780: AuMDAwMjczMDQwNTQ1MDkzMjIxIiwiYmFzZV90b2tlbl9wcmljZV9xdW90ZV90b2
+07c0: tlbiI6IjM2NjIuNDYiLCJxdW90ZV90b2tlbl9wcmljZV9iYXNlX3Rva2VuIjoiMC
+0800: 4wMDAyNzMwNCIsImFkZHJlc3MiOiIweDg4ZTZhMGMyZGRkMjZmZWViNjRmMDM5YT
+0840: JjNDEyOTZmY2IzZjU2NDAiLCJuYW1lIjoiV0VUSCAvIFVTREMgMC4wNSUiLCJwb2
+0880: 9sX2NyZWF0ZWRfYXQiOiIyMDIxLTEyLTI5VDEyOjM1OjE0WiIsImZkdl91c2QiOi
+08c0: IxMTAwNzA0MTA0MSIsIm1hcmtldF9jYXBfdXNkIjpudWxsLCJwcmljZV9jaGFuZ2
+0900: VfcGVyY2VudGFnZSI6eyJtNSI6IjAiLCJtMTUiOiIwLjIxIiwibTMwIjoiMC4zMS
+0940: IsImgxIjoiMC41MSIsImg2IjoiMC44NiIsImgyNCI6IjcuNzEifSwidHJhbnNhY3
+0980: Rpb25zIjp7Im01Ijp7ImJ1eXMiOjcsInNlbGxzIjoyLCJidXllcnMiOjcsInNlbG
+09c0: xlcnMiOjJ9LCJtMTUiOnsiYnV5cyI6MTksInNlbGxzIjoyNywiYnV5ZXJzIjoxOS
+0a00: wic2VsbGVycyI6Mjd9LCJtMzAiOnsiYnV5cyI6NDksInNlbGxzIjo2MSwiYnV5ZX
+0a40: JzIjo0NSwic2VsbGVycyI6NTd9LCJoMSI6eyJidXlzIjo5Nywic2VsbHMiOjE0NC
+0a80: wiYnV5ZXJzIjo4Mywic2VsbGVycyI6MTI0fSwiaDI0Ijp7ImJ1eXMiOjI5NjYsIn
+0ac0: NlbGxzIjozODQ3LCJidXllcnMiOjE2MjUsInNlbGxlcnMiOjIzOTl9fSwidm9sdW
+0b00: 1lX3VzZCI6eyJtNSI6Ijg2ODU4MS43MzQ4MzE0IiwibTE1IjoiMjA1NjI2Mi44OD
+0b40: UwOTgiLCJtMzAiOiI0MDgxMjMwLjA5ODQ1NiIsImgxIjoiMTY3OTgxNTguMDEzOD
+0b80: UyNiIsImg2IjoiMTY0MDU0NjEwLjg1MDE4OCIsImgyNCI6IjUzNjU0NTQ0NC45MD
+0bc0: Q1MzUifSwicmVzZXJ2ZV9pbl91c2QiOiIxNjM5ODg1NDEuMzgxMiJ9LCJyZWxhdG
+0c00: lvbnNoaXBzIjp7ImJhc2VfdG9rZW4iOnsiZGF0YSI6eyJpZCI6ImV0aF8weGMwMm
+0c40: FhYTM5YjIyM2ZlOGQwYTBlNWM0ZjI3ZWFkOTA4M2M3NTZjYzIiLCJ0eXBlIjoidG
+0c80: 9rZW4ifX0sInF1b3RlX3Rva2VuIjp7ImRhdGEiOnsiaWQiOiJldGhfMHhhMGI4Nj
+0cc0: k5MWM2MjE4YjM2YzFkMTlkNGEyZTllYjBjZTM2MDZlYjQ4IiwidHlwZSI6InRva2
+0d00: VuIn19LCJkZXgiOnsiZGF0YSI6eyJpZCI6InVuaXN3YXBfdjMiLCJ0eXBlIjoiZG
+0d40: V4In19fX1dLCJpbmNsdWRlZCI6W3siaWQiOiJldGhfMHhjMDJhYWEzOWIyMjNmZT
+0d80: hkMGEwZTVjNGYyN2VhZDkwODNjNzU2Y2MyIiwidHlwZSI6InRva2VuIiwiYXR0cm
+0dc0: lidXRlcyI6eyJhZGRyZXNzIjoiMHhjMDJhYWEzOWIyMjNmZThkMGEwZTVjNGYyN2
+0e00: VhZDkwODNjNzU2Y2MyIiwibmFtZSI6IldyYXBwZWQgRXRoZXIiLCJzeW1ib2wiOi
+0e40: JXRVRIIiwiZGVjaW1hbHMiOjE4LCJpbWFnZV91cmwiOiJodHRwczovL2Fzc2V0cy
+0e80: 5jb2luZ2Vja28uY29tL2NvaW5zL2ltYWdlcy8yNTE4L3NtYWxsL3dldGgucG5nPz
+0ec0: E2OTY1MDMzMzIiLCJjb2luZ2Vja29fY29pbl9pZCI6IndldGgifX1dfX19LCJzY2
+0f00: hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0Lz
+0f40: IwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW
+0f80: 5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eX
+0fc0: BlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3
+1000: RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZXJ5UGFyYW1zIjp7InR5cGUiOiJvYm
+1040: plY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXJ5Ijp7InR5cGUiOiJzdHJpbmcifSwibm
+1080: V0d29yayI6eyJ0eXBlIjoic3RyaW5nIn0sImluY2x1ZGUiOnsidHlwZSI6InN0cm
+10c0: luZyJ9LCJwYWdlIjp7InR5cGUiOiJpbnRlZ2VyIn19fX0sInJlcXVpcmVkIjpbIn
+1100: R5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwib3
+1140: V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidH
+1180: lwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZX
+11c0: J0aWVzIjp7ImRhdGEiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6Im
+1200: 9iamVjdCIsInByb3BlcnRpZXMiOnsiaWQiOnsidHlwZSI6InN0cmluZyJ9LCJ0eX
+1240: BlIjp7InR5cGUiOiJzdHJpbmcifSwiYXR0cmlidXRlcyI6eyJ0eXBlIjoib2JqZW
+1280: N0IiwicHJvcGVydGllcyI6eyJiYXNlX3Rva2VuX3ByaWNlX3VzZCI6eyJ0eXBlIj
+12c0: oic3RyaW5nIn0sImJhc2VfdG9rZW5fcHJpY2VfbmF0aXZlX2N1cnJlbmN5Ijp7In
+1300: R5cGUiOiJzdHJpbmcifSwicXVvdGVfdG9rZW5fcHJpY2VfdXNkIjp7InR5cGUiOi
+1340: JzdHJpbmcifSwicXVvdGVfdG9rZW5fcHJpY2VfbmF0aXZlX2N1cnJlbmN5Ijp7In
+1380: R5cGUiOiJzdHJpbmcifSwiYmFzZV90b2tlbl9wcmljZV9xdW90ZV90b2tlbiI6ey
+13c0: J0eXBlIjoic3RyaW5nIn0sInF1b3RlX3Rva2VuX3ByaWNlX2Jhc2VfdG9rZW4iOn
+1400: sidHlwZSI6InN0cmluZyJ9LCJhZGRyZXNzIjp7InR5cGUiOiJzdHJpbmcifSwibm
+1440: FtZSI6eyJ0eXBlIjoic3RyaW5nIn0sInBvb2xfY3JlYXRlZF9hdCI6eyJ0eXBlIj
+1480: oic3RyaW5nIn0sImZkdl91c2QiOnsidHlwZSI6WyJzdHJpbmciLCJudWxsIl19LC
+14c0: JtYXJrZXRfY2FwX3VzZCI6eyJ0eXBlIjpbInN0cmluZyIsIm51bGwiXX0sInByaW
+1500: NlX2NoYW5nZV9wZXJjZW50YWdlIjp7InR5cGUiOiJvYmplY3QiLCJhZGRpdGlvbm
+1540: FsUHJvcGVydGllcyI6eyJ0eXBlIjoic3RyaW5nIn19LCJ0cmFuc2FjdGlvbnMiOn
+1580: sidHlwZSI6Im9iamVjdCIsImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7InR5cGUiOi
+15c0: JvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImJ1eXMiOnsidHlwZSI6ImludGVnZXIifS
+1600: wic2VsbHMiOnsidHlwZSI6ImludGVnZXIifSwiYnV5ZXJzIjp7InR5cGUiOiJpbn
+1640: RlZ2VyIn0sInNlbGxlcnMiOnsidHlwZSI6ImludGVnZXIifX19fSwidm9sdW1lX3
+1680: VzZCI6eyJ0eXBlIjoib2JqZWN0IiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOnsidH
+16c0: lwZSI6InN0cmluZyJ9fSwicmVzZXJ2ZV9pbl91c2QiOnsidHlwZSI6InN0cmluZy
+1700: J9fSwicmVxdWlyZWQiOlsiYWRkcmVzcyIsIm5hbWUiXX0sInJlbGF0aW9uc2hpcH
+1740: MiOnsidHlwZSI6Im9iamVjdCIsImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7InR5cG
+1780: UiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImRhdGEiOnsidHlwZSI6Im9iamVjdC
+17c0: IsInByb3BlcnRpZXMiOnsiaWQiOnsidHlwZSI6InN0cmluZyJ9LCJ0eXBlIjp7In
+1800: R5cGUiOiJzdHJpbmcifX19fX19fSwicmVxdWlyZWQiOlsiaWQiLCJ0eXBlIiwiYX
+1840: R0cmlidXRlcyJdfX0sImluY2x1ZGVkIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIj
+1880: p7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlkIjp7InR5cGUiOiJzdH
+18c0: JpbmcifSwidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImF0dHJpYnV0ZXMiOnsidH
+1900: lwZSI6Im9iamVjdCJ9fSwicmVxdWlyZWQiOlsiaWQiLCJ0eXBlIiwiYXR0cmlidX
+1940: RlcyJdfX19LCJyZXF1aXJlZCI6WyJkYXRhIl19fSwicmVxdWlyZWQiOlsidHlwZS
+1980: IsImV4YW1wbGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCIsIm91dHB1dCJdfSwicm
+19c0: 91dGVUZW1wbGF0ZSI6Ii9hcGkvdjMveDQwMi9vbmNoYWluL3NlYXJjaC9wb29scy
+1a00: J9fX0=
+<= Recv header, 32 bytes (0x20)
+0000: access-control-allow-origin: *
+<= Recv header, 63 bytes (0x3f)
+0000: access-control-allow-methods: POST, PUT, DELETE, GET, OPTIONS
+<= Recv header, 34 bytes (0x22)
+0000: access-control-request-method: *
+<= Recv header, 93 bytes (0x5d)
+0000: access-control-allow-headers: Origin, X-Requested-With, Content-
+0040: Type, Accept, Authorization
+<= Recv header, 54 bytes (0x36)
+0000: access-control-expose-headers: link, per-page, total
+<= Recv header, 31 bytes (0x1f)
+0000: vary: Accept-Encoding, Origin
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-cache
+<= Recv header, 52 bytes (0x34)
+0000: x-request-id: aaa49292-7b1e-44f0-b5ce-315dd1137f0a
+<= Recv header, 21 bytes (0x15)
+0000: x-runtime: 0.002717
+<= Recv header, 69 bytes (0x45)
+0000: content-security-policy: default-src 'none'; frame-ancestors 'no
+0040: ne'
+<= Recv header, 44 bytes (0x2c)
+0000: cross-origin-resource-policy: cross-origin
+<= Recv header, 41 bytes (0x29)
+0000: cross-origin-opener-policy: same-origin
+<= Recv header, 131 bytes (0x83)
+0000: permissions-policy: accelerometer=(), camera=(), geolocation=(),
+0040:  gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(
+0080: )
+<= Recv header, 25 bytes (0x19)
+0000: cf-cache-status: BYPASS
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d82eb94b179-CMH
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 84 bytes (0x54)
+0000: {"error":"Payment required","message":"Payment is required to ac
+0040: cess this resource"}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

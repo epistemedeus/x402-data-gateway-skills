@@ -1,0 +1,70 @@
+{
+  "n": 45,
+  "url": "https://api.flashpoint.ai/mcp",
+  "kind": "x402",
+  "name": "Your agent surveys real people, anywhere. Pay-per-call MCP server backed by Flas",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://api.flashpoint.ai/mcp",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 133,
+    "curl_exit": 0,
+    "curl_writeout": "402 3887",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 5356,
+    "body_bytes": 3887,
+    "body_sha256": "373c51684b0073d75159aeb0acb38c36e1d9a188f8689c2b7b922ad2d24de23c",
+    "content_type": "application/json",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 5184,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://api.flashpoint.ai/mcp",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xbaf52b0fc548a93f04E97914abb4391B2Dce6e87",
+          "maxTimeoutSeconds": 60,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": "eip3009"
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://api.flashpoint.ai/mcp",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xbaf52b0fc548a93f04E97914abb4391B2Dce6e87",
+          "maxTimeoutSeconds": 60,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": "eip3009"
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

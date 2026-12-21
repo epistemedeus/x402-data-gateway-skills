@@ -1,0 +1,410 @@
+== Info: Host begad.ae:443 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 108.156.184.70, 108.156.184.26, 108.156.184.115, 108.156.184.74
+== Info:   Trying 108.156.184.70:443...
+== Info: Connected to begad.ae (108.156.184.70) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......-...}..%>..7.%j....:x....A..O.. *.c<... ...k.H#(....4_.EG
+0040: .I].....>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........begad.ae....................................
+00c0: .....http/1.1.........1.....*.(.................................
+0100: ........+........-.....3.&.$... .b..M.A..4..X.V..J...w......"[.3
+0140: ................................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.....L..(.A..s2Ao.a.....Nv|..}evYs *.c<... ...k.H#(....4_.EG
+0040: .I]..........+.....3.$... ........N..p.....(:....C.C..i.\.
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....*
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3794 bytes (0xed2)
+0000: ...........0...0............c....@...^...|0...*.H........0<1.0..
+0040: .U....US1.0...U....Amazon1.0...U....Amazon RSA 2048 M010...26101
+0080: 3000000Z..270428235959Z0.1.0...U....begad.ae0.."0...*.H.........
+00c0: ....0.........2N.&.?;......uVL!.0{o.G9..\>..[.;...8.N...0.Lj..P.
+0100: Y...{.........G> >..=m....S..z...H.tO...g.t..s.QT.]..[jiu..k.r.Z
+0140: .F.........n ..?..5.@O.'.2qV.]Ml.......nF.lD...........|2.W2..d.
+0180: ...f...#H).Pr.wGN.JK..~FJ/o...<.......X.d.J..jYQ-...:....o.j.:.^
+01c0: .8.f0.x.....Q.........0...0...U.#..0......c......;;P.......0...U
+0200: ......F..j.......Q&..F..WS0...U....0...begad.ae..*.begad.ae0...U
+0240: . ..0.0...g.....0...U...........0...U.%..0...+.......0;..U...402
+0280: 00...,.*http://crl.r2m01.amazontrust.com/r2m01.crl0u..+........i
+02c0: 0g0-..+.....0..!http://ocsp.r2m01.amazontrust.com06..+.....0..*h
+0300: ttp://crt.r2m01.amazontrust.com/r2m01.cer0...U.......0.0.....+..
+0340: ...y......o...k.i.v.Lc..........=....D.7{_.........&....4.K^....
+0380: .G0E. :...i.v).......a..`..%.s..R.4....!.......S4.(.J7-.\g....b.
+03c0: ..4...u.y.v.......S.jJ..WI.....,....d...........4.KT.....G0E. n.
+0400: ._(;%....7......Pj|....3.$g....!...V%.3j...1iv.R..|...........A.
+0440: H.w.D......d..J...Z..5.......h*.D..f....4.K......H0F.!..@C.%....
+0480: V'.Do.F...:.}..GtuP..?..!....=.;$.....}.2UCc.\6A...A.....w0...*.
+04c0: H.............B^...x.}......}VO.4..........q.G....o0K.......m>r.
+0500: ..p0.!.........%j.....2,.Q">.x....l.Q.....\.@..u.@..L>....iz....
+0540: ..s.0w..I.A.?....$.$s;..;..a@.....(,.......-..{`.&........X....f
+0580: .8....T?.2.N[=..G.nJ..u...`.ij...=......=...l..P&..3--.;.......y
+05c0: ...%.~..tRV.0h....b0..^0..F........s.8..f..;.........0...*.H....
+0600: ....091.0...U....US1.0...U....Amazon1.0...U....Amazon Root CA 10
+0640: ...220823222128Z..300823222128Z0<1.0...U....US1.0...U....Amazon1
+0680: .0...U....Amazon RSA 2048 M010.."0...*.H.............0.........q
+06c0: ,....(.20..W.x.7%.U..g\.."....gk|.g...*.V.]..G.g...z........6../
+0700: ..O..N.]S....3. .....tPB...s.O.D$.-..."..6!3.u..'.........^&.&&g
+0740: ..?..2.k.xd.....<....xr...u..(...n...P...T.qn.mb....^.......$...
+0780: ..%...q..[k8.H7G.......v7}..BNMX....q.x.z.K[.7.....$..r.e.K.Q...
+07c0: ......Z0..V0...U.......0.......0...U...........0...U.%..0...+...
+0800: ......+.......0...U.........c......;;P.......0...U.#..0.......4.
+0840: ......Y....N..0{..+........o0m0/..+.....0..#http://ocsp.rootca1.
+0880: amazontrust.com0:..+.....0...http://crt.rootca1.amazontrust.com/
+08c0: rootca1.cer0?..U...80604.2.0..http://crl.rootca1.amazontrust.com
+0900: /rootca1.crl0...U. ..0.0...g.....0...*.H..................#..2b.
+0940: k.....@.+.Y.5....+A....9...=..G.......W.........Hu..O0.JjB..=...
+0980: ..[.<..WR..n.....K.......jz4..d.=.j...c.K....4... ......s..M9...
+09c0: .6......P?.~.......P..\..D...a@`.a%.....su...B..._DH.[{......K.b
+0a00: ........m.....8[....[z.IKl......I....k......Xi.. ~........0...0.
+0a40: .z..........J*'.....+.......0...*.H........0..1.0...U....US1.0..
+0a80: .U....Arizona1.0...U....Scottsdale1%0#..U....Starfield Technolog
+0ac0: ies, Inc.1;09..U...2Starfield Services Root Certificate Authorit
+0b00: y - G20...150525120000Z..371231010000Z091.0...U....US1.0...U....
+0b40: Amazon1.0...U....Amazon Root CA 10.."0...*.H.............0......
+0b80: ...x.q.x..q.G.Pt}n...v..h.X!`.t../..-...CzN...6.....H...6L...#.>
+0bc0: .7....Ih....v8.a....6..JV.E......t...59/.. P.lz.......G..P8....9
+0c00: X.....Hg0...x^o..Q.0.f.Ef.T.....H....0-}-tp5..$...Yn.s...2F(.C..
+0c40: ......$.-K.q\^i.....8..P8o..-b....T.w.g....#.?@ . ...L>;$&...l..
+0c80: ..........10..-0...U.......0....0...U...........0...U..........4
+0cc0: .......Y....N..0...U.#..0...._.....0+8...mJ.....0x..+........l0j
+0d00: 0...+.....0.."http://ocsp.rootg2.amazontrust.com08..+.....0..,ht
+0d40: tp://crt.rootg2.amazontrust.com/rootg2.cer0=..U...60402.0...,htt
+0d80: p://crl.rootg2.amazontrust.com/rootg2.crl0...U. ..0.0...U. .0...
+0dc0: *.H.............b7B\...>.,...lE...z..X....>..%<.oP..5j..4.2!.HD.
+0e00: ..=..sm.....l.(...Gy..~0[.;.`.w.....|^....{"....~.F....&W.09b...
+0e40: ......>.ChlW.... ....j]..Jm.X...91_|s...j...'....F.~.r..R>...cw.
+0e80: i..9....EM.Q:.]]7dL~0.U$B.6.]...a.....$...t..{E)P9....5%..jG#1/\
+0ec0: .....bQ.*...4.!...
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ........~..?....G.D.ZZ-....l]..5[<.zp!...+.....Q...x......u.9.U.
+0040: .....!YC.W...1.{..Vs..;.g....J...E....|.!..A7wW<Yjn../.'...\l.'.
+0080: ./(.,...$.A...01.f...|...$._.c"4bA...>.zx......\8.%..+.R..A...X"
+00c0: ..Q.|.+...7....H[1.O.3.9WQ.&3O.....@.....]..*.C..7X.w(....L.X&.<
+0100: F.e.S.h.
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 36 bytes (0x24)
+0000: ... ..y.%..;#.Q.$..K...{.#0[.b..=.i.
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....5
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 36 bytes (0x24)
+0000: ... ..hs:KGt....D..G...j....;.....2.
+== Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=begad.ae
+== Info:  start date: Oct 13 00:00:00 2026 GMT
+== Info:  expire date: Apr 28 23:59:59 2027 GMT
+== Info:  subjectAltName: host "begad.ae" matched cert's "begad.ae"
+== Info:  issuer: C=US; O=Amazon; CN=Amazon RSA 2048 M01
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....Y
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 270 bytes (0x10e)
+0000: POST /api/agent/mcp HTTP/1.1
+001e: Host: begad.ae
+002e: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+006e: ic.io)
+0076: Connection: close
+0089: Content-Type: application/json
+00a9: Accept: application/json, text/event-stream
+00d6: MCP-Protocol-Version: 2025-03-26
+00f8: Content-Length: 58
+010c: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 157 bytes (0x9d)
+0000: ......J.l.........1796241366000....act.......!....>V/.......y..C
+0040: #.!r..j.....%.....NU...}./..'y.`...n......Z.@..5.AM.......(...A;
+0080: .e...X..%;.-j.....:(..#...}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: ...*.
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=UTF-8
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 2150 bytes (0x866)
+0000: Content-Security-Policy: default-src 'self'; script-src 'self' '
+0040: unsafe-inline' https://support.begad.ae https://stats.begad.ae h
+0080: ttps://www.clarity.ms https://*.clarity.ms https://call.begad.ae
+00c0:  https://js.stripe.com https://checkout.tabby.ai https://www.goo
+0100: gletagmanager.com https://www.google-analytics.com https://www.g
+0140: oogleadservices.com https://googleads.g.doubleclick.net https://
+0180: connect.facebook.net https://analytics.tiktok.com https://cdn.js
+01c0: delivr.net https://maps.googleapis.com https://*.googleapis.com 
+0200: https://cdn.apple-mapkit.com https://*.apple-mapkit.com; style-s
+0240: rc 'self' 'unsafe-inline' https://fonts.googleapis.com https://c
+0280: dn.jsdelivr.net https://cdn.apple-mapkit.com; font-src 'self' ht
+02c0: tps://fonts.gstatic.com https://cdn.tabby.ai data:; media-src 's
+0300: elf' blob:; img-src 'self' data: blob: https: https://www.google
+0340: -analytics.com https://www.googletagmanager.com https://www.goog
+0380: leadservices.com https://googleads.g.doubleclick.net; connect-sr
+03c0: c 'self' https://support.begad.ae wss://support.begad.ae https:/
+0400: /stats.begad.ae https://*.google-analytics.com https://*.analyti
+0440: cs.google.com https://*.clarity.ms https://call.begad.ae wss://c
+0480: all.begad.ae https://*.stripe.com https://*.stripe.network https
+04c0: ://checkout.tabby.ai https://api.tabby.ai https://translate.goog
+0500: leapis.com https://www.google-analytics.com https://www.googleta
+0540: gmanager.com https://www.googleadservices.com https://googleads.
+0580: g.doubleclick.net https://www.google.com https://google.com http
+05c0: s://www.google.ae https://ad.doubleclick.net https://connect.fac
+0600: ebook.net https://www.facebook.com https://analytics.tiktok.com 
+0640: https://*.tiktok.com https://*.tiktokw.us https://8b-ffbbe167ddc
+0680: c42afb5f860276d91024e.ecs.us-west-2.on.aws https://bded8a3c6ae-1
+06c0: -1053047382554.us-central1.run.app https://maps.googleapis.com h
+0700: ttps://*.googleapis.com https://*.apple-mapkit.com https://*.app
+0740: le.com; worker-src 'self' blob:; frame-src 'self' https://suppor
+0780: t.begad.ae https://call.begad.ae https://begad.ae https://js.str
+07c0: ipe.com https://*.stripe.com https://checkout.tabby.ai https://t
+0800: d.doubleclick.net; object-src 'none'; base-uri 'self'; frame-anc
+0840: estors 'self' https://admin.begad.ae
+<= Recv header, 23 bytes (0x17)
+0000: Vary: Accept-Encoding
+<= Recv header, 192 bytes (0xc0)
+0000: Set-Cookie: AWSALB=ATPDmZD9U+wYiQAPZnPzjNXDUEATLFG4kuiALZVjz8xv7
+0040: JBXcsawSufYI0kfwtvdT9S2Ch8mzJg6jR3mVBQkjSd72wvUgRJf/rTErnhfX8bnp
+0080: dA3HGzQYN+awWT9; Expires=Wed, 09 Dec 2026 20:23:58 GMT; Path=/
+<= Recv header, 219 bytes (0xdb)
+0000: Set-Cookie: AWSALBCORS=ATPDmZD9U+wYiQAPZnPzjNXDUEATLFG4kuiALZVjz
+0040: 8xv7JBXcsawSufYI0kfwtvdT9S2Ch8mzJg6jR3mVBQkjSd72wvUgRJf/rTErnhfX
+0080: 8bnpdA3HGzQYN+awWT9; Expires=Wed, 09 Dec 2026 20:23:58 GMT; Path
+00c0: =/; SameSite=None; Secure
+<= Recv header, 90 bytes (0x5a)
+0000: Set-Cookie: PHPSESSID=kanq3o51khvdtlae8u1kcqigvv; path=/; secure
+0040: ; HttpOnly; SameSite=Lax
+<= Recv header, 38 bytes (0x26)
+0000: Server: Apache/2.4.71 (Amazon Linux)
+<= Recv header, 40 bytes (0x28)
+0000: Expires: Thu, 19 Nov 1981 08:52:00 GMT
+<= Recv header, 18 bytes (0x12)
+0000: Pragma: no-cache
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 29 bytes (0x1d)
+0000: X-Frame-Options: SAMEORIGIN
+<= Recv header, 50 bytes (0x32)
+0000: Referrer-Policy: strict-origin-when-cross-origin
+<= Recv header, 122 bytes (0x7a)
+0000: Permissions-Policy: camera=(self "https://call.begad.ae"), micro
+0040: phone=(self "https://call.begad.ae"), geolocation=(self)
+<= Recv header, 32 bytes (0x20)
+0000: Access-Control-Allow-Origin: *
+<= Recv header, 45 bytes (0x2d)
+0000: Access-Control-Allow-Methods: POST, OPTIONS
+<= Recv header, 105 bytes (0x69)
+0000: Access-Control-Allow-Headers: Accept, Content-Type, Authorizatio
+0040: n, Mcp-Protocol-Version, Mcp-Session-Id
+<= Recv header, 49 bytes (0x31)
+0000: Access-Control-Expose-Headers: WWW-Authenticate
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 23 bytes (0x17)
+0000: X-Robots-Tag: noindex
+<= Recv header, 64 bytes (0x40)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains
+<= Recv header, 31 bytes (0x1f)
+0000: X-Cache: Miss from cloudfront
+<= Recv header, 71 bytes (0x47)
+0000: Via: 1.1 1483680de6fc9b7c243bc0610362f42a.cloudfront.net (CloudF
+0040: ront)
+<= Recv header, 24 bytes (0x18)
+0000: X-Amz-Cf-Pop: CMH68-P2
+<= Recv header, 30 bytes (0x1e)
+0000: Alt-Svc: h3=":443"; ma=86400
+<= Recv header, 71 bytes (0x47)
+0000: X-Amz-Cf-Id: QYYnquH6fPHmKrLEqLU7mpkUfDLmSx1A8OBRgTUZ8gkEbm3x4J9
+0040: 9Ng==
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 7176 bytes (0x1c08)
+0000: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"search_produ
+0040: cts","title":"Search products","description":"Search Begad's cat
+0080: alogue with the store's own search (English or Arabic, synonyms,
+00c0:  spelling fixes). Returns products with price in AED (VAT includ
+0100: ed), running deal, stock, rating, seller, image, product URL and
+0140:  a one-item cart link. Use filters instead of putting prices or 
+0180: brands in the query when you can.","inputSchema":{"type":"object
+01c0: ","properties":{"query":{"type":"string","description":"What the
+0200:  person is looking for, e.g. \"wireless earbuds\", \"........ ..
+0240: ........\", \"iphone 15 case\"."},"category":{"type":"string","d
+0280: escription":"Category slug, id or name from list_categories. Inc
+02c0: ludes its subcategories."},"brand":{"type":"string","description
+0300: ":"Brand slug or name from list_brands."},"store":{"type":"strin
+0340: g","description":"Seller store id or name from get_store."},"min
+0380: _price":{"type":"number","description":"Minimum price in AED."},
+03c0: "max_price":{"type":"number","description":"Maximum price in AED
+0400: ."},"on_sale":{"type":"boolean","description":"Only discounted p
+0440: roducts."},"include_out_of_stock":{"type":"boolean","description
+0480: ":"Also return products that are out of stock (default false)."}
+04c0: ,"sort":{"type":"string","enum":["relevance","price_low","price_
+0500: high","newest","biggest_discount"]},"limit":{"type":"integer","m
+0540: inimum":1,"maximum":20,"description":"Default 10."},"offset":{"t
+0580: ype":"integer","minimum":0,"description":"For the next page."},"
+05c0: language":{"type":"string","enum":["en","ar"],"description":"Lan
+0600: guage of product links and names. Defaults to Arabic for an Arab
+0640: ic query, otherwise English."}}},"annotations":{"readOnlyHint":t
+0680: rue,"destructiveHint":false,"openWorldHint":false}},{"name":"get
+06c0: _product","title":"Product details","description":"Full details 
+0700: of one product: description, all photos, options (size, colour),
+0740:  stock, seller, delivery, returns, warranty and recent reviews."
+0780: ,"inputSchema":{"type":"object","required":["product"],"properti
+07c0: es":{"product":{"type":"string","description":"Product id, slug,
+0800:  SKU or begad.ae product URL."},"language":{"type":"string","enu
+0840: m":["en","ar"],"description":"Language of product links and name
+0880: s. Defaults to Arabic for an Arabic query, otherwise English."}}
+08c0: },"annotations":{"readOnlyHint":true,"destructiveHint":false,"op
+0900: enWorldHint":false}},{"name":"compare_products","title":"Compare
+0940:  products","description":"Side-by-side details for 2 to 5 produc
+0980: ts, and which in-stock one is cheapest.","inputSchema":{"type":"
+09c0: object","required":["products"],"properties":{"products":{"type"
+0a00: :"array","minItems":2,"maxItems":5,"items":{"type":"string"},"de
+0a40: scription":"Product ids, slugs or URLs."},"language":{"type":"st
+0a80: ring","enum":["en","ar"],"description":"Language of product link
+0ac0: s and names. Defaults to Arabic for an Arabic query, otherwise E
+0b00: nglish."}}},"annotations":{"readOnlyHint":true,"destructiveHint"
+0b40: :false,"openWorldHint":false}},{"name":"list_categories","title"
+0b80: :"Browse categories","description":"Begad's departments, or the 
+0bc0: subcategories of one, with slugs and product counts. Use the slu
+0c00: g as search_products.category.","inputSchema":{"type":"object","
+0c40: properties":{"parent":{"type":"string","description":"Category s
+0c80: lug, id or name. Leave out for the top-level departments."}}},"a
+0cc0: nnotations":{"readOnlyHint":true,"destructiveHint":false,"openWo
+0d00: rldHint":false}},{"name":"list_brands","title":"Find brands","de
+0d40: scription":"Brands with products in stock, most products first, 
+0d80: optionally filtered by name.","inputSchema":{"type":"object","pr
+0dc0: operties":{"query":{"type":"string","description":"Part of a bra
+0e00: nd name."},"limit":{"type":"integer","minimum":1,"maximum":100}}
+0e40: },"annotations":{"readOnlyHint":true,"destructiveHint":false,"op
+0e80: enWorldHint":false}},{"name":"list_deals","title":"Today's deals
+0ec0: ","description":"Deal campaigns running now with their end time,
+0f00:  and the biggest discounts in stock.","inputSchema":{"type":"obj
+0f40: ect","properties":{"limit":{"type":"integer","minimum":1,"maximu
+0f80: m":30},"language":{"type":"string","enum":["en","ar"],"descripti
+0fc0: on":"Language of product links and names. Defaults to Arabic for
+1000:  an Arabic query, otherwise English."}}},"annotations":{"readOnl
+1040: yHint":true,"destructiveHint":false,"openWorldHint":false}},{"na
+1080: me":"get_store","title":"Seller stores","description":"One selle
+10c0: r store (description, verified brand, popular products), or the 
+1100: list of stores when store is left out.","inputSchema":{"type":"o
+1140: bject","properties":{"store":{"type":"string","description":"Sto
+1180: re id, name or begad.ae/store URL."},"language":{"type":"string"
+11c0: ,"enum":["en","ar"],"description":"Language of product links and
+1200:  names. Defaults to Arabic for an Arabic query, otherwise Englis
+1240: h."}}},"annotations":{"readOnlyHint":true,"destructiveHint":fals
+1280: e,"openWorldHint":false}},{"name":"get_delivery_options","title"
+12c0: :"Delivery fee and time","description":"Delivery fee, free-deliv
+1300: ery threshold, delivery time and payment methods for a set of pr
+1340: oducts to an emirate. Tells you when a seller does not deliver t
+1380: o that place.","inputSchema":{"type":"object","required":["items
+13c0: "],"properties":{"items":{"type":"array","items":{"type":"object
+1400: ","required":["product_id"],"properties":{"product_id":{"type":[
+1440: "integer","string"]},"quantity":{"type":"integer","minimum":1,"m
+1480: aximum":50}}}},"emirate":{"type":"string","enum":["Abu Dhabi","D
+14c0: ubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujair
+1500: ah"]},"area":{"type":"string","description":"City or area, e.g. 
+1540: \"Al Ain\", \"Jumeirah\". Optional."}}},"annotations":{"readOnly
+1580: Hint":true,"destructiveHint":false,"openWorldHint":false}},{"nam
+15c0: e":"track_shipment","title":"Track a shipment","description":"De
+1600: livery status and history of a Begad shipment number (SHP-...)."
+1640: ,"inputSchema":{"type":"object","required":["shipment_number"],"
+1680: properties":{"shipment_number":{"type":"string"}}},"annotations"
+16c0: :{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":fa
+1700: lse,"idempotentHint":true}},{"name":"get_store_policies","title"
+1740: :"Delivery, payment and returns","description":"How delivery, pa
+1780: yment, returns and the lowest-price promise work at Begad, with 
+17c0: links to the full policies.","inputSchema":{"type":"object","pro
+1800: perties":{"language":{"type":"string","enum":["en","ar"],"descri
+1840: ption":"Language of product links and names. Defaults to Arabic 
+1880: for an Arabic query, otherwise English."}}},"annotations":{"read
+18c0: OnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{
+1900: "name":"create_cart","title":"Prepare a cart","description":"Che
+1940: ck products and quantities and return a cart link. When the pers
+1980: on opens it the items go into their own Begad cart and they chec
+19c0: k out there. Never places an order or takes payment.","inputSche
+1a00: ma":{"type":"object","required":["items"],"properties":{"items":
+1a40: {"type":"array","minItems":1,"maxItems":30,"items":{"type":"obje
+1a80: ct","required":["product_id"],"properties":{"product_id":{"type"
+1ac0: :["integer","string"]},"quantity":{"type":"integer","minimum":1,
+1b00: "maximum":50}}}},"language":{"type":"string","enum":["en","ar"],
+1b40: "description":"Language of product links and names. Defaults to 
+1b80: Arabic for an Arabic query, otherwise English."}}},"annotations"
+1bc0: :{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":fa
+1c00: lse}}]}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

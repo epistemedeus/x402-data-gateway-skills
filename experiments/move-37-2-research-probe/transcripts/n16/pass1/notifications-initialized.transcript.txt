@@ -1,0 +1,62 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 110
+# curl_exit: 0
+# curl_writeout: 202 0
+# url: https://48.brainy.ae/mcp
+# phase: notifications-initialized
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /mcp HTTP/1.1
+Host: 48.brainy.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 202 Accepted
+Connection: close
+Content-Length: 0
+Access-Control-Allow-Headers: Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version
+Access-Control-Allow-Methods: POST, OPTIONS
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Content-Type: text/html
+Mcp-Protocol-Version: 2025-03-26
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Google Frontend
+Strict-Transport-Security: max-age=31556926
+X-Cloud-Trace-Context: 6004196bd6765572ac3c1b777275668a
+X-Content-Type-Options: nosniff
+X-Country-Code: US
+X-Frame-Options: SAMEORIGIN
+Accept-Ranges: bytes
+Date: Wed, 02 Dec 2026 20:23:58 GMT
+X-Served-By: cache-cmh1290070-CMH
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1796243039.871683,VS0,VE78
+Vary: cookie,authorization, x-fh-requested-host, accept-encoding
+alt-svc: h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+
+
+
+##### RESPONSE_BODY
+
+
+##### BODY_SHA256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### BODY_BYTES
+0
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

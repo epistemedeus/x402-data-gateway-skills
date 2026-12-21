@@ -1,0 +1,72 @@
+{
+  "n": 48,
+  "url": "https://x402.clashofcoins.com/x402/cheap-health",
+  "kind": "x402",
+  "name": "Low-cost gateway health probe for real x402 settlement checks",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:02Z",
+  "get": {
+    "phase": "get",
+    "url": "https://x402.clashofcoins.com/x402/cheap-health",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:02Z",
+    "elapsed_ms": 260,
+    "curl_exit": 0,
+    "curl_writeout": "402 2333",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 3913,
+    "body_bytes": 2333,
+    "body_sha256": "dfa9f2ba8b54eaf67391a7d07776d5bbc41bc8afe626873e6cc6505ecd8a3766",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 2160,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.clashofcoins.com/x402/cheap-health",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://x402.clashofcoins.com/x402/cheap-health",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x8b29DABD6fBb5A09DAcbC7978eaed66A8540721d",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [
+      "PAYMENT-REQUIRED, PAYMENT-RESPONSE, EXTENSION-RESPONSES, X-PAYMENT-RESPONSE, Payment-Receipt, WWW-Authenticate, X-FLOW-ID, Content-Type"
+    ],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

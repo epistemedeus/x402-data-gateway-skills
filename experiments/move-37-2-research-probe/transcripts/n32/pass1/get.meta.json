@@ -1,0 +1,16 @@
+{
+  "phase": "get",
+  "url": "https://x402.tbs-digital.com/weather/current",
+  "method": "GET",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "elapsed_ms": 413,
+  "curl_exit": 0,
+  "curl_writeout": "402 5214",
+  "stderr": "",
+  "status_line": "HTTP/1.1 402 Payment Required",
+  "status": 402,
+  "header_bytes": 8036,
+  "body_bytes": 5214,
+  "body_sha256": "39adc7c7e640bd042b188bcf1ebd7dd4c3d2f5a859b3fd59b336e57c1d0139d1",
+  "content_type": "application/json; charset=utf-8"
+}

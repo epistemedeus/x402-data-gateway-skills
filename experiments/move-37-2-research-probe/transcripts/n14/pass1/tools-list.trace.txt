@@ -1,0 +1,431 @@
+== Info: Host tax.brainy.ae:443 was resolved.
+== Info: IPv6: 2607:f8b0:4023:142b::79
+== Info: IPv4: 173.194.46.121
+== Info:   Trying 173.194.46.121:443...
+== Info: Connected to tax.brainy.ae (173.194.46.121) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ......$.......R.Zw.E.~..)e.......b..c. .g.....=l.Z'...c..&...U.q
+0040: .'.M.\..>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........tax.brainy.ae...............................
+00c0: ..........http/1.1.........1.....*.(............................
+0100: .............+........-.....3.&.$... |.....q.........N.l.?......
+0140: U...$...........................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..Q..y.x...nK....[.'......z.q....] .g.....=l.Z'...c..&...U.q
+0040: .'.M.\.......3.$... h_...Tj/.Z......%%...(.<.........+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 21 bytes (0x15)
+0000: .............http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 3987 bytes (0xf93)
+0000: ...........0...0.................g..sW..@..0...*.H........0;1.0.
+0040: ..U....US1.0...U....Google Trust Services1.0...U....WR30...26102
+0080: 5100652Z..270123105744Z0.1.0...U....tax.brainy.ae0.."0...*.H....
+00c0: .........0..........s.B...I.'!-........T...R.X..&..."z.....M../.
+0100: ..Xl..x~hM.#p.zTjZ.Qh.Af.`9.....8....A.v..uZ......`....|.A.A....
+0140: W.....C..m...S...?...;N...._.#.=...q.@.r..,.f..z....487.l..Pt...
+0180: ..k.M..."..R.....pK~@..o.'..?.........|.9..u5{6...n...oaOCc<..4.
+01c0: ...<FS].......|:..........#0...0...U...........0...U.%..0...+...
+0200: ....0...U.......0.0...U.......t.W...3.k..|.z.....0...U.#..0.....
+0240: ......<Mc.P1$..#.#05..+........)0'0%..+.....0...http://i.pki.goo
+0280: g/wr3.crt0...U....0...tax.brainy.ae0...U. ..0.0...g.....06..U...
+02c0: /0-0+.).'.%http://c.pki.goog/wr3/1g73fxQ7SNA.crl0.....+.....y...
+0300: .........u...]..-.u.HUx./q..n.9})|...{.........r........F0D. zJh
+0340: h"K=.-6......b.Q.........y..`. h.'.H..P..J.l.\#.+..4..|\.@}..e..
+0380: }....k......I...U...O.0.q.x...........r..........N<'...F0D. .R..
+03c0: 7Pd....[....~......ii8.9.W... f..6..@...F.../".../..~....;.\.~0.
+0400: ..*.H.............z.S.35.........hcs.Az....d...l.e].G.h.....l...
+0440: H.C.......j..on....L...Q...Ag!..[D.......B.&.U?.`.zb..U8..B[".W.
+0480: ...J\.'..`......Y..e-.."...0q..W.y.h.........Z....Pv/f..n....W..
+04c0: vX$<...w...[.).o3..._IS....<.}.c....!...u.......S`.........ui...
+0500: C...},.K...?.]9I.C.....0...0...............h.:."....KZ0...*.H...
+0540: .....0G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U.
+0580: ...GTS Root R10...231213090000Z..290220140000Z0;1.0...U....US1.0
+05c0: ...U....Google Trust Services1.0...U....WR30.."0...*.H..........
+0600: ...0.........4u...r.....o.....5......4l..z.......|.T..y.....|...
+0640: 8..^.3.F.oF..7c.....N2.{.#...{IC...W.Sx....T.|...TE....Y.......O
+0680: F+b^.:.*.#......^.q.}..#}.R.4......LY_..O.u...0F.......g.?T.'e..
+06c0: .J,./e_..\...A[.L?...}..<S*....w.CJ...H...c.%k.r..Eo.i...xL1....
+0700: .s.....r............0..0...U...........0...U.%..0...+.........+.
+0740: ......0...U.......0.......0...U..............<Mc.P1$..#.#0...U.#
+0780: ..0.....+&q.+H'./Rf,....q>04..+........(0&0$..+.....0...http://i
+07c0: .pki.goog/r1.crt0+..U...$0"0 ......http://c.pki.goog/r/r1.crl0..
+0800: .U. ..0.0...g.....0...*.H...............C..3H..o%......(....3*..
+0840: .....U...v...o.,8.<.S.j\):..=.y......U...=.....7..d...,.`I..6.>.
+0880: Z.j..^..'&hv.o|k.....85....a.=...?.Lf...o..z._bah...^../....p.*3
+08c0: SE+.8...DX.....~.I.[H.O..n..kS.n~.jF..C...@2.:2..._2SZ.F.U`.@=..
+0900: .....m.........:2...J...f..s.g/..1M.\.m....,R...r.......<...ZZ..
+0940: ...2Ty.\.......O.......a2.S..&.....-..Uk[KR\..2.u...0.g...kvl.J.
+0980: ...72....Ag5p...v.a......b.C..r.PH.5.p...y...p......6.hq.g..Ph:.
+09c0: 9..?6z.....2..5.n1..yK...9....^L..........._)Y.........VpZk."..g
+0a00: ..n....U3~..Nm'.o.%..Kc*...6...xe.........f0..b0..J.......w..l.6
+0a40: ...!...X..0...*.H........0W1.0...U....BE1.0...U....GlobalSign nv
+0a80: -sa1.0...U....Root CA1.0...U....GlobalSign Root CA0...2006190000
+0ac0: 42Z..280128000042Z0G1.0...U....US1"0 ..U....Google Trust Service
+0b00: s LLC1.0...U....GTS Root R10.."0...*.H.............0............
+0b40: ...w.;...>...@<....}2..q........j.....K.+...................^..R
+0b80: ..#'....c...~..^.h...ZG.M.3.N.....lK......d)%#....=.`.......H.M.
+0bc0: .z.....Y........1.......ml....~&.E.=.y..(...&......<h.S..:.+....
+0c00: .z..u....Vd..Oh.=......@..\....5l..P...L... .3.R..2.).%*.H.r..d.
+0c40: ..........8f..c...x.{\w.v......y.W..&..............U.....K)...2%
+0c80: N*.eD.....I...|..@{.C..l..}...L......K.....E.v..@+.S....;......1
+0cc0: ..w.o{>...".....2..c.Qr.]....)h3.:f...&...Wex'.^I.......!.......
+0d00: .....lH<@.~.Z.V<.....K.9K..?.U.n$..q..........A...=:..z.7.......
+0d40: ....80..40...U...........0...U.......0....0...U........+&q.+H'./
+0d80: Rf,....q>0...U.#..0...`{f.E....P/}..4....K0`..+........T0R0%..+.
+0dc0: ....0...http://ocsp.pki.goog/gsr10)..+.....0...http://pki.goog/g
+0e00: sr1/gsr1.crt02..U...+0)0'.%.#.!http://crl.pki.goog/gsr1/gsr1.crl
+0e40: 0;..U. .4020...g.....0...g.....0...+.....y....0...+.....y....0..
+0e80: .*.H.............4...(...v..1z!..R>..t.A..=5......\_...|......W.
+0ec0: &o[..Fh.7okz...7.%Q..h...I.Z...#...+.....Ij.u.......XHW.5.....o.
+0f00: .o.......*..Ni..-.h..+s....".7..f.I..U.g.2..&.p.=.gm=|.4..2..n.j
+0f40: o.....K.;..7..D.~.l..F.....!.f...Ul.)...f[.wIH(....3rS..5.b..$..
+0f80: .9..~*A.R.......?..
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 264 bytes (0x108)
+0000: ...........#..H..g[4\. .....{...O..eh.)1.I@s...h.aD..}.d...j....
+0040: ......=....._ ..W."J.)...u.....................+.sV......D.a%&..
+0080: ]......E.0.T)...A..?.PG..u.l...k.'..."T...pWs....q.....%...&I.#.
+00c0: .....f.........0}.....-.(Ae..U....`.6..*jd..EjO.X.j..d.......hku
+0100: .x}.....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0..K[Q.Y.aj.?...u.Ym.....R...i.:`9....;.iV9.C.D#M
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0..X.T.2."q..;.;......p~.IQ..<|".......p.".c.....
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=tax.brainy.ae
+== Info:  start date: Oct 25 10:06:52 2026 GMT
+== Info:  expire date: Jan 23 10:57:44 2027 GMT
+== Info:  subjectAltName: host "tax.brainy.ae" matched cert's "tax.brainy.ae"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WR3
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+== Info:   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....T
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 265 bytes (0x109)
+0000: POST /mcp HTTP/1.1
+0014: Host: tax.brainy.ae
+0029: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0069: ic.io)
+0071: Connection: close
+0084: Content-Type: application/json
+00a4: Accept: application/json, text/event-stream
+00d1: MCP-Protocol-Version: 2025-03-26
+00f3: Content-Length: 58
+0107: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 2045 bytes (0x7fd)
+0000: content-security-policy: default-src 'self'; script-src 'self' '
+0040: sha256-UZG18cSey6uJZBoMaAVfZatzRBBnazzK+lL2nHHASaI=' 'sha256-40d
+0080: 9M9ES7tykIDykkv9Z21+3LSKHdFiSqwj2B4c1nDs=' 'sha256-ViM3waaXjJcTo
+00c0: dYFmYe+Q1umkLE5x0uFgpr51CPe5lI=' 'sha256-d8I1YyPo0pQJBT0ON5qKzpf
+0100: aBMcY0B4dZA3V7LA4A3w=' 'sha256-EH6zHn7Ce4VgmWmxJFLADjBazDE0baLAA
+0140: l4QlRs7YLs=' 'sha256-6GFMzKJ/c1FBEMTI1gvKlAUWibipCWqWDspwE9N48kI
+0180: =' 'sha256-6ai8xBMAdZ3RPNPs2tUXZ9kKZc45F7TEEoT82gMJB9M=' 'sha256
+01c0: -uB4TZtoa0hOVWT94cWpvYXnGWecWMGVLAWczwnPAnh0=' 'sha256-tJyKFR7xw
+0200: 91nD91Mnun14wvmh7WW95DrRzMgo3/epW8=' 'sha256-RIYyVmEH/qoqvTTw1J3
+0240: eak+Y2SgBQVnfmNtJUoQ/wCE=' 'sha256-l1S/YbQHaNXAnIqwgBf6NnBllro5L
+0280: RfHK5J4HVDDUcE=' 'sha256-ko6FgDlbPBokVOIwfTNUvZJ1yZtflLA0wbreOcb
+02c0: t8jw=' 'sha256-cwK7NkyyePrpAHs2UgALLdS8/pu4ZK60csiR7wDKM0U=' 'sh
+0300: a256-abFzBToI0r6mZlgwV7x/HGwooCus4WAW+pw9hQDrmQk=' 'sha256-9VQNU
+0340: f3VedAV4pjuc6+QYX4kMhBuJrcX/41OrUV9FuA=' 'sha256-Bn390scMuYv5Bi5
+0380: g5iXvLEqyefcvctCGDexlmSLzlmg=' 'sha256-NlNzEEPQ/SdnL9lgHpbeF1LTi
+03c0: lGrcX9U1Q/ArmXlAys=' 'sha256-QYTLhJfBs+Zc7PsoaSj4HSmj9cI9AyF0G3X
+0400: 9QZBJFKA=' 'sha256-Jb2+auV8ziKKhCJz7MaZiSVGTpZNCTo47xpUfHnHrbM='
+0440:  'sha256-gGm2E6jBamNGu7UXHOSjpPha2QnVooLfpaftJ/tTqdo=' 'sha256-Z
+0480: 0uGUL0tx0p1SCT33JraDUF1xxSs+YnubqWN6xiGkFU=' 'sha256-0Iw+hWQPlal
+04c0: kEl6ZpcxIPznohJ5TnyvQUQypSDcJEMQ=' 'sha256-Q/RPb9Baw+KFA20I5ojPJ
+0500: tbgdw2CxmlyvwG46UxO2OA=' 'sha256-HukSLZNXsL8iEunaxIJpAdO60E7giOU
+0540: 7PjY1lRFw6Ks=' 'sha256-eCx+mbl8oZHPH1oaT4bJoS7XMPm+/FeUzr3gUTEKC
+0580: Y8=' 'sha256-hjWSmRpy1vQxFfHw5KAngQ5vdgmBANekAwmdYjQJSXM=' 'sha2
+05c0: 56-oTbi45Hhft5DZHqY1hw8hXuTG5RvzdrMIKySmk5UmTU=' 'sha256-+fw9/w8
+0600: bfneS40i4oIikQBnd9DJjizFnZUOTUCUills=' 'sha256-ycf7SWG5YBXYblXwH
+0640: L50vS/Xkn3/vhqgLhUPzgHmOeA=' 'sha256-htnxyI6Jv5ZI6p1eqLVk6dKUnYR
+0680: OvPmCLxMC+i7RYAw=' 'sha256-6TH9+wTmYIv2KF97A/BAV1Kta5PtR97QsUClH
+06c0: DED4eM=' 'sha256-pkZdxGX76txkXBRHL5ZlxbnnPW0LSQrDCCL44TgNWhQ=' '
+0700: sha256-gK39qISdyePL4CmlPz7g84VrHIGnOGcm9nFql63o9Uc='; style-src 
+0740: 'self'; connect-src 'self'; frame-src 'self' blob:; img-src 'sel
+0780: f' data:; media-src 'self'; font-src 'self'; object-src 'none'; 
+07c0: base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 30 bytes (0x1e)
+0000: referrer-policy: same-origin
+<= Recv header, 74 bytes (0x4a)
+0000: permissions-policy: camera=(), microphone=(), geolocation=(), pa
+0040: yment=()
+<= Recv header, 23 bytes (0x17)
+0000: x-frame-options: DENY
+<= Recv header, 64 bytes (0x40)
+0000: strict-transport-security: max-age=31536000; includeSubDomains
+<= Recv header, 33 bytes (0x21)
+0000: x-robots-tag: noindex, nofollow
+<= Recv header, 25 bytes (0x19)
+0000: cache-control: no-store
+<= Recv header, 32 bytes (0x20)
+0000: content-type: application/json
+<= Recv header, 57 bytes (0x39)
+0000: x-cloud-trace-context: 5dd67820291fa54595cdd6a66864b18c
+<= Recv header, 37 bytes (0x25)
+0000: date: Wed, 02 Dec 2026 20:23:58 GMT
+<= Recv header, 25 bytes (0x19)
+0000: server: Google Frontend
+<= Recv header, 23 bytes (0x17)
+0000: Content-Length: 10679
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 2539 bytes (0x9eb)
+0000: {"result":{"tools":[{"name":"uae_einvoicing_dates","title":"UAE 
+0040: E-Invoicing Mandatory Dates","description":"Compute UAE Accredit
+0080: ed Service Provider (ASP) appointment and mandatory e-invoicing 
+00c0: go-live dates from annual gross revenue and entity type (MD 243/
+0100: 2025, MD 244/2025, MD 66/2026, MD 197/2026, CD 173/2026).","inpu
+0140: tSchema":{"$schema":"http://json-schema.org/draft-07/schema#","t
+0180: ype":"object","properties":{"annual_revenue_aed":{"type":"number
+01c0: ","minimum":0,"description":"Total annual gross revenue in AED. 
+0200: Required unless government_entity is true, or b2c_only is true w
+0240: ith receives_b2b set to false. Mixed and in-scope B2C-only busin
+0280: esses must include B2C revenue."},"b2c_only":{"type":"boolean","
+02c0: description":"True only if all sales of the business are exclusi
+0300: vely B2C (MD 244/2025 art. 5(2)). Combine with receives_b2b to i
+0340: ndicate whether the business receives B2B supplies."},"receives_
+0380: b2b":{"type":"boolean","description":"Optional for b2c_only busi
+03c0: nesses: true if the business buys goods or services from other b
+0400: usinesses (receives B2B supplies); false only if it makes exclus
+0440: ively B2C sales and receives no B2B supplies. When omitted or tr
+0480: ue, B2C-only sellers follow the prudent in-scope path per the FT
+04c0: A e-invoicing FAQ (page updated 17 November 2026); MD 244/2025 a
+0500: rt. 5(2) remains the legal text."},"government_entity":{"type":"
+0540: boolean","description":"True if the entity is a UAE Government E
+0580: ntity under MD 244/2025 art. 5(1)(c)."}},"additionalProperties":
+05c0: false},"annotations":{"readOnlyHint":true,"destructiveHint":fals
+0600: e,"idempotentHint":true,"openWorldHint":false},"execution":{"tas
+0640: kSupport":"forbidden"}},{"name":"uae_tax_calendar","title":"UAE 
+0680: Business Tax Calendar","description":"Generate a 12-month UAE bu
+06c0: siness tax calendar (Corporate Tax return and first-period waive
+0700: r deadlines, VAT201 deadlines with federal weekend shifts, Small
+0740:  Business Relief assessment, QFZP notices and e-invoicing dates)
+0780:  from a minimal synthetic profile.","inputSchema":{"$schema":"ht
+07c0: tp://json-schema.org/draft-07/schema#","type":"object","properti
+0800: es":{"financial_year_end":{"type":"object","properties":{"day":{
+0840: "type":"integer","minimum":1,"maximum":31,"description":"Financi
+0880: al year-end calendar day (1-31)."},"month":{"type":"integer","mi
+08c0: nimum":1,"maximum":12,"description":"Financial year-end calendar
+0900:  month (1-12)."}},"required":["day","month"],"additionalProperti
+0940: es":false,"description":"Annual financial year-end day and month
+0980:  (for example, { day: 31, month: 12 })."},"annual_revenue_aed":{
+09c0: "type":"number","minimum":0,"description":"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....&
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1557 bytes (0x615)
+0000: Annual gross revenue in AED for the evaluated period."},"referen
+0040: ce_date":{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","de
+0080: scription":"Optional reference date (YYYY-MM-DD) anchoring the 1
+00c0: 2-month calendar window [reference_date, +12 months). Defaults t
+0100: o today UTC."},"incorporation_date":{"type":"string","pattern":"
+0140: ^\\d{4}-\\d{2}-\\d{2}$","description":"Optional incorporation da
+0180: te (YYYY-MM-DD)."},"first_ct_period":{"type":"boolean","descript
+01c0: ion":"True if the entity is still in its first Corporate Tax per
+0200: iod."},"first_ct_period_end":{"type":"string","pattern":"^\\d{4}
+0240: -\\d{2}-\\d{2}$","description":"Explicit end date (YYYY-MM-DD) o
+0280: f the first Corporate Tax period, if known."},"vat":{"type":"obj
+02c0: ect","properties":{"registered":{"type":"boolean","description":
+0300: "True if registered for UAE VAT."},"period_type":{"type":"string
+0340: ","enum":["monthly","quarterly"],"description":"FTA-assigned sta
+0380: ndard VAT return schedule (required when registered is true)."},
+03c0: "quarter_end_months":{"minItems":4,"maxItems":4,"type":"array","
+0400: items":{"type":"integer","minimum":1,"maximum":12,"description":
+0440: "Quarter-end calendar month (1-12)."},"description":"Four distin
+0480: ct quarter-end months spaced 3 months apart (for example [3, 6, 
+04c0: 9, 12]), required when period_type is quarterly."},"start_date":
+0500: {"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","description
+0540: ":"Optional VAT registration effective start date (YYYY-MM-DD)."
+0580: }},"required":["registered"],"additionalProperties":false,"descr
+05c0: iption":"Optional UAE VAT registration schedule."},"is_qfzp":{"t
+0600: ype":"boolean","descr
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1408 bytes (0x580)
+0000: iption":"True if confirmed Qualifying Free Zone Person; false if
+0040:  confirmed not."},"intends_qfzp":{"type":"boolean","description"
+0080: :"True if considering Qualifying Free Zone Person election/statu
+00c0: s."},"uae_resident":{"type":"boolean","description":"True if UAE
+0100:  Resident Person for Corporate Tax; false if Non-Resident."},"ex
+0140: cluded_mne_group":{"type":"boolean","description":"True if membe
+0180: r of a Multinational Enterprise Group excluded from Small Busine
+01c0: ss Relief."},"artificial_separation":{"type":"boolean","descript
+0200: ion":"True if artificial separation of business activities appli
+0240: es under MD 73/2023."},"prior_revenues_aed":{"maxItems":10,"type
+0280: ":"array","items":{"type":"number","minimum":0,"description":"Pr
+02c0: ior tax-period gross revenue in AED."},"description":"Optional g
+0300: ross revenues (AED) of relevant prior tax periods for Small Busi
+0340: ness Relief evaluation."},"sbr_period_start":{"type":"string","p
+0380: attern":"^\\d{4}-\\d{2}-\\d{2}$","description":"Optional explici
+03c0: t start date (YYYY-MM-DD) of the evaluated SBR period."},"sbr_pe
+0400: riod_end":{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","d
+0440: escription":"Optional explicit end date (YYYY-MM-DD) of the eval
+0480: uated SBR period."},"b2c_only":{"type":"boolean","description":"
+04c0: True only if the business engages exclusively in B2C sales."},"r
+0500: eceives_b2b":{"type":"boolean","description":"Optional for b2c_o
+0540: nly businesses: false only if the business makes exclusively B2C
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1408 bytes (0x580)
+0000:  sales and receives no B2B supplies; true or omitted follows the
+0040:  prudent in-scope path per the FTA e-invoicing FAQ (updated 17 N
+0080: ovember 2026)."},"government_entity":{"type":"boolean","descript
+00c0: ion":"True if the entity is a UAE Government Entity."}},"require
+0100: d":["financial_year_end","annual_revenue_aed"],"additionalProper
+0140: ties":false},"annotations":{"readOnlyHint":true,"destructiveHint
+0180: ":false,"idempotentHint":true,"openWorldHint":false},"execution"
+01c0: :{"taskSupport":"forbidden"}},{"name":"uae_einvoicing_penalty_es
+0200: timate","title":"UAE E-Invoicing Implementation Penalty Estimato
+0240: r (Annex Item 1)","description":"Estimate UAE e-invoicing implem
+0280: entation administrative penalties under Cabinet Decision No. 173
+02c0:  of 2026, Annex item 1 (initial AED 5,000 plus AED 5,000 per con
+0300: tinuing month or part-month, with AED 50,000 rolling 12-month ca
+0340: lendar cap), returning full notices (avisos) and out-of-scope re
+0380: asons (fueraDeAlcance).","inputSchema":{"$schema":"http://json-s
+03c0: chema.org/draft-07/schema#","type":"object","properties":{"viola
+0400: tion_date":{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","
+0440: description":"Date (YYYY-MM-DD) of the initial e-invoicing imple
+0480: mentation breach under Cabinet Decision No. 173 of 2026, Annex i
+04c0: tem 1."},"compliance_date":{"type":"string","pattern":"^\\d{4}-\
+0500: \d{2}-\\d{2}$","description":"Optional date (YYYY-MM-DD) on whic
+0540: h compliance was achieved. Omit if non-compliance is still ongoi
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1280 bytes (0x500)
+0000: ng as of reference_date."},"reference_date":{"type":"string","pa
+0040: ttern":"^\\d{4}-\\d{2}-\\d{2}$","description":"Optional referenc
+0080: e date (YYYY-MM-DD) used as cut-off when compliance_date is omit
+00c0: ted. Defaults to today UTC."}},"required":["violation_date"],"ad
+0100: ditionalProperties":false},"annotations":{"readOnlyHint":true,"d
+0140: estructiveHint":false,"idempotentHint":true,"openWorldHint":fals
+0180: e},"execution":{"taskSupport":"forbidden"}},{"name":"uae_vat_cre
+01c0: dit_expiry","title":"UAE Excess VAT Credit Expiry & Transitional
+0200:  Window Check","description":"Calculate the ordinary 5-year VAT 
+0240: credit deadline and the 31 December 2026 transitional refund or 
+0280: tax/penalty settlement window from the end dates of the original
+02c0:  credit-generating VAT periods (no amounts accepted).","inputSch
+0300: ema":{"$schema":"http://json-schema.org/draft-07/schema#","type"
+0340: :"object","properties":{"period_closes":{"minItems":1,"maxItems"
+0380: :24,"type":"array","items":{"type":"string","pattern":"^\\d{4}-\
+03c0: \d{2}-\\d{2}$","description":"End date (YYYY-MM-DD) of the tax p
+0400: eriod that ORIGINALLY generated the excess VAT credit (not a car
+0440: ry-forward period)."},"description":"One or more original VAT cr
+0480: edit-generating period end dates (YYYY-MM-DD). No AED amounts ar
+04c0: e needed or accepted."}},"required":["period_closes"],"additiona
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1408 bytes (0x580)
+0000: lProperties":false},"annotations":{"readOnlyHint":true,"destruct
+0040: iveHint":false,"idempotentHint":true,"openWorldHint":false},"exe
+0080: cution":{"taskSupport":"forbidden"}},{"name":"uae_quick_tax_esti
+00c0: mate","title":"UAE Quick Corporate Tax & VAT Threshold Estimate"
+0100: ,"description":"Estimate UAE Corporate Tax (0% / 9% general band
+0140: s, Qualifying Free Zone Person rates, or natural-person AED 1,00
+0180: 0,000 business turnover threshold), potential Small Business Rel
+01c0: ief, and VAT registration status.","inputSchema":{"$schema":"htt
+0200: p://json-schema.org/draft-07/schema#","type":"object","propertie
+0240: s":{"entity_type":{"type":"string","enum":["company","qfzp","nat
+0280: ural_person"],"description":"Taxpayer profile type: standard UAE
+02c0:  company, Qualifying Free Zone Person (qfzp), or individual cond
+0300: ucting business (natural_person)."},"revenue_aed":{"type":"numbe
+0340: r","minimum":0,"description":"Gross revenue / business turnover 
+0380: in AED for the period (for natural_person, Gregorian calendar-ye
+03c0: ar business turnover excluding wage, personal investment and rea
+0400: l estate investment under CD 49/2023)."},"taxable_income_aed":{"
+0440: type":"number","minimum":0,"description":"Taxable Income in AED 
+0480: (required when entity_type is company or natural_person; omit fo
+04c0: r qfzp)."},"qualifying_income_aed":{"type":"number","minimum":0,
+0500: "description":"Qualifying Income in AED (required when entity_ty
+0540: pe is qfzp; omit otherwise)."},"non_qualifying_income_aed":{"typ
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....H
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1079 bytes (0x437)
+0000: e":"number","minimum":0,"description":"Taxable Income that is no
+0040: t Qualifying Income in AED (required when entity_type is qfzp; o
+0080: mit otherwise)."},"taxable_supplies_12m_aed":{"type":"number","m
+00c0: inimum":0,"description":"Optional value of taxable supplies and 
+0100: qualifying imports over the previous 12 months in AED, to check 
+0140: VAT registration thresholds."},"period_start":{"type":"string","
+0180: pattern":"^\\d{4}-\\d{2}-\\d{2}$","description":"Optional tax pe
+01c0: riod start date (YYYY-MM-DD). Defaults to Jan 1 of reference_dat
+0200: e year."},"period_end":{"type":"string","pattern":"^\\d{4}-\\d{2
+0240: }-\\d{2}$","description":"Optional tax period end date (YYYY-MM-
+0280: DD). Defaults to Dec 31 of reference_date year."},"reference_dat
+02c0: e":{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$","descript
+0300: ion":"Optional reference date (YYYY-MM-DD). Defaults to today UT
+0340: C."}},"required":["entity_type","revenue_aed"],"additionalProper
+0380: ties":false},"annotations":{"readOnlyHint":true,"destructiveHint
+03c0: ":false,"idempotentHint":true,"openWorldHint":false},"execution"
+0400: :{"taskSupport":"forbidden"}}]},"jsonrpc":"2.0","id":2}
+== Info: Closing connection
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

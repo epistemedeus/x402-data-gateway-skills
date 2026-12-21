@@ -1,0 +1,134 @@
+# move37-2 exact transcript
+# started_utc: 2026-12-02T20:23:58Z
+# elapsed_ms: 322
+# curl_exit: 0
+# curl_writeout: 200 3077
+# url: https://alexeysound.ae/agent.php
+# phase: tools-list
+# unpaid: yes
+# x_pilot_qa: absent
+# payment_signature: absent
+
+##### REQUEST
+POST /agent.php HTTP/1.1
+Host: alexeysound.ae
+User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorphic.io)
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2025-03-26
+Connection: close
+
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+
+##### CURL_STDERR
+
+
+##### RESPONSE_HEADERS
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 20:23:58 GMT
+Server: Apache
+X-Powered-By: PHP/8.5.13
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Headers: Content-Type, Mcp-Session-Id, Mcp-Protocol-Version
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Cache-Control: no-store, max-age=3600
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Strict-Transport-Security: max-age=31536000
+Expires: Wed, 02 Dec 2026 21:23:58 GMT
+Content-Type: application/json; charset=utf-8
+Vary: Accept-Encoding, x-is-ai-bot
+X-Varnish: 5095442317
+Age: 0
+Via: 1.1 webcache1 (Varnish/trunk)
+Content-Length: 3077
+Connection: close
+
+
+
+##### RESPONSE_BODY
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+        "tools": [
+            {
+                "name": "get_info",
+                "description": "Everything about Alexey Sound, a production sound mixer / location sound recordist in Dubai: services, price (from AED 2,500/day), kit, FAQ, credits, reviews, contacts.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {}
+                }
+            },
+            {
+                "name": "check_availability",
+                "description": "Availability is not published. Returns how to ask for given dates.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "dates": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "request_booking",
+                "description": "Send a booking request to Alexey for the client. It is NOT a confirmation: Alexey replies to the client personally. Ask the client for every required field first.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string",
+                            "description": "Client name"
+                        },
+                        "company": {
+                            "type": "string",
+                            "description": "Company / production"
+                        },
+                        "contact": {
+                            "type": "string",
+                            "description": "Email or phone of the client"
+                        },
+                        "dates": {
+                            "type": "string",
+                            "description": "Shooting dates (e.g. 2026-11-20, or 20–21 Nov 2026)"
+                        },
+                        "location": {
+                            "type": "string",
+                            "description": "City / venue"
+                        },
+                        "shoot_type": {
+                            "type": "string",
+                            "description": "Commercial, documentary, interview, corporate, podcast, film, TV…"
+                        },
+                        "people_on_camera": {
+                            "type": "string",
+                            "description": "How many people speak on camera"
+                        },
+                        "details": {
+                            "type": "string",
+                            "description": "Anything else: hours, crew, cameras, budget"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "contact",
+                        "dates",
+                        "location",
+                        "shoot_type"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+##### BODY_SHA256
+52cc6652d17a5b5a89b7194614e896091c9e97c8cd051bb1784c59028bc9d1f1
+##### BODY_BYTES
+3077
+##### BODY_TRUNCATED_IN_TRANSCRIPT
+no

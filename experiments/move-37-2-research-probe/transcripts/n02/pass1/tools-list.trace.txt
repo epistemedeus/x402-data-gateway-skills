@@ -1,0 +1,520 @@
+== Info: Host mizan.ac:443 was resolved.
+== Info: IPv6: 2606:4700::6812:1bd3, 2606:4700::6812:1ad3
+== Info: IPv4: 104.18.26.211, 104.18.27.211
+== Info:   Trying 104.18.26.211:443...
+== Info: Connected to mizan.ac (104.18.26.211) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: .......d.rI.<5E#..5C\^..&9.! ..m...... ..@...!.Y...`+.Q.........
+0040: ]....$9.>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........mizan.ac....................................
+00c0: .....http/1.1.........1.....*.(.................................
+0100: ........+........-.....3.&.$... ..../..H....B..K.z...W_X2....P.b
+0140: ................................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..-..........s..X....xB7...@1...e2 ..@...!.Y...`+.Q.........
+0040: ]....$9......3.$... ....p.8.........p.2.=8..tu.....H.+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2515 bytes (0x9d3)
+0000: ...........0...0..=.........{...x.8.e....R.0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26102921
+0080: 4255Z..270127224252Z0.1.0...U....mizan.ac0Y0...*.H.=....*.H.=...
+00c0: .B..b..$}.K.....va...&L.]K@...5..K..,.....P.......Uw.~....[X..]w
+0100: .......H0..D0...U...........0...U.%..0...+.......0...U.......0.0
+0140: ...U............SSz{......f5.:0...U.#..0....w.5g......{..y{...80
+0180: 5..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0;..U...40
+01c0: 2..mizan.ac..api-next.mizan.ac..*.api-next.mizan.ac0...U. ..0.0.
+0200: ..g.....06..U.../0-0+.).'.%http://c.pki.goog/we1/l3M3TJ_sWIo.crl
+0240: 0.....+.....y............v...h,...EiP.......2..L.....RJ..Y......
+0280: ........G0E. ].[m%.I..Z`n...%...k.5[...9.6h.1.!..lF.v.9...Y.ah.R
+02c0: ..5{.B......>..g.~.Ynl3...Yr.V.....Jv..=..;..8(.<.Y.............
+0300: ....k...G0E.!..P..M....m3..y-.a......evA.....r. o...`<.+...0.N..
+0340: ..GiJ..D..DMp.G"0...*.H.=....H.0E. 1.v.x..s...\....C....$....6u(
+0380: ....!......3......Q|.... M*...cM..X........0...0..%..........w.,
+03c0: "Jv.].....0...*.H.=...0G1.0...U....US1"0 ..U....Google Trust Ser
+0400: vices LLC1.0...U....GTS Root R40...231213090000Z..290220140000Z0
+0440: ;1.0...U....US1.0...U....Google Trust Services1.0...U....WE10Y0.
+0480: ..*.H.=....*.H.=....B..o.:.gWGL!..@.G].XG.@.\....7..|..K........
+04c0: .........Y.,&...&%....V...0..0...U...........0...U.%..0...+.....
+0500: ....+.......0...U.......0.......0...U.......w.5g......{..y{...80
+0540: ...U.#..0....L..t.I6.....>.j....04..+........(0&0$..+.....0...ht
+0580: tp://i.pki.goog/r4.crt0+..U...$0"0 ......http://c.pki.goog/r/r4.
+05c0: crl0...U. ..0.0...g.....0...*.H.=....h.0e.1....Q..C..u......@Az&
+0600: ....2-=....#H.R.>dy....,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.
+0640: ....}s..RAM..V....~0..z0..b.........0.3.C.....I=..0...*.H.......
+0680: .0W1.0...U....BE1.0...U....GlobalSign nv-sa1.0...U....Root CA1.0
+06c0: ...U....GlobalSign Root CA0...231115034321Z..280128000042Z0G1.0.
+0700: ..U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS Root
+0740:  R40v0...*.H.=....+...".b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s..
+0780: .0Z.<..|.@v;...G.*...js..r9.)...._^X.e...e......s..j/.........0.
+07c0: .0...U...........0...U.%..0...+.........+.......0...U.......0...
+0800: .0...U.......L..t.I6.....>.j....0...U.#..0...`{f.E....P/}..4....
+0840: K06..+........*0(0&..+.....0...http://i.pki.goog/gsr1.crt0-..U..
+0880: .&0$0". ....http://c.pki.goog/r/gsr1.crl0...U. ..0.0...g.....0..
+08c0: .*.H..............B........?c.....hH.9"s...N-.1......6...y.....j
+0900: .{.}.t..e.h*,,.B..q...-.k..n.}V.#XX.%...G... ........U.yu5,1[?e.
+0940: ...B.....^.....-G...c~....k.......gX......I.P[?:.%....\.yW.6...&
+0980: .........>..n..<..8.A..^S.>. W...?H......j#....?/....n..F...g.3&
+09c0: ...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 79 bytes (0x4f)
+0000: ...K...G0E.!...D5...)v.p?<....Q...I.i.V._|(... !&...u........ ..
+0040: ...p..UPR;.....
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0!....,.Q.....f.vx....~..~.b...C...........k...Fs
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0...X...O..iAt..9.M_..m-..6.._Hq...F.97&.Ff...>..
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=mizan.ac
+== Info:  start date: Oct 29 21:42:55 2026 GMT
+== Info:  expire date: Jan 27 22:42:52 2027 GMT
+== Info:  subjectAltName: host "mizan.ac" matched cert's "mizan.ac"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: ....O
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 260 bytes (0x104)
+0000: POST /mcp HTTP/1.1
+0014: Host: mizan.ac
+0024: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+0064: ic.io)
+006c: Connection: close
+007f: Content-Type: application/json
+009f: Accept: application/json, text/event-stream
+00cc: MCP-Protocol-Version: 2025-03-26
+00ee: Content-Length: 58
+0102: 
+=> Send data, 58 bytes (0x3a)
+0000: {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... .=22......Y.[....S+....kD...`.I.......?R.~..n.|:U%.@.+.*
+0040: ..J..#.@8J......X%>... .pV>>...............Um..Do....{._.y......
+0080: .h...F..H...PN..v.......lCz..S"B mZJC....-..%[^.......ne...c*.H.
+00c0: .S....`.{..N.'CG.?....j...O.9."....*....8.....
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... SL.$......Y.[....S+....k%..]......k..a![...]_...........
+0040: .! ........K.4.VX..uK6..m....pW=a...W...-.[q.....V.~N..]VI..V...
+0080: @............y...bH...9..:.}.....".D..........0.~X..Y.!.D..5pz*.
+00c0: ...=0.5V.......F.K8..........[.....*....8.....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:23:57 GMT
+<= Recv header, 33 bytes (0x21)
+0000: Content-Type: text/event-stream
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 39 bytes (0x27)
+0000: Cache-Control: no-cache, no-transform
+<= Recv header, 26 bytes (0x1a)
+0000: Cf-Placement: remote-FRA
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=15552000; includeSubDomains; 
+0040: preload
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 23 bytes (0x17)
+0000: Vary: accept-encoding
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d687c7bcf3a-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 954 bytes (0x3ba)
+0000: event: message.data: {"result":{"tools":[{"name":"lookup_player"
+0040: ,"title":"Look up a player","description":"Look up a player's Mi
+0080: zan record: their bans across every list Mizan reads, whether an
+00c0: y list banned them for cheating, and Steam's own VAC and game ba
+0100: ns for a Steam account. Pass a SteamID in any form, a Steam prof
+0140: ile link, a Discord id or a Minecraft name.","inputSchema":{"typ
+0180: e":"object","$schema":"https://json-schema.org/draft/2020-12/sch
+01c0: ema","properties":{"query":{"type":"string","minLength":1,"maxLe
+0200: ngth":200,"description":"A player id, profile link or name, as t
+0240: yped into mizan.ac/lookup."}},"required":["query"]},"annotations
+0280: ":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":
+02c0: true},"outputSchema":{"$schema":"https://json-schema.org/draft/2
+0300: 020-12/schema","type":"object","properties":{"found":{"type":"bo
+0340: olean","const":true},"schema":{"type":"integer","minimum":-90071
+0380: 99254740991,"maximum":9007199254740991,"description":"The 
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....S
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1088 bytes (0x440)
+0000: record format's version; it changes only when a field changes me
+0040: aning or goes away."},"player":{"type":"object","properties":{"p
+0080: rovider":{"type":"string","description":"steam, discord, minecra
+00c0: ft, fivem, epic, xbox or eos"},"id":{"type":"string"},"name":{"t
+0100: ype":["string","null"]},"ids":{"type":"array","items":{"type":"o
+0140: bject","properties":{"label":{"type":"string"},"value":{"type":"
+0180: string"}},"required":["label","value"],"additionalProperties":fa
+01c0: lse},"description":"The same account in every id form, such as S
+0200: teamID and SteamID3."}},"required":["provider","id","name","ids"
+0240: ],"additionalProperties":false},"verdict":{"type":"object","prop
+0280: erties":{"text":{"type":"string","description":"The verdict in w
+02c0: ords. Quote it as it stands."},"mizanBan":{"type":"boolean","des
+0300: cription":"True only when Mizan's own anti-cheat banned the play
+0340: er; every other ban is its list's claim."},"lists":{"type":"obje
+0380: ct","properties":{"total":{"type":"integer","minimum":0,"maximum
+03c0: ":9007199254740991},"inForce":{"type":"integer","minimum":0,"max
+0400: imum":9007199254740991},"ended":{"type":"integer","minimum":0,"m
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1363 bytes (0x553)
+0000: aximum":9007199254740991}},"required":["total","inForce","ended"
+0040: ],"additionalProperties":false},"bans":{"type":"object","propert
+0080: ies":{"total":{"type":"integer","minimum":0,"maximum":9007199254
+00c0: 740991},"inForce":{"type":"integer","minimum":0,"maximum":900719
+0100: 9254740991},"ended":{"type":"integer","minimum":0,"maximum":9007
+0140: 199254740991}},"required":["total","inForce","ended"],"additiona
+0180: lProperties":false},"cheating":{"type":"object","properties":{"b
+01c0: ans":{"type":"integer","minimum":0,"maximum":9007199254740991},"
+0200: inForce":{"type":"integer","minimum":0,"maximum":900719925474099
+0240: 1},"lists":{"type":"integer","minimum":0,"maximum":9007199254740
+0280: 991}},"required":["bans","inForce","lists"],"additionalPropertie
+02c0: s":false},"listsRead":{"anyOf":[{"type":"integer","minimum":0,"m
+0300: aximum":9007199254740991},{"type":"null"}],"description":"How ma
+0340: ny lists Mizan reads."}},"required":["text","mizanBan","lists","
+0380: bans","cheating","listsRead"],"additionalProperties":false},"ste
+03c0: am":{"anyOf":[{"type":"object","properties":{"vacBanned":{"type"
+0400: :"boolean"},"vacBans":{"type":"integer","minimum":0,"maximum":90
+0440: 07199254740991},"gameBans":{"type":"integer","minimum":0,"maximu
+0480: m":9007199254740991},"daysSinceLastBan":{"anyOf":[{"type":"integ
+04c0: er","minimum":0,"maximum":9007199254740991},{"type":"null"}]},"c
+0500: ommunityBanned":{"type":["boolean","null"]},"economyBan":{"anyOf
+0540: ":[{"type":"string"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ,"const":"none"},{"type":"null"}]},"tradeBanned":{"type":["boole
+0040: an","null"]},"checkedAt":{"type":"string","description":"ISO 860
+0080: 1 time"}},"required":["vacBanned","vacBans","gameBans","daysSinc
+00c0: eLastBan","communityBanned","economyBan","tradeBanned","checkedA
+0100: t"],"additionalProperties":false},{"type":"null"}],"description"
+0140: :"Steam's own VAC and game bans; null for another platform or wh
+0180: en Steam did not answer."},"steamState":{"type":"string","enum":
+01c0: ["ok","unavailable","not_steam"]},"profile":{"type":"object","pr
+0200: operties":{"name":{"type":["string","null"]},"avatar":{"type":["
+0240: string","null"]},"visibility":{"anyOf":[{"type":"string","enum":
+0280: ["public","friends","private"]},{"type":"null"}]},"createdAt":{"
+02c0: anyOf":[{"type":"string","description":"ISO 8601 time"},{"type":
+0300: "null"}]},"level":{"type":["number","null"]},"presence":{"type":
+0340: ["string","null"]},"game":{"type":["string","null"]},"recentName
+0380: s":{"type":"array","items":{"type":"object","properties":{"name"
+03c0: :{"type":"string"},"at":{"anyOf":[{"type":"string","description"
+0400: :"ISO 8601 time"},{"type":"null"}]},"current":{"type":"boolean"}
+0440: ,"source":{"type":["string","null"]}},"required":["name","at","s
+0480: ource"],"additionalProperties":false}}},"required":["name","avat
+04c0: ar","visibility","createdAt","level","presence","game","recentNa
+0500: mes"],"additionalProperties":false},"bans":{"type":"array","item
+0540: s":{"type":"object","prop
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: erties":{"source":{"type":"object","properties":{"key":{"type":"
+0040: string"},"name":{"type":"string"},"kind":{"anyOf":[{"type":"stri
+0080: ng","enum":["anti_cheat","staff","platform","community"]},{"type
+00c0: ":"null"}]},"kindLabel":{"type":["string","null"]}},"required":[
+0100: "key","name","kind","kindLabel"],"additionalProperties":false},"
+0140: categories":{"type":"array","items":{"type":"object","properties
+0180: ":{"key":{"type":"string"},"label":{"type":"string"}},"required"
+01c0: :["key","label"],"additionalProperties":false}},"reason":{"descr
+0200: iption":"The list's own words; null when Mizan withholds them.",
+0240: "type":["string","null"]},"reasonWithheld":{"anyOf":[{"type":"ob
+0280: ject","properties":{"key":{"type":"string"},"label":{"type":"str
+02c0: ing"}},"required":["key","label"],"additionalProperties":false},
+0300: {"type":"null"}],"description":"Set when Mizan withholds the rea
+0340: son because it accuses the player of a crime or reveals sensitiv
+0380: e details: the category it reads as instead."},"issuer":{"type":
+03c0: ["string","null"]},"antiCheat":{"type":["string","null"]},"game"
+0400: :{"type":["string","null"]},"mode":{"type":["string","null"]},"s
+0440: erver":{"type":["string","null"]},"createdAt":{"anyOf":[{"type":
+0480: "string","description":"ISO 8601 time"},{"type":"null"}]},"expir
+04c0: esAt":{"anyOf":[{"type":"string","description":"ISO 8601 time"},
+0500: {"type":"null"}]},"endedAt":{"anyOf":[{"type":"string","descript
+0540: ion":"ISO 8601 time"},{"t
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ype":"null"}]},"inForce":{"type":"boolean"}},"required":["source
+0040: ","categories","reason","reasonWithheld","issuer","antiCheat","g
+0080: ame","mode","server","createdAt","expiresAt","endedAt","inForce"
+00c0: ],"additionalProperties":false},"description":"At most 200 bans,
+0100:  newest first; verdict.bans counts every one."},"checkedAt":{"ty
+0140: pe":"string","description":"ISO 8601 time"},"links":{"type":"obj
+0180: ect","properties":{"page":{"type":"string"},"json":{"type":"stri
+01c0: ng"},"markdown":{"type":"string"},"dispute":{"type":"string"}},"
+0200: required":["page","json","markdown","dispute"],"additionalProper
+0240: ties":false}},"required":["found","schema","player","verdict","s
+0280: team","steamState","profile","bans","checkedAt","links"],"additi
+02c0: onalProperties":false}},{"name":"check_players","title":"Check u
+0300: p to 100 Steam accounts","description":"Check up to 100 Steam ac
+0340: counts in one call, such as everyone on a game server: each acco
+0380: unt's bans across every list Mizan reads, whether a list banned 
+03c0: it for cheating, and Steam's own VAC and game bans. Pass SteamID
+0400: s in any form or steamcommunity.com profile links; lines of a se
+0440: rver's `status` output work too.","inputSchema":{"type":"object"
+0480: ,"$schema":"https://json-schema.org/draft/2020-12/schema","prope
+04c0: rties":{"players":{"minItems":1,"maxItems":100,"type":"array","i
+0500: tems":{"type":"string","minLength":1,"maxLength":200},"descripti
+0540: on":"SteamIDs in any form
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000:  (SteamID64, STEAM_0:0:11101, [U:1:22202]), steamcommunity.com p
+0040: rofile links, or lines of `status` output."}},"required":["playe
+0080: rs"]},"annotations":{"readOnlyHint":true,"destructiveHint":false
+00c0: ,"idempotentHint":true},"outputSchema":{"$schema":"https://json-
+0100: schema.org/draft/2020-12/schema","type":"object","properties":{"
+0140: ok":{"type":"boolean","const":true},"checked":{"type":"integer",
+0180: "minimum":0,"maximum":9007199254740991},"counts":{"type":"object
+01c0: ","properties":{"players":{"type":"integer","minimum":0,"maximum
+0200: ":9007199254740991},"listedForCheating":{"type":"integer","minim
+0240: um":0,"maximum":9007199254740991},"listed":{"type":"integer","mi
+0280: nimum":0,"maximum":9007199254740991},"steamBanned":{"type":"inte
+02c0: ger","minimum":0,"maximum":9007199254740991}},"required":["playe
+0300: rs","listedForCheating","listed","steamBanned"],"additionalPrope
+0340: rties":false},"leftOut":{"type":"integer","minimum":0,"maximum":
+0380: 9007199254740991,"description":"Accounts past the first 100, not
+03c0:  checked."},"unresolved":{"type":"array","items":{"type":"object
+0400: ","properties":{"customUrl":{"type":"string"},"reason":{"type":"
+0440: string"}},"required":["customUrl","reason"],"additionalPropertie
+0480: s":false}},"players":{"type":"array","items":{"type":"object","p
+04c0: roperties":{"id":{"type":"string","description":"SteamID64"},"na
+0500: me":{"type":["string","null"]},"customUrl":{"type":["string","nu
+0540: ll"]},"page":{"type":"str
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....\
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1353 bytes (0x549)
+0000: ing"},"verdict":{"type":"string"},"bans":{"type":"object","prope
+0040: rties":{"total":{"type":"integer","minimum":0,"maximum":90071992
+0080: 54740991},"inForce":{"type":"integer","minimum":0,"maximum":9007
+00c0: 199254740991},"lists":{"type":"integer","minimum":0,"maximum":90
+0100: 07199254740991}},"required":["total","inForce","lists"],"additio
+0140: nalProperties":false},"lists":{"type":"array","items":{"type":"o
+0180: bject","properties":{"name":{"type":"string"},"cheating":{"type"
+01c0: :"boolean"},"conduct":{"type":"boolean"},"antiCheat":{"type":["s
+0200: tring","null"]}},"required":["name","cheating","conduct","antiCh
+0240: eat"],"additionalProperties":false}},"steam":{"anyOf":[{"type":"
+0280: object","properties":{"vacBans":{"type":"integer","minimum":0,"m
+02c0: aximum":9007199254740991},"gameBans":{"type":"integer","minimum"
+0300: :0,"maximum":9007199254740991},"daysSinceLastBan":{"anyOf":[{"ty
+0340: pe":"integer","minimum":0,"maximum":9007199254740991},{"type":"n
+0380: ull"}]},"communityBanned":{"type":"boolean"},"tradeBanned":{"typ
+03c0: e":["boolean","null"]}},"required":["vacBans","gameBans","daysSi
+0400: nceLastBan","communityBanned","tradeBanned"],"additionalProperti
+0440: es":false},{"type":"null"}]}},"required":["id","name","customUrl
+0480: ","page","verdict","bans","lists","steam"],"additionalProperties
+04c0: ":false}}},"required":["ok","checked","counts","leftOut","unreso
+0500: lved","players"],"additionalProperties":false}},{"name":"list_so
+0540: urces","t
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1363 bytes (0x553)
+0000: itle":"List the ban lists Mizan reads","description":"List the b
+0040: an lists Mizan reads, largest first: each list's name, who issue
+0080: s its bans, the games it covers, its bans and how many are in fo
+00c0: rce, and whether Mizan is still reading it. Filter by game key o
+0100: r by part of the name.","inputSchema":{"type":"object","$schema"
+0140: :"https://json-schema.org/draft/2020-12/schema","properties":{"g
+0180: ame":{"description":"A game key, such as rust, garrysmod, cs2, c
+01c0: sgo, tf2 or squad; registry_stats lists every one.","type":"stri
+0200: ng","pattern":"^[a-z0-9][a-z0-9_-]{0,63}$"},"name":{"description
+0240: ":"Part of a list's name, such as \"sourcebans\".","type":"strin
+0280: g","minLength":1,"maxLength":64},"limit":{"description":"Lists t
+02c0: o return, largest first. Defaults to 25.","type":"integer","mini
+0300: mum":1,"maximum":100}}},"annotations":{"readOnlyHint":true,"dest
+0340: ructiveHint":false,"idempotentHint":true},"outputSchema":{"$sche
+0380: ma":"https://json-schema.org/draft/2020-12/schema","type":"objec
+03c0: t","properties":{"ok":{"type":"boolean","const":true},"lists":{"
+0400: type":"integer","minimum":0,"maximum":9007199254740991,"descript
+0440: ion":"Every list Mizan reads."},"matched":{"type":"integer","min
+0480: imum":0,"maximum":9007199254740991,"description":"Lists matching
+04c0:  the filters, before the limit."},"readAt":{"type":"string","des
+0500: cription":"ISO 8601 time"},"sources":{"type":"array","items":{"t
+0540: ype":"object","prop
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: erties":{"key":{"type":"string"},"name":{"type":"string"},"kind"
+0040: :{"description":"Who issues the list's bans: anti_cheat, staff, 
+0080: platform, community","type":["string","null"]},"games":{"type":"
+00c0: array","items":{"type":"string"}},"bans":{"type":"integer","mini
+0100: mum":0,"maximum":9007199254740991},"inForce":{"type":"integer","
+0140: minimum":0,"maximum":9007199254740991},"state":{"type":"string",
+0180: "enum":["reading","retrying","stopped"]},"site":{"type":["string
+01c0: ","null"]},"page":{"type":["string","null"]}},"required":["key",
+0200: "name","kind","games","bans","inForce","state","site","page"],"a
+0240: dditionalProperties":false}}},"required":["ok","lists","matched"
+0280: ,"readAt","sources"],"additionalProperties":false}},{"name":"reg
+02c0: istry_stats","title":"The registry's size","description":"The si
+0300: ze of Mizan's registry: how many ban lists it reads, the bans on
+0340:  them, how many are in force, and the same counts for each game.
+0380: ","inputSchema":{"type":"object","$schema":"https://json-schema.
+03c0: org/draft/2020-12/schema","properties":{}},"annotations":{"readO
+0400: nlyHint":true,"destructiveHint":false,"idempotentHint":true},"ou
+0440: tputSchema":{"$schema":"https://json-schema.org/draft/2020-12/sc
+0480: hema","type":"object","properties":{"ok":{"type":"boolean","cons
+04c0: t":true},"lists":{"type":"integer","minimum":0,"maximum":9007199
+0500: 254740991},"bans":{"type":"integer","minimum":0,"maximum":900719
+0540: 9254740991},"inForce":{"t
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ype":"integer","minimum":0,"maximum":9007199254740991},"games":{
+0040: "type":"integer","minimum":0,"maximum":9007199254740991},"readAt
+0080: ":{"type":"string","description":"ISO 8601 time"},"byGame":{"typ
+00c0: e":"array","items":{"type":"object","properties":{"game":{"type"
+0100: :"string"},"name":{"type":"string"},"lists":{"type":"integer","m
+0140: inimum":0,"maximum":9007199254740991},"bans":{"type":"integer","
+0180: minimum":0,"maximum":9007199254740991},"inForce":{"type":"intege
+01c0: r","minimum":0,"maximum":9007199254740991},"page":{"type":"strin
+0200: g"}},"required":["game","name","lists","bans","inForce","page"],
+0240: "additionalProperties":false}}},"required":["ok","lists","bans",
+0280: "inForce","games","readAt","byGame"],"additionalProperties":fals
+02c0: e}},{"name":"search_docs","title":"Search Mizan's docs","descrip
+0300: tion":"Search mizan.ac's public pages for how Mizan works: the a
+0340: nti-cheat and its server module, the ban registry and its API, R
+0380: CON tools, the Discord bot, pricing, disputes and false flags, p
+03c0: rivacy, terms and the changelog. Returns the most relevant passa
+0400: ges, each with its page's link. It holds no player records: use 
+0440: lookup_player for a player.","inputSchema":{"type":"object","$sc
+0480: hema":"https://json-schema.org/draft/2020-12/schema","properties
+04c0: ":{"query":{"type":"string","minLength":1,"maxLength":300,"descr
+0500: iption":"A question or keywords, such as \"how do I dispute a ba
+0540: n\" or \"rust bansServerE
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: ndpoint\"."},"limit":{"description":"Passages to return, most re
+0040: levant first. Defaults to 5.","type":"integer","minimum":1,"maxi
+0080: mum":10}},"required":["query"]},"annotations":{"readOnlyHint":tr
+00c0: ue,"destructiveHint":false,"idempotentHint":true},"outputSchema"
+0100: :{"$schema":"https://json-schema.org/draft/2020-12/schema","type
+0140: ":"object","properties":{"ok":{"type":"boolean","const":true},"q
+0180: uery":{"type":"string"},"readAt":{"type":"string","description":
+01c0: "ISO 8601 time"},"results":{"type":"array","items":{"type":"obje
+0200: ct","properties":{"page":{"type":"string","description":"The miz
+0240: an.ac page the passage is from; cite it."},"title":{"type":["str
+0280: ing","null"]},"score":{"type":"number","description":"How well t
+02c0: he passage matches, 0 to 1."},"text":{"type":"string","descripti
+0300: on":"The passage, as Markdown."}},"required":["page","title","sc
+0340: ore","text"],"additionalProperties":false}}},"required":["ok","q
+0380: uery","readAt","results"],"additionalProperties":false}},{"name"
+03c0: :"list_my_communities","title":"List your communities","descript
+0400: ion":"List the communities you belong to on Mizan, your role in 
+0440: each, their registry status and their game servers. Needs you to
+0480:  sign in to Mizan.","inputSchema":{"type":"object","$schema":"ht
+04c0: tps://json-schema.org/draft/2020-12/schema","properties":{}},"an
+0500: notations":{"readOnlyHint":true,"destructiveHint":false,"idempot
+0540: entHint":true},"outputSch
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 718 bytes (0x2ce)
+0000: ema":{"$schema":"https://json-schema.org/draft/2020-12/schema","
+0040: type":"object","properties":{"communities":{"type":"array","item
+0080: s":{"type":"object","properties":{"slug":{"type":"string"},"name
+00c0: ":{"type":"string"},"role":{"type":"string"},"status":{"type":"s
+0100: tring"},"servers":{"type":"array","items":{"type":"object","prop
+0140: erties":{"key":{"type":"string"},"name":{"type":"string"},"game"
+0180: :{"type":"string"},"mode":{"type":["string","null"]},"address":{
+01c0: "type":"string"}},"required":["key","name","game","mode","addres
+0200: s"],"additionalProperties":false}}},"required":["slug","name","r
+0240: ole","status","servers"],"additionalProperties":false}}},"requir
+0280: ed":["communities"],"additionalProperties":false}}]},"jsonrpc":"
+02c0: 2.0","id":2}..
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..

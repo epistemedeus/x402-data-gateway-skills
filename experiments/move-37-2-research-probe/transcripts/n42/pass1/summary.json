@@ -1,0 +1,96 @@
+{
+  "n": 42,
+  "url": "https://laso.finance/auth",
+  "kind": "x402",
+  "name": "Get a Firebase ID token for authenticating with the callable APIs",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://laso.finance/auth",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 138,
+    "curl_exit": 0,
+    "curl_writeout": "402 3011",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 6823,
+    "body_bytes": 3011,
+    "body_sha256": "99f99350fb11095f7c7e200983614e2f2032a689c98cd58e90643d749965f972",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 4016,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://laso.finance/auth",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "3MZVk97x9SeRxbYpc3jhzRfU2fyA3emYutnqfn9kNfYX",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": {
+      "x402Version": 2,
+      "resource_url": "https://laso.finance/auth",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "1000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "3MZVk97x9SeRxbYpc3jhzRfU2fyA3emYutnqfn9kNfYX",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_conflict": [],
+    "expose_headers": [
+      "X-Laso-Docs-Version, X-Laso-Docs-Manifest, X-Laso-Api-Version, Deprecation, Sunset, Link, WWW-Authenticate, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, RateLimit-Policy, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After"
+    ],
+    "allow_origin": [],
+    "www_authenticate": [
+      "Payment id=\"CFG7WQN_mmgluT29ycN6lpTeM51JDH17UoucagQJAKo\", realm=\"laso.finance\", method=\"evm\", intent=\"charge\", request=\"eyJhbW91bnQiOiIxMDAwIiwiY3VycmVuY3kiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJtZXRob2REZXRhaWxzIjp7ImNoYWluSWQiOjg0NTMsImNyZWRlbnRpYWxUeXBlcyI6WyJhdXRob3JpemF0aW9uIl0sImRlY2ltYWxzIjo2fSwicmVjaXBpZW50IjoiMHgzMjkxRTk2YjNiZmY3ZUQ1NmUzY2E4MzY0MjczQzViNDY1NGIyQjM3In0\", description=\"Get a Firebase ID token for authenticating with the callable APIs\", expires=\"2026-12-02T20:29:01.911Z\", opaque=\"eyJfbXBweF9zY29wZSI6Imh0dHBzOi8vbGFzby5maW5hbmNlL2F1dGgifQ\""
+    ]
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:01Z",
+  "material": []
+}

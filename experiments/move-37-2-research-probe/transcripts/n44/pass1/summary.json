@@ -1,0 +1,65 @@
+{
+  "n": 44,
+  "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+  "kind": "x402",
+  "name": "Latest SEC EDGAR filings for any US-listed company by stock ticker or CIK: 10-K ",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:01Z",
+  "get": {
+    "phase": "get",
+    "url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:01Z",
+    "elapsed_ms": 430,
+    "curl_exit": 0,
+    "curl_writeout": "402 217",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 5169,
+    "body_bytes": 217,
+    "body_sha256": "f5da3d8f44f42b0a8590ebefa237c078dc3f56a1a19b25e0eb59895e9dfe65f9",
+    "content_type": "application/json; charset=utf-8",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 4928,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://edgar.apitoll.cloud/v1/edgar/filings",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x58BdAD5e654691aC5eD4631758f3d8DA00666B6c",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "3000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "7kPWiEbDXu33FomKG6mGa7R8HGSfUGFsAoKFZeBERJaH",
+          "maxTimeoutSeconds": 300,
+          "name": null,
+          "version": null,
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": null,
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

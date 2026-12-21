@@ -1,0 +1,54 @@
+{
+  "n": 50,
+  "url": "https://vibesprings.net/api/price/btc-usd",
+  "kind": "x402",
+  "name": "Real-time BTC/USD price feed oracle. Retrieves live spot rate, 24h high/low, and",
+  "attempt": "pass1",
+  "started_utc": "2026-12-02T20:24:02Z",
+  "get": {
+    "phase": "get",
+    "url": "https://vibesprings.net/api/price/btc-usd",
+    "method": "GET",
+    "started_utc": "2026-12-02T20:24:02Z",
+    "elapsed_ms": 184,
+    "curl_exit": 0,
+    "curl_writeout": "402 2",
+    "stderr": "",
+    "status_line": "HTTP/1.1 402 Payment Required",
+    "status": 402,
+    "header_bytes": 3041,
+    "body_bytes": 2,
+    "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "content_type": "application/json",
+    "findings": [],
+    "encoding": "standard",
+    "header_present": true,
+    "header_chars": 2096,
+    "payment": {
+      "x402Version": 2,
+      "resource_url": "https://vibesprings.net/api/price/btc-usd",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x38C063312719220c676E988f0DEE14B4ec0e44C8",
+          "maxTimeoutSeconds": 300,
+          "name": "USD Coin",
+          "version": "2",
+          "assetTransferMethod": null
+        }
+      ]
+    },
+    "body_payment": null,
+    "body_conflict": [],
+    "expose_headers": [],
+    "allow_origin": [],
+    "www_authenticate": []
+  },
+  "post": null,
+  "findings": [],
+  "finished_utc": "2026-12-02T20:24:02Z",
+  "material": []
+}

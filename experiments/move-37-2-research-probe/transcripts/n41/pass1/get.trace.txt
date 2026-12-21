@@ -1,0 +1,391 @@
+== Info: Host api.bitrefill.com:443 was resolved.
+== Info: IPv6: 2606:4700:10::ac42:af0f, 2606:4700:10::6814:1b61
+== Info: IPv4: 172.66.175.15, 104.20.27.97
+== Info:   Trying 172.66.175.15:443...
+== Info: Connected to api.bitrefill.com (172.66.175.15) port 443
+== Info: ALPN: curl offers http/1.1
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+=> Send SSL data, 512 bytes (0x200)
+0000: ...........w../...M..|.XQCe..V5.5:.... .-....2=q..^...a.+..VP...
+0040: \..72...>.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./.....u.........api.bitrefill.com...........................
+00c0: ..............http/1.1.........1.....*.(........................
+0100: .................+........-.....3.&.$... "..L....S..HQ..g..../.?
+0140: ....a0..d.......................................................
+0180: ................................................................
+01c0: ................................................................
+== Info:  CAfile: /etc/ssl/certs/ca-certificates.crt
+== Info:  CApath: /etc/ssl/certs
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+== Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+<= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..o....(p.?......S.....At.}..j.Q~. .-....2=q..^...a.+..VP...
+0040: \..72........3.$... D2."...G..:.y!......,^........(".+....
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....h
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+<= Recv SSL data, 25 bytes (0x19)
+0000: .................http/1.1
+== Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+<= Recv SSL data, 2492 bytes (0x9bc)
+0000: ...........0...0..%..........+,h....s..w...0...*.H.=...0;1.0...U
+0040: ....US1.0...U....Google Trust Services1.0...U....WE10...26103121
+0080: 0603Z..270129220601Z0.1.0...U....api.bitrefill.com0Y0...*.H.=...
+00c0: .*.H.=....B...J.Q.<..[.m}R...................s....z9..V;js^..W..
+0100: ..*. K...o......'0..#0...U...........0...U.%..0...+.......0...U.
+0140: ......0.0...U......71.U...^g\.9..y2.p..0...U.#..0....w.5g......{
+0180: ..y{...805..+........)0'0%..+.....0...http://i.pki.goog/we1.crt0
+01c0: ...U....0...api.bitrefill.com0...U. ..0.0...g.....06..U.../0-0+.
+0200: ).'.%http://c.pki.goog/we1/CQgOJI11dj4.crl0.....+.....y.........
+0240: ...u.......S.jJ..WI.....,....d..............5.....F0D. vn..p.[z.
+0280: ..5..X.{\S........;.t... ..D.....bx..F...5.{p.S...l.\..3}.}...G.
+02c0: ..j.....z..F.....>%..N..H..........s......4Q.....F0D. .5.Xp...<.
+0300: ..F.FBqe.....nOOr.. ... \m...ZRm.N...g..c..|.X...a...C.b0...*.H.
+0340: =....I.0F.!.....%.9%.......w....z=g.7I.......!...&Ns..l..z".....
+0380: ]bP..9..K.....i.....0...0..%..........w.,"Jv.].....0...*.H.=...0
+03c0: G1.0...U....US1"0 ..U....Google Trust Services LLC1.0...U....GTS
+0400:  Root R40...231213090000Z..290220140000Z0;1.0...U....US1.0...U..
+0440: ..Google Trust Services1.0...U....WE10Y0...*.H.=....*.H.=....B..
+0480: o.:.gWGL!..@.G].XG.@.\....7..|..K.................Y.,&...&%....V
+04c0: ...0..0...U...........0...U.%..0...+.........+.......0...U......
+0500: .0.......0...U.......w.5g......{..y{...80...U.#..0....L..t.I6...
+0540: ..>.j....04..+........(0&0$..+.....0...http://i.pki.goog/r4.crt0
+0580: +..U...$0"0 ......http://c.pki.goog/r/r4.crl0...U. ..0.0...g....
+05c0: .0...*.H.=....h.0e.1....Q..C..u......@Az&....2-=....#H.R.>dy....
+0600: ,.nU..0&..h.b...~....D~.LI..l.b4...~:..P.....}s..RAM..V....~0..z
+0640: 0..b.........0.3.C.....I=..0...*.H........0W1.0...U....BE1.0...U
+0680: ....GlobalSign nv-sa1.0...U....Root CA1.0...U....GlobalSign Root
+06c0:  CA0...231115034321Z..280128000042Z0G1.0...U....US1"0 ..U....Goo
+0700: gle Trust Services LLC1.0...U....GTS Root R40v0...*.H.=....+..."
+0740: .b...ts.h.`.C.5..0{KI...a...F.k.a.5.@.s...0Z.<..|.@v;...G.*...js
+0780: ..r9.)...._^X.e...e......s..j/.........0..0...U...........0...U.
+07c0: %..0...+.........+.......0...U.......0....0...U.......L..t.I6...
+0800: ..>.j....0...U.#..0...`{f.E....P/}..4....K06..+........*0(0&..+.
+0840: ....0...http://i.pki.goog/gsr1.crt0-..U...&0$0". ....http://c.pk
+0880: i.goog/r/gsr1.crl0...U. ..0.0...g.....0...*.H..............B....
+08c0: ....?c.....hH.9"s...N-.1......6...y.....j.{.}.t..e.h*,,.B..q...-
+0900: .k..n.}V.#XX.%...G... ........U.yu5,1[?e....B.....^.....-G...c~.
+0940: ...k.......gX......I.P[?:.%....\.yW.6...&.........>..n..<..8.A..
+0980: ^S.>. W...?H......j#....?/....n..F...g.3&...K..6.&;[........
+== Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+<= Recv SSL data, 78 bytes (0x4e)
+0000: ...J...F0D.  .[.=....ziG..C...X.....1.Q.8..i. 2L.C..u..H..'.#b.s
+0040: ...B...%..7...
+== Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+<= Recv SSL data, 52 bytes (0x34)
+0000: ...0Ha^.....;...%.>...GYbD.|..N6.... ..7......FB....
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+== Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send SSL data, 5 bytes (0x5)
+0000: ....E
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+=> Send SSL data, 52 bytes (0x34)
+0000: ...0y\.+p.YX....]d.C7.......s..E6..V.0SC......A.g .-
+== Info: SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+== Info: ALPN: server accepted http/1.1
+== Info: Server certificate:
+== Info:  subject: CN=api.bitrefill.com
+== Info:  start date: Oct 31 21:06:03 2026 GMT
+== Info:  expire date: Jan 29 22:06:01 2027 GMT
+== Info:  subjectAltName: host "api.bitrefill.com" matched cert's "api.bitrefill.com"
+== Info:  issuer: C=US; O=Google Trust Services; CN=WE1
+== Info:  SSL certificate verify ok.
+== Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+== Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+== Info:   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+== Info: using HTTP/1.x
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+=> Send header, 182 bytes (0xb6)
+0000: GET /x402/gift-cards/search HTTP/1.1
+0026: Host: api.bitrefill.com
+003f: User-Agent: Move37-2-Research-Probe/1.0 (mailto:contact@neomorph
+007f: ic.io)
+0087: Connection: close
+009a: Accept: application/json
+00b4: 
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... >p}V......Y.[....S+....k/P.dj..#N....(c.Z.....[.lTf.;..8
+0040: ..4...A..).......dPq....y.....!g<......pr......c......W?..m@Of..
+0080: ...07...~.WB3V.^.9.....h..~(...6..i......E.G..).Jo....v...q|/..:
+00c0: .k%.Z.^.3....f8D.~....QLt(PP.,.....*....8.....
+== Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+<= Recv SSL data, 238 bytes (0xee)
+0000: ....... .=........Y.[....S+....k....gW.....{xG..t.....3...p``...
+0040: }...-..E.G. 7..Hd3..Nw...S)+C.6_@<eW.. $x.z....|..<.j...|.....;n
+0080: ~^...?...{...y....i...R.x.2Z...Z.O.....K@....W!.?r...L].v....O^@
+00c0: ...;O.l...&....].@.I....%.....c_...*....8.....
+== Info: old SSL session ID is stale, removing
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 31 bytes (0x1f)
+0000: HTTP/1.1 402 Payment Required
+<= Recv header, 37 bytes (0x25)
+0000: Date: Wed, 02 Dec 2026 20:24:02 GMT
+<= Recv header, 47 bytes (0x2f)
+0000: Content-Type: application/json; charset=utf-8
+<= Recv header, 28 bytes (0x1c)
+0000: Transfer-Encoding: chunked
+<= Recv header, 19 bytes (0x13)
+0000: Connection: close
+<= Recv header, 25 bytes (0x19)
+0000: Cache-Control: no-store
+<= Recv header, 23 bytes (0x17)
+0000: X-Robots-Tag: noindex
+<= Recv header, 44 bytes (0x2c)
+0000: etag: W/"115f-QHyusYLy8TBAG5hoynAP9b2o1S8"
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv header, 5952 bytes (0x1740)
+0000: payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IH
+0040: JlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuYml0cmVmaW
+0080: xsLmNvbS94NDAyL2dpZnQtY2FyZHMvc2VhcmNoIiwiZGVzY3JpcHRpb24iOiJTZW
+00c0: FyY2ggMTAsMDAwKyBnaWZ0IGNhcmQgJiB2b3VjaGVyIGJyYW5kcyBhY3Jvc3MgMT
+0100: gwKyBjb3VudHJpZXMgYnkgbmFtZSBhbmQgY291bnRyeS4gUGF5IGluIFVTREMgdm
+0140: lhIHg0MDIsIG5vIGFjY291bnQuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc2
+0180: 9uIiwic2VydmljZU5hbWUiOiJCaXRyZWZpbGwiLCJ0YWdzIjpbImdpZnQtY2FyZH
+01c0: MiLCJ2b3VjaGVycyIsInNlYXJjaCIsInVzZGMiLCJiYXNlIiwic29sYW5hIl0sIm
+0200: ljb25VcmwiOiJodHRwczovL3d3dy5iaXRyZWZpbGwuY29tL2FuZHJvaWQtY2hyb2
+0240: 1lLTUxMng1MTIucG5nIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0Iiwibm
+0280: V0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiMjAwMCIsImFzc2V0IjoiMH
+02c0: g4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwicGF5VG
+0300: 8iOiIweDQ4MENENDZFNmZhRGU2NTFhMDQzN0RlYWRkQTUzRDVjOGU3RDg0NkEiLC
+0340: JtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJuYW1lIjoiVVNEIENvaW
+0380: 4iLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6Im
+03c0: VpcDE1NTo0MjE2MSIsImFtb3VudCI6IjIwMDAiLCJhc3NldCI6IjB4YWY4OGQwNj
+0400: VlNzdjOGNDMjIzOTMyN0M1RURiM0E0MzIyNjhlNTgzMSIsInBheVRvIjoiMHg0OD
+0440: BDRDQ2RTZmYURlNjUxYTA0MzdEZWFkZEE1M0Q1YzhlN0Q4NDZBIiwibWF4VGltZW
+0480: 91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2
+04c0: lvbiI6IjIifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6ND
+0500: IxNjEiLCJhbW91bnQiOiIyMDAwIiwiYXNzZXQiOiIweEZkMDg2YkM3Q0Q1QzQ4MU
+0540: RDQzlDODVlYkU0NzhBMUMwYjY5RkNiYjkiLCJwYXlUbyI6IjB4NDgwQ0Q0NkU2Zm
+0580: FEZTY1MWEwNDM3RGVhZGRBNTNENWM4ZTdEODQ2QSIsIm1heFRpbWVvdXRTZWNvbm
+05c0: RzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0Tigq4wIiwidmVyc2lvbiI6IjEifX
+0600: 0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6MTM3IiwiYW1vdW
+0640: 50IjoiMjAwMCIsImFzc2V0IjoiMHgzYzQ5OWM1NDJjZWY1ZTM4MTFlMTE5MmNlNz
+0680: BkOGNjMDNkNWMzMzU5IiwicGF5VG8iOiIweDQ4MENENDZFNmZhRGU2NTFhMDQzN0
+06c0: RlYWRkQTUzRDVjOGU3RDg0NkEiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzAwLCJleH
+0700: RyYSI6eyJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIjoiMiJ9fSx7InNjaGVtZS
+0740: I6ImV4YWN0IiwibmV0d29yayI6InNvbGFuYTo1ZXlrdDRVc0Z2OFA4TkpkVFJFcF
+0780: kxdnpxS3FaS3ZkcCIsImFtb3VudCI6IjIwMDAiLCJhc3NldCI6IkVQakZXZGQ1QX
+07c0: VmcVNTcWVNMnFOMXh6eWJhcEM4RzR3RUdHa1p3eVREdDF2IiwicGF5VG8iOiI1eU
+0800: FTTGp0TnNzR1hEdjZiUjllNzFXWEt4UnltRGlVemJna0dQcWtRTmdSbiIsIm1heF
+0840: RpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7ImZlZVBheWVyIjoiQkVOckxvVW
+0880: JuZHhvTk1VUzVKWEFwR010TnlrTGpGWFhpeE10cER3RFI5U1AifX0seyJzY2hlbW
+08c0: UiOiJleGFjdCIsIm5ldHdvcmsiOiJzb2xhbmE6NWV5a3Q0VXNGdjhQOE5KZFRSRX
+0900: BZMXZ6cUtxWkt2ZHAiLCJhbW91bnQiOiIyMDAwIiwiYXNzZXQiOiJFczl2TUZyem
+0940: FDRVJtSmZyRjRIMkZZRDRLQ29Oa1kxMU1jQ2U4QmVud05ZQiIsInBheVRvIjoiNX
+0980: lBU0xqdE5zc0dYRHY2YlI5ZTcxV1hLeFJ5bURpVXpiZ2tHUHFrUU5nUm4iLCJtYX
+09c0: hUaW1lb3V0U2Vjb25kcyI6MzAwLCJleHRyYSI6eyJmZWVQYXllciI6IkJFTnJMb1
+0a00: VibmR4b05NVVM1SlhBcEdNdE55a0xqRlhYaXhNdHBEd0RSOVNQIn19LHsic2NoZW
+0a40: 1lIjoiZXhhY3QiLCJuZXR3b3JrIjoibG5idGM6MDAwMDAwMDAwMDE5ZDY2ODljMD
+0a80: g1YWUxNjU4MzFlOTMiLCJhbW91bnQiOiI0MDAwIiwiYXNzZXQiOiJCVEMiLCJwYX
+0ac0: lUbyI6IjAzYzkxM2QwNjFkZmUwYWRiZmQ4N2MwZTk4ZTY2MDMzYmUwZGJiYjI0MT
+0b00: NkZTI2YmQzNjNjNjM5NzA0ODBhOWE4MCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMD
+0b40: AsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJib2x0MTEiLCJwYXltZW
+0b80: 50RmxvdyI6InVwZnJvbnQiLCJyZXF1ZXN0SGFzaCI6IjhjYmY4MDM5YjcyYjRiOT
+0bc0: k2ODBmZmE5YTdmYWExMmZlMDk0ZDI0ZGFjM2Y0MDQwMzViYjM5YWYxYmI0MWZiZT
+0c00: EiLCJyZXF1ZXN0QmluZGluZ1Byb2ZpbGUiOiJodHRwOjEiLCJyZXF1ZXN0QmluZG
+0c40: luZ1BhcmFtcyI6eyJoZWFkZXJzIjpbXX0sImludm9pY2UiOiJsbmJjNDBuMXA0M3
+0c80: FsbnpwcDU3a3Rrdms3Z3NoOGU4YWFnNzI2OHlqMm44eGN4Z2owYTdmM2d4NnBobm
+0cc0: dhZTBrcXIzNDBxaHA1M2psY3F3ZGg5ZDllajZxMGwyZDhsMnNqbGN5NTZmeDZjMD
+0d00: ZxZ3E2bWt3ZDBydzZwbDBzc2NxenhneHF6ZnZzcDV3aHZmZ2RoM2x0OTA4YXZuam
+0d40: s4enI0dGY5OHN4OXdsM2VxbWgzM3hoNmRwYzhwOHRxbnBxOXF4cHF5c2dxYzZtYT
+0d80: Jxc3MwZXljdGNmZ2tudmtlamVkeXg5NTZjdHRha2xyZ3p1cWFrdDI1ZHY2cHdnNH
+0dc0: d1bDB2cXVlZ3FkbGFqY3pxdmVnYzBkd2U1NDBnNXhtNTQ4bWZ6MGQ4cHJ4ZjVxM3
+0e00: Fzc3F1dDRuMGgifX1dLCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbmZvIjp7Im
+0e40: lucHV0Ijp7InR5cGUiOiJodHRwIiwibWV0aG9kIjoiR0VUIiwicXVlcnlQYXJhbX
+0e80: MiOnsicSI6ImFtYXpvbiIsImNvdW50cnkiOiJVUyJ9fSwib3V0cHV0Ijp7InR5cG
+0ec0: UiOiJqc29uIiwiZXhhbXBsZSI6eyJwcm9kdWN0cyI6W3sic2x1ZyI6ImFtYXpvbi
+0f00: 11cyIsIm5hbWUiOiJBbWF6b24iLCJjb3VudHJ5IjoiVVMiLCJyZWNpcGllbnRfdH
+0f40: lwZSI6Im5vbmUiLCJpbl9zdG9jayI6dHJ1ZX0seyJzbHVnIjoic3RlYW0iLCJuYW
+0f80: 1lIjoiU3RlYW0iLCJjb3VudHJ5IjoiVVMiLCJyZWNpcGllbnRfdHlwZSI6Im5vbm
+0fc0: UiLCJpbl9zdG9jayI6dHJ1ZX1dLCJuZXh0X3N0ZXAiOnsidXJsIjoiL3g0MDIvcH
+1000: JvZHVjdHMvZGV0YWlsIiwiYm9keSI6eyJzbHVnIjoiPHByb2R1Y3Qgc2x1ZyBmcm
+1040: 9tIHJlc3VsdHM+In19fX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8van
+1080: Nvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iam
+10c0: VjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3
+1100: BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn
+1140: 0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJHRVQiXX0sInF1ZX
+1180: J5UGFyYW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InEiOnsidH
+11c0: lwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiU2VhcmNoIHF1ZXJ5IChicmFuZC
+1200: BvciBwcm9kdWN0IG5hbWUpLiBBIG5hbWUgc2VhcmNoIGFsc28gcmV0dXJucyBvdX
+1240: Qtb2Ytc3RvY2sgbWF0Y2hlcywgbWFya2VkIGluX3N0b2NrOiBmYWxzZTsgYW1vbm
+1280: cgZXF1YWxseSBnb29kIG1hdGNoZXMsIGluLXN0b2NrIHByb2R1Y3RzIGNvbWUgZm
+12c0: lyc3QuIE91dC1vZi1zdG9jayBwcm9kdWN0cyBjYW5ub3QgYmUgYm91Z2h0IG5vdy
+1300: 4ifSwiY291bnRyeSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJPcH
+1340: Rpb25hbCBJU08gMzE2Ni0xIGFscGhhLTIgY291bnRyeSBjb2RlIGZpbHRlcjsgb2
+1380: 1pdCBmb3IgYWxsIGNvdW50cmllcyAoZ2xvYmFsIHJlc3VsdHMpIn19fX0sInJlcX
+13c0: VpcmVkIjpbInR5cGUiLCJtZXRob2QiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOm
+1400: ZhbHNlfSwib3V0cHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7In
+1440: R5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJleGFtcGxlIjp7InR5cGUiOiJvYmplY3
+1480: QifX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX
+14c0: 0sImJ1aWxkZXItY29kZSI6eyJpbmZvIjp7ImEiOiJiY19zdWlsOGJkaiJ9LCJzY2
+1500: hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0Lz
+1540: IwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiYS
+1580: I6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bYS16MC05X117MSwzMn0kIi
+15c0: wiZGVzY3JpcHRpb24iOiJBcHAgYnVpbGRlciBjb2RlIn0sInciOnsidHlwZSI6In
+1600: N0cmluZyIsInBhdHRlcm4iOiJeW2EtejAtOV9dezEsMzJ9JCIsImRlc2NyaXB0aW
+1640: 9uIjoiV2FsbGV0IGJ1aWxkZXIgY29kZSJ9LCJzIjp7InR5cGUiOiJhcnJheSIsIm
+1680: 1heEl0ZW1zIjoxMSwiaXRlbXMiOnsidHlwZSI6InN0cmluZyIsInBhdHRlcm4iOi
+16c0: JeW2EtejAtOV9dezEsMzJ9JCJ9LCJkZXNjcmlwdGlvbiI6IlNlcnZpY2UgYnVpbG
+1700: RlciBjb2RlcyJ9fSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19fQ==
+<= Recv header, 20 bytes (0x14)
+0000: Server: cloudflare
+<= Recv header, 23 bytes (0x17)
+0000: vary: Accept-Encoding
+<= Recv header, 26 bytes (0x1a)
+0000: cf-cache-status: DYNAMIC
+<= Recv header, 73 bytes (0x49)
+0000: Strict-Transport-Security: max-age=31536000; includeSubDomains; 
+0040: preload
+<= Recv header, 33 bytes (0x21)
+0000: X-Content-Type-Options: nosniff
+<= Recv header, 30 bytes (0x1e)
+0000: CF-RAY: a63d0d8358f45a3a-CMH
+<= Recv header, 30 bytes (0x1e)
+0000: alt-svc: h3=":443"; ma=86400
+<= Recv header, 2 bytes (0x2)
+0000: 
+<= Recv data, 396 bytes (0x18c)
+0000: {"x402Version":2,"error":"Payment required","resource":{"url":"h
+0040: ttps://api.bitrefill.com/x402/gift-cards/search","description":"
+0080: Search 10,000+ gift card & voucher brands across 180+ countries 
+00c0: by name and country. Pay in USDC via x402, no account.","mimeTyp
+0100: e":"application/json","serviceName":"Bitrefill","tags":["gift-ca
+0140: rds","vouchers","search","usdc","base","solana"],"iconUrl":"http
+0180: s://www.bitr
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: efill.com/android-chrome-512x512.png"},"accepts":[{"scheme":"exa
+0040: ct","network":"eip155:8453","amount":"2000","asset":"0x833589fCD
+0080: 6eDb6E08f4c7C32D4f71b54bdA02913","payTo":"0x480CD46E6faDe651a043
+00c0: 7DeaddA53D5c8e7D846A","maxTimeoutSeconds":300,"extra":{"name":"U
+0100: SD Coin","version":"2"}},{"scheme":"exact","network":"eip155:421
+0140: 61","amount":"2000","asset":"0xaf88d065e77c8cC2239327C5EDb3A4322
+0180: 68e5831","payTo":"0x480CD46E6faDe651a0437DeaddA53D5c8e7D846A","m
+01c0: axTimeoutSeconds":300,"extra":{"name":"USD Coin","version":"2"}}
+0200: ,{"scheme":"exact","network":"eip155:42161","amount":"2000","ass
+0240: et":"0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9","payTo":"0x480C
+0280: D46E6faDe651a0437DeaddA53D5c8e7D846A","maxTimeoutSeconds":300,"e
+02c0: xtra":{"name":"USD...0","version":"1"}},{"scheme":"exact","netwo
+0300: rk":"eip155:137","amount":"2000","asset":"0x3c499c542cef5e3811e1
+0340: 192ce70d8cc03d5c3359","payTo":"0x480CD46E6faDe651a0437DeaddA53D5
+0380: c8e7D846A","maxTimeoutSeconds":300,"extra":{"name":"USD Coin","v
+03c0: ersion":"2"}},{"scheme":"exact","network":"solana:5eykt4UsFv8P8N
+0400: JdTREpY1vzqKqZKvdp","amount":"2000","asset":"EPjFWdd5AufqSSqeM2q
+0440: N1xzybapC8G4wEGGkZwyTDt1v","payTo":"5yASLjtNssGXDv6bR9e71WXKxRym
+0480: DiUzbgkGPqkQNgRn","maxTimeoutSeconds":300,"extra":{"feePayer":"B
+04c0: ENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"}},{"scheme":"exact"
+0500: ,"network":"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp","amount":"2
+0540: 000","asset":"Es9vMFrzaCE
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....j
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1369 bytes (0x559)
+0000: RmJfrF4H2FYD4KCoNkY11McCe8BenwNYB","payTo":"5yASLjtNssGXDv6bR9e7
+0040: 1WXKxRymDiUzbgkGPqkQNgRn","maxTimeoutSeconds":300,"extra":{"feeP
+0080: ayer":"BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"}},{"scheme"
+00c0: :"exact","network":"lnbtc:000000000019d6689c085ae165831e93","amo
+0100: unt":"4000","asset":"BTC","payTo":"03c913d061dfe0adbfd87c0e98e66
+0140: 033be0dbbb2413de26bd363c63970480a9a80","maxTimeoutSeconds":300,"
+0180: extra":{"assetTransferMethod":"bolt11","paymentFlow":"upfront","
+01c0: requestHash":"8cbf8039b72b4b99680ffa9a7faa12fe094d24dac3f404035b
+0200: b39af1bb41fbe1","requestBindingProfile":"http:1","requestBinding
+0240: Params":{"headers":[]},"invoice":"lnbc40n1p43qlnzpp57ktkvk7gsh8e
+0280: 8aag7268yj2n8xcxgj0a7f3gx6phngae0kqr340qhp53jlcqwdh9d9ej6q0l2d8l
+02c0: 2sjlcy56fx6c06qgq6mkwd0rw6pl0sscqzxgxqzfvsp5whvfgdh3lt908avnjk8z
+0300: r4tf98sx9wl3eqmh33xh6dpc8p8tqnpq9qxpqysgqc6ma2qss0eyctcfgknvkeje
+0340: dyx956cttaklrgzuqakt25dv6pwg4wul0vquegqdlajczqvegc0dwe540g5xm548
+0380: mfz0d8prxf5q3qssqut4n0h"}}],"extensions":{"bazaar":{"info":{"inp
+03c0: ut":{"type":"http","method":"GET","queryParams":{"q":"amazon","c
+0400: ountry":"US"}},"output":{"type":"json","example":{"products":[{"
+0440: slug":"amazon-us","name":"Amazon","country":"US","recipient_type
+0480: ":"none","in_stock":true},{"slug":"steam","name":"Steam","countr
+04c0: y":"US","recipient_type":"none","in_stock":true}],"next_step":{"
+0500: url":"/x402/products/detail","body":{"slug":"<product slug from 
+0540: results>"}}}}},"schema":{
+<= Recv SSL data, 5 bytes (0x5)
+0000: ....4
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+<= Recv data, 1313 bytes (0x521)
+0000: "$schema":"https://json-schema.org/draft/2020-12/schema","type":
+0040: "object","properties":{"input":{"type":"object","properties":{"t
+0080: ype":{"type":"string","const":"http"},"method":{"type":"string",
+00c0: "enum":["GET"]},"queryParams":{"type":"object","properties":{"q"
+0100: :{"type":"string","description":"Search query (brand or product 
+0140: name). A name search also returns out-of-stock matches, marked i
+0180: n_stock: false; among equally good matches, in-stock products co
+01c0: me first. Out-of-stock products cannot be bought now."},"country
+0200: ":{"type":"string","description":"Optional ISO 3166-1 alpha-2 co
+0240: untry code filter; omit for all countries (global results)"}}}},
+0280: "required":["type","method"],"additionalProperties":false},"outp
+02c0: ut":{"type":"object","properties":{"type":{"type":"string"},"exa
+0300: mple":{"type":"object"}},"required":["type"]}},"required":["inpu
+0340: t"]}},"builder-code":{"info":{"a":"bc_suil8bdj"},"schema":{"$sch
+0380: ema":"https://json-schema.org/draft/2020-12/schema","type":"obje
+03c0: ct","properties":{"a":{"type":"string","pattern":"^[a-z0-9_]{1,3
+0400: 2}$","description":"App builder code"},"w":{"type":"string","pat
+0440: tern":"^[a-z0-9_]{1,32}$","description":"Wallet builder code"},"
+0480: s":{"type":"array","maxItems":11,"items":{"type":"string","patte
+04c0: rn":"^[a-z0-9_]{1,32}$"},"description":"Service builder codes"}}
+0500: ,"additionalProperties":false}}}}
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: Closing connection
+<= Recv SSL data, 5 bytes (0x5)
+0000: .....
+<= Recv SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (IN), TLS alert, close notify (256):
+<= Recv SSL data, 2 bytes (0x2)
+0000: ..
+=> Send SSL data, 5 bytes (0x5)
+0000: .....
+=> Send SSL data, 1 bytes (0x1)
+0000: .
+== Info: TLSv1.3 (OUT), TLS alert, close notify (256):
+=> Send SSL data, 2 bytes (0x2)
+0000: ..
