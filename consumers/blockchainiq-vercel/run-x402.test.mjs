@@ -4,12 +4,12 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import {
   decodePaymentSignatureHeader, encodePaymentRequiredHeader, encodePaymentResponseHeader,
 } from "@x402/core/http";
-import { runX402 } from "./run-x402.mjs";
+import { runX402, runX402Cli } from "./run-x402.mjs";
 
 const origin = "https://www.blockchainiq.co";
 const briefUrl = `${origin}/api/x402/v1/brief`;
@@ -332,6 +332,12 @@ test("aborted signed transport blocks re-signing on rerun and supports offline C
   assert.match(result.attempt.authorizationNonce, /^0x[a-f0-9]{64}$/);
   const replay = await runX402(args, offline);
   assert.deepEqual(replay, { ...result, replayed: true });
+  const lines = [];
+  assert.equal(await runX402Cli(args, {
+    run: argv => runX402(argv, offline), fetchCommons: forbidden,
+    stdout: line => lines.push(line), stderr: forbidden,
+  }), 3);
+  assert.deepEqual(lines.map(JSON.parse), [replay]);
   const cli = fileURLToPath(new URL("./run-x402.mjs", import.meta.url));
   assert.throws(() => execFileSync(process.execPath, [cli, "--reconcile", "--url", briefUrl, "--attempt-file", path], {
     env: { PATH: process.env.PATH }, stdio: ["ignore", "pipe", "pipe"],
@@ -341,6 +347,137 @@ test("aborted signed transport blocks re-signing on rerun and supports offline C
     return true;
   });
   await assert.rejects(runX402(executeArgs(path, eventUrl, "50000"), offline), /exact request binding/);
+});
+
+const commonsSource = process.env.BIQ_COMMONS_TEST_SOURCE;
+const commonsUnit = "ku_94f5e98de68edde17111941e72721e1c";
+const commonsUrl = `https://neomorphic.io/commons/k/${commonsUnit}`;
+const skillUrl = "https://neomorphic.io/commons/skill.md";
+const priceError = "Quote differs from the exact resource or catalog payment terms.";
+
+async function cliPriceRefusal(t, readHelp, { selectedAmount = "100000", selectedAsset = asset } = {}) {
+  const path = file(t);
+  const observed = quote();
+  observed.accepts[1].amount = selectedAmount;
+  observed.accepts[1].asset = selectedAsset;
+  const stderr = [];
+  let sellerRequests = 0;
+  const helpRequests = [];
+  const exit = await runX402Cli(executeArgs(path), {
+    run: argv => runX402(argv, {
+      getSigner: forbidden,
+      getPartnerKey: () => partnerFixture,
+      fetchImpl: request => {
+        sellerRequests++;
+        assert.equal(request.url, briefUrl);
+        assert.equal(request.headers.has("payment-signature"), false);
+        assert.ok(request.headers.get("x-biq-partner-key") === partnerFixture, "Missing seller partner header");
+        return challenge(observed);
+      },
+    }),
+    fetchCommons: request => {
+      helpRequests.push(request);
+      return readHelp();
+    },
+    stdout: forbidden,
+    stderr: line => stderr.push(line),
+  });
+  assert.equal(exit, 2);
+  assert.equal(sellerRequests, 1);
+  assert.equal(existsSync(path), false);
+  for (const request of helpRequests) {
+    assert.equal(request.url, `${commonsUrl}.json`);
+    assert.equal(request.method, "GET");
+    assert.equal(request.redirect, "error");
+    assert.equal(request.credentials, "omit");
+    assert.equal(request.referrerPolicy, "no-referrer");
+    assert.deepEqual([...request.headers], [["accept", "application/json"]]);
+  }
+  return { helpRequests: helpRequests.length, stderr };
+}
+
+test("SDK quote refusal keeps its error when published help is missing or unavailable", async t => {
+  const missing = () => new Response("Not found", { status: 404 });
+  const unavailable = () => { throw new Error("Fixture network failure"); };
+  for (const readHelp of [missing, unavailable]) {
+    assert.deepEqual(await cliPriceRefusal(t, readHelp), { helpRequests: 1, stderr: [priceError] });
+  }
+  assert.deepEqual(await cliPriceRefusal(t, forbidden, { selectedAmount: "9999" }), { helpRequests: 0, stderr: [priceError] });
+  assert.deepEqual(await cliPriceRefusal(t, forbidden, { selectedAsset: payer }), { helpRequests: 0, stderr: [priceError] });
+});
+
+test("SDK quote refusal formats a Unicode fix on one line and restores it after missing help", async t => {
+  const summary = " \tCompare prices\u0007before signing.\nKeep USDC\u2028for Café\u00a0東京 🚀\u200bready. \r\n";
+  const unit = {
+    id: commonsUnit,
+    extensions: {
+      "neomorphic:signature": { key: "x402/x402-fetch/overcharge-under-spend-cap" },
+      "neomorphic:status": "fixed",
+      "neomorphic:fix": { summary },
+    },
+  };
+  const positive = {
+    helpRequests: 1,
+    stderr: [priceError, "fix: Compare prices before signing. Keep USDC for Café 東京 🚀 ready.", `see: ${commonsUrl}/`],
+  };
+  const published = () => Response.json(unit);
+  assert.deepEqual(await cliPriceRefusal(t, published), positive);
+  assert.deepEqual(await cliPriceRefusal(t, () => new Response(null, { status: 404 })), {
+    helpRequests: 1,
+    stderr: [priceError],
+  });
+  assert.deepEqual(await cliPriceRefusal(t, published), positive);
+});
+
+test("SDK quote refusal shows help from the pinned native Commons unit", { skip: !commonsSource }, async t => {
+  const units = readFileSync(join(commonsSource, "units.json"));
+  const problem = join(commonsSource, "problem.mjs");
+  assert.equal(checkSha256(units), "5ea946e709eb8eb662747ea64ddcebea1749194fc5dbccf9950ee9724a3b177a");
+  assert.equal(checkSha256(readFileSync(problem)), "060291f93a8ba8beb002e31e9177b321b6517977836b1b3f13df4603bc31b908");
+  const unit = JSON.parse(units).find(row => row.id === commonsUnit);
+  const { helpFor } = await import(pathToFileURL(problem).href);
+  const help = helpFor(unit);
+  const received = await cliPriceRefusal(t, () => Response.json(unit));
+  assert.deepEqual(received, { helpRequests: 1, stderr: [priceError, `fix: ${help.fix}`, `see: ${help.url}`] });
+  assert.equal(help.seen, undefined);
+  assert.equal(help.checked_at, undefined);
+});
+
+test("deliberate --handoff only reads the published successor instructions", async () => {
+  const stdout = [];
+  const stderr = [];
+  const requests = [];
+  let response = new Response(null, { status: 404 });
+  const options = {
+    run: forbidden, stdout: line => stdout.push(line), stderr: line => stderr.push(line),
+    fetchCommons: request => {
+      requests.push(request);
+      return response;
+    },
+  };
+  assert.equal(await runX402Cli(["--handoff"], options), 2);
+  assert.equal(requests.length, 1);
+  assert.deepEqual(stdout, []);
+  assert.deepEqual(stderr, ["Commons successor instructions are unavailable. Contact contact@neomorphic.io."]);
+
+  if (commonsSource) {
+    const quickstart = readFileSync(join(commonsSource, "QUICKSTART.md"));
+    assert.equal(checkSha256(quickstart), "e06769d7d2e77bf34f27bbb0072116f5de52ad4d3dfabe44a692006b62c271ea");
+    for (const drop of ["api", "reads"]) {
+      const markdown = quickstart.toString().replace(new RegExp(`<!-- ${drop}:start -->[\\s\\S]*?<!-- ${drop}:end -->\\n?`, "g"), "");
+      response = new Response(markdown, { headers: { "content-type": "text/markdown; charset=utf-8" } });
+      assert.equal(await runX402Cli(["--handoff"], options), drop === "api" ? 2 : 0);
+    }
+    assert.deepEqual(stdout, [`${skillUrl}#notes`]);
+    assert.equal(requests.length, 3);
+  }
+  for (const request of requests) {
+    assert.equal(request.url, skillUrl);
+    assert.equal(request.method, "GET");
+    assert.equal(request.redirect, "error");
+    assert.equal(request.credentials, "omit");
+    assert.deepEqual([...request.headers], [["accept", "text/markdown"]]);
+  }
 });
 
 test("overlapping invocations share one durable winner before the SDK signature", async t => {

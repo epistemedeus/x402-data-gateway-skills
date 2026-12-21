@@ -59,6 +59,7 @@ for (const [path, contract] of Object.entries(outputContracts)) {
 }
 
 export class RunnerError extends Error {}
+export class ExactPriceError extends RunnerError {}
 
 export function bindRequest(rawUrl) {
   let url;
@@ -153,10 +154,10 @@ export function boundedBase64(value, limit) {
     Boolean(value) && Buffer.from(value, "base64").toString("base64") === value;
 }
 
-function quoteRailMatches(offer, rail, { amountAtomic }) {
+function quoteRailMatches(offer, rail) {
   const equal = offer.network === solana ? (left, right) => left === right : sameAddress;
   return rail && equal(offer.asset, rail.asset) && equal(offer.payTo, rail.recipient) &&
-    offer.amount === amountAtomic && rail.extra.safeParse(offer.extra).success;
+    rail.extra.safeParse(offer.extra).success;
 }
 
 export function validateQuote(response, route) {
@@ -172,15 +173,21 @@ export function validateQuote(response, route) {
   }
   const seen = new Set(decoded.accepts.map(offer => offer.network));
   const base = decoded.accepts.find(offer => offer.network === network);
+  const mismatch = "Quote differs from the exact resource or catalog payment terms.";
   if (!base || seen.size !== decoded.accepts.length ||
-      decoded.accepts.some(offer => !quoteRailMatches(offer, rails.get(offer.network), route.binding)) ||
+      decoded.accepts.some(offer => !quoteRailMatches(offer, rails.get(offer.network))) ||
       decoded.resource.url !== route.url) {
-    throw new RunnerError("Quote differs from the exact resource or catalog payment terms.");
+    throw new RunnerError(mismatch);
   }
 
   // Bazaar queryParams and output.example are discovery examples. The full
   // resource URL binds the query. The local endpoint schema validates delivery.
   const example = route.schema.safeParse(decoded.extensions.bazaar.info.output.example);
+  const { amountAtomic } = route.binding;
+  if (decoded.accepts.some(offer => offer.amount !== amountAtomic)) {
+    if (example.success && BigInt(base.amount) > BigInt(amountAtomic)) throw new ExactPriceError(mismatch);
+    throw new RunnerError(mismatch);
+  }
   if (!example.success) throw new RunnerError("Quote advertises an unexpected endpoint output contract.");
   return { decoded, base };
 }
